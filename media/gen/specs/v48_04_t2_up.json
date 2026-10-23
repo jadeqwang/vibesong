@@ -1,0 +1,11 @@
+{
+ "model": "black-forest-labs/flux-video-upscale",
+ "tag": "v48_04_t2_up",
+ "notes": "v4.8 card 04 take v48_04_sd25_t2 (Jade's pick): precise 2.25x (854x480 -> 1922x1080) of take frames 0..64 (slots S0 48.00, lag -0.25); covers slot 48.5667-50.6667 at shifts -2..+8",
+ "input": {
+  "input_video": "file:media/cutscenes/_work/v48/upscale/seg_04_t2.mp4",
+  "upscale_factor": 2.25,
+  "creativity": 0,
+  "safety_tolerance": 4
+ }
+}

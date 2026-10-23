@@ -1,0 +1,3 @@
+v48_acting2 (unit v48_acting round 2): alternates for cards 05 (hype the crowd) and 06 (love / forgiveness; A = it's okay, B = touch). Publish with root = this directory.
+v/05_05h_t<n>.mp4, v/06_06{A,B}_t<n>.mp4 = engine/out/review/v48/acting/... re-encoded (crf 26). v/<card>_current.mp4 = the live v4.7 takes.
+Copy box: "v4.8 acting picks 2: 05=..., 06=...".

@@ -30,6 +30,10 @@ import { R5 } from '../scenes/act3/common.js';   // (r5) round-5 flag: the r5 ta
 // 118.175, 118.38, 121.405; eh eh eh 112.33/112.56/112.78), analysis/lyrics_timed.json word times, timing.json beats
 // (8th ~ 0.2015 s, half-bar ~ 0.806 s), data/cues.json act4.
 const E8 = 0.2015;
+// (v48_subtract, A7) ONE-LINE SWITCH: 'off' = no PARTY 8 → 9 strip on the Eraser's join beat (149.22-150.6, inside the final
+// chorus: v4 rule, no UI in choruses; the staged join reads on its own). null = v4.7.
+const PARTY_V48 = 'off';
+
 export const BATTLE = {
   // ---- windows
   enc: 107.15,            // 世界: the 4-frame pixel-grid swirl starts here
@@ -88,6 +92,9 @@ export const HEARTS = [
   ...[118.017, 118.175, 118.278, 118.38].flatMap((t) => [[t, 'ladybug', 1], [t + 0.03, 'caterpillar', 1]]),   // 草 run 稿 ship
   [147.358, 'eraser', 1], [147.793, 'eraser', 1], [148.191, 'eraser', 1], [148.59, 'eraser', 1], [148.989, 'eraser', 1],
 ];
+/** (v48_act3, A7) 'one' = while a BUG → FEATURE tag is up, a newer one is not drawn (the caterpillar + ladybug pair at 118.469 /
+ *  118.659 showed two identical tags side by side); null = v4.7. Backup engine/out/bak_v48/v48_act3/battle_ui.js. */
+export const TAG_V48 = 'one';
 /** bug -> feature (name swaps to the feature, BUG → FEATURE tag) */
 export const CONVERT = [[113.28, 'firefly'], [114.95, 'moth'], [116.51, 'beetle'], [118.469, 'caterpillar'], [118.659, 'ladybug']];
 /** extra floating tags [t, kind, target]: kind 'miss' | 'guard' */
@@ -583,6 +590,7 @@ export async function makeBattleUI(ctx, { fallbackAnchors = false } = {}) {
       const rise = Math.round(12 * easeOut(tg.age / 0.5));
       // stagger tags that share a target within the same 0.3 s
       if (tg.kind === 'feature') {
+        if (TAG_V48 === 'one' && tags.some((o) => o.kind === 'feature' && o.t0 < tg.t0)) continue;   // (v48_act3) one tag at a time: the pair 118.469 / 118.659 showed two identical tags side by side
         const pre = t < 119.02;   // (v4b H13) before the flood the UI chrome is graphite / white (it renders after post: the grade cannot reach it)
         const r1 = R({ text: 'BUG → ', font: 'fp8', color: pre ? '#b9b9c0' : GOLD_HI, shadow: SH }), r2 = R({ text: 'FEATURE', font: 'fp8', color: pre ? '#ffffff' : LIME, shadow: SH });
         const w = r1.w + r2.w + 8; let x = Math.round(a[0] - w / 2), y = Math.round(a[1] - 26 - rise) - 16 * tags.filter((o) => o.kind === 'feature' && o.t0 < tg.t0).length;   // (battle scene v2) stack overlapping tags
@@ -667,7 +675,7 @@ export async function makeBattleUI(ctx, { fallbackAnchors = false } = {}) {
     let any = false;
     for (const cc of cmdList()) { const F = cc.field; if (F && on(t, F.open) && !on(t, F.close)) { drawField(t, cc); any = true; } }
     if (t >= BATTLE.enc && t < 119.0 && battleTagsAt(t).some((tg) => tg.kind === 'feature')) { drawTags(t, 'feature'); any = true; }
-    if (on(t, BATTLE.final.join) && t < 150.6) { drawJoinV4(t); any = true; }
+    if (PARTY_V48 !== 'off' && on(t, BATTLE.final.join) && t < 150.6) { drawJoinV4(t); any = true; }
     return any;
   }
   function drawJoinV4(t) {

@@ -1,0 +1,17 @@
+{
+ "model": "bytedance/seedance-2.5",
+ "tag": "v48_05_sd25_t3",
+ "notes": "v4.8 card 05 acting (subtext-based, composition pin); S0=106.85 (clip t = song t - S0 + lag)",
+ "input": {
+  "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Ricky keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+  "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
+  "reference_audios": [
+   "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
+  ],
+  "duration": 5,
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false,
+  "use_virtual_avatar": true
+ }
+}

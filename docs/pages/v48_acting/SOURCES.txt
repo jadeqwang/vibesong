@@ -1,0 +1,4 @@
+v48_acting review page (unit v48_acting, engine/checkpoints/v48_acting.md). Publish with root = this directory.
+v/<card>_current.mp4 = copies of docs/pages/v47_review/v/{p04_new_shift+0,c05_b2fix,js_+3,p06_new_shift+0}.mp4 (the live v4.7 takes).
+v/<card>_t<n>.mp4 = engine/out/review/v48/acting/<card>_t<n>.mp4 re-encoded (crf 26, aac 128k). Windows: 04 45-53, 05 105.6-110.8, br 124-129.4, 06 141.5-148.
+Takes: media/gen/v48_<card>_sd25_t<n>_*.mp4 (tools/cutscenes/pb_specs48b.py). Slots: media/cutscenes/*/..._v48_t<n>_lz_shift+0.mp4.

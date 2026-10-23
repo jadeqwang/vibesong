@@ -1,0 +1,14 @@
+{
+ "model": "google/gemini-omni-flash",
+ "input": {
+  "text": "Edit only the small round white label on the young woman's upper sleeve (on the orange band): its garbled black text becomes the clean patch design from the reference image, bold black letters reading 1420 on top and MHz below, inside the label's existing black ring. The label keeps exactly its current shape, size, position and motion in every frame, including where it turns into a half circle at the edge of her arm. Change nothing else: identical face, lips, eyes, hair, hands, pencil, the gray creature, the colored-pencil drawing style, colors, motion and timing.",
+  "video": "file:media/cutscenes/_work/v48/patch06/b_src720.mp4",
+  "reference_images": [
+   "file:media/cutscenes/_work/v48/patch06/b_patch_ref.jpg"
+  ],
+  "aspect_ratio": "16:9",
+  "resolution": "720p"
+ },
+ "tag": "v48_patch06_omni1",
+ "notes": "v48_patch06 round 3 D: video edit of the sleeve label only; region composited back"
+}

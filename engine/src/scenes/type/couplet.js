@@ -11,6 +11,14 @@ import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import * as T from '../../show/timing.js';
 import { loadHanziVec, graphiteGlyph, gloss, pixelRaster, progAt, schedule, smooth, clamp01 } from './lib.js';
 import { COMMENT } from './beats.js';
+import { SUBS_V48 } from '../../show/subtitles.js';
+const CHIP_FONT = 'InterVar, "Droid Sans Fallback", sans-serif';
+// (v48_subtract A8) the subtitle box's look (act3/common.js SmoothSubs: dark rounded box, white/blue sans) as a small chip
+function chip(g, text, cx, y, H, alpha) {
+  if (alpha <= 0) return; const fs = Math.round(H * 0.036); g.save(); g.globalAlpha = alpha; g.font = `500 ${fs}px ${CHIP_FONT}`;
+  const w = g.measureText(text).width + fs * 1.2, h = fs * 1.7; g.fillStyle = 'rgba(13,16,34,0.55)'; g.beginPath(); g.roundRect(cx - w / 2, y, w, h, fs * 0.35); g.fill();
+  g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 4; g.shadowOffsetY = 2; g.fillStyle = '#d6e0ff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(text, cx, y + fs * 1.2); g.restore();
+}
 
 const FS = /* glsl */`
   uniform sampler2D tScene, tCode, tType; uniform vec2 uRes; uniform float uSeam, uScroll, uT, uK;
@@ -119,7 +127,8 @@ export async function buildCouplet(ctx, key) {
     // paper wash behind the painted half of the line
     g.save(); g.filter = `blur(${Math.round(0.02 * H)}px)`; g.fillStyle = 'rgba(247,240,224,0.72)'; g.fillRect(lx0 - 0.02 * H, rowY - 0.03 * H, 4 * S * 1.04 + 0.04 * H, S + 0.16 * H); g.restore();
     hvs.forEach((hv, i) => graphiteGlyph(g, hv, { x: lx0 + i * S * 1.04, y: rowY, S, prog: progAt(leftSched[i], t), smudge: 0.35, tip: '#ffd23f', seed: 31 + i }));
-    gloss(g, "it's a painting,", { x: 0.25 * W, y: rowY + S + 0.075 * H, size: 0.036 * H, t, a: leftSched[0][0].a + 0.2, dur: 0.5, color: '#2a2a31' });
+    if (SUBS_V48) chip(g, "it's a painting,", 0.25 * W, rowY + S + 0.03 * H, H, clamp01((t - leftSched[0][0].a - 0.2) / 0.3));
+    else gloss(g, "it's a painting,", { x: 0.25 * W, y: rowY + S + 0.075 * H, size: 0.036 * H, t, a: leftSched[0][0].a + 0.2, dur: 0.5, color: '#2a2a31' });
     // the editor's current line (highlight band + gutter mark), then the typed half with its cursor
     const anyTyped = t >= rightT[0] - 0.25;
     g.fillStyle = 'rgba(22,34,74,0.9)'; g.fillRect(0.5 * W + 0.012 * W, rowY - 0.02 * H, 0.5 * W, S + 0.04 * H);
@@ -132,7 +141,8 @@ export async function buildCouplet(ctx, key) {
     if (blink) { g.fillStyle = '#ffd23f'; g.fillRect(Math.round(x), Math.round(yT + kr), kr * 5, rasters[0].h * kr - 2 * kr); }
     // the code half's gloss is a comment, typed after 段
     const ct = "// and it's also code"; const kc2 = Math.max(1, Math.round(H / 270)); const rev = clamp01((t - rightT[3]) / 0.55) * ct.length;
-    if (rev > 0) { const rr = pixelRaster(ct, 'fp10', COMMENT); const n = Math.floor(rev); const cw = n >= ct.length ? rr.w : (rr.chars[n] ? rr.chars[n].x : rr.w);
+    if (SUBS_V48) chip(g, "and it's also code", 0.75 * W + 0.01 * W, rowY + S + 0.03 * H, H, clamp01((t - rightT[3]) / 0.3));
+    else if (rev > 0) { const rr = pixelRaster(ct, 'fp10', COMMENT); const n = Math.floor(rev); const cw = n >= ct.length ? rr.w : (rr.chars[n] ? rr.chars[n].x : rr.w);
       g.drawImage(rr.canvas, 0, 0, cw, rr.h, Math.round(0.75 * W - rr.w * kc2 / 2 + 0.02 * W), Math.round(rowY + S + 0.04 * H), cw * kc2, rr.h * kc2); }
     typeTex.needsUpdate = true;
   }

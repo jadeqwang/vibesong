@@ -1,0 +1,17 @@
+{
+ "model": "bytedance/seedance-2.5",
+ "tag": "v48_br_sd25_t2",
+ "notes": "v4.8 card br acting (subtext-based, composition pin); S0=125.685 (clip t = song t - S0 + lag)",
+ "input": {
+  "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman holding the drawing of a dusk landscape in both hands at the bottom of the picture, the purple dusk sky behind her. The camera drifts slowly in toward her. She sings softly, almost to herself, to the drawing she holds: intimate and a little mischievous. Near the end she looks up at the camera from under her lashes with a knowing smile, as if the two of you share a secret about what this drawing really is. Very small movements. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. She holds the drawing steady in both hands; it stays the same colored-pencil dusk landscape the whole time. One continuous shot, no cuts. No captions, no text, no new objects.",
+  "image": "file:media/cutscenes/_work/v48/cbr/ffbr_v11up0.jpg",
+  "reference_audios": [
+   "file:media/cutscenes/_work/v48/cbr/vocbr_125.685_5s.mp3"
+  ],
+  "duration": 5,
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false,
+  "use_virtual_avatar": true
+ }
+}

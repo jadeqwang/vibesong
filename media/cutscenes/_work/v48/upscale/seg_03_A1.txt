@@ -1,0 +1,1 @@
+0.1667 4.1667 frames 4..99 (S0 for slots = 19.766667; take lag -0.12)

@@ -18,7 +18,19 @@ const CUT = '/media/cutscenes/';
 // paper_00XX/paper_00XX_<suffix>.mp4 (the v4.7 acting takes, slot-exact, lag baked in); null = the v4.6 clip paper_00XX.mp4.
 // Suffixes: 'v47' (installed pick = a copy of one timing variant), or a variant itself, e.g. 'v47_cur1_shift+2'
 // (all variants: media/cutscenes/paper_00XX/paper_00XX_v47_*.mp4; checkpoint engine/checkpoints/v47_cards.md).
-const CARDS_V47 = { p03: 'v47', p04: 'v47', p06: 'v47' };
+// (v48_acting03, Jade 10-21) p03 'v48' = card 03 re-acted from her subtext, take A1 at +0 (paper_0020_v48.mp4 = a copy of
+// paper_0020_v48_A1_shift+0.mp4; variants _v48_A1_shift+{0,2,4,6}); 'v47' restores the v4.7 card (checkpoint engine/checkpoints/v48_acting03.md).
+// (v48_acting, Jade 10-21) p04 'v48' = card 04 re-acted from her subtext, take t2 (1080 upscale) at +0 (paper_0048_v48.mp4 = a copy of
+// paper_0048_v48_t2_shift+0.mp4; variants _v48_t2_shift+{0,2,4,6}); 'v47' restores the v4.7 card (checkpoint engine/checkpoints/v48_acting.md).
+// (v48_acting, Jade 10-21) p06 'v48' = card 06 take v48_06B_sd25_t3 ('touch': making peace with her inner critic), 1080 upscale + clean 1420 MHz
+// patch (pb_trio47_patch.py --track), at lag +0.933 (the take sings ~28 frames late; v48_acting r4) (paper_0223_v48.mp4 = a copy of
+// paper_0223_v48_B3fit_shift+0.mp4; variants _v48_B3fit_shift{-6,-3,+0,+3,+6}); 'v47' restores the v4.7 card.
+// (v48_patch06, Jade 10-22: "06=v4.7 but fix the weird floatiness of the arm patch") p06 'v47p' = the v4.7 take (same timing as 'v47') with the
+// 1420 MHz patch re-applied as if sewn on (tools/cutscenes/pb_sewn48.py: posed from the drawn label every frame, rotates/foreshortens with the arm,
+// sleeve shading, hand/pencil occlusion); 'v47c' = the same as a decal on a cylinder (tools/cutscenes/pb_cyl48.py: squashes toward the arm's edge,
+// hair/outline on top); 'v47l' = the take's own drawn label kept, only its text rewritten (tools/cutscenes/pb_label48.py, round 3);
+// 'v47' restores the v4.7 patch (checkpoint engine/checkpoints/v48_patch06.md).
+const CARDS_V47 = { p03: 'v48', p04: 'v48', p06: 'v47l' };   // (v48_patch06 r4) 'v47l' live; 'v47p' restores the sewn patch
 const pick = (dir, k) => CUT + `${dir}/${dir}${CARDS_V47[k] ? '_' + CARDS_V47[k] : ''}.mp4`;
 export const CLIPS = {
   p03: pick('paper_0020', 'p03'),

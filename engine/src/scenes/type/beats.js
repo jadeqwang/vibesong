@@ -19,6 +19,7 @@
 //   the split couplet is couplet.js.
 import * as T from '../../show/timing.js';
 import { loadHanziVec, graphiteGlyph, gloss, pixelText, progAt, schedule, smooth, clamp01 } from './lib.js';
+import { SUBS_V48 } from '../../show/subtitles.js';   // (v48) the standard subtitle box replaces the big-character glosses
 
 const GRAPHITE = '#2a2a31';
 export const COMMENT = '#86c79a';      // the editor's comment colour (VOID / editor looks)
@@ -101,6 +102,7 @@ export function drawBig(g, W, H, t, key) {
     graphiteGlyph(g, c.hv, { x: box[0] * W, y: box[1] * H, S, prog, alpha: fade, halo: A ? A.halo : B.halo, haloColor: B.haloColor, smudge, scale, tint, rgb: c.rgb,
       tip: t < done ? '#ffd23f' : null, seed: 11 + c.ch.charCodeAt(0) % 97 });
   }
+  if (SUBS_V48) return;   // (v48_subtract A8) the line's standard subtitle box (show/subtitles.js) carries it; no gloss
   const GA = B.after && t >= B.after.t ? B.after.glossAt : B.glossAt;
   gloss(g, B.glossText, { x: GA[0] * W, y: GA[1] * H, size: B.glossSize * H, t, a: B.glossIn, dur: 0.7, alpha: fade, n: B.glossN ? B.glossN(t) : null,
     color: GRAPHITE, halo: B.after && t >= B.after.t ? 1 : (B.glossHalo ?? (B.halo > 0 ? 1 : 0)) });

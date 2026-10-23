@@ -36,6 +36,22 @@ import * as THREE from 'three';
 //   'strum'  forearm + wrist strum only (smaller swing)
 //   'groove' a fuller strum + Charlie nods his head on the beats
 export const STRUM_V45 = 'groove';
+// (v4.8, v48_open, brief A1) the 2011 page IS the first level. null = v4.7 (the pencil lifts off after the kick; the page holds
+// with the dedication). 'title': after slashing the floor line on the kick, the page's pencil writes 一笔一画 in graphite as the
+// song's title at the top of the page, one character per whistle note (true stroke order), and pixel Jade drops in and hops
+// across them as they appear (一 on beat 2, 笔 on beat 3, 一 on beat 4, 画 on the 4th note). The dedication is off this page
+// (it closes the video); the slate becomes a caption under the floor line.
+// MATCH CUT (coordinator r2): no second run. Once the pencil is done, the page title (with Jade on 画) moves and scales smoothly into
+// exactly the level title's framing while the page wipes away around it (it is drawn above the wipe band); on the wipe's last frame
+// the level title + level Jade take over pixel for pixel (same glyph geometry, same 'victory' clock), she hops on the 3.763 hit, and
+// the pinyin + gloss type on under it. The 4.21 PAINT IT hand-off is untouched. The wipe into the level (beat 6 -> 7) and everything after are unchanged.
+export const OPEN_V48 = 'title';
+// (v4.8, v48_open, brief A6) the 2011 page has waited 15 years. null = v4.7 textures. 'aged': page01_v48 (warm yellowed paper, soft foxing,
+// a dried coffee ring top right, a grey eraser beside the pencil on the desk, the lyric draft "the fixtures and the ~~features~~ functions"
+// top left) + the strum puppet cut-outs graded the same way (arm01_v48 / hole01_v48). Built by tools/cutscenes/pb_open48_pages.py.
+export const AGE_V48 = 'aged';
+const AGE = AGE_V48 === 'aged' ? '_v48' : '';
+const PT = { K: 3, OX: 525, OY: 574, fx: 760, fy: 420 };   // page title: game px (the level's TITLE layout) -> page frame px, top centre above the lights; fx/fy = the page push-in centre   // page title: game px -> frame px (x = OX + K*x, y = OY - K*y)
 const STRUM_VARIANTS = {
   strum: { elbow: 4.0, wrist: 7.0, nod: 0 },
   groove: { elbow: 6.0, wrist: 10.0, nod: 2.4 },
@@ -78,15 +94,21 @@ export async function setup(ctx) {
   // (v4 Pass B) Jade's first jumps start after the page's wipe: 一 on beat 7, 笔 on its 8th, 画 on the bar-3 hit
   void g0; void g2; void L2; void L4;
   const J1 = T.snap(T.beat(7)), J2 = T.snap((T.beat(7) + T.beat(8)) / 2);
-  const tr = new Track({ x: L1[0], y: 205, anim: 'jump' })
-    .hold(0, J1 - 0.22, { anim: 'jump' })
-    .fall(J1 - 0.22, J1, L1[1], { x: L1[0], land: 'idle' })
-    .hold(J1, J1 + 0.04, { anim: 'idle' })
-    .jump(J1 + 0.04, J2, L3[0], L3[1], { apex: 14 })
-    .jump(J2 + 0.02, HIT, L5[0], L5[1], { apex: 16 })
-    .hold(HIT, 10, { anim: 'victory' });
+  // (v4.8 OPEN_V48 match cut) she is already on 画 (she ran the page title): same spot, same 'victory' clock as the page Jade
+  // (whose victory hold starts at A4), revealed on the wipe's last frame; a small celebratory hop lands on the bar-3 hit
+  const MATCH = OPEN_V48 === 'title', A4 = T.snap(N[3] + 0.07);
+  const tr = MATCH
+    ? new Track({ x: L5[0], y: L5[1], anim: 'victory' }).hold(0, A4, { anim: 'idle' }).hold(A4, HIT - 0.24, { anim: 'victory' })
+      .jump(HIT - 0.24, HIT, L5[0], L5[1], { apex: 7, land: 'victory' }).hold(HIT, 10, { anim: 'victory' })
+    : new Track({ x: L1[0], y: 205, anim: 'jump' })
+      .hold(0, J1 - 0.22, { anim: 'jump' })
+      .fall(J1 - 0.22, J1, L1[1], { x: L1[0], land: 'idle' })
+      .hold(J1, J1 + 0.04, { anim: 'idle' })
+      .jump(J1 + 0.04, J2, L3[0], L3[1], { apex: 14 })
+      .jump(J2 + 0.02, HIT, L5[0], L5[1], { apex: 16 })
+      .hold(HIT, 10, { anim: 'victory' });
   const jade = st.add(new Actor(ctx.lib, 'jade', { name: 'jade' }), Z.ACTOR);
-  const landings = [J1, J2, HIT];
+  const landings = MATCH ? [HIT] : [J1, J2, HIT];
 
   // ---------------------------------------------------------------- type
   const gloss = st.addUI(new TextSprite({ spans: [
@@ -99,7 +121,7 @@ export async function setup(ctx) {
 
   // ---------------------------------------------------------------- (v4 Pass B) the 2011 page over the level
   const kit = await pageKit(ctx), PL = kit.lay;
-  const page = await kit.page('page01', 0);
+  const page = await kit.page('page01' + AGE, 0);
   const yi = await kit.layer('yi01', { z: 3 }); yi.soft = 0.004;
   const ded = await kit.layer('ded01', { z: 4 });
   const pShadow = await kit.shadow('pencil01', 6);
@@ -127,6 +149,23 @@ export async function setup(ctx) {
   const SV = STRUM_V45 && STRUM_VARIANTS[STRUM_V45];
   const strum = SV ? await strumRig(kit, page, SV) : null;
 
+  // ---------------------------------------------------------------- (v4.8 OPEN_V48) the title written on the page + Jade on it
+  const PTL = OPEN_V48 === 'title' ? await pageTitle(ctx, kit, N, { zAt: (t) => 1 - 0.035 * T.span(t, KICK, PG.W1, T.ease.inOut), W1: PG.W1 }) : null;
+  if (PTL) slate.place(PL.slate01.x, 978);   // the slate becomes a caption under the floor line (the title takes the top)
+  // the page pencil's path: the kick slash (as v4.7), then up to the title, then the rig through the 4 characters, then out
+  const pageAt48 = (t) => {
+    const a = PG.ang * Math.PI / 180, ax = Math.cos(a), ay = Math.sin(a);
+    if (t < KICK) return pageAt(t);
+    const s0 = pageAt(KICK - 1e-4), r0 = PTL.tipAt(PTL.t0);
+    if (t < PTL.t0) {   // travel: lift off the floor line and arc up to the first stroke of 一
+      const u = T.span(t, KICK + 0.03, PTL.t0, T.ease.inOut), L = 260 * Math.sin(Math.PI * u);
+      return { tip: [s0.tip[0] + (r0.x - s0.tip[0]) * u, s0.tip[1] + (r0.y - s0.tip[1]) * u], lift: 40 + L, drawing: false, reveal: s0.reveal };
+    }
+    if (t < PTL.t1) { const r = PTL.tipAt(t); return { tip: [r.x, r.y], lift: r.drawing ? 0 : 60, drawing: r.drawing, reveal: s0.reveal }; }
+    const r1 = PTL.tipAt(PTL.t1), L = 1600 * Math.pow(T.span(t, PTL.t1 + 0.02, PTL.t1 + 0.55), 1.7);   // lift out along its own axis
+    return { tip: [r1.x - ax * L, r1.y - ay * L], lift: L, drawing: false, reveal: s0.reveal };
+  };
+
   return {
     stage: st,
     render(t, target) {
@@ -139,58 +178,59 @@ export async function setup(ctx) {
         st.cam.apply(); ctx.post.render(st.scene, st.cam.cam, target);
         r.autoClear = false; r.setRenderTarget(target); r.clearDepth(); r.render(st.ui, st.uiCam); r.autoClear = true;
       }
-      if (!pageState.on) return;
+      if (!pageState.on) { if (PTL) PTL.group.visible = false; return; }
       r.autoClear = false; kit.render(r, target); r.autoClear = true;
     },
     update(t) {
       // ---- the 2011 page (frame px)
       pageState.on = t < PG.W1;
       if (pageState.on) {
-        const p = pageAt(t), wob = p.drawing ? Math.sin(t * 50) * 0.35 : 0;
+        const p = PTL ? pageAt48(t) : pageAt(t), wob = p.drawing ? Math.sin(t * 50) * 0.35 : 0;
         const u = t < PG.W0 ? -1 : T.span(t, PG.W0, PG.W1, T.ease.inOut);
         const gone = u >= 1;
         page.visible = yi.visible = ded.visible = pShadow.visible = !gone; band.visible = u >= 0 && !gone;
         for (const q of [page, yi, ded, slate]) q.wipe(u); pShadow.wipe(u); band.wipe = u;
         if (strum) { strum.wipe(u); strum.visible(!gone); strum.apply(t); }   // (v4.5) Charlie strums
+        if (PTL) { ded.visible = false; PTL.apply(t); }                    // (v4.8) the title + Jade on the page; no dedication
         yi.reveal = p.reveal;
         pen.visible = p.lift < 1500; pen.place(p.tip[0], p.tip[1], PG.ang + wob);
         pShadow.set(p.tip, PG.ang + wob, p.lift); pShadow.material.uniforms.uOp.value = 0.3 * (1 - T.span(p.lift, 0, 900));
         // a slow push-in while the page holds (about the slate / Charlie), + the 5 px nudge on the kick
-        const z = 1 - 0.035 * T.span(t, KICK, PG.W1, T.ease.inOut), fx = 760, fy = 420;
+        const z = 1 - 0.035 * T.span(t, KICK, PG.W1, T.ease.inOut), fx = PT.fx, fy = PT.fy;
         const sh = shake(t, [KICK], { amp: 5, dur: 0.16 });
         kit.cam.left = fx - fx * z - sh[0]; kit.cam.right = fx + (1920 - fx) * z - sh[0];
         kit.cam.top = -(fy - fy * z) + sh[1]; kit.cam.bottom = -(fy + (1080 - fy) * z) + sh[1]; kit.cam.updateProjectionMatrix();
       }
       const tt = Math.min(t, HIT); // FREEZE on the bar-3 hit through the gap
       // strokes
-      for (const h of [sketch, ...hz]) h.apply(tt);
+      for (const h of [sketch, ...hz]) { h.apply(tt); h.group.visible = !MATCH || (h !== sketch && t >= PG.W1); }   // (v4.8) match cut: the level title appears as the page leaves
       // 笔 reads as a STAIRCASE: the two step strokes (7, then 4) stay solid, the rest recede while she climbs
       const dim = 0.6 * T.span(tt, N[0], N[0] + 0.2) * (1 - T.span(tt, N[3], N[3] + 0.5));
       for (let i = 0; i < h1.n; i++) h1.setDim(i, i === 7 || i === 4 ? 0 : dim);
       // landing flash on the stroke under her feet (3 frames)
       const hit = (L) => Math.max(0, 1 - (tt - L) * 10) * (tt >= L ? 1 : 0);
-      h0.setHi(0, 0.8 * hit(J1)); h1.setHi(4, 0.8 * hit(J2)); h3.setHi(0, 0.8 * hit(HIT));
+      if (!MATCH) { h0.setHi(0, 0.8 * hit(J1)); h1.setHi(4, 0.8 * hit(J2)); } h3.setHi(0, 0.8 * hit(HIT));
       sketch.alpha = 1 - T.span(tt, KICK, KICK + 0.25);
       // pencil
       rig.apply(tt);
       if (t < PG.W1) pencil.visible = false;   // (v4 Pass B) the page's pencil leads; the level's own pencil takes over after the wipe
       // Jade
       const s = tr.at(tt);
-      jade.set({ ...s, pencil: false });
+      jade.set({ ...s, pencil: false, visible: !MATCH || t >= PG.W1 });
       // camera: (v4 Pass B) the title framing from the wipe on (the v3 2x follow + pull-back ran under the page); a nudge per landing
       void smoothFollow;
-      const sh = shake(tt, [J1, J2], { amp: 1.4, dur: 0.16 });
+      const sh = shake(tt, MATCH ? [] : [J1, J2], { amp: 1.4, dur: 0.16 });
       st.cam.set({ x: 160, y: 90, zoom: 1, shake: sh });
       bg.cover(st.cam);
       // pinyin pop-in during the pull-back
-      py.forEach((p, k) => { const a = N[3] + 0.18 + 0.08 * k; p.visible = tt >= a; p.place(TITLE.xs[k] + TITLE.size / 2, TITLE.y0 - 15 + Math.round(4 * (1 - T.span(tt, a, a + 0.08)))); });
+      py.forEach((p, k) => { const a = MATCH ? PG.W1 + 0.04 + 0.07 * k : N[3] + 0.18 + 0.08 * k; p.visible = tt >= a; p.place(TITLE.xs[k] + TITLE.size / 2, TITLE.y0 - 15 + Math.round(4 * (1 - T.span(tt, a, a + 0.08)))); });
       // gloss: typed on, in the UI layer (fixed, crisp)
       const g0t = PG.W1, g1t = HIT - 0.05;   // (v4 Pass B) typed on once the page has gone
       gloss.visible = tt >= g0t; gloss.set({ reveal: Math.floor(glossLen * T.span(tt, g0t, g1t)) }); gloss.place(160, 14);
       // FX: dust on landings, speed lines while running/leaping, graphite crumbs off the pencil tip
       batch.begin();
       landings.forEach((L, i) => { const q = tr.at(L + 0.001); dust(batch, tt, L, q.x, q.y, { seed: i + 1, n: i === 0 ? 8 : 5, spread: i === 0 ? 16 : 10 }); });
-      if ((s.anim === 'run' || s.air) && tt > J1 && tt < HIT) speedLines(batch, tt, s.x, s.y, 1);
+      if (!MATCH && (s.anim === 'run' || s.air) && tt > J1 && tt < HIT) speedLines(batch, tt, s.x, s.y, 1);
       for (let k = 0; k < 10; k++) {
         const e = tt - k / 30; if (e < 0) break;
         const p = rig.at(e); if (!p.drawing) continue;
@@ -232,12 +272,12 @@ async function strumRig(kit, page, SV) {
   const L = await loadJSON(TEX + 'strum01.json'), A = L.arm01, H = L.head01, V2 = (p) => new THREE.Vector2(p[0], p[1]);
   const E = [A.x + A.elbow[0], A.y + A.elbow[1]], W = [A.x + A.wrist[0], A.y + A.wrist[1]], Hd = [A.x + A.hand[0], A.y + A.hand[1]];
   const ax = (a, b) => { const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d); return [d[0] / l, d[1] / l]; };
-  const hole = new FrameLayer(imgTex(await loadImg(TEX + 'hole01.png')), A.w, A.h, { res: kit.res, z: 1 }).place(A.x, A.y); kit.scene.add(hole);
+  const hole = new FrameLayer(imgTex(await loadImg(TEX + 'hole01' + AGE + '.png')), A.w, A.h, { res: kit.res, z: 1 }).place(A.x, A.y); kit.scene.add(hole);
   const M = 30;   // room for the swing
   // the forearm: swings about the elbow (weight ramps in over the first ~25 px of forearm, so the elbow itself stays put),
   // then the hand turns about the wrist; inverse-mapped per pixel so the pencil lines bend, never tear
   const arm = pupMesh([A.x - M, A.y - M, A.x + A.w + M, A.y + A.h + M], {
-    map: { value: imgTex(await loadImg(TEX + 'arm01.png')) }, uBox: { value: new THREE.Vector4(A.x, A.y, A.w, A.h) },
+    map: { value: imgTex(await loadImg(TEX + 'arm01' + AGE + '.png')) }, uBox: { value: new THREE.Vector4(A.x, A.y, A.w, A.h) },
     uE: { value: V2(E) }, uW: { value: V2(W) }, uAxE: { value: V2(ax(E, Hd)) }, uAxW: { value: V2(ax(W, Hd)) }, uAE: { value: 0 }, uAW: { value: 0 } },
   /* glsl */`uniform sampler2D map; uniform vec4 uBox; uniform vec2 uE, uW, uAxE, uAxW; uniform float uAE, uAW;
     void main(){
@@ -278,5 +318,61 @@ async function strumRig(kit, page, SV) {
     },
     wipe(u) { for (const m of [hole, arm, head]) if (m) m.material.uniforms.uWipe.value = u; },
     visible(v) { hole.visible = arm.visible = v; if (head) head.visible = v; },
+  };
+}
+
+// ================================================================== (v4.8, v48_open) the title written on the 2011 page
+// 一笔一画 in graphite (Hanzi2D 'graphite', true stroke order), one character per whistle note, in a game-px group scaled
+// K x into the page's frame px (PT). Pixel Jade (hair up, pencils in the bun: no pencil in hand) is an Actor in the same group, so
+// she is a crisp 3 px-per-pixel sprite standing ON the drawn strokes (landings computed from the glyph grids, as the level does).
+// Everything here leaves with the page: each element hides as the wipe edge passes it (same edge formula as WIPE_GLSL).
+async function pageTitle(ctx, kit, N, { zAt, W1 }) {
+  const G = new THREE.Group(); kit.scene.add(G);
+  const hz = [];
+  for (let k = 0; k < 4; k++) {   // the level title's own geometry (TITLE.xs / y0): after the move it IS the level title
+    const h = await Hanzi2D.create(TITLE.chars[k], { size: TITLE.size, style: 'graphite', shadow: true });
+    if (h.shadow) h.shadow.visible = false; h.place(TITLE.xs[k], TITLE.y0); h.group.traverse((o) => { o.renderOrder = 5; o.frustumCulled = false; }); G.add(h.group); hz.push(h);
+  }
+  const [p0, p1, p2, p3] = hz;
+  p0.plan(N[0], N[0] + 0.12);
+  p1.plan(N[1], N[1] + 0.34, { gap: 0.08 });
+  p2.plan(N[2], N[2] + 0.12);
+  p3.plan(N[3], N[3] + 0.24, { gap: 0.06 });
+  const rig = new PencilRig(null, hz.map((h) => ({ h, k: 0 })), { lift: 8 });
+  const toF = (x, y) => [PT.OX + PT.K * x, PT.OY - PT.K * y];   // the start layout (the title on the page, world = page frame px)
+  // Jade's route over the drawn title
+  const mid = (h, s) => { const b = h.strokeBox(s); return Math.round((b.x0 + b.x1) / 2); };
+  const on = (h, s, dx = 0) => { const x = mid(h, s) + dx; return [x, h.strokeTopAt(s, x)]; };
+  const L1 = on(p0, 0, -4), L2 = on(p1, 4), L3 = on(p2, 0, 4), L4 = on(p3, 0, 2);   // L4 == the level's L5 (mid(h3, 0) + 2)
+  const A1 = T.snap(T.beat(2)), A2 = T.snap(T.beat(3)), A3 = T.snap(T.beat(4)), A4 = T.snap(N[3] + 0.07);
+  const tr = new Track({ x: L1[0], y: TITLE.y0 + 150, anim: 'jump' })   // above the frame top (574 - 3 * 224 < 0)
+    .hold(0, A1 - 0.26, { anim: 'jump' })
+    .fall(A1 - 0.26, A1, L1[1], { x: L1[0], land: 'idle' })
+    .hold(A1, A1 + 0.04, { anim: 'idle' })
+    .jump(A1 + 0.04, A2, L2[0], L2[1], { apex: 14 })
+    .hold(A2, A2 + 0.04, { anim: 'idle' })
+    .jump(A2 + 0.04, A3, L3[0], L3[1], { apex: 14 })
+    .hold(A3, A4 - 0.36, { anim: 'idle' })
+    .jump(A4 - 0.36, A4, L4[0], L4[1], { apex: 18 })
+    .hold(A4, 10, { anim: 'victory' });
+  const jade = new Actor(ctx.lib, 'jade', { name: 'jade' }); jade.renderOrder = 8; jade.frustumCulled = false; G.add(jade);
+  const hits = [[p0, 0, A1], [p1, 4, A2], [p2, 0, A3], [p3, 0, A4]];
+  const segs = rig.segs, t1 = segs[segs.length - 1].t1;
+  const M0 = t1 + 0.02, M1 = W1 - 0.034;   // the move into the level framing: after the last stroke, done one frame before the swap
+  return {
+    group: G, t0: segs[0].t0, t1,
+    tipAt(t) { const r = rig.at(t), [x, y] = toF(r.x, r.y); return { x, y, drawing: r.drawing }; },
+    apply(t) {
+      // world transform: the page layout, easing into the level's screen framing (game px * 6, y from the bottom), un-done through
+      // the page camera's push-in so it lands exactly on screen: world = f (1 - z) + z * screen
+      const m = T.span(t, M0, M1, T.ease.inOut), z = zAt(t);
+      const K = PT.K + (6 * z - PT.K) * m, OX = PT.OX + (PT.fx * (1 - z) - PT.OX) * m, OY = PT.OY + (PT.fy * (1 - z) + z * 1080 - PT.OY) * m;
+      G.visible = true; G.position.set(OX, -OY, 0); G.scale.set(K, K, 1);
+      const top = t >= t1;   // once the pencil is done, the title (and Jade) ride above the wipe band: the page wipes away AROUND it
+      hz.forEach((h) => { h.apply(t); if (h.shadow) h.shadow.visible = m > 0.6; h.group.traverse((o) => { o.renderOrder = top ? 11 : 5; }); });
+      jade.renderOrder = top ? 11.5 : 8;
+      for (const [h, s, L] of hits) h.setHi(s, t >= L ? 0.8 * Math.max(0, 1 - (t - L) * 10) : 0);
+      jade.set({ ...tr.at(t), pencil: false });
+    },
   };
 }

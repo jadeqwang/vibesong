@@ -1,0 +1,15 @@
+{
+ "model": "google/nano-banana-pro",
+ "tag": "v48_dance_ff1",
+ "notes": "v48_dance first frame (full-body trio, paper style) for a Seedance dance insert",
+ "input": {
+  "prompt": "A hand-drawn colored-pencil illustration on cream paper, exactly the drawing style, line weight, hatching and faces of the two reference images (the same three people). 16:9 landscape frame showing all three FULL BODY from head to shoes with space around them, the young woman in the centre slightly in front, the two guitarists a step behind on either side, all three facing the viewer in a relaxed ready-to-dance stance, smiling. Setting: a sunlit cream-plaster causeway in a quiet unpainted world of white stone ruins and colonnades, a few deep-green cypresses, a bright sea behind, warm golden-hour light and long soft shadows, everything else still pale plaster. Keep each person exactly as in the character lineup reference: the young woman's hair up in a bun with two yellow pencils stuck through it crossing in an X, both eraser caps pointing up (one pink, one blue); her hands empty; orange-rimmed headphones resting around her neck; cropped white racer jacket with one horizontal orange band across the chest and one around each upper arm, one small pale-blue dot on the chest, a round black-and-white 1420 MHz patch on the orange band of her left upper arm; black high-neck crop top, a strip of bare midriff; full-length baggy navy cargo pants with long orange straps, pooling over chunky white sneakers. The curly-haired man wears his beige flat cap, charcoal tee, jeans, brown boots, with a natural acoustic guitar on a strap. The short-haired man wears a blue-and-white vertical-striped shirt with rolled sleeves, jeans, white sneakers, and plays a natural-wood electric guitar. No text, no captions, no border.",
+  "image_input": [
+   "file:assets/sheets/v11/paper_lineup_v11.png",
+   "file:assets/v4_stills/05_paper_0147_v2.png"
+  ],
+  "aspect_ratio": "16:9",
+  "image_size": "2K",
+  "output_format": "png"
+ }
+}

@@ -1,0 +1,176 @@
+<title>Card 03 Timing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Jade's subtext, then one stage (stacked, preloaded takes so switching keeps the playhead), a take strip, notes per take, and the pick. */
+:root {
+  --paper: #f6f4ef; --card: #fffdf9; --graphite: #2b2d31; --muted: #6a6c72; --rule: #dcd8cf;
+  --ink: #2f5bd3; --ink-bg: #e4ebfb; --ok: #2f7d4f; --ok-bg: #e3f1e8;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1b1c1f; --card: #232428; --graphite: #e8e6e1; --muted: #a2a3a8; --rule: #3a3b40;
+  --ink: #8fb0ff; --ink-bg: #22304f; --ok: #7fd3a0; --ok-bg: #1f3529; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #1b1c1f; --card: #232428; --graphite: #e8e6e1; --muted: #a2a3a8; --rule: #3a3b40;
+  --ink: #8fb0ff; --ink-bg: #22304f; --ok: #7fd3a0; --ok-bg: #1f3529; color-scheme: dark }
+body { background: var(--paper); color: var(--graphite); font: 15px/1.55 var(--body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; display: grid; gap: 28px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4.5vw, 38px); line-height: 1.1; }
+h1 .stroke { display: block; width: 100px; height: 5px; margin-top: 12px; border-radius: 3px; background: linear-gradient(90deg,#e8473c,#f2a33a,#f4d64a,#4cc28a,#3d8fe0,#8b5cd6); }
+h2 { font-size: 21px; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+blockquote { margin: 0; padding: 10px 16px; border-left: 3px solid var(--ink); background: var(--card); border-radius: 0 6px 6px 0; max-width: 68ch; }
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.stage video.on { visibility: visible; }
+.hud { position: absolute; left: 10px; top: 10px; font: 500 13px var(--mono); background: rgba(0,0,0,.65); color: #fff; padding: 3px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.vbtn { font: 500 14px var(--mono); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: var(--graphite); cursor: pointer; min-width: 64px; }
+.vbtn[aria-pressed="true"] { background: var(--ink-bg); border-color: var(--ink); color: var(--ink); }
+.tbtn { font: 600 14px var(--body); padding: 8px 16px; border-radius: 6px; border: 0; background: var(--graphite); color: var(--paper); cursor: pointer; }
+.tbtn.ghost { background: transparent; color: var(--graphite); border: 1px solid var(--rule); }
+.tbtn[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.keys { font-size: 13px; color: var(--muted); }
+kbd { font: 12px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--card); }
+.takes { display: grid; gap: 8px; }
+.take { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); cursor: pointer; }
+.take.cur { border-color: var(--ink); }
+.take b { font-family: var(--mono); font-weight: 500; }
+@media (max-width: 560px) { .take { grid-template-columns: 1fr; gap: 4px; } }
+textarea { width: 100%; box-sizing: border-box; min-height: 48px; resize: vertical; font: 14px/1.4 var(--body); color: var(--graphite); background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 8px; }
+#out { font-family: var(--mono); font-size: 13px; min-height: 64px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <h1>Card 03 timing<span class="stroke" aria-hidden="true"></span></h1>
+    <p>Your pick, A1, now upscaled to 1080 and in the cut at +0. These are four timings of it with the song (0:17–0:26). Each +K moves the picture K frames later (one frame is 0.033 s); the cut times don't change. Switch while the clip plays: the playhead stays put, so you hear the same word against each.</p>
+    <blockquote>"I'm letting you in on a secret: this whole damn song and video is vibecoded, can you believe it? … it's just me and my fleet of robot friends. what the actual heck." <span class="muted">(your subtext)</span></blockquote>
+    <p class="muted">Measured: at +0 the lips close for the m of "imagination" right on the voice (21.50–21.63), and the mouth opens for "-cause" on time. On the old card 03 your ear chose later than the measurement (+6), so +2 to +6 are here to compare.</p>
+  </header>
+
+  <section>
+    <div class="stage" id="stage"><span class="hud" id="hud">+0 · 17.00 s</span></div>
+    <div class="row" id="vars" role="group" aria-label="Version"></div>
+    <div class="row">
+      <button class="tbtn" id="play" type="button">Play</button>
+      <button class="tbtn ghost" id="loop" type="button" aria-pressed="true">Loop the line (19.6–24.0)</button>
+      <button class="tbtn ghost" id="restart" type="button">Back to start</button>
+    </div>
+    <p class="keys"><kbd>1</kbd>–<kbd>5</kbd> switch version · <kbd>Space</kbd> play / pause · <kbd>L</kbd> loop on / off. Sound starts after your first click.</p>
+  </section>
+
+  <section>
+    <h2>The versions</h2>
+    <div class="takes" id="takes"></div>
+  </section>
+
+  <section>
+    <h2>Your pick</h2>
+    <div class="row" id="pick" role="group" aria-label="Your pick"></div>
+    <label for="note" class="muted">Note (optional)</label>
+    <textarea id="note" placeholder="e.g. +3, or anything else about card 03"></textarea>
+    <div class="row"><button class="tbtn" id="copy" type="button">Copy answer</button></div>
+    <textarea id="out" readonly aria-label="Answer to paste into chat"></textarea>
+  </section>
+</div>
+
+<script>
+const T0 = 17.0, LOOP = [2.6, 7.0];
+const V = [
+  { k: "+0", f: "A1_0", d: "A1 as measured: lips on the voice. This is what's in the cut now." },
+  { k: "+2", f: "A1_2", d: "A1, picture 2 frames (0.07 s) later." },
+  { k: "+4", f: "A1_4", d: "A1, picture 4 frames (0.13 s) later." },
+  { k: "+6", f: "A1_6", d: "A1, picture 6 frames (0.2 s) later: the offset you chose for the old card 03." },
+  { k: "current (v4.7)", f: "current", d: "The v4.7 card for comparison (the choreographed take, at its approved timing)." }
+];
+const stage = document.getElementById("stage"), hud = document.getElementById("hud");
+const vids = V.map(v => {
+  const el = document.createElement("video");
+  el.src = `v/${v.f}.mp4`; el.preload = "auto"; el.playsInline = true; el.muted = true;
+  stage.insertBefore(el, hud); return el;
+});
+let cur = 0, looping = true, playing = false;
+vids[0].classList.add("on"); vids[0].muted = false;
+
+const varRow = document.getElementById("vars"), takesEl = document.getElementById("takes");
+const vbtns = V.map((v, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "vbtn"; b.textContent = v.k;
+  b.onclick = () => show(i); varRow.appendChild(b); return b;
+});
+const cards = V.map((v, i) => {
+  const d = document.createElement("div"); d.className = "take";
+  d.innerHTML = `<b>${v.k}</b><span>${v.d}</span>`; d.onclick = () => show(i);
+  takesEl.appendChild(d); return d;
+});
+
+function show(i) {
+  if (i === cur) return;
+  const a = vids[cur], b = vids[i];
+  b.currentTime = a.currentTime;
+  b.muted = false; a.muted = true;
+  if (playing) { b.play().catch(() => {}); a.pause(); }
+  a.classList.remove("on"); b.classList.add("on");
+  cur = i; sync();
+}
+function sync() {
+  vbtns.forEach((b, i) => b.setAttribute("aria-pressed", i === cur));
+  cards.forEach((c, i) => c.classList.toggle("cur", i === cur));
+}
+function setPlaying(p) {
+  playing = p; const v = vids[cur];
+  if (p) { if (looping && (v.currentTime < LOOP[0] || v.currentTime > LOOP[1])) v.currentTime = LOOP[0]; v.play().catch(() => { playing = false; label(); }); }
+  else v.pause();
+  label();
+}
+const playBtn = document.getElementById("play"), loopBtn = document.getElementById("loop");
+function label() { playBtn.textContent = playing ? "Pause" : "Play"; loopBtn.setAttribute("aria-pressed", looping); }
+playBtn.onclick = () => setPlaying(!playing);
+loopBtn.onclick = () => { looping = !looping; label(); };
+document.getElementById("restart").onclick = () => { vids[cur].currentTime = looping ? LOOP[0] : 0; };
+vids.forEach(v => v.addEventListener("ended", () => { if (v === vids[cur]) { playing = false; label(); } }));
+
+(function tick() {
+  const v = vids[cur];
+  if (playing && looping && v.currentTime >= LOOP[1]) v.currentTime = LOOP[0];
+  hud.textContent = `${V[cur].k} · ${(T0 + v.currentTime).toFixed(2)} s`;
+  requestAnimationFrame(tick);
+})();
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  const n = "12345".indexOf(e.key);
+  if (n >= 0) { show(n); e.preventDefault(); }
+  else if (e.key === " ") { setPlaying(!playing); e.preventDefault(); }
+  else if (e.key === "l" || e.key === "L") { looping = !looping; label(); }
+});
+
+const KEY = "v48-acting03-timing"; let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} out(); };
+const pickRow = document.getElementById("pick");
+const pbtns = [...V.slice(0, 4).map(v => v.k), "Other (note)"].map(lab => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "vbtn"; b.textContent = lab;
+  b.onclick = () => { st.pick = st.pick === lab ? "" : lab; pbtns.forEach(x => x.setAttribute("aria-pressed", x.textContent === st.pick)); save(); };
+  b.setAttribute("aria-pressed", st.pick === lab); pickRow.appendChild(b); return b;
+});
+const note = document.getElementById("note"), outEl = document.getElementById("out");
+note.value = st.note || ""; note.oninput = () => { st.note = note.value; save(); };
+function out() { outEl.value = `Card 03 A1 timing: ${st.pick || "unmarked"}${st.note && st.note.trim() ? " — " + st.note.trim() : ""}`; }
+document.getElementById("copy").onclick = async (e) => {
+  const b = e.currentTarget; out();
+  try { await navigator.clipboard.writeText(outEl.value); b.textContent = "Copied"; }
+  catch (err) { outEl.focus(); outEl.select(); b.textContent = "Selected, press Ctrl+C"; }
+  setTimeout(() => { b.textContent = "Copy answer"; }, 1800);
+};
+sync(); label(); out();
+</script>

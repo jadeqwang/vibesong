@@ -54,6 +54,18 @@ export default function show(T) {
     { id: 'paper.p04', t0: T.snap(T.nearestBeat(T.line(13).start)), t1: T.snap(T.nearestBeat(50.66)), load: () => import('../scenes/paper_inserts.js') },      // 48.57 -> 50.66 "I just ask myself", then the box
     { id: 'paper.p06', t0: T.snap(T.nearestBeat(T.line(39).start)), t1: T.snap(T.nearestBeat(146.2)), load: () => import('../scenes/paper_inserts.js') },      // 143.40 -> 146.197, before the typing at 146.556
   ];
+  // (v48_dance, Jade 10-22) DANCE_INS_V48: full-body paper dance inserts (scenes/dance_inserts.js); a take name per slot, null = no insert
+  // (= v4.8 as approved). Takes: media/cutscenes/dance_<slot>/dance_<slot>_<take>.mp4 (checkpoint engine/checkpoints/v48_dance.md).
+  // (v48_dance r2, Jade 10-22 "cut to the dance right as she's already taking off without the split second of stillness") 'v2a' = cut in on the
+  // red-carpet cut 93.000 exactly at her takeoff (take frame 89; music mapping 4 frames earlier, so the spin's peak sits on the 93.385 beat), 'v2b' =
+  // the original music mapping (spin centred on the 3rd hey) cut in on 93.000, 4 frames before takeoff; both patched (tools/cutscenes/pb_smalllabel48.py).
+  // 'a1spin_up' = the first version (in on 92.566, 0.6 s hold before takeoff). s2 takes (Jade to pick; null until then): 'a1up' (s2a_t1 spin, 1080 + patch),
+  // 'b2' (s2b_t2 V arms), 'b1' (s2b_t1 two-step) (lanczos 480p).
+  const DANCE_INS_V48 = { s1: 'v2a', s2: null };
+  const dance = [
+    { id: 'dance.s1', t0: String(DANCE_INS_V48.s1).startsWith('v2') ? 93.0 : 92.566, t1: 94.233, take: DANCE_INS_V48.s1, load: () => import('../scenes/dance_inserts.js') },   // "hey hey hey", ends on the verse-2 cut
+    { id: 'dance.s2', t0: 181.913, t1: 183.300, take: DANCE_INS_V48.s2, load: () => import('../scenes/dance_inserts.js') },  // drop-2 whistle answer, ends on the FUNCTIONS slab cut
+  ].filter((e) => e.take);
   const type = [
     // TYPE (v4 Pass B, unit type): lyric type overlays, src/scenes/type/. Each entry renders the scene(s) beneath it
     // and draws its type on top (keep this block LAST so a type entry is always the top entry). The lines drawn here
@@ -67,7 +79,7 @@ export default function show(T) {
   ];
   // (type) a type entry must be the TOP entry for its whole window (the runner sorts active entries by t0), so it is split at
   // every scene entry that starts inside it: the type then follows whatever shot another unit puts under it
-  const base = [...act1, ...act2, ...act3, ...act4, ...act5, ...paper];
+  const base = [...act1, ...act2, ...act3, ...act4, ...act5, ...paper, ...dance];
   const onTop = (e) => { const ts = [...new Set(base.map((b) => b.t0).filter((x) => x > e.t0 + 1e-6 && x < e.t1 - 1e-6))].sort((a, b) => a - b);
     const k = [e.t0, ...ts, e.t1]; return k.slice(0, -1).map((a, i) => ({ ...e, id: i ? `${e.id}#${i}` : e.id, t0: a, t1: k[i + 1] })); };
   return [...base, ...type.flatMap(onTop)];

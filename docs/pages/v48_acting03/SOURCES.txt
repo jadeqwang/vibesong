@@ -1,0 +1,5 @@
+Card 03 A1 timing page (v48_acting03). videos (540p, song audio, 17-26 s), encoded crf 26:
+v/current.mp4 <- engine/out/review/v47/v47_cards/p03_new_R18.mp4 (v4.7 card 03)
+v/A1_K.mp4 <- engine/out/review/v48/acting03/p03_A1_shift+K.mp4, K = 0 2 4 6 (slots media/cutscenes/paper_0020/paper_0020_v48_A1_shift+K.mp4, from upscale media/gen/v48_03_A1_up_deaca6e898.mp4, lag -0.12)
+Removed from the earlier acting page: v/A1.mp4 v/B1.mp4 v/B2.mp4 (pass them as null in `files` when republishing to the same URL).
+Publish with root = this dir (index.html + v/).

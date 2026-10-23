@@ -1,0 +1,17 @@
+{
+ "model": "bytedance/seedance-2.5",
+ "tag": "v48_dance_s2b_t2",
+ "notes": "v4.8 dance insert s2b; S0=180.9 (clip t = song t - S0 + lag); insert (181.913, 183.3)",
+ "input": {
+  "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is at full power and she dances like a pop music video, sharp and joyful: a bouncy two-step with arm waves on the beat, a quick body roll, then she spins and lands on the downbeat in a strong pose, both arms flung up in a V, beaming. The two guitarists turn toward her and rock out, stamping on the beat. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+  "image": "file:media/cutscenes/_work/v48/dance/ff2.png",
+  "reference_audios": [
+   "file:media/cutscenes/_work/v48/dance/aud_s2_180.9_inst.mp3"
+  ],
+  "duration": 5,
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false,
+  "use_virtual_avatar": true
+ }
+}

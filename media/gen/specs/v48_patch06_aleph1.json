@@ -1,0 +1,3 @@
+{"model": "runwayml/aleph-2", "tag": "v48_patch06_aleph1", "notes": "v48_patch06 B probe: aleph edit of the sleeve label only",
+ "input": {"prompt": "Replace only the small round label on the young woman's upper left sleeve (the white disc with garbled black text on the orange band) with a clean round black-and-white patch reading 1420 MHz in bold black letters inside a black ring, sewn onto the sleeve so it turns and foreshortens with the arm, with her hair and hand passing in front of it. Change nothing else: same face, lips, hair, hands, pencil, gray creature, colored-pencil drawing style, motion and timing.",
+  "video_uri": "file:media/cutscenes/_work/v48/patch06/b_src720.mp4", "seed": 4812, "duration": 3.2}}

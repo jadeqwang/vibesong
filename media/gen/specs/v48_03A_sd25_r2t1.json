@@ -1,0 +1,17 @@
+{
+ "model": "bytedance/seedance-2.5",
+ "tag": "v48_03A_sd25_r2t1",
+ "notes": "v4.8 card 03 acting direction A (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+ "input": {
+  "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the drawn chain of everyday things on the right, which stays in place. The camera drifts slowly in toward her. She sings straight to the camera as if to a close friend. She's letting you in on a secret she can hardly believe herself: conspiratorial and delighted, she leans in a little as if lowering her voice. Midway she glances quickly to the side, as if checking no one is listening, then back to you, and a disbelieving grin breaks through. Her hands stay relaxed and natural. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+  "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+  "reference_audios": [
+   "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+  ],
+  "duration": 5,
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false,
+  "use_virtual_avatar": true
+ }
+}

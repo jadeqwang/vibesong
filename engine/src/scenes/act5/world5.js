@@ -99,6 +99,10 @@ function patchVoxel(mat, fragBody) {
 
 // glyph columns: rainbow coloured-pencil hatching on top (two scales: coarse visible from the air, fine in the
 // close-up), cream plaster sides with voxel layer lines
+// (v48_subtract, A10) ONE-LINE SWITCH: 'paper' = up close (the 173.02 pencil-tip shot) the glyph top reads as cream paper with
+// the pencil's rainbow line on it; the colour hatching fades in with distance, so the rocket-up at 174.40 reveals the coloured
+// 一笔一画 as it pulls away. (v4.7 showed the stroke-0 red hatching full-frame up close: it read as a pink tablecloth.) null = v4.7.
+const GLYPH_CLOSE_V48 = 'paper';
 const GLYPH_FRAG = /* glsl */`
   vec3 paper = vec3(0.95, 0.91, 0.83);
   if (vWN.y > 0.5) {
@@ -117,6 +121,8 @@ const GLYPH_FRAG = /* glsl */`
     vec3 col = mix(paper, hc * (0.86 + 0.22 * grain), cov);
     // pencil pressure varies along the stroke
     col *= 0.93 + 0.1 * vn(p * 0.02 + vHue * 13.0);
+${GLYPH_CLOSE_V48 === 'paper' ? `    float farK = smoothstep(0.0012, 0.006, fwidth(dot(p, vec2(0.83, 0.56)) / 3.4));
+    col = mix(paper * (0.96 + 0.04 * grain), col, farK);` : ''}
     diffuseColor.rgb = col;
   } else {
     float lay = lineAA(vWP.y / 3.0, 0.06);

@@ -1,3 +1,5 @@
+**v4.8 refresh (2026-10-22, checkpoints/v48_launch.md):** 2D parts of cuts 1 and 2 rebuilt as uniform bands from the master (the native-portrait 2D was stretched, see the correction below); cut 2 pan re-tuned for the twirl walk; thumbnails A dropped, D/E1/E2/F added, B current pick. Cut 3 (round 3): montage + paper 一笔一画 as uniform bands (paper shows all four), reading-order pans on the whistle notes; native portrait is no longer used anywhere for 2D.
+
 # Launch deliverables: three 9:16 cuts, thumbnails, sheet (2026-10-18; refreshed for v4.6 2026-10-19)
 
 **v4.6 refresh (2026-10-19, unit v46_launch, checkpoints/v46_launch.md).** Everything below was re-rendered with the v4.6 code (master = `out/master/full_v4.6_1080p.mp4`). The v4.1 set is in `out/bak_v46/launch_v41/`. Method changes:
@@ -23,7 +25,7 @@ All cuts are 1080x1920, 30 fps, H.264 CRF 21, with AAC 192k audio cut straight f
 
 ## Portrait support in render.js: partial. Code changes would be needed for full support (not made)
 I tested stills and a 540x960 preview of 44-96 and 168-188 at `--res 1080x1920`:
-- **2D cartridge/void scenes reflow well in portrait.** The prompt box, pixel subtitles, REALITY bar and the 出发 type all fit. These parts were rendered natively.
+- ~~**2D cartridge/void scenes reflow well in portrait.**~~ **WRONG (corrected v4.8, 2026-10-22, Jade: "squished and hard to see").** A native --res 1080x1920 render stretches the 320x180 game grid non-uniformly to the portrait frame: sprites tall and thin, pixel font condensed. Every launch cut from v4.1 to v4.6 had this in its 2D parts. Since v4.8 the 2D comes from the 1920x1080 master as a uniformly scaled fit-to-width band over a blurred copy of the same frame (seg/assemble.py band()). Native portrait renders are only uniform for 3D (perspective cameras keep square pixels).
 - **Subtitles in the paper and 3D scenes are sized from frame height, so in portrait they run off both sides** ("sk myself what it is that I").
   The `> you are my friend` prompt and the FIXTURES/FUNCTIONS slab words are cut the same way.
 - **3D cameras keep their vertical FOV.** A portrait render shows the same slice as a centre crop, so the group drops out of frame (only Jade is visible at 84-86).

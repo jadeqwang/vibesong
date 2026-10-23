@@ -1,0 +1,11 @@
+{
+ "model": "black-forest-labs/flux-video-upscale",
+ "tag": "v48_br_t2_up",
+ "notes": "v4.8 bridge card take v48_br_sd25_t2 (Jade's pick): precise 1.5x (480x854 -> 720x1281; the card shows the portrait at 496x880) of take frames 0..64 (slots S0 125.685, lag 0)",
+ "input": {
+  "input_video": "file:media/cutscenes/_work/v48/upscale/seg_br_t2.mp4",
+  "upscale_factor": 1.5,
+  "creativity": 0,
+  "safety_tolerance": 4
+ }
+}

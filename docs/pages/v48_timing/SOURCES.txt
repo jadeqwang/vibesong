@@ -1,0 +1,3 @@
+v48_timing (unit v48_acting round 2): timing variants for Jade's picks 04 = t2 and bridge = t2. Publish with root = this directory.
+v/<card>_t2_shift+K.mp4 = engine/out/review/v48/acting/<card>_t2_shift+K.mp4 re-encoded (crf 26). v/<card>_current.mp4 = v4.7 card (from docs/pages/v48_acting/v/).
+Copy box: "v4.8 timing: 04=..., br=...". Applying +K: cp the _v48_t2_shift+K slot over paper_0048_v48.mp4 / fallback_card_v48.mp4.

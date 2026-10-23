@@ -1,0 +1,17 @@
+{
+ "model": "bytedance/seedance-2.5",
+ "tag": "v48_06_sd25_t1",
+ "notes": "v4.8 card 06 acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+ "input": {
+  "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings gently to the eraser creature, like to a friend who's been having a hard time: she isn't afraid of him, she's sorry he has been lonely. She slowly lowers her pencil and keeps holding it, lowered, in the same hand. He can't meet her eyes at first, then slowly looks back at her. Small, warm and unhurried. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+  "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+  "reference_audios": [
+   "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+  ],
+  "duration": 5,
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false,
+  "use_virtual_avatar": true
+ }
+}

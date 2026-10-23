@@ -7185,8 +7185,2935 @@
     }
    ],
    "collected": 1792466815.6390674
+  },
+  "vibesong/v48_03A_sd25_t1-4fa4811182": {
+   "id": "4fa4811182",
+   "job": "vibesong/v48_03A_sd25_t1-4fa4811182",
+   "tag": "v48_03A_sd25_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 03 acting direction A (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_03A_sd25_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Close-up of the young woman from the first frame, singing straight to the camera as if to a close friend. She's letting you in on a secret she can hardly believe herself: conspiratorial and delighted, she leans in a little as if lowering her voice. Midway she glances quickly to the side, as if checking no one is listening, then back to you, and a disbelieving grin breaks through. Her hands stay relaxed and natural. Slow push-in. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876963,
+   "submitted": 1792617690.8538523,
+   "bytes": 796618,
+   "started": 1792617818.281,
+   "gen_secs": 223.4,
+   "finished": 1792618041.665,
+   "latency_secs": 350.8,
+   "files": [
+    "media/gen/v48_03A_sd25_t1_4fa4811182.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3167522,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 480,
+       "height": 854,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792618060.3619597
+  },
+  "vibesong/v48_03A_sd25_t2-c0c8505282": {
+   "id": "c0c8505282",
+   "job": "vibesong/v48_03A_sd25_t2-c0c8505282",
+   "tag": "v48_03A_sd25_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 03 acting direction A (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_03A_sd25_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Close-up of the young woman from the first frame, singing straight to the camera as if to a close friend. She's letting you in on a secret she can hardly believe herself: conspiratorial and delighted, she leans in a little as if lowering her voice. Midway she glances quickly to the side, as if checking no one is listening, then back to you, and a disbelieving grin breaks through. Her hands stay relaxed and natural. Slow push-in. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876963,
+   "submitted": 1792617691.7909863,
+   "bytes": 796618,
+   "started": 1792617817.969,
+   "gen_secs": 143.7,
+   "finished": 1792617961.622,
+   "latency_secs": 269.8,
+   "files": [
+    "media/gen/v48_03A_sd25_t2_c0c8505282.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2551466,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792618009.9906993
+  },
+  "vibesong/v48_03A_sd25_t3-56a61bc64d": {
+   "id": "56a61bc64d",
+   "job": "vibesong/v48_03A_sd25_t3-56a61bc64d",
+   "tag": "v48_03A_sd25_t3",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 03 acting direction A (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_03A_sd25_t3.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Close-up of the young woman from the first frame, singing straight to the camera as if to a close friend. She's letting you in on a secret she can hardly believe herself: conspiratorial and delighted, she leans in a little as if lowering her voice. Midway she glances quickly to the side, as if checking no one is listening, then back to you, and a disbelieving grin breaks through. Her hands stay relaxed and natural. Slow push-in. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876964,
+   "submitted": 1792617692.786837,
+   "bytes": 796618,
+   "started": 1792617878.106,
+   "gen_secs": 140.1,
+   "finished": 1792618018.183,
+   "latency_secs": 325.4,
+   "files": [
+    "media/gen/v48_03A_sd25_t3_56a61bc64d.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3109467,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 480,
+       "height": 854,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792618077.4048243
+  },
+  "vibesong/v48_03B_sd25_t1-d1aca23fcd": {
+   "id": "d1aca23fcd",
+   "job": "vibesong/v48_03B_sd25_t1-d1aca23fcd",
+   "tag": "v48_03B_sd25_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 03 acting direction B (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_03B_sd25_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Close-up of the young woman from the first frame, singing. She's confiding a secret to a friend just off-camera on the left side of the picture, delighted and conspiratorial, as if she can hardly believe it herself. Near the end she turns to the camera with a disbelieving grin, letting you in on it too. Her hands stay relaxed and natural. Slow push-in. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876964,
+   "submitted": 1792617693.7224903,
+   "bytes": 796540,
+   "started": 1792617878.04,
+   "gen_secs": 139.7,
+   "finished": 1792618017.768,
+   "latency_secs": 324.0,
+   "files": [
+    "media/gen/v48_03B_sd25_t1_d1aca23fcd.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2621610,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792618078.588093
+  },
+  "vibesong/v48_03B_sd25_t2-51a8d7e024": {
+   "id": "51a8d7e024",
+   "job": "vibesong/v48_03B_sd25_t2-51a8d7e024",
+   "tag": "v48_03B_sd25_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 03 acting direction B (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_03B_sd25_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Close-up of the young woman from the first frame, singing. She's confiding a secret to a friend just off-camera on the left side of the picture, delighted and conspiratorial, as if she can hardly believe it herself. Near the end she turns to the camera with a disbelieving grin, letting you in on it too. Her hands stay relaxed and natural. Slow push-in. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876965,
+   "submitted": 1792617694.6540778,
+   "bytes": 796540,
+   "started": 1792617937.99,
+   "gen_secs": 169.3,
+   "finished": 1792618107.305,
+   "latency_secs": 412.7,
+   "files": [
+    "media/gen/v48_03B_sd25_t2_51a8d7e024.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2360741,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792618142.1875138
+  },
+  "vibesong/v48_03B_sd25_t3-392c163796": {
+   "id": "392c163796",
+   "job": "vibesong/v48_03B_sd25_t3-392c163796",
+   "tag": "v48_03B_sd25_t3",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 03 acting direction B (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_03B_sd25_t3.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Close-up of the young woman from the first frame, singing. She's confiding a secret to a friend just off-camera on the left side of the picture, delighted and conspiratorial, as if she can hardly believe it herself. Near the end she turns to the camera with a disbelieving grin, letting you in on it too. Her hands stay relaxed and natural. Slow push-in. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876965,
+   "submitted": 1792617695.652896,
+   "bytes": 796540,
+   "started": 1792617938.286,
+   "gen_secs": 149.4,
+   "finished": 1792618087.658,
+   "latency_secs": 392.0,
+   "files": [
+    "media/gen/v48_03B_sd25_t3_392c163796.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2638131,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792618142.975263
+  },
+  "vibesong/v48_03B_sd25_r2t1-b59c09bd5e": {
+   "id": "b59c09bd5e",
+   "job": "vibesong/v48_03B_sd25_r2t1-b59c09bd5e",
+   "tag": "v48_03B_sd25_r2t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 03 acting direction B (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_03B_sd25_r2t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the drawn chain of everyday things on the right, which stays in place. The camera drifts slowly in toward her. She sings, confiding a secret to a friend just off-camera on the left side of the picture, delighted and conspiratorial, as if she can hardly believe it herself. Near the end she turns to the camera with a disbelieving grin, letting you in on it too. Her hands stay relaxed and natural. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876972,
+   "submitted": 1792618222.8758538,
+   "bytes": 796687,
+   "started": 1792618358.175,
+   "gen_secs": 141.0,
+   "finished": 1792618499.179,
+   "latency_secs": 276.3,
+   "files": [
+    "media/gen/v48_03B_sd25_r2t1_b59c09bd5e.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3227088,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792618546.9808257
+  },
+  "vibesong/v48_03B_sd25_r2t2-57ac9bc829": {
+   "id": "57ac9bc829",
+   "job": "vibesong/v48_03B_sd25_r2t2-57ac9bc829",
+   "tag": "v48_03B_sd25_r2t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 03 acting direction B (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_03B_sd25_r2t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the drawn chain of everyday things on the right, which stays in place. The camera drifts slowly in toward her. She sings, confiding a secret to a friend just off-camera on the left side of the picture, delighted and conspiratorial, as if she can hardly believe it herself. Near the end she turns to the camera with a disbelieving grin, letting you in on it too. Her hands stay relaxed and natural. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876972,
+   "submitted": 1792618223.803849,
+   "bytes": 796687,
+   "started": 1792618357.968,
+   "gen_secs": 122.5,
+   "finished": 1792618480.468,
+   "latency_secs": 256.7,
+   "files": [
+    "media/gen/v48_03B_sd25_r2t2_57ac9bc829.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2830669,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792618483.5023298
+  },
+  "vibesong/v48_03A_sd25_r2t1-67fe4a5936": {
+   "id": "67fe4a5936",
+   "job": "vibesong/v48_03A_sd25_r2t1-67fe4a5936",
+   "tag": "v48_03A_sd25_r2t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 03 acting direction A (subtext-based); S0=19.6 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_03A_sd25_r2t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the drawn chain of everyday things on the right, which stays in place. The camera drifts slowly in toward her. She sings straight to the camera as if to a close friend. She's letting you in on a secret she can hardly believe herself: conspiratorial and delighted, she leans in a little as if lowering her voice. Midway she glances quickly to the side, as if checking no one is listening, then back to you, and a disbelieving grin breaks through. Her hands stay relaxed and natural. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty. Headphones stay round her neck. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c03/ff03_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c03/voc03_19.60_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876973,
+   "submitted": 1792618224.8136039,
+   "bytes": 796771,
+   "started": 1792618418.007,
+   "gen_secs": 139.1,
+   "finished": 1792618557.142,
+   "latency_secs": 332.3,
+   "files": [
+    "media/gen/v48_03A_sd25_r2t1_67fe4a5936.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3113304,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792618609.390142
+  },
+  "vibesong/v48_03_A1_up-deaca6e898": {
+   "id": "deaca6e898",
+   "job": "vibesong/v48_03_A1_up-deaca6e898",
+   "tag": "v48_03_A1_up",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 card 03 take v48_03A_sd25_r2t1 (Jade's pick A1): precise 2.25x (854x480 -> 1922x1080, as v47_03_cur1_up) of take frames 4..99 (from 0.1667 s; slots use S0 19.766667, lag -0.12), covers slot 20.1667-23.7667 at shifts -2..+8",
+   "spec_file": "media/gen/specs/v48_03_A1_up.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg_03_A1.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29876986,
+   "submitted": 1792619064.987864,
+   "bytes": 2867297,
+   "gen_secs": 48.7,
+   "started": 1792619198.303,
+   "finished": 1792619246.957,
+   "latency_secs": 182.0,
+   "files": [
+    "media/gen/v48_03_A1_up_deaca6e898.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 4.042,
+     "bytes": 10073728,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1922,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 97
+      }
+     ]
+    }
+   ],
+   "collected": 1792619251.9488397
+  },
+  "vibesong/v48_04_sd25_t1-356a1d8f89": {
+   "id": "356a1d8f89",
+   "job": "vibesong/v48_04_sd25_t1-356a1d8f89",
+   "tag": "v48_04_sd25_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 04 acting (subtext-based, composition pin); S0=48.0 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_04_sd25_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman in front of the faint blueprint grid and sketched cubes, which stay in place. The camera drifts slowly in toward her. She has just realised that she and her friends could hack the rules of their own world, and she's pretty sure of it. She sings it to the camera like a dare between friends: one eyebrow lifts and a sly half-smile spreads, as if to say '...right?' Small and confident, mostly in the eyes. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Her hands stay empty. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c04/ff04_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c04/voc04_48.00_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876987,
+   "submitted": 1792619126.8432212,
+   "bytes": 862210,
+   "started": 1792619258.036,
+   "gen_secs": 270.1,
+   "finished": 1792619528.111,
+   "latency_secs": 401.3,
+   "files": [
+    "media/gen/v48_04_sd25_t1_356a1d8f89.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2846868,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619554.9462936
+  },
+  "vibesong/v48_04_sd25_t2-5f3fe138f7": {
+   "id": "5f3fe138f7",
+   "job": "vibesong/v48_04_sd25_t2-5f3fe138f7",
+   "tag": "v48_04_sd25_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 04 acting (subtext-based, composition pin); S0=48.0 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_04_sd25_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman in front of the faint blueprint grid and sketched cubes, which stay in place. The camera drifts slowly in toward her. She has just realised that she and her friends could hack the rules of their own world, and she's pretty sure of it. She sings it to the camera like a dare between friends: one eyebrow lifts and a sly half-smile spreads, as if to say '...right?' Small and confident, mostly in the eyes. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Her hands stay empty. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c04/ff04_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c04/voc04_48.00_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876987,
+   "submitted": 1792619128.0045855,
+   "bytes": 862210,
+   "started": 1792619258.268,
+   "gen_secs": 130.7,
+   "finished": 1792619388.93,
+   "latency_secs": 260.9,
+   "files": [
+    "media/gen/v48_04_sd25_t2_5f3fe138f7.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2798172,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619445.750067
+  },
+  "vibesong/v48_04_sd25_t3-35846c7002": {
+   "id": "35846c7002",
+   "job": "vibesong/v48_04_sd25_t3-35846c7002",
+   "tag": "v48_04_sd25_t3",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 04 acting (subtext-based, composition pin); S0=48.0 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_04_sd25_t3.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman in front of the faint blueprint grid and sketched cubes, which stay in place. The camera drifts slowly in toward her. She has just realised that she and her friends could hack the rules of their own world, and she's pretty sure of it. She sings it to the camera like a dare between friends: one eyebrow lifts and a sly half-smile spreads, as if to say '...right?' Small and confident, mostly in the eyes. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Her hands stay empty. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c04/ff04_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c04/voc04_48.00_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876988,
+   "submitted": 1792619128.953188,
+   "bytes": 862210,
+   "started": 1792619317.933,
+   "gen_secs": 149.9,
+   "finished": 1792619467.822,
+   "latency_secs": 338.9,
+   "files": [
+    "media/gen/v48_04_sd25_t3_35846c7002.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2871449,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619500.9860592
+  },
+  "vibesong/v48_05_sd25_t1-4fa9c37070": {
+   "id": "4fa9c37070",
+   "job": "vibesong/v48_05_sd25_t1-4fa9c37070",
+   "tag": "v48_05_sd25_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 05 acting (subtext-based, composition pin); S0=106.85 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_05_sd25_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Ricky keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876988,
+   "submitted": 1792619130.2757046,
+   "bytes": 1622028,
+   "started": 1792619318.203,
+   "gen_secs": 149.3,
+   "finished": 1792619467.541,
+   "latency_secs": 337.3,
+   "files": [
+    "media/gen/v48_05_sd25_t1_4fa9c37070.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2585095,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619501.7265081
+  },
+  "vibesong/v48_05_sd25_t2-0b7c023054": {
+   "id": "0b7c023054",
+   "job": "vibesong/v48_05_sd25_t2-0b7c023054",
+   "tag": "v48_05_sd25_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 05 acting (subtext-based, composition pin); S0=106.85 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_05_sd25_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Ricky keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876989,
+   "submitted": 1792619131.7461927,
+   "bytes": 1622028,
+   "started": 1792619378.455,
+   "gen_secs": 150.5,
+   "finished": 1792619528.975,
+   "latency_secs": 397.2,
+   "files": [
+    "media/gen/v48_05_sd25_t2_0b7c023054.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2538600,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619555.579416
+  },
+  "vibesong/v48_05_sd25_t3-c94f0f6fd9": {
+   "id": "c94f0f6fd9",
+   "job": "vibesong/v48_05_sd25_t3-c94f0f6fd9",
+   "tag": "v48_05_sd25_t3",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 05 acting (subtext-based, composition pin); S0=106.85 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_05_sd25_t3.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Ricky keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876989,
+   "submitted": 1792619133.0761356,
+   "bytes": 1622028,
+   "started": 1792619379.412,
+   "gen_secs": 130.3,
+   "finished": 1792619509.69,
+   "latency_secs": 376.6,
+   "files": [
+    "media/gen/v48_05_sd25_t3_c94f0f6fd9.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2726745,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619556.4501634
+  },
+  "vibesong/v48_br_sd25_t1-b9af6f949a": {
+   "id": "b9af6f949a",
+   "job": "vibesong/v48_br_sd25_t1-b9af6f949a",
+   "tag": "v48_br_sd25_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card br acting (subtext-based, composition pin); S0=125.685 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_br_sd25_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman holding the drawing of a dusk landscape in both hands at the bottom of the picture, the purple dusk sky behind her. The camera drifts slowly in toward her. She sings softly, almost to herself, to the drawing she holds: intimate and a little mischievous. Near the end she looks up at the camera from under her lashes with a knowing smile, as if the two of you share a secret about what this drawing really is. Very small movements. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. She holds the drawing steady in both hands; it stays the same colored-pencil dusk landscape the whole time. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v48/cbr/ffbr_v11up0.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/cbr/vocbr_125.685_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876990,
+   "submitted": 1792619133.8465142,
+   "bytes": 280378,
+   "started": 1792619438.006,
+   "gen_secs": 259.9,
+   "finished": 1792619697.897,
+   "latency_secs": 564.1,
+   "files": [
+    "media/gen/v48_br_sd25_t1_b9af6f949a.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3091104,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 480,
+       "height": 854,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619728.0758493
+  },
+  "vibesong/v48_br_sd25_t2-e84310ac89": {
+   "id": "e84310ac89",
+   "job": "vibesong/v48_br_sd25_t2-e84310ac89",
+   "tag": "v48_br_sd25_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card br acting (subtext-based, composition pin); S0=125.685 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_br_sd25_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman holding the drawing of a dusk landscape in both hands at the bottom of the picture, the purple dusk sky behind her. The camera drifts slowly in toward her. She sings softly, almost to herself, to the drawing she holds: intimate and a little mischievous. Near the end she looks up at the camera from under her lashes with a knowing smile, as if the two of you share a secret about what this drawing really is. Very small movements. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. She holds the drawing steady in both hands; it stays the same colored-pencil dusk landscape the whole time. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v48/cbr/ffbr_v11up0.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/cbr/vocbr_125.685_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876990,
+   "submitted": 1792619134.6006975,
+   "bytes": 280378,
+   "started": 1792619438.007,
+   "gen_secs": 269.8,
+   "finished": 1792619707.818,
+   "latency_secs": 573.2,
+   "files": [
+    "media/gen/v48_br_sd25_t2_e84310ac89.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3034681,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 480,
+       "height": 854,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619728.9054298
+  },
+  "vibesong/v48_br_sd25_t3-ddf3f0d810": {
+   "id": "ddf3f0d810",
+   "job": "vibesong/v48_br_sd25_t3-ddf3f0d810",
+   "tag": "v48_br_sd25_t3",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card br acting (subtext-based, composition pin); S0=125.685 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_br_sd25_t3.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman holding the drawing of a dusk landscape in both hands at the bottom of the picture, the purple dusk sky behind her. The camera drifts slowly in toward her. She sings softly, almost to herself, to the drawing she holds: intimate and a little mischievous. Near the end she looks up at the camera from under her lashes with a knowing smile, as if the two of you share a secret about what this drawing really is. Very small movements. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. She holds the drawing steady in both hands; it stays the same colored-pencil dusk landscape the whole time. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v48/cbr/ffbr_v11up0.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/cbr/vocbr_125.685_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876991,
+   "submitted": 1792619135.3779502,
+   "bytes": 280378,
+   "started": 1792619498.004,
+   "gen_secs": 148.9,
+   "finished": 1792619646.943,
+   "latency_secs": 511.6,
+   "files": [
+    "media/gen/v48_br_sd25_t3_ddf3f0d810.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3152611,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 480,
+       "height": 854,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619660.516244
+  },
+  "vibesong/v48_06_sd25_t1-a53126e972": {
+   "id": "a53126e972",
+   "job": "vibesong/v48_06_sd25_t1-a53126e972",
+   "tag": "v48_06_sd25_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 06 acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_06_sd25_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings gently to the eraser creature, like to a friend who's been having a hard time: she isn't afraid of him, she's sorry he has been lonely. She slowly lowers her pencil and keeps holding it, lowered, in the same hand. He can't meet her eyes at first, then slowly looks back at her. Small, warm and unhurried. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876991,
+   "submitted": 1792619136.4951217,
+   "bytes": 1173366,
+   "started": 1792619498.272,
+   "gen_secs": 169.1,
+   "finished": 1792619667.384,
+   "latency_secs": 530.9,
+   "files": [
+    "media/gen/v48_06_sd25_t1_a53126e972.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2799132,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619725.7177618
+  },
+  "vibesong/v48_06_sd25_t2-ffb17f4192": {
+   "id": "ffb17f4192",
+   "job": "vibesong/v48_06_sd25_t2-ffb17f4192",
+   "tag": "v48_06_sd25_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 06 acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_06_sd25_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings gently to the eraser creature, like to a friend who's been having a hard time: she isn't afraid of him, she's sorry he has been lonely. She slowly lowers her pencil and keeps holding it, lowered, in the same hand. He can't meet her eyes at first, then slowly looks back at her. Small, warm and unhurried. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876992,
+   "submitted": 1792619137.7073977,
+   "bytes": 1173366,
+   "started": 1792619558.214,
+   "gen_secs": 150.5,
+   "finished": 1792619708.743,
+   "latency_secs": 571.0,
+   "files": [
+    "media/gen/v48_06_sd25_t2_ffb17f4192.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2447753,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619726.6011589
+  },
+  "vibesong/v48_06_sd25_t3-599b9229e2": {
+   "id": "599b9229e2",
+   "job": "vibesong/v48_06_sd25_t3-599b9229e2",
+   "tag": "v48_06_sd25_t3",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 06 acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_06_sd25_t3.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings gently to the eraser creature, like to a friend who's been having a hard time: she isn't afraid of him, she's sorry he has been lonely. She slowly lowers her pencil and keeps holding it, lowered, in the same hand. He can't meet her eyes at first, then slowly looks back at her. Small, warm and unhurried. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29876992,
+   "submitted": 1792619138.8901198,
+   "bytes": 1173366,
+   "started": 1792619558.184,
+   "gen_secs": 271.1,
+   "finished": 1792619829.252,
+   "latency_secs": 690.4,
+   "files": [
+    "media/gen/v48_06_sd25_t3_599b9229e2.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2539650,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792619836.8857362
+  },
+  "vibesong/v48_04_t2_up-a04cc16d63": {
+   "id": "a04cc16d63",
+   "job": "vibesong/v48_04_t2_up-a04cc16d63",
+   "tag": "v48_04_t2_up",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 card 04 take v48_04_sd25_t2 (Jade's pick): precise 2.25x (854x480 -> 1922x1080) of take frames 0..64 (slots S0 48.00, lag -0.25); covers slot 48.5667-50.6667 at shifts -2..+8",
+   "spec_file": "media/gen/specs/v48_04_t2_up.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg_04_t2.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29877031,
+   "submitted": 1792621761.1366189,
+   "bytes": 1798053,
+   "started": 1792621898.21,
+   "gen_secs": 67.2,
+   "finished": 1792621965.368,
+   "latency_secs": 204.2,
+   "files": [
+    "media/gen/v48_04_t2_up_a04cc16d63.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 2.708,
+     "bytes": 6318633,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1922,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 65
+      }
+     ]
+    }
+   ],
+   "collected": 1792622012.4640937
+  },
+  "vibesong/v48_br_t2_up-7db2a6b68c": {
+   "id": "7db2a6b68c",
+   "job": "vibesong/v48_br_t2_up-7db2a6b68c",
+   "tag": "v48_br_t2_up",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 bridge card take v48_br_sd25_t2 (Jade's pick): precise 1.5x (480x854 -> 720x1281; the card shows the portrait at 496x880) of take frames 0..64 (slots S0 125.685, lag 0)",
+   "spec_file": "media/gen/specs/v48_br_t2_up.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg_br_t2.mp4",
+    "upscale_factor": 1.5,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29877031,
+   "submitted": 1792621762.7120638,
+   "bytes": 2040400,
+   "started": 1792621898.329,
+   "gen_secs": 54.0,
+   "finished": 1792621952.377,
+   "latency_secs": 189.7,
+   "files": [
+    "media/gen/v48_br_t2_up_7db2a6b68c.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 2.708,
+     "bytes": 4127911,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 720,
+       "height": 1280,
+       "fps": 24.0,
+       "frames": 65
+      }
+     ]
+    }
+   ],
+   "collected": 1792622015.839592
+  },
+  "vibesong/v48_05h_sd25_t1-f6b9d12dba": {
+   "id": "f6b9d12dba",
+   "job": "vibesong/v48_05h_sd25_t1-f6b9d12dba",
+   "tag": "v48_05h_sd25_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 05h acting (subtext-based, composition pin); S0=106.85 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_05h_sd25_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Ricky step forward into the light and rock out, heads bobbing hard on the beat, Ricky swinging his guitar neck up, big grins. Pure stage energy. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29877032,
+   "submitted": 1792621764.167897,
+   "bytes": 1622047,
+   "started": 1792621958.448,
+   "gen_secs": 151.4,
+   "finished": 1792622109.867,
+   "latency_secs": 345.7,
+   "files": [
+    "media/gen/v48_05h_sd25_t1_f6b9d12dba.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3387771,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792622172.8681164
+  },
+  "vibesong/v48_05h_sd25_t2-385019ad7a": {
+   "id": "385019ad7a",
+   "job": "vibesong/v48_05h_sd25_t2-385019ad7a",
+   "tag": "v48_05h_sd25_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 05h acting (subtext-based, composition pin); S0=106.85 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_05h_sd25_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Ricky step forward into the light and rock out, heads bobbing hard on the beat, Ricky swinging his guitar neck up, big grins. Pure stage energy. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29877032,
+   "submitted": 1792621765.3918388,
+   "bytes": 1622047,
+   "started": 1792621958.097,
+   "gen_secs": 150.8,
+   "finished": 1792622108.916,
+   "latency_secs": 343.5,
+   "files": [
+    "media/gen/v48_05h_sd25_t2_385019ad7a.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3314814,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792622173.7102191
+  },
+  "vibesong/v48_05h_sd25_t3-d7e3b8cb42": {
+   "id": "d7e3b8cb42",
+   "job": "vibesong/v48_05h_sd25_t3-d7e3b8cb42",
+   "tag": "v48_05h_sd25_t3",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 05h acting (subtext-based, composition pin); S0=106.85 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_05h_sd25_t3.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Ricky step forward into the light and rock out, heads bobbing hard on the beat, Ricky swinging his guitar neck up, big grins. Pure stage energy. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29877033,
+   "submitted": 1792621766.6694014,
+   "bytes": 1622047,
+   "started": 1792622018.174,
+   "gen_secs": 149.2,
+   "finished": 1792622167.338,
+   "latency_secs": 400.7,
+   "files": [
+    "media/gen/v48_05h_sd25_t3_d7e3b8cb42.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3338966,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792622225.702188
+  },
+  "vibesong/v48_06A_sd25_t1-15034c76a9": {
+   "id": "15034c76a9",
+   "job": "vibesong/v48_06A_sd25_t1-15034c76a9",
+   "tag": "v48_06A_sd25_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 06A acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_06A_sd25_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings to the eraser creature, never to the camera. He is her own inner critic, the voice that kept her projects in a drawer, and she is making peace with him: 'I know you were only trying to protect me. It's okay.' Her pencil stays lowered in the same hand the whole time, never pointed or raised at him. She looks at him with tenderness and a soft, forgiving smile and leans in a little closer. Near the end he closes his eyes, relieved. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29877033,
+   "submitted": 1792621767.8495953,
+   "bytes": 1173494,
+   "started": 1792622018.127,
+   "gen_secs": 271.8,
+   "finished": 1792622289.941,
+   "latency_secs": 522.1,
+   "files": [
+    "media/gen/v48_06A_sd25_t1_15034c76a9.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2532069,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792622344.9501264
+  },
+  "vibesong/v48_06A_sd25_t2-eeef960866": {
+   "id": "eeef960866",
+   "job": "vibesong/v48_06A_sd25_t2-eeef960866",
+   "tag": "v48_06A_sd25_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 06A acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_06A_sd25_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings to the eraser creature, never to the camera. He is her own inner critic, the voice that kept her projects in a drawer, and she is making peace with him: 'I know you were only trying to protect me. It's okay.' Her pencil stays lowered in the same hand the whole time, never pointed or raised at him. She looks at him with tenderness and a soft, forgiving smile and leans in a little closer. Near the end he closes his eyes, relieved. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29877034,
+   "submitted": 1792621768.9109602,
+   "bytes": 1173494,
+   "started": 1792622078.66,
+   "gen_secs": 282.5,
+   "finished": 1792622361.122,
+   "latency_secs": 592.2,
+   "files": [
+    "media/gen/v48_06A_sd25_t2_eeef960866.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2606415,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792622395.3773186
+  },
+  "vibesong/v48_06A_sd25_t3-364a2e6439": {
+   "id": "364a2e6439",
+   "job": "vibesong/v48_06A_sd25_t3-364a2e6439",
+   "tag": "v48_06A_sd25_t3",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 06A acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_06A_sd25_t3.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings to the eraser creature, never to the camera. He is her own inner critic, the voice that kept her projects in a drawer, and she is making peace with him: 'I know you were only trying to protect me. It's okay.' Her pencil stays lowered in the same hand the whole time, never pointed or raised at him. She looks at him with tenderness and a soft, forgiving smile and leans in a little closer. Near the end he closes his eyes, relieved. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29877034,
+   "submitted": 1792621770.0705404,
+   "bytes": 1173494,
+   "started": 1792622078.423,
+   "gen_secs": 270.2,
+   "finished": 1792622348.608,
+   "latency_secs": 578.5,
+   "files": [
+    "media/gen/v48_06A_sd25_t3_364a2e6439.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2353832,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792622411.6048694
+  },
+  "vibesong/v48_06B_sd25_t1-d171dd0d6f": {
+   "id": "d171dd0d6f",
+   "job": "vibesong/v48_06B_sd25_t1-d171dd0d6f",
+   "tag": "v48_06B_sd25_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 06B acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_06B_sd25_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings to the eraser creature, never to the camera. He is her own inner critic, the voice that kept her projects in a drawer, and she is making peace with him: 'I know you were only trying to protect me. It's okay.' Her pencil stays lowered in the same hand the whole time, never pointed or raised at him. Tender and understanding, she rests her free hand gently on his side, like comforting an old friend who's had a hard time; he leans into her touch and his face softens. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29877035,
+   "submitted": 1792621771.1241083,
+   "bytes": 1173529,
+   "started": 1792622138.361,
+   "gen_secs": 140.2,
+   "finished": 1792622278.553,
+   "latency_secs": 507.4,
+   "files": [
+    "media/gen/v48_06B_sd25_t1_d171dd0d6f.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2830287,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792622346.5861845
+  },
+  "vibesong/v48_06B_sd25_t2-b19ceb82e9": {
+   "id": "b19ceb82e9",
+   "job": "vibesong/v48_06B_sd25_t2-b19ceb82e9",
+   "tag": "v48_06B_sd25_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 06B acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_06B_sd25_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings to the eraser creature, never to the camera. He is her own inner critic, the voice that kept her projects in a drawer, and she is making peace with him: 'I know you were only trying to protect me. It's okay.' Her pencil stays lowered in the same hand the whole time, never pointed or raised at him. Tender and understanding, she rests her free hand gently on his side, like comforting an old friend who's had a hard time; he leans into her touch and his face softens. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29877035,
+   "submitted": 1792621772.2507665,
+   "bytes": 1173529,
+   "started": 1792622138.136,
+   "gen_secs": 140.4,
+   "finished": 1792622278.565,
+   "latency_secs": 506.3,
+   "files": [
+    "media/gen/v48_06B_sd25_t2_b19ceb82e9.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2693602,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792622347.4703257
+  },
+  "vibesong/v48_06B_sd25_t3-d69fccd8a5": {
+   "id": "d69fccd8a5",
+   "job": "vibesong/v48_06B_sd25_t3-d69fccd8a5",
+   "tag": "v48_06B_sd25_t3",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 card 06B acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+   "spec_file": "media/gen/specs/v48_06B_sd25_t3.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings to the eraser creature, never to the camera. He is her own inner critic, the voice that kept her projects in a drawer, and she is making peace with him: 'I know you were only trying to protect me. It's okay.' Her pencil stays lowered in the same hand the whole time, never pointed or raised at him. Tender and understanding, she rests her free hand gently on his side, like comforting an old friend who's had a hard time; he leans into her touch and his face softens. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29877036,
+   "submitted": 1792621773.3649426,
+   "bytes": 1173529,
+   "started": 1792622198.191,
+   "gen_secs": 139.5,
+   "finished": 1792622337.715,
+   "latency_secs": 564.4,
+   "files": [
+    "media/gen/v48_06B_sd25_t3_d69fccd8a5.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2882419,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792622348.3255541
+  },
+  "vibesong/v48_05h_t1_up-2ac57719ed": {
+   "id": "2ac57719ed",
+   "job": "vibesong/v48_05h_t1_up-2ac57719ed",
+   "tag": "v48_05h_t1_up",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 card 05 take v48_05h_sd25_t1 (Jade's pick): precise 2.25x of take frames 0..89 (slots S0 106.85, lag 0); covers slot 107.15-110.4167 at shifts -2..+7",
+   "spec_file": "media/gen/specs/v48_05h_t1_up.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg_05h_t1.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29877073,
+   "submitted": 1792624264.4347355,
+   "bytes": 3080697,
+   "started": 1792624418.031,
+   "gen_secs": 38.8,
+   "finished": 1792624456.815,
+   "latency_secs": 192.4,
+   "files": [
+    "media/gen/v48_05h_t1_up_2ac57719ed.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 3.708,
+     "bytes": 10660806,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1922,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 89
+      }
+     ]
+    }
+   ],
+   "collected": 1792624519.367204
+  },
+  "vibesong/v48_06B_t3_up-a402808b11": {
+   "id": "a402808b11",
+   "job": "vibesong/v48_06B_t3_up-a402808b11",
+   "tag": "v48_06B_t3_up",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 card 06 take v48_06B_sd25_t3 (Jade's pick B3): precise 2.25x of take frames 0..89 (slots S0 142.90, lag -0.10 re-measured); covers slot 143.40-146.20 at shifts -6..+6",
+   "spec_file": "media/gen/specs/v48_06B_t3_up.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg_06B_t3.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29877073,
+   "submitted": 1792624266.1740084,
+   "bytes": 2697353,
+   "started": 1792624418.242,
+   "gen_secs": 47.9,
+   "finished": 1792624466.18,
+   "latency_secs": 200.0,
+   "files": [
+    "media/gen/v48_06B_t3_up_a402808b11.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 3.708,
+     "bytes": 8816747,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1922,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 89
+      }
+     ]
+    }
+   ],
+   "collected": 1792624520.784819
+  },
+  "vibesong/v48_04_t2_up24-60bc54dd17": {
+   "id": "60bc54dd17",
+   "job": "vibesong/v48_04_t2_up24-60bc54dd17",
+   "tag": "v48_04_t2_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 r5 re-upscale (fixes the 25 fps segment drift of the r2/r3 upscales): take frames 0..64 (24 fps, frame-exact), slots S0 48.00",
+   "spec_file": "media/gen/specs/v48_04_t2_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg24_04_t2.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "error",
+   "bucket": 29877134,
+   "submitted": 1792627941.899129,
+   "bytes": 1695233,
+   "gen_secs": 10.5,
+   "started": 1792628078.393,
+   "finished": 1792628088.867,
+   "latency_secs": 147.0,
+   "error": "7004: Upstream provider is unavailable",
+   "logged": true
+  },
+  "vibesong/v48_br_t2_up24-b947410370": {
+   "id": "b947410370",
+   "job": "vibesong/v48_br_t2_up24-b947410370",
+   "tag": "v48_br_t2_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 r5 re-upscale (fixes the 25 fps segment drift of the r2/r3 upscales): take frames 0..72 (24 fps, frame-exact), slots S0 125.685",
+   "spec_file": "media/gen/specs/v48_br_t2_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg24_br_t2.mp4",
+    "upscale_factor": 1.5,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "error",
+   "bucket": 29877134,
+   "submitted": 1792627943.4233973,
+   "bytes": 2177544,
+   "started": 1792628078.717,
+   "gen_secs": 10.3,
+   "finished": 1792628088.984,
+   "latency_secs": 145.6,
+   "error": "7004: Upstream provider is unavailable",
+   "logged": true
+  },
+  "vibesong/v48_05h_t1_up24-4c31de2057": {
+   "id": "4c31de2057",
+   "job": "vibesong/v48_05h_t1_up24-4c31de2057",
+   "tag": "v48_05h_t1_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 r5 re-upscale (fixes the 25 fps segment drift of the r2/r3 upscales): take frames 0..89 (24 fps, frame-exact), slots S0 106.85",
+   "spec_file": "media/gen/specs/v48_05h_t1_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg24_05h_t1.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "error",
+   "bucket": 29877135,
+   "submitted": 1792627945.0656476,
+   "bytes": 2964781,
+   "started": 1792628138.536,
+   "gen_secs": 8.4,
+   "finished": 1792628146.961,
+   "latency_secs": 201.9,
+   "error": "7004: Upstream provider is unavailable",
+   "logged": true
+  },
+  "vibesong/v48_06B_t3_up24-d3db17681f": {
+   "id": "d3db17681f",
+   "job": "vibesong/v48_06B_t3_up24-d3db17681f",
+   "tag": "v48_06B_t3_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 r5 re-upscale (fixes the 25 fps segment drift of the r2/r3 upscales): take frames 24..118 (24 fps, frame-exact), slots S0 143.90 (= take clip 1.0)",
+   "spec_file": "media/gen/specs/v48_06B_t3_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg24_06B_t3.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "error",
+   "bucket": 29877135,
+   "submitted": 1792627946.729832,
+   "bytes": 2626005,
+   "started": 1792628138.233,
+   "gen_secs": 8.1,
+   "finished": 1792628146.315,
+   "latency_secs": 199.6,
+   "error": "7004: Upstream provider is unavailable",
+   "logged": true
+  },
+  "vibesong/v48_04_t2_up24-c2db85515e": {
+   "id": "c2db85515e",
+   "job": "vibesong/v48_04_t2_up24-c2db85515e",
+   "tag": "v48_04_t2_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 r5 re-upscale (fixes the 25 fps segment drift of the r2/r3 upscales): take frames 0..64 (24 fps, frame-exact), slots S0 48.00",
+   "spec_file": "media/gen/specs/v48_04_t2_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg24_04_t2.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29877140,
+   "submitted": 1792628299.1622298,
+   "bytes": 1695233,
+   "gen_secs": 44.4,
+   "started": 1792628438.389,
+   "finished": 1792628482.806,
+   "latency_secs": 183.6,
+   "files": [
+    "media/gen/v48_04_t2_up24_c2db85515e.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 2.708,
+     "bytes": 5872866,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1922,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 65
+      }
+     ]
+    }
+   ],
+   "collected": 1792628502.368015
+  },
+  "vibesong/v48_br_t2_up24-b77ad2c9fb": {
+   "id": "b77ad2c9fb",
+   "job": "vibesong/v48_br_t2_up24-b77ad2c9fb",
+   "tag": "v48_br_t2_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 r5 re-upscale (fixes the 25 fps segment drift of the r2/r3 upscales): take frames 0..72 (24 fps, frame-exact), slots S0 125.685",
+   "spec_file": "media/gen/specs/v48_br_t2_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg24_br_t2.mp4",
+    "upscale_factor": 1.5,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29877140,
+   "submitted": 1792628300.6015122,
+   "bytes": 2177544,
+   "gen_secs": 43.2,
+   "started": 1792628438.46,
+   "finished": 1792628481.634,
+   "latency_secs": 181.0,
+   "files": [
+    "media/gen/v48_br_t2_up24_b77ad2c9fb.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 3.042,
+     "bytes": 4733096,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 720,
+       "height": 1280,
+       "fps": 24.0,
+       "frames": 73
+      }
+     ]
+    }
+   ],
+   "collected": 1792628504.187904
+  },
+  "vibesong/v48_05h_t1_up24-a29e6e93de": {
+   "id": "a29e6e93de",
+   "job": "vibesong/v48_05h_t1_up24-a29e6e93de",
+   "tag": "v48_05h_t1_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 r5 re-upscale (fixes the 25 fps segment drift of the r2/r3 upscales): take frames 0..89 (24 fps, frame-exact), slots S0 106.85",
+   "spec_file": "media/gen/specs/v48_05h_t1_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg24_05h_t1.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29877141,
+   "submitted": 1792628302.2356846,
+   "bytes": 2964781,
+   "started": 1792628498.43,
+   "gen_secs": 41.8,
+   "finished": 1792628540.193,
+   "latency_secs": 238.0,
+   "files": [
+    "media/gen/v48_05h_t1_up24_a29e6e93de.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 3.708,
+     "bytes": 10973514,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1922,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 89
+      }
+     ]
+    }
+   ],
+   "collected": 1792628567.2674797
+  },
+  "vibesong/v48_06B_t3_up24-b2586d0c3c": {
+   "id": "b2586d0c3c",
+   "job": "vibesong/v48_06B_t3_up24-b2586d0c3c",
+   "tag": "v48_06B_t3_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v4.8 r5 re-upscale (fixes the 25 fps segment drift of the r2/r3 upscales): take frames 24..118 (24 fps, frame-exact), slots S0 143.90 (= take clip 1.0)",
+   "spec_file": "media/gen/specs/v48_06B_t3_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/upscale/seg24_06B_t3.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29877141,
+   "submitted": 1792628303.9673033,
+   "bytes": 2626005,
+   "started": 1792628498.408,
+   "gen_secs": 50.5,
+   "finished": 1792628548.917,
+   "latency_secs": 244.9,
+   "files": [
+    "media/gen/v48_06B_t3_up24_b2586d0c3c.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 4.042,
+     "bytes": 9442229,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1922,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 97
+      }
+     ]
+    }
+   ],
+   "collected": 1792628568.3744922
+  },
+  "vibesong/v48_patch06_pvr1-f6577caab0": {
+   "id": "f6577caab0",
+   "job": "vibesong/v48_patch06_pvr1-f6577caab0",
+   "tag": "v48_patch06_pvr1",
+   "model": "pruna/p-video-replace",
+   "notes": "v48_patch06 B: replace only the garbled sleeve label with the 1420 MHz patch (comparison; region composited back)",
+   "spec_file": "media/gen/specs/v48_patch06_pvr1.json",
+   "input": {
+    "video": "file:media/cutscenes/_work/v48/patch06/b_src720.mp4",
+    "images": [
+     "file:media/cutscenes/_work/v48/patch06/b_patch_ref.jpg"
+    ],
+    "turbo": false,
+    "disable_safety_checker": false,
+    "resolution": "720p",
+    "save_audio": false,
+    "ignore_audio": true,
+    "target_fps": "original",
+    "instruction_prompt": "Replace only the small round label on the young woman's upper left sleeve (the white disc with garbled black text on the orange band) with the round black-and-white patch from the reference image that reads 1420 MHz, sewn onto the sleeve: it turns, foreshortens and is shaded with the arm, and her hair and hand pass in front of it. Keep everything else exactly the same: her face, lips, hair, hands, the pencil, the gray creature, the colored-pencil drawing style, the motion and timing."
+   },
+   "est_usd": 0.15,
+   "est_basis": "5s x 0.03 (@720p (per second)) [duration auto -> assumed]",
+   "state": "error",
+   "bucket": 29878376,
+   "submitted": 1792702481.1107419,
+   "bytes": 1160369,
+   "gen_secs": 6.0,
+   "started": 1792702598.048,
+   "finished": 1792702604.007,
+   "latency_secs": 122.9,
+   "error": "7003: User Input Error",
+   "logged": true
+  },
+  "vibesong/v48_patch06_aleph1-0ff96dd06e": {
+   "id": "0ff96dd06e",
+   "job": "vibesong/v48_patch06_aleph1-0ff96dd06e",
+   "tag": "v48_patch06_aleph1",
+   "model": "runwayml/aleph-2",
+   "notes": "v48_patch06 B probe: aleph edit of the sleeve label only",
+   "spec_file": "media/gen/specs/v48_patch06_aleph1.json",
+   "input": {
+    "prompt": "Replace only the small round label on the young woman's upper left sleeve (the white disc with garbled black text on the orange band) with a clean round black-and-white patch reading 1420 MHz in bold black letters inside a black ring, sewn onto the sleeve so it turns and foreshortens with the arm, with her hair and hand passing in front of it. Change nothing else: same face, lips, hair, hands, pencil, gray creature, colored-pencil drawing style, motion and timing.",
+    "video_uri": "file:media/cutscenes/_work/v48/patch06/b_src720.mp4",
+    "seed": 4812,
+    "duration": 3.2
+   },
+   "est_usd": 1.0752,
+   "est_basis": "3.2s x 0.336 (Default (per second))",
+   "state": "error",
+   "bucket": 29878376,
+   "submitted": 1792702482.2276258,
+   "bytes": 1070504,
+   "gen_secs": 2.4,
+   "started": 1792702598.42,
+   "finished": 1792702600.831,
+   "latency_secs": 118.6,
+   "error": "2047: Invalid User Credentials",
+   "logged": true
+  },
+  "vibesong/v48_dance_ff1-f86f0bef70": {
+   "id": "f86f0bef70",
+   "job": "vibesong/v48_dance_ff1-f86f0bef70",
+   "tag": "v48_dance_ff1",
+   "model": "google/nano-banana-pro",
+   "notes": "v48_dance first frame (full-body trio, paper style) for a Seedance dance insert",
+   "spec_file": "media/gen/specs/v48_dance_ff1.json",
+   "input": {
+    "prompt": "A hand-drawn colored-pencil illustration on cream paper, exactly the drawing style, line weight, hatching and faces of the two reference images (the same three people). 16:9 landscape frame showing all three FULL BODY from head to shoes with space around them, the young woman in the centre slightly in front, the two guitarists a step behind on either side, all three facing the viewer in a relaxed ready-to-dance stance, smiling. Setting: a sunlit cream-plaster causeway in a quiet unpainted world of white stone ruins and colonnades, a few deep-green cypresses, a bright sea behind, warm golden-hour light and long soft shadows, everything else still pale plaster. Keep each person exactly as in the character lineup reference: the young woman's hair up in a bun with two yellow pencils stuck through it crossing in an X, both eraser caps pointing up (one pink, one blue); her hands empty; orange-rimmed headphones resting around her neck; cropped white racer jacket with one horizontal orange band across the chest and one around each upper arm, one small pale-blue dot on the chest, a round black-and-white 1420 MHz patch on the orange band of her left upper arm; black high-neck crop top, a strip of bare midriff; full-length baggy navy cargo pants with long orange straps, pooling over chunky white sneakers. The curly-haired man wears his beige flat cap, charcoal tee, jeans, brown boots, with a natural acoustic guitar on a strap. The short-haired man wears a blue-and-white vertical-striped shirt with rolled sleeves, jeans, white sneakers, and plays a natural-wood electric guitar. No text, no captions, no border.",
+    "image_input": [
+     "file:assets/sheets/v11/paper_lineup_v11.png",
+     "file:assets/v4_stills/05_paper_0147_v2.png"
+    ],
+    "aspect_ratio": "16:9",
+    "image_size": "2K",
+    "output_format": "png"
+   },
+   "est_usd": 0.1344,
+   "est_basis": "~1120 out tokens x 120/1M (approx)",
+   "state": "done",
+   "bucket": 29878498,
+   "submitted": 1792709777.2178833,
+   "bytes": 13973238,
+   "started": 1792709919.166,
+   "gen_secs": 68.0,
+   "finished": 1792709987.147,
+   "latency_secs": 209.9,
+   "files": [
+    "media/gen/v48_dance_ff1_f86f0bef70.png"
+   ],
+   "probe": [
+    {
+     "bytes": 2054283
+    }
+   ],
+   "collected": 1792710008.2326462
+  },
+  "vibesong/v48_dance_ff2-fcbc704d1c": {
+   "id": "fcbc704d1c",
+   "job": "vibesong/v48_dance_ff2-fcbc704d1c",
+   "tag": "v48_dance_ff2",
+   "model": "google/nano-banana-pro",
+   "notes": "v48_dance first frame (full-body trio, paper style) for a Seedance dance insert",
+   "spec_file": "media/gen/specs/v48_dance_ff2.json",
+   "input": {
+    "prompt": "A hand-drawn colored-pencil illustration on cream paper, exactly the drawing style, line weight, hatching and faces of the two reference images (the same three people). 16:9 landscape frame showing all three FULL BODY from head to shoes with space around them, the young woman in the centre slightly in front, the two guitarists a step behind on either side, all three facing the viewer in a relaxed ready-to-dance stance, smiling. Setting: a grassy hilltop at golden hour above vivid terraced rice fields that shimmer in every colour of the rainbow, a blue river winding below, warm sunset light. Keep each person exactly as in the character lineup reference: the young woman's hair up in a bun with two yellow pencils stuck through it crossing in an X, both eraser caps pointing up (one pink, one blue); her hands empty; orange-rimmed headphones resting around her neck; cropped white racer jacket with one horizontal orange band across the chest and one around each upper arm, one small pale-blue dot on the chest, a round black-and-white 1420 MHz patch on the orange band of her left upper arm; black high-neck crop top, a strip of bare midriff; full-length baggy navy cargo pants with long orange straps, pooling over chunky white sneakers. The curly-haired man wears his beige flat cap, charcoal tee, jeans, brown boots, with a natural acoustic guitar on a strap. The short-haired man wears a blue-and-white vertical-striped shirt with rolled sleeves, jeans, white sneakers, and plays a natural-wood electric guitar. No text, no captions, no border.",
+    "image_input": [
+     "file:assets/sheets/v11/paper_lineup_v11.png",
+     "file:assets/v4_stills/05_paper_0147_v2.png"
+    ],
+    "aspect_ratio": "16:9",
+    "image_size": "2K",
+    "output_format": "png"
+   },
+   "est_usd": 0.1344,
+   "est_basis": "~1120 out tokens x 120/1M (approx)",
+   "state": "error",
+   "bucket": 29878498,
+   "submitted": 1792709782.473682,
+   "bytes": 13973168,
+   "started": 1792709919.099,
+   "gen_secs": 99.5,
+   "finished": 1792710018.58,
+   "latency_secs": 236.1,
+   "error": "{\"success\":false,\"error\":{\"message\":\"internal server error\"}}",
+   "logged": true
+  },
+  "vibesong/v48_dance_ff2-5f2f45cae2": {
+   "id": "5f2f45cae2",
+   "job": "vibesong/v48_dance_ff2-5f2f45cae2",
+   "tag": "v48_dance_ff2",
+   "model": "google/nano-banana-pro",
+   "notes": "v48_dance first frame (full-body trio, paper style) for a Seedance dance insert",
+   "spec_file": "media/gen/specs/v48_dance_ff2.json",
+   "input": {
+    "prompt": "A hand-drawn colored-pencil illustration on cream paper, exactly the drawing style, line weight, hatching and faces of the two reference images (the same three people). 16:9 landscape frame showing all three FULL BODY from head to shoes with space around them, the young woman in the centre slightly in front, the two guitarists a step behind on either side, all three facing the viewer in a relaxed ready-to-dance stance, smiling. Setting: a grassy hilltop at golden hour above vivid terraced rice fields that shimmer in every colour of the rainbow, a blue river winding below, warm sunset light. Keep each person exactly as in the character lineup reference: the young woman's hair up in a bun with two yellow pencils stuck through it crossing in an X, both eraser caps pointing up (one pink, one blue); her hands empty; orange-rimmed headphones resting around her neck; cropped white racer jacket with one horizontal orange band across the chest and one around each upper arm, one small pale-blue dot on the chest, a round black-and-white 1420 MHz patch on the orange band of her left upper arm; black high-neck crop top, a strip of bare midriff; full-length baggy navy cargo pants with long orange straps, pooling over chunky white sneakers. The curly-haired man wears his beige flat cap, charcoal tee, jeans, brown boots, with a natural acoustic guitar on a strap. The short-haired man wears a blue-and-white vertical-striped shirt with rolled sleeves, jeans, white sneakers, and plays a natural-wood electric guitar. No text, no captions, no border.",
+    "image_input": [
+     "file:assets/sheets/v11/paper_lineup_v11.png",
+     "file:assets/v4_stills/05_paper_0147_v2.png"
+    ],
+    "aspect_ratio": "16:9",
+    "image_size": "2K",
+    "output_format": "png"
+   },
+   "est_usd": 0.1344,
+   "est_basis": "~1120 out tokens x 120/1M (approx)",
+   "state": "done",
+   "bucket": 29878503,
+   "submitted": 1792710081.7852685,
+   "bytes": 13973168,
+   "started": 1792710219.158,
+   "gen_secs": 65.8,
+   "finished": 1792710284.966,
+   "latency_secs": 203.2,
+   "files": [
+    "media/gen/v48_dance_ff2_5f2f45cae2.png"
+   ],
+   "probe": [
+    {
+     "bytes": 2257275
+    }
+   ],
+   "collected": 1792710321.2213068
+  },
+  "vibesong/v48_dance_s1a_t1-4312d52e65": {
+   "id": "4312d52e65",
+   "job": "vibesong/v48_dance_s1a_t1-4312d52e65",
+   "tag": "v48_dance_s1a_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s1a; S0=91.5 (clip t = song t - S0 + lag); insert (92.566, 94.233)",
+   "spec_file": "media/gen/specs/v48_dance_s1a_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is jamming and she dances to the beat, sharp and joyful like a pop music video: a bouncy groove step with a shoulder bounce, then on each of the three shouted \"hey\"s she hits a sharp pose and holds it for a beat: a diagonal point up to the sky, a chest pop with both fists pulled in, then a quick full spin that lands in a strong pose with one arm up. She shouts \"hey\" with the voice. The two guitarists bob hard on the beat and grin at each other and at her. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff1.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s1_91.5_full.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29878504,
+   "submitted": 1792710126.5885732,
+   "bytes": 2905085,
+   "started": 1792710278.599,
+   "gen_secs": 152.3,
+   "finished": 1792710430.908,
+   "latency_secs": 304.3,
+   "files": [
+    "media/gen/v48_dance_s1a_t1_4312d52e65.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2273675,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792710469.2395139
+  },
+  "vibesong/v48_dance_s1a_t2-e70991602c": {
+   "id": "e70991602c",
+   "job": "vibesong/v48_dance_s1a_t2-e70991602c",
+   "tag": "v48_dance_s1a_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s1a; S0=91.5 (clip t = song t - S0 + lag); insert (92.566, 94.233)",
+   "spec_file": "media/gen/specs/v48_dance_s1a_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is jamming and she dances to the beat, sharp and joyful like a pop music video: a bouncy groove step with a shoulder bounce, then on each of the three shouted \"hey\"s she hits a sharp pose and holds it for a beat: a diagonal point up to the sky, a chest pop with both fists pulled in, then a quick full spin that lands in a strong pose with one arm up. She shouts \"hey\" with the voice. The two guitarists bob hard on the beat and grin at each other and at her. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff1.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s1_91.5_full.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29878504,
+   "submitted": 1792710128.336173,
+   "bytes": 2905085,
+   "started": 1792710279.32,
+   "gen_secs": 152.9,
+   "finished": 1792710432.265,
+   "latency_secs": 303.9,
+   "files": [
+    "media/gen/v48_dance_s1a_t2_e70991602c.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2389637,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792710470.1230917
+  },
+  "vibesong/v48_dance_s1b_t1-1a3ce86b09": {
+   "id": "1a3ce86b09",
+   "job": "vibesong/v48_dance_s1b_t1-1a3ce86b09",
+   "tag": "v48_dance_s1b_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s1b; S0=91.5 (clip t = song t - S0 + lag); insert (92.566, 94.233)",
+   "spec_file": "media/gen/specs/v48_dance_s1b_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is jamming and she dances like a K-pop performer, every move landing on the beat: a side shuffle with a shoulder bounce, then on the three shouted \"hey\"s three sharp arm lines, punching out left, then right, then straight up, each one snapped and held, her head snapping with them; she finishes with a quick turn and a grin to the viewer. She shouts \"hey\" with the voice. The two guitarists lean in toward her and rock out, nodding on the beat. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff1.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s1_91.5_full.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29878505,
+   "submitted": 1792710130.0091617,
+   "bytes": 2905070,
+   "started": 1792710338.34,
+   "gen_secs": 169.6,
+   "finished": 1792710507.984,
+   "latency_secs": 378.0,
+   "files": [
+    "media/gen/v48_dance_s1b_t1_1a3ce86b09.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2548777,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792710533.3745484
+  },
+  "vibesong/v48_dance_s1b_t2-5ffdbbd064": {
+   "id": "5ffdbbd064",
+   "job": "vibesong/v48_dance_s1b_t2-5ffdbbd064",
+   "tag": "v48_dance_s1b_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s1b; S0=91.5 (clip t = song t - S0 + lag); insert (92.566, 94.233)",
+   "spec_file": "media/gen/specs/v48_dance_s1b_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is jamming and she dances like a K-pop performer, every move landing on the beat: a side shuffle with a shoulder bounce, then on the three shouted \"hey\"s three sharp arm lines, punching out left, then right, then straight up, each one snapped and held, her head snapping with them; she finishes with a quick turn and a grin to the viewer. She shouts \"hey\" with the voice. The two guitarists lean in toward her and rock out, nodding on the beat. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff1.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s1_91.5_full.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29878505,
+   "submitted": 1792710131.6306684,
+   "bytes": 2905070,
+   "started": 1792710338.239,
+   "gen_secs": 129.3,
+   "finished": 1792710467.588,
+   "latency_secs": 336.0,
+   "files": [
+    "media/gen/v48_dance_s1b_t2_5ffdbbd064.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2339426,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792710471.4239125
+  },
+  "vibesong/v48_dance_s2a_t1-f3bd49290a": {
+   "id": "f3bd49290a",
+   "job": "vibesong/v48_dance_s2a_t1-f3bd49290a",
+   "tag": "v48_dance_s2a_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s2a; S0=180.9 (clip t = song t - S0 + lag); insert (181.913, 183.3)",
+   "spec_file": "media/gen/specs/v48_dance_s2a_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is at full power and she dances like a K-pop performer, every move hitting the drum beats: a chest pop and shoulder isolation on every beat, a sharp diagonal arm line with a head snap on the accent, then a fast spin that lands on the downbeat in a strong final pose, one arm straight up, the other hand on her hip, chin up, smiling. The two guitarists headbang and swing their guitar necks up together. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff2.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s2_180.9_inst.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "running",
+   "bucket": 29878507,
+   "submitted": 1792710330.781829,
+   "bytes": 3173544,
+   "started": 1792710458.397
+  },
+  "vibesong/v48_dance_s2a_t2-89596a0418": {
+   "id": "89596a0418",
+   "job": "vibesong/v48_dance_s2a_t2-89596a0418",
+   "tag": "v48_dance_s2a_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s2a; S0=180.9 (clip t = song t - S0 + lag); insert (181.913, 183.3)",
+   "spec_file": "media/gen/specs/v48_dance_s2a_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is at full power and she dances like a K-pop performer, every move hitting the drum beats: a chest pop and shoulder isolation on every beat, a sharp diagonal arm line with a head snap on the accent, then a fast spin that lands on the downbeat in a strong final pose, one arm straight up, the other hand on her hip, chin up, smiling. The two guitarists headbang and swing their guitar necks up together. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff2.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s2_180.9_inst.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "running",
+   "bucket": 29878507,
+   "submitted": 1792710332.8630953,
+   "bytes": 3173544,
+   "started": 1792710458.228
+  },
+  "vibesong/v48_dance_s2b_t1-02364a3853": {
+   "id": "02364a3853",
+   "job": "vibesong/v48_dance_s2b_t1-02364a3853",
+   "tag": "v48_dance_s2b_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s2b; S0=180.9 (clip t = song t - S0 + lag); insert (181.913, 183.3)",
+   "spec_file": "media/gen/specs/v48_dance_s2b_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is at full power and she dances like a pop music video, sharp and joyful: a bouncy two-step with arm waves on the beat, a quick body roll, then she spins and lands on the downbeat in a strong pose, both arms flung up in a V, beaming. The two guitarists turn toward her and rock out, stamping on the beat. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff2.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s2_180.9_inst.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "running",
+   "bucket": 29878508,
+   "submitted": 1792710334.6751943,
+   "bytes": 3173446,
+   "started": 1792710518.514
+  },
+  "vibesong/v48_dance_s2b_t2-6d932b9d41": {
+   "id": "6d932b9d41",
+   "job": "vibesong/v48_dance_s2b_t2-6d932b9d41",
+   "tag": "v48_dance_s2b_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s2b; S0=180.9 (clip t = song t - S0 + lag); insert (181.913, 183.3)",
+   "spec_file": "media/gen/specs/v48_dance_s2b_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is at full power and she dances like a pop music video, sharp and joyful: a bouncy two-step with arm waves on the beat, a quick body roll, then she spins and lands on the downbeat in a strong pose, both arms flung up in a V, beaming. The two guitarists turn toward her and rock out, stamping on the beat. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff2.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s2_180.9_inst.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "running",
+   "bucket": 29878508,
+   "submitted": 1792710336.5279205,
+   "bytes": 3173446,
+   "started": 1792710518.489
+  },
+  "vibesong/v48_dance_s1a_t1_up24-6ec4f00abc": {
+   "id": "6ec4f00abc",
+   "job": "vibesong/v48_dance_s1a_t1_up24-6ec4f00abc",
+   "tag": "v48_dance_s1a_t1_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v48_dance S1 pick s1a_t1: take frames 72..117 (24 fps, frame-exact); slot a1spin = seg frames 3..44 at 92.566",
+   "spec_file": "media/gen/specs/v48_dance_s1a_t1_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/dance/seg24_s1a_t1.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29878534,
+   "submitted": 1792711933.7115357,
+   "bytes": 1090465,
+   "gen_secs": 43.5,
+   "started": 1792712097.445,
+   "finished": 1792712140.984,
+   "latency_secs": 207.3,
+   "files": [
+    "media/gen/v48_dance_s1a_t1_up24_6ec4f00abc.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 1.875,
+     "bytes": 3105205,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1922,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 45
+      }
+     ]
+    }
+   ],
+   "collected": 1792712142.94811
+  },
+  "vibesong/v48_dance_s2a_t1-e7b345a724": {
+   "id": "e7b345a724",
+   "job": "vibesong/v48_dance_s2a_t1-e7b345a724",
+   "tag": "v48_dance_s2a_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s2a; S0=180.9 (clip t = song t - S0 + lag); insert (181.913, 183.3)",
+   "spec_file": "media/gen/specs/v48_dance_s2a_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is at full power and she dances like a K-pop performer, every move hitting the drum beats: a chest pop and shoulder isolation on every beat, a sharp diagonal arm line with a head snap on the accent, then a fast spin that lands on the downbeat in a strong final pose, one arm straight up, the other hand on her hip, chin up, smiling. The two guitarists headbang and swing their guitar necks up together. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff2.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s2_180.9_inst.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29878698,
+   "submitted": 1792721775.3558905,
+   "bytes": 3173544,
+   "started": 1792721938.635,
+   "gen_secs": 152.1,
+   "finished": 1792722090.717,
+   "latency_secs": 315.4,
+   "files": [
+    "media/gen/v48_dance_s2a_t1_e7b345a724.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2738891,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792722115.2774653
+  },
+  "vibesong/v48_dance_s2a_t2-b0e1f83460": {
+   "id": "b0e1f83460",
+   "job": "vibesong/v48_dance_s2a_t2-b0e1f83460",
+   "tag": "v48_dance_s2a_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s2a; S0=180.9 (clip t = song t - S0 + lag); insert (181.913, 183.3)",
+   "spec_file": "media/gen/specs/v48_dance_s2a_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is at full power and she dances like a K-pop performer, every move hitting the drum beats: a chest pop and shoulder isolation on every beat, a sharp diagonal arm line with a head snap on the accent, then a fast spin that lands on the downbeat in a strong final pose, one arm straight up, the other hand on her hip, chin up, smiling. The two guitarists headbang and swing their guitar necks up together. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff2.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s2_180.9_inst.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29878698,
+   "submitted": 1792721777.4611452,
+   "bytes": 3173544,
+   "started": 1792721938.728,
+   "gen_secs": 271.8,
+   "finished": 1792722210.562,
+   "latency_secs": 433.1,
+   "files": [
+    "media/gen/v48_dance_s2a_t2_b0e1f83460.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2512122,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792722243.7599542
+  },
+  "vibesong/v48_dance_s2b_t1-7feb2fbdff": {
+   "id": "7feb2fbdff",
+   "job": "vibesong/v48_dance_s2b_t1-7feb2fbdff",
+   "tag": "v48_dance_s2b_t1",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s2b; S0=180.9 (clip t = song t - S0 + lag); insert (181.913, 183.3)",
+   "spec_file": "media/gen/specs/v48_dance_s2b_t1.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is at full power and she dances like a pop music video, sharp and joyful: a bouncy two-step with arm waves on the beat, a quick body roll, then she spins and lands on the downbeat in a strong pose, both arms flung up in a V, beaming. The two guitarists turn toward her and rock out, stamping on the beat. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff2.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s2_180.9_inst.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29878699,
+   "submitted": 1792721779.3882284,
+   "bytes": 3173446,
+   "started": 1792721998.884,
+   "gen_secs": 139.7,
+   "finished": 1792722138.584,
+   "latency_secs": 359.2,
+   "files": [
+    "media/gen/v48_dance_s2b_t1_7feb2fbdff.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2924196,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792722180.9337022
+  },
+  "vibesong/v48_dance_s2b_t2-3e10c1cbdd": {
+   "id": "3e10c1cbdd",
+   "job": "vibesong/v48_dance_s2b_t2-3e10c1cbdd",
+   "tag": "v48_dance_s2b_t2",
+   "model": "bytedance/seedance-2.5",
+   "notes": "v4.8 dance insert s2b; S0=180.9 (clip t = song t - S0 + lag); insert (181.913, 183.3)",
+   "spec_file": "media/gen/specs/v48_dance_s2b_t2.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": false,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": true,
+    "generate_audio": false,
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is at full power and she dances like a pop music video, sharp and joyful: a bouncy two-step with arm waves on the beat, a quick body roll, then she spins and lands on the downbeat in a strong pose, both arms flung up in a V, beaming. The two guitarists turn toward her and rock out, stamping on the beat. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+    "image": "file:media/cutscenes/_work/v48/dance/ff2.png",
+    "reference_audios": [
+     "file:media/cutscenes/_work/v48/dance/aud_s2_180.9_inst.mp3"
+    ]
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29878699,
+   "submitted": 1792721781.2629156,
+   "bytes": 3173446,
+   "started": 1792721999.792,
+   "gen_secs": 151.0,
+   "finished": 1792722150.824,
+   "latency_secs": 369.6,
+   "files": [
+    "media/gen/v48_dance_s2b_t2_3e10c1cbdd.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 2803084,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1792722181.806839
+  },
+  "vibesong/v48_dance_s2a_t1_up24-d5c6df0741": {
+   "id": "d5c6df0741",
+   "job": "vibesong/v48_dance_s2a_t1_up24-d5c6df0741",
+   "tag": "v48_dance_s2a_t1_up24",
+   "model": "black-forest-labs/flux-video-upscale",
+   "notes": "v48_dance S2 pick s2a_t1: take frames 69..108 (24 fps, frame-exact); slot = seg frames 3..36 at 181.913",
+   "spec_file": "media/gen/specs/v48_dance_s2a_t1_up24.json",
+   "input": {
+    "input_video": "file:media/cutscenes/_work/v48/dance/seg24_s2a_t1.mp4",
+    "upscale_factor": 2.25,
+    "creativity": 0,
+    "safety_tolerance": 4
+   },
+   "est_usd": null,
+   "est_basis": "unrecognised pricing keys ['Precise (per megapixel-second)', 'Creative (per megapixel-second)']",
+   "state": "done",
+   "bucket": 29878707,
+   "submitted": 1792722322.2296126,
+   "bytes": 1324757,
+   "gen_secs": 55.2,
+   "started": 1792722480.757,
+   "finished": 1792722535.97,
+   "latency_secs": 213.7,
+   "files": [
+    "media/gen/v48_dance_s2a_t1_up24_d5c6df0741.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 1.708,
+     "bytes": 3769136,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1922,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 41
+      }
+     ]
+    }
+   ],
+   "collected": 1792722538.1264634
   }
  },
- "total_est_usd": 120.5546,
- "total_est_usd_done": 82.4204
+ "total_est_usd": 143.771,
+ "total_est_usd_done": 102.2212
 }

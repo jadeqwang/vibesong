@@ -1,0 +1,185 @@
+<title>Acting Pass</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* One section per singing card: subtext, a stage of preloaded takes (switching keeps the playhead), notes per take, a pick row. One answer box at the end. */
+:root {
+  --paper: #f6f4ef; --card: #fffdf9; --graphite: #2b2d31; --muted: #6a6c72; --rule: #dcd8cf;
+  --ink: #2f5bd3; --ink-bg: #e4ebfb; --ok: #2f7d4f; --ok-bg: #e3f1e8;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1b1c1f; --card: #232428; --graphite: #e8e6e1; --muted: #a2a3a8; --rule: #3a3b40;
+  --ink: #8fb0ff; --ink-bg: #22304f; --ok: #7fd3a0; --ok-bg: #1f3529; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #1b1c1f; --card: #232428; --graphite: #e8e6e1; --muted: #a2a3a8; --rule: #3a3b40;
+  --ink: #8fb0ff; --ink-bg: #22304f; --ok: #7fd3a0; --ok-bg: #1f3529; color-scheme: dark }
+body { background: var(--paper); color: var(--graphite); font: 15px/1.55 var(--body); margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; display: grid; gap: 40px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4.5vw, 38px); line-height: 1.1; }
+h1 .stroke { display: block; width: 100px; height: 5px; margin-top: 12px; border-radius: 3px; background: linear-gradient(90deg,#e8473c,#f2a33a,#f4d64a,#4cc28a,#3d8fe0,#8b5cd6); }
+h2 { font-size: 22px; }
+h2 .ts { font: 500 14px var(--mono); color: var(--muted); margin-right: 8px; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+section.cardsec { border-top: 1px solid var(--rule); padding-top: 28px; }
+blockquote { margin: 0; padding: 10px 16px; border-left: 3px solid var(--ink); background: var(--card); border-radius: 0 6px 6px 0; max-width: 68ch; }
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.stage video.on { visibility: visible; }
+.hud { position: absolute; left: 10px; top: 10px; font: 500 13px var(--mono); background: rgba(0,0,0,.65); color: #fff; padding: 3px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.vbtn { font: 500 14px var(--mono); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: var(--graphite); cursor: pointer; min-width: 64px; }
+.vbtn[aria-pressed="true"] { background: var(--ink-bg); border-color: var(--ink); color: var(--ink); }
+.tbtn { font: 600 14px var(--body); padding: 8px 16px; border-radius: 6px; border: 0; background: var(--graphite); color: var(--paper); cursor: pointer; }
+.tbtn.ghost { background: transparent; color: var(--graphite); border: 1px solid var(--rule); }
+.tbtn[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.keys { font-size: 13px; color: var(--muted); }
+kbd { font: 12px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--card); }
+.takes { display: grid; gap: 8px; }
+.take { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); cursor: pointer; }
+.take.cur { border-color: var(--ink); }
+.take b { font-family: var(--mono); font-weight: 500; }
+@media (max-width: 560px) { .take { grid-template-columns: 1fr; gap: 4px; } }
+.picklab { font: 600 14px var(--body); margin-right: 4px; }
+textarea { width: 100%; box-sizing: border-box; min-height: 48px; resize: vertical; font: 14px/1.4 var(--body); color: var(--graphite); background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 8px; }
+#out { font-family: var(--mono); font-size: 13px; min-height: 64px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <h1>Acting pass: the other singing cards<span class="stroke" aria-hidden="true"></span></h1>
+    <p>Same method as your card 03 pick (A1): each card is re-acted from your subtext, with one situation, one change and hands left unscripted, never gestures tied to words. Each clip plays with the song. Switch takes while it plays: the playhead stays put. Timing is set to +0 from the lip measurement. Your ear decides the final offset.</p>
+    <p class="keys">Click a stage first, then <kbd>1</kbd>–<kbd>4</kbd> switch takes in that card · <kbd>Space</kbd> play / pause · <kbd>L</kbd> loop on / off. Sound starts after your first click.</p>
+  </header>
+  <div id="cards" style="display:grid;gap:40px"></div>
+  <section class="cardsec">
+    <h2>Your picks</h2>
+    <label for="note" class="muted">Note (optional): timing, likeness, what to push next</label>
+    <textarea id="note" placeholder="Anything else about these cards"></textarea>
+    <div class="row"><button class="tbtn" id="copy" type="button">Copy answers</button></div>
+    <textarea id="out" readonly aria-label="Answers to paste into chat"></textarea>
+  </section>
+</div>
+
+<script>
+const CARDS = [
+  { id: "04", ts: "0:48", title: "Card 04: “I just ask myself”", t0: 45, loop: [48.4, 50.8],
+    subtext: "“I mean, given the context of the video so far, if we were living in a simulation, I'm pretty confident we and our fleet of robot friends could vibecode ourselves what we need to test the limits of our reality, right?”",
+    dir: "Direction: a sly, confident dare to you: she's pretty sure she and her friends could hack the rules of their world. One eyebrow, a half-smile: “…right?” Small, mostly in the eyes.",
+    takes: [
+      { k: "current", f: "current", d: "v4.7: knuckles under her chin, reading a floating code screen, the hand drops on “-self”." },
+      { k: "t3", f: "t3", d: "Sings, then settles into a closed-mouth sly half-smile straight to you. The closest to the dare. Lip timing at +0 is a guess (a smiling mouth gives the measurement little to work with)." },
+      { k: "t1", f: "t1", d: "Same sly smile to camera, with a stronger push-in toward her face; her face rounds a little at the end." },
+      { k: "t2", f: "t2", d: "More excited than sly: open-mouthed delight with a blue screen glow on her face, though there's no screen in this frame. Best-measured lip sync (−0.25 s)." }
+    ] },
+  { id: "05", ts: "1:47", title: "Card 05: “世界 是我的舞台”, the world is our stage", t0: 105.6, loop: [107.0, 109.8],
+    subtext: "“the surprising effect of success after the first couple videos went viral, and being featured by the XPrize (Rare Earth), and the Blanton Art Museum (Orbital Sunrise), the joy of recognition of good art coming so easily, joy and also surprise?”",
+    dir: "Direction: the spotlights come up and they realise the crowd is cheering for them. Surprised joy, a look between them, then out to the crowd. (The card is on screen for about 2.4 s, then the 3D band shot.) All new takes have a garbled sleeve patch; the pick gets the same patch fix as v4.7.",
+    takes: [
+      { k: "current", f: "current", d: "v4.7: Jade reaches out over the crowd while Charlie and Ricky step in toward her, grinning (sleeve patch fixed)." },
+      { k: "t3", f: "t3", d: "Charlie and Ricky react: Charlie turns to Ricky and Ricky laughs. Jade breaks into a laugh with her eyes closed. The most “is this really happening?”." },
+      { k: "t1", f: "t1", d: "Jade lights up with a big open grin and the guys keep playing; less exchange between them." },
+      { k: "t2", f: "t2", d: "Jade takes the mic in both hands and grins after an eyes-closed start; the guys are mostly still." }
+    ] },
+  { id: "br", ts: "2:05", title: "Bridge card: “一笔一画 都是我的回答”", t0: 124, loop: [125.6, 128.4],
+    subtext: "“yes, intimacy but also like I'm letting the audience in on a mischievous secret”",
+    dir: "Direction: sung softly, almost to herself, to the drawing she holds; then she looks up at you from under her lashes with a knowing smile. It pays off card 03's secret, right after “it's a painting, and it's also code”.",
+    takes: [
+      { k: "current", f: "current", d: "v4.7 card (the v4 take with the v11 brows, +3 timing)." },
+      { k: "t3", f: "t3", d: "Looks down at the drawing as she sings, then up to you with a soft, knowing smile. The one that lands the secret." },
+      { k: "t1", f: "t1", d: "Eyes closed the whole time, swaying with the line: the most intimate, but the look up to you never comes." },
+      { k: "t2", f: "t2", d: "Eyes on you throughout, very still; calm rather than mischievous." }
+    ] },
+  { id: "06", ts: "2:23", title: "Card 06: befriending the Eraser", t0: 141.5, loop: [143.2, 146.4],
+    subtext: "Your note: “I like your commentary here.” Direction: talk to him like a friend who's been having a hard time: you're not in trouble, I'm sorry you were lonely.",
+    dir: "The one shift belongs to the Eraser: he can't hold her gaze, then looks back at her. Her pencil stays lowered in her hand. (The Eraser's realistic eye bags are still in this still; fixing them is a separate item. The new takes have a garbled sleeve patch; the pick gets the tracked patch fix, as in v4.7.)",
+    takes: [
+      { k: "current", f: "current", d: "v4.7: pencil lowered, hand and pencil on her chest on “ask myself”, eyes close, a smile." },
+      { k: "t3", f: "t3", d: "She lowers the pencil early and sings to him warmly; midway he slowly turns his eyes to her. That's the beat. In the second half her pencil hand sits below the frame edge." },
+      { k: "t1", f: "t1", d: "The pencil stays up longer, then lowers; he shuts his eyes, then side-eyes her, and she ends on a wink." },
+      { k: "t2", f: "t2", d: "She keeps the pencil raised toward him the whole time, which ignores the direction; he does look back at her." }
+    ] }
+];
+const KEY = "v48-acting-picks"; let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} out(); };
+const P = [];   // per card players
+let active = 0;
+const root = document.getElementById("cards");
+CARDS.forEach((C, ci) => {
+  const sec = document.createElement("section"); sec.className = "cardsec";
+  sec.innerHTML = `<h2><span class="ts">${C.ts}</span>${C.title}</h2><blockquote>${C.subtext} <span class="muted">(your subtext)</span></blockquote>
+    <p class="muted">${C.dir}</p><div class="stage"><span class="hud"></span></div><div class="row vars" role="group" aria-label="Take"></div>
+    <div class="row"><button class="tbtn play" type="button">Play</button><button class="tbtn ghost loop" type="button" aria-pressed="true">Loop the line (${C.loop[0]}–${C.loop[1]})</button>
+    <button class="tbtn ghost restart" type="button">Back to start</button></div><div class="takes"></div>
+    <div class="row pick" role="group" aria-label="Your pick"><span class="picklab">Pick:</span></div>`;
+  root.appendChild(sec);
+  const stage = sec.querySelector(".stage"), hud = sec.querySelector(".hud");
+  const L = [C.loop[0] - C.t0, C.loop[1] - C.t0];
+  const p = { C, cur: 0, playing: false, looping: true, L, hud };
+  p.vids = C.takes.map(v => { const el = document.createElement("video"); el.src = `v/${C.id}_${v.f}.mp4`; el.preload = "auto"; el.playsInline = true; el.muted = true; stage.insertBefore(el, hud); return el; });
+  p.vids[0].classList.add("on");
+  p.vbtns = C.takes.map((v, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "vbtn"; b.textContent = v.k; b.onclick = () => { active = ci; show(p, i); }; sec.querySelector(".vars").appendChild(b); return b; });
+  p.cards = C.takes.map((v, i) => { const d = document.createElement("div"); d.className = "take"; d.innerHTML = `<b>${v.k}</b><span>${v.d}</span>`; d.onclick = () => { active = ci; show(p, i); }; sec.querySelector(".takes").appendChild(d); return d; });
+  p.playBtn = sec.querySelector(".play"); p.loopBtn = sec.querySelector(".loop");
+  p.playBtn.onclick = () => { active = ci; setPlaying(p, !p.playing); };
+  p.loopBtn.onclick = () => { p.looping = !p.looping; label(p); };
+  sec.querySelector(".restart").onclick = () => { p.vids[p.cur].currentTime = p.looping ? L[0] : 0; };
+  stage.onclick = () => { active = ci; setPlaying(p, !p.playing); };
+  p.vids.forEach(v => v.addEventListener("ended", () => { if (v === p.vids[p.cur]) { p.playing = false; label(p); } }));
+  const pickRow = sec.querySelector(".pick");
+  p.pbtns = [...C.takes.map(v => v.k), "None: try again"].map(lab => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "vbtn"; b.textContent = lab;
+    b.onclick = () => { st[C.id] = st[C.id] === lab ? "" : lab; p.pbtns.forEach(x => x.setAttribute("aria-pressed", x.textContent === st[C.id])); save(); };
+    b.setAttribute("aria-pressed", st[C.id] === lab); pickRow.appendChild(b); return b;
+  });
+  P.push(p); sync(p); label(p);
+});
+function show(p, i) {
+  if (i === p.cur) return;
+  const a = p.vids[p.cur], b = p.vids[i];
+  b.currentTime = a.currentTime;
+  if (p.playing) { b.muted = false; b.play().catch(() => {}); a.pause(); }
+  a.muted = true; a.classList.remove("on"); b.classList.add("on");
+  p.cur = i; sync(p);
+}
+function sync(p) { p.vbtns.forEach((b, i) => b.setAttribute("aria-pressed", i === p.cur)); p.cards.forEach((c, i) => c.classList.toggle("cur", i === p.cur)); }
+function label(p) { p.playBtn.textContent = p.playing ? "Pause" : "Play"; p.loopBtn.setAttribute("aria-pressed", p.looping); }
+function setPlaying(p, on) {
+  if (on) P.forEach(q => { if (q !== p && q.playing) setPlaying(q, false); });
+  p.playing = on; const v = p.vids[p.cur];
+  if (on) { if (p.looping && (v.currentTime < p.L[0] || v.currentTime > p.L[1])) v.currentTime = p.L[0]; v.muted = false; v.play().catch(() => { p.playing = false; label(p); }); }
+  else v.pause();
+  label(p);
+}
+(function tick() {
+  P.forEach(p => { const v = p.vids[p.cur];
+    if (p.playing && p.looping && v.currentTime >= p.L[1]) v.currentTime = p.L[0];
+    p.hud.textContent = `${p.C.takes[p.cur].k} · ${(p.C.t0 + v.currentTime).toFixed(2)} s`; });
+  requestAnimationFrame(tick);
+})();
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  const p = P[active]; const n = "1234".indexOf(e.key);
+  if (n >= 0 && n < p.vids.length) { show(p, n); e.preventDefault(); }
+  else if (e.key === " ") { setPlaying(p, !p.playing); e.preventDefault(); }
+  else if (e.key === "l" || e.key === "L") { p.looping = !p.looping; label(p); }
+});
+const note = document.getElementById("note"), outEl = document.getElementById("out");
+note.value = st.note || ""; note.oninput = () => { st.note = note.value; save(); };
+function out() { outEl.value = "v4.8 acting picks: " + CARDS.map(C => `${C.id}=${st[C.id] || "unmarked"}`).join(", ") + (st.note && st.note.trim() ? " — " + st.note.trim() : ""); }
+document.getElementById("copy").onclick = async (e) => {
+  const b = e.currentTarget; out();
+  try { await navigator.clipboard.writeText(outEl.value); b.textContent = "Copied"; }
+  catch (err) { outEl.focus(); outEl.select(); b.textContent = "Selected, press Ctrl+C"; }
+  setTimeout(() => { b.textContent = "Copy answers"; }, 1800);
+};
+out();
+</script>

@@ -1,0 +1,164 @@
+<title>Card 06 Patch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* One section per singing card: subtext, a stage of preloaded takes (switching keeps the playhead), notes per take, a pick row. One answer box at the end. */
+:root {
+  --paper: #f6f4ef; --card: #fffdf9; --graphite: #2b2d31; --muted: #6a6c72; --rule: #dcd8cf;
+  --ink: #2f5bd3; --ink-bg: #e4ebfb; --ok: #2f7d4f; --ok-bg: #e3f1e8;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1b1c1f; --card: #232428; --graphite: #e8e6e1; --muted: #a2a3a8; --rule: #3a3b40;
+  --ink: #8fb0ff; --ink-bg: #22304f; --ok: #7fd3a0; --ok-bg: #1f3529; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #1b1c1f; --card: #232428; --graphite: #e8e6e1; --muted: #a2a3a8; --rule: #3a3b40;
+  --ink: #8fb0ff; --ink-bg: #22304f; --ok: #7fd3a0; --ok-bg: #1f3529; color-scheme: dark }
+body { background: var(--paper); color: var(--graphite); font: 15px/1.55 var(--body); margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; display: grid; gap: 40px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4.5vw, 38px); line-height: 1.1; }
+h1 .stroke { display: block; width: 100px; height: 5px; margin-top: 12px; border-radius: 3px; background: linear-gradient(90deg,#e8473c,#f2a33a,#f4d64a,#4cc28a,#3d8fe0,#8b5cd6); }
+h2 { font-size: 22px; }
+h2 .ts { font: 500 14px var(--mono); color: var(--muted); margin-right: 8px; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+section.cardsec { border-top: 1px solid var(--rule); padding-top: 28px; }
+blockquote { margin: 0; padding: 10px 16px; border-left: 3px solid var(--ink); background: var(--card); border-radius: 0 6px 6px 0; max-width: 68ch; }
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.stage video.on { visibility: visible; }
+.hud { position: absolute; left: 10px; top: 10px; font: 500 13px var(--mono); background: rgba(0,0,0,.65); color: #fff; padding: 3px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.vbtn { font: 500 14px var(--mono); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: var(--graphite); cursor: pointer; min-width: 64px; }
+.vbtn[aria-pressed="true"] { background: var(--ink-bg); border-color: var(--ink); color: var(--ink); }
+.tbtn { font: 600 14px var(--body); padding: 8px 16px; border-radius: 6px; border: 0; background: var(--graphite); color: var(--paper); cursor: pointer; }
+.tbtn.ghost { background: transparent; color: var(--graphite); border: 1px solid var(--rule); }
+.tbtn[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.keys { font-size: 13px; color: var(--muted); }
+kbd { font: 12px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--card); }
+.takes { display: grid; gap: 8px; }
+.take { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); cursor: pointer; }
+.take.cur { border-color: var(--ink); }
+.take b { font-family: var(--mono); font-weight: 500; }
+@media (max-width: 560px) { .take { grid-template-columns: 1fr; gap: 4px; } }
+.picklab { font: 600 14px var(--body); margin-right: 4px; }
+textarea { width: 100%; box-sizing: border-box; min-height: 48px; resize: vertical; font: 14px/1.4 var(--body); color: var(--graphite); background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 8px; }
+#out { font-family: var(--mono); font-size: 13px; min-height: 64px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <h1>Card 06: the sleeve patch, round 5<span class="stroke" aria-hidden="true"></span></h1>
+    <p><b>What's live now (round 5):</b> the take's own drawn label, with only its text rewritten. New in this round, after your note about the white cutting into the orange stripe: we now only paint where the drawing is already the label's white, and stay at least 5 pixels (at 1080) away from the orange band and from the label's black border, so the original border shows all the way round. The text is a little smaller so it still fits.</p>
+    <figure style="margin:0;display:grid;gap:6px"><img src="v/strip5.jpg" alt="Twelve frames of the label: round 4 above, round 5 below" style="width:100%;height:auto;border-radius:6px">
+    <figcaption class="muted" style="font-size:13px">Top row: round 4 (before). Bottom row: round 5 (live). Twelve frames across the card at about 3×.</figcaption></figure>
+    <figure style="margin:0;display:grid;gap:6px"><img src="v/proof5.jpg" alt="Three frames: original, new, and a red overlay of every pixel we changed" style="width:100%;max-width:900px;height:auto;border-radius:6px">
+    <figcaption class="muted" style="font-size:13px">Proof at 143.5, 144.7 and 145.5 s: original | new | red = every pixel we changed. No red touches the orange band or the black border (measured: 0 pixels; the closest change is 5 px from the band).</figcaption></figure>
+    <p class="muted" style="font-size:13px">Below, for comparison: the earlier approaches (cylinder, sewn disc) and the original v4.7 patch. Same take and timing in all of them; only the patch differs.</p>
+    <p class="keys">Click the stage, then <kbd>1</kbd>–<kbd>4</kbd> switch · <kbd>Space</kbd> play / pause · <kbd>L</kbd> loop on / off. Sound starts after your first click.</p>
+  </header>
+  <div id="cards" style="display:grid;gap:40px"></div>
+  <section class="cardsec">
+    <h2>Your picks</h2>
+    <label for="note" class="muted">Note (optional): timing, likeness, what to push next</label>
+    <textarea id="note" placeholder="Anything else about the timing"></textarea>
+    <div class="row"><button class="tbtn" id="copy" type="button">Copy answers</button></div>
+    <textarea id="out" readonly aria-label="Answers to paste into chat"></textarea>
+  </section>
+</div>
+
+<script>
+const PREFIX = "v4.8 patch 06: ";
+const CARDS = [
+  { id: "06", ts: "2:23", title: "Card 06: the sleeve patch", t0: 141.5, loop: [143.2, 146.4], extra: ["None: keep looking"],
+    subtext: "“fix the weird floatiness of the arm patch (b/c the way it floats over the arm isn't how it would naturally behave if it were actually attached to the sleeve)”",
+    dir: "Same v4.7 take and timing in all three; only the patch differs. Round 5 (label) is live; each is one switch away.",
+    takes: [
+      { k: "label (round 5, live)", f: "v47l_label", d: "The drawn label itself, text rewritten; we only paint the label's white, 5 px clear of the orange band and the black border." },
+      { k: "cylinder (round 2)", f: "v47c_cyl", d: "Decal on the arm as a cylinder: squashes toward the arm's edge, hair and outline stay on top, the old label is erased underneath." },
+      { k: "sewn disc (round 1)", f: "v47p_new", d: "Follows the drawn label, rotates with the arm, hand in front; slightly larger than the label, so it covers hair and the outline." },
+      { k: "v4.7 original", f: "v47_old", d: "The v4.7 patch: a rigid upright disc, larger than the label, sliding over the sleeve." }
+    ] }
+];
+const KEY = "v48_patch06-picks"; let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} out(); };
+const P = [];   // per card players
+let active = 0;
+const root = document.getElementById("cards");
+CARDS.forEach((C, ci) => {
+  const sec = document.createElement("section"); sec.className = "cardsec";
+  sec.innerHTML = `<h2><span class="ts">${C.ts}</span>${C.title}</h2><blockquote>${C.subtext}</blockquote>
+    <p class="muted">${C.dir}</p><div class="stage"><span class="hud"></span></div><div class="row vars" role="group" aria-label="Take"></div>
+    <div class="row"><button class="tbtn play" type="button">Play</button><button class="tbtn ghost loop" type="button" aria-pressed="true">Loop the line (${C.loop[0]}–${C.loop[1]})</button>
+    <button class="tbtn ghost restart" type="button">Back to start</button></div><div class="takes"></div>
+    <div class="row pick" role="group" aria-label="Your pick"><span class="picklab">Pick:</span></div>`;
+  root.appendChild(sec);
+  const stage = sec.querySelector(".stage"), hud = sec.querySelector(".hud");
+  const L = [C.loop[0] - C.t0, C.loop[1] - C.t0];
+  const p = { C, cur: 0, playing: false, looping: true, L, hud };
+  p.vids = C.takes.map(v => { const el = document.createElement("video"); el.src = `v/${C.id}_${v.f}.mp4`; el.preload = "auto"; el.playsInline = true; el.muted = true; stage.insertBefore(el, hud); return el; });
+  p.vids[0].classList.add("on");
+  p.vbtns = C.takes.map((v, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "vbtn"; b.textContent = v.k; b.onclick = () => { active = ci; show(p, i); }; sec.querySelector(".vars").appendChild(b); return b; });
+  p.cards = C.takes.map((v, i) => { const d = document.createElement("div"); d.className = "take"; d.innerHTML = `<b>${v.k}</b><span>${v.d}</span>`; d.onclick = () => { active = ci; show(p, i); }; sec.querySelector(".takes").appendChild(d); return d; });
+  p.playBtn = sec.querySelector(".play"); p.loopBtn = sec.querySelector(".loop");
+  p.playBtn.onclick = () => { active = ci; setPlaying(p, !p.playing); };
+  p.loopBtn.onclick = () => { p.looping = !p.looping; label(p); };
+  sec.querySelector(".restart").onclick = () => { p.vids[p.cur].currentTime = p.looping ? L[0] : 0; };
+  stage.onclick = () => { active = ci; setPlaying(p, !p.playing); };
+  p.vids.forEach(v => v.addEventListener("ended", () => { if (v === p.vids[p.cur]) { p.playing = false; label(p); } }));
+  const pickRow = sec.querySelector(".pick");
+  p.pbtns = [...C.takes.map(v => v.k), ...(C.extra || ["None: try again"])].map(lab => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "vbtn"; b.textContent = lab;
+    b.onclick = () => { st[C.id] = st[C.id] === lab ? "" : lab; p.pbtns.forEach(x => x.setAttribute("aria-pressed", x.textContent === st[C.id])); save(); };
+    b.setAttribute("aria-pressed", st[C.id] === lab); pickRow.appendChild(b); return b;
+  });
+  P.push(p); sync(p); label(p);
+});
+function show(p, i) {
+  if (i === p.cur) return;
+  const a = p.vids[p.cur], b = p.vids[i];
+  b.currentTime = a.currentTime;
+  if (p.playing) { b.muted = false; b.play().catch(() => {}); a.pause(); }
+  a.muted = true; a.classList.remove("on"); b.classList.add("on");
+  p.cur = i; sync(p);
+}
+function sync(p) { p.vbtns.forEach((b, i) => b.setAttribute("aria-pressed", i === p.cur)); p.cards.forEach((c, i) => c.classList.toggle("cur", i === p.cur)); }
+function label(p) { p.playBtn.textContent = p.playing ? "Pause" : "Play"; p.loopBtn.setAttribute("aria-pressed", p.looping); }
+function setPlaying(p, on) {
+  if (on) P.forEach(q => { if (q !== p && q.playing) setPlaying(q, false); });
+  p.playing = on; const v = p.vids[p.cur];
+  if (on) { if (p.looping && (v.currentTime < p.L[0] || v.currentTime > p.L[1])) v.currentTime = p.L[0]; v.muted = false; v.play().catch(() => { p.playing = false; label(p); }); }
+  else v.pause();
+  label(p);
+}
+(function tick() {
+  P.forEach(p => { const v = p.vids[p.cur];
+    if (p.playing && p.looping && v.currentTime >= p.L[1]) v.currentTime = p.L[0];
+    p.hud.textContent = `${p.C.takes[p.cur].k} · ${(p.C.t0 + v.currentTime).toFixed(2)} s`; });
+  requestAnimationFrame(tick);
+})();
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  const p = P[active]; const n = "1234".indexOf(e.key);
+  if (n >= 0 && n < p.vids.length) { show(p, n); e.preventDefault(); }
+  else if (e.key === " ") { setPlaying(p, !p.playing); e.preventDefault(); }
+  else if (e.key === "l" || e.key === "L") { p.looping = !p.looping; label(p); }
+});
+const note = document.getElementById("note"), outEl = document.getElementById("out");
+note.value = st.note || ""; note.oninput = () => { st.note = note.value; save(); };
+function out() { outEl.value = PREFIX + CARDS.map(C => `${C.id}=${st[C.id] || "unmarked"}`).join(", ") + (st.note && st.note.trim() ? " — " + st.note.trim() : ""); }
+document.getElementById("copy").onclick = async (e) => {
+  const b = e.currentTarget; out();
+  try { await navigator.clipboard.writeText(outEl.value); b.textContent = "Copied"; }
+  catch (err) { outEl.focus(); outEl.select(); b.textContent = "Selected, press Ctrl+C"; }
+  setTimeout(() => { b.textContent = "Copy answers"; }, 1800);
+};
+out();
+</script>

@@ -16,6 +16,10 @@ import { PAL } from '../../core/palette.js';
 import { ZUI } from '../../core/stage2d.js';
 
 
+// (v48_subtract, A7) ONE-LINE SWITCH: 'off' = no bar / LOADING / shatter over the pencil close-up and the drop-2 impact
+// (v4 UI rule: zero UI on the 一笔一画 slam and the drops; Act IV's bar before 173.02 is the act4 unit's, hud2d.js). null = v4.7.
+const HUD5_V48 = 'off';
+
 const GW = 320, GH = 180;
 export const HUD5 = { silence: 173.19, impact: 174.40, toastIn: 174.82, toastOut: 175.95 };
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -102,7 +106,7 @@ export function makeAct5HUD(ctx) {
         toast.position.set(Math.round(GW / 2 - tw / 2), Math.round(GH - 4 - th + (1 - inn) * 18 + out * 22), 0); }
       return this;
     },
-    visibleAt(t) { return t < T.snap(HUD5.impact) + 0.8; },   // (v4) the bar + its shatter only (no toast)
+    visibleAt(t) { return HUD5_V48 !== 'off' && t < T.snap(HUD5.impact) + 0.8; },   // (v4) the bar + its shatter only (no toast)
     /** draw over whatever is in `target` */
     render(r, target) {
       const prevC = r.getClearColor(new THREE.Color()), prevA = r.getClearAlpha(), ac = r.autoClear;

@@ -5,7 +5,7 @@ Tracking: per frame the drawn label's ring is found (holes of the dark mask = th
 convex hull -> fitEllipse = the ring's INNER edge), tracked frame to frame, smoothed (median 5 + Gaussian 1.2). The asset (black ring inner
 edge at 0.80 R) is warped onto that ellipse x SCALE so its ring lands on the old one: an oval when the arm turns (foreshortened), tilt from the fit.
 NUDGE moves it along the arm toward the orange band's centre (fraction of the label->band offset); the old label left uncovered is inpainted.
-    $OSPY tools/cutscenes/pb_trio47_patch.py UP.mp4 OUT.mp4 [--last=84] [--scale=1.25] [--nudge=0 (default; >0 smears the arm outline under the old label, see v47_trio.md)] [--ramp0=30] [--ramp1=36] [--debug=DIR]
+    $OSPY tools/cutscenes/pb_trio47_patch.py UP.mp4 OUT.mp4 [--last=84] [--scale=1.25] [--nudge=0 (default; >0 smears the arm outline under the old label, see v47_trio.md)] [--ramp0=30] [--ramp1=36] [--seed=1187,768] [--track=JSON --track_off=0] [--debug=DIR]
 Frames after --last are copied untouched (the hand covers the arm there; all past the 109.62 card cut at every shift)."""
 import sys, os, json, subprocess, cv2, numpy as np
 from scipy.ndimage import median_filter, binary_fill_holes
@@ -40,12 +40,19 @@ def detect(f, cx, cy, Rr=70):
     (ex, ey), (w, h), ang = cv2.fitEllipse(hull)
     if not (14 < min(w, h) < 80 and 30 < max(w, h) < 110): return None
     return [ex + x0, ey + y0, w, h, ang]
-E = []; cx, cy = 1187.0, 768.0
+# (v48_acting) --seed=X,Y = the label's centre in frame 0 (1920x1080 px); default = card 05's take b2 position
+E = []; cx, cy = (float(v) for v in o.get('seed', '1187,768').split(','))
 for k in range(min(N, LAST + 1)):
-    d = detect(F[k], cx, cy)
+    d = None if o.get('track') else detect(F[k], cx, cy)
     E.append(d if d else [np.nan] * 5)
     if d: cx, cy = d[0], d[1]
 E = np.array(E, np.float64); okm = ~np.isnan(E[:, 0]); print("detected", int(okm.sum()), "of", len(E))
+if o.get('track'):
+    # (v48_acting r4) --track=JSON [--track_off=K]: use a per-frame track {"smooth": [[cx, cy, w, h, angle], ...]} instead of detecting, indexed in
+    # THIS video's frames + K (e.g. measured on a sharper version of the same take and remapped to its frames); frames past its end hold the last
+    # value. For soft sources (lanczos from 480p) where the ring detector fails.
+    TS = json.load(open(o['track']))['smooth']; toff = int(o.get('track_off', 0))
+    E = np.array([TS[min(max(k + toff, 0), len(TS) - 1)] for k in range(len(E))], np.float64); okm = np.ones(len(E), bool); print("track from", o['track'], "offset", toff)
 # shape matrix Q = R diag((w/2)^2, (h/2)^2) R^T (no axis-labelling ambiguity as the oval turns), smoothed per entry; the asset is
 # warped by M = sqrt(Q): upright text, squashed with the oval
 def toQ(w, h, an):

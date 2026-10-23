@@ -81,11 +81,16 @@ const LIVES = {
   //   shoulder strips + pocket slashes white, white snap epaulettes, round b/w 1420 MHz patch ON the left arm band (tracked); the end page
   //   page11*.jpg got the same fix (pb_spread47_page11.py; originals page11*_v46.jpg). Fallback = v45r2 (spreadR_v46r2b).
   v47: { seq: 'spreadR_v47', tex: 'spreadR_v47', rt: { t0: 186.30, lag: 0 }, close: [0.50, 0.45], cy: 0.515, feather: [0.08, 0.035, 0.05, 0.05] },
+  // (v4.8 v48_open, brief A6) v47 + the 2011 left page aged (yellowed, foxing, a coffee ring) with a grey eraser on Charlie's desk; the strum
+  //   puppet's hole46 graded the same way; the 2026 end page page11_v48 gets a pink eraser on the desk (no aging: it is the new page).
+  //   Built by tools/cutscenes/pb_open48_pages.py. Same right-page performance as v47.
+  v48: { seq: 'spreadR_v47', tex: 'spreadR_v48', age: '_v48', rt: { t0: 186.30, lag: 0 }, close: [0.50, 0.45], cy: 0.515, feather: [0.08, 0.035, 0.05, 0.05] },
 };
 // const LIVE = LIVES.v44b1, CAMV = 'page';   // (v4.5) Jade picked take B (pre-v45_ricky; A/B: swap with the line below)
 // const LIVE = LIVES.v45r1, CAMV = 'page';   // (v4.5 v45_ricky) take B + Ricky on model (r1)
 // const LIVE = LIVES.v45r2, CAMV = 'page';   // (v4.6) Jade picked "fixed, alt" = r2 (= the v4.7 fallback)
-const LIVE = LIVES.v47, CAMV = 'page';   // (v4.7 v47_outro) r2 with the jacket fixed
+// const LIVE = LIVES.v47, CAMV = 'page';   // (v4.7 v47_outro) r2 with the jacket fixed
+const LIVE = LIVES.v48, CAMV = 'page';   // (v4.8 v48_open) v47 + aged 2011 page, erasers on both desks (LIVES.v47 = back to v4.7)
 const CLOSE = LIVE.rt && CAMV === 'fill' ? { h: [0.40, 0.37], cy: 0.497, hold: true } : { h: LIVE.close, cy: LIVE.cy, hold: !!LIVE.rt && CAMV === 'hold' };
 const A = 5504 / 3072;                       // spread aspect (world: x 0..A, y 0..1, y up)
 const P = (u, v) => [u * A, 1 - v];          // image-normalised (u right, v down) -> world
@@ -150,17 +155,29 @@ export async function setup(ctx) {
   paper.position.set(A / 2, 0.5, 0); scene.add(paper);
   // living illustration (outro only): Veo 3.1 Fast clips registered to the still (full spread + a crisp right-page crop),
   // played as textures over their rects; the crop is feathered into the full clip at its edges (blank paper there)
-  const living = [];
+  const living = []; let eraserPatch = null;
   if (!isLast) {   // (v4) the outro now holds the page to 198.035: the living layer settles into the approved still (194.06 -> 194.9)
-    const VID_FS = `uniform sampler2D map; uniform vec4 uFeather; uniform float uWarm, uOp; varying vec2 vUv;
+    // (v4.8 LIVES.v48) the Veo frames are the unaged page: they take the still's aging grade from spread_age_v48.png (uAgeOn)
+    const ageTex = LIVE.age ? await (async () => { const im = new Image(); im.src = '/media/act5/tex/spread_age' + LIVE.age + '.png'; await im.decode(); const t = new THREE.Texture(im); t.needsUpdate = true; return t; })() : null;
+    const VID_FS = `uniform sampler2D map, uAge; uniform vec4 uFeather, uRect; uniform float uWarm, uOp, uAgeOn; varying vec2 vUv;
       void main(){ vec3 c = texture2D(map, vUv).rgb * mix(vec3(1.0), vec3(1.03, 0.99, 0.93), uWarm);
+        if (uAgeOn > 0.5) c *= texture2D(uAge, vec2(uRect.x + vUv.x * uRect.z, 1.0 - (uRect.y + (1.0 - vUv.y) * uRect.w))).rgb;
         float a = smoothstep(0.0, uFeather.x, vUv.x) * smoothstep(0.0, uFeather.y, 1.0 - vUv.x) * smoothstep(0.0, uFeather.z, vUv.y) * smoothstep(0.0, uFeather.w, 1.0 - vUv.y);
         gl_FragColor = vec4(c, a * uOp); }`;
     for (const [name, rect, feather, z] of [['spreadF', [21 / 5504, 0, 5461 / 5504, 1], [0.0001, 0.0001, 0.0001, 0.0001], 1], [LIVE.seq, [0.444, 0.235, 0.556, 0.5602], LIVE.feather, 2]]) {   // (v4.4) LIVE.seq
       const seq = await FrameSeq.load(name, ctx, { prefer: name.startsWith('spreadR') || H > 540 ? 1080 : 540 }); if (!seq) continue;
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(rect[2] * A, rect[3]), new THREE.ShaderMaterial({ uniforms: { map: { value: null }, uFeather: { value: new THREE.Vector4(...feather) }, uWarm: { value: 1 }, uOp: { value: 1 } },
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(rect[2] * A, rect[3]), new THREE.ShaderMaterial({ uniforms: { map: { value: null }, uFeather: { value: new THREE.Vector4(...feather) }, uWarm: { value: 1 }, uOp: { value: 1 }, uAge: { value: ageTex }, uRect: { value: new THREE.Vector4(...rect) }, uAgeOn: { value: ageTex ? 1 : 0 } },
         transparent: true, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: VID_FS }));
       m.position.set((rect[0] + rect[2] / 2) * A, 1 - (rect[1] + rect[3] / 2), 0); m.renderOrder = z; scene.add(m); living.push({ seq, m, rt: name === LIVE.seq ? LIVE.rt : null });
+    }
+    // (v4.8 LIVES.v48) the grey eraser on Charlie's 2011 desk, laid over the Veo layer (a patch of the finished still, spread px 1622-1760 x 1540-1618)
+    if (LIVE.age) {
+      const im = new Image(); im.src = '/media/act5/tex/spread_eraser' + LIVE.age + '.png'; await im.decode();
+      const et = new THREE.Texture(im); et.needsUpdate = true; const [ex, ey, ew, eh] = [1622, 1540, 138, 78], S = 1 / 3072;
+      const em = new THREE.Mesh(new THREE.PlaneGeometry(ew * S, eh * S), new THREE.ShaderMaterial({ uniforms: { map: { value: et }, uWarm: { value: 1 } },
+        transparent: true, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+        fragmentShader: 'uniform sampler2D map; uniform float uWarm; varying vec2 vUv; void main(){ vec4 c = texture2D(map, vUv); gl_FragColor = vec4(c.rgb * mix(vec3(1.0), vec3(1.03, 0.99, 0.93), uWarm), c.a); }' }));
+      em.position.set((ex + ew / 2) * S, 1 - (ey + eh / 2) * S, 0); em.renderOrder = 1.5; scene.add(em); eraserPatch = em;
     }
   }
   // (v4.6 v46_outstrum) Charlie's strum puppet on the left page (outro entry only), under the Veo layer (renderOrder < 1)
@@ -229,7 +246,7 @@ export async function setup(ctx) {
 
   // ---- (v4 Pass B) THE PAGE (#11): one plate with the opening page; everything on it in frame px (paperkit pageKit)
   const kit = await pageKit(ctx), PL = kit.lay;
-  const pg = await kit.page('page11', 0);
+  const pg = await kit.page('page11' + (LIVE.age || ''), 0);
   const cap11a = await kit.layer('cap11a', { z: 4 }), cap11b = await kit.layer('cap11b', { z: 4 });
   const ded11 = await kit.layer('ded11', { z: 4 });
   const SL = PL.stamp11; const stamp11 = await kit.layer('stamp11', { z: 7, anchor: [SL.w / 2, SL.h / 2] }); stamp11.place(SL.x + SL.w / 2, SL.y + SL.h / 2);
@@ -302,6 +319,7 @@ export async function setup(ctx) {
         const z = 1 - 0.016 * u; setPageCam([960 - 960 * z, 960 + 960 * z, -540 + 540 * z + 6 * u, -540 - 540 * z + 6 * u]);   // (v4 Pass B) the same breath on the page
       }
       paper.material.uniforms.uWarm.value = isLast ? 0 : 1 - T.span(t, OUT.thats, OUT.thats + 2);
+      if (eraserPatch) eraserPatch.material.uniforms.uWarm.value = paper.material.uniforms.uWarm.value;   // (v4.8)
       for (const { seq, m, rt } of living) { m.material.uniforms.uWarm.value = paper.material.uniforms.uWarm.value; m.material.uniforms.map.value = seq.time(rt ? t - rt.t0 + rt.lag : Math.max(0, t - OUT.o0) * seq.duration / (194.31 - OUT.o0));   // (v4.4) rt: real time (lip sync)
         m.material.uniforms.uOp.value = rt ? 1 : ES ? 1 - T.span(t, ES.fade[0], ES.fade[1], T.ease.inOut) : 1 - T.span(t, OUT.pulse, OUT.pulse + 0.84, T.ease.inOut);   /* (v4.6) ES: settles before the first stroke */   /* (v4.4 coord) rt takes: no settle into the still (poses differ -> ghosting); the clip holds its last frame */ m.visible = m.material.uniforms.uOp.value > 0.001; }   // (v4) settles into the still before the 198.035 cut
       if (endStrum) endStrum.apply(t, paper.material.uniforms.uWarm.value);   // (v4.6 v46_outstrum) Charlie strums on the push
@@ -424,7 +442,7 @@ async function endStrumRig(ptex, ES) {
   const L = await (await fetch(TEX + 'strum46.json')).json(), Ar = L.arm46, H = L.head46, V2 = (p) => new THREE.Vector2(p[0], p[1]);
   const ax = (a, b) => { const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d); return [d[0] / l, d[1] / l]; };
   const box = [Ar.x, Ar.y, Ar.x + Ar.w, Ar.y + Ar.h], M = 70;   // room for the swing
-  const hole = esMesh(box, { map: { value: imgTex(await loadImg(TEX + 'hole46.png')) }, uBox: { value: new THREE.Vector4(Ar.x, Ar.y, Ar.w, Ar.h) } },
+  const hole = esMesh(box, { map: { value: imgTex(await loadImg(TEX + 'hole46' + (LIVE.age || '') + '.png')) }, uBox: { value: new THREE.Vector4(Ar.x, Ar.y, Ar.w, Ar.h) } },
     /* glsl */`uniform sampler2D map; uniform vec4 uBox;
     void main(){ vec2 uv = (vF - uBox.xy) / uBox.zw; vec4 c = texture2D(map, vec2(uv.x, 1.0 - uv.y)); gl_FragColor = vec4(warm(c.rgb), c.a * uOp); }`, 0.3);
   const arm = esMesh([box[0] - M, box[1] - M, box[2] + M, box[3] + M], { map: { value: ptex }, mask: { value: imgTex(await loadImg(TEX + 'arm46m.png')) },

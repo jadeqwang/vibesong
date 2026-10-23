@@ -1,0 +1,11 @@
+{
+ "model": "black-forest-labs/flux-video-upscale",
+ "tag": "v48_06B_t3_up",
+ "notes": "v4.8 card 06 take v48_06B_sd25_t3 (Jade's pick B3): precise 2.25x of take frames 0..89 (slots S0 142.90, lag -0.10 re-measured); covers slot 143.40-146.20 at shifts -6..+6",
+ "input": {
+  "input_video": "file:media/cutscenes/_work/v48/upscale/seg_06B_t3.mp4",
+  "upscale_factor": 2.25,
+  "creativity": 0,
+  "safety_tolerance": 4
+ }
+}

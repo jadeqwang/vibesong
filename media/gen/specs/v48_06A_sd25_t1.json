@@ -1,0 +1,17 @@
+{
+ "model": "bytedance/seedance-2.5",
+ "tag": "v48_06A_sd25_t1",
+ "notes": "v4.8 card 06A acting (subtext-based, composition pin); S0=142.9 (clip t = song t - S0 + lag)",
+ "input": {
+  "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman on the left and the big grey eraser creature on the right against the dusk sky. The camera drifts slowly sideways toward the two of them. She sings to the eraser creature, never to the camera. He is her own inner critic, the voice that kept her projects in a drawer, and she is making peace with him: 'I know you were only trying to protect me. It's okay.' Her pencil stays lowered in the same hand the whole time, never pointed or raised at him. She looks at him with tenderness and a soft, forgiving smile and leans in a little closer. Near the end he closes his eyes, relieved. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her long black hair stays loose. She holds ONE yellow pencil in one hand the whole time; it never disappears. Headphones stay round her neck. The eraser creature's mouth stays closed. One continuous shot, no cuts. No captions, no text, no new objects.",
+  "image": "file:media/cutscenes/_work/v47/c06/ff06_cur.jpg",
+  "reference_audios": [
+   "file:media/cutscenes/_work/v47/c06/voc06_142.90_5s.mp3"
+  ],
+  "duration": 5,
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false,
+  "use_virtual_avatar": true
+ }
+}

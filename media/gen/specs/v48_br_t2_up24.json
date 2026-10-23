@@ -1,0 +1,11 @@
+{
+ "model": "black-forest-labs/flux-video-upscale",
+ "tag": "v48_br_t2_up24",
+ "notes": "v4.8 r5 re-upscale (fixes the 25 fps segment drift of the r2/r3 upscales): take frames 0..72 (24 fps, frame-exact), slots S0 125.685",
+ "input": {
+  "input_video": "file:media/cutscenes/_work/v48/upscale/seg24_br_t2.mp4",
+  "upscale_factor": 1.5,
+  "creativity": 0,
+  "safety_tolerance": 4
+ }
+}

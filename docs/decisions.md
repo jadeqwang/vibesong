@@ -211,3 +211,8 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Charlie's hat keeps its tan colour everywhere, including as a prop (parachute, trampoline, boomerang, thrown hats).
 - 3D hero locomotion should match the later mocap sections (turn 81.6-86.4 now mocap; a jog because of the shot's timing).
 - Outro spread reshot for sane eyes (spreadR_v14). Pending her picks on https://claude.ai/artifact/R4PUJAnnAH4Lux6DdqMnFd .
+
+## 2026-10-22 (v4.8 launch, Jade)
+- 9:16 launch cuts 1 and 2: post the CLEAN versions (no end title card). Cut 3: needs work (notes pending).
+- Thumbnail: F (anime band on stage, 1:47 card) first choice, E2 (2026 end page) second; A/B test them with YouTube's thumbnail test. A dropped.
+- v4.8 review: all ten sections approved as v4.8. Card 06 = v4.7 take with the label-rewrite patch (pb_label48). 3D dance library not used; anime dance inserts under review.

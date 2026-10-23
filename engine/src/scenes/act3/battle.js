@@ -26,7 +26,7 @@ import { make3D, CUE, V, aim, persp, pathAt, shotAt, runFrame, smooth, clamp01, 
 import { makeBattleUI, battleOwnsSubs, swirlFrame, CONVERT, BATTLE, heartsAt } from '../../show/battle_ui.js';
 import { getCast, BUG_NAMES } from './battle_cast.js';
 import { makeBattleFX } from './battle_fx.js';
-import { makeFloodWave, floodK9On, floodRingOn, ringR, K9T, rainbowTip } from './flood_wave.js';   // (flood_k09) the k09 wave, --look k08b only
+import { makeFloodWave, floodK9On, floodRingOn, ringR, K9T, rainbowTip, FLOOD_V48, FLOOD_WIDE_CUT } from './flood_wave.js';   // (flood_k09) the k09 wave, --look k08b only
 import { loadMotionClips, MotionFigure, MotionTrack, hold, lipSync } from '../../core/motion/index.js';
 import { patchPaint } from './world/paint.js';
 import * as LK from '../../look.js';
@@ -57,6 +57,12 @@ export const REVEAL = 121.405;
  *  (121.745), the window closes in a gold burst before the first join (121.946). 'off' = v4.4 (Ricky in sustain, no window).
  *  Backup engine/out/bak_v45/v45_accents/battle.js.v44. */
 export const RECRUIT_CHORD = 'new';
+/** (v48_act3, A4a) the rap restaged for Jade's showcase: 'face' = she raps TO the camera (front-on / reverse angles from the bug
+ *  side, so the party faces us) with cuts on the accents 111.662 and 114.899 (the GLIDER); the over-the-shoulder shots from behind
+ *  Charlie (112.33, 115.30) and Jade (114.49) become reverse angles with the bug in the foreground; she grooves on the beat (head,
+ *  chest, free arm) with lip sync on the rap lines whenever she isn't acting. null = v4.7. Backup engine/out/bak_v48/v48_act3/battle.js. */
+export const RAP_V48 = 'face';
+const RAP_FACE = 111.662, RAP_FIRE = 112.471, RAP_MOTH = 114.492, RAP_LOOP = 115.303;   // measured beats (timing.json)
 const MENU_AT = new THREE.Vector3(1342, 0, 458);   // y set below (top + 44): over the ladybug button, between Charlie and Jade, below their heads; in front of the pencil, behind Charlie (his fist presses into it)
 /** Act IV's camera actually renders at fov 45 at the hand-over: act4/main3d.js lookFrom() has its updateProjectionMatrix()
  *  inside a line comment, so the camera keeps its constructor fov (45). Our band shot lands on that so the seam is exact.
@@ -256,6 +262,19 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
   // (v4b stage_3d) the band shot: Jade's free arm + her mouth (native rig only; set AFTER putHero: pose() resets them)
   const mouth27 = lipSync(T.raw().lyrics, { lines: [27] });
   const figOf = (g) => { for (const o of g.children[0]?.children || []) if (o.visible && o.userData.F) return o.userData.F; return null; };
+  // (v48_act3) Jade's rap groove (RAP_V48): a nod down on every beat, the chest bouncing with it and swaying on the bar, the free
+  // (left) arm pumping on the 8ths and punching out on the accents; visemes from the rap lines 28 / 30 (pure in t)
+  const mouthRap = lipSync(T.raw().lyrics, { lines: [28, 30, 32] });
+  function rapJade(t) {
+    const F = figOf(W.heroes.jade); if (!F) return; const J = F.J, d = Math.PI / 180;
+    const b = T.beatAt(t), ph = b - Math.floor(b), e8 = (b * 2) - Math.floor(b * 2);
+    const nod = Math.exp(-ph * 7), pump = Math.exp(-e8 * 9), sway = Math.sin(Math.PI * b / 2);
+    const acc = T.pulse(t, [RAP_FACE, 112.876, 113.28, 114.899], 0.22);
+    if (J.head) { J.head.rotation.z += -16 * nod * d; J.head.rotation.x += 4 * sway * d; }
+    if (J.chest) { J.chest.rotation.z += -7 * nod * d; J.chest.rotation.x += 3 * sway * d; }
+    if (J.shoulderL) { J.shoulderL.rotation.z = (30 + 22 * pump + 40 * acc) * d; J.shoulderL.rotation.x = (8 + 6 * sway) * d; if (J.elbowL) J.elbowL.rotation.z = (70 - 30 * pump - 50 * acc) * d; }
+    if (F.setFace) { const w = mouthRap(t); let best = 'rest', bw = 0; for (const q in w) if (q !== 'rest' && w[q] > bw) { bw = w[q]; best = q; } F.setFace({ viseme: bw > 0.3 ? best : 'rest' }); }
+  }
   function bandJade(t) {
     const F = figOf(W.heroes.jade); if (!F) return; const J = F.J;
     const k = smooth(STOPS[0] - 0.02, STOPS[0] + 0.1, t);   // the fling lands with her spotlight
@@ -372,6 +391,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
     if (t >= 115.7 && t < 115.98) { H.charlie.anim = 'pull'; H.charlie.t = t - 115.7; H.charlie.hat = false; }
     if (t >= 115.98 && t < 116.26) { H.charlie.anim = 'throw'; H.charlie.frame = null; H.charlie.t = t - 115.98; H.charlie.rotY = 1.0; }
     if (t >= BOOM[0] && t < 116.78) H.charlie.hat = false;
+    if (RAP_V48 === 'face' && t >= 113.35 && t < 116.78) H.charlie.hat = true;   // (v48_act3) the reverse angles face him: he keeps a cap on (the lamp and the boomerang are hats pulled out of the hat; canon)
     if (t >= T4 && t < T5) H.ricky.anim = 'idle';
     // T5: Charlie hops in front with the cap shield; GUARD; all step forward; the triple tech
     if (t >= 116.92) {
@@ -766,6 +786,24 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
     // T5 enemy half: the master, lower (the pair advances, the wave, GUARD, the party steps forward)
     [T5, (t) => { const k = smooth(T5, 117.65, t); return { pos: V(1404, 62, 762 - 10 * k), tgt: V(1404, 30, 508), fov: 44, focus: V(1404, 20, 512) }; }],
     ...SHOTS.filter(([t0]) => t0 >= 117.65)] : SHOTS;
+  if (r5 && RAP_V48 === 'face') {   // (v48_act3) see RAP_V48
+    const j = PARTY.jade, drop = new Set([EH[0], T3, SENT_OTS, T4]);   // T3's low lamp shot dropped: the moth alone in the sky, Jade cut off (coord); RAP_FIRE holds through the LAMP to SENT_CUT
+    const keep = SHOTS_R5.filter(([t0]) => !drop.has(t0));
+    keep.push(
+      // 111.662 (accent, ENTER): low front-on from her left, the last books slam down around her; a slow push in
+      [RAP_FACE, (t) => { const k = smooth(RAP_FACE, RAP_FIRE, t); const face = V(j.x, top + 52, j.z);
+        return { pos: V(j.x - 124 + 14 * k, top + 34, j.z - 46 + 6 * k), tgt: V(j.x, top + 46, j.z - 4), fov: 40, focus: face, look: { dofAmount: 0.1, r5: { dof: 0.2, tilt: 0, focus: face, columns: { cull: [] } } } }; }],
+      // 112.471: the reverse from the bug side: the firefly hops into her pool (foreground), Jade raps at it, Charlie throws the cap (LAMP 113.28)
+      [RAP_FIRE, (t) => { const k = smooth(RAP_FIRE, SENT_CUT, t); const f = V(1458, top + 34, 516);
+        return { pos: V(1352 + 6 * k, top + 46, 574 - 6 * k), tgt: f, fov: 40, focus: V(j.x, top + 50, j.z), look: { dofAmount: 0.12, r5: { dof: 0.25, tilt: 0, focus: V(j.x, top + 50, j.z), columns: { cull: [] } } } }; }],
+      // 114.492: from the arch side, the moth / GLIDER (114.95) beside Jade, both facing us; lifts with the updraft
+      [RAP_MOTH, (t) => { const rr = 50 * smooth(114.62, 115.4, Math.min(t, CONV.moth)); const o = smooth(114.9, 115.12, t);
+        return { pos: V(1394 - 8 * o, top + 50 + 0.4 * rr + 12 * o, 424 - 10 * o), tgt: V(1460, top + 42 + 0.5 * rr, 506), fov: 44 + 4 * o, focus: V(j.x, top + 50, j.z), look: { dofAmount: 0.1, r5: { dof: 0.2, tilt: 0, beam: 0, focus: V(j.x, top + 50, j.z), columns: { keep: ['R1', 'C108'] } } } }; }],   // R0 (the arch's near column) stands on this line: culled
+      // 115.303: beyond the beetle's loop (foreground) onto Charlie + Jade facing us: her graphite axle, the boomerang, the WHEEL card
+      [RAP_LOOP, (t) => { const k = smooth(RAP_LOOP, T5, t); const c = V(1452, top + 28, 532);
+        return { pos: V(1344 + 8 * k, top + 66, 612 - 8 * k), tgt: c, fov: 42, focus: c, look: { dofAmount: 0.1, r5: { dof: 0.2, tilt: 0, focus: c, columns: { cull: [] } } } }; }]);
+    keep.sort((a, b) => a[0] - b[0]); SHOTS_R5.length = 0; SHOTS_R5.push(...keep);
+  }
   // (k09) the hero shot (composes like k09: high 3/4, Jade + the pencil centre-right, the wave curling on the left, the
   // features in front) and the race to the horizon (behind the crest, over the stage, the wave running out to the far hills)
   const RING = !!k9 && floodRingOn();   // (v4b) the ring flood (flood_wave.js floodRingOn)
@@ -803,6 +841,20 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       const tgt = PENCIL.clone().addScaledVector(d, 420 + 0.42 * Math.min(R, 6000)).addScaledVector(side, 40).setY(-30);
       return { pos, tgt, fov: 54, ext: 2400, look: { rays: 0.25, dofAmount: 0, sat: 1.22, atmos: 0.75 } }; }],
     ...SHOTS.filter(([t0]) => t0 >= REVEAL)] : null;
+  // (v48_act3, A9) FLOOD_V48 'wide': the front-on plant runs to the beat 119.33, then ONE high wide (no cut) to the recruit: from
+  // behind and above the stage, looking out the race bearing over mesa A, the meadow and the hills; the camera cranes up and forward
+  // as the ring runs out, so the wavefront crosses the whole frame bottom to horizon and the grey world colours in behind it
+  if (K9_SHOTS && FLOOD_V48 === 'wide') {
+    const keep = K9_SHOTS.filter(([t0]) => t0 < FLOOD_WIDE_CUT || t0 >= REVEAL);
+    const i = keep.findIndex(([t0]) => t0 >= REVEAL);
+    keep.splice(i, 0, [FLOOD_WIDE_CUT, (t) => { const ws = k9.FW.state(t); const R = ws ? ws.R : 80; const d = V(Math.cos(K9_RACE), 0, Math.sin(K9_RACE)), side = V(-d.z, 0, d.x);
+      const k = smooth(FLOOD_WIDE_CUT, REVEAL, t), e = Math.pow(k, 1.3);
+      // the plant point sits just below the frame's bottom edge, so only the ring's outgoing arc is seen (never the whole ring)
+      const pos = PENCIL.clone().addScaledVector(d, -140 + 300 * e).addScaledVector(side, -60).add(V(0, 170 + 630 * e, 0));
+      const tgt = PENCIL.clone().addScaledVector(d, 700 + 0.5 * Math.min(R, 6000)).addScaledVector(side, 20).setY(-20);
+      return { pos, tgt, fov: 56, ext: 2400, look: { rays: 0.25, dofAmount: 0, sat: 1.22, atmos: 0.7, r5: { dof: 0.05, tilt: 0 } } }; }]);
+    K9_SHOTS.length = 0; K9_SHOTS.push(...keep);
+  }
   const main = await make3D(ctx, W, {
     frame(t, fxs) {
       const beat = T.beatAt(t);
@@ -820,7 +872,8 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       const tw = hitStop(t);
       const H = heroesAt(tw);
       for (const [n, s] of Object.entries(H)) putHero(W, W.heroes[n], s);
-      if (r5 && bandOn(tw)) bandJade(tw);   // (v4b) she sings into the pencil; on her stop the free arm flings out; lip sync on line 27
+      if (r5 && bandOn(tw)) bandJade(tw);
+      if (r5 && RAP_V48 === 'face' && tw >= T1_CUT && tw < T5 && H.jade.anim === 'sing') rapJade(tw);   // (v48_act3) the rap groove + lip sync   // (v4b) she sings into the pencil; on her stop the free arm flings out; lip sync on line 27
       if (RC) recruitChord(t, camera, H, fxs);   // (v45_accents) Ricky's chord pops the RECRUIT window
       // ---- bugs / features
       const S = bugsAt(tw, T.beatAt(tw));

@@ -1,0 +1,17 @@
+{
+ "model": "bytedance/seedance-2.5",
+ "tag": "v48_dance_s1b_t2",
+ "notes": "v4.8 dance insert s1b; S0=91.5 (clip t = song t - S0 + lag); insert (92.566, 94.233)",
+ "input": {
+  "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, all three full body from head to shoes, the young woman in the centre, the curly-haired guitarist on the left and the striped-shirt guitarist on the right, same place and light. The band is jamming and she dances like a K-pop performer, every move landing on the beat: a side shuffle with a shoulder bounce, then on the three shouted \"hey\"s three sharp arm lines, punching out left, then right, then straight up, each one snapped and held, her head snapping with them; she finishes with a quick turn and a grin to the viewer. She shouts \"hey\" with the voice. The two guitarists lean in toward her and rock out, nodding on the beat. Same faces as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink; her hands stay empty; headphones stay round her neck; the white jacket keeps its orange bands. The curly-haired guitarist keeps his flat cap on; both men keep playing their guitars, hands on the strings. One continuous shot, no cuts. No captions, no text, no new objects, nobody else appears.",
+  "image": "file:media/cutscenes/_work/v48/dance/ff1.png",
+  "reference_audios": [
+   "file:media/cutscenes/_work/v48/dance/aud_s1_91.5_full.mp3"
+  ],
+  "duration": 5,
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false,
+  "use_virtual_avatar": true
+ }
+}

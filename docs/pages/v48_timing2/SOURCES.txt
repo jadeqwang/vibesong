@@ -1,0 +1,3 @@
+v48_timing2 (unit v48_acting r6): 06-only timing page, B3 at the fit (+0.933 s) -12..+12 frames, all 1080 build (frame-exact upscale v48_06B_t3_up24, clean 1420 MHz patch).
+v/06_B3fit24_shift±K.mp4 = engine/out/review/v48/acting/06_B3fit24_shift±K.mp4 re-encoded (crf 26). v/06_current.mp4 = v4.7. Publish with root = this directory.
+Apply ±K: cp media/cutscenes/paper_0223/paper_0223_v48_B3fit_shift±K.mp4 media/cutscenes/paper_0223/paper_0223_v48.mp4

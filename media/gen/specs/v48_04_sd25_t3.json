@@ -1,0 +1,17 @@
+{
+ "model": "bytedance/seedance-2.5",
+ "tag": "v48_04_sd25_t3",
+ "notes": "v4.8 card 04 acting (subtext-based, composition pin); S0=48.0 (clip t = song t - S0 + lag)",
+ "input": {
+  "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, the young woman in front of the faint blueprint grid and sketched cubes, which stay in place. The camera drifts slowly in toward her. She has just realised that she and her friends could hack the rules of their own world, and she's pretty sure of it. She sings it to the camera like a dare between friends: one eyebrow lifts and a sly half-smile spreads, as if to say '...right?' Small and confident, mostly in the eyes. She sings the words of the reference audio with precise lip sync. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Her hands stay empty. One continuous shot, no cuts. No captions, no text, no new objects.",
+  "image": "file:media/cutscenes/_work/v47/c04/ff04_cur.jpg",
+  "reference_audios": [
+   "file:media/cutscenes/_work/v47/c04/voc04_48.00_5s.mp3"
+  ],
+  "duration": 5,
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false,
+  "use_virtual_avatar": true
+ }
+}

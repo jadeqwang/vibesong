@@ -1,0 +1,194 @@
+<title>v4.8 Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Full cut on top, then one section per change: v4.8 vs v4.7 excerpts cut from the two full cuts at the same song times (switching keeps the playhead), a pick row each, one answer box. */
+:root {
+  --paper: #f6f4ef; --card: #fffdf9; --graphite: #2b2d31; --muted: #6a6c72; --rule: #dcd8cf;
+  --ink: #2f5bd3; --ink-bg: #e4ebfb; --ok: #2f7d4f; --ok-bg: #e3f1e8;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1b1c1f; --card: #232428; --graphite: #e8e6e1; --muted: #a2a3a8; --rule: #3a3b40;
+  --ink: #8fb0ff; --ink-bg: #22304f; --ok: #7fd3a0; --ok-bg: #1f3529; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #1b1c1f; --card: #232428; --graphite: #e8e6e1; --muted: #a2a3a8; --rule: #3a3b40;
+  --ink: #8fb0ff; --ink-bg: #22304f; --ok: #7fd3a0; --ok-bg: #1f3529; color-scheme: dark }
+body { background: var(--paper); color: var(--graphite); font: 15px/1.55 var(--body); margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; display: grid; gap: 40px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4.5vw, 38px); line-height: 1.1; }
+h1 .stroke { display: block; width: 100px; height: 5px; margin-top: 12px; border-radius: 3px; background: linear-gradient(90deg,#e8473c,#f2a33a,#f4d64a,#4cc28a,#3d8fe0,#8b5cd6); }
+h2 { font-size: 22px; }
+h2 .ts { font: 500 14px var(--mono); color: var(--muted); margin-right: 8px; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+section.cardsec { border-top: 1px solid var(--rule); padding-top: 28px; }
+blockquote { margin: 0; padding: 10px 16px; border-left: 3px solid var(--ink); background: var(--card); border-radius: 0 6px 6px 0; max-width: 68ch; }
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.stage video.on { visibility: visible; }
+.hud { position: absolute; left: 10px; top: 10px; font: 500 13px var(--mono); background: rgba(0,0,0,.65); color: #fff; padding: 3px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.vbtn { font: 500 14px var(--mono); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: var(--graphite); cursor: pointer; min-width: 64px; }
+.vbtn[aria-pressed="true"] { background: var(--ink-bg); border-color: var(--ink); color: var(--ink); }
+.tbtn { font: 600 14px var(--body); padding: 8px 16px; border-radius: 6px; border: 0; background: var(--graphite); color: var(--paper); cursor: pointer; }
+.tbtn.ghost { background: transparent; color: var(--graphite); border: 1px solid var(--rule); }
+.tbtn[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.keys { font-size: 13px; color: var(--muted); }
+kbd { font: 12px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--card); }
+.takes { display: grid; gap: 8px; }
+.take { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); cursor: pointer; }
+.take.cur { border-color: var(--ink); }
+.take b { font-family: var(--mono); font-weight: 500; }
+@media (max-width: 560px) { .take { grid-template-columns: 1fr; gap: 4px; } }
+.picklab { font: 600 14px var(--body); margin-right: 4px; }
+textarea { width: 100%; box-sizing: border-box; min-height: 48px; resize: vertical; font: 14px/1.4 var(--body); color: var(--graphite); background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 8px; }
+#out { font-family: var(--mono); font-size: 13px; min-height: 64px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <h1>v4.8 review<span class="stroke" aria-hidden="true"></span></h1>
+    <p>Everything since v4.7: the critique plan, your acting picks and timing, the 2:23 patch, and your v4.7 notes. Watch the full cut first, then each change against v4.7 below. Everything plays in the browser, so the sync is what YouTube and Twitter will show.</p>
+  </header>
+  <section style="display:grid;gap:12px">
+    <h2>The full cut</h2>
+    <video src="v/full_v4.8.mp4" controls playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;background:#000;border-radius:6px"></video>
+    <p class="muted">540p, compressed to fit the page (a little soft in fast 3D motion). The 1080p master comes after your notes.</p>
+  </section>
+  <p class="keys">In the sections below: click a stage first, then <kbd>1</kbd>/<kbd>2</kbd> switch v4.8 / v4.7 · <kbd>Space</kbd> play / pause · <kbd>L</kbd> loop on / off. Each excerpt is cut from the two full cuts at the same song times.</p>
+  <div id="cards" style="display:grid;gap:40px"></div>
+  <section class="cardsec">
+    <h2>Your notes</h2>
+    <label for="note" class="muted">Anything else: timing, likeness, what to push next</label>
+    <textarea id="note" placeholder="Notes on any section, with timestamps"></textarea>
+    <div class="row"><button class="tbtn" id="copy" type="button">Copy answers</button></div>
+    <textarea id="out" readonly aria-label="Answers to paste into chat"></textarea>
+  </section>
+</div>
+
+<script>
+const PREFIX = "v4.8 review: ";
+const VS = (id) => [
+  { k: "v4.8", f: "v48", d: "" },
+  { k: "v4.7", f: "v47", d: "" }
+];
+const CARDS = [
+  { id: "open", ts: "0:00", title: "Cold open: the whistle draws 一笔一画", t0: 0, loop: [0, 9],
+    subtext: "Plan A1 + A6: the opening moves from frame 0 for muted autoplay.",
+    dir: "The pencil writes 一笔一画 on the 2011 page, one character per whistle note, and pixel you hop across each one. The drawn title then becomes the pixel title (match cut, no second run). The page is aged, with a grey eraser on Charlie's desk and a draft lyric “the fixtures and the <s>features</s> functions”. The dedication now appears only at the end. Note: frame 0 changes, so the autoplay/thumbnail frame is new." },
+  { id: "gags", ts: "0:14", title: "Fewer gags in verse 1", t0: 14, loop: [14, 20],
+    subtext: "Plan A7: subtract.",
+    dir: "“NOT VERY EFFECTIVE...” and SHING! are gone. BOING! and SQUEAK! stay (SQUEAK pays off “TIP: COLOR IS HARD TO ERASE”)." },
+  { id: "chorus", ts: "0:41", title: "Chorus 1: the huddle and a full-frame fixtures/functions", t0: 40, loop: [40, 62],
+    subtext: "Plan A2: chorus 1 was the most static stretch.",
+    dir: "While you type the prompt, Charlie and Ricky run in and huddle around you (nodding, strumming on the beat), the camera pushes in and punches on ENTER. On “the fixtures and the functions” a graphite hatch sweeps the whole frame, then a rainbow wave from the pencil switches the level on; the two words stamp in. Your 0:48 card is your new pick (t2)." },
+  { id: "walk", ts: "1:21", title: "The dance-walk", t0: 79, loop: [81, 88],
+    subtext: "Your note: “maybe it can be more joyful, like dance moves maybe?”",
+    dir: "A bounce on every footfall and a groove in the upper body; Ricky swings his guitar neck up after the accent chords, Charlie tips his hat to you, and you hop-twirl into the whistle note at 1:24." },
+  { id: "rap", ts: "1:48", title: "Rap facing camera, and the flood as one wide", t0: 108, loop: [110, 124],
+    subtext: "Plan A4 + A9: your showcase was half shot from behind Charlie; the flood read as a rainbow donut.",
+    dir: "You perform the rap facing camera, nodding and swaying on the beat; Charlie keeps his cap. The doubled BUG→FEATURE tag is single. The paint flood is now one high wide shot with the colour wave sweeping across the whole world to the horizon. The 1:47 card before it is your pick (t1, at your +2)." },
+  { id: "bridge", ts: "2:02", title: "Bridge: quieter, one subtitle style", t0: 122, loop: [122, 131],
+    subtext: "Plan A5 + A8.",
+    dir: "No battle callouts over the bridge. Every sung line now uses the same dark subtitle box (the 2D game keeps it in its pixel font). Known cost: at 2:06 the box covers the bottom of the drawing you hold. The bridge card is your pick (t2, fit)." },
+  { id: "lock", ts: "2:15", title: "The 画 reveal", t0: 134, loop: [134, 142],
+    subtext: "Plan A3: we win by changing where we stand.",
+    dir: "One continuous camera move from a wrong angle into your eye-line: the shards barely move, so 画 forms because of where the camera stands, landing on the 2:19.7 slam. Watch 2:18.2–2:18.6, where your back passes through frame during the whip." },
+  { id: "gang", ts: "2:34", title: "Everyone sings the peak", t0: 152, loop: [154, 158.5],
+    subtext: "Plan A4: the +7-semitone peak was a still voxel close-up.",
+    dir: "A front-on wide: the three of you centred (Charlie strumming, Ricky playing, you with your arm up), the pink Eraser and the bug-features flanking you. The bugs stand in a different layout for this one shot, so they jump between cuts." },
+  { id: "drop2", ts: "2:48", title: "Drop-2 setup without HUD, paper under the pencil", t0: 168, loop: [170, 178],
+    subtext: "Plan A7 + A10.",
+    dir: "No REALITY/LOADING bars over the pencil close-up, the 一笔一画 slam or the drop. The pink-striped “tablecloth” under the pencil now reads as cream paper with the pencil's rainbow line." },
+  { id: "outro", ts: "3:06", title: "Outro: the aged 2011 page and the erasers", t0: 186, loop: [186, 201.2],
+    subtext: "Plan A6: tie the Eraser to the drawer.",
+    dir: "The 2011 page is aged to match the opening (yellowed, coffee ring) with the grey eraser on Charlie's desk; the 2026 end page has a pink eraser on the desk." }
+].map(c => ({ ...c, extra: ["needs work"], takes: VS(c.id) }));
+CARDS.push({ id: "dance", ts: "demo", title: "Dance library demo (not in the cut yet)", t0: 161.5, loop: [161.5, 168.2],
+  subtext: "Your v4.7 note: “wondering if her choreography while they're playing could be better, like dance moves as good as the shots in rare earth techno remix.”",
+  dir: "A bench test of the new beat-locked dance moves (groove, two-step, sharp points on the accents, a spin, a finishing pose) on plain floor. If you like the direction, I'll wire it into the shots where Charlie and Ricky play (1:30 laser, 1:47 band, 2:30 jam, the cart ride, the drop-2 slabs). The voxel figures have no fingers and blocky joints, so it's livelier, not K-pop sharp.",
+  takes: [{ k: "demo", f: "demo", d: "" }], pickOnly: ["wire it in", "needs work", "skip it"] });
+const KEY = "v48-review-picks"; let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} out(); };
+const P = [];
+let active = 0;
+const root = document.getElementById("cards");
+CARDS.forEach((C, ci) => {
+  const sec = document.createElement("section"); sec.className = "cardsec";
+  sec.innerHTML = `<h2><span class="ts">${C.ts}</span>${C.title}</h2><blockquote>${C.subtext}</blockquote>
+    <p class="muted">${C.dir}</p><div class="stage"><span class="hud"></span></div><div class="row vars" role="group" aria-label="Version"></div>
+    <div class="row"><button class="tbtn play" type="button">Play</button><button class="tbtn ghost loop" type="button" aria-pressed="true">Loop</button>
+    <button class="tbtn ghost restart" type="button">Back to start</button></div>
+    <div class="row pick" role="group" aria-label="Your pick"><span class="picklab">Pick:</span></div>`;
+  root.appendChild(sec);
+  const stage = sec.querySelector(".stage"), hud = sec.querySelector(".hud");
+  const L = [C.loop[0] - C.t0, C.loop[1] - C.t0];
+  const p = { C, cur: 0, playing: false, looping: true, L, hud };
+  p.vids = C.takes.map(v => { const el = document.createElement("video"); el.src = `v/${C.id}_${v.f}.mp4`; el.preload = "metadata"; el.playsInline = true; el.muted = true; stage.insertBefore(el, hud); return el; });
+  p.vids[0].classList.add("on");
+  p.vbtns = C.takes.map((v, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "vbtn"; b.textContent = v.k; b.onclick = () => { active = ci; show(p, i); }; sec.querySelector(".vars").appendChild(b); return b; });
+  p.playBtn = sec.querySelector(".play"); p.loopBtn = sec.querySelector(".loop");
+  p.playBtn.onclick = () => { active = ci; setPlaying(p, !p.playing); };
+  p.loopBtn.onclick = () => { p.looping = !p.looping; label(p); };
+  sec.querySelector(".restart").onclick = () => { p.vids[p.cur].currentTime = p.looping ? L[0] : 0; };
+  stage.onclick = () => { active = ci; setPlaying(p, !p.playing); };
+  p.vids.forEach(v => v.addEventListener("ended", () => { if (v === p.vids[p.cur]) { p.playing = false; label(p); } }));
+  const pickRow = sec.querySelector(".pick");
+  const labs = C.pickOnly || [...C.takes.map(v => v.k), ...(C.extra || [])];
+  p.pbtns = labs.map(lab => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "vbtn"; b.textContent = lab;
+    b.onclick = () => { st[C.id] = st[C.id] === lab ? "" : lab; p.pbtns.forEach(x => x.setAttribute("aria-pressed", x.textContent === st[C.id])); save(); };
+    b.setAttribute("aria-pressed", st[C.id] === lab); pickRow.appendChild(b); return b;
+  });
+  P.push(p); sync(p); label(p);
+});
+function show(p, i) {
+  if (i === p.cur) return;
+  const a = p.vids[p.cur], b = p.vids[i];
+  b.currentTime = a.currentTime;
+  if (p.playing) { b.muted = false; b.play().catch(() => {}); a.pause(); }
+  a.muted = true; a.classList.remove("on"); b.classList.add("on");
+  p.cur = i; sync(p);
+}
+function sync(p) { p.vbtns.forEach((b, i) => b.setAttribute("aria-pressed", i === p.cur)); }
+function label(p) { p.playBtn.textContent = p.playing ? "Pause" : "Play"; p.loopBtn.setAttribute("aria-pressed", p.looping); }
+function setPlaying(p, on) {
+  if (on) P.forEach(q => { if (q !== p && q.playing) setPlaying(q, false); });
+  p.playing = on; const v = p.vids[p.cur];
+  if (on) { p.vids.forEach(x => { if (x.preload !== "auto") x.preload = "auto"; }); if (p.looping && (v.currentTime < p.L[0] || v.currentTime > p.L[1])) v.currentTime = p.L[0]; v.muted = false; v.play().catch(() => { p.playing = false; label(p); }); }
+  else v.pause();
+  label(p);
+}
+(function tick() {
+  P.forEach(p => { const v = p.vids[p.cur];
+    if (p.playing && p.looping && v.currentTime >= p.L[1]) v.currentTime = p.L[0];
+    const t = p.C.t0 + v.currentTime, m = Math.floor(t / 60), s = (t - m * 60).toFixed(1).padStart(4, "0");
+    p.hud.textContent = `${p.C.takes[p.cur].k} · ${m}:${s}`; });
+  requestAnimationFrame(tick);
+})();
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  const p = P[active]; const n = "12".indexOf(e.key);
+  if (n >= 0 && n < p.vids.length) { show(p, n); e.preventDefault(); }
+  else if (e.key === " ") { setPlaying(p, !p.playing); e.preventDefault(); }
+  else if (e.key === "l" || e.key === "L") { p.looping = !p.looping; label(p); }
+});
+const note = document.getElementById("note"), outEl = document.getElementById("out");
+note.value = st.note || ""; note.oninput = () => { st.note = note.value; save(); };
+function out() { outEl.value = PREFIX + CARDS.map(C => `${C.id}=${st[C.id] || "unmarked"}`).join(", ") + (st.note && st.note.trim() ? " — " + st.note.trim() : ""); }
+document.getElementById("copy").onclick = async (e) => {
+  const b = e.currentTarget; out();
+  try { await navigator.clipboard.writeText(outEl.value); b.textContent = "Copied"; }
+  catch (err) { outEl.focus(); outEl.select(); b.textContent = "Selected, press Ctrl+C"; }
+  setTimeout(() => { b.textContent = "Copy answers"; }, 1800);
+};
+out();
+</script>

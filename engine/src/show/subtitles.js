@@ -11,6 +11,16 @@
 // frame interrupts does not come back after it. Line 33 (Fixtures 打底 functions 上色) lies wholly inside the paint-flood
 // clear frame (119.0-123.354), so it is never subtitled: zero UI there by design (docs/v4_passB_brief.md).
 
+/** (v48_subtract, A8) ONE-LINE SWITCH: one lyric style for every sung line.
+ *  'cartridge_pixel' = the dark-box subtitle (sung line on top, karaoke-lit, translation below) for EVERY sung line; the 2D game
+ *  (0-80.8, CARTRIDGE + VOID) keeps the same box/slot/colours in its pixel font. Lines 24 (绽), 27 (舞台) and 35 (答), where
+ *  only one big character is in the world, now get the standard box instead of the small handwritten gloss (type/beats.js);
+ *  the couplet (34) keeps its in-world line and its two glosses become dark-box chips (type/couplet.js).
+ *  'all' (the smooth sans box in the 2D game too) is NOT built: the 2D UI is drawn on the 320x180 game grid (core/ui.js).
+ *  null = v4.7. */
+export const SUBS_V48 = 'cartridge_pixel';
+const V48 = SUBS_V48 != null;
+
 /** LOCKED 2026-10-14 (Jade): Chinese subtitle for the intro chant. */
 export const CHANT_ZH = '画出来，跑起来，上线！';
 /** per-word split of CHANT_ZH, aligned to PAINT IT / RUN IT / SHIP IT */
@@ -32,16 +42,16 @@ export const SUBS = {
   16: { sung: 'en', top: 'And everything goes from there', bot: '一切从这里出发' },
   17: { sung: 'zh', top: '一切从这里出发！', bot: 'everything starts from here!', inWorld: true },   // the characters draw on screen (act2 chorus)
   18: { sung: 'zh', top: '一笔一画！', bot: 'stroke by stroke!', inWorld: true },   // the four characters slam (the turn)
-  24: { sung: 'en', top: 'Everything I love about life just blossoms', bot: '我爱的一切，都在绽放', inWorld: true },   // (v4B type) big 绽 + gloss (type.zhan)
+  24: { sung: 'en', top: 'Everything I love about life just blossoms', bot: '我爱的一切，都在绽放', inWorld: !V48 },   // (v4B type) big 绽 + gloss (type.zhan)
   25: { sung: 'en', top: 'because', bot: '因为', inWorld: true },
   26: { sung: 'en', top: 'my imagination is linked to my everyday life', bot: '我的想象，连着我的日常' },
-  27: { sung: 'zh', top: '世界 是我的舞台', bot: 'the world is my stage', inWorld: true },   // (v4B type) big 舞台 + gloss (type.wutai)
+  27: { sung: 'zh', top: '世界 是我的舞台', bot: 'the world is my stage', inWorld: !V48 },   // (v4B type) big 舞台 + gloss (type.wutai)
   28: { sung: 'zh', top: '不用背语法 我只说出想法', bot: "no need to memorize syntax, I just say what I'm thinking" },
   30: { sung: 'zh', top: '一句话 屏幕上就开出花', bot: 'one sentence and flowers bloom on the screen' },
   32: { sung: 'zh', top: 'Bug 也不怕 就当草稿再画', bot: 'not scared of bugs, call it a draft and draw again' },
   33: { sung: 'zh', top: 'Fixtures 打底 functions 上色', bot: 'fixtures lay the base, functions add the color' },
   34: { sung: 'zh', top: '是一幅画 也是一段代码', bot: "it's a painting, and it's also code", inWorld: true },   // (v4B type) the split couplet (type.couplet)
-  35: { sung: 'zh', top: '一笔一画 都是我的回答', bot: 'every stroke is my answer', inWorld: true },   // (v4B type) big 答 + gloss on the paper card (type.da)
+  35: { sung: 'zh', top: '一笔一画 都是我的回答', bot: 'every stroke is my answer', inWorld: !V48 },   // (v4B type) big 答 + gloss on the paper card (type.da)
   36: { sung: 'zh', top: '是一幅画 也是一段代码', bot: "it's a painting, and it's also code" },
   37: { sung: 'zh', top: '一笔一画 都是我的回答', bot: 'every stroke is my answer' },
   38: { sung: 'en', top: 'I think about stuff I read', bot: '我想着读过的东西' },

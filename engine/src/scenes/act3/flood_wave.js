@@ -38,6 +38,11 @@ export const K9T = { hero0: 118.525, plant: 119.02, race0: 120.135, wide: 120.94
  *  119.02 and races outward (lip thrown out), through the front-on camera (~119.7, it fills the lens), on into the race (continuous
  *  with the race ring at 120.135: R 210, H 160). Off with ?flood4=0 (the round-4 horn). */
 export function floodRingOn() { try { if (new URLSearchParams(globalThis.location?.search || '').get('flood4') === '0') return false; } catch (e) { /* no location */ } return R5(); }
+/** (v48_act3, A9) 'wide' = after the front-on plant, cut on the beat 119.33 to ONE high wide held to the recruit (121.405): the ring
+ *  runs out as a low hatched crest band and the grey world turns to colour behind it across the whole frame (replaces the ring
+ *  pass through the lens, the overhead "donut" pass, the crest chase and the 120.94 wide). null = v4.7. Camera: act3/battle.js. */
+export const FLOOD_V48 = 'wide';
+export const FLOOD_WIDE_CUT = 119.33;
 /** the ring's radius from the plant to the race (pure in t): 14 -> 210 over 119.02-120.135 */
 export const ringR = (t) => 14 + 196 * Math.pow(clamp01((t - K9T.plant) / (K9T.race0 - K9T.plant)), 0.85);
 
@@ -182,7 +187,8 @@ export function makeFloodWave(W, { centre, ground, psi = 2.62, psiFrom = null, t
   const Lh = (s) => 20 + 275 * (1 - Math.exp(-s / 0.3)) + 12 * s;   // the horn peels out along its spine (M5: bigger in the world)
   const s0r = K9T.race0 - K9T.plant;
   const RING = floodRingOn();
-  function state(t) {
+  function state(t) { const ws = state0(t); if (ws && FLOOD_V48 === 'wide' && t >= FLOOD_WIDE_CUT) ws.H = Math.min(420, 30 + 0.045 * ws.R) * smooth(0, 0.12, ws.s); return ws; }   // (v48_act3) the one high wide: a low hatched crest band, never a tall ring wall (it read as a rainbow donut)
+  function state0(t) {
     const s = t - K9T.plant; if (s < 0) return null;
     if (RING && t < K9T.race0) {   // (v4b) the ring from the plant (see floodRingOn)
       const R = ringR(t); const H = (10 + 0.2 * R + 120 * Math.pow(smooth(80, 150, R), 1.4)) * smooth(0, 0.12, s);   // low round her (still 07), rearing up as it reaches the lens

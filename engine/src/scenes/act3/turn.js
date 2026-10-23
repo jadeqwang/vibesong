@@ -23,7 +23,7 @@ import { buildTurnProps, STEP, colX, colTop, STROKE, strokeCurve, strokeTopAt, S
 import { makeTurnUI } from './turn_ui.js';
 import { LAUNCH } from '../act2/launch_set.js';
 import { R4, ensurePB, ensureR4 } from './prebattle_props.js';
-import { MotionTrack } from '../../core/motion/index.js';
+import { MotionTrack, keyedClip } from '../../core/motion/index.js';
 
 const DEG = Math.PI / 180;
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -113,6 +113,16 @@ const walkZ = (n, t) => ZOF[n] + ({ jade: -5 * Math.sin(2 * Math.PI * runU(t) * 
 //   lead : swoops round to the front and backs up ahead of them, low, long lens: a hero walk into the lens (faces), they grow in frame
 //   side : a low, close side dolly at hip height that lags behind them, so they stride across the frame toward the road ahead
 const WALK_V44 = 'orbit';   // (v4.5) Jade picked orbit
+// ---------------------------------------------------------------- (v48 walk) the walk becomes a DANCE-walk (Jade on v4.7: "the walking is
+// no longer glitchy, which is good, but like, maybe it can be more joyful, like dance moves maybe?"). Same paths, same beat-locked footfalls,
+// same orbit camera; on top: a bounce (a knee dip on every footfall = every beat), an upper-body groove (UAL 'dance', CC0, at partial weight,
+// one loop per 2 beats; Ricky's arms stay on the Strat), Ricky swings the neck up after each accent chord, Charlie tips his hat to Jade.
+// 'twirl' adds Jade's hop-twirl into the 84.15 whistle flick.  ONE-LINE SWITCH: WALK_V48 = 'twirl' | 'groove' | null (null = v4.7).
+const WALK_V48 = 'twirl';
+const V48 = { dip: { jade: 3.4, charlie: 3.0, ricky: 3.2 },   // knee-dip depth on each footfall (world u; ~5 cm)
+  grooveMask: { jade: { body: 0.3, head: 0.45, shoulderR: 0.35, elbowR: 0.3, shoulderL: 0.4, elbowL: 0.35 },
+    charlie: { body: 0.35, head: 0.5, shoulderR: 0.4, elbowR: 0.35, shoulderL: 0.4, elbowL: 0.35 }, ricky: { body: 0.4, head: 0.55 } },
+  twirl: [83.70, 84.10], hop: 7, tip: [83.95, 84.6] };
 const V44 = {
   go: { jade: 82.294, ricky: 82.294, charlie: 82.706 },        // step-off: Jade + Ricky on the 82.294 accent, Charlie a beat later
   mps: { jade: 1.46, charlie: 1.66, ricky: 1.68 },             // walking speeds (m/s): Ricky / Charlie draw level, then ahead (echelon)
@@ -348,7 +358,21 @@ export async function setup(ctx) {
       const ff = (n) => tr[n].footfalls().filter((f) => f.t > paths[n].go && f.t < RUN_END).map((f) => (T.beatAt(f.t) % 1).toFixed(2));
       console.log(`[engine] [v44 walk] ${WALK_V44}: unit ${F.jade.unit.toFixed(3)} M ${M.toFixed(1)}; x at 86.385 ${['jade', 'charlie', 'ricky'].map((n) => n + ' ' + tr[n].state(RUN_END).x.toFixed(0)).join(' ')}; beat lock ${['jade', 'charlie', 'ricky'].map((n) => n + ' r=' + tr[n].beatLock?.r).join(' ')}; footfall beat phases J ${ff('jade').join(',')}`);
       for (const n of ['jade', 'charlie', 'ricky']) if (tr[n].warnings.length) console.log('[engine] [v44 walk] warn ' + tr[n].warnings.join('; '));
-      return { PB, R, F, tr, paths, v44: true };
+      let tw = null;
+      if (WALK_V48) {   // (v48 walk) per-hero track views: the beat dip (y) and Jade's twirl (heading + hop) on top of the walk
+        const dip = (n, t) => { const k = smooth(paths[n].go + 0.15, paths[n].go + 0.55, t) * (1 - smooth(86.25, 86.55, t)); if (k <= 0) return 0;
+          const f = ((T.beatAt(t - 0.02) % 1) + 1) % 1; const c = 0.5 + 0.5 * Math.cos(2 * Math.PI * f); return k * V48.dip[n] * (F[n].unit / F.jade.unit) * c * c; };
+        const spin = (t) => { if (WALK_V48 !== 'twirl') return null; const [a, b] = V48.twirl; if (t <= a || t >= b) return null; const u = (t - a) / (b - a);
+          return { h: 2 * Math.PI * u * u * (3 - 2 * u), y: V48.hop * Math.sin(Math.PI * u) }; };
+        const wrap = (n) => { const w = Object.create(tr[n]); w.id = null;
+          w.state = (t) => { const s0 = tr[n].state(t); const sp = n === 'jade' ? spin(t) : null; return { ...s0, y: s0.y - dip(n, t) + (sp ? sp.y : 0), h: s0.h + (sp ? sp.h : 0) }; }; return w; };
+        tw = { jade: wrap('jade'), charlie: wrap('charlie'), ricky: wrap('ricky') };
+        const C = R.clips.clips;   // synthetic keyed layers (new names only; the shared library is otherwise untouched)
+        if (!C.v48_tip) C.v48_tip = keyedClip('v48_tip', [[0, {}], [0.4, { shoulderR: [-15, 0, 100], elbowR: [0, 0, 128] }], [0.62, { shoulderR: [-15, 0, 100], elbowR: [0, 0, 128], head: [0, 0, -14] }], [1, { shoulderR: [-12, 0, 96], elbowR: [0, 0, 124], head: [0, 0, 2] }]]);
+        if (!C.v48_tuck) C.v48_tuck = keyedClip('v48_tuck', [[0, { hipR: [0, 0, 34], kneeR: [0, 0, -62], hipL: [0, 0, 12], kneeL: [0, 0, -70] }], [1, { hipR: [0, 0, 34], kneeR: [0, 0, -62], hipL: [0, 0, 12], kneeL: [0, 0, -70] }]]);
+        console.log(`[engine] [v48 walk] ${WALK_V48}: dip ${JSON.stringify(V48.dip)}${WALK_V48 === 'twirl' ? ', twirl ' + V48.twirl.join('-') : ''}`);
+      }
+      return { PB, R, F, tr, paths, v44: true, tw };
     }
     const paths = walkPaths(land, tF);
     const tr = {}; for (const n of ['jade', 'charlie', 'ricky']) tr[n] = mk(n).follow((t) => [paths[n].x(t), walkZ(n, t)], { until: 86.6, cadence: W_CAD[n] }).build();
@@ -395,6 +419,17 @@ export async function setup(ctx) {
     WLOOK.ricky.push({ at: head('jade'), t0: 84.15, t1: 84.95, fade: 0.2 });
     WL.charlie.push({ clip: 'talk', t0: 83.28, t1: 84.2, fade: 0.18, mask: 'arms', p: (t) => 0.15 + (t - 83.28) / 2.93 });
     WL.ricky.push({ anim: 'chord', t0: 83.38, t1: 84.95, fade: 0.12, mask: 'armsHead', p: strum });
+    if (WALK_V48) {   // (v48 walk) groove first (the actions above blend over it), then the new beats
+      const grooveP = (t) => ((T.beatAt(t) / 2) % 1 + 1) % 1;
+      for (const n of ['jade', 'charlie', 'ricky']) WL[n].unshift({ clip: 'dance', t0: MO.paths[n].go + 0.25, t1: 86.6, fade: 0.35, mask: V48.grooveMask[n], p: grooveP });
+      for (const te of ALL_CLICKS.slice(0, 3)) WL.ricky.push({ anim: 'sustain', t0: te + 0.05, t1: te + 0.5, fade: 0.1, mask: 'upper', p: () => 0 });   // neck up after the chord
+      const tl = WL.charlie.find((L) => L.clip === 'talk'); if (tl) tl.t1 = V48.tip[0] + 0.05;   // he talks, then tips his hat to her
+      WL.charlie.push({ clip: 'v48_tip', t0: V48.tip[0], t1: V48.tip[1], fade: 0.12, mask: { shoulderR: 1, elbowR: 1, head: 0.8 }, p: (t) => clamp01((t - V48.tip[0]) / (V48.tip[1] - V48.tip[0])) });
+      WLOOK.charlie.push({ at: head('jade'), t0: V48.tip[0], t1: V48.tip[1], fade: 0.12 });
+      if (WALK_V48 === 'twirl') { const [a, b] = V48.twirl;
+        WLOOK.jade[WLOOK.jade.findIndex((L) => L.t0 === 83.2)].t1 = a - 0.05;   // she looks at Charlie, then twirls into the flick
+        WL.jade.push({ clip: 'v48_tuck', t0: a - 0.02, t1: b + 0.02, fade: 0.1, mask: { hipR: 1, kneeR: 1, hipL: 1, kneeL: 1 }, p: () => 0.5 }); }
+    }
   }
 
   // fly-over camera keys (anchor = Jade's x); the first key is the turn's end pose
@@ -505,7 +540,8 @@ export async function setup(ctx) {
         for (const n of ['jade', 'charlie', 'ricky']) {
           if (t < W_LAND[n] - 1e-6) continue;
           const fig = n === 'charlie' && hatOff(t) ? F.charlieNH : F[n]; fig.group.visible = true;
-          fig.apply(MO.tr[n], t, { layers: WL[n], look: WLOOK[n], pencil: n === 'jade' }); HP[n] = fig;
+          const tw = MO.tw?.[n]; const air = WALK_V48 === 'twirl' && n === 'jade' && t > V48.twirl[0] && t < V48.twirl[1];   // (v48 walk) FK in the hop
+          fig.apply(tw || MO.tr[n], t, { layers: WL[n], look: WLOOK[n], pencil: n === 'jade', ik: !air }); HP[n] = fig;
         }
       }
       // ---- the hat parachute: Charlie under the canopy, Jade (front boot) + Ricky (back boot) dangling

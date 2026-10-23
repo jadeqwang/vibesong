@@ -59,7 +59,17 @@ export const CART_V45 = 'power';
 export const LOCK_V45 = 'strum';
 // (v47_boss, Jade 2026-10-19 on v4.6 at 2:10) the boss fight 129.385-143.4 (docs/v47_boss_design.md): null = v4.6 | 'coverage' (establish /
 // Ricky casts / the charge) | 'coverage_ui' (+ two JRPG callouts: who casts the braid, what the Eraser does) | 'arena' (one locked wide)
-export const BOSS_V47 = 'coverage_ui';   // (coord v4.7) live = callouts; 'coverage' = same without them
+export const BOSS_V47 = 'coverage';   // (v48_act4, brief A5: the bridge is the quiet section) 'coverage_ui' = v4.7's callouts
+// (v48_act4, Jade 2026-10-21 agreed docs/v48_brief.md) null = v4.7 for each:
+//   LOCK_V48 'reveal' (A3): the 画 lock as an anamorphic REVEAL: one continuous move 135.6 -> 139.395 from a wrong angle (behind-left and
+//     high, ~55 deg off her line, where the shards are tilted pieces at scattered depths and the rub trails are long smears) into Jade's eye;
+//     the shards barely move (chaos x0.25), so 画 assembles because of where we stand, not because the pieces fly in
+//   GANG_V48 'front' (A4b): 155.363-156.956 "And everything goes from there": the front-on eye-level wide of all nine (Jade arm up, singing)
+//     replaces the held voxel close-up on Jade
+//   HUD_V48 'calm' (A7): no REALITY LV2 -> LV3 bar over the pencil close-up and the 一笔一画 slam (172.44 -> 173.02)
+export const LOCK_V48 = 'reveal';
+export const GANG_V48 = 'front';
+export const HUD_V48 = 'calm';
 /** the bar's steps for the cart (hud2d opts.steps): the same strums as CART.steps below, from cues (K is built later in setup) */
 function cartSteps() { const b = T.cue('act4.build'), e = T.cue('act4.eights'), acc = [163.715, 164.112, 164.708, 164.907, 165.502, 165.701, 166.098, 166.694, 166.892, 167.288, 167.883];
   return [...new Set([...T.beatsIn(b - 0.01, e - 0.01, 1), ...acc, T.cue('act4.chufa_accent')].filter((x) => x < e - 0.01).map((x) => Math.round(T.snap(x) * 1000) / 1000)), e].sort((a, c) => a - c); }
@@ -181,14 +191,14 @@ export async function setup(ctx) {
     const lockU = T.clamp01((t - K.stop) / (K.stop2 - K.stop));
     field.pose({
       t, drift: t < K.stop ? 26 : 26 * (1 - lockU),
-      chaosOf: (Fr) => {
+      chaosOf: (Fr) => (LOCK_V48 === 'reveal' ? 0.25 : 1) * ((Fr) => {
         if (t >= K.slam) return 0;
         if (t < K.stop) return 1;
         if (Fr.stroke === 0 && t >= T.snap(K.lone)) return 0;                     // the lone hit: 一 snaps home
         const own = T.clamp01((t - K.stop - Fr.order * 0.5) / (K.stop2 - K.stop - 0.4));
         const c = 1 - T.ease.inOut(own);
         return Math.max(c, t >= K.stop2 ? 0.06 * (1 + 0.5 * Math.sin(t * 9 + Fr.phase)) : 0);   // "almost"
-      },
+      })(Fr),
     });
     // spiral
     spiral.visible = t >= K.ht[1] - 0.05 && t < K.down + 1.5;
@@ -377,6 +387,7 @@ export async function setup(ctx) {
   function ringState(t) {
     for (const r of rings) r.visible = false;
     if (r5 && t >= K.gang && t < K.roll[0]) {   // (act4 r5) Ricky's rings run the colour up each chunk Jade colours
+      if (inFront48(t)) return;   // (v48_act4) the chunks are out of this shot
       const ci = colourT.findIndex((x) => t >= x && t < x + 0.7); if (ci < 0) return; ringMat.uniforms.uT.value = t; ringMat.uniforms.uA.value = 1;
       rings.forEach((r, i) => { const u = T.span(t, colourT[ci] + 0.1 * i, colourT[ci] + 0.1 * i + 0.4); if (u <= 0 || u >= 1) return; r.visible = true;
         r.position.copy(CHUNKS[ci]).setY(CHUNKS[ci].y + 1 + 30 * T.ease.out(u)); r.rotation.set(0, 0, 0); const g = 1 + 0.12 * Math.sin(Math.PI * u); r.scale.set(17 * g, 1, 17 * g); });
@@ -712,7 +723,8 @@ export async function setup(ctx) {
         const p = lerpV(a, b, u); p.y += 4 * 30 * u * (1 - u);
         placeHero(H.jade, p, fwd, { anim: 'jump', t: u < 0.5 ? 0 : 1, frame: u < 0.5 ? 0 : 1, pencil: true });
       } else {
-        const hideAtEye = r5 ? (t > K.lone + 0.1 && t < K.slam + 2.0) : (t > K.stop2 - 0.2 && t < K.slam + 2.0);  // the camera IS her eye (r5: the whip starts on the lone hit)
+        const hideAtEye = LOCK_V48 === 'reveal' ? (t < K.slam ? lockPos48(t).distanceTo(E) < 70 : t < K.slam + 2.0)   // (v48_act4) only once the lens is inside her head
+          : r5 ? (t > K.lone + 0.1 && t < K.slam + 2.0) : (t > K.stop2 - 0.2 && t < K.slam + 2.0);  // the camera IS her eye (r5: the whip starts on the lone hit)
         placeHero(H.jade, J, r5 ? F5 : fwd, { anim: 'draw_graphite', frame: 0, pencil: true });   // (act4 r5) she faces the 画 (28 deg left of the sun)
         if (B47 && t >= T.snap(V4B.lockFront) - 1e-6) {   // (v47_boss) the turn: she lowers the pencil (never aimed at it) and looks to her left, at the Eraser (screen right; card 06 = Jade left, Eraser right)
           const u = T.ease.inOut(T.span(t, V4B.lockFront, V4B.lockFront + 0.35));
@@ -751,6 +763,12 @@ export async function setup(ctx) {
     lamp: V(1452, 0, 376), button: V(1452, 0, 530), bridge: V(1372, 0, 452), wheel: V(1330, 0, 548), glider: V(1402, 0, 452),
   };
   const GANG = r5 ? GANG5 : GANG3;
+  // (v48_act4) A4b the front-on peak shot (155.363-156.956, V4B.swarm[0..1]): the three in a line, the Eraser + features flanking at the
+  // frame edges a step behind (screen right = -z from the camera at +x); everyone pops back to their lanes on the next cut
+  const FL48 = { ricky: V(1258, 0, 400), jade: V(1262, 0, 452), charlie: V(1258, 0, 504), eraser: V(1226, 0, 322), wheel: V(1252, 0, 290),
+    lamp: V(1244, 0, 590), button: V(1262, 0, 566), bridge: V(1224, 0, 616), glider: V(1196, GY + 128, 452) };
+  FL48.e8 = T.beatsIn(155.36 - 0.01, 156.96, 2); FL48.q = T.beatsIn(155.36 - 0.01, 156.96, 1);
+  function inFront48(t) { return GANG_V48 === 'front' && r5 && t >= T.snap(V4B.swarm[0]) - 1e-6 && t < T.snap(V4B.swarm[1]) - 1e-6; }
   for (const v of Object.values(GANG)) onFloor(v);
   const CHUNKS = (r5 ? [V(1372, 0, 404), V(1372, 0, 500), V(1426, 0, 440), V(1426, 0, 504)] : [V(1338, 0, 404), V(1318, 0, 452), V(1336, 0, 500), V(1306, 0, 404)]).map(onFloor);   // Charlie's hats seed them
   const gangBeats = T.beatsIn(K.gang, K.roll[0], 1);
@@ -777,6 +795,7 @@ export async function setup(ctx) {
       const jp = jadeRB(Math.max(K.rebuilt, t - 0.9)).p; const pos = onFloor(jp.clone().add(V(-30, 0, 34)));
       return { pos, yaw: Math.PI / 2 - 0.5, scrub: 0.12 * Math.sin(t * 14), lean: 0.06 * Math.sin(t * 7) };
     }
+    if (t < K.roll[0] && inFront48(t)) return { pos: onFloor(FL48.eraser.clone()), yaw: Math.PI / 2 + 0.3, scrub: 0, lean: 0.06 * Math.sin(T.beatAt(t) * Math.PI), wave: Math.sin(T.beatAt(t) * Math.PI) };   // (v48_act4) bobbing, singing, facing us
     if (t < K.roll[0]) return { pos: GANG.eraser.clone(), yaw: Math.PI / 2 - 0.2, scrub: 0.1 * Math.sin(t * 13), lean: 0.05 * Math.sin(t * 6.5) };
     const slot = cartRig.world('eraser', cartFrame(t)); const u = asmU('eraser', t);
     const p = lerpV(GANG.eraser, slot.p, u); p.y += 45 * Math.sin(Math.PI * u);
@@ -1009,6 +1028,13 @@ export async function setup(ctx) {
       placeHero(H.ricky, onFloor(RB.clone().add(V(-62, 0, 26))), V(1, 0, 0.1), { anim: t >= tFun - 0.05 ? (t < tFun + 0.3 ? 'chord' : 'sustain') : 'idle', t: t >= tFun - 0.05 ? t - tFun + 0.05 : t, pencil: false });
       return;
     }
+    if (t < K.roll[0] && inFront48(t)) {   // (v48_act4) A4b the peak: the three in a line facing us, performing on the beat
+      const nod = T.beatPulse(t, 1, 0.13), dip = T.beatPulse(t, 2, 0.09);
+      playFig(H.ricky, 'ricky', onFloor(FL48.ricky.clone()), V(1, 0, 0.18).normalize(), strumP(t, FL48.q, 0.08), { nod, lean: 0.4 * T.beatPulse(t, 1, 0.2), dip: 0.6 * dip });
+      playFig(H.charlie, 'charlie', onFloor(FL48.charlie.clone()), V(1, 0, -0.18).normalize(), strumP(t, FL48.e8, 0.06), { nod: T.beatPulse(t + 0.05, 1, 0.13), lean: 0, dip });
+      placeHero(H.jade, onFloor(FL48.jade.clone()).add(V(0, 2 * b, 0)), V(1, 0, 0), { anim: 'victory', t, pencil: true });   // simple: arm up, singing (the dance library comes later)
+      return;
+    }
     if (t < K.roll[0]) {   // ---- GANG: all nine in parallel
       const ci = chunkT.filter((x) => t >= x).length - 1;                  // the newest chunk
       const throwing = gangBeats.some((x, i) => i % 3 === 0 && t >= x - 0.05 && t < x + 0.3);
@@ -1078,6 +1104,14 @@ export async function setup(ctx) {
       put('bridge', onFloor(RB.clone().add(V(-30, 0, 70))), 'idle', {}, 1, 0.2);
       const wz = 300 + ((t - K.rebuilt) * 45) % 160; put('wheel', onFloor(V(RB.x - 95, 0, wz)), 'roll', { dist: (t - K.rebuilt) * 45 }, 1, -Math.PI / 2);
       const a = (t - K.rebuilt) * 0.9; put('glider', V(RB.x + Math.cos(a) * 70, GY + 95 + 8 * Math.sin(t * 1.4), RB.z + Math.sin(a) * 60), 'use', {}, 1, -a - Math.PI / 2);
+      return;
+    }
+    if (t < K.roll[0] && inFront48(t)) {   // (v48_act4) A4b: the features flank the three at the frame edges, a step behind, dancing (chunks/haul hidden)
+      put('lamp', onFloor(FL48.lamp.clone()), 'dance', { glow: 1 }, 1, -0.4); lampLights[0].position.copy(FL48.lamp).add(V(0, 34, 0)); lampLights[0].intensity = 1400 * (0.8 + 0.4 * bp);
+      put('button', onFloor(FL48.button.clone()), 'dance', {}, 1, -0.3);
+      put('bridge', onFloor(FL48.bridge.clone()), 'dance', {}, 1, -0.5);
+      put('wheel', onFloor(FL48.wheel.clone()), 'dance', {}, 1, 0.4);
+      put('glider', FL48.glider.clone().add(V(0, 6 * Math.sin(t * 2.2), 0)), 'use', { bank: 0.15 * Math.sin(t * 1.3) }, 1, Math.PI / 2);
       return;
     }
     if (t < K.roll[0]) {   // ---- the gang: all nine in parallel
@@ -1234,6 +1268,21 @@ export async function setup(ctx) {
   // the over-shoulder start of the lock move, and the exact eye
   const OS = E.clone().addScaledVector(RT, 125).add(V(0, 38, 0)).addScaledVector(F, -70);
   const OS5 = E.clone().addScaledVector(RT5, 70).add(V(0, 40, 0)).addScaledVector(F5, -150);   // (act4 r5) behind her right shoulder: Jade in the left third, half the frame tall (k11)
+  // (v48_act4) A3 the reveal: progress u on the measured beats (drift through the line, keep moving through the band stop, the whip on the
+  // lone hit, "almost" held, the slam lands exactly on E); the lens arcs from behind-left and high (th0, r0, h0) round onto her line and in
+  const LR48 = { th0: 1.0, th1: 0.35, r0: 440, h0: -92 };   // low (GY+29): the rub trails are grazing slivers, the shards hang against the sky; th1: come in off her left shoulder
+  function lockU48(t) {
+    if (t < K.stop) return 0.25 * T.ease.inOut(T.span(t, K.lineFC, K.stop));
+    if (t < K.lone) return 0.25 + 0.37 * T.ease.inOut(T.span(t, K.stop, K.lone));
+    if (t < K.stop2) return 0.62 + 0.28 * T.ease.inOut(T.span(t, K.lone, K.stop2));
+    return 0.90 + 0.07 * T.ease.out(T.span(t, K.stop2, K.slam));
+  }
+  function lockPos48(t) { const k = 1 - lockU48(t), th = LR48.th1 + (LR48.th0 - LR48.th1) * k, r = LR48.r0 * Math.pow(k, 1.2);
+    return E.clone().addScaledVector(F5, -Math.cos(th) * r).addScaledVector(RT5, -Math.sin(th) * r).add(V(0, LR48.h0 * Math.pow(k, 2.5), 0)); }   // rises to her eye line before it passes close behind her
+  function lockReveal(t) { const u = lockU48(t);
+    // early: the field and Jade on her vantage (frame right) both in
+    const tgt = E.clone().addScaledVector(F5, 520).addScaledVector(RT5, 130).setY(GY + 72).lerp(E.clone().addScaledVector(LOCK_DIR, 600), T.ease.inOut(T.clamp01(u / 0.9)));
+    const c = shot(lockPos48(t), tgt, T.lerp(46, 52, T.ease.inOut(u))); c.focus = E.clone().addScaledVector(LOCK_DIR, 500); return c; }
   function camera(t) {
     // BRIDGE dusk: wide from behind/above the party toward the sunset; the Eraser on the horizon
     // 123.354 starts on Act III's exact last camera, then cranes up and back as the Eraser rises behind the hills
@@ -1270,6 +1319,7 @@ export async function setup(ctx) {
       return lf5(at(c, 20 + 30 * u, 235 - 20 * u, GY + 70 + 25 * u), at(c, 20 + 20 * u, 0, GY + 70 + 15 * u), 48); }
     // at the vantage: eye level with the chaos (over the shoulder, offset), then THE MOVE into her eye
     if (t < K.slam) {
+      if (LOCK_V48 === 'reveal' && t >= K.lineFC) return lockReveal(t);   // (v48_act4) A3
       let u;
       if (r5) {   // (act4 r5) ONE move, no cuts, from the vantage (OS5, k11): the chaos HELD through the band stop, the whip toward her eye on the
         // lone hit (138.595), "almost" held 138.9-139.395, the slam snaps onto E (below). The Eraser sits in frame right the whole way.
@@ -1328,6 +1378,8 @@ export async function setup(ctx) {
       // (v4b stage_3d) cut on the bar downbeats: wide (154.26) | FRONT-ON Jade colouring a chunk, singing (155.363) | wide (156.956) |
       // the near three front-on from the build's far side (158.547) | wide (160.138)
       const ci = V4B.swarm.filter((x) => t >= T.snap(x) - 1e-6).length;
+      if (ci === 1 && GANG_V48 === 'front') { const u = T.span(t, V4B.swarm[0], V4B.swarm[1], T.ease.inOut);   // (v48_act4) A4b: all nine, front-on, eye level
+        const c = shot(V(FL48.jade.x + 192 - 14 * u, GY + 40, 452 - 4 * u), V(FL48.jade.x - 4, GY + 50, 452), 50, FL48.jade.clone().add(V(0, 50, 0))); c.front = true; return c; }   // low, the three ~40 % of the frame
       if (ci === 1) { const jp = heroes.jade.position, d = V(1, 0, -0.35).normalize(), sd = V(-d.z, 0, d.x); const u = T.span(t, V4B.swarm[0], V4B.swarm[1]);
         const c = shot(jp.clone().addScaledVector(d, 96 - 8 * u).addScaledVector(sd, 12).add(V(0, 52, 0)), jp.clone().add(V(0, 42, 0)), 34, jp.clone().add(V(0, 52, 0))); c.front = true; return c; }
       if (ci === 3) { const jp = GANG.jade; const u = T.span(t, V4B.swarm[2], V4B.swarm[3]);
@@ -1465,7 +1517,7 @@ export async function setup(ctx) {
     beam.material.uniforms.uRainbow.value = 0;
     // (act4 M2) the gang: Jade's every-colour pencil colours the chunk Charlie's hat just seeded; the rebuild: the slab comes alive
     const ci = colourT.findIndex((x) => t >= x && t < x + 0.45);
-    if (t >= K.gang && t < K.roll[0] && ci >= 0) { beam.visible = true; beam.material.uniforms.uT.value = t; beam.material.uniforms.uRainbow.value = 1;
+    if (t >= K.gang && t < K.roll[0] && ci >= 0 && !inFront48(t)) { beam.visible = true; beam.material.uniforms.uT.value = t; beam.material.uniforms.uRainbow.value = 1;
       const tip = handOf(heroes.jade, 'R', V()); const tgt = CHUNKS[ci].clone().add(V(0, 12 + 6 * Math.sin(t * 20), 6 * Math.cos(t * 17)));
       beam.position.copy(tip); beam.lookAt(tgt); beam.scale.set(1.1, 1.1, tip.distanceTo(tgt)); return; }
     if (t >= tFun && t < tFun + 0.35) { beam.visible = true; beam.material.uniforms.uT.value = t; beam.material.uniforms.uRainbow.value = 1;
@@ -1551,7 +1603,8 @@ export async function setup(ctx) {
     Wd.end();
     ov.render(target);
     if (!api.callback) { bui.update(t, { camera: cam, anchors: { eraser: eraserAnchor } }); bui.render(ctx.renderer, target); }   // (act4 M2: not in montage callbacks)
-    if (hud.visibleAt(t) && !api.noHUD) { hud.update(t); hud.render(ctx.renderer, target); }   // (act4 M2) the LV2 → LV3 bar + the speedrun timer   // (battle scene v2) + (act4 M1) the eraser anchor for the ♥+1 tags
+    if (hud.visibleAt(t) && !api.noHUD && !(HUD_V48 === 'calm' && t >= K.pshot)) {   // (v48_act4) A7: nothing over the pencil / 一笔一画
+     hud.update(t); hud.render(ctx.renderer, target); }   // (act4 M2) the LV2 → LV3 bar + the speedrun timer   // (battle scene v2) + (act4 M1) the eraser anchor for the ♥+1 tags
   }
   const shadowExt = (t) => (t < K.dOut ? T.lerp(700, 2600, T.span(t, K.start, K.dOut)) : t < K.acc ? 2600 : t < K.rebuilt ? 1500 : 700);
 

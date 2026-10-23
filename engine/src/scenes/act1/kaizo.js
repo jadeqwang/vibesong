@@ -57,6 +57,12 @@ import { buildPoses, PoseQuad, rotCache } from './kaizo_poses.js';
 import { mulberry32 } from '../../util.js';
 
 /** piecewise keys [[u, v, ease?], ...] -> fn(u) */
+// (v48_subtract, A7) ONE-LINE SWITCH: gag text kept (true) / cut (false). null = v4.7 (all on).
+// Cut: NOT VERY EFFECTIVE (the *blink* already says it) and SHING! (the twin-pencil draw reads without it). Kept: BOING! and
+// SQUEAK! (the squeak is the colour payoff that TIP: COLOR IS HARD TO ERASE explains).
+const GAGS_V48 = { nve: false, shing: false, boing: true, squeak: true };
+const gagOn = (k) => !GAGS_V48 || GAGS_V48[k] !== false;
+
 const pw = (ks) => (u) => {
   if (u <= ks[0][0]) return ks[0][1];
   for (let i = 1; i < ks.length; i++) { const [u1, v1, e] = ks[i]; if (u <= u1) { const [u0, v0] = ks[i - 1]; const k = u1 > u0 ? (u - u0) / (u1 - u0) : 1; return v0 + (v1 - v0) * (e ? e(k) : k); } }
@@ -741,13 +747,13 @@ export async function setup(ctx) {
       for (const sk of [S(28.32), ...HITS.filter((h) => h >= 29)]) if (E.sx !== undefined && t >= sk && t < sk + 0.2) for (let i = 0; i < 6; i++) cxHi.draw('px2', E.sx + 30 + i * 4, FLOOR + 1 + (i % 2), { solid: PAL.rainbow[(i * 2 + Math.floor(sk * 10)) % 12] });
       // pops
       Object.values(pops).forEach((p) => (p.visible = false)); sqBurst.visible = false; sweatQ.forEach((q) => (q.visible = false)); thought.visible = false;
-      if (t >= S(17.46) && t < S(17.85)) { pops.shing.visible = true; pops.shing.place(SJ.x, SJ.y + 54); }
+      if (gagOn('shing') && t >= S(17.46) && t < S(17.85)) { pops.shing.visible = true; pops.shing.place(SJ.x, SJ.y + 54); }
       if (E.sx !== undefined && t >= S(17.70) && t < S(18.30)) { pops.blink.visible = true; pops.blink.place(Math.max(Lc + 30, E.sx + 10), E.sy + 132); }
-      if (u >= uBoing && u < uBoing + 0.45) { pops.boing.visible = true; pops.boing.place(pitHat[0] - 22, pitHat[1] + 40); }
-      if (u >= uSpr && u < uSpr + 0.45) { pops.boing2.visible = true; pops.boing2.place(X.spring[0] - 26, X.spring[1] + 50); }
-      if (u >= uTr && u < uTr + 0.4) { pops.boing3.visible = true; pops.boing3.place(trHat[0], trHat[1] - 14); }
+      if (gagOn('boing') && u >= uBoing && u < uBoing + 0.45) { pops.boing.visible = true; pops.boing.place(pitHat[0] - 22, pitHat[1] + 40); }
+      if (gagOn('boing') && u >= uSpr && u < uSpr + 0.45) { pops.boing2.visible = true; pops.boing2.place(X.spring[0] - 26, X.spring[1] + 50); }
+      if (gagOn('boing') && u >= uTr && u < uTr + 0.4) { pops.boing3.visible = true; pops.boing3.place(trHat[0], trHat[1] - 14); }
       if (t >= S(21.47) && t < S(21.66)) { pops.q.visible = true; pops.q.place(SJ.x, SJ.y + 56); }
-      if (E.sx !== undefined && t >= S(28.32) && t < 31.0) { const hitSq = [S(28.32), ...HITS.filter((h) => h >= 29)].some((h) => t >= h && t < h + 0.22); sqBurst.visible = pops.squeak.visible = hitSq;
+      if (E.sx !== undefined && t >= S(28.32) && t < 31.0) { const hitSq = [S(28.32), ...HITS.filter((h) => h >= 29)].some((h) => t >= h && t < h + 0.22); sqBurst.visible = pops.squeak.visible = hitSq && gagOn('squeak');
         const sx = Math.max(Lc + 34, E.sx + 76), sy = Math.min(Bc + 132, E.sy + 70); sqBurst.place(sx, sy); pops.squeak.place(sx, sy);
         for (let i = 0; i < Math.min(3, E.smear); i++) { sweatQ[i].visible = true; sweatQ[i].place(E.sx + 30 + i * 9, E.sy + 108 + ((Math.floor(t * 6) + i) % 3) * 3); } }
       if (E.mode === 'peer' && t < 35.3) { pops.q.visible = !P.eraser_peer.art; pops.q.place(E.sx + 70, E.sy + 70); pops.dots.visible = t > S(34.9); pops.dots.place(E.sx + 66, E.sy + 54); }
@@ -773,7 +779,7 @@ export async function setup(ctx) {
       sub.set(subC);
       card.update(t);
       const nf = false; lnf.visible = nf;   // spec: LEVEL NOT FOUND flickers in the HUD only (the banner hid the peering Eraser) lnf.place(160, 126);
-      nve.bg.visible = nve.tx.visible = t >= S(17.72) && t < S(18.70);
+      nve.bg.visible = nve.tx.visible = gagOn('nve') && t >= S(17.72) && t < S(18.70);
       tip.visible = t >= B(68) && t < B(72) + 0.2; tip.place(232, 132);
       axis.visible = inVoid;
       if (globalThis.KAIZO_DEBUG) globalThis.KAIZO_DEBUG.push({ t, u, J: [SJ.x | 0, SJ.y | 0], C: [SC.x | 0, SC.y | 0], R: [SR.x | 0, SR.y | 0], rub: eraseX | 0, E: [E.sx | 0, E.sy | 0, E.mode], cam: [cx | 0, cy | 0] });

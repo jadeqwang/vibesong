@@ -1,0 +1,25 @@
+<title>Sync Check</title>
+<style>
+:root { --paper:#f6f4ef; --card:#fffdf9; --ink:#2b2d31; --muted:#6a6c72; --rule:#dcd8cf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#1b1c1f; --card:#232428; --ink:#e8e6e1; --muted:#a2a3a8; --rule:#3a3b40; color-scheme: dark } }
+:root[data-theme="dark"] { --paper:#1b1c1f; --card:#232428; --ink:#e8e6e1; --muted:#a2a3a8; --rule:#3a3b40; color-scheme: dark }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 system-ui, sans-serif; }
+.wrap { max-width:820px; margin:0 auto; padding:28px 16px 48px; display:grid; gap:16px; }
+h1 { margin:0; font-size:clamp(24px,4vw,32px); }
+p, li { max-width:68ch; margin:0; }
+ol { margin:0; padding-left:20px; display:grid; gap:6px; }
+video { width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; }
+code { font-family:ui-monospace, monospace; background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:0 4px; }
+.muted { color:var(--muted); }
+</style>
+<div class="wrap">
+  <h1>Sync check</h1>
+  <p>Once a second the screen flashes white and a short beep plays, at exactly the same moment in the file.</p>
+  <video src="v/av_sync_test.mp4" controls loop playsinline preload="auto"></video>
+  <ol>
+    <li>Play it here with your USB headphones. The flash and the beep should feel simultaneous.</li>
+    <li>Play <code>engine/out/review/av_sync_test.mp4</code> in the Debian video player you use for the full cuts.</li>
+    <li>If the beep lands after the flash there, that player delays audio, so the full cuts will look like the lips are early in it.</li>
+  </ol>
+  <p class="muted">The file itself is verified: beeps and flashes start together at 0, 1, 2, … 11 s.</p>
+</div>

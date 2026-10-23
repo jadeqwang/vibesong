@@ -62,6 +62,14 @@ export async function setup(ctx) {
   // plan.js's core flood still radiates from its own FUN (57.42), 0.09 s after the touch. Was: P.FUN everywhere below.
   const FUN = S(T.nearestBeat(P.FUN, 2));
   const SHOTS = [GOES, B_(148), B_(152), B_(156), BUILD];          // S1 Charlie, S2 Ricky, S3 Jade, S4 pull back
+  // v48_chorus (docs/v48_brief.md A2, Jade 2026-10-21): chorus 1 was three sprites standing in a row in an empty void under the prompt.
+  //   CHORUS_V48 = 'huddle' : after landing, Charlie and Ricky run in and huddle round Jade; they groove on the beat while she types
+  //                (Charlie nods, Ricky strums), the camera pushes in to 1.6 under a raised prompt box; on "That's it" they burst
+  //                back out to their posts; the fixtures sweep lays graphite hatching across the whole frame and the functions touch
+  //                sends a full-frame rainbow wavefront (the same 800 px/s front that brings the level alive, plan.js tc)
+  //                null : v4.7
+  const CHORUS_V48 = 'huddle';
+  const HUD48 = CHORUS_V48 === 'huddle';
   const st = new Stage2D(ctx, { bg: PAL.void });
   const bgq = st.add(new BlueprintBG(), Z.BG);
 
@@ -111,6 +119,12 @@ export async function setup(ctx) {
   const cFx = st.add(new Batch(atlas, 600), Z.FX); cFx.userData.cs = 1;                // H5: her paint sparks, launch trail, paint tip
   const cHats = st.add(new Batch(atlas, 200), Z.PROP); cHats.userData.cs = 1;           // (v43 hat) Charlie's hats (in flight / seeding chunks) + the boomerang: canon tan, never graded
   const lvlUi = st.addUI(new Batch(atlas, 300), ZUI.DIALOG + 3); lvlUi.userData.cs = 1;   // v45_lvl: the bar's hit sparks (UI px)
+  const cBack = st.add(new Batch(atlas, 1200), Z.BACK); cBack.userData.cs = 1;            // v48_chorus: the rainbow wavefront behind the level (never graded)
+  if (HUD48) {   // v48_chorus hatch tiles: graphite paper (residue / sweep front) and rainbow hatch (front / fresh / settled) per hue
+    const hatch = (col, a) => pixelCanvas(16, 16, (g, px) => { for (let i = 0; i < 16; i++) { px(i, (i * 1) % 16, col + a, 1, 1); px(i, (i + 8) % 16, col + a, 1, 1); if (a !== '33') px(i, (i + 4) % 16, col + a, 1, 1); } });
+    atlas.add('h48g0', hatch('#c8c8d0', 'a8'), [0, 0]); atlas.add('h48g1', hatch('#d8d8e0', 'b8'), [0, 0]);
+    PAL.rainbow.forEach((h, i) => ['33', '80', 'd8'].forEach((a, k) => atlas.add(`h48r${i}_${k}`, hatch(h.slice(0, 7), a), [0, 0])));
+  }
 
   // ---------------------------------------------------------------- the launch set (end state, shared with Team B)
   const groundChunk = (x) => P.chunks.find((c) => c.kind === 'ground' && x >= c.x && x < c.x + c.n * 16);
@@ -153,6 +167,7 @@ export async function setup(ctx) {
   const fnQ = fnText.letters.map((L, i) => { const c = PAL.rainbow[(i * 4) % 12]; const q = st.add(new Quad(canvasTex(L.draw({ face: c, hi: '#ffffff', lo: PAL.ink, edge: PAL.ink })), L.w, L.h), Z.PLATFORM + 2); q.userData.cs = 1; /* H6: the FUNCTIONS word is the stroke */ return { q, x: -700 + L.x0 }; });
   const gPencil = st.add(new Pencil({ kind: 'graphite', len: 60 }), Z.FRONT + 2);
   const rPencil = st.add(new Pencil({ kind: 'rainbow', len: 60 }), Z.FRONT + 2);
+  if (HUD48) { gPencil.scale.setScalar(2); rPencil.scale.setScalar(2); }   // v48_chorus: hero-size pencils for the sweep and the touch
   // blueprint answer after ENTER: the plan of the level sketches in, a quarter per beat
   const BPG = [B_(124), B_(125), B_(126), B_(127)];
   const bpAt = (x) => BPG[Math.min(3, Math.floor((x - LAY.core[0]) / 112))];
@@ -170,7 +185,7 @@ export async function setup(ctx) {
   const FOLD = Object.fromEntries(Object.entries(CLICK).map(([h, e]) => [h, e - 0.3]));   // a page leaves its reader
   const BOX_GIZMO = B_(107), BOX_EDGES = [B_(107), B_(108)], BOX_SOLID = B_(111);
   // the prompt box, staged like mock B5 but bigger: 290x66 centred over Jade; the command line at 2x
-  const PB = { x: 15, y: 84, w: 290, h: 66 };
+  const PB = { x: 15, y: HUD48 ? 108 : 84, w: 290, h: 66 };   // v48_chorus: raised so the pushed-in huddle fits under it
   const chipQ = CHIPS.map(([h, lab]) => { const cv = B.chipCanvas(lab); const q = st.addUI(new Quad(canvasTex(cv), cv.width, cv.height), ZUI.DIALOG + 1); return { h, q, w: cv.width }; });
   { let x = PB.x + 7; chipQ.forEach((c) => { c.inBox = [x, PB.y + PB.h - 17]; x += c.w + 4; }); }
   const box = st.addUI(panel(PB.w, PB.h, 'dialog'), ZUI.DIALOG);
@@ -282,6 +297,9 @@ export async function setup(ctx) {
   //               null    : v4.4 (Jade's typing presses ENTER)
   const ENTER_V45 = 'chord';
   const ENTER_UP = S(52.334), ENTER_SHOT = 2 / T.fps();
+  // v48_chorus huddle: positions (38 px apart, the formation spacing), run in over the two beats after landing, back out on "That's it"
+  const HUDDLE = { charlie: -738, jade: -700, ricky: -662 }, HIN = [DESC[1], B_(109)], HOUT = [S(54.84), S(54.84) + 0.5];
+  const HCAM = { zoom: 1.6, cy: 93.1 };   // floor at screen y 37 (as v4.7), heads clear of the raised box (UI y 108)
   const LVL = (() => {
     const hits = [73.190, 73.612, 74.859, 75.280, 75.709, 76.103, 76.550, 76.940].map(S);   // other-stem onset peaks (beats +0-36 ms)
     const wind = S(77.172), slam = S(77.367), land = S(PL.ricky), X = LAUNCH.party.ricky;
@@ -341,12 +359,24 @@ export async function setup(ctx) {
       Object.assign(J, { x: P0.jade, y: FLOOR, anim: 'sing', frame: 0 });
       Object.assign(C, { x: P0.charlie, y: FLOOR, anim: 'idle', frame: 0 });
       Object.assign(R, { x: P0.ricky, y: FLOOR, anim: 'idle', frame: 0, facing: -1 });
+      // v48_chorus huddle: run in round Jade, groove on the beat while she types, burst back out to the posts on "That's it"
+      if (HUD48 && u < HOUT[1]) {
+        const k = u < HOUT[0] ? E.inOut(T.span(u, HIN[0], HIN[1])) : 1 - E.inOut(T.span(u, HOUT[0], HOUT[1]));
+        C.x = lerp(P0.charlie, HUDDLE.charlie, k); R.x = lerp(P0.ricky, HUDDLE.ricky, k);
+        const inRun = u >= HIN[0] && u < HIN[1], outRun = u >= HOUT[0];
+        if (inRun || outRun) { const f = Math.floor(T.beatAt(u) * 4) % 6; Object.assign(C, { anim: 'run', frame: f, facing: inRun ? 1 : -1 }); Object.assign(R, { anim: 'run', frame: (f + 3) % 6, facing: inRun ? -1 : 1 }); }
+        else if (u >= HIN[1]) {
+          const bt = T.beatAt(u), q = bt - Math.floor(bt);
+          Object.assign(C, { anim: 'charlie_jam', frame: q < 0.28 ? 1 : 0, facing: 1 });                       // nods on every beat
+          Object.assign(R, { anim: 'ricky_strum', frame: q > 0.86 ? 0 : q < 0.24 ? 1 : 2, facing: -1 });       // strums on every beat
+        }
+      }
       // typing: Jade drums the keys with her pencils on the syllables
       const keys = [...CUE.comment, CUE.promptChar, ...CUE.cmd, CUE.enter].map(S);
       if (u >= S(CUE.comment[0]) - 0.05 && u < ENTER + 0.4) { const k = keys.filter((e) => u >= e).length; J.anim = 'drum'; J.frame = (k + (u - keys[Math.max(0, k - 1)] < 0.1 ? 1 : 0)) % 2; }
       // ENTER: the others jump for joy
-      if (u >= ENTER + 0.12 && u < ENTER + 0.48) { const q = (u - ENTER - 0.12) / 0.36; const dy = Math.round(14 * 4 * q * (1 - q)); C.y += dy; R.y += dy; C.anim = R.anim = 'jump'; C.frame = R.frame = q < 0.5 ? 0 : 1; }
-      if (ENTER_V45 === 'chord' && u >= ENTER_UP && u < ENTER + 0.12) Object.assign(R, { anim: 'chord', frame: u >= ENTER - ENTER_SHOT ? 1 : 0 });
+      if (u >= ENTER + 0.12 && u < ENTER + 0.48) { const q = (u - ENTER - 0.12) / 0.36; const dy = Math.round((HUD48 ? 9 : 14) * 4 * q * (1 - q)); C.y += dy; R.y += dy; C.anim = R.anim = 'jump'; C.frame = R.frame = q < 0.5 ? 0 : 1; }
+      if (ENTER_V45 === 'chord' && u >= ENTER_UP && u < ENTER + 0.12) Object.assign(R, { anim: 'chord', frame: u >= ENTER - ENTER_SHOT ? 1 : 0, ...(HUD48 ? { facing: 1 } : {}) });   // v48: in the huddle he turns to the key
       if (ENTER_V45 === 'hat' && u >= ENTER_UP - 0.14 && u < ENTER_UP + 0.17) Object.assign(C, { anim: 'throw', frame: u >= ENTER_UP ? 1 : 0 });
       // the fixtures sweep / the functions touch
       if (u >= P.FIX[0] - 0.12 && u < P.FIX[1] + 0.2) { J.anim = 'draw_graphite'; J.frame = 0; }
@@ -430,9 +460,15 @@ export async function setup(ctx) {
     } else if (u < S(54.84)) {                           // descend, then push in on Jade under the forming prompt
       const k = E.inOut(T.span(u, DESC[0], DESC[1])); const pk = E.inOut(T.span(u, B_(110), B_(112)));
       zoom = lerp(1, 1.1, pk); cx = -700; cy = lerp(lerp(250, 112, k), 108.2, pk);   // zoom 1.1: floor at screen y 37
+      if (HUD48) {                                       // v48: push in on the huddle as it forms; a small punch on ENTER
+        const hk = E.inOut(T.span(u, DESC[1], BOX_SOLID));
+        zoom = lerp(1, HCAM.zoom, hk) + 0.05 * Math.exp(-Math.max(0, u - ENTER) / 0.12) * (u >= ENTER ? 1 : 0);
+        cy = lerp(lerp(250, 112, k), HCAM.cy, hk);
+      }
     } else if (u < GOES) {                               // fixtures / functions / ohs (carving clear of the subtitle)
       const k = E.inOut(T.span(u, S(54.84), S(55.5))); const k2 = E.inOut(T.span(u, S(59.3), OHS[0]));
-      zoom = lerp(1.1, 1, k); cx = lerp(-700, -690, k); cy = lerp(108.2, 64, k) + 20 * k2;
+      zoom = lerp(HUD48 ? HCAM.zoom : 1.1, 1, k); cx = lerp(-700, -690, k); cy = lerp(HUD48 ? HCAM.cy : 108.2, 64, k) + 20 * k2;
+      if (HUD48) zoom += 0.03 * T.span(u, P.FIX[0], P.FIX[1], E.out) * (1 - T.span(u, P.FIX[1], FUN)) + 0.06 * (u >= FUN ? Math.exp(-(u - FUN) / 0.15) : 0);   // lean into the sweep, punch on the touch
     } else if (u < SHOTS[1]) { zoom = 1.5; cx = -770; cy = 130; }                         // S1 Charlie
     else if (u < SHOTS[2]) { zoom = 1.5; cx = LAY.rickyPlay - 6; cy = 73; }               // S2 Ricky
     else if (u < SHOTS[3]) { zoom = 1.5; cx = H.J.x + 34; cy = 73; }                      // S3 Jade (tracking)
@@ -479,7 +515,7 @@ export async function setup(ctx) {
       const inView = (x, y, m = 40) => x > L - m && x < Rr + m && y > Bt - m && y < Tp + m;
       const launchShot = t >= SHOUT;
 
-      clouds.begin(); back.begin(); tiles.begin(); props.begin(); fx.begin(); cTiles.begin(); cFx.begin(); cHats.begin();
+      clouds.begin(); back.begin(); tiles.begin(); props.begin(); fx.begin(); cTiles.begin(); cFx.begin(); cHats.begin(); cBack.begin();
       // the finished rainbow 来 they rode up from: under them on the cut, then it drops away out of frame (we rise)
       lai.group.visible = u < T0 + 0.35;
       if (lai.group.visible) { const k = u - T0; lai.place(CAM0[0] - 160 + LAI0[0], CAM0[1] - 90 + LAI0[1] - Math.round(150 * k + 420 * k * k)); }
@@ -605,10 +641,29 @@ export async function setup(ctx) {
         // the sweep debris + touch sparkle
         if (u > P.FIX[0] && u < P.FIX[1] + 0.1) for (let k = 0; k < 6; k++) { const e = u - k / 30; const kk = T.span(e, P.FIX[0], P.FIX[1]); debris(fx, u, e, LAY.core[0] + (LAY.core[1] + 16 - LAY.core[0]) * kk, 66 + 40 * Math.sin(Math.PI * kk), { n: 2, seed: k + Math.floor(e * 30), names: ['crumb1', 'px1'], color: PAL.g1, dur: 0.4 }); }
         sparkle(fx, u, FUN, P.FUNC_C[0], P.FUNC_C[1], { n: 18, r: 70, dur: 0.7 });
+        // v48_chorus: the whole frame takes part. The fixtures sweep front lays graphite hatching over the void behind it; the
+        // functions front (800 px/s from FUNC_C, = plan.js tc) runs a rainbow hatch wave over everything, which settles faint until GOES.
+        if (HUD48 && u >= P.FIX[0] && t < GOES) {
+          const xf = LAY.core[0] + (LAY.core[1] + 16 - LAY.core[0]) * T.span(u, P.FIX[0], P.FIX[1]);
+          const rr = (u - P.FUN) * 800;
+          for (let gx = Math.floor(L / 16) * 16; gx < Rr; gx += 16) for (let gy = Math.floor(Bt / 16) * 16; gy < Tp; gy += 16) {
+            const d = Math.hypot(gx + 8 - P.FUNC_C[0], gy + 8 - P.FUNC_C[1]);
+            if (rr > d) {
+              const age = (u - P.FUN) - d / 800, hue = Math.floor(d / 20) % 12;
+              cBack.draw(`h48r${hue}_${age < 0.08 ? 2 : u < OHS[0] - 0.25 ? 1 : 0}`, gx, gy);   // front, then the whole frame holds and dims together before the ohs
+            } else if (gx + 16 <= xf) cBack.draw('h48g0', gx, gy);
+            else if (gx < xf + 8) cBack.draw('h48g1', gx, gy);
+          }
+        }
       }
       // FIXTURES / FUNCTIONS carved into the ground face
       fixQ.visible = showCore && u >= P.FIX[0] + 0.25 && !launchShot;
       fnQ.forEach((f, i) => { f.q.visible = showCore && u >= FUN + 0.05 + i * 0.03 && !launchShot; f.q.place(f.x, 45 + (u - FUN - 0.05 - i * 0.03 < 0.05 ? 3 : 0)); });
+      if (HUD48) {   // v48_chorus: the words land with a stamp (2x -> 1x about their centre) so they read as the beat, not floor texture
+        const stamp = (q, x, y, w, h, t0) => { const s = 1 + 1.2 * (1 - E.out(T.clamp01((u - t0) / 0.2))); q.setScale(s); q.place(x - w * (s - 1) / 2, y - h * (s - 1) / 2); };
+        if (fixQ.visible) stamp(fixQ, -834, 45, fxText.w, fxText.h, P.FIX[0] + 0.25);
+        fnQ.forEach((f, i) => { if (f.q.visible) stamp(f.q, f.x, 45, f.q.w, f.q.h, FUN + 0.05 + i * 0.03); });
+      }
       // pencils (fixtures sweep / functions touch)
       gPencil.visible = u >= P.FIX[0] - 0.15 && u < P.FIX[1] + 0.25;
       if (gPencil.visible) { const k = T.span(u, P.FIX[0], P.FIX[1]); gPencil.set({ x: LAY.core[0] + (LAY.core[1] + 16 - LAY.core[0]) * k, y: 66 + 40 * Math.sin(Math.PI * k) + 10, angle: -38 + 10 * Math.sin(u * 30) }); }
@@ -708,7 +763,7 @@ export async function setup(ctx) {
       setJade(H.J);
       charlie.set({ facing: 1, ...H.C });
       ricky.set({ facing: 1, ...H.R });
-      clouds.end(); back.end(); tiles.end(); props.end(); fx.end(); cTiles.end(); cFx.end(); cHats.end();
+      clouds.end(); back.end(); tiles.end(); props.end(); fx.end(); cTiles.end(); cFx.end(); cHats.end(); cBack.end();
 
       // ================================================================ UI
       const singing = words.some((w) => t >= w.start && t < w.end) && Math.floor(t * 8) % 2 === 0;
@@ -777,7 +832,7 @@ export async function setup(ctx) {
           if (ENTER_V45 === 'chord') {
             const ag = t - (ENTER - ENTER_SHOT);
             if (ag >= 0 && ag < ENTER_SHOT + 0.16) {
-              const [x0, y0] = toUI(H.R.x - 16, H.R.y + 21), k = Math.min(1, ag / ENTER_SHOT), Ls = Math.hypot(kx - x0, ky - y0), n = Math.round(Ls / 3 * k);
+              const [x0, y0] = toUI(H.R.x + (HUD48 ? 16 : -16), H.R.y + 21), k = Math.min(1, ag / ENTER_SHOT), Ls = Math.hypot(kx - x0, ky - y0), n = Math.round(Ls / 3 * k);
               for (let j = 0; j < n; j++) { if (ag > ENTER_SHOT + 0.1 && j % 2) continue; lvlUi.draw('px2', x0 + (kx - x0) * j * 3 / Ls, y0 + (ky - y0) * j * 3 / Ls, { solid: j % 3 ? '#ffe14d' : '#ffffff' }); }
               if (k >= 1 && ag < ENTER_SHOT + 0.1) lvlUi.draw('impact', kx, ky);
             }

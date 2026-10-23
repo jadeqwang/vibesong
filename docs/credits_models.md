@@ -20,3 +20,7 @@ dive_t1s, spreadF v1, left_v1, pencil v1–v3), Veo/Seedance tests in media/veo_
 
 **Credit line (Veo first, then by screen time):**
 Animation: Opus 5.5 and a supporting cast of Veo 3.1, GPT Image 2.5, Nano Banana Pro, Seedance 2.0 and Seedance 2.5
+
+**Motion sources (not models; no credit line required, recorded for licences):**
+- Quaternius Universal Animation Library 1 + 2, Standard editions, CC0 1.0 (licence copy engine/assets/mocap/ual/LICENSE_UAL.txt): the 3D heroes' gaits and one-shots since round 4; v4.8 also layers its 'Dance' clip as the upper-body groove of the 1:23 dance-walk (engine/src/scenes/act3/turn.js WALK_V48).
+- engine/src/core/motion/dance48.js (v4.8): procedural, hand-keyed on the measured beat grid; no third-party motion data.

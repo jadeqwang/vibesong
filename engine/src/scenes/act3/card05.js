@@ -18,8 +18,10 @@ const CUT = '/media/cutscenes/';
 // (v4.7, unit v47_trio; Jade "1:47 ... more animated body language of all 3"): CARD05_V47 picks the take, null = the v4.4 take a1 (paper_0147.mp4,
 // fallback). Values '<take>_shift<K>' -> paper_0147/paper_0147_v47_<take>_shift<K>.mp4 (Seedance 2.5 takes v47_05_sd25_<take>, tools/cutscenes/pb_trio47_specs.py;
 // measured lag -0.08 = +0, K = picture K frames later). Same time base: frame k = 107.15 + k / 30.
-const CARD05_V47 = 'b2fix_shift+0';   // v47_trio switch (b2fix = b2 1080 upscale + clean 1420 MHz patch (pb_trio47_patch.py), +0 = measured; b2up = same without the patch fix; null = v4.4 take a1 fallback; b2_* = lanczos, a1_*/b1_*/a2_* = other takes)
-export const CARD05_SRCS = [CARD05_V47 ? CUT + `paper_0147/paper_0147_v47_${CARD05_V47}.mp4` : CUT + 'paper_0147/paper_0147.mp4', CUT + 'paper_0147/paper_0147.mp4'];
+const CARD05_V47 = 'v48';   // v47_trio switch (b2fix = b2 1080 upscale + clean 1420 MHz patch (pb_trio47_patch.py), +0 = measured; b2up = same without the patch fix; null = v4.4 take a1 fallback; b2_* = lanczos, a1_*/b1_*/a2_* = other takes)
+// (v48_acting, Jade 10-21) values starting 'v48' -> paper_0147/paper_0147_<value>.mp4: 'v48' = take v48_05h_t1 (hype the crowd; 1080 upscale + clean
+// 1420 MHz patch, pb_trio47_patch.py) at +0 (= a copy of paper_0147_v48_t1_shift+0.mp4); 'v48_t1_shift+K' = timing variants; 'b2fix_shift+0' restores v4.7.
+export const CARD05_SRCS = [CARD05_V47 ? CUT + (String(CARD05_V47).startsWith('v48') ? `paper_0147/paper_0147_${CARD05_V47}.mp4` : `paper_0147/paper_0147_v47_${CARD05_V47}.mp4`) : CUT + 'paper_0147/paper_0147.mp4', CUT + 'paper_0147/paper_0147.mp4'];
 export const CARD05_CLIP_T0 = 107.15;
 const PLACEHOLDER = '/src/scenes/act3/assets/card05_placeholder.jpg';
 const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';

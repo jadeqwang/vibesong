@@ -1,0 +1,3 @@
+v48_timing3 (unit v48_acting r5): bridge card t2, plain fit vs warp vs v4.7. Publish with root = this directory. Copy box: "v4.8 timing 3: br=...".
+v/br_fit24.mp4 = engine/out/review/v48/acting/br_t2_fit24.mp4 (real tree, live), v/br_warp.mp4 = br_t2_warp.mp4 (shadow tree), v/br_current.mp4 = v4.7.
+Install warp: in engine/src/scenes/act4/paper.js point the 'v48' branch at fallback_card_v48_t2_warp.mp4 (or cp it over fallback_card_v48.mp4).

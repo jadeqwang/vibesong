@@ -1,0 +1,6 @@
+{
+ "model": "black-forest-labs/flux-video-upscale",
+ "tag": "v48_dance_s2a_t1_up24",
+ "notes": "v48_dance S2 pick s2a_t1: take frames 69..108 (24 fps, frame-exact); slot = seg frames 3..36 at 181.913",
+ "input": {"input_video": "file:media/cutscenes/_work/v48/dance/seg24_s2a_t1.mp4", "upscale_factor": 2.25, "creativity": 0, "safety_tolerance": 4}
+}
