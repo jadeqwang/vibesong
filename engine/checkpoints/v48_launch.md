@@ -36,3 +36,9 @@ Dance-insert note: v48_dance may add inserts at ~88-93 s (outside all cuts: cut 
   180.233-181.133 FIXTURES fit (unchanged); 181.133-183.3 graphite pan 笔 .19 -> 一 .515 (181.54) -> 画 .825 (182.47) on the answer notes (the first 一 is off-frame in that shot); 183.3-183.9 FUNCTIONS fit; 183.9-186.66 dive pan (unchanged).
 - Dance insert S2 (~181.9-183.3) would land in the graphite pan (parts entry (202, 267)): re-render c3_wide (render_all.sh line) and adjust that entry; everything else re-assembles as is.
 - Page clip docs/pages/v48_launch/v/cut3_terraces.mp4 + launch_sheet.jpg refreshed; cut 3 text on the page updated.
+
+## Round 4 (v4.8b: Jade's dance inserts DANCE_INS_V48 = { s1: 'v2a', s2: 'a1up' }) -- DONE 2026-10-22
+- S1 (93.0-94.233) is outside cut 2 (71.109-86.4) and cut 1 (41.028-59.434): cuts 1-2 not re-assembled (their master bands are identical in v4.8b).
+- assemble.py: MASTER -> full_v4.8b_1080p.mp4 (backup assemble.py.v48r3). c3_wide re-rendered (174.4-186.66, exit 0) with the S2 insert.
+- Cut 3 wide parts: graphite pan (202,226) 笔 .19 -> 一 .515 (181.54) held; (226,267) 'insert' = S2 181.933-183.300 (frame 226 is the first insert frame, 267 = FUNCTIONS; checked): trio spans x .20-.82 of the frame (> a 9:16 crop) -> band 2117 px (62%) centred .51 -> 1080x980 over blur; all three whole head to feet; Jade's raised hand at the end touches the top edge (as in the 16:9 frame).
+- Page clip cut3_terraces.mp4 + launch_sheet.jpg refreshed; cut 3 text updated.

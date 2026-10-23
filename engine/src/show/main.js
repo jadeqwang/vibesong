@@ -61,7 +61,7 @@ export default function show(T) {
   // the original music mapping (spin centred on the 3rd hey) cut in on 93.000, 4 frames before takeoff; both patched (tools/cutscenes/pb_smalllabel48.py).
   // 'a1spin_up' = the first version (in on 92.566, 0.6 s hold before takeoff). s2 takes (Jade to pick; null until then): 'a1up' (s2a_t1 spin, 1080 + patch),
   // 'b2' (s2b_t2 V arms), 'b1' (s2b_t1 two-step) (lanczos 480p).
-  const DANCE_INS_V48 = { s1: 'v2a', s2: null };
+  const DANCE_INS_V48 = { s1: 'v2a', s2: 'a1up' };
   const dance = [
     { id: 'dance.s1', t0: String(DANCE_INS_V48.s1).startsWith('v2') ? 93.0 : 92.566, t1: 94.233, take: DANCE_INS_V48.s1, load: () => import('../scenes/dance_inserts.js') },   // "hey hey hey", ends on the verse-2 cut
     { id: 'dance.s2', t0: 181.913, t1: 183.300, take: DANCE_INS_V48.s2, load: () => import('../scenes/dance_inserts.js') },  // drop-2 whistle answer, ends on the FUNCTIONS slab cut
