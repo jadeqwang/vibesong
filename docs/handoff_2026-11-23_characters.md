@@ -1,7 +1,7 @@
 # Handoff 2026-11-23 — Ricky→Max rename + PixelLab 2D characters → NEXT: 3D character design
 
-**State: idle and safe.** No agents, renders or PixelLab jobs running. All of this is COMMITTED on branch
-`max-rename-pixellab` (off main at adc9d90, not merged, not pushed). Still untracked on purpose: engine_v48dance/
+**State: idle and safe.** No agents, renders or PixelLab jobs running. All of this is COMMITTED on main
+(06535bd, not pushed). Still untracked on purpose: engine_v48dance/
 (shadow tree) and the video *.bak files in media/cutscenes/_work/v48.
 
 ## 1. Ricky → Max rename (DONE, uncommitted)
