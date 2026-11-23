@@ -1,11 +1,11 @@
-"""v4.5 v45_ricky: keep take B (Jade, Charlie, the page) and take Ricky from a re-run that started from the fixed still (ff_r1).
+"""v4.5 v45_max: keep take B (Jade, Charlie, the page) and take Max from a re-run that started from the fixed still (ff_r1).
 Per frame (720p, 24 fps, both clips 217 frames from near-identical first frames):
-  1. align the Ricky clip to take B (ECC affine on the background: sky band, left page, far right), temporally smoothed;
+  1. align the Max clip to take B (ECC affine on the background: sky band, left page, far right), temporally smoothed;
   2. colour-match it (per-channel linear fit on the background right of Jade), temporally smoothed;
   3. seam: x = TOPX above Jade's shoulder; along take B's own Jade sleeve outline (per row: end of the white sleeve run scanning right
      from inside the sleeve), median-smoothed over rows and frames; below the cuff a fixed line, with take B's resting hand kept;
-  4. out = take B left of the seam, Ricky clip right of it (2 px feather).
-    $OSPY tools/cutscenes/pb_spread45_hybrid.py TAKE_B.mp4 RICKY_SRC.mp4 OUT.mp4 [--debug=DIR]"""
+  4. out = take B left of the seam, Max clip right of it (2 px feather).
+    $OSPY tools/cutscenes/pb_spread45_hybrid.py TAKE_B.mp4 MAX_SRC.mp4 OUT.mp4 [--debug=DIR]"""
 import sys, os, subprocess, numpy as np, cv2
 FF = "/home/jade/Documents/vibesong/.venv/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
 a_path, r_path, out = sys.argv[1:4]
@@ -33,7 +33,7 @@ for k in range(N):
     Ms.append(M)
 Ms = np.array(Ms)
 Ms = np.stack([cv2.GaussianBlur(Ms[:, i, j].reshape(-1, 1).astype(np.float64), (1, 0), 3).ravel() for i in range(2) for j in range(3)], 1).reshape(N, 2, 3).astype(np.float32)
-# 2. colour (background right of Jade, minus Ricky's box)
+# 2. colour (background right of Jade, minus Max's box)
 cm = np.zeros((H, W), bool); cm[30:300, 960:1160] = True; cm[0:90, 760:1150] = True
 CG = []
 for k in range(N):
@@ -92,7 +92,7 @@ seamsA = track(lambda k: gray(A[k]))
 seamsR = track(lambda k: gray(np.clip(aligned(k), 0, 255).astype(np.uint8)))
 seams = np.maximum(seamsA, seamsR)        # the cut sits right of BOTH Jades' sleeves; take B's sleeve is stretched to it (no ghost)
 feath = np.full(H, 2.0, np.float32); feath[:Y_TOP - 30] = 22.0; feath[Y_TOP - 30:Y_TOP] = np.linspace(22, 2, 30)
-print("seam x at y=400: take B", seamsA[:, 400].min().round(1), seamsA[:, 400].max().round(1), "| Ricky clip", seamsR[:, 400].min().round(1), seamsR[:, 400].max().round(1),
+print("seam x at y=400: take B", seamsA[:, 400].min().round(1), seamsA[:, 400].max().round(1), "| Max clip", seamsR[:, 400].min().round(1), seamsR[:, 400].max().round(1),
       "| max stretch px", (seamsR - seamsA).max().round(1))
 BAND = 24.0
 xs = np.arange(W, dtype=np.float32)[None, :]
@@ -105,7 +105,7 @@ dbg = opt.get('debug')
 if dbg: os.makedirs(dbg, exist_ok=True)
 for k in range(N):
     Rk = aligned(k)
-    # stretch take B's outer sleeve band [sA-BAND, sA] onto [sA-BAND, s] where the Ricky clip's Jade sits further right
+    # stretch take B's outer sleeve band [sA-BAND, sA] onto [sA-BAND, s] where the Max clip's Jade sits further right
     sA, s = seamsA[k][:, None], seams[k][:, None]
     lo = sA - BAND; f = np.clip((xs - lo) / np.maximum(s - lo, 1e-3), 0, 1)
     mapx = np.where((xs > lo) & (xs <= s + 2), lo + f * (sA - lo), xs).astype(np.float32)

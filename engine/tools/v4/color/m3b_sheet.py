@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 src, out = sys.argv[1], sys.argv[2]
 TS = ['18.07', '18.3', '18.8', '19.3']
 NOTE = {'18.07': 'before the sung onset: buds on the branches', '18.3': 'open (left to right from 18.10)',
-        '18.8': 'the edge eats the branch, blossoms burst into petals', '19.3': 'the last s drops under Ricky'}
+        '18.8': 'the edge eats the branch, blossoms burst into petals', '19.3': 'the last s drops under Max'}
 W, H, PAD = 960, 540, 8
 try:
     F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 22); f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 18)

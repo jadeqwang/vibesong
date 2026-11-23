@@ -1,7 +1,7 @@
 // (v4b stage_3d) DROP 2 · the carved slabs again (targets assets/v4_stills/09 / 10, reversed for a front-on hero shot).
 // Drop 2 is the aerial (act5/aerial.js: photoreal plates, the graphite redraw on FIXTURES!, colour back on FUNCTIONS!). On each accent
 // the aerial cuts to this insert in the shared TALOS world (the coloured world after the flood), on mesa B's stage:
-//   180.21 -> 181.125  FIXTURES!  the trio FRONT-ON (Charlie left, Jade centre, Ricky right) shouting it; behind them a graphite slab
+//   180.21 -> 181.125  FIXTURES!  the trio FRONT-ON (Charlie left, Jade centre, Max right) shouting it; behind them a graphite slab
 //                      slams up out of the stage with FIXTURES carved into it (the biggest thing in frame), dust + chips
 //   183.30 -> 183.87   FUNCTIONS! the same framing, the slab slams up again with FUNCTIONS: the grooves fill with rainbow light left
 //                      to right on the accent; then the aerial's dive takes over
@@ -21,14 +21,14 @@ import { HANDS_V47, playGuitarRig } from '../../core/voxfig.js';   // (v47_hands
 export const INSERTS = { fix: [180.21, 181.125], fun: [183.30, 183.87] };
 const top = MESA_B.top;
 const SLAB = { c: V(1436, top, 432), w: 230, h: 160, d: 16 };            // standing across the stage front (in front of the arch), facing the seats (-x)
-const TRIO = { charlie: V(1388, top, 400), jade: V(1376, top, 432), ricky: V(1388, top, 464) };
+const TRIO = { charlie: V(1388, top, 400), jade: V(1376, top, 432), max: V(1388, top, 464) };
 const RISE = 0.17;
 // (M3) the slab's graphite stone; the SUN rakes across it from the upper left (k08b's per-frame LOOK override: azimuth turn 108 from the
 // world's sun = front-left of the slab, elevation 26), so the trio + the slab share one key and real shadows; SLAB_KEY = the carved face's
 // own extra key along the same direction (slab-local)
 // (v45_accents) THE GUITARS CAUSE THE SLABS. 'new' = each insert opens ON a big downstroke (the shot's first frame IS the hit; the
 // slab rises from that frame): Charlie's strum slams FIXTURES up (a swoosh along his stroke, a shock ring off his guitar, a dust ring
-// racing across the stage floor to the slab foot); Ricky's chord lights FUNCTIONS (rainbow swoosh, sparks off his Strat, a rainbow
+// racing across the stage floor to the slab foot); Max's chord lights FUNCTIONS (rainbow swoosh, sparks off his Strat, a rainbow
 // spark trail arcs from it to the F, where the groove fill starts, then his victory fist). Follow-through, then real 8th strums.
 // 'off' = v4.4 (both toggle a 2-frame chord on the 8ths, no cause). Backup engine/out/bak_v45/v45_accents/slab_insert.js.v44.
 export const SLAB_STRUM = 'new';
@@ -135,27 +135,27 @@ export async function makeSlabInsert(ctx) {
       // (v45_accents) hit = the shot's first frame (180.233 / 183.300): the strum IS that frame; sh = time since it
       const hit = firstFrame(t0), sh = t - hit, hitFrame = Math.round(sh * T.fps()) === 0;
       S.g.position.y = top - SLAB.h * (1 - rise);
-      if (NEW) FN.face.setGlow(smooth(hit + 0.08, hit + 0.28, t), 1.9 + 0.9 * T.pulse(t, [hit + 0.1], 0.25));   // the fill starts where Ricky's trail lands (the F)
+      if (NEW) FN.face.setGlow(smooth(hit + 0.08, hit + 0.28, t), 1.9 + 0.9 * T.pulse(t, [hit + 0.1], 0.25));   // the fill starts where Max's trail lands (the F)
       else FN.face.setGlow(smooth(t0 + 0.05, t0 + 0.2, t), 1.9 + 0.9 * T.pulse(t, [t0 + 0.05], 0.25));   // (M3) gain down: the hues stay saturated (was 3.4-5.0: white cores)
       // the trio, front-on to the seats (facing -x): they shout it (Jade's rainbow pencil up on FUNCTIONS)
       const e8 = Math.floor(T.beatAt(t) * 2);
       const H = NEW ? {   // (v45_accents) both guitarists play (strumPose below); the hitter's downstroke opens the shot
-        charlie: { anim: 'chord', frame: 0, hat: true }, ricky: { anim: 'chord', frame: 0 },
+        charlie: { anim: 'chord', frame: 0, hat: true }, max: { anim: 'chord', frame: 0 },
         jade: { anim: k === 'fun' ? 'draw_rainbow' : 'sing', t: s, pencil: true, frame: null },
       } : {
-        charlie: { anim: 'chord', frame: e8 % 2, hat: true }, ricky: { anim: k === 'fun' ? 'victory' : 'chord', frame: (e8 + 1) % 2 },
+        charlie: { anim: 'chord', frame: e8 % 2, hat: true }, max: { anim: k === 'fun' ? 'victory' : 'chord', frame: (e8 + 1) % 2 },
         jade: { anim: k === 'fun' ? 'draw_rainbow' : 'sing', t: s, pencil: true, frame: null },
       };
-      const hitter = k === 'fix' ? 'charlie' : 'ricky';
-      for (const n of ['jade', 'charlie', 'ricky']) { const g = W.heroes[n]; const p = TRIO[n]; g.visible = true;
+      const hitter = k === 'fix' ? 'charlie' : 'max';
+      for (const n of ['jade', 'charlie', 'max']) { const g = W.heroes[n]; const p = TRIO[n]; g.visible = true;
         const hop = NEW && n === hitter ? 0 : 4 * T.pulse(t, [t0], 0.2) * (n === 'jade' ? 1 : 0.6);
-        g.set({ ...H[n], facing: -1, x: p.x, y: p.y + hop }); g.position.z = p.z; g.rotation.y = n === 'charlie' ? 0.24 : n === 'ricky' ? -0.24 : 0; }
+        g.set({ ...H[n], facing: -1, x: p.x, y: p.y + hop }); g.position.z = p.z; g.rotation.y = n === 'charlie' ? 0.24 : n === 'max' ? -0.24 : 0; }
       let cur = null;
       if (NEW) {
-        const other = hitter === 'charlie' ? 'ricky' : 'charlie';
+        const other = hitter === 'charlie' ? 'max' : 'charlie';
         strumPose(W.heroes[other], { strum: strum8(t, 2.6) });
         const e = strumHit(sh);
-        // after the follow-through: Charlie back into 8ths; Ricky lets the chord ring, neck up, leaning back (his sustain, played)
+        // after the follow-through: Charlie back into 8ths; Max lets the chord ring, neck up, leaning back (his sustain, played)
         const after = hitter === 'charlie' ? { strum: strum8(t, 3), out: 0, neck: 0.5, lift: 0, lean: 0, nod: 0, crouch: 0 }
           : { strum: -4, out: 4, neck: 0.95, lift: 2, lean: 13, nod: 18, crouch: 0.25 };
         cur = {}; for (const q of ['strum', 'out', 'neck', 'lift', 'lean', 'nod', 'crouch']) cur[q] = e[q] + e.r * after[q] - (q === 'neck' ? e.r * 0.5 : 0);

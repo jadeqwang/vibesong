@@ -36,7 +36,7 @@ export class Track {
   set(t0, s) { return this._push({ type: 'set', t0, t1: t0, o: {}, to: s }); }
 
   /** state at t. opts.apexScale (opt-in, default 1) scales every jump's arc height: one shared course, per-hero
-   *  jump heights (HERO_JUMP: Jade highest, Ricky lowest). */
+   *  jump heights (HERO_JUMP: Jade highest, Max lowest). */
   at(t, opts = {}) {
     const AK = opts.apexScale ?? 1;
     let st = { ...this.start, t: t, frame: undefined, air: false, vy: 0 };
@@ -95,15 +95,15 @@ export function smoothFollow(fn, t, win = 0.3, n = 9) {
 }
 
 // ------------------------------------------------------------------ formation (game-design pass 2026-10-15, opt-in)
-// "Break the blob": Jade leads, Charlie mid, Ricky trails (heaviest, nearest the Eraser). Spacing breathes 12-40 px.
-// Each hero has a fixed jump character so a viewer can tell which gaps are scary: Jade highest, Ricky lowest.
-export const HERO_ORDER = ['jade', 'charlie', 'ricky'];
+// "Break the blob": Jade leads, Charlie mid, Max trails (heaviest, nearest the Eraser). Spacing breathes 12-40 px.
+// Each hero has a fixed jump character so a viewer can tell which gaps are scary: Jade highest, Max lowest.
+export const HERO_ORDER = ['jade', 'charlie', 'max'];
 /** per-hero jump constants. apex: arc-height multiplier on a shared course; hop: a standard hop height (px);
- *  reach: the widest gap (px) the hero clears at run speed (Ricky can't make what Jade can). */
+ *  reach: the widest gap (px) the hero clears at run speed (Max can't make what Jade can). */
 export const HERO_JUMP = {
   jade: { apex: 1.0, hop: 30, reach: 72 },
   charlie: { apex: 0.8, hop: 24, reach: 60 },
-  ricky: { apex: 0.58, hop: 17, reach: 44 },
+  max: { apex: 0.58, hop: 17, reach: 44 },
 };
 export const heroApex = (hero, base) => Math.round(base * (HERO_JUMP[hero]?.apex ?? 1));
 /** smooth deterministic noise in [0,1] (sum of sines, seeded) */
@@ -121,7 +121,7 @@ export function breathe(t, i, { min = 12, max = 40, seed = 7, rate = 1, bias = 0
  * Party: three heroes on one lead course (a Track), staggered in time so followers take the same jumps at the same
  * places, with breathing spacing and per-hero arc heights. Overrides replace a hero's state in a window (set pieces).
  *   const party = new Party(jadeTrack, { speed: 140 });
- *   party.override('ricky', 19.3, 19.95, rickyTrack);         // or (t) => state
+ *   party.override('max', 19.3, 19.95, maxTrack);         // or (t) => state
  *   const [J, C, R] = party.at(t);                             // states in HERO_ORDER, each with .hero
  * opts: speed (px/s, converts spacing to delay), min/max spacing px, seed, rate, gapFn(t, i) -> px (custom spacing),
  *       minGap (hard floor between neighbours when following).

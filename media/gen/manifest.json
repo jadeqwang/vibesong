@@ -595,16 +595,16 @@
    ],
    "collected": 1792037622.3750296
   },
-  "vibesong/cut_ricky_listen_t1-6e8a4005e0": {
+  "vibesong/cut_max_listen_t1-6e8a4005e0": {
    "id": "6e8a4005e0",
-   "job": "vibesong/cut_ricky_listen_t1-6e8a4005e0",
-   "tag": "cut_ricky_listen_t1",
+   "job": "vibesong/cut_max_listen_t1-6e8a4005e0",
+   "tag": "cut_max_listen_t1",
    "model": "google/veo-3.1",
-   "notes": "ricky_listen_bridge_1 silent reaction; ff media/cutscenes/_work/ff/ff_ricky1.jpg",
-   "spec_file": "media/gen/specs/cut_ricky_listen_t1.json",
+   "notes": "max_listen_bridge_1 silent reaction; ff media/cutscenes/_work/ff/ff_max1.jpg",
+   "spec_file": "media/gen/specs/cut_max_listen_t1.json",
    "input": {
     "prompt": "Hand-drawn coloured-pencil animation on cream drawing paper, keeping exactly the same drawing style, pencil strokes, hatching and paper texture in every frame. Static locked-off camera, chest-up framing stays exactly as in the first frame. Quiet moment at dusk: the young man in the striped shirt with his electric guitar stands still, listening to a friend singing softly off-screen, breathing gently. His eyes soften and a small, warm smile slowly forms; he does not speak or sing, mouth closed. He does not play the guitar. His face, hair and clothes stay exactly as drawn. The dusk light slowly warms a little. Minimal, subtle motion only; no camera movement, no zoom, no new people, no text.",
-    "image_input": "file:media/cutscenes/_work/ff/ff_ricky1.jpg",
+    "image_input": "file:media/cutscenes/_work/ff/ff_max1.jpg",
     "duration": "4s",
     "aspect_ratio": "16:9",
     "resolution": "1080p",
@@ -621,7 +621,7 @@
    "finished": 1792037592.753,
    "latency_secs": 310.6,
    "files": [
-    "media/gen/cut_ricky_listen_t1_6e8a4005e0.mp4"
+    "media/gen/cut_max_listen_t1_6e8a4005e0.mp4"
    ],
    "probe": [
     {
@@ -687,16 +687,16 @@
    ],
    "collected": 1792037933.0880694
   },
-  "vibesong/cut_ricky_listen_t2-767e7bce8c": {
+  "vibesong/cut_max_listen_t2-767e7bce8c": {
    "id": "767e7bce8c",
-   "job": "vibesong/cut_ricky_listen_t2-767e7bce8c",
-   "tag": "cut_ricky_listen_t2",
+   "job": "vibesong/cut_max_listen_t2-767e7bce8c",
+   "tag": "cut_max_listen_t2",
    "model": "google/veo-3.1",
-   "notes": "ricky_listen_bridge_1 silent reaction; ff media/cutscenes/_work/ff/ff_ricky1.jpg",
-   "spec_file": "media/gen/specs/cut_ricky_listen_t2.json",
+   "notes": "max_listen_bridge_1 silent reaction; ff media/cutscenes/_work/ff/ff_max1.jpg",
+   "spec_file": "media/gen/specs/cut_max_listen_t2.json",
    "input": {
     "prompt": "Hand-drawn coloured-pencil animation on cream drawing paper, keeping exactly the same drawing style, pencil strokes, hatching and paper texture in every frame. Static locked-off camera, chest-up framing stays exactly as in the first frame. A silent, still moment at dusk: the young man in the striped shirt with his electric guitar stands quietly, listening to music, breathing gently. His lips stay gently closed the whole time: he never speaks, never sings, never opens his mouth. His eyes soften and a small closed-mouth smile slowly forms at the corners of his lips. His hands rest still on the guitar; he does not play. His face, hair and clothes stay exactly as drawn. The dusk light slowly warms a little. Minimal, subtle motion only; no camera movement, no zoom, no new people, no text.",
-    "image_input": "file:media/cutscenes/_work/ff/ff_ricky1.jpg",
+    "image_input": "file:media/cutscenes/_work/ff/ff_max1.jpg",
     "duration": "4s",
     "aspect_ratio": "16:9",
     "resolution": "1080p",
@@ -713,7 +713,7 @@
    "finished": 1792037936.011,
    "latency_secs": 263.7,
    "files": [
-    "media/gen/cut_ricky_listen_t2_767e7bce8c.mp4"
+    "media/gen/cut_max_listen_t2_767e7bce8c.mp4"
    ],
    "probe": [
     {
@@ -1353,16 +1353,16 @@
    ],
    "collected": 1792069687.9240928
   },
-  "vibesong/cut_ricky_play_t1-f59c19cc59": {
+  "vibesong/cut_max_play_t1-f59c19cc59": {
    "id": "f59c19cc59",
-   "job": "vibesong/cut_ricky_play_t1-f59c19cc59",
-   "tag": "cut_ricky_play_t1",
+   "job": "vibesong/cut_max_play_t1-f59c19cc59",
+   "tag": "cut_max_play_t1",
    "model": "google/veo-3.1",
-   "notes": "ricky_play_bridge_1; ff media/cutscenes/_work/play/ff_ricky_play1_ref.jpg",
-   "spec_file": "media/gen/specs/cut_ricky_play_t1.json",
+   "notes": "max_play_bridge_1; ff media/cutscenes/_work/play/ff_max_play1_ref.jpg",
+   "spec_file": "media/gen/specs/cut_max_play_t1.json",
    "input": {
     "prompt": "Hand-drawn coloured-pencil animation on cream drawing paper, keeping exactly the same drawing style, pencil strokes, hatching and paper texture in every frame. Static locked-off camera, waist-up framing stays exactly as in the first frame. Dusk: the young man in the striped shirt plays his electric guitar: his right hand picks the strings between the pickups in a steady relaxed rhythm on the beat at about 150 beats per minute, while the fingers of his left hand fret a chord and move along the neck. His hands stay on the guitar, five fingers each, moving naturally; the guitar stays the same shape. He nods his head gently to the beat with a small, closed-mouth smile; he does not sing or speak. His face, hair and clothes stay exactly as drawn. Minimal camera motion: none, no zoom, no new people, no text.",
-    "image_input": "file:media/cutscenes/_work/play/ff_ricky_play1_ref.jpg",
+    "image_input": "file:media/cutscenes/_work/play/ff_max_play1_ref.jpg",
     "duration": "4s",
     "aspect_ratio": "16:9",
     "resolution": "1080p",
@@ -1379,7 +1379,7 @@
    "finished": 1792069717.94,
    "latency_secs": 315.9,
    "files": [
-    "media/gen/cut_ricky_play_t1_f59c19cc59.mp4"
+    "media/gen/cut_max_play_t1_f59c19cc59.mp4"
    ],
    "probe": [
     {
@@ -1399,16 +1399,16 @@
    ],
    "collected": 1792069752.3539653
   },
-  "vibesong/cut_ricky_play_t2-d6080d6429": {
+  "vibesong/cut_max_play_t2-d6080d6429": {
    "id": "d6080d6429",
-   "job": "vibesong/cut_ricky_play_t2-d6080d6429",
-   "tag": "cut_ricky_play_t2",
+   "job": "vibesong/cut_max_play_t2-d6080d6429",
+   "tag": "cut_max_play_t2",
    "model": "google/veo-3.1",
-   "notes": "ricky_play_bridge_1; ff media/cutscenes/_work/play/ff_ricky_play1_ref.jpg",
-   "spec_file": "media/gen/specs/cut_ricky_play_t2.json",
+   "notes": "max_play_bridge_1; ff media/cutscenes/_work/play/ff_max_play1_ref.jpg",
+   "spec_file": "media/gen/specs/cut_max_play_t2.json",
    "input": {
     "prompt": "Hand-drawn coloured-pencil animation on cream drawing paper, keeping exactly the same drawing style, pencil strokes, hatching and paper texture in every frame. Static locked-off camera, waist-up framing stays exactly as in the first frame. Dusk: the young man in the striped shirt plays his electric guitar: his right hand picks the strings between the pickups in a steady relaxed rhythm on the beat at about 150 beats per minute, while the fingers of his left hand fret a chord and move along the neck. His hands stay on the guitar, five fingers each, moving naturally; the guitar stays the same shape. He nods his head gently to the beat with a small, closed-mouth smile; he does not sing or speak. His face, hair and clothes stay exactly as drawn. Minimal camera motion: none, no zoom, no new people, no text.",
-    "image_input": "file:media/cutscenes/_work/play/ff_ricky_play1_ref.jpg",
+    "image_input": "file:media/cutscenes/_work/play/ff_max_play1_ref.jpg",
     "duration": "4s",
     "aspect_ratio": "16:9",
     "resolution": "1080p",
@@ -1425,7 +1425,7 @@
    "finished": 1792069738.641,
    "latency_secs": 335.4,
    "files": [
-    "media/gen/cut_ricky_play_t2_d6080d6429.mp4"
+    "media/gen/cut_max_play_t2_d6080d6429.mp4"
    ],
    "probe": [
     {
@@ -4900,7 +4900,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Jade sings the words of the reference audio, 'Everything I love about life just ... blossoms ... that's it', lips exactly in time with the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, performs like a real singer in a music video: her chest and shoulders rise and fall with her breathing, her head moves with the phrasing, small nods on the beat, a tilt to one side on the long notes, the chin lifting a little on the high note; her shoulders sway gently side to side; her eyebrows lift with feeling, she glances at Charlie and at Ricky and back toward the viewer, blinking naturally with both eyes together; warm, happy, a little nostalgic. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. RICKY (right) picks his electric guitar, hands always moving, head bobbing to the beat. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Jade sings the words of the reference audio, 'Everything I love about life just ... blossoms ... that's it', lips exactly in time with the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, performs like a real singer in a music video: her chest and shoulders rise and fall with her breathing, her head moves with the phrasing, small nods on the beat, a tilt to one side on the long notes, the chin lifting a little on the high note; her shoulders sway gently side to side; her eyebrows lift with feeling, she glances at Charlie and at Max and back toward the viewer, blinking naturally with both eyes together; warm, happy, a little nostalgic. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. MAX (right) picks his electric guitar, hands always moving, head bobbing to the beat. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
     "image": "file:media/act5/_work/v44/ff_g1.jpg",
     "reference_audios": [
      "file:media/act5/_work/v44/voc_186.30_9s.mp3"
@@ -4954,7 +4954,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Lip sync first: Jade sings 'Everything I love about life just ... blossoms ... that's it' from the reference audio, each syllable on the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, sings with her whole upper body like live footage of a singer: shoulders and chest moving, her body swaying side to side to the rhythm, her head bobbing and tilting freely, turning toward Charlie on one line and toward Ricky on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes always together; joyful and warm, never a still body with only a moving mouth. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. RICKY (right) picks his electric guitar, hands always moving, head bobbing to the beat. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Lip sync first: Jade sings 'Everything I love about life just ... blossoms ... that's it' from the reference audio, each syllable on the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, sings with her whole upper body like live footage of a singer: shoulders and chest moving, her body swaying side to side to the rhythm, her head bobbing and tilting freely, turning toward Charlie on one line and toward Max on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes always together; joyful and warm, never a still body with only a moving mouth. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. MAX (right) picks his electric guitar, hands always moving, head bobbing to the beat. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
     "image": "file:media/act5/_work/v44/ff_g1.jpg",
     "reference_audios": [
      "file:media/act5/_work/v44/voc_186.30_9s.mp3"
@@ -5008,7 +5008,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Lip sync first: Jade sings 'Everything I love about life just ... blossoms ... that's it' from the reference audio, each syllable on the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, sings with her whole upper body like live footage of a singer: shoulders and chest moving, her body swaying side to side to the rhythm, her head bobbing and tilting freely, turning toward Charlie on one line and toward Ricky on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes always together; joyful and warm, never a still body with only a moving mouth. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. RICKY (right) picks his electric guitar, hands always moving, head bobbing to the beat. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Lip sync first: Jade sings 'Everything I love about life just ... blossoms ... that's it' from the reference audio, each syllable on the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, sings with her whole upper body like live footage of a singer: shoulders and chest moving, her body swaying side to side to the rhythm, her head bobbing and tilting freely, turning toward Charlie on one line and toward Max on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes always together; joyful and warm, never a still body with only a moving mouth. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. MAX (right) picks his electric guitar, hands always moving, head bobbing to the beat. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
     "image": "file:media/act5/_work/v44/ff_g1.jpg",
     "reference_audios": [
      "file:media/act5/_work/v44/voc_186.30_9s.mp3"
@@ -5045,13 +5045,13 @@
    ],
    "collected": 1792424924.7054482
   },
-  "vibesong/v45_ricky_aleph_k1-ca0e4ba85f": {
+  "vibesong/v45_max_aleph_k1-ca0e4ba85f": {
    "id": "ca0e4ba85f",
-   "job": "vibesong/v45_ricky_aleph_k1-ca0e4ba85f",
-   "tag": "v45_ricky_aleph_k1",
+   "job": "vibesong/v45_max_aleph_k1-ca0e4ba85f",
+   "tag": "v45_max_aleph_k1",
    "model": "runwayml/aleph-2",
-   "notes": "v4.5 Ricky likeness fix on take B (v44_spread_sd25_720p_b1) via video edit; keyframe = take B f0 with the NBP-fixed Ricky (edit_r1). Composite Ricky region only.",
-   "spec_file": "media/gen/specs/v45_ricky_aleph_k1.json",
+   "notes": "v4.5 Max likeness fix on take B (v44_spread_sd25_720p_b1) via video edit; keyframe = take B f0 with the NBP-fixed Max (edit_r1). Composite Max region only.",
+   "spec_file": "media/gen/specs/v45_max_aleph_k1.json",
    "input": {
     "prompt": "Edit only the young man on the right who plays the electric guitar, so that he looks exactly like he does in the keyframe image: short, tousled, slightly spiky black hair (no bowl cut, no heavy fringe), a slim oval face with a narrow jaw and fair skin, a long-sleeved white shirt with thin pale blue-grey stripes, sleeves rolled up to the forearms, a navy blue guitar strap, and a natural light-wood Stratocaster with a white pickguard. Keep all of his motion exactly as in the input video: the same head turns, nods, hands, picking and fretting. Keep the singing girl in the centre and the man with the cap and acoustic guitar on the left completely unchanged, frame for frame. Same colored-pencil drawing style, paper texture, sketchbook page, colours and framing.",
     "video_uri": "file:media/gen/v44_spread_sd25_720p_b1_8099f41f75.mp4",
@@ -5094,7 +5094,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Lip sync first: Jade sings 'Everything I love about life just ... blossoms ... that's it' from the reference audio, each syllable on the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, sings with her whole upper body like live footage of a singer: shoulders and chest moving, her body swaying side to side to the rhythm, her head bobbing and tilting freely, turning toward Charlie on one line and toward Ricky on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes always together; joyful and warm, never a still body with only a moving mouth. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. RICKY (right) picks his electric guitar, hands always moving, head bobbing to the beat. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Lip sync first: Jade sings 'Everything I love about life just ... blossoms ... that's it' from the reference audio, each syllable on the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, sings with her whole upper body like live footage of a singer: shoulders and chest moving, her body swaying side to side to the rhythm, her head bobbing and tilting freely, turning toward Charlie on one line and toward Max on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes always together; joyful and warm, never a still body with only a moving mouth. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. MAX (right) picks his electric guitar, hands always moving, head bobbing to the beat. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
     "image": "file:media/act5/_work/v45/ff_r1.jpg",
     "reference_audios": [
      "file:media/act5/_work/v44/voc_186.30_9s.mp3"
@@ -5131,18 +5131,18 @@
    ],
    "collected": 1792429326.6158447
   },
-  "vibesong/v45_ricky_pvr1-1b2da4eea0": {
+  "vibesong/v45_max_pvr1-1b2da4eea0": {
    "id": "1b2da4eea0",
-   "job": "vibesong/v45_ricky_pvr1-1b2da4eea0",
-   "tag": "v45_ricky_pvr1",
+   "job": "vibesong/v45_max_pvr1-1b2da4eea0",
+   "tag": "v45_max_pvr1",
    "model": "pruna/p-video-replace",
-   "notes": "v4.5 Ricky likeness fix on take B via identity replacement; composite Ricky region only",
-   "spec_file": "media/gen/specs/v45_ricky_pvr1.json",
+   "notes": "v4.5 Max likeness fix on take B via identity replacement; composite Max region only",
+   "spec_file": "media/gen/specs/v45_max_pvr1.json",
    "input": {
     "video": "file:media/gen/v44_spread_sd25_720p_b1_8099f41f75.mp4",
     "images": [
-     "file:media/act5/_work/v45/id_ricky_r1.jpg",
-     "file:media/act5/_work/v45/ref_ricky_cards.jpg"
+     "file:media/act5/_work/v45/id_max_r1.jpg",
+     "file:media/act5/_work/v45/ref_max_cards.jpg"
     ],
     "turbo": false,
     "resolution": "720p",
@@ -5166,18 +5166,18 @@
    "error": "7003: User Input Error",
    "logged": true
   },
-  "vibesong/v45_ricky_pvr2-6592eda39e": {
+  "vibesong/v45_max_pvr2-6592eda39e": {
    "id": "6592eda39e",
-   "job": "vibesong/v45_ricky_pvr2-6592eda39e",
-   "tag": "v45_ricky_pvr2",
+   "job": "vibesong/v45_max_pvr2-6592eda39e",
+   "tag": "v45_max_pvr2",
    "model": "pruna/p-video-replace",
-   "notes": "v4.5 Ricky likeness fix on take B via identity replacement; composite Ricky region only",
-   "spec_file": "media/gen/specs/v45_ricky_pvr2.json",
+   "notes": "v4.5 Max likeness fix on take B via identity replacement; composite Max region only",
+   "spec_file": "media/gen/specs/v45_max_pvr2.json",
    "input": {
     "video": "file:media/gen/v44_spread_sd25_720p_b1_8099f41f75.mp4",
     "images": [
-     "file:media/act5/_work/v45/id_ricky_r1.jpg",
-     "file:media/act5/_work/v45/ref_ricky_cards.jpg"
+     "file:media/act5/_work/v45/id_max_r1.jpg",
+     "file:media/act5/_work/v45/ref_max_cards.jpg"
     ],
     "turbo": false,
     "resolution": "720p",
@@ -5200,18 +5200,18 @@
    "error": "7003: User Input Error",
    "logged": true
   },
-  "vibesong/v45_ricky_pvr3-0626d4a010": {
+  "vibesong/v45_max_pvr3-0626d4a010": {
    "id": "0626d4a010",
-   "job": "vibesong/v45_ricky_pvr3-0626d4a010",
-   "tag": "v45_ricky_pvr3",
+   "job": "vibesong/v45_max_pvr3-0626d4a010",
+   "tag": "v45_max_pvr3",
    "model": "pruna/p-video-replace",
-   "notes": "v4.5 Ricky likeness fix on take B via identity replacement; composite Ricky region only",
-   "spec_file": "media/gen/specs/v45_ricky_pvr3.json",
+   "notes": "v4.5 Max likeness fix on take B via identity replacement; composite Max region only",
+   "spec_file": "media/gen/specs/v45_max_pvr3.json",
    "input": {
     "video": "file:media/act5/_work/v45/takeB_720_aud.mp4",
     "images": [
-     "file:media/act5/_work/v45/id_ricky_r1.jpg",
-     "file:media/act5/_work/v45/ref_ricky_cards.jpg"
+     "file:media/act5/_work/v45/id_max_r1.jpg",
+     "file:media/act5/_work/v45/ref_max_cards.jpg"
     ],
     "turbo": false,
     "resolution": "720p",
@@ -5234,13 +5234,13 @@
    "error": "7003: User Input Error",
    "logged": true
   },
-  "vibesong/v45_ricky_sdedit_720p_1-197a636150": {
+  "vibesong/v45_max_sdedit_720p_1-197a636150": {
    "id": "197a636150",
-   "job": "vibesong/v45_ricky_sdedit_720p_1-197a636150",
-   "tag": "v45_ricky_sdedit_720p_1",
+   "job": "vibesong/v45_max_sdedit_720p_1-197a636150",
+   "tag": "v45_max_sdedit_720p_1",
    "model": "bytedance/seedance-2.5",
-   "notes": "v4.5 Ricky likeness fix: Seedance 2.5 video edit of take B (v44_spread_sd25_720p_b1); composite Ricky region only",
-   "spec_file": "media/gen/specs/v45_ricky_sdedit_720p_1.json",
+   "notes": "v4.5 Max likeness fix: Seedance 2.5 video edit of take B (v44_spread_sd25_720p_b1); composite Max region only",
+   "spec_file": "media/gen/specs/v45_max_sdedit_720p_1.json",
    "input": {
     "duration": -1,
     "resolution": "720p",
@@ -5251,13 +5251,13 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "Edit the reference video: keep it exactly the same, every frame, every movement, the same timing, the same camera and framing, the same colored-pencil drawing on the cream sketchbook page. Change ONLY the appearance of the young man on the right who plays the electric guitar (Ricky), so that he looks exactly like the young man in image 1 and image 2: short, tousled, slightly spiky black hair with the forehead partly visible (no bowl cut, no heavy fringe), a slim oval face with a narrow jaw, fair skin, gentle eyes, a long-sleeved white shirt with thin pale blue-grey stripes and the sleeves rolled up to the forearms, a navy blue guitar strap, and a natural light-wood Stratocaster with a white pickguard. He keeps exactly the same motion as in the reference video: the same head turns toward the girl, nods, hands, picking and fretting. Do not change the singing girl in the centre (her face, mouth movements, hair, bun and pencils, headphones, jacket) or the man with the flat cap and acoustic guitar on the left, or the background. No text.",
+    "prompt": "Edit the reference video: keep it exactly the same, every frame, every movement, the same timing, the same camera and framing, the same colored-pencil drawing on the cream sketchbook page. Change ONLY the appearance of the young man on the right who plays the electric guitar (Max), so that he looks exactly like the young man in image 1 and image 2: short, tousled, slightly spiky black hair with the forehead partly visible (no bowl cut, no heavy fringe), a slim oval face with a narrow jaw, fair skin, gentle eyes, a long-sleeved white shirt with thin pale blue-grey stripes and the sleeves rolled up to the forearms, a navy blue guitar strap, and a natural light-wood Stratocaster with a white pickguard. He keeps exactly the same motion as in the reference video: the same head turns toward the girl, nods, hands, picking and fretting. Do not change the singing girl in the centre (her face, mouth movements, hair, bun and pencils, headphones, jacket) or the man with the flat cap and acoustic guitar on the left, or the background. No text.",
     "reference_videos": [
      "file:media/gen/v44_spread_sd25_720p_b1_8099f41f75.mp4"
     ],
     "reference_images": [
      "file:media/act5/_work/v45/key_r1_f0.jpg",
-     "file:media/act5/_work/v45/id_ricky_r1.jpg"
+     "file:media/act5/_work/v45/id_max_r1.jpg"
     ]
    },
    "est_usd": 8.75,
@@ -5273,17 +5273,17 @@
    "error": "7003: User Input Error",
    "logged": true
   },
-  "vibesong/v45_ricky_pvr4-f91208d2e3": {
+  "vibesong/v45_max_pvr4-f91208d2e3": {
    "id": "f91208d2e3",
-   "job": "vibesong/v45_ricky_pvr4-f91208d2e3",
-   "tag": "v45_ricky_pvr4",
+   "job": "vibesong/v45_max_pvr4-f91208d2e3",
+   "tag": "v45_max_pvr4",
    "model": "pruna/p-video-replace",
-   "notes": "v4.5 Ricky likeness fix on take B via identity replacement; composite Ricky region only",
-   "spec_file": "media/gen/specs/v45_ricky_pvr4.json",
+   "notes": "v4.5 Max likeness fix on take B via identity replacement; composite Max region only",
+   "spec_file": "media/gen/specs/v45_max_pvr4.json",
    "input": {
     "video": "file:media/act5/_work/v45/takeB_720_c22_aud.mp4",
     "images": [
-     "file:media/act5/_work/v45/id_ricky_r1_s.jpg",
+     "file:media/act5/_work/v45/id_max_r1_s.jpg",
      "file:media/act5/_work/v45/key_r1_f0_s.jpg"
     ],
     "turbo": false,
@@ -5307,13 +5307,13 @@
    "error": "7003: User Input Error",
    "logged": true
   },
-  "vibesong/v45_ricky_sdedit_720p_2-e6e1d6f24c": {
+  "vibesong/v45_max_sdedit_720p_2-e6e1d6f24c": {
    "id": "e6e1d6f24c",
-   "job": "vibesong/v45_ricky_sdedit_720p_2-e6e1d6f24c",
-   "tag": "v45_ricky_sdedit_720p_2",
+   "job": "vibesong/v45_max_sdedit_720p_2-e6e1d6f24c",
+   "tag": "v45_max_sdedit_720p_2",
    "model": "bytedance/seedance-2.5",
-   "notes": "v4.5 Ricky likeness fix: Seedance 2.5 video edit of take B (v44_spread_sd25_720p_b1); composite Ricky region only",
-   "spec_file": "media/gen/specs/v45_ricky_sdedit_720p_2.json",
+   "notes": "v4.5 Max likeness fix: Seedance 2.5 video edit of take B (v44_spread_sd25_720p_b1); composite Max region only",
+   "spec_file": "media/gen/specs/v45_max_sdedit_720p_2.json",
    "input": {
     "duration": -1,
     "resolution": "720p",
@@ -5324,13 +5324,13 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "Edit the reference video: keep it exactly the same, every frame, every movement, the same timing, the same camera and framing, the same colored-pencil drawing on the cream sketchbook page. Change ONLY the appearance of the young man on the right who plays the electric guitar (Ricky), so that he looks exactly like the young man in image 1 and image 2: short, tousled, slightly spiky black hair with the forehead partly visible (no bowl cut, no heavy fringe), a slim oval face with a narrow jaw, fair skin, gentle eyes, a long-sleeved white shirt with thin pale blue-grey stripes and the sleeves rolled up to the forearms, a navy blue guitar strap, and a natural light-wood Stratocaster with a white pickguard. He keeps exactly the same motion as in the reference video: the same head turns toward the girl, nods, hands, picking and fretting. Do not change the singing girl in the centre (her face, mouth movements, hair, bun and pencils, headphones, jacket) or the man with the flat cap and acoustic guitar on the left, or the background. No text.",
+    "prompt": "Edit the reference video: keep it exactly the same, every frame, every movement, the same timing, the same camera and framing, the same colored-pencil drawing on the cream sketchbook page. Change ONLY the appearance of the young man on the right who plays the electric guitar (Max), so that he looks exactly like the young man in image 1 and image 2: short, tousled, slightly spiky black hair with the forehead partly visible (no bowl cut, no heavy fringe), a slim oval face with a narrow jaw, fair skin, gentle eyes, a long-sleeved white shirt with thin pale blue-grey stripes and the sleeves rolled up to the forearms, a navy blue guitar strap, and a natural light-wood Stratocaster with a white pickguard. He keeps exactly the same motion as in the reference video: the same head turns toward the girl, nods, hands, picking and fretting. Do not change the singing girl in the centre (her face, mouth movements, hair, bun and pencils, headphones, jacket) or the man with the flat cap and acoustic guitar on the left, or the background. No text.",
     "reference_videos": [
      "file:media/act5/_work/v45/takeB_720_c22.mp4"
     ],
     "reference_images": [
      "file:media/act5/_work/v45/key_r1_f0_s.jpg",
-     "file:media/act5/_work/v45/id_ricky_r1_s.jpg"
+     "file:media/act5/_work/v45/id_max_r1_s.jpg"
     ]
    },
    "est_usd": 8.75,
@@ -5351,7 +5351,7 @@
    "job": "vibesong/v45_spread_sd25_720p_bk2-acad6507f0",
    "tag": "v45_spread_sd25_720p_bk2",
    "model": "bytedance/seedance-2.5",
-   "notes": "v4.4 outro spread singer; S0=186.3 (clip t = song t - S0 + lag) | bk2: take B prompt + Ricky keeps looking at Jade (for the Ricky-region hybrid)",
+   "notes": "v4.4 outro spread singer; S0=186.3 (clip t = song t - S0 + lag) | bk2: take B prompt + Max keeps looking at Jade (for the Max-region hybrid)",
    "spec_file": "media/gen/specs/v45_spread_sd25_720p_bk2.json",
    "input": {
     "duration": 9,
@@ -5363,7 +5363,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Lip sync first: Jade sings 'Everything I love about life just ... blossoms ... that's it' from the reference audio, each syllable on the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, sings with her whole upper body like live footage of a singer: shoulders and chest moving, her body swaying side to side to the rhythm, her head bobbing and tilting freely, turning toward Charlie on one line and toward Ricky on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes always together; joyful and warm, never a still body with only a moving mouth. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. RICKY (right) picks his electric guitar, hands always moving, head bobbing to the beat, his head turned toward Jade the whole time, watching her sing with a warm smile. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on a cream sketchbook page comes to life, a hand-drawn pencil drawing in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Lip sync first: Jade sings 'Everything I love about life just ... blossoms ... that's it' from the reference audio, each syllable on the voice: mouth opening on 'Everything', lips pressing together on the 'v' and on the 'm' of 'blossoms', a rounded 'o' on 'love' and 'blossoms', open on 'life', a soft smile on 'that's it'. JADE, the girl in the centre, sings with her whole upper body like live footage of a singer: shoulders and chest moving, her body swaying side to side to the rhythm, her head bobbing and tilting freely, turning toward Charlie on one line and toward Max on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes always together; joyful and warm, never a still body with only a moving mouth. CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. MAX (right) picks his electric guitar, hands always moving, head bobbing to the beat, his head turned toward Jade the whole time, watching her sing with a warm smile. Nobody ever freezes; all stay seated on the rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. Keep every face exactly as in the first frame; do not restyle anyone. Jade's hair stays up in the bun with the two yellow pencils crossing through it in an X, both eraser caps pointing up (one blue, one pink), moving only with her head. Charlie's beige flat cap stays on. Headphones stay round her neck; ONE chest dot and ONE sleeve patch, where they are. Static camera, no zoom. No captions, no text, no new objects.",
     "image": "file:media/act5/_work/v45/ff_r1.jpg",
     "reference_audios": [
      "file:media/act5/_work/v44/voc_186.30_9s.mp3"
@@ -5549,7 +5549,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Ricky. RICKY (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Ricky's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. Static camera, same framing. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Max. MAX (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Max's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. Static camera, same framing. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -5603,7 +5603,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Ricky. RICKY (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Ricky's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. The camera pushes in slowly, all three stay in frame. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Max. MAX (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Max's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. The camera pushes in slowly, all three stay in frame. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -5657,7 +5657,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Ricky. RICKY (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Ricky's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. Static camera, same framing. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Max. MAX (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Max's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. Static camera, same framing. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -5711,7 +5711,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Ricky. RICKY (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Ricky's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. The camera pushes in slowly, all three stay in frame. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Max. MAX (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Max's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. The camera pushes in slowly, all three stay in frame. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -6197,7 +6197,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Ricky. RICKY (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Ricky's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. Static camera, same framing. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Max. MAX (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Max's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. Static camera, same framing. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -6229,7 +6229,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Ricky. RICKY (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Ricky's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. Static camera, same framing. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Max. MAX (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Max's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. Static camera, same framing. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -6261,7 +6261,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Ricky. RICKY (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Ricky's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. The camera pushes in slowly, all three stay in frame. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Max. MAX (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Max's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. The camera pushes in slowly, all three stay in frame. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -6293,7 +6293,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Ricky. RICKY (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Ricky's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. The camera pushes in slowly, all three stay in frame. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, a pencil drawing in every frame, never a photo or 3D. Lip sync first: JADE, the young woman at the microphone in the centre, sings 'shi jie, shi wo de wu tai' from the reference audio in Mandarin, each syllable on the voice, mouth open wide on 'jie' and 'tai', lips rounding on 'wo' and 'wu'. A band that just found its groove, bursting with excitement from the first beat. Jade sings out, proud and thrilled, chin up, eyes bright over the crowd; on 'shi jie' her free arm sweeps up and reaches out over the audience, open palm, offering them the world, shoulders bouncing on the beat; on 'shi wo de' she grins at her bandmates and grips the microphone. CHARLIE (flat cap, left) strums his acoustic guitar hard, strumming hand over the sound hole, other hand on the neck; he bounces on his knees, head bobbing hard on every beat, and leans toward the centre with a huge grin, eyes on Max. MAX (striped shirt, right) digs into his electric guitar, picking hand over the pickups, fretting hand on the neck; he leans toward Charlie, head banging on the beat, swings his guitar neck up high on 'shi jie' like a rock star and grins back at Charlie; then both grin out at us. Both keep their mouths closed. Hands stay on the strings and the neck, never passing through the guitars. Big, joyful motion like live concert footage; nobody is ever still. The spotlights pulse with the beat. Faces stay exactly as in the first frame (Jade's big eyes, soft chin; Max's short messy black hair); Charlie's flat cap stays on. Jade's bun keeps the two yellow pencils crossed through it in an X, eraser caps up (one blue, one pink), moving only with her head. Headphones stay round her neck; the white jacket keeps its horizontal orange bands, ONE pale-blue chest dot and ONE round sleeve patch, where they are. The camera pushes in slowly, all three stay in frame. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -7895,7 +7895,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Ricky keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Max with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Max keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Max don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Max keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -7949,7 +7949,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Ricky keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Max with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Max keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Max don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Max keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -8003,7 +8003,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Ricky keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Max with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Max keep playing and trade a look of 'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Max don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Max keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -8469,7 +8469,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Ricky step forward into the light and rock out, heads bobbing hard on the beat, Ricky swinging his guitar neck up, big grins. Pure stage energy. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Max with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Max step forward into the light and rock out, heads bobbing hard on the beat, Max swinging his guitar neck up, big grins. Pure stage energy. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Max don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Max keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -8523,7 +8523,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Ricky step forward into the light and rock out, heads bobbing hard on the beat, Ricky swinging his guitar neck up, big grins. Pure stage energy. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Max with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Max step forward into the light and rock out, heads bobbing hard on the beat, Max swinging his guitar neck up, big grins. Pure stage energy. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Max don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Max keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"
@@ -8577,7 +8577,7 @@
     "output_format": "mp4",
     "use_virtual_avatar": true,
     "generate_audio": false,
-    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Ricky step forward into the light and rock out, heads bobbing hard on the beat, Ricky swinging his guitar neck up, big grins. Pure stage energy. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
+    "prompt": "A colored-pencil drawing on cream paper comes to life, hand-drawn in every frame: same pencil lines, paper and hatching as the first frame, never a photo or 3D. Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, Charlie with his acoustic guitar in the left spotlight, Max with his electric guitar in the right spotlight, on the wooden stage. The camera holds, drifting in very slightly. The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Max step forward into the light and rock out, heads bobbing hard on the beat, Max swinging his guitar neck up, big grins. Pure stage energy. Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Max don't sing. Same face as the first frame. Her hair stays up in the bun with the two yellow pencils crossing through it in an X, eraser caps pointing up, one blue and one pink. Headphones stay round her neck. Charlie keeps his flat cap on; Charlie and Max keep their hands on their guitars and look like themselves. One continuous shot, no cuts. No captions, no text, no new objects.",
     "image": "file:media/cutscenes/_work/passB/c05/ff_v2.jpg",
     "reference_audios": [
      "file:media/cutscenes/_work/v44/c05/voc05_106.85_5s.mp3"

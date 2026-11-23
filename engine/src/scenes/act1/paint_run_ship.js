@@ -1,11 +1,11 @@
 // ACT I · 4.19-7.183 · "PAINT IT, RUN IT, SHIP IT!" = the class tutorial: ONE causal chain, the party grammar
-// (game-design pass 2026-10-15): Jade paints it -> Ricky runs it -> Charlie ships it.
+// (game-design pass 2026-10-15): Jade paints it -> Max runs it -> Charlie ships it.
 // One word per beat (measured: 4.19 4.617 5.045 5.472 5.9 6.328), drum stabs (4.395 5.04 5.89 6.745) = 1-frame white
 // flash + type punch. Hero type in the UI layer (crisp); each word's stamp carries its hero's colour
-// (PAINT rainbow / RUN Ricky blue-white / SHIP Charlie hat-beige).
+// (PAINT rainbow / RUN Max blue-white / SHIP Charlie hat-beige).
 //  A 4.19  PAINT / 4.617 IT : push-in on 画; Jade pulls the BLUE-cap pencil (hair comes DOWN) and a rainbow flood
 //          colours the gray 画 (the only colour in the drafted world). Gloss stays readable at the bottom.
-//  B 5.045 RUN / 5.472 IT   : the coloured 画 sits on the stage. Ricky's power chord shockwave crosses the screen and
+//  B 5.045 RUN / 5.472 IT   : the coloured 画 sits on the stage. Max's power chord shockwave crosses the screen and
 //          CLICKS the ▶ switch; the 画 starts RUNNING: it bobs on the beat, a highlight runs through its strokes in
 //          stroke order (executing), flowers pop out of it. Colour + sound = running code.
 //  C 5.9 SHIP / 6.328 IT    : Charlie throws his hat over the running 画, it SWALLOWS it, flies on over the console and
@@ -24,7 +24,7 @@ import { pixelCanvas } from '../../core/gfx.js';
 import { TITLE, buildTitle, act1Atlas, floorColumn, arcCanvas } from './common.js';
 import { CHANT_ZH_PARTS } from '../../show/subtitles.js';
 
-// (v47 intro) Jade 10-19: "0:04 during paint it! run it! ship it! maybe we can find a way to introduce Jade, Ricky, and Charlie,
+// (v47 intro) Jade 10-19: "0:04 during paint it! run it! ship it! maybe we can find a way to introduce Jade, Max, and Charlie,
 // since we no longer have character intro screens any more". One name tag per hero, landing on that hero's word, bottom-left
 // (A: in the free band between 画出来 and the gloss; B/C: on the floor strip under the hero). Copy is shared by both variants.
 //   null    = v4.6 (no tags)
@@ -36,7 +36,7 @@ import { CHANT_ZH_PARTS } from '../../show/subtitles.js';
 export const INTRO_V47 = 'plate';
 const INTRO_COPY = [
   { id: 'jade', p: 'P1', name: 'JADE', line: 'vocals · paints the world' },
-  { id: 'ricky', p: 'P2', name: 'RICKY', line: 'electric guitar' },
+  { id: 'max', p: 'P2', name: 'MAX', line: 'electric guitar' },
   { id: 'charlie', p: 'P3', name: 'CHARLIE', line: 'wrote this song in 2011' },
 ];
 const STAMP = [1.35, 1.15, 1.04, 1.0];
@@ -50,11 +50,11 @@ function stampScale(t, on, stabs, base) {
 const heroSpec = (text, colors, outline = PAL.ink) => ({ text, font: 'px', charColor: colors, outline, outline8: true, shadow: { dx: 1, dy: -1, color: outline } });
 
 // ---------------------------------------------------------------- (v47 intro) name tags, built once as canvases
-const RICKY_GRAD = ['#ffffff', '#cfe6ff', '#7cc4ff', '#3b7bff'], CHARLIE_GRAD = ['#fff4dc', '#ecd3a4', '#cfa96c', '#a07848'];
+const MAX_GRAD = ['#ffffff', '#cfe6ff', '#7cc4ff', '#3b7bff'], CHARLIE_GRAD = ['#fff4dc', '#ecd3a4', '#cfa96c', '#a07848'];
 const INTRO_NAME = {   // the name in its word's colours (PAINT rainbow / RUN blue-white / SHIP hat-beige)
-  jade: { charColor: (i) => PAL.rainbow[(i * 3 + 1) % 12] }, ricky: { gradient: RICKY_GRAD }, charlie: { gradient: CHARLIE_GRAD },
+  jade: { charColor: (i) => PAL.rainbow[(i * 3 + 1) % 12] }, max: { gradient: MAX_GRAD }, charlie: { gradient: CHARLIE_GRAD },
 };
-const INTRO_ACCENT = { jade: null, ricky: '#4f9cff', charlie: '#cfa96c' };   // null = the rainbow stripe (her FUNCTIONS pencil)
+const INTRO_ACCENT = { jade: null, max: '#4f9cff', charlie: '#cfa96c' };   // null = the rainbow stripe (her FUNCTIONS pencil)
 function x2(g, cv, x, y) { g.drawImage(cv, 0, 0, cv.width, cv.height, x, y, cv.width * 2, cv.height * 2); }
 function introPlate(c) {
   const name = raster({ text: c.name, font: 'px', ...INTRO_NAME[c.id], shadow: { dx: 1, dy: -1, color: '#000000' } }), line = raster({ text: c.line, font: 'fp12', color: '#ece6d6' });
@@ -103,7 +103,7 @@ export async function setup(ctx) {
   // ---------------------------------------------------------------- B/C: title-card stage (ground strip at the bottom)
   const floorTex = canvasTex(floorColumn(30));
   const floor = []; for (let i = 0; i < 22; i++) { const q = st.add(new Quad(floorTex, 16, 30), Z.PLATFORM); q.place(i * 16 - 8, 0); floor.push(q); }
-  const ricky = st.add(new Actor(ctx.lib, 'ricky'), Z.ACTOR);
+  const max = st.add(new Actor(ctx.lib, 'max'), Z.ACTOR);
   const charlie = st.add(new Actor(ctx.lib, 'charlie'), Z.ACTOR);
   const swOff = canvasTex(playSwitchCanvas(false)), swOn = canvasTex(playSwitchCanvas(true));
   const sw = st.add(new Quad(swOff, 44, 52, { anchor: [22, 0] }), Z.PROP);
@@ -137,11 +137,11 @@ export async function setup(ctx) {
   for (const w of words) st.addUI(w.s, ZUI.BANNER);
   const zh = CHANT_ZH_PARTS.map((p) => st.addUI(new TextSprite({ text: p.replace(/[，！]$/, ''), font: 'fp12', color: PAL.white, outline: PAL.ink, outline8: true }, { anchor: 'c' }), ZUI.SUBS));
   zh.forEach((z) => z.setScale(2));
-  // (v47 intro) one tag per shot (A Jade, B Ricky, C Charlie); 'card' swaps textures for the mouth / Jade's hair
+  // (v47 intro) one tag per shot (A Jade, B Max, C Charlie); 'card' swaps textures for the mouth / Jade's hair
   const tags = [];
   if (INTRO_V47) {
-    const P = { jade: 'portrait_jade', ricky: 'portrait_ricky', charlie: 'portrait_charlie' };
-    if (INTRO_V47 === 'card') await ctx.lib.preload(['portrait_jade', 'portrait_jade_hairdown', 'portrait_ricky', 'portrait_charlie'].filter((n) => ctx.lib.has(n)));
+    const P = { jade: 'portrait_jade', max: 'portrait_max', charlie: 'portrait_charlie' };
+    if (INTRO_V47 === 'card') await ctx.lib.preload(['portrait_jade', 'portrait_jade_hairdown', 'portrait_max', 'portrait_charlie'].filter((n) => ctx.lib.has(n)));
     for (const c of INTRO_COPY) {
       let tex;
       if (INTRO_V47 === 'card') {
@@ -164,7 +164,7 @@ export async function setup(ctx) {
       const A = shot === 'A', B = shot === 'B', Cc = shot === 'C';
       hz.forEach((h, k) => (h.group.visible = A && k === 3)); py.forEach((p) => (p.visible = false)); gloss.visible = A; paper.visible = A; // room for PAINT IT: only 画 in the close shot
       burst.visible = !A; floor.forEach((q) => (q.visible = !A));
-      jade.visible = A; ricky.visible = B; sw.visible = B; charlie.visible = Cc; cons.visible = Cc; cart.visible = false; hat.visible = false;
+      jade.visible = A; max.visible = B; sw.visible = B; charlie.visible = Cc; cons.visible = Cc; cart.visible = false; hat.visible = false;
       run.group.visible = B || Cc; label.visible = false; shipped.visible = false;
       for (let i = 0; i < run.n; i++) run.setHi(i, 0);
       run.group.scale.set(1, 1, 1);
@@ -187,7 +187,7 @@ export async function setup(ctx) {
         st.cam.set({ x: 128, y: 64, zoom: 1.5, shake: shake(t, [STABS[1], W[3]], { amp: 2, dur: 0.15 }) });
         burst.cover(st.cam); burst.u.uC.value.set(172, 60); burst.u.uRot.value = -(t - tB) * 0.6;
         const fire = t < tB + 0.2;
-        ricky.set({ x: 40, y: 30, anim: 'chord', frame: fire ? 1 : 0 });
+        max.set({ x: 40, y: 30, anim: 'chord', frame: fire ? 1 : 0 });
         const hitT = T.snap(tB + 0.17);
         for (let k = 0; k < 10; k++) {
           const born = tB + k * 0.025; const age = t - born; if (age < 0) continue;

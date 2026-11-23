@@ -1,40 +1,40 @@
 // ACT I · 13.82-41.028 · LEVEL 1-1 · DRAFT: the Kaizo run (game-design pass 2026-10-15, docs/game_design_acts1-3.md).
 // One continuous world. Timing, layout, the Eraser's rub line and the LINES OF CODE events live in ./level.js (pure);
 // this file draws it. Scene clock u = song time with the two stops frozen and the stutter stuttered (level.js tau).
-// Every co-op beat is the party grammar: Jade PAINTs -> Ricky RUNs -> Charlie SHIPs. Formation: Jade leads, Charlie mid,
-// Ricky trails (heaviest, nearest the Eraser); spacing breathes 12-40 px; jump heights Jade > Charlie > Ricky.
+// Every co-op beat is the party grammar: Jade PAINTs -> Max RUNs -> Charlie SHIPs. Formation: Jade leads, Charlie mid,
+// Max trails (heaviest, nearest the Eraser); spacing breathes 12-40 px; jump heights Jade > Charlie > Max.
 //
 //  13.82-14.55  zoom out of the 一 stroke into the level; level card The Vibe Coding Song / (一笔一画) (common.js)
 //  14.11  Room 1 (solos): the lyric IS the floor; each tile blooms a COLOURED flower under Jade's sneakers. One crate,
-//         three styles: Jade flips over it (lands 15.286), Charlie bounces off his own hat, Ricky lumbers onto it.
+//         three styles: Jade flips over it (lands 15.286), Charlie bounces off his own hat, Max lumbers onto it.
 //  16.73  FREEZE: the Eraser slides in and rubs the level behind them to blank paper, EXCEPT the coloured flowers,
 //         which stay hanging on the blank page (the clue). "!" x3.
-//  17.44  RE-HIT: Jade pulls both pencils from her bun like twin swords (hair DOWN from here); 17.615 Ricky fires a
+//  17.44  RE-HIT: Jade pulls both pencils from her bun like twin swords (hair DOWN from here); 17.615 Max fires a
 //         power chord at the Eraser: *blink*, NOT VERY EFFECTIVE... 17.827 they run.
 //  18.10  "blossoms" (SHIP saves RUN; the held note 18.10-20.11): the word is the bridge, letters grown from graphite blossoms
-//         that open on the sung onset; the Eraser chews it letter by letter and each letter bursts into petals; Ricky is on
-//         the last s when it drops (19.30); Charlie spins, throws the hat down as a trampoline, BOING (19.46), Ricky lands
+//         that open on the sung onset; the Eraser chews it letter by letter and each letter bursts into petals; Max is on
+//         the last s when it drops (19.30); Charlie spins, throws the hat down as a trampoline, BOING (19.46), Max lands
 //         on the ledge on beat 46 (19.941). ("because" is sung 20.13, as card 03 cuts in at 20.167.)
 //  20.12  "my imagination is linked..." (first full PAINT -> RUN -> SHIP): a chasm too wide for anyone. 21.63-22.30 Jade
-//         draws a graphite 丨 post on the far cliff; 22.903 Ricky's chord CLICKS the limp blue hyperlink, it shoots across
+//         draws a graphite 丨 post on the far cliff; 22.903 Max's chord CLICKS the limp blue hyperlink, it shoots across
 //         and latches on the post, visited purple on "linked" (23.245); 23.326 Charlie boomerangs the hat onto the chain
-//         and zips; Jade grabs his boot, Ricky grabs hers: a human chain. 23.695-24.22 FREEZE (silhouettes vs the lit
+//         and zips; Jade grabs his boot, Max grabs hers: a human chain. 23.695-24.22 FREEZE (silhouettes vs the lit
 //         "life" sign). 24.22 they let go, the hat pops into a parachute, the chain of three drifts onto "life" (25.42).
 //         The Eraser LUNGES across the chasm on the re-hit and rubs out Jade's graphite post: the chain falls.
-//  25.42  the Eraser surges; 26.29-27.13 crumb spray, Charlie's hat-SHIELD over the three; Ricky half a step from it.
+//  25.42  the Eraser surges; 26.29-27.13 crumb spray, Charlie's hat-SHIELD over the three; Max half a step from it.
 //  27.55  Jade glances back at the flowers still standing on the erased page (thought bubble: flower -> bulb).
 //  27.80  每一天 都是色彩: she spins and paints the floor behind them; 28.32 the Eraser hits colour: SQUEAK, skid, smear;
 //         29.08-31.0 every stutter hit is a squeak (+ smudge, sweat). TIP: COLOR IS HARD TO ERASE.
 //  31.28  真世界 就画出来: the floor runs out; Jade draws 一 platforms ahead of their feet (done >= 4 frames before a foot);
-//         Ricky can't make one gap, she colours the 丶 under him: a SPRING (32.86). 33.10 a graphite wall: she flips the
+//         Max can't make one gap, she colours the 丶 under him: a SPRING (32.86). 33.10 a graphite wall: she flips the
 //         pencil and erases a doorway with the pink cap. 33.86 the smeared Eraser LEAPS the pit (never touching her
 //         graphite), lands on the last ledge on 34.298, skids to the edge, teeters, peers into the void, stays put.
-//  34.0   off the last tile into the VOID; 34.72 Charlie's parachute catches all three (Jade + Ricky dangling from his
-//         boots). 说出来: words fall from Jade's bubble as ghosts; 它就存在: Ricky's chord SLAMS them solid on the measured
+//  34.0   off the last tile into the VOID; 34.72 Charlie's parachute catches all three (Jade + Max dangling from his
+//         boots). 说出来: words fall from Jade's bubble as ghosts; 它就存在: Max's chord SLAMS them solid on the measured
 //         accents 35.64 / 36.49; Charlie steers onto them (touch 36.05, land 37.245). HUD: LEVEL NOT FOUND.
 //  38.25  彩色笔 画出未来: the rainbow pencil draws 未 then 来 and they jump onto each stroke WHILE it is drawn, chasing
-//         the tip (Jade high route 未一 -> 来一; Charlie 未's long 一 -> 来's long 一; Ricky falls short, Charlie's hat
-//         trampoline 40.30). 40.536 来 held: Ricky sustains, neck UP: an updraft; 40.609 Charlie pops the parachute, Ricky
+//         the tip (Jade high route 未一 -> 来一; Charlie 未's long 一 -> 来's long 一; Max falls short, Charlie's hat
+//         trampoline 40.30). 40.536 来 held: Max sustains, neck UP: an updraft; 40.609 Charlie pops the parachute, Max
 //         hangs from his strap, Jade grabs the other boot; they ride the updraft past the top of 来 into the chorus.
 //         HANDOFF at 41.028: engine/HANDOFF_41.md.
 import * as T from '../../show/timing.js';
@@ -248,7 +248,7 @@ export async function setup(ctx) {
     const flee = T.span(u, U(33.30), U(33.6));
     return base + ((hud > flee ? 27 : 20) - base) * Math.max(hud, flee);
   };
-  const HEROES = ['jade', 'charlie', 'ricky'];
+  const HEROES = ['jade', 'charlie', 'max'];
   const defaultState = (u, i) => {
     let x = leadX(u); for (let k = 1; k <= i; k++) x -= gapAt(u, k);
     const c = courseAt(x, HERO_JUMP[HEROES[i]].apex);
@@ -258,7 +258,7 @@ export async function setup(ctx) {
   };
 
   // ---------------------------------------------------------------- set pieces (per-hero overrides, u-time)
-  const OV = { jade: [], charlie: [], ricky: [] };
+  const OV = { jade: [], charlie: [], max: [] };
   const ov = (h, u0, u1, fn) => OV[h].push({ u0, u1, fn });
   const dEnd = (i, u) => defaultState(u, i);
   // Room 1 solos -------------------------------------------------------------------------------------------------
@@ -271,10 +271,10 @@ export async function setup(ctx) {
       const k = (u - uOn) / (uLand - uOn); const [x, y] = arc([hatX, FLOOR + 4], [e.x, FLOOR], k, 44); return { x, y, anim: 'jump', frame: k < 0.5 ? 0 : 1, air: true };
     });
     G1.charlieHat = { hatX, uHat, uOn, uLand }; }
-  // Ricky lumbers ONTO the crate (short heavy jump, stomp), walks across, drops off; lags, then rejoins on beat 37
+  // Max lumbers ONTO the crate (short heavy jump, stomp), walks across, drops off; lags, then rejoins on beat 37
   { const u0 = U(15.24), uOn = S(15.498), uWalk = U(15.62), uOff = UB(36), uJoin = UB(37); const top = FLOOR + 18;
     const a = dEnd(2, u0), e = dEnd(2, uJoin);
-    ov('ricky', u0, uJoin, (u) => {
+    ov('max', u0, uJoin, (u) => {
       if (u < uOn) { const k = (u - u0) / (uOn - u0); const [x, y] = arc([a.x, FLOOR], [xCrate[0] + 4, top], k, 6); return { x, y, anim: 'jump', frame: k < 0.6 ? 0 : 1, air: true }; }
       if (u < uWalk) return { x: xCrate[0] + 4 + 8 * (u - uOn) / (uWalk - uOn), y: top, anim: 'run', frame: Math.floor((u - uOn) * 16) };
       if (u < uOff) { const k = (u - uWalk) / (uOff - uWalk); const [x, y] = arc([xCrate[0] + 12, top], [xCrate[1] + 14, FLOOR], k, 4); return { x, y, anim: 'jump', frame: 1, air: true }; }
@@ -282,18 +282,18 @@ export async function setup(ctx) {
     }); }
   // Jade's martial-arts flip over the crate (rotation drawn from pre-rotated frames)
   const flipFrames = [...Array(12)].map((_, i) => { const cv = A.frameCanvas(lib, 'jade_jump', 0); const r = A.rotCanvas(cv, -i * 30, [18, 24]); return { tex: canvasTex(r.cv), w: r.cv.width, h: r.cv.height, n: 1, anchor: [r.px, r.py] }; });
-  // Re-hit: Jade's twin-pencil draw (pose) + stance; Ricky turns and fires the chord at the Eraser
+  // Re-hit: Jade's twin-pencil draw (pose) + stance; Max turns and fires the chord at the Eraser
   const uRH = U(F1b) + 1e-4, uChord = U(17.615);
   ov('jade', uRH, g.uRe, (u) => { const s = defaultState(u, 0); const tt = u - uRH; const n = P.jade_twin_draw.n;
     if (tt < 0.06 * n || P.jade_twin_draw.art) return { ...s, pose: P.jade_twin_draw, pframe: Math.min(n - 1, Math.floor(tt / 0.06)), facing: -1 };   // art: hold f3 (stance)
     return { ...s, anim: 'drum', frame: 1, facing: -1 }; });
-  ov('ricky', uRH, g.uRe, (u) => ({ ...defaultState(u, 2), anim: u < uChord ? 'idle' : 'chord', frame: u < uChord ? 0 : u < uChord + 0.14 ? 1 : 0, facing: -1 }));
-  // blossoms: Ricky falls short off the last s; Charlie's hat trampoline in the pit; BOING; ledge on beat 46
+  ov('max', uRH, g.uRe, (u) => ({ ...defaultState(u, 2), anim: u < uChord ? 'idle' : 'chord', frame: u < uChord ? 0 : u < uChord + 0.14 ? 1 : 0, facing: -1 }));
+  // blossoms: Max falls short off the last s; Charlie's hat trampoline in the pit; BOING; ledge on beat 46
   const uEdrop = U(19.30), uBoing = U(19.46), uRlede = UB(46), uThrowB = U(19.30), uHatPit = U(19.42);
   const pitHat = [X.pit1 - 6, 36];
-  const rEdge = BX1 - 4;    // (M3) Ricky slows to the end of the last s (he reaches it ~19.1; was BX1 - 14, which now walked him backwards)
+  const rEdge = BX1 - 4;    // (M3) Max slows to the end of the last s (he reaches it ~19.1; was BX1 - 14, which now walked him backwards)
   { const u0 = U(19.10); const a = () => dEnd(2, u0);
-    ov('ricky', u0, uRlede + 0.12, (u) => {
+    ov('max', u0, uRlede + 0.12, (u) => {
       const A0 = a();
       if (u < uEdrop) { const x = A0.x + (rEdge - A0.x) * (u - u0) / (uEdrop - u0); return { x, y: bridgeH(x) ?? FLOOR, anim: 'run', frame: Math.floor(x / 7) }; }
       if (u < uBoing) { const k = (u - uEdrop) / (uBoing - uEdrop); const [x, y] = arc([rEdge, FLOOR], [pitHat[0], pitHat[1] + 10], k, 8); return { x, y, anim: 'jump', frame: k < 0.3 ? 0 : 1, air: true }; }
@@ -302,13 +302,13 @@ export async function setup(ctx) {
     });
   }
   const rejoin = (h, i, u0, u1, from) => ov(h, u0, u1, (u) => { const e = dEnd(i, u1); const k = T.ease.inOut((u - u0) / (u1 - u0)); const x = from[0] + (e.x - from[0]) * k; const c = courseAt(x, HERO_JUMP[h].apex); return { x, y: c.air ? c.y : ground(x), anim: c.air ? 'jump' : 'run', frame: c.air ? 1 : Math.floor(x / 7), air: c.air }; });
-  rejoin('ricky', 2, uRlede + 0.12, uRlede + 0.75, [X.ledge0 + 12 + 3.6, X.ledgeY]);
+  rejoin('max', 2, uRlede + 0.12, uRlede + 0.75, [X.ledge0 + 12 + 3.6, X.ledgeY]);
   { const u0 = U(19.27), u1 = UB(46) + 0.15;
     ov('charlie', u0, u1, (u) => { const s = defaultState(u0, 1); const x = Math.max(X.ledge0 + 26, s.x);
       if (u < uThrowB + 0.10) return { x, y: X.ledgeY, anim: 'throw', frame: u < uThrowB + 0.04 ? 0 : 1, facing: -1 };
       return { x, y: X.ledgeY, anim: 'idle', facing: -1 }; });
     rejoin('charlie', 1, u1, u1 + 0.5, [Math.max(X.ledge0 + 26, defaultState(u0, 1).x), X.ledgeY]); }
-  // linked: Jade draws the post (pose), Ricky's click, Charlie's hook + the human chain, the freeze, the parachute
+  // linked: Jade draws the post (pose), Max's click, Charlie's hook + the human chain, the freeze, the parachute
   const uDraw = [UB(50), U(22.36)], uRClick = UB(53), uCThrow = UB(54), uHook = U(23.41), uCgrab = U(23.49), uJjump = U(23.45), uJgrab = U(23.56), uRjump = U(23.50), uRgrab = U(23.64);
   const uLetGo = U(F2b) + 1e-4, uPop = U(24.42), uLand = g.uLife;
   const chainA = [X.ch0 - 2, pillarTop - 2], chainB = [X.post, postTop];
@@ -316,9 +316,9 @@ export async function setup(ctx) {
   const hookX = (u) => X.ch0 + 30 + (u > uHook ? Math.min(1, (u - uHook) / 0.9) * 110 : 0) * (u > uCgrab ? 1 : 0.15);
   const hookAt = (u) => { const x = hookX(u); return [x, chainY(x) - 2]; };
   const swing = (u) => P.jade_dangle.art ? 12 + 14 * Math.sin(Math.max(0, u - uCgrab) * 6.0) : 16 + 16 * Math.sin(Math.max(0, u - uCgrab) * 6.0);   // art: trails down-LEFT as the hat zips right        // pendulum (deg, + = trailing left)
-  /** the human chain at scene time u: [charlie, jade, ricky] grip/foot points and angles (jade/ricky only once grabbed) */
+  /** the human chain at scene time u: [charlie, jade, max] grip/foot points and angles (jade/max only once grabbed) */
   // art: Jade hangs MIRRORED (grip top-left, pencil hand down-right) so the chain marches down-right and every
-  // hand-hold sits in clear air: hook -> Charlie -> his boot / Jade's fist -> her free hand / Ricky's fist
+  // hand-hold sits in clear air: hook -> Charlie -> his boot / Jade's fist -> her free hand / Max's fist
   const JFLIP = !!P.jade_dangle.art;
   const chainPose = (u) => {
     const hook = hookAt(u); const th = swing(u);
@@ -326,7 +326,7 @@ export async function setup(ctx) {
     const ja = th + 8; const j = rot(P.jade_dangle, 1, JFLIP ? -ja : ja);
     const jfoot = JFLIP ? [-j.foot[0], j.foot[1]] : j.foot;
     const jf = [cf[0] + jfoot[0] + (JFLIP ? 3 : 0), cf[1] + jfoot[1] - (JFLIP ? 3 : 0)];   // arms out: each hand-hold reads
-    const r = rot(P.ricky_dangle, 0, th + 14);
+    const r = rot(P.max_dangle, 0, th + 14);
     return { hook, th, c, cf, j, jf, r };
   };
   { const sC = () => dEnd(1, uCThrow);
@@ -342,8 +342,8 @@ export async function setup(ctx) {
       if (u < uJgrab) { const k = (u - uJjump) / (uJgrab - uJjump); const cp = chainPose(uJgrab); const [x, y] = arc([s0.x, X.ledgeY], [cp.cf[0], cp.cf[1] - 42], k, 16); return { x, y, anim: 'jump', frame: 0, air: true }; }
       const cp = chainPose(u); return { x: cp.cf[0], y: cp.cf[1], rotPose: cp.j, air: true, facing: JFLIP ? -1 : 1 };
     });
-    ov('ricky', uRClick - 0.3, uRjump, (u) => ({ ...defaultState(u, 2), anim: u >= uRClick ? 'chord' : 'idle', frame: u >= uRClick && u < uRClick + 0.14 ? 1 : 0 }));
-    ov('ricky', uRjump, uLetGo, (u) => {
+    ov('max', uRClick - 0.3, uRjump, (u) => ({ ...defaultState(u, 2), anim: u >= uRClick ? 'chord' : 'idle', frame: u >= uRClick && u < uRClick + 0.14 ? 1 : 0 }));
+    ov('max', uRjump, uLetGo, (u) => {
       const s0 = defaultState(uRjump, 2);
       if (u < uRgrab) { const k = (u - uRjump) / (uRgrab - uRjump); const cp = chainPose(uRgrab); const [x, y] = arc([s0.x, X.ledgeY], [cp.jf[0], cp.jf[1] - 42], k, 10); return { x, y, anim: 'jump', frame: 0, air: true }; }
       const cp = chainPose(u); return { x: cp.jf[0], y: cp.jf[1], rotPose: cp.r, air: true };
@@ -360,15 +360,15 @@ export async function setup(ctx) {
   ov('charlie', uLetGo, uLand + 0.12, (u) => { if (u >= uLand) { const k = (u - uLand) / 0.12; return { x: pcLand[0], y: pcLand[1] + (X.lifeTop - pcLand[1]) * k, anim: 'jump', frame: 1, air: true }; }
     const [x, y] = pcAt(u); return u < uPop ? { x, y, anim: 'jump', frame: 1, air: true } : { x, y, pose: P.charlie_parachute_carry, pframe: Math.floor(u * 6), air: true }; });
   ov('jade', uLetGo, uLand, (u) => { const [x, y] = pcAt(u); return { x: x + BL[0], y: y + BL[1], pose: P.jade_dangle, pframe: 1, air: true, hang: true }; });
-  ov('ricky', uLetGo, uLand, (u) => { const [x, y] = pcAt(u); return { x: x + BR[0], y: y + BR[1], pose: P.ricky_dangle, pframe: 0, air: true, hang: true }; });
-  // after the landing on "life": Charlie and Ricky fall back into formation behind Jade
+  ov('max', uLetGo, uLand, (u) => { const [x, y] = pcAt(u); return { x: x + BR[0], y: y + BR[1], pose: P.max_dangle, pframe: 0, air: true, hang: true }; });
+  // after the landing on "life": Charlie and Max fall back into formation behind Jade
   { const u0 = uLand, u1 = U(26.0);
-    for (const [h, i, x0] of [['charlie', 1, pcLand[0]], ['ricky', 2, pcLand[0] + BR[0]]]) ov(h, h === 'charlie' ? u0 + 0.12 : u0, u1, (u) => { const e = dEnd(i, u1); const k = (u - u0) / (u1 - u0); const x = x0 + (e.x - x0) * k; const c = courseAt(x, HERO_JUMP[h].apex); return { x, y: c.y, anim: c.air ? 'jump' : 'run', frame: c.air ? 1 : Math.floor(x / 7), air: c.air }; }); }
+    for (const [h, i, x0] of [['charlie', 1, pcLand[0]], ['max', 2, pcLand[0] + BR[0]]]) ov(h, h === 'charlie' ? u0 + 0.12 : u0, u1, (u) => { const e = dEnd(i, u1); const k = (u - u0) / (u1 - u0); const x = x0 + (e.x - x0) * k; const c = courseAt(x, HERO_JUMP[h].apex); return { x, y: c.y, anim: c.air ? 'jump' : 'run', frame: c.air ? 1 : Math.floor(x / 7), air: c.air }; }); }
   // the shield: Charlie's hat held up over the huddle
   ov('charlie', g.uShield, g.uShield1, (u) => ({ ...defaultState(u, 1), anim: 'shield', frame: Math.floor(u * 6) % 3 }));
-  // colour: Charlie + Ricky run past Jade while she spins and paints; they wait and watch, then rejoin
-  { const u0 = U(27.40), uW = g.uSpin + 0.35, u1 = U(30.40); const wait = { charlie: X.spinJ + 78, ricky: X.spinJ + 52 };
-    for (const [h, i] of [['charlie', 1], ['ricky', 2]]) {
+  // colour: Charlie + Max run past Jade while she spins and paints; they wait and watch, then rejoin
+  { const u0 = U(27.40), uW = g.uSpin + 0.35, u1 = U(30.40); const wait = { charlie: X.spinJ + 78, max: X.spinJ + 52 };
+    for (const [h, i] of [['charlie', 1], ['max', 2]]) {
       const a = () => dEnd(i, u0), e = () => dEnd(i, u1);
       ov(h, u0, u1, (u) => {
         if (u < uW) { const k = (u - u0) / (uW - u0); const x = a().x + (wait[h] - a().x) * eo(k); return { x, y: FLOOR, anim: k < 0.95 ? 'run' : 'idle', frame: Math.floor(x / 7) }; }
@@ -380,15 +380,15 @@ export async function setup(ctx) {
     ov('jade', U(27.55), g.uSpin, (u) => ({ ...defaultState(u, 0), facing: u < U(27.70) ? -1 : 1 }));
     ov('jade', g.uSpin, g.uRun2, (u) => ({ ...defaultState(u, 0), anim: 'draw_rainbow', frame: 0, facing: -1 }));
   }
-  // draw-ahead: Ricky falls short of the k1 -> k2 gap; Jade colours the 丶: a spring; BOING onto k2 on beat 77
+  // draw-ahead: Max falls short of the k1 -> k2 gap; Jade colours the 丶: a spring; BOING onto k2 on beat 77
   const uRj = UB(76), uSpr = U(32.86), uRk2 = UB(77);
   { const sA = () => dEnd(2, uRj); const e = () => dEnd(2, uRk2 + 0.25);
-    ov('ricky', uRj - 0.15, uRk2 + 0.25, (u) => {
+    ov('max', uRj - 0.15, uRk2 + 0.25, (u) => {
       const a = sA();
       if (u < uRj) { const x = X.k[1][1] - 8 + (u - uRj) * 60; return { x, y: X.k[1][2], anim: 'run', frame: Math.floor(x / 7) }; }
       if (u < uSpr) { const k = (u - uRj) / (uSpr - uRj); const [x, y] = arc([X.k[1][1] - 8, X.k[1][2]], [X.spring[0], dianTop], k, 10); void a; return { x, y, anim: 'jump', frame: k < 0.35 ? 0 : 1, air: true }; }
       if (u < uRk2) { const k = (u - uSpr) / (uRk2 - uSpr); const [x, y] = arc([X.spring[0], dianTop], [X.k[2][0] + 10, X.k[2][2]], k, 34); return { x, y, anim: 'jump', frame: k < 0.5 ? 0 : 1, air: true }; }
-      const k = (u - uRk2) / 0.25; const x = X.k[2][0] + 10 + (e().x - X.k[2][0] - 10) * k; const c = courseAt(x, HERO_JUMP.ricky.apex); return { x, y: c.y, anim: c.air ? 'jump' : 'run', frame: Math.floor(x / 7), air: c.air };
+      const k = (u - uRk2) / 0.25; const x = X.k[2][0] + 10 + (e().x - X.k[2][0] - 10) * k; const c = courseAt(x, HERO_JUMP.max.apex); return { x, y: c.y, anim: c.air ? 'jump' : 'run', frame: Math.floor(x / 7), air: c.air };
     });
   }
   ov('jade', U(32.74), U(32.92), (u) => ({ ...defaultState(u, 0), anim: 'draw_rainbow', frame: 0, facing: -1 }));
@@ -399,14 +399,14 @@ export async function setup(ctx) {
   const uEdge = [edgeT(0), edgeT(1), edgeT(2)];
   const fallAt = (i, u) => { const s = u - uEdge[i]; return [X_EDGE + 2 + 95 * s, X.ledge2[2] + 30 * s - 0.5 * 200 * s * s]; };
   const pc0 = fallAt(1, uCatch);
-  // the canopy steers down onto the ghost 说出来 and touches it on the exact frame Ricky's chord slams it solid (35.64)
+  // the canopy steers down onto the ghost 说出来 and touches it on the exact frame Max's chord slams it solid (35.64)
   const pcTouch = [ROW1.x0 + 62, R1T + DROP - BL[1]];
   const pcVoid = (u) => { const k = io(T.clamp01((u - uCatch) / (uT1 - uCatch))); return [pc0[0] + (pcTouch[0] - pc0[0]) * k, pc0[1] + (pcTouch[1] - pc0[1]) * k + 4 * Math.sin(u * 6)]; };
   const R1E = ROW1.x0 + 112;                          // row 1's right end; hop down to 它就存在 as it slams (36.49)
   const uT2 = U(g.slams[1]);
   const hopTo = (a, b, u0, u1, h, o = {}) => (u) => { const k = T.clamp01((u - u0) / (u1 - u0)); const [x, y] = arc(a, b, k, h); return { x, y, anim: 'jump', frame: k < 0.5 ? 0 : 1, air: true, ...o }; };
   const runTo = (x0, x1, y, u0, u1, o = {}) => (u) => { const k = T.clamp01((u - u0) / (u1 - u0)); const x = x0 + (x1 - x0) * eo(k); return { x, y, anim: k < 0.98 ? 'run' : 'idle', frame: Math.floor(x / 7), ...o }; };
-  const sPos = { jade: R2END - 6, charlie: R2END - 34, ricky: R2END - 60 };
+  const sPos = { jade: R2END - 6, charlie: R2END - 34, max: R2END - 60 };
   const seq = (parts) => (u) => { for (const [u1, fn] of parts) if (u < u1) return fn(u); return parts[parts.length - 1][1](u); };
   // Jade: fall -> dangle (sings 说出来) -> touch -> run to row 1's end -> hop onto 它就存在 as it slams -> her spot on 在
   ov('jade', uEdge[0], uLand2, seq([
@@ -427,16 +427,16 @@ export async function setup(ctx) {
     [UB(86), hopTo([R1E - 4, R1T], [ROW2.x0 + 30, R2T], U(36.40), UB(86), 12)],
     [1e9, runTo(ROW2.x0 + 30, sPos.charlie, R2T, UB(86), uLand2 + 0.2)],
   ]));
-  // Ricky: fall -> dangles (chord slams 说出来 while hanging) -> touch -> standing chord slams 它就存在 -> hops down (beat 87)
-  ov('ricky', uEdge[2], uLand2 + 0.4, seq([
+  // Max: fall -> dangles (chord slams 说出来 while hanging) -> touch -> standing chord slams 它就存在 -> hops down (beat 87)
+  ov('max', uEdge[2], uLand2 + 0.4, seq([
     [uCatch, (u) => { const [x, y] = fallAt(2, u); return { x, y, anim: 'jump', frame: 1, air: true }; }],
     [uT1, (u) => { const [x, y] = pcVoid(u); const f = fallAt(2, uCatch), k = T.span(u, uCatch, uCatch + 0.1); const playing = u >= uT1 - 0.14;
-      return { x: f[0] + (x + BR[0] - f[0]) * k, y: f[1] + (y + BR[1] - f[1]) * k, pose: playing ? P.ricky_dangle_play : P.ricky_dangle, pframe: playing ? 1 : 0, air: true, hang: true }; }],
+      return { x: f[0] + (x + BR[0] - f[0]) * k, y: f[1] + (y + BR[1] - f[1]) * k, pose: playing ? P.max_dangle_play : P.max_dangle, pframe: playing ? 1 : 0, air: true, hang: true }; }],
     [uT2 - 0.14, (u) => ({ x: pcTouch[0] + BR[0], y: R1T, anim: 'idle' })],
     [uT2 + 0.2, (u) => ({ x: pcTouch[0] + BR[0], y: R1T, anim: 'chord', frame: u < uT2 + 0.02 ? 1 : 0 })],
     [U(36.95), runTo(pcTouch[0] + BR[0], R1E - 8, R1T, uT2 + 0.2, U(36.95))],
     [uLand2, hopTo([R1E - 8, R1T], [ROW2.x0 + 24, R2T], U(36.95), uLand2, 8)],
-    [1e9, runTo(ROW2.x0 + 24, sPos.ricky, R2T, uLand2, uLand2 + 0.4)],
+    [1e9, runTo(ROW2.x0 + 24, sPos.max, R2T, uLand2, uLand2 + 0.4)],
   ]));
   // 未来: chase the pencil tip up the strokes while they are drawn
   const uW0 = U(doneAt(wei, 0)) , uJ1 = UB(90), uL0 = UB(93), uC2 = UB(94), uRf = U(40.10), uTr = U(40.30), uLai = U(40.536), uPara = UB(95), uJgrab2 = U(40.88);
@@ -464,13 +464,13 @@ export async function setup(ctx) {
     const [x, y] = pcRise(u); return { x, y, pose: P.charlie_parachute_carry, pframe: Math.floor(u * 6), air: true };
   });
   const trHat = [W1.x1 + 14, W1T - 10];
-  ov('ricky', uLand2 + 0.4, U(41.2), (u) => {
-    if (u < U(38.80)) return { x: sPos.ricky, y: R2T, anim: 'idle' };
-    if (u < uRf) { const x = sPos.ricky + (W1end - sPos.ricky) * Math.min(1, (u - U(38.80)) / 0.9); return { x, y: R2T, anim: u - U(38.80) < 0.9 ? 'run' : 'idle', frame: Math.floor(x / 7) }; }
+  ov('max', uLand2 + 0.4, U(41.2), (u) => {
+    if (u < U(38.80)) return { x: sPos.max, y: R2T, anim: 'idle' };
+    if (u < uRf) { const x = sPos.max + (W1end - sPos.max) * Math.min(1, (u - U(38.80)) / 0.9); return { x, y: R2T, anim: u - U(38.80) < 0.9 ? 'run' : 'idle', frame: Math.floor(x / 7) }; }
     if (u < uTr) { const k = (u - uRf) / (uTr - uRf); const [x, y] = arc([W1end, W1T], [trHat[0], trHat[1] + 6], k, 8); return { x, y, anim: 'jump', frame: k < 0.4 ? 0 : 1, air: true }; }
     if (u < uLai) { const k = (u - uTr) / (uLai - uTr); const [x, y] = arc([trHat[0], trHat[1] + 6], [L3x - 6, L3T], k, 30); return { x, y, anim: 'jump', frame: k < 0.5 ? 0 : 1, air: true }; }
     if (u < uPara + 0.05) return { x: L3x - 6, y: L3T, anim: 'sustain', t: u - uLai };
-    const [x, y] = pcRise(u); return { x: x + BR[0], y: y + BR[1], pose: P.ricky_dangle_play, pframe: Math.floor(u * 4), air: true, hang: true };
+    const [x, y] = pcRise(u); return { x: x + BR[0], y: y + BR[1], pose: P.max_dangle_play, pframe: Math.floor(u * 4), air: true, hang: true };
   });
   function pcRise(u) { const s = Math.max(0, u - uPara); return [L3x + 10 + 30 * s + 3 * Math.sin(s * 5), L3T + 6 + 100 * s + 40 * s * s]; }
   G1.tramp2 = trHat;
@@ -478,15 +478,15 @@ export async function setup(ctx) {
   const stateAt = (u, i) => { const h = HEROES[i]; for (const o of OV[h]) if (u >= o.u0 && u < o.u1) return { ...defaultState(u, i), frame: undefined, ...o.fn(u), hero: h }; return { ...defaultState(u, i), hero: h }; };
 
   // ---------------------------------------------------------------- actors
-  const actors = { jade: st.add(new Actor(lib, 'jade', { name: 'jade' }), Z.ACTOR + 2), charlie: st.add(new Actor(lib, 'charlie'), Z.ACTOR + 1), ricky: st.add(new Actor(lib, 'ricky'), Z.ACTOR) };
-  const poseQ = { jade: st.add(new PoseQuad(), Z.ACTOR + 2), charlie: st.add(new PoseQuad(), Z.ACTOR + 1), ricky: st.add(new PoseQuad(), Z.ACTOR) };
+  const actors = { jade: st.add(new Actor(lib, 'jade', { name: 'jade' }), Z.ACTOR + 2), charlie: st.add(new Actor(lib, 'charlie'), Z.ACTOR + 1), max: st.add(new Actor(lib, 'max'), Z.ACTOR) };
+  const poseQ = { jade: st.add(new PoseQuad(), Z.ACTOR + 2), charlie: st.add(new PoseQuad(), Z.ACTOR + 1), max: st.add(new PoseQuad(), Z.ACTOR) };
   for (const q of Object.values(poseQ)) q.userData.cs = 1;   // (v43 hat) posed heroes (hat-parachute carry, dangles, crate flip) are heroes: canon colours like the Actors
   const bang = canvasTex(bangCanvas());
   const bangs = HEROES.map(() => st.add(new Quad(bang, 9, 14, { anchor: [4, 0] }), Z.TEXT));
   const hatSp = lib.get('charlie_hat_boomerang');
   const hat = st.add(new Quad(hatSp.tex, 16, 16, { anchor: [8, 8] }), Z.ACTOR_FRONT);
   const strap = st.add(rect(1, 1, '#5a3a1a'), Z.ACTOR - 1);
-  hat.userData.cs = strap.userData.cs = 1;   // (v43 hat) the bounce-pad / boomerang hat and Ricky's strap keep canon colour
+  hat.userData.cs = strap.userData.cs = 1;   // (v43 hat) the bounce-pad / boomerang hat and Max's strap keep canon colour
   const eraserQ = st.add(new PoseQuad(), Z.PROP + 5); eraserQ.userData.cs = 1;   // H2: the rainbow smudge she rubs onto it (the Eraser is grey anyway)
   const smearQ = st.add(new PoseQuad(), Z.PROP + 5);
   const shieldDome = (() => { const dome = A.cropX(A.frameCanvas(lib, 'charlie_prop_parachute', 0), 6, 6); const r = A.rotCanvas(dome, 12, [dome.width / 2, dome.height - 4]); return st.add(new Quad(canvasTex(r.cv), r.cv.width, r.cv.height, { anchor: [r.px, r.cv.height - 1 - r.py] }), Z.ACTOR + 4); })();
@@ -512,11 +512,11 @@ export async function setup(ctx) {
   const words = [5, 6, 7, 8, 9, 10, 11].flatMap((id) => T.words(id));
   // the acting hero (Lost Vikings HUD highlight): [t0, t1, hero, slot]
   const ACT = [
-    [S(14.80), S(15.30), 'jade', null], [S(15.00), S(15.50), 'charlie', 0], [S(17.44), S(17.60), 'jade', 0], [S(17.60), S(18.40), 'ricky', 0],
-    [S(19.28), S(19.95), 'charlie', 0], [S(21.63), S(22.40), 'jade', 0], [S(22.88), S(23.30), 'ricky', 0], [S(23.30), F2b + 1.2, 'charlie', 0],
+    [S(14.80), S(15.30), 'jade', null], [S(15.00), S(15.50), 'charlie', 0], [S(17.44), S(17.60), 'jade', 0], [S(17.60), S(18.40), 'max', 0],
+    [S(19.28), S(19.95), 'charlie', 0], [S(21.63), S(22.40), 'jade', 0], [S(22.88), S(23.30), 'max', 0], [S(23.30), F2b + 1.2, 'charlie', 0],
     [S(26.20), S(27.20), 'charlie', 0], [S(27.55), S(29.30), 'jade', 1], [S(31.28), S(32.70), 'jade', 0], [S(32.70), S(33.00), 'jade', 1],
-    [S(33.08), S(33.40), 'jade', 0], [S(34.70), S(35.50), 'charlie', 0], [S(35.50), S(35.85), 'ricky', 0], [S(36.35), S(36.70), 'ricky', 0],
-    [S(36.70), S(37.30), 'charlie', 0], [S(38.25), S(40.15), 'jade', 1], [S(40.15), S(40.50), 'charlie', 0], [S(40.50), 42, 'ricky', 0],
+    [S(33.08), S(33.40), 'jade', 0], [S(34.70), S(35.50), 'charlie', 0], [S(35.50), S(35.85), 'max', 0], [S(36.35), S(36.70), 'max', 0],
+    [S(36.70), S(37.30), 'charlie', 0], [S(38.25), S(40.15), 'jade', 1], [S(40.15), S(40.50), 'charlie', 0], [S(40.50), 42, 'max', 0],
   ];
   const slotFlashT = [S(15.0), S(17.44), S(17.615), S(19.30), S(21.633), S(22.903), S(23.326), S(24.42), S(26.29), S(27.80), S(31.28), S(32.80), S(33.10), S(34.72), ...g.slams, S(38.25), S(40.20), S(40.536)];
 
@@ -631,7 +631,7 @@ export async function setup(ctx) {
       if (u >= U(33.10) && u < U(33.30)) debris(fxBatch, u, U(33.10) + Math.floor((u - U(33.10)) * 10) / 10, WX + 4, X.ledge2[2] + 14, { n: 4, seed: Math.floor(u * 10), names: ['px1', 'px2'], color: PAL.capPink, vx: [-40, -10], vy: [10, 50], dur: 0.3 });
       // ---------------------------------------------------------------- the hyperlink chain (limp -> clicked -> latched -> falls)
       const tClick = S(22.98), tLatch = S(T.word(7, 3).start), visited = t >= tLatch, tChainFall = S(25.62);
-      linkBatch.userData.cs = linkedLbl.userData.cs = underline.userData.cs = t >= tClick ? 1 : 0;   // H4: graphite until Ricky's chord clicks it, then the hyperlink blue / visited purple
+      linkBatch.userData.cs = linkedLbl.userData.cs = underline.userData.cs = t >= tClick ? 1 : 0;   // H4: graphite until Max's chord clicks it, then the hyperlink blue / visited purple
       if (t >= 20.0 && Lc < X.ch1 + 60 && R > X.ch0 - 20) {
         const nL = t < tClick ? 10 : 40; const end = t < tClick ? [X.ch0 + 10, pillarTop - 48] : t < tLatch ? (() => { const k = T.span(t, tClick, tLatch, eo); return [X.ch0 + 10 + (chainB[0] - X.ch0 - 10) * k, pillarTop - 48 + (chainB[1] - pillarTop + 48) * k]; })() : chainB;
         const fall = t >= tChainFall ? T.since(t, tChainFall) : 0;
@@ -692,7 +692,7 @@ export async function setup(ctx) {
       wei.apply(t); lai.apply(t);
       const rp = rRig.at(t); rPencil.visible = t > 38.10 && !rp.gone; if (rPencil.visible) rRig.apply(t);
       sparkle(cxFx, t, g.lai[1], L3.x0 + 40, L3T + 10, { n: 10, r: 40, dur: 0.6 });
-      // the updraft: rising sound-wave rings from Ricky's guitar (held 来)
+      // the updraft: rising sound-wave rings from Max's guitar (held 来)
       if (t >= S(40.536)) { const sr = stateAt(u, 2); for (let i = 0; i < 7; i++) { const ph = ((t - 40.536) * 2.2 + i / 7) % 1; const ox = (i % 3 - 1) * 8; linkBatch.draw('arc' + [12, 16, 20][i % 3], sr.x + 2 + ox, (sr.hang ? sr.y - 70 : sr.y + 12) + ph * (sr.hang ? 130 : 90), { rot: Math.PI / 2, color: i % 2 ? '#7cc4ff' : '#ffffff' }); } }   // behind the heroes
       // ---------------------------------------------------------------- heroes
       const fr1 = t >= F1a && t < F1b;
@@ -717,7 +717,7 @@ export async function setup(ctx) {
         const bq = bangs[i]; bq.visible = fr1 && t >= F1a + 0.06 + i * 0.04; bq.place(s.x, s.y + 46 + (T.exactFrame(t, [F1a + 0.06 + i * 0.04]) ? 3 : 0));
         if (isJ && s.anim === 'run' && !fr1 && !fr2 && t > T0 && t < 34.0) speedLines(fxBatch, t, s.x, s.y, 1);
       });
-      if (SR.pose === P.ricky_dangle_play && SC.pose) { strap.visible = true; strap.setSize(1, 6); strap.place(SR.x - 1, SR.y - 2); }
+      if (SR.pose === P.max_dangle_play && SC.pose) { strap.visible = true; strap.setSize(1, 6); strap.place(SR.x - 1, SR.y - 2); }
       // Charlie's hat: solo bounce pad, boomerang to the chain, the shield dome
       hat.visible = false; hat.setScale(1); shieldDome.visible = false;
       { const ch = G1.charlieHat; if (u >= ch.uHat && u < ch.uLand + 0.2) { hat.visible = true; if (u < ch.uOn + 0.08) { const sq = u >= ch.uOn && u < ch.uOn + 0.08; hat.place(ch.hatX, FLOOR + 6 - (sq ? 2 : 0)); hat.setRect(0, 0, 1 / 3, 1); } else { const k = T.span(u, ch.uOn + 0.08, ch.uLand + 0.2); hat.place(ch.hatX + (SC.x - ch.hatX) * k, FLOOR + 6 + (SC.y + 40 - FLOOR - 6) * k + 16 * Math.sin(Math.PI * k)); hat.setRect((Math.floor(t * 16) % 3) / 3, 0, 1 / 3, 1); } } }

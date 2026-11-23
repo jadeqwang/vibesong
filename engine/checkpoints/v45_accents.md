@@ -1,4 +1,4 @@
-# v45_accents: Charlie/Ricky guitar causes (scout #1 drop-2 slab strums, #6 recruit chord)
+# v45_accents: Charlie/Max guitar causes (scout #1 drop-2 slab strums, #6 recruit chord)
 Status: DONE 2026-10-19 ~12:20 (safe point: no render running, both switches = 'new' in the source). Unit owns ONLY src/scenes/act3/slab_insert.js +
 src/scenes/act3/battle.js. Spend $0 (cap $3; no paid gen).
 Brief: docs/v45_brief.md; scout proposals engine/checkpoints/v45_scout.md (#1, #6).
@@ -9,8 +9,8 @@ Brief: docs/v45_brief.md; scout proposals engine/checkpoints/v45_scout.md (#1, #
 
 ## Plan
 1. slab_insert.js: const SLAB_STRUM = 'new' | 'off'. Shot opens on a big downstroke (frame 1 = strum); Charlie's strum slams FIXTURES up
-   (shock ring from his guitar to the slab foot); Ricky's chord lights FUNCTIONS (spark trail guitar -> slab grooves). Follow-through.
-2. battle.js: const RECRUIT_CHORD = 'new' | 'off'. Ricky's chord on the 121.34 accent pops a RECRUIT menu; Charlie presses YES 121.745.
+   (shock ring from his guitar to the slab foot); Max's chord lights FUNCTIONS (spark trail guitar -> slab grooves). Follow-through.
+2. battle.js: const RECRUIT_CHORD = 'new' | 'off'. Max's chord on the 121.34 accent pops a RECRUIT menu; Charlie presses YES 121.745.
 3. Clips 540p+audio -> engine/out/review/v45/v45_accents/ (178-186, 119-124; new + v4.4 A/B).
 
 ## Log
@@ -22,7 +22,7 @@ Brief: docs/v45_brief.md; scout proposals engine/checkpoints/v45_scout.md (#1, #
   (copies of voxfig ikArm/guitarPt; exported for battle.js); frame(): hitter downstroke on the first frame (FIX 180.233, FUN 183.300),
   swoosh Beam, guitar shock ring, FIX floor ring + dust ring, FUN rainbow spark trail guitar -> F, glow sweep starts on arrival (hit+0.08).
   Own fx objects allocated under a private seeded Math.random. Stills: out/review/v45/v45_accents/st/ (crop3.jpg).
-- 12:35 battle.js edited (RECRUIT_CHORD const after REVEAL ~line 59, default 'new'; MENU_AT; heroesAt recruit block Ricky 'chord' before YES;
+- 12:35 battle.js edited (RECRUIT_CHORD const after REVEAL ~line 59, default 'new'; MENU_AT; heroesAt recruit block Max 'chord' before YES;
   recruitChord() defined before `const anchors` in setupBattle, called in frame() after bandJade; cleanup in render() finally).
   In-world DQ window (canvas texture, fp12/fp10 pixel fonts, depthTest off) = RECRUIT? ▶YES NO; pops at hit+0.075 (121.508), pressed state on YES, closes YES+0.14..0.2.
   Fx holders are THREE.Object3D (act4/world4.js skips type 'Object3D': no erase patch / re-show).

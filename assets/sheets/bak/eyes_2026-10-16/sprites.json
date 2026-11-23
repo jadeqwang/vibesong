@@ -254,8 +254,8 @@
    "source": "assets/sheets/raw/charlie_pixel_t2.png",
    "note": "pulls another cap out of the cap"
   },
-  "ricky_idle": {
-   "file": "ricky_idle.png",
+  "max_idle": {
+   "file": "max_idle.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -266,10 +266,10 @@
    "fps": 3,
    "loop": true,
    "colors": 16,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png"
+   "source": "assets/sheets/raw/max_pixel_t2.png"
   },
-  "ricky_jump": {
-   "file": "ricky_jump.png",
+  "max_jump": {
+   "file": "max_jump.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -280,11 +280,11 @@
    "fps": 8,
    "loop": false,
    "colors": 18,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png",
+   "source": "assets/sheets/raw/max_pixel_t2.png",
    "note": "0 = rising, 1 = falling"
   },
-  "ricky_run": {
-   "file": "ricky_run.png",
+  "max_run": {
+   "file": "max_run.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 6,
@@ -295,11 +295,11 @@
    "fps": 12,
    "loop": true,
    "colors": 18,
-   "source": "assets/sheets/raw/ricky_run_t1.png",
+   "source": "assets/sheets/raw/max_run_t1.png",
    "note": "contact, down, passing x2 (dedicated run sheet)"
   },
-  "ricky_power_chord": {
-   "file": "ricky_power_chord.png",
+  "max_power_chord": {
+   "file": "max_power_chord.png",
    "frame_w": 64,
    "frame_h": 44,
    "frames": 2,
@@ -310,11 +310,11 @@
    "fps": 8,
    "loop": false,
    "colors": 19,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png",
+   "source": "assets/sheets/raw/max_pixel_t2.png",
    "note": "1 = blast with muzzle flash baked in"
   },
-  "ricky_sustain": {
-   "file": "ricky_sustain.png",
+  "max_sustain": {
+   "file": "max_sustain.png",
    "frame_w": 44,
    "frame_h": 44,
    "frames": 2,
@@ -325,11 +325,11 @@
    "fps": 4,
    "loop": true,
    "colors": 19,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png",
+   "source": "assets/sheets/raw/max_pixel_t2.png",
    "note": "sound-wave arcs baked in"
   },
-  "ricky_victory": {
-   "file": "ricky_victory.png",
+  "max_victory": {
+   "file": "max_victory.png",
    "frame_w": 36,
    "frame_h": 48,
    "frames": 1,
@@ -340,7 +340,7 @@
    "fps": 8,
    "loop": false,
    "colors": 16,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png"
+   "source": "assets/sheets/raw/max_pixel_t2.png"
   },
   "eraser_chase": {
    "file": "eraser_chase.png",
@@ -665,8 +665,8 @@
    "source": "assets/sheets/raw/portraits_t1.png",
    "note": "0 = neutral, 1 = singing/excited"
   },
-  "portrait_ricky": {
-   "file": "portrait_ricky.png",
+  "portrait_max": {
+   "file": "portrait_max.png",
    "frame_w": 32,
    "frame_h": 32,
    "frames": 2,
@@ -843,8 +843,8 @@
    "source": "assets/sheets/raw/hang_t1.png",
    "note": "hanging from a bar/ledge (bar baked in at the top, hands at y~2): 0 legs forward, 1 legs back; anchor = hands"
   },
-  "ricky_hang": {
-   "file": "ricky_hang.png",
+  "max_hang": {
+   "file": "max_hang.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -903,8 +903,8 @@
    "source": "assets/sheets/raw/backs_t1.png",
    "note": "back view, running away"
   },
-  "ricky_back": {
-   "file": "ricky_back.png",
+  "max_back": {
+   "file": "max_back.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -918,8 +918,8 @@
    "source": "assets/sheets/raw/backs_t1.png",
    "note": "back view (A-1), idle; voxel rear half"
   },
-  "ricky_back_run": {
-   "file": "ricky_back_run.png",
+  "max_back_run": {
+   "file": "max_back_run.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 4,
@@ -1038,8 +1038,8 @@
    "source": "assets/sheets/raw/a2_jade_b_t1.png",
    "note": "A-2 chain/parachute: HAIR DOWN, hanging by her raised hand (anchor = that fist), free hand down-left holding the blue-cap pencil (rainbow tip) and free to take the next hero's hand. 0 legs forward, 1 legs back. No bar baked in."
   },
-  "ricky_dangle": {
-   "file": "ricky_dangle.png",
+  "max_dangle": {
+   "file": "max_dangle.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -1050,11 +1050,11 @@
    "fps": 4,
    "loop": true,
    "colors": 13,
-   "source": "assets/sheets/raw/a2_ricky_dangle_t2.png",
+   "source": "assets/sheets/raw/a2_max_dangle_t2.png",
    "note": "A-2 chain/parachute: hanging by his raised hand (anchor = that fist), free hand reaching down-right, Strat on its strap at the hip. 0 legs forward, 1 legs back. No bar baked in."
   },
-  "ricky_dangle_play": {
-   "file": "ricky_dangle_play.png",
+  "max_dangle_play": {
+   "file": "max_dangle_play.png",
    "frame_w": 36,
    "frame_h": 48,
    "frames": 2,
@@ -1065,8 +1065,8 @@
    "fps": 4,
    "loop": true,
    "colors": 17,
-   "source": "assets/sheets/raw/a2_ricky_t1.png",
-   "note": "A-2 updraft 40.6-41.6: Ricky hangs from his guitar STRAP (anchor = top of the strap loop, hook it on Charlie's boot), Strat neck pointing UP, sustained note; 1 = sway + mouth open."
+   "source": "assets/sheets/raw/a2_max_t1.png",
+   "note": "A-2 updraft 40.6-41.6: Max hangs from his guitar STRAP (anchor = top of the strap loop, hook it on Charlie's boot), Strat neck pointing UP, sustained note; 1 = sway + mouth open."
   },
   "charlie_parachute_carry": {
    "file": "charlie_parachute_carry.png",
@@ -1081,7 +1081,7 @@
    "loop": true,
    "colors": 17,
    "source": "assets/sheets/raw/a2_charlie_t2.png",
-   "note": "A-2 parachute 25.0/35.6/40.9: Charlie (no cap: the cap IS the canopy, inverted crown dome + peak on the left rim) holding the strings, both boots out sideways for Jade/Ricky to hang from. anchor = bottom centre between the boots; per-frame boot grab points in 'boots' [[lx,ly],[rx,ry]].",
+   "note": "A-2 parachute 25.0/35.6/40.9: Charlie (no cap: the cap IS the canopy, inverted crown dome + peak on the left rim) holding the strings, both boots out sideways for Jade/Max to hang from. anchor = bottom centre between the boots; per-frame boot grab points in 'boots' [[lx,ly],[rx,ry]].",
    "boots": [
     [
      [
@@ -1130,8 +1130,8 @@
    "source": "assets/sheets/raw/a2_jade_b_t1.png",
    "note": "A-2 reading freeze 43.89: holding a small open page at chest height (a plain sheet is drawn in the hands; overlay prop_page_* beside/over it), head down reading; 1 = slight nod. HAIR DOWN; blue-cap pencil (rainbow tip) follows the lines. "
   },
-  "ricky_read": {
-   "file": "ricky_read.png",
+  "max_read": {
+   "file": "max_read.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -1142,7 +1142,7 @@
    "fps": 2,
    "loop": true,
    "colors": 17,
-   "source": "assets/sheets/raw/a2_ricky_t1.png",
+   "source": "assets/sheets/raw/a2_max_t1.png",
    "note": "A-2 reading freeze 43.89: holding a small open page at chest height (a plain sheet is drawn in the hands; overlay prop_page_* beside/over it), head down reading; 1 = slight nod. Strat on its strap. "
   },
   "charlie_read": {
@@ -1564,8 +1564,8 @@
    "source": "assets/sprites/charlie_hat_throw.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
    "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of charlie_hat_throw (same poses/timing); hero palette + in-between shades."
   },
-  "ricky_idle_hi": {
-   "file": "ricky_idle_hi.png",
+  "max_idle_hi": {
+   "file": "max_idle_hi.png",
    "frame_w": 72,
    "frame_h": 88,
    "frames": 2,
@@ -1576,11 +1576,11 @@
    "fps": 3,
    "loop": true,
    "colors": 27,
-   "source": "assets/sprites/ricky_idle.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
-   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of ricky_idle (same poses/timing); hero palette + in-between shades."
+   "source": "assets/sprites/max_idle.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
+   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of max_idle (same poses/timing); hero palette + in-between shades."
   },
-  "ricky_run_hi": {
-   "file": "ricky_run_hi.png",
+  "max_run_hi": {
+   "file": "max_run_hi.png",
    "frame_w": 72,
    "frame_h": 88,
    "frames": 6,
@@ -1591,11 +1591,11 @@
    "fps": 12,
    "loop": true,
    "colors": 28,
-   "source": "assets/sprites/ricky_run.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
-   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of ricky_run (same poses/timing); hero palette + in-between shades. contact, down, passing x2 (dedicated run sheet)"
+   "source": "assets/sprites/max_run.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
+   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of max_run (same poses/timing); hero palette + in-between shades. contact, down, passing x2 (dedicated run sheet)"
   },
-  "ricky_back_hi": {
-   "file": "ricky_back_hi.png",
+  "max_back_hi": {
+   "file": "max_back_hi.png",
    "frame_w": 72,
    "frame_h": 88,
    "frames": 2,
@@ -1606,11 +1606,11 @@
    "fps": 3,
    "loop": true,
    "colors": 27,
-   "source": "assets/sprites/ricky_back.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
-   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of ricky_back (same poses/timing); hero palette + in-between shades. back view (A-1), idle; voxel rear half"
+   "source": "assets/sprites/max_back.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
+   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of max_back (same poses/timing); hero palette + in-between shades. back view (A-1), idle; voxel rear half"
   },
-  "ricky_back_run_hi": {
-   "file": "ricky_back_run_hi.png",
+  "max_back_run_hi": {
+   "file": "max_back_run_hi.png",
    "frame_w": 72,
    "frame_h": 88,
    "frames": 4,
@@ -1621,11 +1621,11 @@
    "fps": 10,
    "loop": true,
    "colors": 28,
-   "source": "assets/sprites/ricky_back_run.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
-   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of ricky_back_run (same poses/timing); hero palette + in-between shades. back view, running away"
+   "source": "assets/sprites/max_back_run.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
+   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of max_back_run (same poses/timing); hero palette + in-between shades. back view, running away"
   },
-  "ricky_jump_hi": {
-   "file": "ricky_jump_hi.png",
+  "max_jump_hi": {
+   "file": "max_jump_hi.png",
    "frame_w": 72,
    "frame_h": 88,
    "frames": 2,
@@ -1636,11 +1636,11 @@
    "fps": 8,
    "loop": false,
    "colors": 28,
-   "source": "assets/sprites/ricky_jump.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
-   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of ricky_jump (same poses/timing); hero palette + in-between shades. 0 = rising, 1 = falling"
+   "source": "assets/sprites/max_jump.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
+   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of max_jump (same poses/timing); hero palette + in-between shades. 0 = rising, 1 = falling"
   },
-  "ricky_power_chord_hi": {
-   "file": "ricky_power_chord_hi.png",
+  "max_power_chord_hi": {
+   "file": "max_power_chord_hi.png",
    "frame_w": 128,
    "frame_h": 88,
    "frames": 2,
@@ -1651,11 +1651,11 @@
    "fps": 8,
    "loop": false,
    "colors": 30,
-   "source": "assets/sprites/ricky_power_chord.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
-   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of ricky_power_chord (same poses/timing); hero palette + in-between shades. 1 = blast with muzzle flash baked in"
+   "source": "assets/sprites/max_power_chord.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
+   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of max_power_chord (same poses/timing); hero palette + in-between shades. 1 = blast with muzzle flash baked in"
   },
-  "ricky_sustain_hi": {
-   "file": "ricky_sustain_hi.png",
+  "max_sustain_hi": {
+   "file": "max_sustain_hi.png",
    "frame_w": 88,
    "frame_h": 88,
    "frames": 2,
@@ -1666,11 +1666,11 @@
    "fps": 4,
    "loop": true,
    "colors": 30,
-   "source": "assets/sprites/ricky_sustain.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
-   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of ricky_sustain (same poses/timing); hero palette + in-between shades. sound-wave arcs baked in"
+   "source": "assets/sprites/max_sustain.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
+   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of max_sustain (same poses/timing); hero palette + in-between shades. sound-wave arcs baked in"
   },
-  "ricky_victory_hi": {
-   "file": "ricky_victory_hi.png",
+  "max_victory_hi": {
+   "file": "max_victory_hi.png",
    "frame_w": 72,
    "frame_h": 96,
    "frames": 1,
@@ -1681,8 +1681,8 @@
    "fps": 8,
    "loop": false,
    "colors": 26,
-   "source": "assets/sprites/ricky_victory.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
-   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of ricky_victory (same poses/timing); hero palette + in-between shades."
+   "source": "assets/sprites/max_victory.png -> nano-banana-pro 2x redraw (tools/sprites/a3_hi.py, a3_post.py)",
+   "note": "A-3 2x-density strip for the voxel heroes; silhouette = Scale2x of max_victory (same poses/timing); hero palette + in-between shades."
   },
   "bug_ladybug_idle_hi": {
    "file": "bug_ladybug_idle_hi.png",

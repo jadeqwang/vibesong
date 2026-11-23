@@ -8,7 +8,7 @@
 // from a new J.ankleR / J.ankleL group. Planted feet then stay flat and locked; heel / toe roll follows the mocap foot pitch.
 // The proper fix is the rig upgrade (split foot parts in heromodels + an ankle joint in voxfig buildFigure / pose()).
 //
-//   const fig = new MotionFigure(ctx.lib, 'ricky');  scene.add(fig.group);
+//   const fig = new MotionFigure(ctx.lib, 'max');  scene.add(fig.group);
 //   const tr = new MotionTrack(clips, { t0, pos, unit: fig.unit, ground }).idle(0.4).move(...).build();
 //   update(t) { fig.apply(tr, t, { layers: [{ anim: 'chord', t0: 2, t1: 4, mask: 'arms' }] }); }
 import * as THREE from 'three';
@@ -33,7 +33,7 @@ function splitShin(geo, cut, band) {
 }
 
 export class MotionFigure {
-  /** lib: SpriteLib (ctx.lib); hero 'jade' | 'charlie' | 'ricky'; opts { variant ('jade_down', 'charlie_nohat'), scale, material, armOut (deg), ankles } */
+  /** lib: SpriteLib (ctx.lib); hero 'jade' | 'charlie' | 'max'; opts { variant ('jade_down', 'charlie_nohat'), scale, material, armOut (deg), ankles } */
   constructor(lib, hero, { variant = null, scale = 1, material = null, armOut = 7, src = FIGURE_SRC, ankles = true, maxDrop = 0.22 } = {}) {
     this.hero = hero; this.armOut = armOut * Math.PI / 180; this.ankles = ankles;
     this.group = new THREE.Group(); this.orient = new THREE.Group(); this.orient.scale.setScalar(scale); this.group.add(this.orient);

@@ -1,9 +1,9 @@
 // ACT III · 94.204-107.15 · VERSE 2 = ROOM 2 (the climb, 94.204-101.0) + ROOM B (the co-op crossing, 101.0-107.15).
 // talos_r4 (round 4, docs/pages/talos_level.svg). The approved v2 staging lives on in verse2_v2.js (default renders).
 //
-// ROOM B (k08b, M4 layout): a ruined sea stack in the chasm blocks Ricky's fixed amp's straight shot at receiver 2; the tripod
+// ROOM B (k08b, M4 layout): a ruined sea stack in the chasm blocks Max's fixed amp's straight shot at receiver 2; the tripod
 // socket on the cliff edge is the one spot that sees both. Receiver 2 sits behind a field curtain on mesa B, open only while
-// the pressure plate is held. 101.36 Ricky's chord switches the amp on (it keeps running): the beam splashes on the stack.
+// the pressure plate is held. 101.36 Max's chord switches the amp on (it keeps running): the beam splashes on the stack.
 // 101.955 Charlie steps on the plate: the curtain opens. 102.768-104.396 FIRST PERSON (the Talos homage): Jade carries the
 // tripod (crosshair snaps onto the socket) and plants it on "linked" (103.105): the beam relays amp -> tripod -> receiver 2,
 // which lights, and the pencil-stroke bridge draws itself. 104.396 the k08b frame. 104.42 the threat: Charlie steps off, the
@@ -61,7 +61,7 @@ async function setupR4(ctx) {
 function buildRoomB(R, PB, W) {
   if (R.roomB) return R.roomB;
   const X = {}; const top = RB.TOP; const stone = R.stone;
-  // Ricky's fixed amp at his feet, aimed at receiver 2 (the sea stack is in the way)
+  // Max's fixed amp at his feet, aimed at receiver 2 (the sea stack is in the way)
   X.amp = R.makeAmp(); X.amp.position.set(RB.AMP[0], top, RB.AMP[1]); X.amp.rotation.y = -Math.atan2(RB.RECV[1] - RB.AMP[1], RB.RECV[0] - RB.AMP[0]);
   // the ruined sea stack in the chasm: a rock column from the sea with a broken top
   { const S = RB.STACK, g = new THREE.Group(); g.position.set(S.c[0], 0, S.c[1]);
@@ -91,10 +91,10 @@ function buildRoomB(R, PB, W) {
 function makeRoomB(ctx, W, R, PB, X) {
   const P = W.props; const F = R.figs; const aspect = ctx.width / ctx.height; const top = RB.TOP; const TB = RB.T;
   const yiY0 = P.yiBridge.userData.y0 ??= P.yiBridge.position.y;   // the stroke bridge's own height (levelled + raised in this room)
-  const { jade, charlie, ricky, screen } = roomBTracks(R, { jade: F.jade.unit, charlie: F.charlie.unit, ricky: F.ricky.unit });
-  for (const tr of [jade, charlie, ricky]) for (const w of tr.warnings || []) console.log('[engine] [talos_r4] room B motion warning: ' + w);
+  const { jade, charlie, max, screen } = roomBTracks(R, { jade: F.jade.unit, charlie: F.charlie.unit, max: F.max.unit });
+  for (const tr of [jade, charlie, max]) for (const w of tr.warnings || []) console.log('[engine] [talos_r4] room B motion warning: ' + w);
   const kk = screen.filter((q) => q[0] >= SHOT_B[2] && q[0] < 105.62); if (kk.length) console.log(`[engine] [talos_r4] room B: k08b-frame overlaps ${JSON.stringify(kk)}`);
-  const TR = { jade, charlie, ricky };
+  const TR = { jade, charlie, max };
   const seg = (tr, kind, k = 0) => tr.segs.filter((s) => s.kind === kind)[k];
   const tPick = seg(jade, 'clip', 0).t0 + 0.22, tPlant = TB.plant;
   // the curtain is open while the plate is held (smoothed over 0.1 s); receiver 2 is lit when the tripod is planted and the curtain open
@@ -105,13 +105,13 @@ function makeRoomB(ctx, W, R, PB, X) {
   const tLit = (() => { for (let t = tPlant; t < 105; t += 1 / 240) if (litAt(t)) return t; return 105; })();
   const relitT = (() => { for (let t = TB.threat[1]; t < 106; t += 1 / 240) if (litAt(t)) return t; return 106; })();
   console.log(`[engine] [talos_r4] room B: plant ${tPlant}, receiver 2 lit ${tLit.toFixed(3)}, threat dark until ${relitT.toFixed(3)}, bridge full at ${(() => { for (let t = 103; t < 107.3; t += 0.01) if (bridgeAt(t) >= 1) return t.toFixed(2); return 'never'; })()}`);
-  const layers = { jade: [], charlie: [], ricky: [{ anim: 'chord', t0: TB.amp - 0.15, t1: 105.6, mask: 'armsHead', rate: 2 }, { anim: 'chord', t0: 105.6, t1: 107.2, mask: 'armsHead', rate: 1.5 }] };
+  const layers = { jade: [], charlie: [], max: [{ anim: 'chord', t0: TB.amp - 0.15, t1: 105.6, mask: 'armsHead', rate: 2 }, { anim: 'chord', t0: 105.6, t1: 107.2, mask: 'armsHead', rate: 1.5 }] };
   X.amp.updateMatrixWorld(true);
   const lens0 = X.amp.localToWorld(X.amp.userData.lens.clone());
   const recvC = () => X.recv.userData.crystal.centre();
   // where the straight shot hits the stack, and where the tripod -> receiver beam meets the curtain
   const R0 = recvC(); const sd = R0.clone().sub(lens0); const stackHit = lens0.clone().addScaledVector(sd, (RB.STACK.c[0] - RB.STACK.w / 2 - lens0.x) / sd.x);
-  // ---- hand contacts: Ricky's jack; Jade's two-hand carry, then one hand stays on the planted tripod; Charlie's spare cap
+  // ---- hand contacts: Max's jack; Jade's two-hand carry, then one hand stays on the planted tripod; Charlie's spare cap
   const plug = press(X.amp.localToWorld(X.amp.userData.jack.clone()), 101.05, { tHit: 101.28, depth: 2, dir: [Math.cos(-X.amp.rotation.y), 0, Math.sin(-X.amp.rotation.y)], pose: 'grip' });
   const tp = X.tripod, GR = [0.6, 35, 3.8], GL = [0.6, 31, -3.8];
   const handsCarry = carry(tp, { R: GR, L: GL }, tPick - 0.2, tPlant + 0.02, { fade: 0.18 });
@@ -133,14 +133,14 @@ function makeRoomB(ctx, W, R, PB, X) {
   }
 
   return function frame(t) {
-    F.jade.group.visible = F.charlie.group.visible = F.ricky.group.visible = true;
+    F.jade.group.visible = F.charlie.group.visible = F.max.group.visible = true;
     F.jade.apply(jade, t, { layers: layers.jade, pencil: true });
     tripodAt(t);
     const jh = t < tPlant - 0.04 ? handsCarry : handsPlant;
     if (t >= tPick - 0.2 && t < 105.75) F.jade.apply(jade, t, { layers: layers.jade, pencil: true, hands: jh });
     F.charlie.apply(charlie, t, { layers: layers.charlie, hands: { R: t < tPull ? toCap : pl.spec } });
-    F.ricky.apply(ricky, t, { layers: layers.ricky, hands: { R: plug.spec } });
-    const st = { jade: jade.state(t), charlie: charlie.state(t), ricky: ricky.state(t) };
+    F.max.apply(max, t, { layers: layers.max, hands: { R: plug.spec } });
+    const st = { jade: jade.state(t), charlie: charlie.state(t), max: max.state(t) };
     // ---------------------------------------------------------------------------- room state
     for (const o of [X.amp, X.stack, X.plate, X.tripod, X.socket, X.recv, X.curtainG]) o.visible = true;
     const ampOn = t >= TB.amp + 0.04; const open = openAt(t); const lit = litAt(t);
@@ -209,7 +209,7 @@ function makeRoomB(ctx, W, R, PB, X) {
     const camera = aim(persp('v2R4', aspect), cam.pos, cam.tgt, cam.fov);
     const look = fp ? LOOK({ rays: 0.12, bloom: 0.35, bloomThr: 2.4, dofAmount: 0.04, k8SunAz: SUN_AZ_B }) : LOOK({ rays: 0.3, dofAmount: 0.18, k8SunAz: SUN_AZ_B });
     talosDump(t, { room: 'B', solids: { amp: X.amp, stack: X.stack, tripod: X.tripod, socket: X.socket, recv: X.recv, curtain: X.curtainG, plate: X.plate },
-      heroes: { jade: F.jade, charlie: F.charlie, ricky: F.ricky }, states: st, supports: { bridge: P.yiBridge, plate: X.plate, socket: X.socket }, beams: { amp: R.beams[0], switch: P.beam }, camera });
+      heroes: { jade: F.jade, charlie: F.charlie, max: F.max }, states: st, supports: { bridge: P.yiBridge, plate: X.plate, socket: X.socket }, beams: { amp: R.beams[0], switch: P.beam }, camera });
     return { camera, target: cam.tgt, focus: cam.focus || cam.tgt, look, shadowExtent: 520, ui2d, fp };
   };
 
@@ -230,7 +230,7 @@ function makeRoomB(ctx, W, R, PB, X) {
       return { pos: V(970 - 2 * k, 115 - 10 * k, 680 - 20 * k), tgt: V(1035, 10, 400), fov: 56, focus: V(960, 30, 490) };
     }
     if (t < SHOT_B[2]) { const e = eyeRig(t); return { ...e, fp: true }; }   // first person (hard cut on beat 245)
-    // the k08b frame: 3/4 behind the three on the cliff edge (Charlie on the plate left, Ricky playing centre, Jade at the tripod
+    // the k08b frame: 3/4 behind the three on the cliff edge (Charlie on the plate left, Max playing centre, Jade at the tripod
     // right), the beam to receiver 2 on the far right, the bridge drawing across; then a slow pan right with the crossing
     const k = smooth(SHOT_B[2], 107.15, t), pan = smooth(105.7, 107.1, t);
     return { pos: V(992 + 40 * pan, 75 - 3 * k + 12 * pan, 637 + 36 * pan), tgt: V(1010 + 100 * pan, 19 - 22 * pan, 325 + 110 * pan), fov: 44, focus: V(975 + 90 * pan, 30, 480 + 20 * pan) };   // the pan follows the crossing down onto the bridge
@@ -244,7 +244,7 @@ function buildRoom2(R, PB, W) {
   // the raised terrace (its top takes colour in Jade's wake)
   X.terMat = r4Stone('#efe3cc');
   X.terrace = R.add(R.box(T.x1 - T.x0, T.y - top, T.z1 - T.z0, X.terMat, (T.x0 + T.x1) / 2, (T.y + top) / 2, (T.z0 + T.z1) / 2));
-  // Jade's vault block, Ricky's lift (a pad that rises; its pressure plate on top)
+  // Jade's vault block, Max's lift (a pad that rises; its pressure plate on top)
   X.block = R.add(R.box(14, 22, 24, R.stone, R2.BLOCK[0], top + 11, R2.BLOCK[1]));
   { const g = new THREE.Group(); g.add(R.box(32, 200, 32, R.stone, 0, -100, 0));
     const edgeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd27a'), toneMapped: false }); const plate = R.box(22, 1.6, 22, R.stone, 0, 0.8, 0); g.add(plate);
@@ -256,11 +256,11 @@ function buildRoom2(R, PB, W) {
 const _bb = new THREE.Box3(), _fp = new THREE.Vector3();
 function makeRoom2(ctx, W, R, PB, X) {
   const P = W.props; const F = R.figs; const aspect = ctx.width / ctx.height; const top = R2.TOP, TY = R2.TER.y, hs = R.hs;
-  const { jade, charlie, ricky } = room2Tracks(R, { jade: F.jade.unit, charlie: F.charlie.unit, ricky: F.ricky.unit });
-  for (const tr of [jade, charlie, ricky]) for (const w of tr.warnings || []) console.log('[engine] [talos_r4] room 2 motion warning: ' + w);
+  const { jade, charlie, max } = room2Tracks(R, { jade: F.jade.unit, charlie: F.charlie.unit, max: F.max.unit });
+  for (const tr of [jade, charlie, max]) for (const w of tr.warnings || []) console.log('[engine] [talos_r4] room 2 motion warning: ' + w);
   const CH = R2.CH, BC = R2.BC;
   const vaultSeg = jade.segs.find((s) => s.kind === 'jump');
-  const rj = ricky.segs.filter((s) => s.kind === 'jump'); const stompT = rj[0].touch, hopOff = rj[1];
+  const rj = max.segs.filter((s) => s.kind === 'jump'); const stompT = rj[0].touch, hopOff = rj[1];
   const tTake = hopOff.touch - 0.24;                                          // the hop-off's take-off (air 0.24)
   const rideOff = (t) => { if (t < stompT || t >= hopOff.touch) return 0; if (t < tTake) return liftY(t); return liftY(tTake) * (1 - clamp01((t - tTake) / 0.24)); };
   const liftNow = (t) => (t >= tTake ? liftY(Math.max(t, R2.RK.off + 0.05)) * (t < R2.RK.off + 0.05 ? 1 : 1) : liftY(t));
@@ -268,7 +268,7 @@ function makeRoom2(ctx, W, R, PB, X) {
   const layers = {
     jade: [],
     charlie: [{ anim: 'throw', t0: CH.throw - 0.2, t1: CH.hatDown + 0.05, mask: 'upper', p: (t) => clamp01((t - CH.throw + 0.2) / 0.3) }, { anim: 'throw', t0: CH.caught - 0.1, t1: CH.caught + 0.25, mask: 'arms', p: () => 0.25 }],
-    ricky: [{ anim: 'chord', t0: 96.7, t1: BC.test[0] - 0.1, mask: 'armsHead', rate: 1 }],
+    max: [{ anim: 'chord', t0: 96.7, t1: BC.test[0] - 0.1, mask: 'armsHead', rate: 1 }],
   };
   // ladybug seat on Charlie's cap: the head joint + the cap's height (measured once)
   F.charlie.apply(charlie, 94.3, {}); const hb = new THREE.Box3().setFromObject(F.charlie.F.J.head); const capUp = hb.max.y - F.charlie.F.J.head.getWorldPosition(V(0, 0, 0)).y;
@@ -281,13 +281,13 @@ function makeRoom2(ctx, W, R, PB, X) {
 
   return function frame(t) {
     const hNH = hatOff(t); const ch = hNH ? F.charlieNH : F.charlie;
-    F.jade.group.visible = ch.group.visible = F.ricky.group.visible = true;
+    F.jade.group.visible = ch.group.visible = F.max.group.visible = true;
     F.jade.apply(jade, t, { layers: layers.jade, pencil: true });
     ch.apply(charlie, t, { layers: layers.charlie });
-    F.ricky.apply(ricky, t, { layers: layers.ricky });
-    const st = { jade: jade.state(t), charlie: charlie.state(t), ricky: ricky.state(t) };
+    F.max.apply(max, t, { layers: layers.max });
+    const st = { jade: jade.state(t), charlie: charlie.state(t), max: max.state(t) };
     // ground clamp (M5 collision check): a planted pose must not sink below the floor (turn steps / landings dipped 5-10 units)
-    for (const [f, s] of [[F.jade, st.jade], [ch, st.charlie], [F.ricky, st.ricky]]) { if (s.air) continue; const g = groundR2(s.x, s.z, t); let y0 = Infinity;
+    for (const [f, s] of [[F.jade, st.jade], [ch, st.charlie], [F.max, st.max]]) { if (s.air) continue; const g = groundR2(s.x, s.z, t); let y0 = Infinity;
       f.group.updateMatrixWorld(true); for (const sd of ['R', 'L']) { const ft = f.foot?.[sd]; if (!ft?.parent) continue; for (const q of [ft.heel, ft.toe]) y0 = Math.min(y0, _fp.copy(q).applyMatrix4(ft.parent.matrixWorld).y); }
       if (y0 < g - 0.5) { f.group.position.y += g - y0; f.group.updateMatrixWorld(true); } }
     // Jade's flip vault: one forward somersault about her hips through the air phase
@@ -297,10 +297,10 @@ function makeRoom2(ctx, W, R, PB, X) {
         const J = F.jade.F.J, D = Math.PI / 180; const tuck = Math.sin(Math.PI * u);
         J.hipR.rotation.set(0, 0, 95 * tuck * D); J.hipL.rotation.set(0, 0, 85 * tuck * D); J.kneeR.rotation.set(0, 0, -120 * tuck * D); J.kneeL.rotation.set(0, 0, -115 * tuck * D);
         J.shoulderR.rotation.set(0, 0, 60 * tuck * D); J.shoulderL.rotation.set(0, 0, 60 * tuck * D); } }
-    // Ricky rides the lift
+    // Max rides the lift
     // ---------------------------------------------------------------------------- room
     for (const o of [X.terrace, X.block, X.lift]) o.visible = true;
-    X.lift.position.y = top + liftY(t);   // Ricky's feet ride it through the track's ground(x, z, t)
+    X.lift.position.y = top + liftY(t);   // Max's feet ride it through the track's ground(x, z, t)
     const pressed = t >= stompT && t < tTake; X.lift.userData.plate.position.y = pressed ? 0.3 : 0.8; X.lift.userData.edgeMat.color.set(pressed ? '#ffe7a8' : '#5a5048').multiplyScalar(pressed ? 3 : 1);
     // colour path along Jade's lane on the terrace top (+ the flowers on the mesa blossom)
     const jx = Math.min(GX + 40, st.jade.x); if (jx > R2.TER.x0) X.terMat.userData.lp?.capsule(V(R2.TER.x0, TY, R2.LANE.jade), V(jx + 8, TY, R2.LANE.jade), 22).edge(16);
@@ -311,8 +311,8 @@ function makeRoom2(ctx, W, R, PB, X) {
     PB.letterCause.position.set(GX, TY, GZ + GAP + PB.letterCause.userData.w / 2); PB.letterCause.rotation.set(0, -Math.PI / 2, 0);
     PB.letterE.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0))); PB.letterE.position.set(GX - EH / 2, TY + ED / 2, GZ);
     PB.crumbs.position.set(GX - ED / 2 - 16 * hs, TY, PB.letterB.position.z + PB.letterB.userData.bite.x);
-    // Ricky's foot test on the doorstep e (two taps), arms out for balance
-    if (t >= BC.test[0] && t < BC.step) { const J = F.ricky.F.J, D = Math.PI / 180; const tap = Math.abs(Math.sin(Math.PI * 2 * clamp01((t - BC.test[0]) / (BC.test[1] - BC.test[0]))));
+    // Max's foot test on the doorstep e (two taps), arms out for balance
+    if (t >= BC.test[0] && t < BC.step) { const J = F.max.F.J, D = Math.PI / 180; const tap = Math.abs(Math.sin(Math.PI * 2 * clamp01((t - BC.test[0]) / (BC.test[1] - BC.test[0]))));
       J.hipR.rotation.set(0, 0, (38 + 10 * tap) * D); J.kneeR.rotation.set(0, 0, (-14 - 18 * tap) * D); J.shoulderL.rotation.set(30 * D, 0, 70 * D); }
     // the cap: thrown down at the terrace wall, the trampoline, flies back to his hand; later held ready by the e
     const cap = PB.cap; const cs = 1.15 * hs;
@@ -322,7 +322,7 @@ function makeRoom2(ctx, W, R, PB, X) {
     // the ladybug rides the cap (on his head / the trampoline)
     { const lb = PB.bugs.ladybug; lb.visible = true; const p = cap.visible ? cap.position.clone().add(V(0, 5 * hs, 0)) : F.charlie.F.J.head.getWorldPosition(V(0, 0, 0)).add(V(0, capUp - 0.6 * hs, 0));
       lb.position.copy(p); lb.rotation.set(0, 0.4 + 0.3 * Math.sin(t * 1.7), 0); lb.set({ anim: 'idle', t, stance: 'crawl' }); if (cap.visible && t >= CH.on && t < CH.land) lb.position.y += 4 * hs * Math.abs(Math.sin((t - CH.on) * 18)); }
-    // the beetle circles past Ricky's lift (the infinite loop)
+    // the beetle circles past Max's lift (the infinite loop)
     if (t >= 95.84 && t < 97.07) { const bb = PB.bugs.beetle; bb.visible = true; bb.position.set(676 + 22 * (t - 95.84), TY, 412); bb.rotation.set(0, 0, 0); bb.set({ anim: 'bug', t, beat: T.beatAt(t) * 1.5, ringR: 26, stance: 'crawl' }); }
     // the firefly on the cypress Jade coloured at 82.93; the colour glitches to the checkerboard for 3 frames
     if (t >= FF[0] && t < FF[1]) {
@@ -334,22 +334,22 @@ function makeRoom2(ctx, W, R, PB, X) {
     P.burst.visible = true;
     P.burst.run(t, [{ t0: vaultSeg.touch, x: 674, y: TY, z: R2.LANE.jade, n: 10, speed: 40, up: 18, g: 150, dur: 0.5, seed: 11, size: 1.3 },
       { t0: stompT, x: R2.LIFT[0], y: top + 1, z: R2.LIFT[1], n: 22, speed: 70, up: 25, g: 180, dur: 0.6, seed: 12, size: 1.8 },
-      { t0: hopOff.touch, x: 672, y: TY, z: R2.LANE.ricky, n: 16, speed: 55, up: 20, g: 180, dur: 0.6, seed: 13, size: 1.6 },
+      { t0: hopOff.touch, x: 672, y: TY, z: R2.LANE.max, n: 16, speed: 55, up: 20, g: 180, dur: 0.6, seed: 13, size: 1.6 },
       { t0: CH.land, x: 680, y: TY, z: R2.LANE.charlie, n: 10, speed: 40, up: 18, g: 150, dur: 0.5, seed: 14, size: 1.3 }]);
     // ---------------------------------------------------------------------------- cameras (cuts on beats 230 / 234)
     let pos, tgt, fov = 50, focus;
-    if (t < 96.659) {          // C1: the climb, from the south-west: vault, bounce, Ricky's lift
+    if (t < 96.659) {          // C1: the climb, from the south-west: vault, bounce, Max's lift
       const k = smooth(94.204, 96.659, t); pos = V(574 + 60 * k, 74, 476); tgt = V(650 + 40 * k, 46, 340); focus = V(640 + 40 * k, 34, 352); fov = 54;
     } else if (t < 98.292) {   // C2: cutaway: the cypress Jade coloured at 82.93, a firefly on it (the glitch)
       const k = smooth(96.659, 98.292, t); const fy = PB.bugs.firefly.position.y || treeC.y;
       pos = V(treeC.x + 50 - 8 * k, fy + 14, treeC.z + 120 - 10 * k); tgt = V(treeC.x, fy + 4, treeC.z); fov = 36; focus = V(treeC.x, fy, treeC.z + treeR);
-    } else {                   // C3: crane along the terrace to the because gate; Ricky tests the e
-      // C3: from the west along the terrace (the letters face west: b | e | cause read left to right), easing in for Ricky's foot test
+    } else {                   // C3: crane along the terrace to the because gate; Max tests the e
+      // C3: from the west along the terrace (the letters face west: b | e | cause read left to right), easing in for Max's foot test
       const k = smooth(98.292, 100.4, t);
       pos = V(640 + 70 * k, 128 - 30 * k, 452 - 30 * k); tgt = V(GX - 10, TY + 58 - 16 * k, GZ + 6); focus = V(GX - 40, TY + 20, GZ); fov = 48 - 4 * k;
     }
     const camera = aim(persp('v2R4_2', aspect), pos, tgt, fov);
-    talosDump(t, { room: '2', solids: { terrace: X.terrace, block: X.block, lift: X.lift }, heroes: { jade: F.jade, charlie: ch, ricky: F.ricky }, states: st, supports: { terrace: X.terrace, lift: X.lift, block: X.block, because: P.because }, beams: { b0: R.beams[0], b1: R.beams[1] }, camera });
+    talosDump(t, { room: '2', solids: { terrace: X.terrace, block: X.block, lift: X.lift }, heroes: { jade: F.jade, charlie: ch, max: F.max }, states: st, supports: { terrace: X.terrace, lift: X.lift, block: X.block, because: P.because }, beams: { b0: R.beams[0], b1: R.beams[1] }, camera });
     return { camera, target: tgt, focus: focus || tgt, look: LOOK({ rays: 0.3, dofAmount: 0.2 }), shadowExtent: 450 };
   };
 }

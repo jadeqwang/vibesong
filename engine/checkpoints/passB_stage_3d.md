@@ -33,7 +33,7 @@ Paid gen: $0 so far (code only).
 - battle.js (stage + rap + flood):
   - :91-145 BAND_T / STAGEB / BAND_COL / BAND_KEY / BAND_CUT / T1_CUT, R5_LADY_LAND moved to the row front, SENT_CUT 113.885, JOINT,
     the ring-flood constants (RSTANCE on Jade's jump line, RCAM, RPUSH).
-  - heroesAt :328 the band on the stage front facing the seats (hair down, pencil-mic 'sing'; Charlie + Ricky 'chord').
+  - heroesAt :328 the band on the stage front facing the seats (hair down, pencil-mic 'sing'; Charlie + Max 'chord').
   - spots :500 band lamps above-front toward the seats, gold / rose / teal, Jade's spot at 0.28 (face held), visible shafts.
   - bandJade :240 her free arm flings out on her stop; lip sync on line 27 (native face rig).
   - shots :659-695 107.283 wide (now under card 05), BAND_CUT 107.641 front-on three-shot held to T1_CUT 110.45 (the taunt shot removed);

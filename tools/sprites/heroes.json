@@ -805,8 +805,8 @@
    }
   },
   {
-   "name": "ricky",
-   "src": "/home/jade/Documents/vibesong/assets/sheets/raw/ricky_pixel_t2.png",
+   "name": "max",
+   "src": "/home/jade/Documents/vibesong/assets/sheets/raw/max_pixel_t2.png",
    "target_h": 40,
    "ref_box": [
     176,
@@ -919,7 +919,7 @@
      "note": "0 = rising, 1 = falling"
     },
     "run": {
-     "src": "/home/jade/Documents/vibesong/assets/sheets/raw/ricky_run_t1.png",
+     "src": "/home/jade/Documents/vibesong/assets/sheets/raw/max_run_t1.png",
      "frames": [
       [
        [

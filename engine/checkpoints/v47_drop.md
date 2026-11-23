@@ -9,14 +9,14 @@ Owns: src/scenes/act3/drop_r5.js, src/scenes/act3/slab_insert.js, act3 drop came
   (common.js:36-37) = heroes, slab, beam, particles all frozen; and the cameras A1F (:392) / A3 (:418) run on holdClock(t, STOPS) = the camera
   freezes too (the shake pulses are on the frozen tc). The tracks inside the stops are idles (talos_plan.js roomATracksR5 until(87.84) etc.), so the
   clock can run. slashPose() (drop.js:291) releases at SLASH[2]+0.3 = 87.43 -> needs a blend once the clock runs.
-- Plan: DROP_V47 'drift'|'punch'|null in drop_r5.js: live clock + real-time cameras + acting (slash settle, look-ups, Jade glances at Ricky, Ricky's arm rings out);
+- Plan: DROP_V47 'drift'|'punch'|null in drop_r5.js: live clock + real-time cameras + acting (slash settle, look-ups, Jade glances at Max, Max's arm rings out);
   'punch' adds a snap push-in on the stop hit + handheld sway; both: A4 close-up pulls back (91.335-92.975) to a readable wide.
 - DONE ~22:00 (safe point: nothing of mine running, no paid gen, spend $0). Live: DROP_V47 = 'drift' (drop_r5.js:50). Backup of this version out/bak_v47/v47_drop/drop_r5.js.v47.
   Edits (drop_r5.js): :41-56 switch + tau/camClock/V47 consts; :148 eye-lines in the stops; frame(): slashSettle call after slashPose, firefly held off until the re-hit;
-  :331 slashSettle(); :366 rickyPick ring() (flung hand rises + vibrato through the stop); A1F/A3 cameras on camClock + push/sway (+ 'punch' snap fov on 87.33 / 90.35);
+  :331 slashSettle(); :366 maxPick ring() (flung hand rises + vibrato through the stop); A1F/A3 cameras on camClock + push/sway (+ 'punch' snap fov on 87.33 / 90.35);
   :468 A4 pull-back (V47.pull: bezier p0 [727,58,350] -> pc [690,100,425] -> p1 [605,215,445], tgt -> [775,10,205], fov 30->44, hold 0.16, lands 0.86 of the shot).
   Pull-back direction tested (st/cands*.jpg): north-east/high-north = the gate hides Charlie + slab back; SW = the wall hides the receiver (by design); SE = the slab hides it. NW high = the whole chain reads.
-  NOTE v47_hands edited drop_r5.js too (import :34, rickyPick G :348, pole :371; HANDS_V47 in voxfig.js, null at my renders; verified drift/punch identical outside my changes).
+  NOTE v47_hands edited drop_r5.js too (import :34, maxPick G :348, pole :371; HANDS_V47 in voxfig.js, null at my renders; verified drift/punch identical outside my changes).
 - Clips (540p, audio, 85-94.5) out/review/v47/v47_drop/: drop_v46.mp4 (cut from full_v4.6b), drop_drift.mp4, drop_punch.mp4. Sheets fr/sheet_*.jpg, fr/pull_sheet.jpg, fr/fix_crop.jpg, fr/stops_crop.jpg, st/drift_sheet.jpg.
 - Measured (frame |dY|, 320x180): stops 87.3-87.83 / 90.4-91.1 v4.6 min 0.38 (16+22 frozen frames <1.0) -> drift min 1.5-1.6, punch 1.8, 0 frozen frames; jump at 87.833 gone (4.30 -> 1.80).
 - Canon (crops 2x): Jade hair long/loose + pencil in each hand (blue + pink caps), back dot + RARE EARTH, horizontal orange sleeve bands; Charlie's cap cream in the close-up; staging otherwise unchanged.

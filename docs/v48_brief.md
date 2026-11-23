@@ -90,7 +90,7 @@ over A, because at thumbnail size the voxel figures read as Roblox (`engine/out/
 
 **A12. 1:23 walk: more joy.** "The walking is no longer glitchy, which is good, but like, maybe it can be more joyful, like dance moves maybe?"
 - Shot: 81.6–86.4 (whistle hook 81.87–86.15), `scenes/act3/turn.js` WALK_V44 'orbit' :115, beat-locked footfalls (track.js follow beats).
-- Idea: a dance-walk on the whistle notes. A bounce in every step, Jade's spin or skip on a whistle note, Charlie tipping his hat, Ricky swinging
+- Idea: a dance-walk on the whistle notes. A bounce in every step, Jade's spin or skip on a whistle note, Charlie tipping his hat, Max swinging
   the guitar neck up on the accent pair 82.30/83.12 and 85.59/86.41, and someone pulling the others along. Keep the orbit camera.
 - Source CC0 dance or strut clips (earlier motion spike used CC0 Quaternius mocap; check licences) or keyframe it. Watch the guitar-hand fix
   (HANDS_V47 'grip') and the hair/pencil rule on Jade.
@@ -111,7 +111,7 @@ the way an actor or singer would naturally convey emotion."
 3. **The prompt is a checklist** of about 250 words (lip sync, acting beats, face, hair, outfit, camera), and the model works through it item by item.
    Rare-earth's singing prompts (`~/Documents/1-music-shipped/rare-earth-techno-remix/pipeline/seedance_shots.py`) are about 40 words:
    framing + where she looks + one feeling + the setting, e.g. sd02 "she looks up and off to the left at the stars, singing with longing… Slow push-in."
-4. **Nobody to sing to.** The outro (3:07) works because she sings *to her friends*: she turns to Charlie, closes her eyes, smiles, turns to Ricky.
+4. **Nobody to sing to.** The outro (3:07) works because she sings *to her friends*: she turns to Charlie, closes her eyes, smiles, turns to Max.
    The gestures come from the relationship, not the lyric.
 5. **Coordinator's mistake:** the rare-earth lesson "one motivated gesture per phrase" turned into one gesture per word in the v4.7 prompts,
    and `tools/cutscenes/pb_cards47_eval.py` ranked takes partly by "gesture energy" (90th-percentile block flow), which favours the busiest take.
@@ -163,7 +163,7 @@ the way an actor or singer would naturally convey emotion."
 - One shift: surprise (eyes out to the lights, a disbelieving laugh, a look to each other) → they sing and play out to the crowd, chins up.
 - Draft prompt:
   > …The three friends on a small stage as the spotlights hit them; they realise the crowd out there is cheering for them. Jade sings, surprised and
-  > overjoyed, a disbelieving laugh in her eyes; Charlie and Ricky trade a look of "is this really happening?" and grin, still playing. Then all three
+  > overjoyed, a disbelieving laugh in her eyes; Charlie and Max trade a look of "is this really happening?" and grin, still playing. Then all three
   > turn out to the crowd, chins up, riding the music. Hands stay on their guitars. One continuous shot, no text.
 
 **Bridge card · 2:05** (Jade holding the drawing, "一笔一画 都是我的回答 / every stroke is my answer"; `scenes/act4/paper.js` JADE_SING_V47 '+3')
@@ -216,7 +216,7 @@ timing calls go to Jade as switchable videos; log every paid gen in media/genlog
   04 t2 and bridge t2 are being finished (upscale, timing variants, switches). Trust her ear over my rankings.
 - Jade on 05: "I think the original acting direction is better than the new takes, the surprise doesn't really work. maybe we can try some alternate takes
   where they're getting the crowd pumped up?" Lesson: on a stage, performing IS natural, so the more physical v4.7 direction suits it.
-  New takes: the band hyping the crowd (Jade's arm up, mic out to them; Charlie and Ricky step into the light and rock out).
+  New takes: the band hyping the crowd (Jade's arm up, mic out to them; Charlie and Max step into the light and rock out).
 - Jade on 06: "the current is still better than the others, and I'm not quite sure why, even though her body language feels more self centered.
   something about it needs to feel like love, forgiveness, understanding."
   My read: the new takes kept the pencil raised or pointed at him (it reads as a wand or weapon) and she performs at him; the current one is sincere and
@@ -228,5 +228,5 @@ timing calls go to Jade as switchable videos; log every paid gen in media/genlog
 
 ## Part E: v4.7 review results (2026-10-21)
 Intros = plate, 1:27 stops = drift, guitar hands = Good, 3:08 jacket = Good (all already live). Cards, 2:07 timing and the boss were unmarked (superseded by v4.8 acting picks and A5).
-**A13 (new): Jade dances while Charlie and Ricky play.** Jade: "guitar hands fix is good. just wondering if her choreography while they're playing could be better, like dance moves as good as the shots in rare earth techno remix."
+**A13 (new): Jade dances while Charlie and Max play.** Jade: "guitar hands fix is good. just wondering if her choreography while they're playing could be better, like dance moves as good as the shots in rare earth techno remix."
 Reference: rare-earth sd12/sd14/sd17/sd18 (sharp K-pop moves that hit every beat, head snaps, point moves, a strong finishing pose). v48_walk builds a beat-locked dance library for 3D Jade + the list of playing shots; the coordinator wires it into act4/act3 shots after the wave (file owners).

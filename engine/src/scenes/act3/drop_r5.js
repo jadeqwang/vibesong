@@ -11,15 +11,15 @@
 //                 freeze 87.26-87.83: a draft, not a bridge, still no target.
 //   88.30-88.86   Charlie runs to the bite, pops the hat into the parachute and glides across the gap on the whistle line, landing
 //                 on the plate on the 88.86 accent (the canopy folds back into his cap). 89.68 the receiver rises out of the socket.
-//   89.95         FUNCTIONS!  Ricky's chord: amp -> slab crystal (it snaps its aim) -> round the wall's east end -> receiver; the
+//   89.95         FUNCTIONS!  Max's chord: amp -> slab crystal (it snaps its aim) -> round the wall's east end -> receiver; the
 //                 receiver lights, the gate lamps light one by one. Freeze 90.375-91.11 = the glamour frame (k08b: heroes from
 //                 behind, the beam's diagonal to the tiny lit receiver).
 //   91.11         the re-hit: the receiver flickers and drops; the slab starts to swing and jolts to a stop. 91.335 close-up: a
-//                 firefly sits on the receiver lens blinking OFF the beat. hey hey hey (92.56 / 93.18 / 93.58, Ricky's chords as a
+//                 firefly sits on the receiver lens blinking OFF the beat. hey hey hey (92.56 / 93.18 / 93.58, Max's chords as a
 //                 metronome): it hops, hops, flies away blinking ON the beat; the receiver holds. On the first hey the slab resumes
 //                 and slams down into the gap (92.86, in the close-up's background); the beam fades as it lies down (the receiver
 //                 stays latched).
-//   92.86-94.204  Jade runs the bridge colouring it; the field drops as she reaches the gate; Ricky follows; Charlie steps off the
+//   92.86-94.204  Jade runs the bridge colouring it; the field drops as she reaches the gate; Max follows; Charlie steps off the
 //                 plate and tips his hat.
 import * as THREE from 'three';
 import * as T from '../../show/timing.js';
@@ -31,7 +31,7 @@ import { RA5, roomATracksR5, PLAN } from './talos_plan.js';
 import { press, onJoint } from '../../core/motion/index.js';
 import { slashPose, heroBlock, aimYawLocal, aimPitch } from './drop.js';
 import { makeCarvedFace } from './carved_slab.js';   // (v4b stage_3d) FIXTURES / FUNCTIONS carved into the slab
-import { HANDS_V47, guitarPick47 } from '../../core/voxfig.js';   // (v47_hands) Ricky's picking hand strikes over the strings
+import { HANDS_V47, guitarPick47 } from '../../core/voxfig.js';   // (v47_hands) Max's picking hand strikes over the strings
 import { patchPaint } from './world/paint.js';   // (M3) the carved slab shares the leaf's paint (Jade colours the plank at 92.5)
 
 const A5 = RA5;
@@ -44,7 +44,7 @@ const STOPS = [CUE.fixStop, CUE.funStop];
 // cameras ran on holdClock (frozen too): ~0.6 / 0.7 s of identical frames, then a pose jump when the music came back.
 //   null    = v4.6 (the freeze frames; the firefly close-up holds)
 //   'drift' = the clock runs through both stops (the heroes breathe and act: Jade's slash follows through and she looks back at the boys, the
-//             boys look up at the slab; at FUNCTIONS Jade glances at Ricky, Ricky's flung arm rings out); the cameras keep a continuous push;
+//             boys look up at the slab; at FUNCTIONS Jade glances at Max, Max's flung arm rings out); the cameras keep a continuous push;
 //             the close-up at 91.335 pulls back and cranes up over the receiver to the room (beam, slab falling into the bridge, Charlie, Jade)
 //   'punch' = the same + a snap push-in on each stop's hit (the strut slam / the last gate lamp) that keeps creeping, and a hand-held sway
 const DROP_V47 = 'drift';
@@ -52,7 +52,7 @@ const tau = DROP_V47 ? (t) => t : (t) => (t >= CUE.fixStop[0] && t < CUE.fixStop
 const camClock = (t) => (DROP_V47 ? t : holdClock(t, STOPS));   // (v47_drop) the cameras never stop
 const V47 = { strutHit: 87.33, lampHit: 90.35, punchFov: [2.4, 2.6],   // 'punch': the stop's hit = the strut lands (SLASH[2] + 0.04 + RISE) / the last gate lamp; fov snapped in by
   settle: [87.43, 87.86],   // Jade's slash pose blends back to her stance (was a hard release, hidden by the freeze)
-  pull: { p0: [727, 58, 350], pc: [690, 100, 425], p1: [605, 215, 445], t1: [775, 10, 205], fov: [30, 44], hold: 0.16, land: 0.86 } };   // A4: the pull-back (bezier p0 -> pc -> p1): high over the receiver's north-west, the wall in front; Ricky + amp, the beam to the crystal and down into the receiver, Charlie on the plate
+  pull: { p0: [727, 58, 350], pc: [690, 100, 425], p1: [605, 215, 445], t1: [775, 10, 205], fov: [30, 44], hold: 0.16, land: 0.86 } };   // A4: the pull-back (bezier p0 -> pc -> p1): high over the receiver's north-west, the wall in front; Max + amp, the beam to the crystal and down into the receiver, Charlie on the plate
 const SHOT = [86.385, 88.052, 89.694, 91.335, 92.975, 94.204];   // cuts on beats 209 / 213 / 217 / 221
 const L2 = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const LEN = L2(BASE, LAND) - 3;                                    // the plank reaches the lip when it lies down
@@ -66,16 +66,16 @@ const CARVE = { fix: CUE.fixtures, fun: CUE.functions, fill: 0.12, d: 3, depth: 
 // down to a trace: its parallel light strokes read as motion-blur streaks on the magenta-lit slab (92.0) and on the painted plank
 // (93-94.2; fresh_eyes_v4 #3). closeGlow: the FUNCTIONS glow in the firefly close-up (its violet end read as a magenta edge glow).
 const M4 = { hatchK: 0.2, backHatch: 0.2, closeGlow: 0.15 };
-// (v45_laser) Jade v4.4: "maybe at 1:30, ricky's guitar playing turns on the laser?" Ricky's power chord IS the trigger:
+// (v45_laser) Jade v4.4: "maybe at 1:30, max's guitar playing turns on the laser?" Max's power chord IS the trigger:
 //   null    = v4.4 (generic chord loop; the jack plugged at 89.38 off screen)
-//   'strum' = cameras unchanged: Ricky plugs in on the 89.69 drum accent, winds his arm up through the guitar swell, slams the
+//   'strum' = cameras unchanged: Max plugs in on the 89.69 drum accent, winds his arm up through the guitar swell, slams the
 //             power chord on the real strum (the 'other' stem's strum burst 89.933-89.985), the amp lens flares and the beam fires;
 //             a second stroke, then arms flung out (sustain lean) through the glamour freeze; strums again on the 91.11 re-hit
-//   'wave'  = the same + a camera beat on Ricky (beat 212 -> 214, 89.284-90.105, medium from his right-back, the slab behind):
+//   'wave'  = the same + a camera beat on Max (beat 212 -> 214, 89.284-90.105, medium from his right-back, the slab behind):
 //             a sound wave rings out of the guitar, a spark runs down the cable into the amp, the beam ignites into FUNCTIONS
 const LASER_V45 = 'wave';
-const LZ_CAM = { pos: [[550, 53, -48], [556, 53, -42]], tgt: [779, 58, 92], fov: 42 };   // (v45_laser 'wave') the insert: west-south-west of Ricky (at the amp, 648,-16; he faces west), looking NE past him: his face + guitar left, the amp lens centre, the slab right
-const LZ_HITS = [89.933, 90.05, 91.11];   // (v45_laser) Ricky's strokes that pulse the amp / beam (the power chord, the second stroke, the re-hit)
+const LZ_CAM = { pos: [[550, 53, -48], [556, 53, -42]], tgt: [779, 58, 92], fov: 42 };   // (v45_laser 'wave') the insert: west-south-west of Max (at the amp, 648,-16; he faces west), looking NE past him: his face + guitar left, the amp lens centre, the slab right
+const LZ_HITS = [89.933, 90.05, 91.11];   // (v45_laser) Max's strokes that pulse the amp / beam (the power chord, the second stroke, the re-hit)
 const LZ = { plug: 89.69, up: 89.86, hit: 89.933, up2: 90.0, hit2: 90.05, fling: 90.1, rehit: 91.11, end: 91.4, ins: [89.284, 90.105], spark: 0.025 };
 
 export async function setup(ctx) {
@@ -85,7 +85,7 @@ export async function setup(ctx) {
   const PB = await ensurePB(W); const R = await ensureR4(W, ctx); const Q = ensureR5(R); const F = R.figs;
   const A = buildRoomA5(R, Q); await dumpInit();
   // (v4b stage_3d) the carved words on the leaf's party-side face: FIXTURES (graphite grooves) until the FUNCTIONS! chord, then FUNCTIONS
-  // (the grooves fill with rainbow light left to right as Ricky's chord lands)
+  // (the grooves fill with rainbow light left to right as Max's chord lands)
   if (!A.carve) { const S = A.slab;
     const hatchMap = R.hatch(S.wl, S.len, 1).material.map;   // the slab's own pencil hatch, on the face around the letters
     // (M3) carved_slab builds the WHOLE leaf (a chipped voxel-stone solid S.d thick, the word cut CARVE.depth deep, a raking key from the
@@ -101,14 +101,14 @@ export async function setup(ctx) {
     A.carve = { fx, fn, hk0: fx.material.userData.carveU.uCvHatchK.value }; csTag(S.mat); }   // (v4b H10) the slab is Jade's drawn stroke: what she paints on it keeps its colour (unpainted = graphite anyway)
 
   // ---------------------------------------------------------------------------------------------- hero tracks (song time)
-  const { jade, charlie, ricky } = roomATracksR5(R, { jade: F.jade.unit, charlie: F.charlie.unit, ricky: F.ricky.unit });
-  const TR = { jade, charlie, ricky };
+  const { jade, charlie, max } = roomATracksR5(R, { jade: F.jade.unit, charlie: F.charlie.unit, max: F.max.unit });
+  const TR = { jade, charlie, max };
   const reach = (tr, p, r, t0 = RUN) => { for (let t = t0; t < 94.3; t += 1 / 120) { const s = tr.state(t); if (Math.hypot(s.x - p[0], s.z - p[1]) < r) return t; } return 94.3; };
   const tGate = reach(jade, [GATE[0], GATE[1] - 6], 30);
   const tLip = reach(jade, [806, 266], 12);
   const landSeg = charlie.segs.find((s) => s.kind === 'jump');
-  console.log(`[engine] [talos_r5] room A: jade on the lip ${tLip.toFixed(3)}, at the gate ${tGate.toFixed(3)}; charlie lands ${landSeg ? landSeg.touch.toFixed(3) : '?'} (want ${LAND_T}); ricky plugs ${ricky.segs.find((s) => s.kind === 'clip')?.t0.toFixed(3)}`);
-  for (const tr of [jade, charlie, ricky]) for (const w of tr.warnings || []) console.log('[engine] [talos_r5] motion warning: ' + w);
+  console.log(`[engine] [talos_r5] room A: jade on the lip ${tLip.toFixed(3)}, at the gate ${tGate.toFixed(3)}; charlie lands ${landSeg ? landSeg.touch.toFixed(3) : '?'} (want ${LAND_T}); max plugs ${max.segs.find((s) => s.kind === 'clip')?.t0.toFixed(3)}`);
+  for (const tr of [jade, charlie, max]) for (const w of tr.warnings || []) console.log('[engine] [talos_r5] motion warning: ' + w);
 
   // upper-body actions (layers on top of the mocap) ------------------------------------------------------------
   const heyP = (t) => { let k = -1; for (let i = 0; i < HEY.length; i++) if (t >= HEY[i] - 0.02) k = i; return k < 0 ? 0 : k + clamp01((t - HEY[k] + 0.02) / 0.26); };   // one chord cycle per hey
@@ -116,18 +116,18 @@ export async function setup(ctx) {
     jade: [{ anim: 'draw_graphite', t0: SLASH[0] - 0.12, t1: SLASH[2] + 0.35, mask: 'upper', p: () => 0.4 }],
     charlie: [{ anim: 'throw', t0: POP - 0.3, t1: POP + 0.02, mask: 'upper', fade: 0.08, p: (t) => clamp01((t - POP + 0.3) / 0.4) },
       { anim: 'parachute', t0: POP, t1: LAND_T + 0.02, mask: 'all', fade: 0.09 }],
-    ricky: [{ anim: 'chord', t0: 89.55, t1: SWING0 + 0.1, mask: 'armsHead', rate: 2 }, { anim: 'chord', t0: HEY[0] - 0.14, t1: HEY[2] + 0.34, mask: 'armsHead', fade: 0.1, p: heyP }],
+    max: [{ anim: 'chord', t0: 89.55, t1: SWING0 + 0.1, mask: 'armsHead', rate: 2 }, { anim: 'chord', t0: HEY[0] - 0.14, t1: HEY[2] + 0.34, mask: 'armsHead', fade: 0.1, p: heyP }],
   };
-  // (v45_laser) the guitar in playing position (the picking arm is the IK spec rickyPick below), the lean-back sustain through the freeze,
+  // (v45_laser) the guitar in playing position (the picking arm is the IK spec maxPick below), the lean-back sustain through the freeze,
   // then the re-hit strums; the hey chords unchanged
-  if (LASER_V45) layers.ricky = [{ anim: 'chord', t0: LZ.plug - 0.3, t1: LZ.fling + (HANDS_V47 ? 0.13 : 0.04), mask: 'armsHead', fade: 0.15, p: () => 0.25 },   // (v47_hands) hold the chord until the sustain is in (the gap let the fretting hand drift off the neck at 90.0-90.1)
+  if (LASER_V45) layers.max = [{ anim: 'chord', t0: LZ.plug - 0.3, t1: LZ.fling + (HANDS_V47 ? 0.13 : 0.04), mask: 'armsHead', fade: 0.15, p: () => 0.25 },   // (v47_hands) hold the chord until the sustain is in (the gap let the fretting hand drift off the neck at 90.0-90.1)
     { anim: 'sustain', t0: LZ.fling - 0.04, t1: LZ.rehit + 0.06, mask: 'upper', fade: 0.1 },
-    { anim: 'chord', t0: LZ.rehit, t1: LZ.end, mask: 'armsHead', fade: 0.06, p: () => 0.25 }, layers.ricky[1]];
-  // Ricky plugs his jack into the amp (arm IK: reach, push in along the socket axis, let go)
-  const plugT0 = ricky.segs.find((s) => s.kind === 'clip').t0, ampFwd = V(1, 0, 0).applyQuaternion(A.amp.quaternion);
+    { anim: 'chord', t0: LZ.rehit, t1: LZ.end, mask: 'armsHead', fade: 0.06, p: () => 0.25 }, layers.max[1]];
+  // Max plugs his jack into the amp (arm IK: reach, push in along the socket axis, let go)
+  const plugT0 = max.segs.find((s) => s.kind === 'clip').t0, ampFwd = V(1, 0, 0).applyQuaternion(A.amp.quaternion);
   A.amp.updateMatrixWorld(true); const plug = LASER_V45 ? press(A.amp.localToWorld(A.amp.userData.jack.clone()), LZ.plug - 0.3, { tHit: LZ.plug, depth: 2, hold: 0.02, dir: ampFwd.toArray(), pose: 'grip' })
     : press(A.amp.localToWorld(A.amp.userData.jack.clone()), plugT0, { tHit: plugT0 + 0.32, depth: 2, dir: ampFwd.toArray(), pose: 'grip' });
-  const rickyHand = LASER_V45 ? rickyPick(plug.spec) : plug.spec;
+  const maxHand = LASER_V45 ? maxPick(plug.spec) : plug.spec;
   const jack0 = A.amp.localToWorld(A.amp.userData.jack.clone());
   const FX45 = LASER_V45 === 'wave' ? buildFx45(R) : (R.fx45 || null);
   const hatOff = (t) => t >= POP - 0.24 && t < LAND_T + 0.16;    // cap in his hand, the canopy, folding back
@@ -142,16 +142,16 @@ export async function setup(ctx) {
       { at: () => recvC(), t0: 89.7, t1: 91.4, fade: 0.2 }, { at: () => A.slab.tipPos(), t0: 92.5, t1: 92.95, fade: 0.15 }, { at: V(GATE[0], LY + 30, GATE[1]), t0: 93.0, t1: 94.3, fade: 0.2 }],
     charlie: [{ at: V(PLATE[0], LY + 4, PLATE[1]), t0: 86.385, t1: 86.6, fade: 0.2 }, { at: () => crysC(), t0: 86.66, t1: 87.9, fade: 0.15 }, { at: V(PLATE[0], LY + 2, PLATE[1]), t0: 87.9, t1: 89.0, fade: 0.2 },
       { at: () => recvC(), t0: 89.4, t1: 92.6, fade: 0.2 }, { at: jdPos, t0: 92.8, t1: 94.3, fade: 0.2 }],
-    ricky: [{ at: V(SOCKET[0], LY + 6, SOCKET[1]), t0: 86.385, t1: 86.6, fade: 0.2 }, { at: () => crysC(), t0: 86.66, t1: 87.9, fade: 0.15 }, { at: A.amp.localToWorld(A.amp.userData.jack.clone()).add(V(0, 2, 0)), t0: 88.2, t1: 89.1, fade: 0.2 },
+    max: [{ at: V(SOCKET[0], LY + 6, SOCKET[1]), t0: 86.385, t1: 86.6, fade: 0.2 }, { at: () => crysC(), t0: 86.66, t1: 87.9, fade: 0.15 }, { at: A.amp.localToWorld(A.amp.userData.jack.clone()).add(V(0, 2, 0)), t0: 88.2, t1: 89.1, fade: 0.2 },
       { at: () => crysC(), t0: 89.3, t1: 90.1, fade: 0.15 }, { at: () => recvC(), t0: 90.15, t1: 93.7, fade: 0.2 }, { at: () => A.slab.tipPos(), t0: 93.75, t1: 94.3, fade: 0.2 }],
   };
   if (DROP_V47) {   // (v47_drop) eye-lines through the stops (the clock runs now, so the heads travel): FIXTURES = the boys look UP the slab they
-    // just saw slam up, Jade (the slasher) checks the boys over her shoulder, then back to the slab; FUNCTIONS = Jade glances at Ricky (he did it), back to the beam
-    const slabTop = () => A.slab.tipPos(); const rkHead = (t) => { const s = ricky.state(t); return V(s.x, s.y + 44, s.z); };
+    // just saw slam up, Jade (the slasher) checks the boys over her shoulder, then back to the slab; FUNCTIONS = Jade glances at Max (he did it), back to the beam
+    const slabTop = () => A.slab.tipPos(); const rkHead = (t) => { const s = max.state(t); return V(s.x, s.y + 44, s.z); };
     looks.jade.splice(1, 1, { at: () => crysC(), t0: 86.66, t1: 87.4, fade: 0.15 }, { at: chPos, t0: 87.4, t1: 87.72, fade: 0.14 }, { at: slabTop, t0: 87.72, t1: 88.05, fade: 0.14 });
     looks.jade.splice(looks.jade.findIndex((L) => L.t0 === 89.7), 1, { at: () => recvC(), t0: 89.7, t1: 90.5, fade: 0.2 }, { at: rkHead, t0: 90.5, t1: 90.86, fade: 0.14 }, { at: () => recvC(), t0: 90.86, t1: 91.4, fade: 0.16 });
     looks.charlie.splice(1, 1, { at: () => crysC(), t0: 86.66, t1: 87.25, fade: 0.15 }, { at: slabTop, t0: 87.25, t1: 87.9, fade: 0.18 });
-    looks.ricky.splice(1, 1, { at: () => crysC(), t0: 86.66, t1: 87.3, fade: 0.15 }, { at: slabTop, t0: 87.3, t1: 87.95, fade: 0.2 });
+    looks.max.splice(1, 1, { at: () => crysC(), t0: 86.66, t1: 87.3, fade: 0.15 }, { at: slabTop, t0: 87.3, t1: 87.95, fade: 0.2 });
   }
 
   // ---------------------------------------------------------------------------------------------- the glide (Charlie's y during the flight)
@@ -168,19 +168,19 @@ export async function setup(ctx) {
       // ---------------------------------------------------------------------------------- heroes
       const hNH = hatOff(tc);
       const ch = hNH ? F.charlieNH : F.charlie;
-      F.jade.group.visible = ch.group.visible = F.ricky.group.visible = true;
-      if (inIns(t)) F.jade.group.visible = false;   // (v45_laser) in the insert she is only ever directly behind Ricky (a two-headed read): keep her out of it; she is at her mark in the wide
+      F.jade.group.visible = ch.group.visible = F.max.group.visible = true;
+      if (inIns(t)) F.jade.group.visible = false;   // (v45_laser) in the insert she is only ever directly behind Max (a two-headed read): keep her out of it; she is at her mark in the wide
       showHead(F.jade);   // Room B's first person hides her head / torso meshes: frames must be order-free, so restore them here
       F.jade.apply(jade, tc, { layers: layers.jade, pencil: true, look: looks.jade });
       ch.apply(charlie, tc, { layers: layers.charlie, look: looks.charlie, hands: hNH ? undefined : { R: tipR } });
-      F.ricky.apply(ricky, tc, { layers: layers.ricky, hands: { R: rickyHand }, look: looks.ricky });
+      F.max.apply(max, tc, { layers: layers.max, hands: { R: maxHand }, look: looks.max });
       slashPose(F.jade, tc);
       if (DROP_V47) slashSettle(F.jade, tc);
-      const st = { jade: jade.state(tc), charlie: charlie.state(tc), ricky: ricky.state(tc) };
+      const st = { jade: jade.state(tc), charlie: charlie.state(tc), max: max.state(tc) };
       { const u = glideU(tc); if (u > 0 && u < 1) { const g = ch.group; g.position.y += glideY(u) - st.charlie.y; g.rotateZ(-0.2 * Math.sin(Math.PI * u)); g.rotateX(0.07 * Math.sin(u * 11) * Math.sin(Math.PI * u)); g.updateMatrixWorld(true); } }
       // the tip of the hat: the cap lifts with his hand on it
       if (!hNH && F.charlie.F.J.cap) { const lift = Math.sin(Math.PI * clamp01((tc - TIP) / 0.34)); const J = F.charlie.F.J.cap; J.position.y += 3.2 * lift; J.rotation.z -= 0.3 * lift; }
-      carry.update(t, { ricky: { x: st.ricky.x, z: st.ricky.z }, jade: { x: st.jade.x, z: st.jade.z }, charlie: { x: st.charlie.x, z: st.charlie.z } });
+      carry.update(t, { max: { x: st.max.x, z: st.max.z }, jade: { x: st.jade.x, z: st.jade.z }, charlie: { x: st.charlie.x, z: st.charlie.z } });
       P.beam.visible = false;   // the turn's switch-4 click beam stays out of the r5 reveal (M1 notes)
 
       // ---------------------------------------------------------------------------------- the room
@@ -203,14 +203,14 @@ export async function setup(ctx) {
       A.socket.userData.ring.material.opacity = tc < RISE_R ? 0.45 + 0.4 * Math.sin(tc * 8) ** 2 : 0.3;
       const held = plateHeldA(st.charlie, tc);
       A.plate.userData.slab.position.y = held ? 0.6 : 1.5; A.plate.userData.edgeMat.color.set(held ? '#ffe7a8' : '#5a5048').multiplyScalar(held ? 3 : 1);
-      // the amp lens; the cable once Ricky has plugged in
+      // the amp lens; the cable once Max has plugged in
       const lens = A.amp.localToWorld(A.amp.userData.lens.clone());
       A.amp.userData.lensMat.color.set('#ff5fd2').multiplyScalar(LASER_V45 ? lensK(tc) : tc >= FUN ? 3 : 0.25);
       if (A.amp.userData.stripe) A.amp.userData.stripe.emissiveIntensity = LASER_V45 && tc >= LZ.plug ? 1.4 + 2.5 * T.pulse(tc, LZ_HITS, 0.12) : 0;   // (v45_laser) the amp's power stripe: on when he plugs in
       let cableAB = null;
-      { const jack = A.amp.localToWorld(A.amp.userData.jack.clone()); const gtr = F.ricky.F.items.guitar; const plugT = LASER_V45 ? LZ.plug : plugT0 + 0.35;
-        const gj = gtr ? gtr.localToWorld(gtr.userData.strum.clone()) : F.ricky.hand('R'); if (tc >= plugT && tc < 93.8) { R.setCable(gj, jack, 10); cableAB = [gj, jack]; }
-        else if (LASER_V45 && tc >= plugT0 && tc < plugT) R.setCable(gj, F.ricky.hand('R'), 5); }   // (v45_laser) the plug in his hand on the way to the jack
+      { const jack = A.amp.localToWorld(A.amp.userData.jack.clone()); const gtr = F.max.F.items.guitar; const plugT = LASER_V45 ? LZ.plug : plugT0 + 0.35;
+        const gj = gtr ? gtr.localToWorld(gtr.userData.strum.clone()) : F.max.hand('R'); if (tc >= plugT && tc < 93.8) { R.setCable(gj, jack, 10); cableAB = [gj, jack]; }
+        else if (LASER_V45 && tc >= plugT0 && tc < plugT) R.setCable(gj, F.max.hand('R'), 5); }   // (v45_laser) the plug in his hand on the way to the jack
 
       // ---------------------------------------------------------------------------------- the slab: three strokes, the swing
       const S = A.slab;
@@ -258,7 +258,7 @@ export async function setup(ctx) {
         const tt = tc - FUN; let d = 0; const H = [0, ...HOP];
         for (let i = 1; i < pts.length; i++) { if (tt >= H[i]) d = L[i]; else { d = L[i - 1] + (L[i] - L[i - 1]) * clamp01((tt - H[i - 1]) / (H[i] - H[i - 1])); break; } }
         const drawn = [pts[0]]; { let r = d; for (let i = 1; i < pts.length && r > 0; i++) { const l = L[i] - L[i - 1]; drawn.push(r >= l ? pts[i] : pts[i - 1].clone().lerp(pts[i], r / l)); r -= l; } }
-        const blk = heroBlock(drawn, [st.jade, st.charlie, st.ricky]);
+        const blk = heroBlock(drawn, [st.jade, st.charlie, st.max]);
         const fl = tc >= SWING0 && tc < RESUME ? 0.7 + 0.3 * (1 - ffGlow) : 1;
         R.beams[0].visible = true; R.beams[0].set(blk.pts, 1, { width: (1 - off) * fl * (1 + 0.35 * T.pulse(tc, [FUN, ...HEY, ...(LASER_V45 ? LZ_HITS : [])], 0.2) + 0.12 * Math.sin(tc * 40)) });
         if (blk.hit) R.glowAt(6, blk.hit, 16, 0.9 * (1 - off));
@@ -292,7 +292,7 @@ export async function setup(ctx) {
       if (LASER_V45 === 'wave') waveFx(tc, camera, cableAB, lens);
       else if (FX45) FX45.root.visible = false;
       talosDump(t, { room: 'A', solids: { wall: A.wall, amp: A.amp, plinth: A.plinth, gate: A.gate, recv: A.recv, stele: A.stele, stub: A.stub, slab: A.slab.group, housing: null },
-        heroes: { jade: F.jade, charlie: ch, ricky: F.ricky }, states: st, supports: { stub: A.stub, slab: A.slab.group, pad: A.pad, plate: A.plate, socket: A.socket }, beams: { relay: R.beams[0], pulse: R.beams[1], switch: P.beam }, camera });
+        heroes: { jade: F.jade, charlie: ch, max: F.max }, states: st, supports: { stub: A.stub, slab: A.slab.group, pad: A.pad, plate: A.plate, socket: A.socket }, beams: { relay: R.beams[0], pulse: R.beams[1], switch: P.beam }, camera });
       return { camera, target: cam.tgt, focus: cam.focus || cam.tgt, look: LOOK({ rays: 0.3, dofAmount: cam.dof ?? 0.18, r5: { columns: { keep: [] }, ...(cam.r5 || {}) } }), shadowExtent: 650 };
     },
   });
@@ -328,7 +328,7 @@ export async function setup(ctx) {
     if (tc < RESUME) return JOLT + 0.012 * Math.sin((tc - tJolt) * 70) * Math.exp(-(tc - tJolt) * 6);   // the jolt: a shudder that dies out
     const u = clamp01((tc - RESUME) / (SLAM - RESUME)); return JOLT + (1 - JOLT) * u * u;
   }
-  /** (v45_laser) picture time inside the 'wave' camera beat on Ricky */
+  /** (v45_laser) picture time inside the 'wave' camera beat on Max */
   function inIns(t) { return LASER_V45 === 'wave' && t >= T.snap(LZ.ins[0]) - 1e-6 && t < T.snap(LZ.ins[1]) - 1e-6; }
   function beamOff(tc) { return smooth(RESUME + 0.04, SLAM - 0.1, tc); }
   /** (v47_drop) slashPose() lets go of the third stroke's end pose at SLASH[2] + 0.3 (a hard release the freeze used to hide): blend it back
@@ -342,10 +342,10 @@ export async function setup(ctx) {
   }
   /** (v45_laser) the amp lens: dim until plugged, a hum once plugged, charging (flicker) through the guitar swell, full on the chord */
   function lensK(tc) { if (tc >= FUN) return 3 + 2 * T.pulse(tc, LZ_HITS, 0.12); if (tc < LZ.plug) return 0.25; const c = smooth(89.75, LZ.hit, tc); return 0.7 + 1.1 * c + 0.3 * c * Math.sin(tc * 70); }
-  /** (v45_laser) Ricky's picking hand (right-arm IK target, song time): the plug-in on the 89.69 accent, the wind-up through the swell,
+  /** (v45_laser) Max's picking hand (right-arm IK target, song time): the plug-in on the 89.69 accent, the wind-up through the swell,
    *  the power chord slammed down on the real strum (LZ.hit), the follow-through, an upstroke + a second stroke that flings the arm out
    *  (held through the glamour freeze), then 16th strums from the re-hit. Targets are rebuilt each frame from the posed shoulder + guitar. */
-  function rickyPick(plugSpec) {
+  function maxPick(plugSpec) {
     const up = V(0, 1, 0); const e = (a, b, x) => smooth(a, b, x); const lerp = (a, b, u) => a.clone().lerp(b, u);
     const at = (t, fig) => {
       const FF_ = fig.F; FF_.group?.updateWorldMatrix?.(true, true); fig.group.updateWorldMatrix(true, true);
@@ -379,7 +379,7 @@ export async function setup(ctx) {
    *  amp, the cable left glowing pink while the chord rings */
   function waveFx(tc, camera, cableAB, lens) {
     const X = FX45; X.root.visible = true;
-    const gtr = F.ricky.F.items.guitar; gtr.updateWorldMatrix(true, false); const G = gtr.localToWorld(gtr.userData.base ? gtr.userData.strum.clone() : V(0, 0, 0));
+    const gtr = F.max.F.items.guitar; gtr.updateWorldMatrix(true, false); const G = gtr.localToWorld(gtr.userData.base ? gtr.userData.strum.clone() : V(0, 0, 0));
     camera.updateMatrixWorld(true);
     const strokes = [LZ.hit, LZ.hit2, LZ.rehit];
     // each stroke sends three rings (0.03 s apart) down the cable from the guitar to the amp (0.08 s), where they burst open round the lens
@@ -418,10 +418,10 @@ export async function setup(ctx) {
   // ---------------------------------------------------------------------------------------------- shots (chest height, from behind the party, looking +z)
   function cameraA5(t, tc, st, TR) {
     const C = A5.CAM;
-    if (inIns(t)) {   // (v45_laser) the camera beat on Ricky (beat 212 -> 214):
+    if (inIns(t)) {   // (v45_laser) the camera beat on Max (beat 212 -> 214):
       // medium from his right-back at chest height, the amp beside him, the slab + wall behind: he plugs in, winds up, slams the chord,
       // the wave rings out of the guitar, the spark runs down the cable, the beam fires away into FUNCTIONS; a slow push, a jolt on the hit
-      const k = smooth(LZ.ins[0], LZ.ins[1], t); const s = TR.ricky.state(89.6); const base = V(s.x, s.y, s.z);
+      const k = smooth(LZ.ins[0], LZ.ins[1], t); const s = TR.max.state(89.6); const base = V(s.x, s.y, s.z);
       const pos = V(...LZ_CAM.pos[0]).lerp(V(...LZ_CAM.pos[1]), k), tgt = V(...LZ_CAM.tgt);
       const sh = 2.4 * T.pulse(tc, [LZ.hit], 0.1) + 1.0 * T.pulse(tc, [LZ.hit2], 0.08); pos.x += Math.sin(tc * 90) * sh; pos.y += Math.cos(tc * 70) * sh;
       const chest = base.clone().add(V(0, 40, 0));
@@ -460,7 +460,7 @@ export async function setup(ctx) {
       // (v4b stage_3d) still 10: the carved slab centre-left, FUNCTIONS lighting up rainbow as the chord lands; the beam leaves the amp
       // (right) and crosses in front of the slab to the crystal on its far flank (left), then back to the lit receiver beside it
       const c = camClock(t); const k = smooth(89.694, 91.4, c);
-      const pos = V(692 + 6 * k, 46, -300 + 14 * k), tgt = LASER_V45 ? V(822, 96, 245) : V(852, 98, 245);   // (v45_laser) panned right: Ricky's whole figure + his strum in frame
+      const pos = V(692 + 6 * k, 46, -300 + 14 * k), tgt = LASER_V45 ? V(822, 96, 245) : V(852, 98, 245);   // (v45_laser) panned right: Max's whole figure + his strum in frame
       const sh = 1.2 * T.pulse(tc, [tJolt], 0.12) + 1.6 * T.pulse(tc, [CARVE.fun], 0.1); pos.x += Math.sin(tc * 80) * sh; pos.y += Math.cos(tc * 60) * sh;
       let fov = LASER_V45 ? 35 : 33;
       if (DROP_V47) { const kk = clamp01((c - 89.694) / (SHOT[3] - 89.694)); pos.add(V(5 * kk, 5 * kk, 22 * kk)); tgt.y -= 4 * kk; pos.x += 2.2 * Math.sin(1.7 * c + 0.4); pos.y += 1.0 * Math.sin(1.2 * c); }   // (v47_drop) a steady push + crane that never stops, a slight sway

@@ -10,7 +10,7 @@
 //   109.14   the bugs' synchronized glitch dance; the floor under them flickers to the missing-texture checkerboard
 //   110.41   T1 JADE: BUGS cast SYNTAX: six textbooks slam down around the party and topple toward it (domino rhythm);
 //            Jade types `> let's dance` with her pencils, ENTER 111.705; the last three land around her (MISS) and take colour
-//   112.07   T2 FIREFLY blinks off the beat in Jade's spotlight; eh eh eh (Ricky's chords) lock it; 113.28 Charlie's hat -> LAMP
+//   112.07   T2 FIREFLY blinks off the beat in Jade's spotlight; eh eh eh (Max's chords) lock it; 113.28 Charlie's hat -> LAMP
 //   113.68   T3 MOTH dives into Charlie's spotlight (out); Jade colours its wings; flowers spill on 开; 114.95 updraft -> GLIDER
 //   115.30   T4 BEETLE loops, grinding glitch rings; 115.6 Jade's graphite 丨 axle; 116.11-116.51 boomerang hooks it -> WHEEL
 //   116.88   T5 BOSS: error spots, caterpillar overflow, the glitch wave; 117.23 GUARD (hat shield); the party steps forward;
@@ -42,7 +42,7 @@ const lerp = (a, b, u) => a + (b - a) * u;
 
 // ------------------------------------------------------------------ the hand-over contract (HANDOFF_123.md)
 /** the band at 123.354 (x/z as before; Jade + Charlie now stand ON the stage disc, y 16) */
-export const BAND = { jade: V(1378, DISC, 454), charlie: V(1402, DISC, 442), ricky: V(1424, top, 460) };
+export const BAND = { jade: V(1378, DISC, 454), charlie: V(1402, DISC, 442), max: V(1424, top, 460) };
 /** the features at 123.354 (button on the disc edge: y 16). wheel / glider move: see handoverFeature() */
 export const BUGP = { ladybug: V(1330, DISC, 458), beetle: V(1306, top, 446), moth: V(1318, top + 22, 436), caterpillar: V(1280, top, 462), firefly: V(1292, top, 470) };
 /** phase references of the features' idle loops (Act IV imports these; NOT the conversion times, see battle_ui CONVERT) */
@@ -51,10 +51,10 @@ export const PENCIL = V(1354, top, 454);
 export const FLOOD = { t0: CUE.flood, c: PENCIL };
 export const HANDOVER_CAM = { pos: V(1380, 52, 610), tgt: V(1350, top + 26, 430), fov: 52 };
 export const REVEAL = 121.405;
-/** (v45_accents) the rap accent "Fixtures 打底 functions 上色" (drums 121.33; the recruit cut 121.405, first frame 121.433): 'new' = Ricky's big
+/** (v45_accents) the rap accent "Fixtures 打底 functions 上色" (drums 121.33; the recruit cut 121.405, first frame 121.433): 'new' = Max's big
  *  downstroke IS the cut's first frame; a rainbow spark trail runs from his Strat to the ladybug button and pops a RECRUIT? ▶YES / NO
  *  window there (in the world, not the 2D UI: the flood stays a clear frame) as the other-stem chord swells (121.52); Charlie presses YES
- *  (121.745), the window closes in a gold burst before the first join (121.946). 'off' = v4.4 (Ricky in sustain, no window).
+ *  (121.745), the window closes in a gold burst before the first join (121.946). 'off' = v4.4 (Max in sustain, no window).
  *  Backup engine/out/bak_v45/v45_accents/battle.js.v44. */
 export const RECRUIT_CHORD = 'new';
 /** (v48_act3, A4a) the rap restaged for Jade's showcase: 'face' = she raps TO the camera (front-on / reverse angles from the bug
@@ -79,7 +79,7 @@ export function floodRadius(t) {
 // ------------------------------------------------------------------ battle layout (v2: m1 lineup, same depth, floor between)
 // The battle line runs along x at z ~494, in front of the stage disc: the bug row on the left (seats + ruins behind it),
 // the party on the right (the stage arch behind it). The hand-over spots (BAND / BUGP) are reached during the flood aerial.
-const PARTY = { jade: V(1468, top, 496), charlie: V(1494, top, 490), ricky: V(1520, top, 500) };   // ~one hero height of floor from the row
+const PARTY = { jade: V(1468, top, 496), charlie: V(1494, top, 490), max: V(1520, top, 500) };   // ~one hero height of floor from the row
 // (v4) the row sits back into the first seat steps on the left; the hovering firefly at the far left, the low caterpillar
 // nearest the party, so a clear strip of floor separates the groups on screen
 const BUGB = { firefly: V(1284, top, 498), ladybug: V(1306, top, 496), beetle: V(1328, top, 492), moth: V(1350, top, 494), caterpillar: V(1372, top, 496) };
@@ -89,7 +89,7 @@ function seatY(x, z) { const dx = x - SC.x, dz = z - SC.z, r = Math.hypot(dx, dz
 for (const p of Object.values(BUGB)) p.y = Math.max(floorY(p.x, p.z), seatY(p.x, p.z));
 BUGB.firefly.y += 6;                                          // the firefly hovers
 const CFRONT = V(1422, top, 514);                             // Charlie's GUARD spot (in front of Jade, toward the boss pair)
-const FORWARD = { jade: V(1404, top, 528), charlie: CFRONT, ricky: V(1440, top, 518) };   // 117.3-117.65 the party steps forward
+const FORWARD = { jade: V(1404, top, 528), charlie: CFRONT, max: V(1440, top, 518) };   // 117.3-117.65 the party steps forward
 const BOSS = { ladybug: V(1298, top, 534), caterpillar: V(1352, top, 538) };              // they advance out of the row (116.88)
 const SIDE = { firefly: V(1502, top, 444), beetle: V(1530, top, 544), moth: V(1500, top + 70, 436) };   // converted features join the party side
 const CHARLIE_PRESS = V(1314, top, 482);                       // beside the button (upstage), where Charlie waits from the recruit cut
@@ -110,15 +110,15 @@ const R5_HOLD = 2;
 // ---------------------------------------------------------------- (v4b stage_3d) 1:47 "A BAND ON A STAGE" (target assets/v4_stills/08_band_on_stage_0147.png)
 // 世界 (107.15) opens on the paper card 05 (act3/card05.js, 107.15-107.615: the band in three paper spotlights) over the party's
 // landing on the stage front (between the disc and the arch), facing the seats; on Jade's stop (107.615) ONE front-on medium
-// three-shot (Charlie left, Jade centre singing into her pencil, Ricky right), held without a cut to the rap downbeat 110.41: a
-// coloured spotlight slams onto each member on its stop (gold Jade 107.615, rose Charlie 108.195, teal Ricky 108.835). The type
+// three-shot (Charlie left, Jade centre singing into her pencil, Max right), held without a cut to the rap downbeat 110.41: a
+// coloured spotlight slams onto each member on its stop (gold Jade 107.615, rose Charlie 108.195, teal Max 108.835). The type
 // unit's 舞台 (109.09-110.41) sits in the clean top left / top right (the sky beside the arch columns), its gloss top centre.
 // At 110.41 the T1 cut puts them back on the battle line.
 const BAND_T = [107.2, 110.45];   // (to the 8th 110.45: the T1 cut moves onto the grid, CUE.rap 110.41 was 40-50 ms early of it)
 const BAND_CUT = 107.641;          // card 05 -> the band shot on the beat (Jade's stop 107.615 lands under the card's last frame)
 const T1_CUT = 110.45;
-const STAGEB = { charlie: V(1426, top, 402), jade: V(1414, top, 432), ricky: V(1426, top, 462) };
-const BAND_COL = ['#ffc24a', '#ff5fae', '#3fd6e6'];          // spot colours on the band: gold (Jade), rose (Charlie), teal (Ricky)
+const STAGEB = { charlie: V(1426, top, 402), jade: V(1414, top, 432), max: V(1426, top, 462) };
+const BAND_COL = ['#ffc24a', '#ff5fae', '#3fd6e6'];          // spot colours on the band: gold (Jade), rose (Charlie), teal (Max)
 const bandOn = (t) => t >= BAND_T[0] && t < BAND_T[1];
 const BAND_KEY = { keyAz: 158, keyElev: 22 };
 // (v4b M2, coordinator) a stage only reads dark around the light: ambient / hemisphere / env / haze / bloom down, the sky and the arch
@@ -130,7 +130,7 @@ const R5_C_T2 = V(1482, top, 534);                            // Charlie, beside
 const R5_C_T4 = V(1472, top, 558);                            // Charlie, 42 u from the beetle's loop (the boomerang)
 // (flood_k09, --look k08b) the k09 flood: staging. The wave's tall sector runs toward the amphitheatre seats (left-back of the
 // hero camera); Jade steps in to sketch the drafts, leaps to the falling pencil (lands on the beat 118.927), lifts it, drives it in
-// on 119.02 and leans on it while the wave curls; Ricky + Charlie play on the right; the wheel rolls along the wave's foot, the
+// on 119.02 and leans on it while the wave curls; Max + Charlie play on the right; the wheel rolls along the wave's foot, the
 // glider surfs the crest. 120.135 (bar 73) the race to the horizon. Hand-over at 121.405 unchanged.
 const K9_PSI = 150 * Math.PI / 180;                                 // the hero wave's spine: from the pencil toward the front-left (over the seats)
 const K9_S = V(Math.cos(K9_PSI), 0, Math.sin(K9_PSI)), K9_D = V(Math.sin(K9_PSI), 0, -Math.cos(K9_PSI));   // spine / travel (lip) directions
@@ -209,8 +209,8 @@ export function handoverFeature(b, t) {
 }
 export function handoverBand(t) {
   const bp = T.beatPulse(t, 1, 0.1); const out = {};
-  for (const n of ['jade', 'charlie', 'ricky']) { const p = BAND[n];
-    out[n] = { x: p.x, y: p.y + 3 * bp, z: p.z, anim: n === 'jade' ? 'sing' : n === 'ricky' ? 'sustain' : 'idle', frame: n === 'jade' ? Math.floor(T.beatAt(t) * 2) % 2 : null, t, pencil: n === 'jade', rotY: 0, facing: -1 }; }
+  for (const n of ['jade', 'charlie', 'max']) { const p = BAND[n];
+    out[n] = { x: p.x, y: p.y + 3 * bp, z: p.z, anim: n === 'jade' ? 'sing' : n === 'max' ? 'sustain' : 'idle', frame: n === 'jade' ? Math.floor(T.beatAt(t) * 2) % 2 : null, t, pencil: n === 'jade', rotY: 0, facing: -1 }; }
   return out;
 }
 /** props at the hand-over: the six fallen books (Act IV's original layout), the planted giant pencil. No monolith. */
@@ -281,7 +281,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
     if (k > 0 && J.shoulderL) { const d = Math.PI / 180; J.shoulderL.rotation.set((38 + 78 * k) * d, 0, (-10 + 18 * k) * d); if (J.elbowL) J.elbowL.rotation.set(0, 0, (25 + 10 * k) * d); }
     if (F.setFace) { const w = mouth27(t); let best = 'rest', bw = 0; for (const q in w) if (q !== 'rest' && w[q] > bw) { bw = w[q]; best = q; } F.setFace({ viseme: bw > 0.3 ? best : 'rest' }); }
   }
-  // ---------------------------------------------------------------- (v45_accents) Ricky's chord pops the RECRUIT window (RECRUIT_CHORD)
+  // ---------------------------------------------------------------- (v45_accents) Max's chord pops the RECRUIT window (RECRUIT_CHORD)
   const RAINBOW = ['#ff4d6d', '#ffb02e', '#ffe14d', '#4fd06a', '#2bb4e8', '#a35cff'];
   const RC = RECRUIT_CHORD === 'new' ? seeded(0x45ac2, () => {   // private seeded Math.random: the global stream stays untouched
     const o = { swoosh: new Beam({ radius: 0.8, color: '#fff6e6', intensity: 5, glow: 3 }), trail: new Beam({ radius: 0.9, color: '#ffffff', intensity: 6, glow: 3.5 }),
@@ -310,20 +310,20 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.magFilter = tx.minFilter = THREE.NearestFilter; tx.generateMipmaps = false;
     MENU_TEX[state] = { tx, w, h }; return MENU_TEX[state];
   }
-  const RHIT = firstFrame(REVEAL);   // 121.433: the recruit cut's first frame = Ricky's downstroke
+  const RHIT = firstFrame(REVEAL);   // 121.433: the recruit cut's first frame = Max's downstroke
   const guitarAt = (g, out = new THREE.Vector3()) => { const gt = figOf(g)?.items?.guitar; if (!gt) return out.copy(g.position).setY(g.position.y + 26); gt.updateWorldMatrix(true, false); return gt.localToWorld(out.copy(gt.userData.strum)); };
   const bez = (a, b, c, u) => a.clone().multiplyScalar((1 - u) * (1 - u)).addScaledVector(b, 2 * u * (1 - u)).addScaledVector(c, u * u);
   function recruitChord(t, camera, H, fxs) {
     if (t < REVEAL || t >= YES + 0.6) return;
-    const sh = t - RHIT, g = W.heroes.ricky;
-    // Ricky: the downstroke (frame 1 = through the strings), follow-through, then he lets it ring, neck up, until Charlie's YES
+    const sh = t - RHIT, g = W.heroes.max;
+    // Max: the downstroke (frame 1 = through the strings), follow-through, then he lets it ring, neck up, until Charlie's YES
     strumPose(g, strumHit(0)); const Gh = guitarAt(g);   // where the guitar was ON the hit: fixed particle / trail origin
     if (t < YES) {
       const e = strumHit(sh), after = { strum: -4, out: 4, side: 0, neck: 0.95, lift: 2, lean: 13, nod: 18, crouch: 0.25 }, cur = {};
       for (const q of ['strum', 'out', 'side', 'neck', 'lift', 'lean', 'nod', 'crouch']) cur[q] = (e[q] ?? 0) + e.r * after[q] - (q === 'neck' ? e.r * 0.5 : 0);
       strumPose(g, cur);
       const pw = 1 - sh / 0.075; if (pw > 0) { RC.swoosh.set(swooshPts(g, cur, 7, { up: 26, out: 10, side: 7 }).reverse(), pw, { width: 1, colors: RAINBOW }); RC.swoosh.visible = true; }
-    } else putHero(W, g, H.ricky);   // YES: his own chord (heroesAt)
+    } else putHero(W, g, H.max);   // YES: his own chord (heroesAt)
     if (Math.round(sh * T.fps()) === 0) { fxs.flash = 0.14; fxs.flashColor = '#fff4fb'; }
     // the shock ring off the Strat
     const gr = clamp01(sh / 0.22); if (gr < 1) { RC.ring.visible = true; RC.ring.position.copy(Gh).addScaledVector(camera.position.clone().sub(Gh).normalize(), 4);
@@ -347,7 +347,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
     for (let i = 0; i < 5; i++) { const te = 0.02 + 0.011 * i; const q = bez(Gh, C, MENU_AT, head(te)); B.push({ t0: RHIT + te, x: q.x, y: q.y, z: q.z, n: 8, speed: 28, up: 6, g: 120, dur: 0.3, seed: 970 + i, size: 0.75, colors: RAINBOW }); }
     RC.sp.run(t, B);
   }
-  const anchors = {}; const AV = Object.fromEntries([...BUG_NAMES, 'jade', 'charlie', 'ricky'].map((k) => [k, new THREE.Vector3()]));
+  const anchors = {}; const AV = Object.fromEntries([...BUG_NAMES, 'jade', 'charlie', 'max'].map((k) => [k, new THREE.Vector3()]));
 
   // ---------------------------------------------------------------- heroes
   function heroesAt(t) {
@@ -358,23 +358,23 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
     const fw = smooth(STEP[0], STEP[1], t), back = k9 ? smooth(120.3, 121.1, t) : smooth(119.6, 120.4, t);
     const jp = smooth(118.75, 118.95, t);
     const home = (n) => PARTY[n].clone().lerp(FORWARD[n], n === 'charlie' ? 0 : fw).lerp(n === 'jade' ? JADE_PENCIL : FORWARD[n], n === 'jade' ? jp : 0).lerp(n === 'charlie' ? CHARLIE_PRESS : BAND[n], back);
-    for (const n of ['jade', 'charlie', 'ricky']) H[n] = base(n, home(n));
-    H.jade.anim = 'sing'; H.jade.frame = Math.floor(beat * 2) % 2; H.ricky.anim = 'sustain'; H.charlie.y += 2 * bp;
+    for (const n of ['jade', 'charlie', 'max']) H[n] = base(n, home(n));
+    H.jade.anim = 'sing'; H.jade.frame = Math.floor(beat * 2) % 2; H.max.anim = 'sustain'; H.charlie.y += 2 * bp;
 
     // 107.283 drop onto the stage (the swirl hides the trip from the bridge)
-    if (t < 107.5) { const u = clamp01((t - 107.2) / 0.28); for (const n of ['jade', 'charlie', 'ricky']) { H[n].y += 70 * Math.pow(1 - u, 2); if (u < 1) { H[n].anim = n === 'jade' ? 'run' : 'jump'; H[n].frame = 1; } } }
+    if (t < 107.5) { const u = clamp01((t - 107.2) / 0.28); for (const n of ['jade', 'charlie', 'max']) { H[n].y += 70 * Math.pow(1 - u, 2); if (u < 1) { H[n].anim = n === 'jade' ? 'run' : 'jump'; H[n].frame = 1; } } }
     // STOPS: class pose under the slammed spotlight, held through the stop
     if (t >= STOPS[0] && t < TAUNT) { H.jade.anim = 'draw_rainbow'; H.jade.frame = 0; H.jade.t = 0; }
     if (t >= STOPS[1] && t < TAUNT) { H.charlie.anim = 'throw'; H.charlie.frame = 1; H.charlie.hat = true; }
-    if (t >= STOPS[2] && t < TAUNT) { H.ricky.anim = 'chord'; H.ricky.frame = 1; }
-    if (t >= 107.5 && t < STOPS[0]) { H.ricky.anim = 'idle'; }
-    if (t >= TAUNT && t < T1) { H.ricky.anim = 'idle'; }
+    if (t >= STOPS[2] && t < TAUNT) { H.max.anim = 'chord'; H.max.frame = 1; }
+    if (t >= 107.5 && t < STOPS[0]) { H.max.anim = 'idle'; }
+    if (t >= TAUNT && t < T1) { H.max.anim = 'idle'; }
     // T1: menu, typing with the pencils (drumsticks), ENTER
     if (t >= 111.24 && t < ENTER) { H.jade.anim = 'drum'; H.jade.frame = Math.floor(beat * 4) % 2; }
     if (t >= ENTER && t < ENTER + 0.3) { H.jade.anim = 'draw_rainbow'; H.jade.t = t - ENTER; H.jade.frame = null; }
-    if (t >= T1 && t < T2) H.ricky.anim = 'idle';
-    // T2: Ricky's three chords; Charlie tosses his cap onto the firefly
-    if (t >= EH[0] - 0.05 && t < 113.1) { H.ricky.anim = 'chord'; H.ricky.frame = EH.filter((e) => T.on(t, e)).length % 2; }
+    if (t >= T1 && t < T2) H.max.anim = 'idle';
+    // T2: Max's three chords; Charlie tosses his cap onto the firefly
+    if (t >= EH[0] - 0.05 && t < 113.1) { H.max.anim = 'chord'; H.max.frame = EH.filter((e) => T.on(t, e)).length % 2; }
     if (t >= 112.84 && t < 113.1) { H.charlie.anim = 'throw'; H.charlie.frame = null; H.charlie.t = t - 112.84; }
     const hatless = t >= 112.95 && t < 115.98; if (hatless) H.charlie.hat = false;
     // (r5) Charlie steps up to the firefly (T2) and to the loop (T4) for his throws, and back for the next turn
@@ -383,38 +383,38 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       const out = t < t1, back = t >= t2; if (out || back) { H.charlie.anim = 'run'; H.charlie.frame = runFrame(t, 6, 3); }
       const d = out ? p1.clone().sub(PARTY.charlie) : back ? PARTY.charlie.clone().sub(p1) : tgt.clone().sub(p);
       H.charlie.facing = 1; H.charlie.rotY = Math.atan2(-d.z, d.x); }
-    // T3: Jade colours the moth's wings; Ricky's sustain = the updraft
+    // T3: Jade colours the moth's wings; Max's sustain = the updraft
     if (t >= SENT && t < 114.62) { H.jade.anim = 'draw_rainbow'; H.jade.frame = null; H.jade.t = t - SENT; H.jade.rotY = 0.15; }
-    if (t >= T3 && t < 114.5) H.ricky.anim = 'idle';
+    if (t >= T3 && t < 114.5) H.max.anim = 'idle';
     // T4: the axle; Charlie pulls a fresh cap out of the hat, throws the boomerang
     if (t >= AXLE - 0.12 && t < AXLE + 0.28) { H.jade.anim = 'draw_graphite'; H.jade.frame = null; H.jade.t = t - AXLE + 0.12; H.jade.rotY = 1.0; }
     if (t >= 115.7 && t < 115.98) { H.charlie.anim = 'pull'; H.charlie.t = t - 115.7; H.charlie.hat = false; }
     if (t >= 115.98 && t < 116.26) { H.charlie.anim = 'throw'; H.charlie.frame = null; H.charlie.t = t - 115.98; H.charlie.rotY = 1.0; }
     if (t >= BOOM[0] && t < 116.78) H.charlie.hat = false;
     if (RAP_V48 === 'face' && t >= 113.35 && t < 116.78) H.charlie.hat = true;   // (v48_act3) the reverse angles face him: he keeps a cap on (the lamp and the boomerang are hats pulled out of the hat; canon)
-    if (t >= T4 && t < T5) H.ricky.anim = 'idle';
+    if (t >= T4 && t < T5) H.max.anim = 'idle';
     // T5: Charlie hops in front with the cap shield; GUARD; all step forward; the triple tech
     if (t >= 116.92) {
       const u = clamp01((t - 116.92) / 0.2); const p = PARTY.charlie.clone().lerp(CFRONT, u).lerp(PARTY.charlie, smooth(117.55, 117.85, t)).lerp(CHARLIE_PRESS, back);
       H.charlie.x = p.x; H.charlie.z = p.z; H.charlie.y = p.y + 2 * bp + 16 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0);
       if (t < STEP[1]) { H.charlie.anim = t < 117.5 && u >= 1 ? 'shield' : u < 1 ? 'jump' : 'idle'; H.charlie.frame = 1; H.charlie.hat = undefined; }
     }
-    if (t >= STEP[0] && t < STEP[1]) { H.jade.anim = 'run'; H.jade.frame = runFrame(t, 2, 2); H.ricky.anim = 'run'; H.ricky.frame = runFrame(t, 6, 3); }
-    if (t >= T5 && t < STEP[0]) { H.ricky.anim = 'idle'; }
-    // the triple tech: Jade sketches each draft (pencil toward the bug), Ricky's ring, Charlie's caps
+    if (t >= STEP[0] && t < STEP[1]) { H.jade.anim = 'run'; H.jade.frame = runFrame(t, 2, 2); H.max.anim = 'run'; H.max.frame = runFrame(t, 6, 3); }
+    if (t >= T5 && t < STEP[0]) { H.max.anim = 'idle'; }
+    // the triple tech: Jade sketches each draft (pencil toward the bug), Max's ring, Charlie's caps
     for (const [te, b] of [[CAO, 'ladybug'], [GAO, 'caterpillar']]) if (t >= te - 0.04 && t < te + 0.24) {
       const d = BOSS[b].clone().sub(FORWARD.jade); H.jade.anim = 'draw_graphite'; H.jade.frame = null; H.jade.t = t - te + 0.04; H.jade.facing = 1; H.jade.rotY = Math.atan2(-d.z, d.x); }
-    if (t >= RUN_RING - 0.03 && t < RUN_RING + 0.25) { H.ricky.anim = 'chord'; H.ricky.frame = 1; }
+    if (t >= RUN_RING - 0.03 && t < RUN_RING + 0.25) { H.max.anim = 'chord'; H.max.frame = 1; }
     if (t >= HATS - 0.12 && t < HATS + 0.2) { H.charlie.anim = 'throw'; H.charlie.frame = null; H.charlie.t = t - HATS + 0.12 + 0.15; H.charlie.hat = true; }
     // 118.75 the giant pencil comes down on Jade's gesture
     if (t >= 118.75 && t < 118.95) { H.jade.anim = 'run'; H.jade.frame = 1; H.jade.y += 26 * Math.sin(Math.PI * smooth(118.75, 118.95, t)); H.jade.facing = 1; H.jade.rotY = Math.atan2(-(JADE_PENCIL.z - FORWARD.jade.z), JADE_PENCIL.x - FORWARD.jade.x); }
     if (t >= 118.95 && t < 119.6) { H.jade.anim = 'draw_rainbow'; H.jade.frame = null; H.jade.t = t - 118.95; H.jade.rotY = 0.6; }
     // the flood: victory (aerial; tiny)
-    if (t >= (k9 ? K9T.race0 : 119.6) && t < REVEAL) { H.ricky.anim = 'victory'; H.charlie.anim = 'jump'; H.charlie.frame = Math.floor(beat) % 2; }
-    // (k09) the hero shot: Ricky and Charlie play on the right (strums on the 8ths); Jade is the motion-system figure
-    if (k9 && t >= 118.6 && t < K9T.race0) { H.ricky.anim = 'chord'; H.ricky.frame = Math.floor(beat * 2) % 2; H.charlie.anim = 'chord'; H.charlie.frame = Math.floor(beat * 2 + 1) % 2; H.charlie.hat = true; }
+    if (t >= (k9 ? K9T.race0 : 119.6) && t < REVEAL) { H.max.anim = 'victory'; H.charlie.anim = 'jump'; H.charlie.frame = Math.floor(beat) % 2; }
+    // (k09) the hero shot: Max and Charlie play on the right (strums on the 8ths); Jade is the motion-system figure
+    if (k9 && t >= 118.6 && t < K9T.race0) { H.max.anim = 'chord'; H.max.frame = Math.floor(beat * 2) % 2; H.charlie.anim = 'chord'; H.charlie.frame = Math.floor(beat * 2 + 1) % 2; H.charlie.hat = true; }
     if (k9 && t >= 117.65 && t < K9T.race0) H.jade.visible = false;
-    // RECRUIT: Charlie waits by the button (he went there in the aerial), presses it on YES, walks back; Jade + Ricky react
+    // RECRUIT: Charlie waits by the button (he went there in the aerial), presses it on YES, walks back; Jade + Max react
     if (t >= REVEAL && t < 122.62) {
       const via = V(1372, DISC, 486); const C0 = BAND.charlie, C1 = CHARLIE_PRESS;
       let p = C1.clone(), anim = 'idle', facing = -1, fr = null, ct = t;
@@ -423,23 +423,23 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       H.charlie = { ...H.charlie, x: p.x, y: p.y, z: p.z, anim, frame: fr, t: ct, facing, hat: true, rotY: anim === 'pull' ? 0 : facing > 0 ? 0 : H.charlie.rotY };
       if (t < 122.0) H.charlie.facing = 1;   // he faces the button (+x) while he waits and presses
       const hopJ = T.pulse(t, [REVEAL + 0.05, YES + 0.05], 0.25); H.jade.y += 7 * hopJ;
-      if (t >= YES && t < YES + 0.3) { H.ricky.anim = 'chord'; H.ricky.frame = 1; }
-      if (RECRUIT_CHORD === 'new' && t < YES) { H.ricky.anim = 'chord'; H.ricky.frame = 0; }   // (v45_accents) the strum itself: recruitChord() in frame()
+      if (t >= YES && t < YES + 0.3) { H.max.anim = 'chord'; H.max.frame = 1; }
+      if (RECRUIT_CHORD === 'new' && t < YES) { H.max.anim = 'chord'; H.max.frame = 0; }   // (v45_accents) the strum itself: recruitChord() in frame()
     }
     // band shot: exactly the hand-over state (Act IV continues it)
-    if (t >= 122.62) { const hb = handoverBand(t); for (const n of ['jade', 'charlie', 'ricky']) H[n] = { ...hb[n], rotY: yaw }; }
+    if (t >= 122.62) { const hb = handoverBand(t); for (const n of ['jade', 'charlie', 'max']) H[n] = { ...hb[n], rotY: yaw }; }
     // (v4b stage_3d) the band on the stage front, facing the seats (-x); they drop in on the swirl's landing (107.2-107.48)
     if (r5 && bandOn(t)) {
       const u = clamp01((t - 107.2) / 0.28); const drop = 70 * Math.pow(1 - u, 2); const e8 = Math.floor(beat * 2);
-      for (const n of ['jade', 'charlie', 'ricky']) { const p = STAGEB[n]; H[n] = { ...H[n], x: p.x, y: floorY(p.x, p.z) + drop, z: p.z, facing: -1, rotY: n === 'charlie' ? 0.26 : n === 'ricky' ? -0.26 : 0, frame: null }; }
+      for (const n of ['jade', 'charlie', 'max']) { const p = STAGEB[n]; H[n] = { ...H[n], x: p.x, y: floorY(p.x, p.z) + drop, z: p.z, facing: -1, rotY: n === 'charlie' ? 0.26 : n === 'max' ? -0.26 : 0, frame: null }; }
       H.jade.anim = 'sing'; H.jade.pencil = true; H.jade.t = t;
       H.charlie.anim = 'chord'; H.charlie.frame = e8 % 2; H.charlie.hat = true;
-      H.ricky.anim = 'chord'; H.ricky.frame = (e8 + 1) % 2;
-      if (u < 1) { H.jade.anim = 'run'; H.jade.frame = 1; H.charlie.anim = 'jump'; H.charlie.frame = 1; H.ricky.anim = 'jump'; H.ricky.frame = 1; }
+      H.max.anim = 'chord'; H.max.frame = (e8 + 1) % 2;
+      if (u < 1) { H.jade.anim = 'run'; H.jade.frame = 1; H.charlie.anim = 'jump'; H.charlie.frame = 1; H.max.anim = 'jump'; H.max.frame = 1; }
       return H;
     }
     // feet on the floor they stand on (disc / mesa)
-    for (const n of ['jade', 'charlie', 'ricky']) { const fy = floorY(H[n].x, H[n].z); const base0 = home(n).y; if (Math.abs(H[n].y - base0) < 3.5 && t >= 107.5) H[n].y += fy - base0; }
+    for (const n of ['jade', 'charlie', 'max']) { const fy = floorY(H[n].x, H[n].z); const base0 = home(n).y; if (Math.abs(H[n].y - base0) < 3.5 && t >= 107.5) H[n].y += fy - base0; }
     return H;
   }
 
@@ -517,7 +517,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
         Object.assign(s, { x: p.x, y: top, z: p.z, facing: 1, rotY: 0, roll: -d / 12 }); }
     }
     // ---- LADYBUG + CATERPILLAR (T5): they advance out of the row (error spots, overflow); upright drafts sketched in
-    //      stroke order; Ricky's ring; caps land on top; redrawn -> BUTTON, BRIDGE (they stay there until the flood)
+    //      stroke order; Max's ring; caps land on top; redrawn -> BUTTON, BRIDGE (they stay there until the flood)
     for (const b of ['ladybug', 'caterpillar']) { const s = S[b];
       if (t >= T5 - 0.05) { const p = hop(BUGB[b], BOSS[b], T5 - 0.05, T5 + 0.25, 14); s.x = p.x; s.y = p.y; s.z = p.z; s.rotY = -1.0; } }
     { const s = S.ladybug; if (t >= T5 && t < 117.6) { s.pose = 'bug'; }
@@ -591,7 +591,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
   // spotlight lamp positions (above-front of each hero, toward the battle camera)
   function spotLamp(i, p) { return V(p.x - 18 - 8 * i, p.y + 128, p.z + 70); }
   function spots(t, H, dark) {
-    const order = ['jade', 'charlie', 'ricky'];
+    const order = ['jade', 'charlie', 'max'];
     order.forEach((n, i) => {
       const s = P.spots[i]; let k = T.on(t, STOPS[i]) ? 1 + 0.8 * T.pulse(t, [STOPS[i]], 0.12) : 0;
       if (t >= TAUNT) k *= 0.8;
@@ -618,7 +618,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
     stageLP.clearSpheres(); stageLP.all(0); seatLP.clearSpheres(); for (const m of archMats) lpOf(m).clearSpheres();
     topB.clearSpheres();     // (paintlog's two far mesa-B spheres are outside every battle frame; their slots are needed here)
     topB.edge(16);
-    ['jade', 'charlie', 'ricky'].forEach((n, i) => { const s = t - STOPS[i]; if (s >= 0) topB.addSphere(PARTY[n].x, top, PARTY[n].z, 18 * ease(s / 0.3)); });
+    ['jade', 'charlie', 'max'].forEach((n, i) => { const s = t - STOPS[i]; if (s >= 0) topB.addSphere(PARTY[n].x, top, PARTY[n].z, 18 * ease(s / 0.3)); });
     // MISS books: the syntax that missed takes colour where it lands (every book set every frame: W.reset skips material arrays)
     bookMats.forEach((ms, i) => { const s = t - FALL[i]; const v = t >= REVEAL ? 1 : i >= 3 && s >= 0 ? ease(s / 0.45) : 0; for (const m of ms) lpOf(m).all(v); });
     // the lamp's warm pool where the cap landed; the flowers spilling onto the floor on 开
@@ -636,7 +636,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
   function placeCap(cap, p, yaw = 0, tilt = 0) { cap.visible = true; cap.position.copy(p); cap.rotation.set(tilt, yaw, 0); }
   function fxAt(t, H, S, beat, camera) {
     FX.reset();
-    const order = ['jade', 'charlie', 'ricky'];
+    const order = ['jade', 'charlie', 'max'];
     // "!" x3 on landing
     order.forEach((n, i) => { const t0 = 107.46 + 0.05 * i; const s = t - t0; if (s < 0 || s > 0.5) return;
       const b = FX.bangs[i]; b.visible = true; const hp = headTop(W.heroes[n], V()); const pop = s < 0.06 ? 1.5 - 0.5 * (s / 0.06) : 1;
@@ -648,8 +648,8 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       const on = (Math.floor(t * 30) * 13) % 7 !== 0; const k = flick * fade * (on ? 1 : 0.2);
       if (k > 0.02) { FX.checker.visible = true; FX.checker.position.set(1358, top + 0.25, 496); FX.checker.material.opacity = k; FX.checker.scale.set(1.45, 0.55 + 0.02 * (e8 % 2), 1); }
     }
-    // T2: metronome rings from Ricky's guitar on eh eh eh
-    EH.forEach((e, i) => { const s = t - e; if (s < 0 || s > 0.45) return; const r = FX.rings[i]; r.visible = true; const rp = W.heroes.ricky.position;
+    // T2: metronome rings from Max's guitar on eh eh eh
+    EH.forEach((e, i) => { const s = t - e; if (s < 0 || s > 0.45) return; const r = FX.rings[i]; r.visible = true; const rp = W.heroes.max.position;
       r.position.set(rp.x - 6, rp.y + 24, rp.z); r.rotation.set(0, Math.PI / 2, 0); const R = 8 + 90 * s; r.scale.setScalar(R); r.material.opacity = 1 - s / 0.45; });
     // T2: Charlie's cap arcs onto the firefly and lands ON TOP of it (113.2); the lamp's own cap shade takes over in the morph
     if (t >= 112.95 && t < CONV.firefly - (r5 ? 0 : 0.05)) {
@@ -657,7 +657,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       const b = cast.anchor('firefly', V()).add(V(0, -3, 0)); const p = a.clone().lerp(b, ease(u)); p.y += 30 * Math.sin(Math.PI * u);
       placeCap(FX.caps[0], p, u < 1 ? t * 14 : -0.6, u < 1 ? 0.5 : 0);
     }
-    // T3: the updraft (Ricky's sustain) around the moth
+    // T3: the updraft (Max's sustain) around the moth
     if (t >= 114.5 && t < 115.6) { const mp = cast.C.moth.g.position; FX.setUpdraft(V(mp.x, mp.y, mp.z), smooth(114.5, 114.8, t) * (1 - smooth(115.25, 115.6, t)) * (r5 ? 0.5 * (1 - smooth(114.9, 114.97, t)) : 1), t - 114.5); }   // (r5) the additive streaks blaze in the close card: off from the conversion
     // T4: glitch rings ground into the stage by the loop; the loop pulled straight
     if (t >= T4 && t < BOOM[1] + 0.25) {
@@ -682,8 +682,8 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
     if (t >= GUARD) FX.setWaveBits(V(CFRONT.x - 10, top, 522), t - GUARD);
     if (t >= GUARD - 0.05 && t < GUARD + 0.45) { const s = t - GUARD + 0.05; FX.shield.visible = true; const cp = W.heroes.charlie.position;
       FX.shield.position.set(cp.x - 10, cp.y + 22, cp.z); FX.shield.rotation.set(0, -Math.PI / 2, 0); FX.shield.scale.setScalar(26 * (0.8 + 0.4 * ease(s / 0.1))); FX.shield.material.opacity = 0.45 * (1 - s / 0.5); }
-    // T5: Ricky's run ring passes through the two drafts
-    { const s = t - RUN_RING; if (s >= 0 && s < 0.4) { const r = FX.rings[3]; r.visible = true; const rp = W.heroes.ricky.position;
+    // T5: Max's run ring passes through the two drafts
+    { const s = t - RUN_RING; if (s >= 0 && s < 0.4) { const r = FX.rings[3]; r.visible = true; const rp = W.heroes.max.position;
       r.position.set(rp.x - 6, rp.y + 22, rp.z); r.rotation.set(Math.PI / 2, 0, 0); r.scale.setScalar(10 + 420 * s); r.material.opacity = 1 - s / 0.4; } }
     // T5: Charlie's caps drop ON TOP of the two drafts (118.42), and pop off as the redraw flies
     [['ladybug', 1], ['caterpillar', 2]].forEach(([b, i]) => {
@@ -726,11 +726,11 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
     [TAUNT, (t) => { const k = smooth(TAUNT, T1, t); return { pos: V(1348 + 6 * k, 58, 646 - 8 * k), tgt: V(1350, 22, 494), fov: 36, focus: V(1352, 20, 494) }; }],
     // T1 command phase: over Jade's shoulder (front-right 3/4), the row and the falling books beyond
     [T1, (t) => { const k = smooth(T1, T2, t); return { pos: V(1550 - 8 * k, 86, 666 - 8 * k), tgt: V(1414, 32, 490), fov: 46, focus: V(1468, 30, 496) }; }],
-    // T2: Ricky + Charlie with the firefly in Jade's pool
+    // T2: Max + Charlie with the firefly in Jade's pool
     [T2, (t) => { const k = smooth(T2, T3, t); return { pos: V(1478 - 4 * k, 72, 704 - 8 * k), tgt: V(1478, 36, 504), fov: 42, focus: V(1456, 24, 510) }; }],
     // T3 enemy half: master (the moth dives into Charlie's spotlight)
     [T3, (t) => { const k = smooth(T3, 114.5, t); return { pos: V(1418, 104, 750 - 6 * k), tgt: V(1424, 36, 494), fov: 42, focus: V(1440, 30, 494) }; }],
-    // T3 party half: Jade + Ricky + the moth, the updraft
+    // T3 party half: Jade + Max + the moth, the updraft
     [114.5, (t) => { const up = smooth(114.5, 115.3, t); return { pos: V(1480, 56 + 6 * up, 688), tgt: V(1470, 46 + 16 * up, 508), fov: 44, focus: V(1450, 40, 514) }; }],
     // T4: high 3/4 on the loop behind the gap, Jade + Charlie in front of it
     [T4, (t) => { const k = smooth(T4, T5, t); return { pos: V(1470 - 6 * k, 148, 716 - 6 * k), tgt: V(1462, 20, 522), fov: 44, focus: V(1432, 14, 538) }; }],
@@ -874,7 +874,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       for (const [n, s] of Object.entries(H)) putHero(W, W.heroes[n], s);
       if (r5 && bandOn(tw)) bandJade(tw);
       if (r5 && RAP_V48 === 'face' && tw >= T1_CUT && tw < T5 && H.jade.anim === 'sing') rapJade(tw);   // (v48_act3) the rap groove + lip sync   // (v4b) she sings into the pencil; on her stop the free arm flings out; lip sync on line 27
-      if (RC) recruitChord(t, camera, H, fxs);   // (v45_accents) Ricky's chord pops the RECRUIT window
+      if (RC) recruitChord(t, camera, H, fxs);   // (v45_accents) Max's chord pops the RECRUIT window
       // ---- bugs / features
       const S = bugsAt(tw, T.beatAt(tw));
       // (v4b) the band shot is the band's alone: the waiting row sits just outside its frame edge (hidden there, seen in the wide)
@@ -903,7 +903,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
         ...(k9 ? [{ t0: CUE.flood, x: PENCIL.x, y: DISC, z: PENCIL.z, n: 60, speed: 95, up: 26, g: 160, dur: 0.9, seed: 78, size: 1.6, colors: ['#efe7d6', '#e6dcc8', '#fff4e6', '#d8c9b0'] }] : [{ t0: CUE.flood, x: PENCIL.x, y: top, z: PENCIL.z, n: 40, speed: 120, up: 40, g: 100, dur: 1.2, seed: 77, size: 1.4, colors: ['#ff4d6d', '#ffb02e', '#ffe14d', '#4fd06a', '#2bb4e8', '#a35cff'] }])]);
       P.sparks.visible = true;
       P.sparks.run(t, [...CONVERT.map(([te, b], i) => { const g = cast.C[b].g.position; return { t0: te, x: g.x, y: g.y + 14, z: g.z, n: 22, speed: 70, up: 40, g: 80, dur: r5 && b === 'moth' ? 0.2 : 0.7, seed: 400 + i, colors: ['#ff4d6d', '#ffe14d', '#4fd06a', '#2bb4e8', '#a35cff', '#ffffff'] }; }),   // (r5) no sparks over the held GLIDER card
-        ...STOPS.map((te, i) => { const n = ['jade', 'charlie', 'ricky'][i]; const b = PARTY[n]; return { t0: te, x: b.x, y: b.y + 2, z: b.z, n: 14, speed: 40, up: 30, g: 60, dur: 0.6, seed: 200 + i, colors: [P.spots[i].col, '#ffffff'] }; }),
+        ...STOPS.map((te, i) => { const n = ['jade', 'charlie', 'max'][i]; const b = PARTY[n]; return { t0: te, x: b.x, y: b.y + 2, z: b.z, n: 14, speed: 40, up: 30, g: 60, dur: 0.6, seed: 200 + i, colors: [P.spots[i].col, '#ffffff'] }; }),
         ...(r5 ? BUG_NAMES.map((b, i) => { const h = handoverFeature(b, JOINT[b]); return { t0: JOINT[b], x: h.x, y: h.y + 10, z: h.z, n: 26, speed: 60, up: 46, g: 90, dur: 0.6, seed: 640 + i, colors: ['#ff4d6d', '#ffe14d', '#4fd06a', '#2bb4e8', '#a35cff', '#ffffff'] }; }) : []),   // (v4b) the joins
         { t0: 113.76, x: spotLamp(1, PARTY.charlie).x, y: spotLamp(1, PARTY.charlie).y - 10, z: spotLamp(1, PARTY.charlie).z, n: 20, speed: 50, up: 10, g: 120, dur: 0.8, seed: 260, colors: ['#ff4fb8', '#ffffff', '#ffe14d'] },
         ...[CAO, GAO].map((te, i) => { const b = BOSS[i ? 'caterpillar' : 'ladybug']; return { t0: te, x: b.x, y: b.y + 14, z: b.z, n: 10, speed: 30, up: 20, g: 60, dur: 0.5, seed: 280 + i, colors: ['#4a4a50', '#9a9aa2'] }; })]);
@@ -920,7 +920,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       // ---- battle UI anchors (real projected positions)
       for (const k in anchors) delete anchors[k];
       for (const b of BUG_NAMES) if (cast.C[b].g.visible) anchors[b] = cast.anchor(b, AV[b]);
-      for (const n of ['jade', 'charlie', 'ricky']) anchors[n] = headTop(W.heroes[n], AV[n]);
+      for (const n of ['jade', 'charlie', 'max']) anchors[n] = headTop(W.heroes[n], AV[n]);
       if (t >= 117.15 && t < 117.8) anchors.charlie.y += 18;   // GUARD sits above Jade's MISS (no overlap)
       // (r5) the window collapses to the lyric strip during gestures and conversions (full windows only while a command is chosen
       //      or the message line matters); the conversion cards keep their BUG -> FEATURE tag; (k09) the hero shot is slim too

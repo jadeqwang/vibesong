@@ -1,9 +1,9 @@
-"""Charlie / Ricky listening first frames: nano-banana-pro edits of chest-up crops of the v9 paper lineup."""
+"""Charlie / Max listening first frames: nano-banana-pro edits of chest-up crops of the v9 paper lineup."""
 import sys
 sys.path.insert(0, "/home/jade/Documents/vibesong/tools/gen"); import cf
 O = "media/cutscenes/_work/ff/"
 WHO = {"charlie": "the young man with curly dark hair, a beige flat newsboy cap, a charcoal tee and an acoustic guitar on a brown strap",
-       "ricky": "the young man with short black hair, a blue and white vertical-striped shirt with rolled sleeves and a natural-wood electric guitar on a navy strap"}
+       "max": "the young man with short black hair, a blue and white vertical-striped shirt with rolled sleeves and a natural-wood electric guitar on a navy strap"}
 n = sys.argv[1]
 P = (f"Edit the FIRST image, a coloured-pencil drawing of {WHO[n]}. Keep him EXACTLY as drawn: the same face, eyes, hair, "
      "clothes, guitar and strap, the same position and size in the frame, the same pencil lines; do not redraw, move, shrink, "

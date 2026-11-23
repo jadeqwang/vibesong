@@ -15,7 +15,7 @@ the voxel density?). Targets: keyframes k08b and k09 (`keyframes/concepts/`). Ca
 1. **The motion is what makes it read as cheap.** The rig has one run cycle and hand-set poses. Positions are straight lerps, so
    the run cycle doesn't follow the distance covered (feet skate) and anims snap from one to the next with no blend. Turns pivot in
    place, nobody accelerates or decelerates, jumps have no crouch or landing, and between actions people stand frozen in a row. At
-   86.8 Ricky lunges at nothing; through 101–107 the trio stand stiff while the beam does the work.
+   86.8 Max lunges at nothing; through 101–107 the trio stand stiff while the beam does the work.
 2. **The Talos room doesn't say what the goal is.** We never see the locked thing before it's solved. The numbered diamonds,
    floating rings and beams appear without a rule, the slabs fall, and the payoff (a gate opening) never happens on screen.
    Cuts jump across the line, so the geography (where's the gap, where are we going) is lost. Talos works because you see the
@@ -44,7 +44,7 @@ The approach modern games use, adapted to our deterministic renderer (every fram
   ground height (stairs, slabs, the stone `e`). Facing follows velocity with damping, with a lean into turns. Starts, stops and
   turns use transition clips.
 - **Blending and layers.** Every anim change crossfades over 0.15–0.3 s. Upper-body actions layer over lower-body locomotion
-  (Ricky strums while he walks, Jade draws while stepping).
+  (Max strums while he walks, Jade draws while stepping).
 - **Jumps with weight:** anticipation crouch, take-off, a ballistic arc with one consistent gravity, landing squash, recovery.
   Landings stay on the beat (choreo already solves for that).
 - **Secondary motion:** deterministic springs (each frame re-simulates a fixed 1 s look-back at a fixed dt, so frames still
@@ -61,20 +61,20 @@ The approach modern games use, adapted to our deterministic renderer (every fram
 ## 2. The Talos room (86.4–107.13), rebuilt as one readable puzzle
 
 Talos grammar: show the lock, show the tools, make the connection, open the lock. Our version keeps every beat of the approved
-design (Jade's slabs, Charlie's order, Ricky's beam, the co-op crossing) but makes the rule visible first. One screen direction
+design (Jade's slabs, Charlie's order, Max's beam, the co-op crossing) but makes the rule visible first. One screen direction
 for the whole journey (left → right toward the far mesa) and no line jumps.
 
 | Time | Beat | What's on screen |
 |---|---|---|
 | 86.385–86.63 | **Puzzle reveal** | A crane-up over the trio's shoulders reveals the gap, the far mesa, and a **force-field gate** there with a dark **receiver** on its post. A small Talos-style room title fades in bottom-left: `A·2  FIXTURES & FUNCTIONS`. We now know the goal. |
 | 86.63–87.81 | **FIXTURES!** | Jade's three slashes each slam up a graphite slab in the gap (anticipation, slash, slab rising with dust and camera punch). Freeze on the stop: three slabs, a draft at random angles, each with a dark **connector** crystal on top (Talos connectors). |
-| 88.48–89.88 | **Charlie plans** | Charlie throws the boomerang hat. It flies one smooth readable arc, touches each crystal in order, and leaves a dotted path 1→2→3 across the gap (SHIP = the plan). Ricky plugs in and aims. |
-| 89.95–91.085 | **FUNCTIONS!** | Ricky's chord fires the beam into crystal 1. It relays crystal to crystal **in Charlie's order** and hits the receiver. The receiver lights, and the gate's lamps light one by one. Freeze on the stop: the k08b glamour frame with the beam lit. |
+| 88.48–89.88 | **Charlie plans** | Charlie throws the boomerang hat. It flies one smooth readable arc, touches each crystal in order, and leaves a dotted path 1→2→3 across the gap (SHIP = the plan). Max plugs in and aims. |
+| 89.95–91.085 | **FUNCTIONS!** | Max's chord fires the beam into crystal 1. It relays crystal to crystal **in Charlie's order** and hits the receiver. The receiver lights, and the gate's lamps light one by one. Freeze on the stop: the k08b glamour frame with the beam lit. |
 | 91.11–92.56 | **The re-hit** | The powered slabs swing down along the dotted path into a bridge. Jade colors each one as she runs across it (color = function, it stays). The force field drops as they reach it. |
 | 92.56–94.20 | **hey hey hey** | The three co-op gestures at the open gate. |
-| 94.22–100.10 | **Room 2: the climb** | A raised terrace. A Talos staple: a pressure plate holds a lift. Each hero's half-1 room-1 solo, in 3D, with mocap: Jade's flip vault, Ricky's heavy hop, Charlie's hat bounce. The bug plants stay (ladybug on the cap, firefly glitch on the cypress, beetle circles). |
-| 100.12–100.98 | **because** | The stone-letter gate. Ricky tests the `e` with one foot (it holds), and the eraser bite shows on a letter. |
-| 101.00–107.13 | **The co-op crossing (k08b)** | Charlie stands on the plate to drop the field. A 1.5 s **first-person shot** (the Talos homage): Jade's hands carry the tripod connector, a crosshair dot, and she plants it. Ricky's beam goes through the tripod to the receiver, and the pencil-stroke bridge draws itself across. **The classic Talos solution:** Charlie pulls a hat out of his hat and leaves it on the plate so he can walk off it. All three cross. The moth bonks the beam twice. |
+| 94.22–100.10 | **Room 2: the climb** | A raised terrace. A Talos staple: a pressure plate holds a lift. Each hero's half-1 room-1 solo, in 3D, with mocap: Jade's flip vault, Max's heavy hop, Charlie's hat bounce. The bug plants stay (ladybug on the cap, firefly glitch on the cypress, beetle circles). |
+| 100.12–100.98 | **because** | The stone-letter gate. Max tests the `e` with one foot (it holds), and the eraser bite shows on a letter. |
+| 101.00–107.13 | **The co-op crossing (k08b)** | Charlie stands on the plate to drop the field. A 1.5 s **first-person shot** (the Talos homage): Jade's hands carry the tripod connector, a crosshair dot, and she plants it. Max's beam goes through the tripod to the receiver, and the pencil-stroke bridge draws itself across. **The classic Talos solution:** Charlie pulls a hat out of his hat and leaves it on the plate so he can walk off it. All three cross. The moth bonks the beam twice. |
 
 The camera plays like a third-person game recording: a follow cam with lag and gentle overshoot, swinging behind whoever acts.
 Fewer cuts, each one motivated.

@@ -1,6 +1,6 @@
-"""v45_lvl: hand-pixeled jam frames for the 出发 launch shot (act2 chorus 72.1-77.76, "Ricky's guitar levels up reality").
+"""v45_lvl: hand-pixeled jam frames for the 出发 launch shot (act2 chorus 72.1-77.76, "Max's guitar levels up reality").
 
-  ricky_strum.png  (36x44 x 5, anchor [18,43], from ricky_idle f0, same palette/grid)
+  max_strum.png  (36x44 x 5, anchor [18,43], from max_idle f0, same palette/grid)
       0 = UP     picking hand raised above the strings (pre-stroke)
       1 = HIT    downstroke: hand swept past the strings, body dips 1 px (knees)
       2 = RING   follow-through: hand low and out, body back up
@@ -21,7 +21,7 @@ SP = ROOT / 'assets' / 'sprites'
 hx = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
 CLEAR = (0, 0, 0, 0)
 
-# Ricky palette (ricky_idle)
+# Max palette (max_idle)
 O, SK, SKS, WH, DB, BR, GW = map(hx, ['#0c0703', '#df9d6b', '#b88260', '#ececec', '#492c1c', '#844b1d', '#c6bab2'])
 SB1, SB2, SB3, NAV = map(hx, ['#80a0de', '#5a82c7', '#95b3e9', '#06183b'])
 
@@ -80,8 +80,8 @@ def body_patch(fr):
     ], 8, 22, pal)
 
 
-def ricky():
-    idle = Image.open(SP / 'ricky_idle.png').convert('RGBA')
+def max_hero():
+    idle = Image.open(SP / 'max_idle.png').convert('RGBA')
     f0 = frame(idle, 0)
     out = []
     # 0 UP: forearm angled up, hand above the strings in front of the shirt hem
@@ -165,11 +165,11 @@ def ncolors(img):
 
 
 def main():
-    r, c = strip(ricky()), strip(charlie())
-    r.save(SP / 'ricky_strum.png'); c.save(SP / 'charlie_jam.png')
+    r, c = strip(max_hero()), strip(charlie())
+    r.save(SP / 'max_strum.png'); c.save(SP / 'charlie_jam.png')
     js = SP / 'sprites.json'; s = js.read_text(); d = json.loads(s)
-    d['sprites']['ricky_strum'] = {'file': 'ricky_strum.png', 'frame_w': 36, 'frame_h': 44, 'frames': 5, 'anchor': [18, 43], 'fps': 8, 'loop': False,
-        'colors': ncolors(r), 'source': 'assets/sprites/ricky_idle.png f0 hand-pixeled (tools/sprites/v45_lvl_jam.py)',
+    d['sprites']['max_strum'] = {'file': 'max_strum.png', 'frame_w': 36, 'frame_h': 44, 'frames': 5, 'anchor': [18, 43], 'fps': 8, 'loop': False,
+        'colors': ncolors(r), 'source': 'assets/sprites/max_idle.png f0 hand-pixeled (tools/sprites/v45_lvl_jam.py)',
         'note': 'v45_lvl strum: 0 up, 1 hit (1 px dip), 2 ring (follow-through), 3 windmill (arm up), 4 slam (2 px dip)'}
     d['sprites']['charlie_jam'] = {'file': 'charlie_jam.png', 'frame_w': 36, 'frame_h': 44, 'frames': 3, 'anchor': [18, 43], 'fps': 4, 'loop': False,
         'colors': ncolors(c), 'source': 'assets/sprites/charlie_idle.png f0 (tools/sprites/v45_lvl_jam.py)',
@@ -181,7 +181,7 @@ def main():
         canvas.alpha_composite(r.resize((r.width * S, r.height * S), Image.NEAREST), (0, 0))
         canvas.alpha_composite(c.resize((c.width * S, c.height * S), Image.NEAREST), (0, r.height * S + 8))
         canvas.save(out)
-    print('ricky_strum', r.size, ncolors(r), 'charlie_jam', c.size, ncolors(c))
+    print('max_strum', r.size, ncolors(r), 'charlie_jam', c.size, ncolors(c))
 
 
 if __name__ == '__main__':

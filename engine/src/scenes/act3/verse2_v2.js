@@ -1,17 +1,17 @@
 // ACT III · 94.204-107.15 · VERSE 2 on mesa A (pre-battle pass).
 //   94.22  "Everything I love about life just blossoms" = ROOM 1 REMIXED IN 3D: each hero repeats their room-1 solo on a
 //          plaster block, in depth. Jade: the martial-arts flip vault (94.42 -> lands on "I" 94.889). Charlie: throws his cap
-//          down, bounces off it over his block ("love about", 94.97 -> 95.6) and catches it back. Ricky: the short heavy hop
+//          down, bounces off it over his block ("love about", 94.97 -> 95.6) and catches it back. Max: the short heavy hop
 //          ONTO his block, stomp on "life" (95.831), lumbers across, drops off on "just" (96.613). Each touch colours its
 //          block; the meadow takes colour in Jade's wake (paintlog jadeV2X).
 //          BUG PLANTS (~3 s total, creatures module, small): a tiny ladybug rides Charlie's cap (and the cap-trampoline);
 //          a beetle rolls past in a tight circle (95.84-97.07); 97.07-97.88 cut to the cypress Jade coloured at 82.93: a
 //          firefly crawls over it and the colour flickers to the missing-texture checkerboard for 3 frames (97.45).
-//   100.12 "because": the stone letters are a gate: b | e | cause, the e toppled flat in the gap as the doorstep. Ricky (who
+//   100.12 "because": the stone letters are a gate: b | e | cause, the e toppled flat in the gap as the doorstep. Max (who
 //          fell through the graphite because in Act I) tests the e with one foot before stepping on; Charlie has the
 //          hat-trampoline ready beside it, just in case. The b has a fresh ERASER BITE out of its corner (crumbs below).
 //   101.0  "my imagination is linked to my everyday life": THE CO-OP CROSSING (keep): plate (Charlie), tripod (Jade), beam
-//          (Ricky), hat out of the hat. Added: the moth flutters in Ricky's beam and bonks off it twice (104.396, 104.803).
+//          (Max), hat out of the hat. Added: the moth flutters in Max's beam and bonks off it twice (104.396, 104.803).
 import * as THREE from 'three';
 import * as T from '../../show/timing.js';
 import { getWorld, MESA_A, MESA_B, CHASM } from './world/build.js';
@@ -23,11 +23,11 @@ import { slabsAt } from './drop_v2.js';
 const PZ = 348;
 const WORD = (i) => T.word(26, i).start;                     // my 0 · imagination 1 · is 2 · linked 3 · to 4 · my 5 · everyday 6 · life 7
 const PLATE = V(925, MESA_A.top, 320), GATE = V(982, MESA_A.top, 292), EDGE = V(990, MESA_A.top, 410);
-const RICKY_SPOT = V(962, MESA_A.top, 300), RECV = V(1125, MESA_B.top, 455);
+const MAX_SPOT = V(962, MESA_A.top, 300), RECV = V(1125, MESA_B.top, 455);
 const HAT_DROP = 105.618, CROSS = [105.66, 106.43];          // bar 64.1 drop, land on the snare (bar 64.3)
 // room 1 remix
-const LANE = { jade: PZ, charlie: PZ + 20, ricky: PZ - 20 };
-const BLK = { jade: 630, charlie: 668, ricky: 712 };          // block centres (x) on each lane
+const LANE = { jade: PZ, charlie: PZ + 20, max: PZ - 20 };
+const BLK = { jade: 630, charlie: 668, max: 712 };          // block centres (x) on each lane
 const CH = { throw: 94.97, hatDown: 95.06, on: 95.16, boing: 95.255, land: 95.6, caught: 95.8 };
 const RK = { take: 95.6, stomp: 95.831, walk: 96.42, off: 96.613, land: 96.75 };
 const GATE_X = 850, GZ = 348;                                 // because: the doorstep e lies in the gap at x 784
@@ -39,7 +39,7 @@ const lerp = (a, b, u) => a + (b - a) * u;
 export async function setup(ctx) {
   const W = await getWorld(ctx); const P = W.props; const aspect = ctx.width / ctx.height;
   const PB = await ensurePB(W); const hs = PB.hs;
-  const H = { jade: heroH(W, 'jade'), charlie: heroH(W, 'charlie'), ricky: heroH(W, 'ricky') };
+  const H = { jade: heroH(W, 'jade'), charlie: heroH(W, 'charlie'), max: heroH(W, 'max') };
   const bloomAt = (it) => CUE.v2 + 0.05 + Math.max(0, it.x - 588) / 62 + Math.abs(it.z - PZ) / 170;
   const top = MESA_A.top;
   const blockTop = (n) => top + PB.blocks[n].userData.h;
@@ -50,7 +50,7 @@ export async function setup(ctx) {
   const EH = PB.letterE.userData.h, EW = PB.letterE.userData.w, ED = PB.letterE.userData.depth;   // the toppled e: length along x, width along z, thickness
   const GAP = EW / 2 + 8 * hs;                                   // half the gap between b and cause (the e lies in it)
   const LE_TOP = () => ED;
-  const RX_TEST = GATE_X - EH / 2 - 14 * hs;   // Ricky's toes at the doorstep e's near edge
+  const RX_TEST = GATE_X - EH / 2 - 14 * hs;   // Max's toes at the doorstep e's near edge
   // ---------------------------------------------------------------- the party in the remix (pure in t)
   function remix(t) {
     const party = {};
@@ -74,26 +74,26 @@ export async function setup(ctx) {
     }
     // because: the cap goes down as a trampoline beside the doorstep e, Charlie crouched ready
     if (t >= BC.ready) {
-      // steps over to the b side of the gap and puts the cap down as a trampoline at the e's near corner, crouched, facing Ricky
+      // steps over to the b side of the gap and puts the cap down as a trampoline at the e's near corner, crouched, facing Max
       const u = clamp01((t - BC.ready) / 0.6), w = clamp01((t - BC.ready - 0.6) / 0.25);
       const p = V(lerp(768, GATE_X - EH / 2 - 6 * hs, smooth(0, 1, u)), 0, lerp(LANE.charlie, GZ - EW / 2 - 36 * hs, smooth(0, 1, u)));
       c = { x: p.x, y: top, z: p.z, anim: u < 1 ? 'run' : 'shield', t: t - BC.ready, frame: u < 1 ? runFrame(t, 6, 2) : 0, hat: u < 1 ? undefined : false, rotY: u < 1 ? 2.2 : 2.2 + (-2.4 - 2.2 + 2 * Math.PI) * w };
       c.capInHand = u >= 1;   // the shield pose holds the cap out in front: the trampoline, ready
     }
     party.charlie = c;
-    // RICKY
+    // MAX
     const rx0 = lerp(530, 668, clamp01((t - CUE.v2) / (RK.take - CUE.v2)));
-    let r = { x: rx0, y: top, z: LANE.ricky, anim: 'run', frame: runFrame(t + 0.2, 6, 1.2), rotY: 0 };
-    const bt = blockTop('ricky'), bw = PB.blocks.ricky.userData.w;
-    if (t >= RK.take && t < RK.stomp) { const u = (t - RK.take) / (RK.stomp - RK.take); r = { ...r, x: lerp(668, BLK.ricky - bw / 2 + 6, u), y: lerp(top, bt, u) + (4 * hs + 0.25 * (bt - top)) * Math.sin(Math.PI * u), anim: 'jump', frame: u < 0.6 ? 0 : 1 }; }
-    else if (t >= RK.stomp && t < RK.walk) { const u = (t - RK.stomp) / (RK.walk - RK.stomp); r = { ...r, x: lerp(BLK.ricky - bw / 2 + 6, BLK.ricky + bw / 2 - 6, u), y: bt, anim: u < 0.25 ? 'idle' : 'run', frame: runFrame(t, 6, 2) }; }
-    else if (t >= RK.walk && t < RK.land) { const u = (t - RK.walk) / (RK.land - RK.walk); r = { ...r, x: lerp(BLK.ricky + bw / 2 - 6, 744, u), y: lerp(bt, top, u * u) + 3 * hs * Math.sin(Math.PI * u), anim: 'jump', frame: 1 }; }
+    let r = { x: rx0, y: top, z: LANE.max, anim: 'run', frame: runFrame(t + 0.2, 6, 1.2), rotY: 0 };
+    const bt = blockTop('max'), bw = PB.blocks.max.userData.w;
+    if (t >= RK.take && t < RK.stomp) { const u = (t - RK.take) / (RK.stomp - RK.take); r = { ...r, x: lerp(668, BLK.max - bw / 2 + 6, u), y: lerp(top, bt, u) + (4 * hs + 0.25 * (bt - top)) * Math.sin(Math.PI * u), anim: 'jump', frame: u < 0.6 ? 0 : 1 }; }
+    else if (t >= RK.stomp && t < RK.walk) { const u = (t - RK.stomp) / (RK.walk - RK.stomp); r = { ...r, x: lerp(BLK.max - bw / 2 + 6, BLK.max + bw / 2 - 6, u), y: bt, anim: u < 0.25 ? 'idle' : 'run', frame: runFrame(t, 6, 2) }; }
+    else if (t >= RK.walk && t < RK.land) { const u = (t - RK.walk) / (RK.land - RK.walk); r = { ...r, x: lerp(BLK.max + bw / 2 - 6, 744, u), y: lerp(bt, top, u * u) + 3 * hs * Math.sin(Math.PI * u), anim: 'jump', frame: 1 }; }
     else if (t >= RK.land) {
       const k = clamp01((t - RK.land) / (BC.test[0] - 0.1 - RK.land));
-      r = { ...r, x: lerp(744, RX_TEST, smooth(0, 1, k)), z: lerp(LANE.ricky, GZ, smooth(0.2, 1, k)), anim: k < 1 ? 'run' : 'idle', frame: runFrame(t, 6, 1.2), t };
+      r = { ...r, x: lerp(744, RX_TEST, smooth(0, 1, k)), z: lerp(LANE.max, GZ, smooth(0.2, 1, k)), anim: k < 1 ? 'run' : 'idle', frame: runFrame(t, 6, 1.2), t };
       if (t >= BC.step) { const u = clamp01((t - BC.step) / (101.0 - BC.step)); r = { ...r, x: lerp(RX_TEST, GATE_X + 18, u), y: top + ED * Math.min(1, u * 3), anim: 'run', frame: runFrame(t, 6, 2) }; }
     }
-    party.ricky = r;
+    party.max = r;
     return { party, cap };
   }
 
@@ -131,12 +131,12 @@ export async function setup(ctx) {
         else if (t < WORD(3)) jp = jB.clone().lerp(jC, smooth(WORD(2), WORD(3), t));
         else jp = jC.clone();
         party.jade = { x: jp.x, y: top, z: jp.z, anim: (t > WORD(2) && t < WORD(3)) || t < WORD(1) ? 'run' : 'idle', frame: runFrame(t, 2, 2), t, pencil: true };
-        const rp = V(880, top, 262).lerp(RICKY_SPOT, smooth(101.0, 102.6, t));
-        party.ricky = { x: rp.x, y: top, z: rp.z, anim: t >= WORD(6) - 0.1 ? 'sustain' : 'idle', t };
+        const rp = V(880, top, 262).lerp(MAX_SPOT, smooth(101.0, 102.6, t));
+        party.max = { x: rp.x, y: top, z: rp.z, anim: t >= WORD(6) - 0.1 ? 'sustain' : 'idle', t };
         if (t >= CROSS[0]) {
-          const runs = { jade: [jC, 0], ricky: [RICKY_SPOT.clone(), 0.06], charlie: [PLATE.clone(), 0.0] };
+          const runs = { jade: [jC, 0], max: [MAX_SPOT.clone(), 0.06], charlie: [PLATE.clone(), 0.0] };
           for (const [n, [from, d]] of Object.entries(runs)) {
-            const u = crossU(d); const to = V(CHASM.x1 + 30 + (n === 'jade' ? 0 : n === 'ricky' ? 26 : -26), MESA_B.top, 412 + (n === 'jade' ? 0 : n === 'ricky' ? 8 : -8));
+            const u = crossU(d); const to = V(CHASM.x1 + 30 + (n === 'jade' ? 0 : n === 'max' ? 26 : -26), MESA_B.top, 412 + (n === 'jade' ? 0 : n === 'max' ? 8 : -8));
             const p = from.clone().lerp(to, u);
             party[n] = { x: p.x, y: top + 14 * Math.sin(Math.PI * Math.max(0, (u - 0.75) / 0.25)) * (u > 0.75 ? 1 : 0), z: p.z, anim: u < 1 ? 'run' : 'idle', frame: n === 'jade' ? runFrame(t, 2, 2) : runFrame(t, 6, 3), t: t - CROSS[1], pencil: n === 'jade' };
             if (u >= 1 && t < CROSS[1] + 0.3) { party[n].anim = 'jump'; party[n].frame = 1; }
@@ -160,9 +160,9 @@ export async function setup(ctx) {
           g.rotation.z = a; g.position.x += piv * Math.sin(a); g.position.y += piv - piv * Math.cos(a);
           const J = heroJoints(g); setJ(J, 'hipR', 95); setJ(J, 'hipL', 85); setJ(J, 'kneeR', -120); setJ(J, 'kneeL', -115); setJ(J, 'shoulderR', 60, 0, -10); setJ(J, 'shoulderL', 60, 0, 10); setJ(J, 'elbowR', 70); setJ(J, 'elbowL', 70);
         }
-        // Ricky's foot test on the doorstep e (two taps), arms out for balance
+        // Max's foot test on the doorstep e (two taps), arms out for balance
         if (t >= BC.test[0] && t < BC.step) {
-          const J = heroJoints(W.heroes.ricky); const u = (t - BC.test[0]) / (BC.test[1] - BC.test[0]);
+          const J = heroJoints(W.heroes.max); const u = (t - BC.test[0]) / (BC.test[1] - BC.test[0]);
           const tap = Math.abs(Math.sin(Math.PI * 2 * clamp01(u) * 1.0));
           setJ(J, 'hipR', 38 + 10 * tap); setJ(J, 'kneeR', -14 - 18 * tap); setJ(J, 'body', -10); setJ(J, 'hipL', -8); setJ(J, 'kneeL', -12);
           setJ(J, 'shoulderL', 70, 0, 30); setJ(J, 'elbowL', 10);
@@ -171,8 +171,8 @@ export async function setup(ctx) {
 
       // ---- remix props: blocks (each touch colours its block), the cap prop, the ladybug
       if (t < 101.0) {
-        for (const n of ['jade', 'charlie', 'ricky']) { const b = PB.blocks[n]; b.visible = true; b.position.set(BLK[n], top, LANE[n]); b.rotation.y = n === 'ricky' ? 0.08 : n === 'charlie' ? -0.06 : 0.04; }
-        const lpJ = PB.blocks.jade.userData.mat.userData.lp, lpC = PB.blocks.charlie.userData.mat.userData.lp, lpR = PB.blocks.ricky.userData.mat.userData.lp;
+        for (const n of ['jade', 'charlie', 'max']) { const b = PB.blocks[n]; b.visible = true; b.position.set(BLK[n], top, LANE[n]); b.rotation.y = n === 'max' ? 0.08 : n === 'charlie' ? -0.06 : 0.04; }
+        const lpJ = PB.blocks.jade.userData.mat.userData.lp, lpC = PB.blocks.charlie.userData.mat.userData.lp, lpR = PB.blocks.max.userData.mat.userData.lp;
         const tJ = V2_VAULT.t0 + 0.5 * (V2_VAULT.t1 - V2_VAULT.t0);   // Jade's hand plant at the top of the flip
         if (t >= tJ) lpJ.all(0.62 * smooth(0, 1, (t - tJ) / 0.45));
         const tC = CH.boing + 0.5 * (CH.land - CH.boing);
@@ -204,7 +204,7 @@ export async function setup(ctx) {
         }
       }
 
-      // ---- co-op: tripod in Jade's hand, beam from Ricky's guitar (posed hands)
+      // ---- co-op: tripod in Jade's hand, beam from Max's guitar (posed hands)
       if (t >= 101.0) {
         let tp;
         if (t < WORD(2)) tp = GATE.clone().add(V(-2, 0, 0));
@@ -213,11 +213,11 @@ export async function setup(ctx) {
         P.tripod.position.copy(tp); P.tripod.rotation.y = t < WORD(3) ? 0.3 : 0;
         P.tripod.position.y -= 3 * T.pulse(t, [WORD(3)], 0.15);
         const tb = WORD(6);
-        const gtr = W.heroes.ricky.visible ? W.heroes.ricky.hand('R', V(0, 0, 0)) : V(RICKY_SPOT.x + 14, top + 22, RICKY_SPOT.z);
+        const gtr = W.heroes.max.visible ? W.heroes.max.hand('R', V(0, 0, 0)) : V(MAX_SPOT.x + 14, top + 22, MAX_SPOT.z);
         const cry = EDGE.clone().add(V(0, 29 * 1.4, 0)), rcv = RECV.clone().add(V(0, P.receiver.userData.cy, 0));
         if (t >= tb - 0.05) {
-          const u = clamp01((t - tb) / 0.6); const atRicky = t < CROSS[0] + 0.1;
-          if (atRicky) { P.beam2.visible = true; P.beam2.set([gtr, cry, rcv], u, { width: 1.1 + 0.25 * Math.sin(t * 30), colors: ['#ff5fd2', '#8a6bff'] }); }
+          const u = clamp01((t - tb) / 0.6); const atMax = t < CROSS[0] + 0.1;
+          if (atMax) { P.beam2.visible = true; P.beam2.set([gtr, cry, rcv], u, { width: 1.1 + 0.25 * Math.sin(t * 30), colors: ['#ff5fd2', '#8a6bff'] }); }
           P.crystalMat.emissiveIntensity = 3 * smooth(tb + 0.1, tb + 0.3, t);
           P.recvMat.emissiveIntensity = 3 * smooth(tb + 0.45, tb + 0.6, t);
         }
@@ -241,8 +241,8 @@ export async function setup(ctx) {
       P.burst.run(t, [{ t0: WORD(3), x: EDGE.x, y: MESA_A.top, z: EDGE.z, n: 14, speed: 40, up: 20, g: 150, dur: 0.6, seed: 5, size: 1.2 },
         { t0: HAT_DROP, x: PLATE.x, y: MESA_A.top + 1, z: PLATE.z, n: 12, speed: 40, up: 20, g: 150, dur: 0.5, seed: 6, size: 1.2 },
         { t0: V2_VAULT.t1, x: jadeV2X(V2_VAULT.t1), y: top, z: LANE.jade, n: 10, speed: 40, up: 18, g: 150, dur: 0.5, seed: 11, size: 1.3 },
-        { t0: RK.stomp, x: BLK.ricky - 10, y: blockTop('ricky'), z: LANE.ricky, n: 22, speed: 70, up: 25, g: 180, dur: 0.6, seed: 12, size: 1.8 },
-        { t0: RK.land, x: 744, y: top, z: LANE.ricky, n: 16, speed: 55, up: 20, g: 180, dur: 0.6, seed: 13, size: 1.6 },
+        { t0: RK.stomp, x: BLK.max - 10, y: blockTop('max'), z: LANE.max, n: 22, speed: 70, up: 25, g: 180, dur: 0.6, seed: 12, size: 1.8 },
+        { t0: RK.land, x: 744, y: top, z: LANE.max, n: 16, speed: 55, up: 20, g: 180, dur: 0.6, seed: 13, size: 1.6 },
         { t0: CH.land, x: 700, y: top, z: LANE.charlie, n: 10, speed: 40, up: 18, g: 150, dur: 0.5, seed: 14, size: 1.3 }]);
       P.sparks.visible = true;
       P.sparks.run(t, [
@@ -258,7 +258,7 @@ export async function setup(ctx) {
       if (t < 95.84) {          // C1: low side tracking: Jade's flip vault, Charlie's hat bounce
         const k = smooth(CUE.v2, 95.84, t); const cx = lerp(600, 660, k);
         pos = V(cx - 20, top + 36 * hs, PZ + 140 * hs); tgt = V(cx + 20, top + 36 * hs, PZ - 6); fov = 54; focus = V(cx, top + 30, PZ + 10); faceK = 0;
-      } else if (t < 97.07) {   // C2: 3/4 front: Ricky's heavy hop + stomp, Charlie with the ladybug, the beetle rolling past
+      } else if (t < 97.07) {   // C2: 3/4 front: Max's heavy hop + stomp, Charlie with the ladybug, the beetle rolling past
         const k = smooth(95.84, 97.07, t);
         pos = V(662 + 8 * k, top + 92 * hs, 478 + 4 * k); tgt = V(698 + 6 * k, top + 24 * hs, 336); fov = 46; focus = V(725, top + 20, 362); faceK = 0;
       } else if (t < 97.88) {   // C3: cutaway: the cypress Jade coloured at 82.93, a firefly on it (the glitch)
@@ -267,7 +267,7 @@ export async function setup(ctx) {
       } else if (t < CUE.because) { // C4: crane up: the path of colour through the white field, the slab bridge behind
         const k = smooth(97.88, CUE.because, t);
         pos = V(560 - 20 * k, top + 70 + 50 * k, 470 + 30 * k); tgt = V(jx + 20, top + 14, PZ - 10); fov = 50; focus = jp.clone();
-      } else if (t < 101.0) {   // C5: because: the doorstep e, Ricky's foot test, Charlie's trampoline, the bitten b
+      } else if (t < 101.0) {   // C5: because: the doorstep e, Max's foot test, Charlie's trampoline, the bitten b
         const k = smooth(CUE.because, 101.0, t);
         const ka = smooth(CUE.because, 100.75, t); pos = V(GATE_X - 236 + 50 * ka, top + (118 - 34 * ka) * hs, 430 + 140 * ka); tgt = V(GATE_X - 2 - 22 * ka, top + (58 - 26 * ka) * hs, 392 - 52 * ka); fov = 42 - 2 * ka; focus = V(GATE_X - 14, top + 20, PZ); faceK = 0;
       } else if (t < WORD(2)) { // Charlie on the plate, the gate grinding open behind

@@ -53,7 +53,7 @@ Run: `$OSPY tools/cutscenes/pb_spread_browtrack.py spreadR_v11` (about 15 s; `--
 - **Canon** (2-3x crops at frames 55 / 111 / 166 = 1/4, 1/2, 3/4, every character on the right page):
   - Brows are v11 (soft, fine, image-left straight / image-right slight arch, space above the eyes).
   - Headphones are on the neck, the chest dot is there, and the 1420 patch is on the image-right sleeve.
-  - Pants are baggy navy with orange straps. Charlie (cap, curls, grey tee, acoustic) and Ricky (striped shirt, Strat) are fine.
+  - Pants are baggy navy with orange straps. Charlie (cap, curls, grey tee, acoustic) and Max (striped shirt, Strat) are fine.
   - Pencils: see open item 2.
 
 ## Open / doubts
@@ -113,8 +113,8 @@ Run: `$OSPY tools/cutscenes/pb_spread_browtrack.py spreadR_v11` (about 15 s; `--
 | take | outcome |
 |---|---|
 | t1 | Bodies alive, but the camera pushes in 5.9 % from ~f100 (ECC on margins), Jade's head is busier (median 3.37), and a pink pencil end points down-left from ~f150. Rejected. |
-| t2 | Bodies alive (torso 0.97, Charlie strum 0.79, Ricky 0.70) and the head stays natural (2.50). The camera is static until ~f190, then pushes in 1.1 %. From ~f132 a third pencil end (pink) points down-left, and the X loosens around f55-62. |
-| t3 | Third take, since t1 failed and t2 failed canon in its last third. Pencil and camera clauses tightened. Pencils good (caps up all through), but it pushed in 5.7 % anyway, Charlie and Ricky are nearly frozen (Ricky <0.3 on 106 frames) and Jade's head is busier (3.79). Rejected. |
+| t2 | Bodies alive (torso 0.97, Charlie strum 0.79, Max 0.70) and the head stays natural (2.50). The camera is static until ~f190, then pushes in 1.1 %. From ~f132 a third pencil end (pink) points down-left, and the X loosens around f55-62. |
+| t3 | Third take, since t1 failed and t2 failed canon in its last third. Pencil and camera clauses tightened. Pencils good (caps up all through), but it pushed in 5.7 % anyway, Charlie and Max are nearly frozen (Max <0.3 on 106 frames) and Jade's head is busier (3.79). Rejected. |
 
 **Chosen: t2, fixed in post** (all $0, no extra gen):
 1. **NEW `tools/cutscenes/pb_stabilize.py`.** Per-frame ECC (affine) of the page margins, gutter and paper below the bench against the v11 crop. Clouds and characters are excluded, and the borders are filled from the still. Residual is ≤ 0.2 % scale and ≤ 2-4 px, the same order as v11. It removes t2's late push.
@@ -135,10 +135,10 @@ Run: `$OSPY tools/cutscenes/pb_spread_browtrack.py spreadR_v11` (about 15 s; `--
 |---|---|---|
 | Jade torso | 0.32 → 0.94 | 94 → 18 |
 | Charlie strum hand + guitar | 0.29 → 0.87 | 117 → 21 |
-| Ricky torso + hand | 0.41 → 0.72 | 71 → 21 |
+| Max torso + hand | 0.41 → 0.72 | 71 → 21 |
 | Jade head | 2.82 → 2.62 (not busier) | |
 | Charlie head | 0.94 → 1.86 | |
-| Ricky head | 1.35 → 1.67 | |
+| Max head | 1.35 → 1.67 | |
 
 The remaining sub-0.3 frames are short dips of ≤ 7 frames (0.23 s) at strum / sway reversals, not holds. So the strict "no frames under 0.3" target is not fully met.
 
@@ -148,7 +148,7 @@ The remaining sub-0.3 frames are short dips of ≤ 7 frames (0.23 s) at strum / 
 - 194.9: 17.3 → 14.2, steady. No luma drops over 35.
 - Brows: `m3b_spread_brows_v12.jpg` (raw vs transferred, 13 frames, 3x).
 - Canon (`m3b_spread_canon_crops.jpg`, frames 0/55/111/166/222, all three characters):
-  - Headphones on the neck, one patch on the image-right sleeve band, chest dot, baggy navy pants with orange straps. Charlie (cap, curls, acoustic) and Ricky (striped shirt, Strat) are fine.
+  - Headphones on the neck, one patch on the image-right sleeve band, chest dot, baggy navy pants with orange straps. Charlie (cap, curls, acoustic) and Max (striped shirt, Strat) are fine.
   - Pencils: an X with both caps up at the ends (0, 222). Mid-clip the pink cap swings to horizontal-left (~188.5, ~192.3) and the blue cap to horizontal-right with a tip below the bun (~190.5). This is the same level of wobble as v11 (doubt #2), not fixed, but there is no cap-down and no extra pencil.
 
 **Spend:** $2.40 of $5 (3 x Veo 3.1 Fast 8 s 1080p at $0.80, genlog tags `pB_spread_v12_t1..t3`). Paper unit total: $18.65.
@@ -197,7 +197,7 @@ The remaining sub-0.3 frames are short dips of ≤ 7 frames (0.23 s) at strum / 
 - **Hand-off:**
   - 194.06: 0.59 / 0.67 / 0.62 / 1.00, then the push.
   - 194.9: a steady 17.3 → 14.2. Ping-pong turn at 190.46: 3.1-3.8, smooth. No luma drops over 35.
-- **Motion is unchanged from v12:** Jade's torso median 0.95, Charlie's strum 0.87, Ricky 0.72, Jade's head 2.59.
+- **Motion is unchanged from v12:** Jade's torso median 0.95, Charlie's strum 0.87, Max 0.72, Jade's head 2.59.
 - **`m3d_spread_pencil_canon.jpg`** (frames at 1/4, 1/2, 3/4, the old swing's worst frames 40 / 50 / 100 / 106, start and end):
   - Both caps are up in an X on every frame (pink image-left, blue image-right), with no downward end and no third pencil.
   - The bun sits on the head, with no sliding in consecutive-frame strips (checked at frames 20-25 and 96-101).
@@ -292,11 +292,11 @@ the two men looking down at their own guitars with relaxed lowered lids, both ey
 | take | model, prompt | verdict |
 |---|---|---|
 | t1 | Veo 3.1, A | **Chosen.** Still's gaze for f0-14, a clean 3-frame blink to closed eyes, closed (singing / looking down) to the end; all pairs matched, no stray irises. Best likeness. Camera pushes 4 % (stabilized out). Calmer bodies. |
-| t2 | Veo 3.1, B | Glances = trouble: Ricky half-winks 0.3-1.3 s, Charlie 5.5-6.2 s, Jade 7.2 s; Jade's face drifts off-model late; a pencil end points down-left. Rejected. |
-| t3 | Veo 3.1 Fast, A | Closed eyes but Fast's lash style, Ricky winks 0.3-1.2 s. Rejected. |
+| t2 | Veo 3.1, B | Glances = trouble: Max half-winks 0.3-1.3 s, Charlie 5.5-6.2 s, Jade 7.2 s; Jade's face drifts off-model late; a pencil end points down-left. Rejected. |
+| t3 | Veo 3.1 Fast, A | Closed eyes but Fast's lash style, Max winks 0.3-1.2 s. Rejected. |
 | t4 | Veo 3.1 Fast, B | Jade turns far with wide white eyes, cartoon mouth. Rejected. |
-| t5 | Veo 3.1, A2 (look at hands) + more strum | Most alive bodies (strum 0.72, Ricky 0.86, no camera drift), but the closing is asymmetric (f5-12 Jade/Ricky one eye open) and Jade's likeness drifts f16-48. **Alternate** (v14b). |
-| t6 | Veo 3.1, A + more strum | Like t1 but freckle-like texture on Charlie, Ricky one-eye at 0.5 s, no more motion than t5. Rejected. |
+| t5 | Veo 3.1, A2 (look at hands) + more strum | Most alive bodies (strum 0.72, Max 0.86, no camera drift), but the closing is asymmetric (f5-12 Jade/Max one eye open) and Jade's likeness drifts f16-48. **Alternate** (v14b). |
+| t6 | Veo 3.1, A + more strum | Like t1 but freckle-like texture on Charlie, Max one-eye at 0.5 s, no more motion than t5. Rejected. |
 
 **v14 assembly (t1):** `conform.py --fps30 --ss=0.5` → `pb_stabilize.py --smooth=1` (end drift 1.040 scale, -38/-22 px removed) → ping-pong 10→121→10
 (the open-eyed still-matching frames sit at both ends, so the 194.06-194.9 dissolve lands open eyes on open eyes) → `pb_spread_browtrack.py spreadR_v14
@@ -312,10 +312,10 @@ open-eyed still, so Charlie ghosts for ~0.5 s around 194.5; that is the main rea
 - `v14_faces3x_{a,b,c}.jpg`: all three faces at 3x, every 5th frame (6 fps) of the live layer. Every sampled frame: matched pairs, either the still's gaze (ends) or closed / lowered;
   the only asymmetric frames are the 2-3-frame blink transitions (layer f5-8 ≈ 186.82-186.93, under the dive wipe, and the mirror f214-217 ≈ 194.03-194.13, at the dissolve), which read as a blink.
 - Hand-off: 194.06 diff 0.42/0.48/0.49/1.91 then the push; 194.9 16.6→13.3 steady; ping-pong turn 190.46 3.8-4.0 (no dip); lumascan clean.
-- Motion (`pb_flow_regions.py`, median p90): v13c → v14 Jade torso 0.95 → 0.57, Charlie strum 0.87 → 0.53, Ricky 0.72 → 0.54, Jade head 2.60 → 1.12. Calmer than v12/v13
+- Motion (`pb_flow_regions.py`, median p90): v13c → v14 Jade torso 0.95 → 0.57, Charlie strum 0.87 → 0.53, Max 0.72 → 0.54, Jade head 2.60 → 1.12. Calmer than v12/v13
   (a relaxed eyes-closed jam), but continuous after ~187.2; v14b keeps v12-level motion (0.84 / 0.72 / 0.86).
 - Canon: pencils X, both caps up (plus the still's own lower-right pencil end behind her ear, as in the approved still); headphones round the neck; chest dot on her left; 1420 patch;
-  Charlie's beige flat cap; Ricky's striped shirt + Strat.
+  Charlie's beige flat cap; Max's striped shirt + Strat.
 **Open**
 1. Everyone's eyes are closed for most of 187.2-193.8. Sane and jam-like, but if Jade wants eye contact, that is exactly what made t2/t4 go wrong; expect a hand-built eye pass (the v11 still's eyes pasted on near-frontal frames) rather than a prompt.
 2. v14 bodies are calmer than v13c; if Jade calls it frozen again, v14b is the livelier one (with the 194.5 Charlie ghost and a softer Jade likeness at ~187.5-188.3).

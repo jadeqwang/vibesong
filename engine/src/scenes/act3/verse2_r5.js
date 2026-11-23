@@ -2,14 +2,14 @@
 // crossing) with the r5 additions. Behind --r5 (R5() in common.js, dispatched from verse2.js); the round-4 staging (verse2.js
 // setupR4) and the approved v2 (verse2_v2.js) stay untouched and are the default. Layouts: talos_plan.js R2 / R2_5 / RB5.
 //
-// ROOM 2 (keep the room-1 remix, plus one bug): the lift that carries Ricky STUTTERS because the beetle is rolling in circles
+// ROOM 2 (keep the room-1 remix, plus one bug): the lift that carries Max STUTTERS because the beetle is rolling in circles
 //   inside its gear housing (an open cage beside the lift: checkerboard flicker on it, glitch rings); his hop is heavy because the
 //   lift stalled; Jade pokes the housing with the graphite pencil (96.2) and the beetle rolls out and away, still circling; the lift
 //   rises free. The ladybug rides Charlie's cap the whole room; 100.735-101.0 one close-up beat on it as he ducks through the
 //   because gate (the viewer sees it, the party doesn't).
 // ROOM B (keep the k08b layout and logic; add the reveal hold and the acting): 101.0-102.768 one wide from the party's side at
 //   chest height holding a bar: the sea stack, the socket, the field curtain, receiver 2, the plate. Charlie points at the plate and
-//   walks to it (101.955: the curtain opens); Jade nods (101.42) and picks up the tripod; Ricky plugs in (101.28) and plays (101.36:
+//   walks to it (101.955: the curtain opens); Jade nods (101.42) and picks up the tripod; Max plugs in (101.28) and plays (101.36:
 //   the beam splashes on the stack). FIRST PERSON 102.768-104.803: the carry, the crosshair snaps onto the socket (103.5-103.62),
 //   the plant on beat 248 (103.988): the beam relays to receiver 2, the stroke bridge draws. 104.803 the k08b frame: the moth bonks
 //   the beam twice (104.9 / 105.3: the bridge stutters twice); "life" 105.2: a spare hat out of his hat onto the plate (105.52),
@@ -102,10 +102,10 @@ function makeRoomB(ctx, W, R, PB, X) {
   const Q = R.r5;
   const P = W.props; const F = R.figs; const aspect = ctx.width / ctx.height; const top = RB.TOP; const TB = RB.T;
   const yiY0 = P.yiBridge.userData.y0 ??= P.yiBridge.position.y;
-  const { jade, charlie, ricky, screen } = roomBTracksR5(R, { jade: F.jade.unit, charlie: F.charlie.unit, ricky: F.ricky.unit });
-  for (const tr of [jade, charlie, ricky]) for (const w of tr.warnings || []) console.log('[engine] [talos_r5] room B motion warning: ' + w);
+  const { jade, charlie, max, screen } = roomBTracksR5(R, { jade: F.jade.unit, charlie: F.charlie.unit, max: F.max.unit });
+  for (const tr of [jade, charlie, max]) for (const w of tr.warnings || []) console.log('[engine] [talos_r5] room B motion warning: ' + w);
   const kk = screen.filter((q) => q[0] >= SHOT_B[3] && q[0] < 105.62); if (kk.length) console.log(`[engine] [talos_r5] room B: k08b-frame overlaps ${JSON.stringify(kk)}`);
-  const TR = { jade, charlie, ricky };
+  const TR = { jade, charlie, max };
   const seg = (tr, kind, k = 0) => tr.segs.filter((s) => s.kind === kind)[k];
   const tPick = seg(jade, 'clip', 1).t0 + 0.22, tPlant = TB.plant;
   console.log('[engine] [talos_r5] room B jade segs: ' + jade.segs.map((q) => `${q.kind}${q.name ? ':' + q.name : ''} ${q.t0.toFixed(2)}-${q.t1.toFixed(2)}`).join(' | '));
@@ -118,7 +118,7 @@ function makeRoomB(ctx, W, R, PB, X) {
   const bridgeAt = (t) => (t < BR.t0 ? 0 : BR.p[Math.min(BR.p.length - 1, Math.floor((t - BR.t0) / BR.dt))]);
   const tLit = (() => { for (let t = tPlant; t < 105; t += 1 / 240) if (litAt(t)) return t; return 105; })();
   console.log(`[engine] [talos_r5] room B: receiver 2 lit ${tLit.toFixed(3)}, bridge full at ${(() => { for (let t = 103; t < 107.3; t += 0.01) if (bridgeAt(t) >= 1) return t.toFixed(2); return 'never'; })()}`);
-  const layers = { jade: [], charlie: [], ricky: [{ anim: 'chord', t0: TB.amp - 0.15, t1: 105.6, mask: 'armsHead', rate: 2 }, { anim: 'chord', t0: 105.6, t1: 107.2, mask: 'armsHead', rate: 1.5 }] };
+  const layers = { jade: [], charlie: [], max: [{ anim: 'chord', t0: TB.amp - 0.15, t1: 105.6, mask: 'armsHead', rate: 2 }, { anim: 'chord', t0: 105.6, t1: 107.2, mask: 'armsHead', rate: 1.5 }] };
   X.amp.updateMatrixWorld(true);
   const lens0 = X.amp.localToWorld(X.amp.userData.lens.clone());
   const recvC = () => X.recv.userData.crystal.centre();
@@ -144,7 +144,7 @@ function makeRoomB(ctx, W, R, PB, X) {
       { at: recvPt, t0: tPlant + 0.2, t1: 105.7, fade: 0.25 }, { at: V(RB.BRIDGE.x1, top + 20, RB.BRIDGE.z), t0: 105.75, t1: 107.2, fade: 0.2 }],
     charlie: [{ at: stackHit.clone(), t0: 101.0, t1: 102.3, fade: 0.25 }, { at: platePt, t0: 102.35, t1: 103.4, fade: 0.2 }, { at: tripodPt, t0: 103.5, t1: 104.6, fade: 0.25 }, { at: recvPt, t0: 104.65, t1: 104.8, fade: 0.2 },
       { at: mothPt, t0: 104.85, t1: 105.0, fade: 0.1 }, { at: platePt, t0: 105.05, t1: 105.6, fade: 0.15 }, { at: V(RB.BRIDGE.x1, top + 16, RB.BRIDGE.z), t0: 105.7, t1: 107.2, fade: 0.2 }],
-    ricky: [{ at: X.amp.localToWorld(X.amp.userData.jack.clone()).add(V(0, 2, 0)), t0: 101.0, t1: 101.32, fade: 0.15 }, { at: stackHit.clone(), t0: 101.4, t1: 102.5, fade: 0.2 }, { at: tripodPt, t0: 102.6, t1: 104.0, fade: 0.25 },
+    max: [{ at: X.amp.localToWorld(X.amp.userData.jack.clone()).add(V(0, 2, 0)), t0: 101.0, t1: 101.32, fade: 0.15 }, { at: stackHit.clone(), t0: 101.4, t1: 102.5, fade: 0.2 }, { at: tripodPt, t0: 102.6, t1: 104.0, fade: 0.25 },
       { at: recvPt, t0: 104.05, t1: 104.85, fade: 0.2 }, { at: mothPt, t0: 104.9, t1: 105.4, fade: 0.12 }, { at: V(RB.BRIDGE.x1, top + 16, RB.BRIDGE.z), t0: 105.5, t1: 107.2, fade: 0.2 }],
   };
   function tripodAt(t) {
@@ -158,14 +158,14 @@ function makeRoomB(ctx, W, R, PB, X) {
   }
 
   return function frame(t) {
-    F.jade.group.visible = F.charlie.group.visible = F.ricky.group.visible = true;
+    F.jade.group.visible = F.charlie.group.visible = F.max.group.visible = true;
     F.jade.apply(jade, t, { layers: layers.jade, pencil: true, look: looks.jade });
     tripodAt(t);
     const jh = t < tPlant - 0.04 ? handsCarry : handsPlant;
     if (t >= tPick - 0.2 && t < 105.75) F.jade.apply(jade, t, { layers: layers.jade, pencil: true, hands: jh, look: looks.jade });
     F.charlie.apply(charlie, t, { layers: layers.charlie, look: looks.charlie, hands: t < tReach - 0.3 ? undefined : { R: t < tPull ? toCap : t < TB.tip - 0.2 ? pl.spec : tipR } });   // no hand spec before the hat trick (an idle spec bent him forward)
-    F.ricky.apply(ricky, t, { layers: layers.ricky, hands: { R: plug.spec }, look: looks.ricky });
-    const st = { jade: jade.state(t), charlie: charlie.state(t), ricky: ricky.state(t) };
+    F.max.apply(max, t, { layers: layers.max, hands: { R: plug.spec }, look: looks.max });
+    const st = { jade: jade.state(t), charlie: charlie.state(t), max: max.state(t) };
     // Charlie points at the plate (the plan), then the cap tips with his hand on it
     { const w = smooth(TB.point[0], TB.point[0] + 0.14, t) * (1 - smooth(TB.point[1] - 0.12, TB.point[1], t)); pointArm(F.charlie, 'L', platePt.clone().add(V(0, 40, 0)), w, st.charlie.h);   // standing, arm from the shoulder, the back straight (M1 notes)
       if (F.charlie.F.J.cap) { const lift = Math.sin(Math.PI * clamp01((t - TB.tip) / 0.34)); const J = F.charlie.F.J.cap; J.position.y += 3.2 * lift; J.rotation.z -= 0.3 * lift; } }
@@ -238,7 +238,7 @@ function makeRoomB(ctx, W, R, PB, X) {
     const camera = aim(persp('v2R5', aspect), cam.pos, cam.tgt, cam.fov);
     const look = fp ? LOOK({ rays: 0.12, bloom: 0.35, bloomThr: 2.4, dofAmount: 0.04, k8SunAz: SUN_AZ_B, r5: { dof: 0, beam: 0, rim: 0, columns: { keep: ['M1'] }, ...KEY_B } }) : LOOK({ rays: 0.3, dofAmount: cam.dof ?? 0.18, k8SunAz: SUN_AZ_B, r5: { ...KEY_B, ...(cam.r5 || {}) } });
     talosDump(t, { room: 'B', solids: { amp: X.amp, stack: X.stack, tripod: X.tripod, socket: X.socket, recv: X.recv, curtain: X.curtainG, plate: X.plate },
-      heroes: { jade: F.jade, charlie: F.charlie, ricky: F.ricky }, states: st, supports: { bridge: P.yiBridge, plate: X.plate, socket: X.socket }, beams: { amp: R.beams[0], switch: P.beam }, camera });
+      heroes: { jade: F.jade, charlie: F.charlie, max: F.max }, states: st, supports: { bridge: P.yiBridge, plate: X.plate, socket: X.socket }, beams: { amp: R.beams[0], switch: P.beam }, camera });
     return { camera, target: cam.tgt, focus: cam.focus || cam.tgt, look, shadowExtent: 520, ui2d, fp };
   };
 
@@ -294,18 +294,18 @@ function buildRoom2(R, PB, W, Q) {
 const _bb = new THREE.Box3(), _fp = new THREE.Vector3();
 function makeRoom2(ctx, W, R, PB, Q, X) {
   const P = W.props; const F = R.figs; const aspect = ctx.width / ctx.height; const top = R2.TOP, TY = R2.TER.y, hs = R.hs;
-  const { jade, charlie, ricky } = room2TracksR5(R, { jade: F.jade.unit, charlie: F.charlie.unit, ricky: F.ricky.unit });
-  for (const tr of [jade, charlie, ricky]) for (const w of tr.warnings || []) console.log('[engine] [talos_r5] room 2 motion warning: ' + w);
+  const { jade, charlie, max } = room2TracksR5(R, { jade: F.jade.unit, charlie: F.charlie.unit, max: F.max.unit });
+  for (const tr of [jade, charlie, max]) for (const w of tr.warnings || []) console.log('[engine] [talos_r5] room 2 motion warning: ' + w);
   const CH = R2.CH, BC = R2.BC, Q2 = R2_5;
   const vaultSeg = jade.segs.find((s) => s.kind === 'jump');
-  const rj = ricky.segs.filter((s) => s.kind === 'jump'); const stompT = rj[0].touch, hopOff = rj[1];
+  const rj = max.segs.filter((s) => s.kind === 'jump'); const stompT = rj[0].touch, hopOff = rj[1];
   const tTake = hopOff.touch - 0.24;
   console.log(`[engine] [talos_r5] room 2: stomp ${stompT.toFixed(3)}, hop-off take ${tTake.toFixed(3)} touch ${hopOff.touch.toFixed(3)}; lift free ${Q2.LIFT5.free} top ${Q2.LIFT5.top}`);
   const hatOff = (t) => t >= CH.throw - 0.15 && t < CH.caught;
   const layers = {
     jade: [{ anim: 'draw_graphite', t0: Q2.POKE.reach - 0.1, t1: Q2.POKE.done + 0.1, mask: 'upper', fade: 0.12, p: () => 0.55 }],
     charlie: [{ anim: 'throw', t0: CH.throw - 0.2, t1: CH.hatDown + 0.05, mask: 'upper', p: (t) => clamp01((t - CH.throw + 0.2) / 0.3) }, { anim: 'throw', t0: CH.caught - 0.1, t1: CH.caught + 0.25, mask: 'arms', p: () => 0.25 }],
-    ricky: [{ anim: 'chord', t0: 96.7, t1: BC.test[0] - 0.1, mask: 'armsHead', rate: 1 }],
+    max: [{ anim: 'chord', t0: 96.7, t1: BC.test[0] - 0.1, mask: 'armsHead', rate: 1 }],
   };
   // Jade pokes the housing with the graphite pencil: her right hand (the pencil in her fist) comes down onto its cog
   const H = X.housing; H.updateMatrixWorld(true); const cogTop = H.userData.cog.getWorldPosition(V(0, 0, 0)).add(V(0, 1.2, 0));
@@ -321,22 +321,22 @@ function makeRoom2(ctx, W, R, PB, Q, X) {
     jade: [{ at: V(R2.BLOCK[0], top + 24, R2.BLOCK[1]), t0: 94.204, t1: 94.4, fade: 0.1 }, { at: V(R2.LIFT[0], top + 30, R2.LIFT[1]), t0: 95.4, t1: 95.9, fade: 0.2 }, { at: housingPt, t0: 95.92, t1: Q2.POKE.done + 0.2, fade: 0.15 },
       { at: () => PB.bugs.beetle.position.clone(), t0: Q2.BEETLE.out, t1: Q2.BEETLE.gone, fade: 0.15 }, { at: V(GX, TY + 30, GZ), t0: 98.4, t1: 100.2, fade: 0.25 }],
     charlie: [{ at: V(R2.CAPSPOT[0], top + 2, R2.CAPSPOT[1]), t0: 94.5, t1: 95.2, fade: 0.2 }, { at: V(R2.LIFT[0], top + 40, R2.LIFT[1]), t0: 95.9, t1: 96.7, fade: 0.2 }, { at: V(GX - 52, TY + 4, GZ), t0: 100.1, t1: 100.7, fade: 0.2 }],
-    ricky: [{ at: V(R2.LIFT[0], top + 4, R2.LIFT[1]), t0: 95.2, t1: 95.8, fade: 0.2 }, { at: housingPt, t0: 95.96, t1: 96.4, fade: 0.15 }, { at: V(GX - 52, TY + 2, GZ), t0: 99.9, t1: 100.66, fade: 0.2 }],
+    max: [{ at: V(R2.LIFT[0], top + 4, R2.LIFT[1]), t0: 95.2, t1: 95.8, fade: 0.2 }, { at: housingPt, t0: 95.96, t1: 96.4, fade: 0.15 }, { at: V(GX - 52, TY + 2, GZ), t0: 99.9, t1: 100.66, fade: 0.2 }],
   };
   const glitchSkin = (t) => { const L = Q2.LIFT5; if (t < L.t0 + 0.02 || t >= L.free) return 0; const f = Math.floor(t * 18); return (f % 3 === 0) ? 1 : (f % 7 === 0 ? 1 : 0); };
 
   return function frame(t) {
     const hNH = hatOff(t); const ch = hNH ? F.charlieNH : F.charlie;
-    F.jade.group.visible = ch.group.visible = F.ricky.group.visible = true;
+    F.jade.group.visible = ch.group.visible = F.max.group.visible = true;
     { const J = F.jade.F.J; J.head.visible = true; for (const j of [J.body, J.chest]) if (j) for (const c of j.children) if (c.isMesh) c.visible = true; }   // order-free frames: Room B's first person hides these
     F.jade.apply(jade, t, { layers: layers.jade, pencil: true, look: looks.jade, hands: t >= Q2.POKE.reach - 0.3 && t < Q2.POKE.done + 0.3 ? { R: poke.spec } : undefined });
     ch.apply(charlie, t, { layers: layers.charlie, look: looks.charlie });
-    F.ricky.apply(ricky, t, { layers: layers.ricky, look: looks.ricky });
-    const st = { jade: jade.state(t), charlie: charlie.state(t), ricky: ricky.state(t) };
+    F.max.apply(max, t, { layers: layers.max, look: looks.max });
+    const st = { jade: jade.state(t), charlie: charlie.state(t), max: max.state(t) };
     // Charlie ducks through the because gate (the ladybug close-up)
     { const u = smooth(Q2.DUCK.t0, Q2.DUCK.t0 + 0.12, t) * (1 - smooth(Q2.DUCK.t1 - 0.05, Q2.DUCK.t1 + 0.1, t)); if (u > 0) { const J = ch.F.J; const D = Math.PI / 180;
       const q = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), -34 * D * u); (J.chest || J.body).quaternion.multiply(q); J.head.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), -14 * D * u)); } }
-    for (const [f, s] of [[F.jade, st.jade], [ch, st.charlie], [F.ricky, st.ricky]]) { if (s.air) continue; const g = groundR2(s.x, s.z, t); let y0 = Infinity;
+    for (const [f, s] of [[F.jade, st.jade], [ch, st.charlie], [F.max, st.max]]) { if (s.air) continue; const g = groundR2(s.x, s.z, t); let y0 = Infinity;
       f.group.updateMatrixWorld(true); for (const sd of ['R', 'L']) { const ft = f.foot?.[sd]; if (!ft?.parent) continue; for (const q of [ft.heel, ft.toe]) y0 = Math.min(y0, _fp.copy(q).applyMatrix4(ft.parent.matrixWorld).y); }
       if (y0 < g - 0.5) { f.group.position.y += g - y0; f.group.updateMatrixWorld(true); } }
     { const a0 = vaultSeg.touch - (R2.VAULT[1] - R2.VAULT[0]), u = clamp01((t - a0) / (vaultSeg.touch - a0));
@@ -360,7 +360,7 @@ function makeRoom2(ctx, W, R, PB, Q, X) {
     PB.letterCause.position.set(GX, TY, GZ + GAP + PB.letterCause.userData.w / 2); PB.letterCause.rotation.set(0, -Math.PI / 2, 0);
     PB.letterE.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0))); PB.letterE.position.set(GX - EH / 2, TY + ED / 2, GZ);
     PB.crumbs.position.set(GX - ED / 2 - 16 * hs, TY, PB.letterB.position.z + PB.letterB.userData.bite.x);
-    if (t >= BC.test[0] && t < BC.step) { const J = F.ricky.F.J, D = Math.PI / 180; const tap = Math.abs(Math.sin(Math.PI * 2 * clamp01((t - BC.test[0]) / (BC.test[1] - BC.test[0]))));
+    if (t >= BC.test[0] && t < BC.step) { const J = F.max.F.J, D = Math.PI / 180; const tap = Math.abs(Math.sin(Math.PI * 2 * clamp01((t - BC.test[0]) / (BC.test[1] - BC.test[0]))));
       J.hipR.rotation.set(0, 0, (38 + 10 * tap) * D); J.kneeR.rotation.set(0, 0, (-14 - 18 * tap) * D); J.shoulderL.rotation.set(30 * D, 0, 70 * D); }
     const cap = PB.cap; const cs = 1.15 * hs;
     if (t >= CH.throw - 0.15 && t < CH.hatDown) { cap.visible = true; const h = F.charlieNH.hand('R'); const u = clamp01((t - CH.throw) / (CH.hatDown - CH.throw)); cap.position.copy(h).lerp(capRest, u); cap.position.y += 6 * Math.sin(Math.PI * u); cap.scale.setScalar(cs * 1.3); cap.rotation.set(0, -0.4, 0); }
@@ -385,17 +385,17 @@ function makeRoom2(ctx, W, R, PB, Q, X) {
     P.burst.visible = true;
     P.burst.run(t, [{ t0: vaultSeg.touch, x: 674, y: TY, z: R2.LANE.jade, n: 10, speed: 40, up: 18, g: 150, dur: 0.5, seed: 11, size: 1.3 },
       { t0: stompT, x: R2.LIFT[0], y: top + 1, z: R2.LIFT[1], n: 22, speed: 70, up: 25, g: 180, dur: 0.6, seed: 12, size: 1.8 },
-      { t0: hopOff.touch, x: 672, y: TY, z: R2.LANE.ricky, n: 16, speed: 55, up: 20, g: 180, dur: 0.6, seed: 13, size: 1.6 },
+      { t0: hopOff.touch, x: 672, y: TY, z: R2.LANE.max, n: 16, speed: 55, up: 20, g: 180, dur: 0.6, seed: 13, size: 1.6 },
       { t0: CH.land, x: 680, y: TY, z: R2.LANE.charlie, n: 10, speed: 40, up: 18, g: 150, dur: 0.5, seed: 14, size: 1.3 },
       { t0: Q2.POKE.hit, x: Q2.HOUSING[0], y: Q2.HOUSING[1] + 8, z: Q2.HOUSING[2], n: 12, speed: 40, up: 22, g: 160, dur: 0.5, seed: 15, size: 1.2, colors: ['#4a4a50', '#b028c8', '#9a9aa2'] }]);
     // ---------------------------------------------------------------------------- cameras (cuts on beats 230 / 234 / 240)
     let pos, tgt, fov = 50, focus, dof;
-    if (t < 96.659) {          // C1: the climb, from the south-west at chest height: vault, bounce, Ricky's stuttering lift and the housing
+    if (t < 96.659) {          // C1: the climb, from the south-west at chest height: vault, bounce, Max's stuttering lift and the housing
       const k = smooth(94.204, 96.659, t); pos = V(580 + 50 * k, 68, 470); tgt = V(652 + 30 * k, 44, 340); focus = V(646 + 30 * k, 44, 340); fov = 50;
     } else if (t < 98.292) {   // C2: cutaway: the cypress Jade coloured at 82.93, a firefly on it (the glitch)
       const k = smooth(96.659, 98.292, t); const fy = PB.bugs.firefly.position.y || treeC.y;
       pos = V(treeC.x + 50 - 8 * k, fy + 14, treeC.z + 120 - 10 * k); tgt = V(treeC.x, fy + 4, treeC.z); fov = 36; focus = V(treeC.x, fy, treeC.z + treeR);
-    } else if (t < Q2.SHOT4) { // C3: along the terrace to the because gate; Ricky tests the e
+    } else if (t < Q2.SHOT4) { // C3: along the terrace to the because gate; Max tests the e
       const k = smooth(98.292, 100.4, t);
       pos = V(640 + 70 * k, 100 - 26 * k, 452 - 30 * k); tgt = V(GX - 10, TY + 50 - 16 * k, GZ + 6); focus = V(GX - 40, TY + 20, GZ); fov = 48 - 4 * k;
     } else {                   // C4: the ladybug close-up: on Charlie's cap as he ducks through the gate (the viewer sees it, the party doesn't)
@@ -403,7 +403,7 @@ function makeRoom2(ctx, W, R, PB, Q, X) {
       pos = lb.clone().addScaledVector(fw, -24).addScaledVector(rt, 12).add(V(0, 14, 0)); tgt = lb.clone().add(V(0, 1, 0)).addScaledVector(fw, 6); fov = 30; focus = lb; dof = 0.5;   // from behind-right-above: the crown, the rider, the letters ahead
     }
     const camera = aim(persp('v2R5_2', aspect), pos, tgt, fov);
-    talosDump(t, { room: '2', solids: { terrace: X.terrace, block: X.block, lift: X.lift, housing: X.housing }, heroes: { jade: F.jade, charlie: ch, ricky: F.ricky }, states: st, supports: { terrace: X.terrace, lift: X.lift, block: X.block, because: P.because }, beams: { b0: R.beams[0], b1: R.beams[1] }, camera });
+    talosDump(t, { room: '2', solids: { terrace: X.terrace, block: X.block, lift: X.lift, housing: X.housing }, heroes: { jade: F.jade, charlie: ch, max: F.max }, states: st, supports: { terrace: X.terrace, lift: X.lift, block: X.block, because: P.because }, beams: { b0: R.beams[0], b1: R.beams[1] }, camera });
     return { camera, target: tgt, focus: focus || tgt, look: LOOK({ rays: 0.3, dofAmount: dof ?? 0.2, r5: { dof: dof ?? 0.45, focus: focus || tgt, beam: 0 } }), shadowExtent: 450 };
   };
 }

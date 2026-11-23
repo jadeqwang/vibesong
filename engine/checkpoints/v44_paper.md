@@ -46,8 +46,8 @@ stage_3d's model; unchanged. (4) Card 05 patch text garbled at 1080p (legibility
        3D shot carries 舞台; best musically, BUT needs type.wutai t0 -> ~109.58 (true 舞) or 舞 shows over the card for 0.5 s (type unit's call).
   pb_tmplsync.py: added card "05" template + stop events (backup engine/out/bak_v44/v44_paper/pb_tmplsync.py.v43).
 - 10:31 Gens back (6 takes, $3.08). Metrics (pb_tmplsync card 05 template, crop 0.38,0.05,0.62,0.55; pb_motion head/torso px/s; NEW tools/cutscenes/pb_bandmotion.py
-  coherent flow per guitarist). Old v4.3 card take pB_05_v2_sd25_t2: lag +0.04 r .81, head 24 / torso 10, Charlie .14 Ricky .14.
-  | take | lag (r) | head/torso | Charlie/Ricky | notes |
+  coherent flow per guitarist). Old v4.3 card take pB_05_v2_sd25_t2: lag +0.04 r .81, head 24 / torso 10, Charlie .14 Max .14.
+  | take | lag (r) | head/torso | Charlie/Max | notes |
   | **a1 3656bdae32** | **+0.03 (.83)** | **60 / 36** | .28/.22 | **CHOSEN**: hand comes up and grips the mic at clip ~1.5-2.0 s = song ~108.3-108.8 (inside the card), eye-line to the side, head tilts; canon pass (bun+X, pink/blue caps up, phones on neck, dot her left, ONE patch on the band) |
   | a2 83d2d62379 | +0.51? (.63) | 47 / 45 | .25/.25 | sync ambiguous; hand to mic only at ~4.5 s |
   | b1 316adb33f0 | -0.32 (.82) | 41 / 60 | .28/.22 | open-palm gesture at clip ~4 s = song ~111.2 (after the window) |

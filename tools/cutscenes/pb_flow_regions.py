@@ -5,7 +5,7 @@ import sys, os, glob, numpy as np, cv2
 REG = {   # 960x540 frame px (x0, y0, x1, y1)
     'jade_head': (470, 60, 600, 210), 'jade_torso': (470, 215, 640, 340),
     'charlie_head': (285, 100, 385, 210), 'charlie_hand_guitar': (250, 250, 450, 380),
-    'ricky_head': (650, 100, 760, 210), 'ricky_torso_hand': (600, 200, 800, 360),
+    'max_head': (650, 100, 760, 210), 'max_torso_hand': (600, 200, 800, 360),
 }
 args = [a for a in sys.argv[1:] if not a.startswith('--')]; opt = dict((a[2:].split('=') + [''])[:2] for a in sys.argv[1:] if a.startswith('--'))
 rows = []

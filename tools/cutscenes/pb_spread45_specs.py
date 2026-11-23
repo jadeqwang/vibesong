@@ -1,4 +1,4 @@
-"""v4.5 (unit v45_ricky): take B re-run from a fixed first frame (Ricky on canon). Copy of pb_spread44_specs.py; same prompt as take B (var b): animate the new right-page vignette (rect_g1.png) like the colored-pencil singing cards:
+"""v4.5 (unit v45_max): take B re-run from a fixed first frame (Max on canon). Copy of pb_spread44_specs.py; same prompt as take B (var b): animate the new right-page vignette (rect_g1.png) like the colored-pencil singing cards:
 Seedance 2.5, first frame + vocal-stem reference audio (song 186.30 + 9 s), singer-performance prompt (after tools/cutscenes/pb_specs43.py).
     python3 tools/cutscenes/pb_spread44_specs.py TAKE VARIANT RES      VARIANT a (performance) | b (bigger, lip-sync first); RES 480p|720p
 clip t = song t - 186.30 + lag."""
@@ -12,12 +12,12 @@ LIPS = ("mouth opening on 'Everything', lips pressing together on the 'v' and on
 PERF_A = ("JADE, the girl in the centre, performs like a real singer in a music video: her chest and shoulders rise and fall with her "
           "breathing, her head moves with the phrasing, small nods on the beat, a tilt to one side on the long notes, the chin lifting a "
           "little on the high note; her shoulders sway gently side to side; her eyebrows lift with feeling, she glances at Charlie and "
-          "at Ricky and back toward the viewer, blinking naturally with both eyes together; warm, happy, a little nostalgic. ")
+          "at Max and back toward the viewer, blinking naturally with both eyes together; warm, happy, a little nostalgic. ")
 PERF_B = ("JADE, the girl in the centre, sings with her whole upper body like live footage of a singer: shoulders and chest moving, her "
           "body swaying side to side to the rhythm, her head bobbing and tilting freely, turning toward Charlie on one line and toward "
-          "Ricky on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes "
+          "Max on the next, then back to the viewer; her eyes close briefly on the long note 'blossoms' and open again, both eyes "
           "always together; joyful and warm, never a still body with only a moving mouth. ")
-BAND = ("CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. RICKY (right) "
+BAND = ("CHARLIE (left) strums his acoustic guitar steadily, fingers changing chords, head nodding in time, smiling. MAX (right) "
         "picks his electric guitar, hands always moving, head bobbing to the beat. Nobody ever freezes; all stay seated on the "
         "rainbow bench. Eyes natural and sane: both eyes of each person always look the same way, normal blinks, no winks. ")
 FACE = "Keep every face exactly as in the first frame; do not restyle anyone. "

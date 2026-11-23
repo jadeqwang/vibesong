@@ -29,7 +29,7 @@ export async function setup(ctx) {
   `.edge(w)`, `.glow(v, color)`. To *remove* colour (THE ERASER), drive the same uniforms down (e.g. shrink `uPaintR`
   from a centre, or `all(1 - u)`); the hatching edge then reads as an eraser rubbing back to plaster.
 - **Flat 2D switch.** `G.uFlat` 1 = unlit pixel look (used by THE TURN); the look sets it from `L.flat`.
-- **Heroes.** `W.heroes.{jade,charlie,ricky}` and `W.bugs.{ladybug,beetle,moth,caterpillar,firefly}` are `Actor.voxel()`
+- **Heroes.** `W.heroes.{jade,charlie,max}` and `W.bugs.{ladybug,beetle,moth,caterpillar,firefly}` are `Actor.voxel()`
   groups. Place with `W.put(g, { x, y, z, anim, t | frame, pencil, facing, rotY })`. Jade's hair canon is enforced by
   Actor (pencil:true = hair down). Bugs: anims `idle`, `dance`, `feature` (button / wheel / glider / bridge / lamp).
   Sprites are flat-ish extrusions: keep the camera within ~50° of the sprite normal (local +z), or use
@@ -106,7 +106,7 @@ normally from 123.41.
 **Anchors (floating tags):** `♥+1` (every `HEARTS` event, at the enemy), `MISS` / `GUARD` (`TAGS`, at a hero),
 `BUG → FEATURE` (`CONVERT`, at the bug). Pass `anchors: { id: THREE.Vector3 (world, needs camera) | [u, v] }` with
 [u, v] = normalized screen, top-left origin (`bui.project(vec3, camera)` / exported `project()` gives it). Ids: `ladybug`
-`beetle` `moth` `caterpillar` `firefly` `eraser` `jade` `charlie` `ricky`. A tag whose target has no anchor is not drawn
+`beetle` `moth` `caterpillar` `firefly` `eraser` `jade` `charlie` `max`. A tag whose target has no anchor is not drawn
 (`makeBattleUI(ctx, { fallbackAnchors: true })` uses `DEFAULT_ANCHORS`, preview only). `nameTags: true` also draws the
 mock-style name + ♥ tag over each bug (optional; it is outside the bottom band).
 
@@ -119,7 +119,7 @@ corrupt, action, lyric }`. Also `heartsAt(t, id)`, `convertedAt(t, id)`, `active
 |---|---|
 | 107.15 | 4-frame battle transition: the frame (copied from the framebuffer) breaks into the half-1 pixel grid (320→40 columns) and swirls |
 | 107.283 | windows slide up: enemy list (empty) · message · party |
-| 107.615 / 108.195 / 108.835 | party rows pop in on the stage stops: JADE·PAINT, CHARLIE·SHIP, RICKY·RUN (lit portrait) |
+| 107.615 / 108.195 / 108.835 | party rows pop in on the stage stops: JADE·PAINT, CHARLIE·SHIP, MAX·RUN (lit portrait) |
 | 109.14 | 5 enemy names, one per 8th, empty ♥; `BUGS ×5 draw near!` |
 | 110.41-111.86 | Jade's menu: FIGHT struck + `not very effective`, cursor PAINT; SKILLS ▸ cascade (for(;;) { } ; 语法) topples one window per syllable of 用背语法; `> let's dance` field 111.24, ENTER on 111.705; MISS ×3, every bug ♥+1 |
 | 112.07-116.91 | turns 2-4 (enemy half → party half): active pair lit, ♥ per action, name yellow when full, name swaps to the feature + BUG → FEATURE (113.28 lamp, 114.95 glider, 116.51 wheel); flowers burst out of the message window frame on 开 114.998 |

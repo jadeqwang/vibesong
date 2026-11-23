@@ -56,10 +56,10 @@ export async function buildWorld({ renderer, post, width, height, heroPos = {}, 
   // real art-dept strips (served live from assets/sprites via sprites.json), voxelised; Jade's hair canon is
   // enforced by Actor.stripFor (hair up when hands are empty, hair down with a pencil in hand)
   const lib = await SpriteLib.load();
-  const STRIPS = ['jade_idle', 'jade_run', 'jade_draw_rainbow', 'charlie_idle', 'ricky_idle'];
+  const STRIPS = ['jade_idle', 'jade_run', 'jade_draw_rainbow', 'charlie_idle', 'max_idle'];
   await lib.preload(STRIPS);
   const heroes = {};
-  for (const n of ['jade', 'charlie', 'ricky']) {
+  for (const n of ['jade', 'charlie', 'max']) {
     const g = new Actor(lib, n, { name: n }).voxel({ scale: 1 });
     g.setTime = (t, ph = 0) => g.set({ anim: 'idle', t: t + ph, pencil: false });
     g.setTime(0);
@@ -69,7 +69,7 @@ export async function buildWorld({ renderer, post, width, height, heroPos = {}, 
   const jadeX = 30;
   heroes.jade.position.set(...(heroPos.jade || [jadeX, hua.surfaceAt(jadeX, huaOrigin), 0]));
   heroes.charlie.position.set(...(heroPos.charlie || [-62, 0, 0]));
-  heroes.ricky.position.set(...(heroPos.ricky || [92, 0, 0]));
+  heroes.max.position.set(...(heroPos.max || [92, 0, 0]));
   if (heroPos.rotY) Object.values(heroes).forEach((h, i) => (h.rotation.y = heroPos.rotY[i] ?? 0));
 
   // lights: low warm sun + sky IBL + warm bounce hemisphere + soft camera-side fill

@@ -16,7 +16,7 @@
 | A0 veo-3.1-fast 720p 4 s probe | push-in | 0.48 / 0.38 | glyphs read as raised slabs with parallax |
 | A3 seedance-2.0 first+last (92% crop) | exact 8% push-in | 0.89 / 0.87 | Best composition lock (lands on a chosen frame) |
 
-## Test B: silent PAPER cutscene, veo-3.1 (Charlie + Ricky, no Jade)
+## Test B: silent PAPER cutscene, veo-3.1 (Charlie + Max, no Jade)
 Breathing, a head turn, smiles, dusk light warms, camera static. Pencil look mostly holds; contours get a bit inkier/cleaner by 6–8 s. Trim the first ~20 frames (ease-in duplicates). Good for silent reaction/listening shots.
 
 ## Recommendation

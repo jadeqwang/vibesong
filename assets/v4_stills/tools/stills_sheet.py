@@ -14,7 +14,7 @@ ITEMS = [
  ('07_flood_full_frame.png', '07 · 1:59.0–2:03.3', 'THE flood: no UI, Jade front-on plants the pencil; the color wave races at the camera.'),
  ('08_band_on_stage_0147.png', '08 · 1:47 (3D)', 'A band on a stage, front-on: one colored spotlight per member, no keyword over a head.'),
  ('09_slab_fixtures.png', '09 · 1:26.9 (+3:00.2)', 'FIXTURES! carved into the slab as it slams up: the biggest object on screen.'),
- ('10_slab_functions.png', '10 · 1:29.9 (+3:03.1)', "FUNCTIONS! the carving lights up in rainbow; Ricky's sound beam links the slabs."),
+ ('10_slab_functions.png', '10 · 1:29.9 (+3:03.1)', "FUNCTIONS! the carving lights up in rainbow; Max's sound beam links the slabs."),
  ('11_outro_page.png', '11 · outro (~3:11–3:27)', 'The same page in color with all three; SAVE COMPLETE · 2026 stamp, end-card lines, dedication.'),
 ]
 TW, TH = 760, 428; PAD = 26; COLS = 3; LAB = 92

@@ -3,10 +3,10 @@
 Engine support is live: `Actor.voxel({ back: true })` builds the rear half of each 3D hero from a back-view strip, mirrored
 about the feet anchor. Please add to assets/sprites + sprites.json, 36x44, anchor [18, 43], same palettes, 1-2 frame idle:
 - `charlie_back`: Charlie seen from behind: flat cap, curly hair at the nape, charcoal tee, the ACOUSTIC GUITAR on his back (strap diagonal), jeans, brown boots.
-- `ricky_back`: Ricky from behind: short black hair, blue/white vertical-striped shirt (sleeves rolled), Strat body visible at one hip (strap over the shoulder), jeans, white sneakers.
+- `max_back`: Max from behind: short black hair, blue/white vertical-striped shirt (sleeves rolled), Strat body visible at one hip (strap over the shoulder), jeans, white sneakers.
 - `jade_back_hairdown`: like the existing `jade_back` (big pale-blue dot + RARE EARTH under it), but with hair LONG and DOWN over the shoulders (pencil-in-hand moments). The pencils are in her hands (maybe a yellow pencil tip visible at each side), NOT in the bun.
 The names must match exactly (engine map `BACKS` in src/core/sprites.js). No code change is needed when they land.
-**DONE:** `assets/sprites/charlie_back.png`, `ricky_back.png`, `jade_back_hairdown.png` (2-frame idle, 36x44, anchor [18,43], palettes locked to each hero's strips), plus 4-frame `*_run` back strips (`charlie_back_run`, `ricky_back_run`, `jade_back_hairdown_run`). `jade_back_down` is an alias of `jade_back_hairdown` in sprites.json. Source: `assets/sheets/raw/backs_t1.png`; build: `tools/sprites/backs_cfg.py`. Known weakness: Jade's hand-held pencils read as dark nubs at the hips, not clearly yellow.
+**DONE:** `assets/sprites/charlie_back.png`, `max_back.png`, `jade_back_hairdown.png` (2-frame idle, 36x44, anchor [18,43], palettes locked to each hero's strips), plus 4-frame `*_run` back strips (`charlie_back_run`, `max_back_run`, `jade_back_hairdown_run`). `jade_back_down` is an alias of `jade_back_hairdown` in sprites.json. Source: `assets/sheets/raw/backs_t1.png`; build: `tools/sprites/backs_cfg.py`. Known weakness: Jade's hand-held pencils read as dark nubs at the hips, not clearly yellow.
 
 ## A-2 · Game-design pass (docs/game_design_acts1-3.md), filed 2026-10-15 by the coordinator, Jade-approved direction — DONE (art dept, 2026-10-15)
 Stand-ins for all of these exist in the keyframe mocks (`engine/out/mocks/A_sheet.jpg`, `B_sheet.jpg`; code `src/scenes/mocks/a_art.js`, `b_art.js`). Engine teams build against the names below now (stand-ins until the art lands; strips are read live from sprites.json). Conventions as before: 1 texel = 1 game pixel, NEAREST, palettes locked to each hero's existing strips, anchor = feet contact (hands for hanging strips). Every Jade strip passes the canon audit (yellow pencil bodies; blue-cap = rainbow core, pink/orange-cap = graphite core; caps never match; hair DOWN whenever pencils are in hand, bun with X-crossed pencils THROUGH it otherwise; white cropped racer jacket, orange stripes; no glasses).
@@ -17,10 +17,10 @@ Stand-ins for all of these exist in the keyframe mocks (`engine/out/mocks/A_shee
 **Priority 2 (new hero poses)**
 - `jade_twin_draw`: 44x44, 4 frames, no loop: hands at the bun → both pencils pulled out like twin swords → hair falling → stance, hair down, a pencil in each hand (blue cap and pink cap). Moment: 17.38.
 - `jade_erase`: 36x44, 3-frame loop, hair down: the graphite pencil flipped, rubbing with the PINK/ORANGE cap on a wall to her right (rubber crumbs baked in), the blue-cap pencil in her other hand.
-- `jade_dangle`, `ricky_dangle`: 36x44, 2 frames, hanging by ONE raised hand (anchor = that hand), with the other hand free to hold the next hero's hand (the human chain at 23.9, the parachute at 25.0, 35.6 and 40.9). Jade: hair down, a pencil in her free hand. Ricky: Strat on its strap.
-- `ricky_dangle_play`: 36x48, 2 frames: Ricky hanging from his guitar strap (looped over Charlie's boot), playing a sustained note with the neck pointing UP (the updraft at 40.6–41.6).
+- `jade_dangle`, `max_dangle`: 36x44, 2 frames, hanging by ONE raised hand (anchor = that hand), with the other hand free to hold the next hero's hand (the human chain at 23.9, the parachute at 25.0, 35.6 and 40.9). Jade: hair down, a pencil in her free hand. Max: Strat on its strap.
+- `max_dangle_play`: 36x48, 2 frames: Max hanging from his guitar strap (looped over Charlie's boot), playing a sustained note with the neck pointing UP (the updraft at 40.6–41.6).
 - `charlie_parachute_carry`: 48x56, 3 frames: Charlie under a BIG hat canopy (the hat crown inverted as a dome), both boots out for others to hang from. Anchor = boots.
-- `jade_read`, `charlie_read`, `ricky_read`: 36x44, 2 frames, holding an open page at chest height and reading (page drawn as a separate prop). Freeze at 43.89.
+- `jade_read`, `charlie_read`, `max_read`: 36x44, 2 frames, holding an open page at chest height and reading (page drawn as a separate prop). Freeze at 43.89.
 
 **Priority 3 (the Eraser)**
 - `eraser_blink_x2`: 132x124, 2 frames (eyes shut / annoyed half-lid), same pose as `eraser_chase_x2`. For "NOT VERY EFFECTIVE" at 17.38.
@@ -54,9 +54,9 @@ the front frame for idle, please.
 - `jade_run_hairdown_hi` (80x88, 2), `jade_back_hairdown_hi` (72x88, 2), `jade_back_hairdown_run_hi` (72x88, 4)
 - `jade_draw_rainbow_hi` / `jade_draw_graphite_hi` (144x88, 1), `jade_sing_hi` (112x88, 2)
 - `charlie_idle_hi`, `charlie_run_hi`, `charlie_back_hi`, `charlie_back_run_hi` (72x88; 2 / 6 / 2 / 4)
-- `ricky_idle_hi`, `ricky_run_hi`, `ricky_back_hi`, `ricky_back_run_hi` (72x88; 2 / 6 / 2 / 4)
+- `max_idle_hi`, `max_run_hi`, `max_back_hi`, `max_back_run_hi` (72x88; 2 / 6 / 2 / 4)
 **Priority 2:** `jade_jump_hi`, `jade_victory_hi` (80x88), `jade_drum_hi` (88x88), `charlie_jump_hi`, `charlie_hat_throw_hi` (88x88),
-`ricky_jump_hi`, `ricky_power_chord_hi` (128x88), `ricky_sustain_hi` (88x88), `ricky_victory_hi` (72x96, anchor [36,95]).
+`max_jump_hi`, `max_power_chord_hi` (128x88), `max_sustain_hi` (88x88), `max_victory_hi` (72x96, anchor [36,95]).
 **Priority 3 (bugs):** `bug_<name>_idle_hi` (68x68) and `bug_<name>_dance_hi` (68x80) for ladybug, beetle, moth, caterpillar, firefly.
 
 **Jade canon (audit every frame):** yellow pencil bodies; blue cap = rainbow core, pink/orange cap = graphite core, never
@@ -64,9 +64,9 @@ matching. Hair UP = bun with the two pencils crossed in an X THROUGH the bun (cr
 one side, both tips out the other); hair DOWN (long, over the shoulders) whenever a pencil is in hand; never both. White
 cropped racer jacket with orange stripes, ONE small pale-blue dot on the chest; back = big pale-blue dot + "RARE EARTH"
 lettering under it (at 2x the lettering can be real 5-px letters). No glasses. Charlie: flat cap, curly hair, charcoal tee,
-acoustic guitar on the back, jeans, brown boots. Ricky: short black hair, blue/white vertical-striped shirt sleeves rolled,
+acoustic guitar on the back, jeans, brown boots. Max: short black hair, blue/white vertical-striped shirt sleeves rolled,
 Strat, jeans, white sneakers. Reference for the target look: keyframes/concepts/k08b_coop_crossing.png (voxel heroes there
 are ~2x our density, faces readable).
 
-**DONE (A-2, art dept 2026-10-15):** all 17 names installed in `assets/sprites/` + sprites.json with the requested sizes/frame counts (backups in `assets/sheets/bak/`). Anchors: feet [w/2, h-1] except `jade_dangle` [27,2] / `ricky_dangle` [10,2] (the raised fist, aligned across frames), `ricky_dangle_play` [16,1] (top of the strap loop), `charlie_parachute_carry` [24,55] (bottom centre; per-frame boot grab points in its `boots` field), eraser x2 [66,123] (same as chase_x2), props bottom centre. `eraser_smear_x2` is a 4-level overlay registered to chase/blink, with `skid_offset` per skid frame. `eraser_peer_x2` has the "?" baked in. Spend $1.52 (7 calls, `art11_*`). Review: `assets/sheets/review/a2_*.png`; details + weak spots in `assets/sheets/NOTES.md` (A-2 section).
+**DONE (A-2, art dept 2026-10-15):** all 17 names installed in `assets/sprites/` + sprites.json with the requested sizes/frame counts (backups in `assets/sheets/bak/`). Anchors: feet [w/2, h-1] except `jade_dangle` [27,2] / `max_dangle` [10,2] (the raised fist, aligned across frames), `max_dangle_play` [16,1] (top of the strap loop), `charlie_parachute_carry` [24,55] (bottom centre; per-frame boot grab points in its `boots` field), eraser x2 [66,123] (same as chase_x2), props bottom centre. `eraser_smear_x2` is a 4-level overlay registered to chase/blink, with `skid_offset` per skid frame. `eraser_peer_x2` has the "?" baked in. Spend $1.52 (7 calls, `art11_*`). Review: `assets/sheets/review/a2_*.png`; details + weak spots in `assets/sheets/NOTES.md` (A-2 section).
 Known weak spots: Eraser skid/peer use round cartoon eyes rather than the heavy-lidded chase eyes; the hat canopy's peak is a small plank; dangle/read show only the blue-cap pencil; read strips carry a small plain page (prop pages are larger, place them beside the hands); smear overlay on skid needs `skid_offset`.

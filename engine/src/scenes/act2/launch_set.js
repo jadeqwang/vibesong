@@ -18,10 +18,10 @@ export const LAUNCH = {
   t: 77.757,                               // bar 47 downbeat (triplet roll starts)
   camera: { x: 192, y: 90, zoom: 1 },
   groundTop: 60, groundX: [-208, 432],      // multiples of 16 (tile grid)
-  party: { ricky: 54, charlie: 96, jade: 138 },   // v6: spread 42 px (one plate each)
+  party: { max: 54, charlie: 96, jade: 138 },   // v6: spread 42 px (one plate each)
   // pressure plates: centred on the party x, pressed (flush with groundTop, feet stay at y = 60) at these times.
-  // Front to back, one per chant syllable: Jade 从, Charlie 这里, Ricky (trailing, heaviest) 出 completes the exit.
-  plates: { w: 26, step: { jade: 72.466, charlie: 72.656, ricky: 73.057 } },
+  // Front to back, one per chant syllable: Jade 从, Charlie 这里, Max (trailing, heaviest) 出 completes the exit.
+  plates: { w: 26, step: { jade: 72.466, charlie: 72.656, max: 73.057 } },
   chu: { x: 180, y: 60, size: 96, erupt: 73.057 },
   fa: { x: 262, y: 60, size: 96, erupt: 73.555 },
   lights: { x: 158, reds: [75.27, 76.10, 76.93], green: 77.757 },

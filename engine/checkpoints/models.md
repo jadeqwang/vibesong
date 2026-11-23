@@ -14,7 +14,7 @@ Deliverables: out/review/models/face_jade_r5.jpg (k09 | r4 | r5), heads_turnarou
 Default FIGURE_SRC still 'carve'. Next: wait for the coordinator / Jade.
 r4 DONE (2026-10-16): heads + hair round complete and reported; bodies unchanged since r3. Default FIGURE_SRC still 'carve'.
 # >>> RESUME HERE (MODELS after round 4) <<<
-Deliverables (out/review/models/): face_{jade,charlie,ricky}_r4.jpg (keyframe | r3 | r4), heads_turnaround_r4.jpg,
+Deliverables (out/review/models/): face_{jade,charlie,max}_r4.jpg (keyframe | r3 | r4), heads_turnaround_r4.jpg,
 native_main_{101.5,108,107.7,118.4}_r4.jpg + inscene_r4.jpg, canon_audit_r4.md + canon_audit_3x_r4.jpg (+ portraits_r3 etc.).
 Next: wait for the coordinator / Jade. Regenerate heads: W=.../scratchpad/MODELS_team_r2/gate; models_gate.py specs $W; filter
 face_/head_ shots into heads.json; node tools/models_shots.js --fig native --res 1920x1080 --bench $W/heads.json;
@@ -28,16 +28,16 @@ R4 items -> status:
         + 1 catchlight), slightly larger + lower (taller forehead, high centre part), heart jaw tapering to a soft chin with no
         cheek stair-steps, small red lips, thin soft-black brows (image-left straight, image-right slight arch) with more space.
   2 [ ] Hair sheen: no speckles; 2-voxel-deep strand grooves + one smooth lighter crown band (k08b/k09).
-  3 [ ] Ricky hair: tousled rounded (k08b): fringe in 3-4 clumps over the forehead, crown volume, ears visible, lighter top.
+  3 [ ] Max hair: tousled rounded (k08b): fringe in 3-4 clumps over the forehead, crown volume, ears visible, lighter top.
   4 [ ] Charlie: rounder cap crown (brim flat), curls off the face.
   5 [ ] Eyes: hand-authored voxel masks per face (lattice-exact, not SDF thresholds).
-  Deliverables (_r4): face_{jade,charlie,ricky}_r4.jpg (keyframe | r3 | r4), heads-only turnaround, in-scene stills 101.5 / 108 /
+  Deliverables (_r4): face_{jade,charlie,max}_r4.jpg (keyframe | r3 | r4), heads-only turnaround, in-scene stills 101.5 / 108 /
   107.7 / 118.4 (--fig native --figscale 1.3), canon audit. Then STOP and report.
 
 # >>> RESUME HERE (MODELS round 3, updated 2026-10-16) <<<
 State: ROUND 3 COMPLETE, at the gate, reported. Default FIGURE_SRC still 'carve' (coordinator flips it after Jade sees the cuts).
 Deliverables (out/review/models/): heroes_vs_keyframes_sheet_r3.jpg, turnarounds_r3.jpg, actions_r3.jpg, portraits_r3/,
-face_{jade,charlie,ricky}_r3.jpg (keyframe face vs native, 1080p), {carve,native}_main_<t>_r3.jpg, canon_audit_r3.md +
+face_{jade,charlie,max}_r3.jpg (keyframe face vs native, 1080p), {carve,native}_main_<t>_r3.jpg, canon_audit_r3.md +
 canon_audit_3x_r3.jpg, native_run_82.8-85.8_r3.mp4 (shimmer check). Perf r3 native 1080p 101-102.25: 209.9 ms/frame wall
 (GPU 6.4 ms), init 12.8 s.
 Regenerate: same commands as the r2 block below, with suffix _r3, plus `models_gate.py faces $W _r3`. Render in-show stills ONE
@@ -55,7 +55,7 @@ R3 items (priority) -> status:
         defined brows (Jade: image-left straight, image-right slight arch), small mouth; Jade: larger eyes, high centre part, heart face.
   3 [x] FOLDS that survive shadow: creases 2 voxels deep + lighter value on fold ridges (pants / jeans).
   4 [x] POSES (native only): Charlie throw (wind-up -> follow-through across the body), shield (hat held out front, both hands, IK).
-  5 [x] Shimmer check: 3 s 960x540 run clip around 84 with --fig native; if Ricky's stripes / edge rings shimmer, fade the ring with
+  5 [x] Shimmer check: 3 s 960x540 run clip around 84 with --fig native; if Max's stripes / edge rings shimmer, fade the ring with
         screen-space voxel size.
   Deliverables: same sheets with _r3 (tools/models_gate.py sheets/audit $W _r3) + per-hero face side-by-side vs k08b/k09 at 1080p.
 Backups of the r2 state: out/bak_models/{heroes,voxfig,sdf}_r2.js.
@@ -77,7 +77,7 @@ Round-2 notes by item (coordinator, priority order) -> status:
   1 voxel read: DONE (voxel.js meshVoxelGrid opts { jitter, edge, inset, hashOrigin }, default off; heroes.js LOOK = jitter .045, edge .2, inset .15)
   2 sculpt: DONE first pass (puffy jacket + raised bands + ribbing + collar tab, cargo pockets + flaps + creases + pooled hem +
     free-hanging straps, big fists with the pencil through the grip at an angle, chunky sneakers / boots, Jade's hair clumps + side
-    locks + speckled sheen, Charlie's curl clumps under a seated cap, Ricky's fuller hair). Check against k08b 3x crops.
+    locks + speckled sheen, Charlie's curl clumps under a seated cap, Max's fuller hair). Check against k08b 3x crops.
   3 proportions: DONE (head ~1/5: skull 7.4 x 8.7 x 7.0, chunky limbs, k08b-like widths)
   4 scale: DONE SCALE = 1.3 (heroes.js; world units per design unit 0.702; ~69 world units tall vs carve ~52). Prop check:
     the turn's boomerang catches (82.42 / 85.66) and the battle's hat beats (113.3 / 117.3) are OK; battle.js hard-codes Charlie's
@@ -94,18 +94,18 @@ Backup of src/ before any edit: engine/out/bak_models/src/.
 ## Gate deliverables (engine/out/review/models/)
 - heroes_vs_keyframes_sheet.jpg: k08b / k09 crops next to the native figures at matching framing (bench), then carve (current
   default) vs native at the p2c times 84 / 101.5 / 104.6 / 108 (1080p, in the real show).
-- portraits/: 1080p jpg. {jade_up, jade_down, charlie_hat, charlie_nohat, ricky} x {front, 34, side, back}, jade_up_left,
-  act_* (jade run / draw_rainbow / draw_graphite / jump, charlie run / throw / shield, ricky run / chord / sustain).
+- portraits/: 1080p jpg. {jade_up, jade_down, charlie_hat, charlie_nohat, max} x {front, 34, side, back}, jade_up_left,
+  act_* (jade run / draw_rainbow / draw_graphite / jump, charlie run / throw / shield, max run / chord / sustain).
   Contact sheets: turnarounds_sheet.jpg, actions_sheet.jpg.
 - native_main_{084,101.5,104.6,108}.jpg: full-frame in-show stills.
-- canon_audit.md + canon_audit_3x.jpg: all Jade / Charlie / Ricky canon items PASS (details and caveats in the note).
+- canon_audit.md + canon_audit_3x.jpg: all Jade / Charlie / Max canon items PASS (details and caveats in the note).
 
 ## How it works
 - src/core/heromodels/sdf.js: SDF primitives (roundBox, cone, ellipsoid, superEllipsoid, clip, disp), voxelizer (paint
   priority per material, cuts, decals: volume recolour / axis projection / 'add' bumps), 3x5 decal font with per-glyph
   widths, voxelizeParts(): every rig part is voxelized from ITS OWN primitives (parts may overlap at rest, so a rotating limb
   never opens a hole in its neighbour) and meshed with voxel.js meshVoxelGrid (face-culled, baked AO 0.3).
-- src/core/heromodels/heroes.js: Jade (hair up / hair down), Charlie (cap / hatless), Ricky, and the native items (pencils,
+- src/core/heromodels/heroes.js: Jade (hair up / hair down), Charlie (cap / hatless), Max, and the native items (pencils,
   Strat, acoustic, flat cap). Mostly axis-aligned rounded boxes: tapered or slanted round shapes staircase into noisy
   'drips' at this density. Skeleton: neck 77, hip 47, knee 26.5, shoulders 73 (voxels); 0.54 world units per voxel
   (96 voxels = about 52 units, the same world height as the carved figures). nativeModel(vname) returns the carveFigure()
@@ -136,7 +136,7 @@ Wall time is dominated by the 1080p readback, so frame cost is at parity.
 - Flip: change the FIGURE_SRC default in voxfig.js (one line). Before that, do a motion review: R-MOD1 in CORE_REQUESTS
   (render.js `--fig` pass-through).
 - Gap list: see the report / canon_audit.md (in-scene framing tuned for the chibi figures, no front-play rig for
-  Charlie's acoustic, procedural poses only, Ricky's 1-voxel stripes untested in motion).
+  Charlie's acoustic, procedural poses only, Max's 1-voxel stripes untested in motion).
 
 ---
 # ROUND 2 (coordinator notes 2026-10-16: gate NOT passed: "flat low-poly blocks, thin and small in-scene")
@@ -146,7 +146,7 @@ Same switch, same API. Deliverables get an _r2 suffix in out/review/models/. Pla
 2. [ ] Sculpt: pants (pockets + flaps, knee creases, pooled hem break, straps hanging 1 voxel off), puffy jacket (rounded
    shoulders / sleeves, ribbed cuffs, band collar, raised orange arm bands), real fists with the pencil THROUGH the grip at
    an angle, chunky k08b sneakers, Jade's hair clumps + side locks + fuller crown + sheen, Charlie's curl clumps under a
-   seated cap, Ricky's hair volume.
+   seated cap, Max's hair volume.
 3. [ ] Stylized proportions: head about 1/5 of the height, chunkier limbs, bigger hands / feet, k08b silhouette widths.
 4. [ ] In-scene scale factor for native (about 1.3x, feet anchors unchanged); check props meet hands / plates / hats.
 5. [ ] Charlie front play rig (acoustic: back when idle, front for chord / sustain); Jade lunge draw (k09) if time allows.

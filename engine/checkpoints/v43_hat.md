@@ -15,12 +15,12 @@ Canon cap colour: sprites #d1a167 (tan), 3D native CHARLIE_PAL.cap #d4b47c (hero
 |---|---|---|
 | 14.98-15.7 | hat bounce pad (+ Jade's crate flip pose went graphite too) | kaizo.js `hat` Quad + `poseQ` untagged |
 | 19.3-20.1 | hat trampoline in the blossoms pit, BOING | kaizo.js `trampQ` untagged |
-| 23.3-25.4 | boomerang hat to the chain, then the hat parachute with the whole chain (Jade/Ricky dangles were graphite too) | `hat` + `poseQ` (P.charlie_parachute_carry, jade_dangle, ricky_dangle_play) |
+| 23.3-25.4 | boomerang hat to the chain, then the hat parachute with the whole chain (Jade/Max dangles were graphite too) | `hat` + `poseQ` (P.charlie_parachute_carry, jade_dangle, max_dangle_play) |
 | 26.3-27.2 | hat-shield dome over the three | kaizo.js `shieldDome` untagged |
 | 34.7-37.3 | parachute catch into the VOID (说出来 / 它就存在) | `poseQ` |
 | 39.8-40.4 | hat trampoline in the 未来 gap | `trampQ` |
 | 40.6-41.03 | parachute rise on 来 (Jade's 0:41 note; cuts to the chorus, where the canopy is part of the Actor = brown) | `poseQ` |
-| 42.7-43.5 | the boomerang hat that hooks Ricky's TAB (Jade's 0:44 note) | chorus.js drew it into the graded `fx` batch |
+| 42.7-43.5 | the boomerang hat that hooks Max's TAB (Jade's 0:44 note) | chorus.js drew it into the graded `fx` batch |
 | 61.3-~72 | "hat after hat": every thrown hat in flight + the hats sitting on chunks | chorus.js drew them into the graded `props` batch |
 | 77.95-80.8 | 3D trampoline in the turn's flat opening (pale grey-beige) | world/props.js `tm` not a hero material |
 
@@ -29,7 +29,7 @@ Checked and left alone: the 3D hats at 81.9-86.4 (boomerang, already brown under
 123.35-139.4 the bridge drains the WHOLE world to dusk (whole-scene grade, not a hat bug); after 139.4 the grade is off; paper cards and outro are full colour.
 
 ## Changes (all marked `(v43 hat)`)
-- src/scenes/act1/kaizo.js: `trampQ.userData.cs = 1` (line ~141); all three `poseQ` PoseQuads `cs = 1` (~477); `hat` + Ricky's `strap` `cs = 1` (~483); `shieldDome` `cs = 1` (~487).
+- src/scenes/act1/kaizo.js: `trampQ.userData.cs = 1` (line ~141); all three `poseQ` PoseQuads `cs = 1` (~477); `hat` + Max's `strap` `cs = 1` (~483); `shieldDome` `cs = 1` (~487).
   Side effect (intended): posed heroes (Jade's crate flip, the dangles) are now in canon colour like the walking Actors, not graphite.
 - src/scenes/act2/chorus.js: new `cHats` batch (Z.PROP, `cs = 1`, line ~103) for the hats in flight / on chunks (lines ~565, ~589, ~591);
   the boomerang now draws into `cFx` (cs 1) (~479); `canopy.userData.cs = 1` (~121; unused while the carry strip exists); begin/end lines updated.

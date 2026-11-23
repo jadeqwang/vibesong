@@ -8,14 +8,14 @@ Backups (before the first edit): engine/out/bak_r5/talos_r5/ (drop.js, verse2.js
 **M2 delivered (2026-10-17 ~15:20): stopped at the gate, nothing running.** out/review/talos_r5/m2.mp4 (86.385-107.2, 540p, 30 fps,
 audio, review flags + --r5; 22.7 MB), m2_sheet.jpg (one frame per second, 21 frames), m2_canon_crops.jpg (Jade at 2x from 1080p
 stills: 86.72 back, 93.6 running, 96.15 front). Checks on the final code (render_chk8.log.gz): beam-vs-solid 0, beam-vs-hero 0,
-hero-vs-prop 0, unsupported 1 frame off screen (Ricky 96.77, the lift-ride artefact). Default identity re-checked after the last
+hero-vs-prop 0, unsupported 1 frame off screen (Max 96.77, the lift-ride artefact). Default identity re-checked after the last
 edit batch: md5 identical, max diff 0. talos_dump.json absent.
 **M1b delivered (2026-10-17 ~15:00).** out/review/talos_r5/m1b_sheet.jpg = the four re-composed
 frames (86.4, 90.375, 101.2, 104.6) beside their keyframes + 92.9 (approved, unchanged); 1080p stills in out/review/talos_r5/m1/.
 Default identity after ALL edits: no-flag stills 90.4 / 104.6 at 1080p, md5 identical to the pre-edit baseline (3eb8821b / a2d51b78),
 max pixel diff 0. Checks (full 86.385-107.2 render, 30 fps, 627 frames, out/dev/collide_r5.mjs on out/dev/r5chk/render_chk7.log.gz):
-beam-vs-solid 0, beam-vs-hero 0, hero-vs-prop 0, unsupported 1 frame, off screen (Ricky 96.77, the lift-ride artefact below).
-Timing: Charlie lands on the plate 88.885 (0.027 s late), Ricky's lift hop-off 0.069 s late; Jade on the lip 93.65, at the gate
+beam-vs-solid 0, beam-vs-hero 0, hero-vs-prop 0, unsupported 1 frame, off screen (Max 96.77, the lift-ride artefact below).
+Timing: Charlie lands on the plate 88.885 (0.027 s late), Max's lift hop-off 0.069 s late; Jade on the lip 93.65, at the gate
 94.05 (field open 93.75-94.09). Next: M2 (540p mp4 with audio) on the coordinator's notes.
 - Earlier: test stills of every shot rendered at 540p (out/dev/r5a/, scratch) and fixed twice:
   the reveal focus (look_r5 `focus` on Jade), Charlie's glide path moved west of the standing slab, Room B's key turned to a 3/4
@@ -56,12 +56,12 @@ amp -> crystal (90.05, it snaps its aim) -> receiver (90.15), lamps 90.29/.32/.3
 20 % (91.27), receiver flickers with the firefly's off-beat glow (91.11-92.56) | heys 92.56/93.18/93.58 (lyrics_timed word onsets;
 the design doc's 92.9/93.2 are not the sung onsets): the firefly hops twice, flies off blinking ON the beat; the slab resumes 92.56,
 slams 92.86; the beam fades as it lies down (receiver latched) | Jade runs 92.86, colours the plank, field drops as she reaches the
-gate; Ricky runs 93.76; Charlie steps off 93.7, tips his hat 93.85.
+gate; Max runs 93.76; Charlie steps off 93.7, tips his hat 93.85.
 Shots: A1 86.385-88.052 reveal (hold) | A2 88.052-89.694 glide (spring cam behind Charlie) | A3 89.694-91.335 glamour + re-hit |
 A4 91.335-92.975 firefly close-up (the slab slams in its background) | A5 92.975-94.204 the crossing.
 
 ## Room 2 / Room B r5 (verse2_r5.js)
-Room 2: lift rise = liftRise5 (3 jerks to 40 % 95.9-96.18, stall, free after the poke 96.26, top 96.42; Ricky hops off 96.613 as r4);
+Room 2: lift rise = liftRise5 (3 jerks to 40 % 95.9-96.18, stall, free after the poke 96.26, top 96.42; Max hops off 96.613 as r4);
 gear housing (open cage) at (645,34,314) with the beetle circling inside (bug anim ringR), checker skin flickers + glitch rings on each
 jerk; Jade's poke = press() with the pencil fist on the cog (hit 96.2); the beetle rolls out west and away (gone 97.1). C1 lowered to
 y 52. C4 100.735-101.0: ladybug close-up on the cap as Charlie ducks (chest/head bend) through the gate.
@@ -86,10 +86,10 @@ to y 54. Eye-lines for all three on every beat (look specs).
 - Hand-over to battle_r5 at 107.13 -> 107.15: the ladybug rider = Q.ladybug (makeBug ladybug, s VOXEL*0.6, crawl, origin at the
   cap crown + (-3, -1.5, 0), rotation.y 0.4, anim idle), on Charlie's cap every Room B frame (the 4 swirl frames render this scene).
   Last Room B camera (B4 at 107.13): pos (1032, 67.0, 673), target (1110, 2, 435), fov 44, focus (1065, 30, 500); look_r5 fields
-  dof 0.4 / beam 0.85 / keyAz 34 / keyElev 18; Charlie is the last across (on the bridge, x ~1100), Jade and Ricky on mesa B.
+  dof 0.4 / beam 0.85 / keyAz 34 / keyElev 18; Charlie is the last across (on the bridge, x ~1100), Jade and Max on mesa B.
 - Beat list (song time; cuts on beats 209 / 213 / 217 / 221 / 224 / 230 / 234 / 240 / 245 / 247 / 250 / 252):
   86.45 (no pulse) | 86.63 / 86.87 / 87.13 the three strokes slam up (+0.2 s rise each), freeze 87.26-87.83 | 88.052 cut A2 |
-  88.30 Charlie pops the hat at the lip, lands on the plate 88.885 (accent 88.86, +0.027) | 89.06 Ricky plugs in | 89.68 receiver
+  88.30 Charlie pops the hat at the lip, lands on the plate 88.885 (accent 88.86, +0.027) | 89.06 Max plugs in | 89.68 receiver
   rises | 89.694 cut A3 | 89.95 chord, beam at the crystal 90.05, at the receiver 90.15, lamps 90.29/.32/.35, freeze 90.375-91.11 |
   91.11 re-hit: flicker + swing, jolt 91.27 | 91.335 cut A4 (firefly) | heys 92.56 / 93.18 / 93.58 (lyrics_timed word onsets): hops,
   flies off; slab resumes 92.56, slams 92.86 | 92.02 Jade runs, on the plank 92.9, lip 93.65, gate 94.05 (field 93.75-94.09) |
@@ -99,8 +99,8 @@ to y 54. Eye-lines for all three on every beat (look specs).
   stack) | 102.768 B2: point 102.78-103.06, nod 102.8, pickup 103.22-103.58, Charlie on the plate 103.45 (curtain opens) | 103.581
   first person, crosshair snaps 104.35-104.45, plant 104.7, receiver 2 lit 104.733 | 104.803 k08b frame, moth bonks 104.9 / 105.3
   (bridge stalls 0.2 s each), bridge full 105.64, spare hat out 105.26, on the plate 105.52, off 105.618, tip 105.68 | crossing
-  Jade 105.75, Ricky 105.8, Charlie 106.25 | 107.15 swirl (battle_r5).
-- Motion warnings left: Charlie's plate landing +0.027 s; Ricky's lift hop-off +0.069 s (accepted); "charlie move arriveAt 88.15 not
+  Jade 105.75, Max 105.8, Charlie 106.25 | 107.15 swirl (battle_r5).
+- Motion warnings left: Charlie's plate landing +0.027 s; Max's lift hop-off +0.069 s (accepted); "charlie move arriveAt 88.15 not
   reachable" (benign: he is at the lip by 88.2); "jade move arriveAt 95.92 not reachable" (she is at the poke spot by 95.95).
 
 ## REQUESTS
@@ -127,10 +127,10 @@ Verdict on M1: 92.9 approved; 86.4 / 90.375 / 101.2 / 104.6 re-composed as asked
    bite (its tip lands on the stub at (786,64), bridging the eraser bite); the 丿 strut leaves its east flank at mid-height so the
    crystal sits at chest height (y ~46, x ~845): the relay amp -> crystal -> receiver bends in plan only (crystal -> receiver passes
    the wall's end by ~28). Camera (676,50,-110) -> (740,42,230) fov 48, low behind the party: Jade (672,2) in front of the amp (the
-   tripod-equivalent spot), Ricky (648,-16) at its jack, Charlie far on the plate; the beam emerges past Jade as one diagonal to the
+   tripod-equivalent spot), Max (648,-16) at its jack, Charlie far on the plate; the beam emerges past Jade as one diagonal to the
    crystal, the lit receiver + gate a soft bright point at the centre, focus on Jade (dof 0.22), columns keep [], sky ~45 %.
 3. Room B: B1 101.0-102.768 holds the lock from behind the party at the terrace edge ((970,44,652) -> (1040,16,430), fov 50): the
-   stack takes the amp's shot (101.36), socket, curtain + receiver 2, plate; everyone stands (Ricky plugs in). New B2 102.768-103.581
+   stack takes the amp's shot (101.36), socket, curtain + receiver 2, plate; everyone stands (Max plugs in). New B2 102.768-103.581
    from the west ((846,44,588) -> (962,28,498)): Charlie points at the plate (standing, 102.78-103.06, an explicit shoulder euler
    with the back straight: pointArm()) and walks to it (on it 103.45: the curtain opens); Jade nods (102.8) and picks up the tripod
    (103.22-103.58). First person 103.581-104.803 (beat 247 -> 250).
@@ -147,7 +147,7 @@ Verdict on M1: 92.9 approved; 86.4 / 90.375 / 101.2 / 104.6 re-composed as asked
 - Default identity (no --r5, no flags): stills 90.4 / 104.6 at 1080p before any edit vs after all edits: md5 identical
   (3eb8821b... / a2d51b78...), max pixel diff 0.
 - Checks (talos_plan collisionReport + supportReport over a full 86.385-107.2 render at 30 fps, 627 frames; driver out/dev/collide_r5.mjs):
-  M1 (before the notes): beam-vs-solid 0, beam-vs-hero 0, hero-vs-prop 0, unsupported 1 frame off screen (Ricky's planted right foot
+  M1 (before the notes): beam-vs-solid 0, beam-vs-hero 0, hero-vs-prop 0, unsupported 1 frame off screen (Max's planted right foot
   at 96.77 rides the lift's locked ground for one frame after his hop-off: a motion_r2 artefact, see REQUESTS). M1b: see the report.
 
 ## Self-review against the three rules and the look rules
@@ -156,7 +156,7 @@ party at chest height: the road's bite + crumbs, the wall in the amp's line, the
 B opens on one bar (101.0-102.768) from the party's side: stack, socket, curtain, receiver 2, plate. Honest: at chest height the sea
 gap under the bite is hidden behind the far mesa's face; the chasm reads as "the road stops, a stub, crumbs, the far wall", not as
 water (the k07 reference camera is above head height). Rule 2 (one physical twist per room): Charlie's glide onto the plate
-(SHIP), Jade's three strokes = one slab (PAINT) and her colouring run, Ricky's chord as the relay / the metronome. Rule 3 (the
+(SHIP), Jade's three strokes = one slab (PAINT) and her colouring run, Max's chord as the relay / the metronome. Rule 3 (the
 enemies are here): the bite = the Eraser; the firefly on the lens (blinks off-beat, the receiver flickers), the beetle in the lift's
 housing (checker flicker + glitch rings), the ladybug on the cap.
 Look: cameras at chest height or lower in every shot (Room 2 at chest height relative to the terrace the heroes stand on, y 68 for a
@@ -176,14 +176,14 @@ mesa B's colonnade (> 3 columns) in the look_r5 default keep set; the reveal's s
 - The firefly 92.9 close-up no longer has the slab slamming in its background (the slab now falls south onto the stub, behind the
   camera); the slam at 92.86 is seen in A5 (cut 92.975) as settling dust.
 - In first person the far temple / colonnade columns of mesa B are not in look_r5's registry: ~3 near + several far columns show.
-- Ricky's hop-off (Room 2): one off-screen frame where his planted right foot stays at the lift's height after he left it (the
+- Max's hop-off (Room 2): one off-screen frame where his planted right foot stays at the lift's height after he left it (the
   planted foot "rides the ground it locked on", motion_r2). Request below.
 - Jade's third waypoint set is tuned by hand (the planner cut the stub's corner once); re-check after any Room A change.
 ## Open problems (honest, M1, kept)
 - Stele inscription readability at 86.4 (see above); the bite reads as a stub end, not as water below.
 - Charlie's point at 101.04-101.4 bends him forward (the shoulder slerp + the walk's turn) more than a clean point.
 - Charlie's run to the lip: the planner reports arriveAt 88.15 not reachable (starts 87.839 after the stop); he lands 0.027 s late
-  (88.887 for 88.86). Ricky's Room 2 hop-off lands 0.069 s late (the stuttering lift tops out at 96.36). Both < 0.1 s.
+  (88.887 for 88.86). Max's Room 2 hop-off lands 0.069 s late (the stuttering lift tops out at 96.36). Both < 0.1 s.
 - The canopy is Charlie's cap x4.4 (a flat cap seen from below); it reads as a cap-chute from the glide camera, less so from far.
 - The test-pulse splash on the wall (86.45) and the switch-4 click beam from the turn (86.385-86.585) both sit in the reveal.
 - The firefly's close-up background (92.9) shows blurred mesa-B columns at the far right (look_r5 keep [] culls only registered ones).

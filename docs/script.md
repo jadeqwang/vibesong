@@ -32,14 +32,14 @@ The first frame is already moving. Cream paper with a faint 16-bit dither, and a
 ### 0:04.21 to 0:07.0 · "PAINT IT, RUN IT, SHIP IT!" (one word per beat, six smash frames)
 Giant type fills the frame, Lost Vikings logo energy.
 - **4.21 PAINT / 4.62 IT**: Jade pulls the blue-eraser pencil from her bun, and a rainbow stroke floods the 画 with color. `PAINT IT` is stamped in rainbow.
-- **5.06 RUN / 5.46 IT**: Ricky's power chord fires a shockwave across the screen and hits a giant **▶** switch. `RUN IT`.
+- **5.06 RUN / 5.46 IT**: Max's power chord fires a shockwave across the screen and hits a giant **▶** switch. `RUN IT`.
 - **5.91 SHIP / 6.36 IT**: Charlie flips his hat, and a game cartridge drops out of it and clacks into a console slot. `SHIP IT`.
 - The drum stabs at 4.40, 5.04, 5.89 and 6.75 each get a 1-frame white flash and a type punch.
 
 ### 0:07.18 to 0:11.1 · CHARACTER SELECT (808 enters; whistle phrase 2)
 A Lost Vikings-style party select screen. Three portraits on a dark board. The cursor hops one portrait per bar (7.18, 8.89, 10.56), and each selected hero plays a 1-second ability demo loop with their bio card:
 - **CHARLIE** · *singer-songwriter · guitarist · tech demos* · ITEM: 🎩 HAT. The demo flicks through shield → parachute → trampoline → boomerang → "???". The ??? is a hat pulled out of the hat.
-- **RICKY** · *electric guitar · hacker · PM extraordinaire* · ITEM: 🎸 GUITAR. Demo: power chord flips a far switch → a sustained note becomes a bridge.
+- **MAX** · *electric guitar · hacker · PM extraordinaire* · ITEM: 🎸 GUITAR. Demo: power chord flips a far switch → a sustained note becomes a bridge.
 - **JADE** · *musician · scientist · poet · martial artist* · ITEM: ✏️✏️ TWO PENCILS. Graphite = **fixtures**, every-color = **functions**.
 (Bios are Jade's own wording, 2026-10-14.)
 
@@ -82,14 +82,14 @@ The void is the level editor: three heroes in a black-and-blueprint space where 
   - *the fixtures*: the graphite pencil draws a gray-box level in a single sweep: blocks, walls, pillars.
   - *the functions*: the every-color pencil touches it, and it **comes alive**. Platforms start moving, springs uncoil, doors open, a waterfall starts.
   - The words FIXTURES (graphite) and FUNCTIONS (rainbow) are carved into the geometry itself.
-- **59.45** "Oh oh oh": Ricky's power chords hit three far switches across the screen, one per "oh".
+- **59.45** "Oh oh oh": Max's power chords hit three far switches across the screen, one per "oh".
 - **61.30** "And everything goes from there" (held to about 68): the level they built auto-extends outward in every direction, faster and faster, as the camera pulls back.
 
 ### 1:07.8 to 1:20.8 · BUILD → SILENCE
 - **72.13** 一切从这里出发! (*everything starts from here!*), gang shout: **出发** ("set off") erupts as a giant launch ramp / starting gate, in rainbow.
 - **77.76** (triplet roll): Jade drums the roll with her two pencils on the blocks, and every hit spawns a block. Cut rate doubles to every half beat.
   - Charlie flips his hat into a trampoline, and the party bounces higher on each triplet.
-  - Ricky holds a rising note that becomes the ramp.
+  - Max holds a rising note that becomes the ramp.
 - **79.36** 一笔一画! (accent 79.56): the four characters slam onto the screen.
 - **79.64** (last hit): the three launch off the top of the ramp.
 - **79.87 to 80.805** (0.935 s of total silence): **freeze**, in mid-air at the apex. Nothing moves except one thing: the camera begins to rotate, by 2 degrees. The flat pixel screen *tilts*, and you see a sliver of depth behind the sprites. Wrong, uncanny, silent.
@@ -107,18 +107,18 @@ On the impact, the camera whips around about 80° and rises, from orthographic t
 ### 1:20.8 to 1:34.2 · DROP 1 (in 3D)
 - **81.87 to 86.15** (whistle hook): a soaring fly-over of the plaster world, with the party running along the causeway, which is the old 2D level strip continuing as a road.
 - **86.87** "FIXTURES!" + stop at 87.26 to 87.81: monumental graphite slabs slam up out of the ground around the party. Freeze.
-- **88.48 to 89.88** (whistle answer): Ricky aims.
-- **89.95** "FUNCTIONS!" + stop at 90.375 to 91.085: Ricky's chord fires a beam of sound that **connects** the slabs (Talos-style light connectors), and they light up and rotate into a bridge.
-- Accent-hit pairs (82.30/83.12, 85.59/86.41, 88.88/89.69): each one is a far switch that Ricky hits.
-- **92.56** "Hey hey hey": three quick co-op gestures, one per "hey" (Jade–Charlie high-five, Charlie–Ricky fist bump, all three point at the same far switch, Portal 2 "ping" style).
+- **88.48 to 89.88** (whistle answer): Max aims.
+- **89.95** "FUNCTIONS!" + stop at 90.375 to 91.085: Max's chord fires a beam of sound that **connects** the slabs (Talos-style light connectors), and they light up and rotate into a bridge.
+- Accent-hit pairs (82.30/83.12, 85.59/86.41, 88.88/89.69): each one is a far switch that Max hits.
+- **92.56** "Hey hey hey": three quick co-op gestures, one per "hey" (Jade–Charlie high-five, Charlie–Max fist bump, all three point at the same far switch, Portal 2 "ping" style).
 
 **Coloring by hand, one object at a time (1:22 to 1:50).** Jade's idea: the plaster world doesn't wait for the flood. From the drop on, Jade colors single objects with the blue-eraser pencil, one stroke each, on musical accents. Color grows from a few touches to a stage, so the rap-verse flood lands as scaling up what she's been doing by hand: one object at a time, then everything at once (one sentence → the whole screen).
 - **1:22 to 1:34, cypresses first**: on the whistle-hook notes (81.87 to 86.15) and the accent-hit pairs, she flicks the pencil at a cypress and it turns deep green from the tip down, with a little colored-pencil hatching edge (the same shader as the flood, scoped to one object). About 6 to 8 trees by the end of drop 1.
 - **94.22 "blossoms"**: the plaster meadow blooms in a wave, and this time the flowers *take color* in Jade's wake (a path of color through white).
 - **100.12 "because"**: the stone letters stay plaster (fixtures).
-- **101.0 "linked"**: Ricky's sound beam, redirected by the tripod, is the first colored light in the world (sound = color).
+- **101.0 "linked"**: Max's sound beam, redirected by the tripod, is the first colored light in the world (sound = color).
 - **107.15 世界 是我的舞台**: each stutter-stop spotlight is colored, and the amphitheater steps under each band member pick up color where the light hits. The stage looks great before the flood.
-- **Every interaction colors something (Jade's note):** Jade's pencil flick → a cypress; wherever Charlie's hat lands or bounces → that object; whatever Ricky's beam or power chord hits → that object; footsteps leave short trails of colored grass and flowers; the co-op crossing leaves the plate, tripod, receiver and 一 bridge colored.
+- **Every interaction colors something (Jade's note):** Jade's pencil flick → a cypress; wherever Charlie's hat lands or bounces → that object; whatever Max's beam or power chord hits → that object; footsteps leave short trails of colored grass and flowers; the co-op crossing leaves the plate, tripod, receiver and 一 bridge colored.
 - At the turn the only color is the causeway they drew (the 2D slice), the heroes, and the sky and sea.
 - Rule: about 25–30% of the frame at most is colored before 119.02. Large areas (hills, far ruins, the ground plane) stay plaster until the flood, so the flood still lands as the big moment.
 
@@ -128,10 +128,10 @@ On the impact, the camera whips around about 80° and rises, from orthographic t
 - **101.0** "my imagination is linked to my everyday life": **the co-op crossing (Talos Principle / Portal 2 co-op energy, no portals).** A chasm; across it, a retracted bridge and a beam receiver. Nobody can cross alone. It rhymes with verse 1, where "linked" was a hyperlink chain in 2D; here "linked" is literal: a beam linking emitter → tripod → receiver.
   - *"my imagination"*: Charlie steps onto a plaster pressure plate; a gate grinds open, revealing a Talos-style connector tripod. He has to stay on the plate.
   - *"is linked"*: Jade grabs the tripod, carries it to the cliff edge and plants it on a beat.
-  - *"to my everyday"*: Ricky holds a sustained note, and his sound wave is the "laser": the beam hits the tripod, which redirects it across the chasm into the receiver. The bridge extends, built from one long 一 stroke drawing itself across.
+  - *"to my everyday"*: Max holds a sustained note, and his sound wave is the "laser": the beam hits the tripod, which redirects it across the chasm into the receiver. The bridge extends, built from one long 一 stroke drawing itself across.
   - *"life"*: Charlie can't leave the plate, so he pulls a second hat out of his hat ("PMs wear many hats") and drops it on the plate to hold it down. All three cross together and land on the downbeat with a co-op high-five.
-  - Ricky's beam is the first colored light in the plaster world.
-- **107.15** 世界 是我的舞台 (*the world is my stage*), over three stutter stops (107.6 to 109.3): the ruins are an amphitheater, and on each stop a spotlight slams onto one band member, Jade, Charlie, Ricky. For one bar, they are a band on a stage.
+  - Max's beam is the first colored light in the plaster world.
+- **107.15** 世界 是我的舞台 (*the world is my stage*), over three stutter stops (107.6 to 109.3): the ruins are an amphitheater, and on each stop a spotlight slams onto one band member, Jade, Charlie, Max. For one bar, they are a band on a stage.
 
 ### 1:50.4 to 2:03.4 · RAP VERSE: the bug dance battle
 - **110.41** 不用背语法 我只说出想法 (*no need to memorize syntax, I just say what I'm thinking*): giant plaster textbooks marked SYNTAX / 语法 / `{ ; }` topple like dominoes. Jade walks straight past them, talking.
@@ -150,12 +150,12 @@ On the impact, the camera whips around about 80° and rises, from orthographic t
 - **123.18** 是一幅画 也是一段代码 (*it's a painting, and it's also code*): dusk.
   - The Eraser rises over the horizon, mountain-sized. When the drums drop out (124.5 to 129.3), it rubs: color drains, then geometry, until the world is erased to blank white paper with the three standing in it.
   - Cut to **PAPER**: a colored-pencil cutscene close-up of Jade singing, soft and sultry (a Seedance singing shot, built from the paper-style sheet). She holds up a sheet: one side a drawing, the other side code. She turns it slowly.
-- **125.86** 一笔一画 都是我的回答 (*every stroke is my answer*): Charlie and Ricky in PAPER style, listening.
+- **125.86** 一笔一画 都是我的回答 (*every stroke is my answer*): Charlie and Max in PAPER style, listening.
 - **129.36** (second couplet; drums return in half-time at about 130): back to the erased 3D world.
   - The Eraser's rubbing left **white trails** across the gray ground, and scattered stroke fragments float everywhere in 3D space, illegible chaos.
   - Jade looks at it like an artist: she holds up her pencil at arm's length, measuring (the painter's gesture).
-  - **Ricky's moment**: a sustained note becomes a sound-wave bridge spiraling up to a high vantage point.
-  - **Co-op callback**: the sound bridge runs short of the top. Ricky holds the note to keep it up while Charlie flips his hat into a trampoline and launches Jade the last stretch to the vantage point.
+  - **Max's moment**: a sustained note becomes a sound-wave bridge spiraling up to a high vantage point.
+  - **Co-op callback**: the sound bridge runs short of the top. Max holds the note to keep it up while Charlie flips his hat into a trampoline and launches Jade the last stretch to the vantage point.
 - **135.0 to 136.1** (triplet fill): she climbs, three steps, to the vantage point.
 
 ### 2:15.6 to 2:41.7 · FINAL CHORUS: the perspective lock
@@ -199,7 +199,7 @@ The resolution ladder: **pixel (2D) → voxel/plaster (3D) at drop 1 → the rea
 
 ## OUTRO (3:07 to 3:21.2)
 - **186.70** "Everything I love about life just blossoms" (free time, no drums): **PAPER**. Quiet. The three of them sit together on the 一 stroke at sunset like it's a bench, drawn in colored pencil, instruments in hand: the 2011 jam session, redrawn. A real flower blooms.
-- **191.30** "(that's it.)": no real photos (Jade's call, 2026-10-14). Instead, the camera pulls back from the colored-pencil scene to reveal it's a page in a sketchbook: the same 2011 jam, illustrated (a small room, string lights, a laptop, Charlie's acoustic, Ricky's Strat, Jade at the mic), drawn from the paper character sheets, never from photos. Lower-third, handwritten:
+- **191.30** "(that's it.)": no real photos (Jade's call, 2026-10-14). Instead, the camera pulls back from the colored-pencil scene to reveal it's a page in a sketchbook: the same 2011 jam, illustrated (a small room, string lights, a laptop, Charlie's acoustic, Max's Strat, Jade at the mic), drawn from the paper character sheets, never from photos. Lower-third, handwritten:
   - `Charlie wrote this in 2011.`
   - `We finally shipped it in 2026.`
 - **194.06** (synth pulse): back to the pixel title screen. `SAVE COMPLETE`.

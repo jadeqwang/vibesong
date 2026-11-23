@@ -24,12 +24,12 @@ Owns: engine/src/scenes/act5/spread.js, media/act5/frames/**, spread gen specs/t
    - **Light/colour.** Cards have a lit subject (stage cones on 05, screen glow on 04, warm key on 03); spread is an even flat sunset wash.
    - **Layout.** The sketchbook framing itself is fine (page edge, gutter), but the jam is a small vignette inside it; that is what shrinks the figures.
    **Plan:** new card-quality vignette for the right page: same sunset/sea/rainbow-一-bench scene, but a closer, staged composition (Jade centre front,
-   singing, knees-up; Charlie flat cap + acoustic image-left, Ricky striped shirt + Strat image-right, a step behind), drawn by NBP from the approved
+   singing, knees-up; Charlie flat cap + acoustic image-left, Max striped shirt + Strat image-right, a step behind), drawn by NBP from the approved
    card stills (05 v2, 03 v3) + the spread crop as references; composited onto the existing right-page paper (gutter/page edge kept) in the spreadR rect;
    animated with Seedance 2.5 + vocal stem (S0 ~186.45, ~9 s, real-time mapped), upscaled, installed as spreadR_v44 + spread_*_v44 textures.
 2. **New still — DONE (10:48).** NBP (nano-banana-pro, $0.1344 each, all logged in genlog, tags v44_spread_still_*):
-   a1/a2 (from scratch, 4 refs -> schema allows max 3; then 3 refs) cartoony, Ricky brown hair -> rejected; b1/b2 (edit of card 05), c1/c2 (zoom of the
-   spread crop): b1 best composition (knees-up, close) but Jade off-model; c1 OK; b2 too wide, c2 Ricky brown. b1f = face edit with card 05 + 03 heads
+   a1/a2 (from scratch, 4 refs -> schema allows max 3; then 3 refs) cartoony, Max brown hair -> rejected; b1/b2 (edit of card 05), c1/c2 (zoom of the
+   spread crop): b1 best composition (knees-up, close) but Jade off-model; c1 OK; b2 too wide, c2 Max brown. b1f = face edit with card 05 + 03 heads
    (ref_jadeface.jpg) -> Jade on-model; b1g1 = Charlie edit (young, curly dark hair, beige cap) + tips (still showed) -> **b1g1 chosen**.
    9 NBP calls = $1.21. Files: media/act5/_work/v44/{still_*.png, p_*.txt, ref_*.jpg}.
    NEW tools/cutscenes/pb_spread44_still.py (OSPY): Telea-removes the two lower pencil tips, blanks the old vignette on the right-page crop,

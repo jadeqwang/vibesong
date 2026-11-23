@@ -1,13 +1,13 @@
 """v4.6 v46_outro: the v45r2 hybrid (pb_spread45_hybrid.py, copied verbatim for steps 1-4) with the SHOULDER seam fixed.
 v4.5 cut at x~797 (max of the two ECC-tracked sleeve lines, then a vertical sky line x=800), so between take B's shoulder and that line
-a strip of take B's sea met the re-run's hill / Ricky's shirt on a straight vertical edge (worst ~186.8-188.6).
+a strip of take B's sea met the re-run's hill / Max's shirt on a straight vertical edge (worst ~186.8-188.6).
 v4.6, rows ~245-410 (neck, shoulder top, upper arm): the cut sits ON take B's own Jade outline, found per frame by a dynamic-programming
 path along the darkest pencil line in polar coordinates around Jade's shoulder (centre CX,CY = 650,330, angle -62..22 deg = DP rows, radius = columns,
 |dr|<=2 per 0.5 deg, temporal prior to the previous frame). The same DP finds the re-run's Jade outline; where it sits outside take B's
 (up to ~20-45 px further out) take B's outer WB px band is stretched radially onto it (as v4.5 did along the sleeve only), and the cut
 runs on that common outline: inside = take B's Jade, outside = the re-run's own background, drawn up to its Jade's shoulder (hill, sea,
-Ricky's shirt), so no vertical edge is left. (Inpainting the gap instead was tried: it smeared.) Rows above 238 and the fan's ends (neck, below the sleeve band ~370-390) blend back into the v4.5 composite.
-    $OSPY tools/cutscenes/pb_spread46_hybrid.py TAKE_B.mp4 RICKY_SRC.mp4 OUT.mp4 [--debug=DIR]
+Max's shirt), so no vertical edge is left. (Inpainting the gap instead was tried: it smeared.) Rows above 238 and the fan's ends (neck, below the sleeve band ~370-390) blend back into the v4.5 composite.
+    $OSPY tools/cutscenes/pb_spread46_hybrid.py TAKE_B.mp4 MAX_SRC.mp4 OUT.mp4 [--debug=DIR]
 """
 import sys, os, subprocess, numpy as np, cv2
 FF = "/home/jade/Documents/vibesong/.venv/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
@@ -36,7 +36,7 @@ for k in range(N):
     Ms.append(M)
 Ms = np.array(Ms)
 Ms = np.stack([cv2.GaussianBlur(Ms[:, i, j].reshape(-1, 1).astype(np.float64), (1, 0), 3).ravel() for i in range(2) for j in range(3)], 1).reshape(N, 2, 3).astype(np.float32)
-# 2. colour (background right of Jade, minus Ricky's box)
+# 2. colour (background right of Jade, minus Max's box)
 cm = np.zeros((H, W), bool); cm[30:300, 960:1160] = True; cm[0:90, 760:1150] = True
 CG = []
 for k in range(N):
@@ -95,7 +95,7 @@ seamsA = track(lambda k: gray(A[k]))
 seamsR = track(lambda k: gray(np.clip(aligned(k), 0, 255).astype(np.uint8)))
 seams = np.maximum(seamsA, seamsR)        # the cut sits right of BOTH Jades' sleeves; take B's sleeve is stretched to it (no ghost)
 feath = np.full(H, 2.0, np.float32); feath[:Y_TOP - 30] = 22.0; feath[Y_TOP - 30:Y_TOP] = np.linspace(22, 2, 30)
-print("seam x at y=400: take B", seamsA[:, 400].min().round(1), seamsA[:, 400].max().round(1), "| Ricky clip", seamsR[:, 400].min().round(1), seamsR[:, 400].max().round(1),
+print("seam x at y=400: take B", seamsA[:, 400].min().round(1), seamsA[:, 400].max().round(1), "| Max clip", seamsR[:, 400].min().round(1), seamsR[:, 400].max().round(1),
       "| max stretch px", (seamsR - seamsA).max().round(1))
 BAND = 24.0
 xs = np.arange(W, dtype=np.float32)[None, :]
@@ -167,7 +167,7 @@ def edges(r):
 
 for k in range(N):
     Rk = aligned(k)
-    # stretch take B's outer sleeve band [sA-BAND, sA] onto [sA-BAND, s] where the Ricky clip's Jade sits further right
+    # stretch take B's outer sleeve band [sA-BAND, sA] onto [sA-BAND, s] where the Max clip's Jade sits further right
     sA, s = seamsA[k][:, None], seams[k][:, None]
     lo = sA - BAND; f = np.clip((xs - lo) / np.maximum(s - lo, 1e-3), 0, 1)
     mapx = np.where((xs > lo) & (xs <= s + 2), lo + f * (sA - lo), xs).astype(np.float32)

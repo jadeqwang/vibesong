@@ -28,7 +28,7 @@ def sheet(path, groups, bg=(104, 122, 140)):
 if __name__ == "__main__":
     sheet(OUT + "a2_portrait_x8.png", [("portrait_jade", 8), ("portrait_jade_hairdown", 8)], bg=(29, 32, 48))
     sheet(OUT + "a2_jade_x8.png", [("jade_twin_draw", 8), ("jade_erase", 8), ("jade_dangle", 8), ("jade_read", 8)])
-    sheet(OUT + "a2_ricky_charlie_x8.png", [("ricky_dangle", 8), ("ricky_dangle_play", 8), ("ricky_read", 8),
+    sheet(OUT + "a2_max_charlie_x8.png", [("max_dangle", 8), ("max_dangle_play", 8), ("max_read", 8),
                                             ("charlie_parachute_carry", 8), ("charlie_read", 8)])
     sheet(OUT + "a2_eraser_x8.png", [("eraser_blink_x2", 4), ("eraser_skid_x2", 4), ("eraser_peer_x2", 4), ("eraser_smear_x2", 4)])
     sheet(OUT + "a2_props_x8.png", [("prop_page_zitie", 8), ("prop_page_tab", 8), ("prop_page_spec", 8), ("prop_hat_canopy", 8)])

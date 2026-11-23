@@ -3,5 +3,5 @@
 Layout: 3 rows x 2 columns, evenly spaced, all portraits the same size. Left column = NEUTRAL (calm, slight smile, eyes open). Right column = SINGING / EXCITED (mouth wide open singing, eyebrows up, eyes bright or happily closed).
 Row 1: JADE (from the attached sheets): East-Asian young woman, long black hair up in a messy bun with side strands framing the face, two YELLOW pencils stuck in the bun (one with a BLUE eraser cap, one with a PINK eraser cap), orange-and-black headphones round her neck, white jacket collar with orange stripe, black top.
 Row 2: CHARLIE: young man, curly dark-brown hair under a BEIGE flat newsboy cap, charcoal t-shirt, brown guitar strap across the chest.
-Row 3: RICKY: young East-Asian man, short spiky black hair, blue-and-white vertical-striped collared shirt, dark navy guitar strap.
+Row 3: MAX: young East-Asian man, short spiky black hair, blue-and-white vertical-striped collared shirt, dark navy guitar strap.
 Faces must be recognisable as the people in the attached reference sheets (face shape, hair, eyes) translated into tiny pixel art.

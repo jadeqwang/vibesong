@@ -7,7 +7,7 @@
 //   125.769  (accent) the world is blank paper; the three stand in it.          [PAPER slots 125.769 – 129.385]
 //   129.385  drums back (half-time): the erased page: white rub trails on the paper, graphite stroke shards floating
 //            everywhere. Jade holds her pencil out at arm's length (the painter's gesture)
-//   130.585  Ricky's sustained note becomes a sound-wave bridge spiralling up toward a floating 丶 (the vantage)
+//   130.585  Max's sustained note becomes a sound-wave bridge spiralling up toward a floating 丶 (the vantage)
 //   133.105  triplet roll: Charlie runs up first, flips his hat into a trampoline at the end of the (too short) bridge;
 //            Jade climbs on the triplets; 135.0 / 135.405 / 135.81 bounce, apex, land on the vantage
 //  FINAL CHORUS
@@ -39,17 +39,17 @@ import { envUniforms } from '../../env.js';
 import { getWorld, V, F, RT, E, J, SPIRAL, GROUND, GY, PAPER_Y, SUN, SUN_DAY, F5, RT5, at, yawFor, spiralPoint, placeHero, paint } from './world4.js';
 import { Overlay } from './overlay.js';
 import { makeAct4HUD } from './hud2d.js';   // (act4 M2) the second build bar + the speedrun split timer
-import { pose as figPose } from '../../core/voxfig.js';   // (v45_jam) Charlie + Ricky's strums keyed to the music (pose 'chord' with our own phase)
+import { pose as figPose } from '../../core/voxfig.js';   // (v45_jam) Charlie + Max's strums keyed to the music (pose 'chord' with our own phase)
 
-// (v45_jam, Jade 2026-10-19 on v4.4: "Like 2:30, they could be playing their guitars, or Ricky's guitar could be bringing light here")
+// (v45_jam, Jade 2026-10-19 on v4.4: "Like 2:30, they could be playing their guitars, or Max's guitar could be bringing light here")
 // the rebuild 149.786-154.26 ("That's it, the fixtures and the functions"). checkpoints/v45_jam.md
-//   null = v4.4 (they stand; Ricky one chord on "functions") | 'play' = both play (strums on the guitar events, nods, the stab
-//   together in the mini-stop, turn to each other on "functions") | 'light' = 'play' + every big strum of Ricky's sends a ring of warm
+//   null = v4.4 (they stand; Max one chord on "functions") | 'play' = both play (strums on the guitar events, nods, the stab
+//   together in the mini-stop, turn to each other on "functions") | 'light' = 'play' + every big strum of Max's sends a ring of warm
 //   light across the island (it lights the lamp, flares the guitar, lifts the sunset key)
 export const JAM_V45 = 'light';
-// (v45_jam, Jade 2026-10-19: "maybe also while they're flying on the composite bug/feature contraption, Ricky's guitar playing provides
-// power?") the party cart 161.728-168.075. null = v4.4 (Ricky strums the 8ths, Charlie idle until the button) | 'power' = both play;
-// Ricky (moved to the camera side, standing) powers it: every strum flares the lamp, kicks the wheels + dust, flaps the glider and
+// (v45_jam, Jade 2026-10-19: "maybe also while they're flying on the composite bug/feature contraption, Max's guitar playing provides
+// power?") the party cart 161.728-168.075. null = v4.4 (Max strums the 8ths, Charlie idle until the button) | 'power' = both play;
+// Max (moved to the camera side, standing) powers it: every strum flares the lamp, kicks the wheels + dust, flaps the glider and
 // steps the REALITY LV2 -> LV3 bar; his big strums send a ring of light from under the cart; the launch chord (166.275) leaves a ring
 // of light in the air behind it (the thrust). Charlie still SHIPS it (the button slam on 165.87)
 export const CART_V45 = 'power';
@@ -58,7 +58,7 @@ export const CART_V45 = 'power';
 // light from his guitar to the top 一, which snaps home on it (the snap was already on that hit) as the camera whips into Jade's eye
 export const LOCK_V45 = 'strum';
 // (v47_boss, Jade 2026-10-19 on v4.6 at 2:10) the boss fight 129.385-143.4 (docs/v47_boss_design.md): null = v4.6 | 'coverage' (establish /
-// Ricky casts / the charge) | 'coverage_ui' (+ two JRPG callouts: who casts the braid, what the Eraser does) | 'arena' (one locked wide)
+// Max casts / the charge) | 'coverage_ui' (+ two JRPG callouts: who casts the braid, what the Eraser does) | 'arena' (one locked wide)
 export const BOSS_V47 = 'coverage';   // (v48_act4, brief A5: the bridge is the quiet section) 'coverage_ui' = v4.7's callouts
 // (v48_act4, Jade 2026-10-21 agreed docs/v48_brief.md) null = v4.7 for each:
 //   LOCK_V48 'reveal' (A3): the 画 lock as an anamorphic REVEAL: one continuous move 135.6 -> 139.395 from a wrong angle (behind-left and
@@ -90,7 +90,7 @@ export async function setup(ctx) {
   const { W, heroes, field, PG, eraser, eraserS, flyCap, heldCap, rings, ringMat, feats, moreWheels, cartRig, spiral, tramp, pencil, bugs, lampLights, gate, gateGroup, sea, baseObjs, cams, ERASE, root } = Wd;
   const cam = cams.main;
   const ov = new Overlay(ctx);
-  const hud = makeAct4HUD(ctx, CART_V45 === 'power' ? { steps: cartSteps() } : {});   // (act4 M2) (v45_jam: the bar steps on Ricky's strums)
+  const hud = makeAct4HUD(ctx, CART_V45 === 'power' ? { steps: cartSteps() } : {});   // (act4 M2) (v45_jam: the bar steps on Max's strums)
   const bui = await makeBattleUI(ctx);   // (battle scene v2) the battle UI: THE ERASER draws near! (123.18) + the final-boss menu
   const fx = { flash: 0, fade: 0, flashColor: '#ffffff', fadeColor: '#000000' };
   // (act4 r5) round-5 staging (docs/game_design_half2_r5.md 123.18-173.02, checkpoints/act4_r5.md) behind --r5; every default path untouched
@@ -131,7 +131,7 @@ export async function setup(ctx) {
   const ERS = STAGE.clone().add(V(-50, 0, -80));               // the pink Eraser behind them
   const G0 = V(1505, GY, 450);                                 // the 出发 gate on mesa B's sea end
   // the band + bug-features exactly as Act III leaves them at 123.354 (src/scenes/act3/rap.js BAND / BUGP)
-  const BAND = { jade: V(1378, GY, 454), charlie: V(1402, GY, 442), ricky: V(1424, GY, 460) };
+  const BAND = { jade: V(1378, GY, 454), charlie: V(1402, GY, 442), max: V(1424, GY, 460) };
   const BUGP = { ladybug: V(1330, GY, 458), beetle: V(1306, GY, 446), moth: V(1318, GY + 22, 436), caterpillar: V(1280, GY, 462), firefly: V(1292, GY + 28, 470) };
   const HANDOVER_CAM = { pos: V(1380, 52, 610), tgt: V(1350, GY + 26, 430), fov: 52 };   // rap.js camera at 123.354
   // ---------------------------------------------------------------- (act4 M2) the rebuilt world: anchors
@@ -206,7 +206,7 @@ export async function setup(ctx) {
     SU.uAmp.value = 0.7 + 0.5 * T.beatPulse(t, 2, 0.12);
     SU.uGap.value.set(GAP[0], GAP[1]);   // (act4 M3) the caterpillar bridge spans this stretch
     SU.uBraid.value = B47 ? 1 : 0; { const m = spiral.children[0].material; const bl = B47 ? THREE.NormalBlending : THREE.AdditiveBlending; if (m.blending !== bl) { m.blending = bl; m.depthWrite = B47; m.needsUpdate = true; } }
-    if (B47) {   // (v47_boss) the braid: Ricky's strand climbs with his held note, each bug's strand races up after it (solid pencil colour, no gap: it can't be broken)
+    if (B47) {   // (v47_boss) the braid: Max's strand climbs with his held note, each bug's strand races up after it (solid pencil colour, no gap: it can't be broken)
       SU.uGap.value.set(2, 2);
       B.CAST.forEach((c, i) => { SU.uStrP.value[i] = i === 0 ? T.ease.out(T.clamp01((t - c.t0) / (K.ht[2] - c.t0 + 0.1))) : Math.min(SU.uStrP.value[0], T.ease.out(T.clamp01((t - c.t0) / 0.55))); SU.uStrC.value[i].copy(c.c); });
       SU.uFlash.value = 1.2 * T.pulse(t, [B.tFire], 0.3) + 1.6 * T.pulse(t, [B.tHit], 0.35); SU.uAmp.value = 0.85 + 0.25 * T.beatPulse(t, 2, 0.12) + 0.4 * T.pulse(t, [B.tHit], 0.4); }
@@ -295,12 +295,12 @@ export async function setup(ctx) {
   // ---------------------------------------------------------------- (act4 M1) THE FINAL BOSS JOINS (143.48 - 149.786)
   // Layout at EP2 (the Eraser, scale 200 = 320 units tall, face toward the vantage): the party walks up behind Jade; the
   // command window types `> an eraser` (UI); ENTER 147.358; the GLIDER swoops under Jade (147.6) and lifts her to its face
-  // (147.793); PAINT 148.191 (she hatches it pink); RUN 148.59 (Ricky's chord rings run up it: it smiles); SHIP 148.989
+  // (147.793); PAINT 148.191 (she hatches it pink); RUN 148.59 (Max's chord rings run up it: it smiles); SHIP 148.989
   // (Charlie pulls a hat out of his hat and flings it: it lands on its head at 149.388). 149.22 joined (UI).
   const toE = EP2.clone().sub(J).setY(0).normalize(), sideE = V(-toE.z, 0, toE.x);
   const offE = (p, f, sd, y = 0) => p.clone().addScaledVector(toE, f).addScaledVector(sideE, sd).add(V(0, y, 0));
   const stand = offE(EP2, -150, 0).setY(GY);
-  const SPOT = { charlie: offE(stand, -60, 62), ricky: offE(stand, -85, -66), lamp: offE(stand, -36, -34), button: offE(stand, -30, 32),
+  const SPOT = { charlie: offE(stand, -60, 62), max: offE(stand, -85, -66), lamp: offE(stand, -36, -34), button: offE(stand, -30, 32),
     wheel: offE(stand, -112, 22), bridge: offE(stand, -128, -26), glider: offE(stand, -150, -30, 48) };
   const PAINT_AT = offE(EP2, -122, -70, 168);         // glider origin while Jade paints (her head ~ at the face's eye line)
   const GL_K = 1.55;                                  // the glider grows to carry her (like Charlie's hat trampoline)
@@ -365,9 +365,9 @@ export async function setup(ctx) {
         flyCap.scale.setScalar(T.lerp(23, 200, e * e));
       }
     }
-    // ---- Ricky: walks up; RUN: the chord on 148.59, then sustains under the rings
-    const rw = walkIn(2, t, SPOT.ricky);
-    placeHero(H.ricky, rw.p, toE, { anim: rw.moving ? 'run' : t >= K.run - 0.03 ? (t < K.run + 0.3 ? 'chord' : 'sustain') : 'idle', t: t >= K.run - 0.03 ? t - (K.run - 0.03) : t, pencil: false });
+    // ---- Max: walks up; RUN: the chord on 148.59, then sustains under the rings
+    const rw = walkIn(2, t, SPOT.max);
+    placeHero(H.max, rw.p, toE, { anim: rw.moving ? 'run' : t >= K.run - 0.03 ? (t < K.run + 0.3 ? 'chord' : 'sustain') : 'idle', t: t >= K.run - 0.03 ? t - (K.run - 0.03) : t, pencil: false });
     // ---- the five features
     featureState(t, gl);
   }
@@ -383,10 +383,10 @@ export async function setup(ctx) {
     const brw = walkIn(6, t, SPOT.bridge); put('bridge', brw.p, cheer ? 'dance' : 'idle');
     put('glider', gl.p, gl.anim, gl.bank !== undefined ? { bank: gl.bank } : {}, gl.k, gl.yaw);
   }
-  // Ricky's chord rings (RUN): three rainbow rings sweep up the Eraser from its base and run the colour
+  // Max's chord rings (RUN): three rainbow rings sweep up the Eraser from its base and run the colour
   function ringState(t) {
     for (const r of rings) r.visible = false;
-    if (r5 && t >= K.gang && t < K.roll[0]) {   // (act4 r5) Ricky's rings run the colour up each chunk Jade colours
+    if (r5 && t >= K.gang && t < K.roll[0]) {   // (act4 r5) Max's rings run the colour up each chunk Jade colours
       if (inFront48(t)) return;   // (v48_act4) the chunks are out of this shot
       const ci = colourT.findIndex((x) => t >= x && t < x + 0.7); if (ci < 0) return; ringMat.uniforms.uT.value = t; ringMat.uniforms.uA.value = 1;
       rings.forEach((r, i) => { const u = T.span(t, colourT[ci] + 0.1 * i, colourT[ci] + 0.1 * i + 0.4); if (u <= 0 || u >= 1) return; r.visible = true;
@@ -453,7 +453,7 @@ export async function setup(ctx) {
 
   // ---------------------------------------------------------------- (act4 M3) the features on the erased page (129.385 -> the band cut)
   // the firefly LAMP stands by Jade and lights the coloured shards so she can measure them; the caterpillar BRIDGE crawls up and
-  // spans the gap in Ricky's sound-wave spiral; the glider circles, the wheel and the button wait with Charlie and Ricky
+  // spans the gap in Max's sound-wave spiral; the glider circles, the wheel and the button wait with Charlie and Max
   const GAP = [0.5, 0.6];
   const LAMP_P = at(GROUND.jade, 26, 20).setY(GY);
   const tBridge = T.nearestBeat(131.75, 2);
@@ -462,7 +462,7 @@ export async function setup(ctx) {
     if (t < K.dBack || t >= K.stop) return;
     const beat = T.beatAt(t);
     const put = (name, p, anim, o = {}, k = 1, yaw = yawFor(F)) => { const f = feats[name]; f.visible = true; f.position.copy(p); f.rotation.set(0, yaw, 0); f.scale.setScalar(k); f.set({ anim, t, beat, ...o }); return f; };
-    if (B47) {   // (v47_boss) the five bug-features in front of Ricky, each feeding its colour into the spiral's base (feedState) on its 8th
+    if (B47) {   // (v47_boss) the five bug-features in front of Max, each feeding its colour into the spiral's base (feedState) on its 8th
       const src = {}; const toSp = (p) => yawFor(_sp0.clone().sub(p).setY(0).normalize());
       const cast = (n) => T.pulse(t, [B.castOf(n).t0 + 0.02], 0.28);   // the bug hops + pops when its colour joins
       put('lamp', B.P.lamp.clone().add(V(0, 12 * cast('lamp'), 0)), 'use', { glow: 1 }, 1 + 0.2 * cast('lamp'), toSp(B.P.lamp)); lampLights[0].position.copy(B.P.lamp).add(V(0, 30, 0)); lampLights[0].intensity = 2600 * (0.92 + 0.08 * Math.sin(t * 2.1)) * (1 + 0.6 * T.pulse(t, [B.tFire, B.tHit], 0.3));
@@ -473,12 +473,12 @@ export async function setup(ctx) {
       const a = (t - K.dBack) * 1.1; const gp = B.P.glider.clone().addScaledVector(B.u, 30 * Math.cos(a)).addScaledVector(B.w, 22 * Math.sin(a)); gp.y += 6 * Math.sin(t * 1.3) + 10 * cast('glider');
       put('glider', gp, 'use', {}, 1, yawFor(B.u.clone().multiplyScalar(-Math.sin(a)).addScaledVector(B.w, Math.cos(a))));
       for (const n of ['lamp', 'button', 'wheel', 'bridge', 'glider']) { const f = feats[n]; src[n] = f.position.clone().add(V(0, n === 'glider' ? 0 : 14, 0)); }
-      const gtr = heroes.ricky.visible ? figOf(heroes.ricky)?.items.guitar : null;   // Ricky's beam leaves his headstock (past the fret point along the neck)
-      if (gtr) { gtr.updateWorldMatrix(true, false); const U = gtr.userData; src.ricky = gtr.localToWorld(U.fret.clone().add(U.fret.clone().sub(U.strum).multiplyScalar(0.42))); }
+      const gtr = heroes.max.visible ? figOf(heroes.max)?.items.guitar : null;   // Max's beam leaves his headstock (past the fret point along the neck)
+      if (gtr) { gtr.updateWorldMatrix(true, false); const U = gtr.userData; src.max = gtr.localToWorld(U.fret.clone().add(U.fret.clone().sub(U.strum).multiplyScalar(0.42))); }
       feedState(t, src); return;
     }
     put('lamp', LAMP_P, 'use', { glow: 1 }, 1, yawFor(F) + 0.6); lampLights[0].position.copy(LAMP_P).add(V(0, 30, 0)); lampLights[0].intensity = 2600 * (0.92 + 0.08 * Math.sin(t * 2.1));
-    put('button', at(GROUND.ricky, 12, -28).setY(GY), 'idle', {}, 1, yawFor(F) - 0.4);
+    put('button', at(GROUND.max, 12, -28).setY(GY), 'idle', {}, 1, yawFor(F) - 0.4);
     put('wheel', at(GROUND.charlie, -22, 26).setY(GY), 'idle', {}, 1, yawFor(RT));
     const a = (t - K.dBack) * 0.7; put('glider', at(SPIRAL.c, Math.cos(a) * 70, Math.sin(a) * 70).setY(GY + 105 + 6 * Math.sin(t * 1.3)), 'use', {}, 1, yawFor(V(-Math.sin(a), 0, Math.cos(a)).applyAxisAngle(V(0, 1, 0), 0)));
     // the bridge: waits by the spiral, then crawls up into the gap (it "spans one gap between shards on the way up")
@@ -494,7 +494,7 @@ export async function setup(ctx) {
   const BRIDGE_DECK = (() => { const b = new THREE.Box3().setFromObject(feats.bridge); return Number.isFinite(b.max.y) ? b.max.y * 0.8 : 6; })();
 
   // ================================================================ (v47_boss) THE BOSS FIGHT 129.385-143.4 (docs/v47_boss_design.md)
-  // The Eraser charges the party, rubbing the left stroke of 凵 into the page on every beat; Ricky's held note (130.585) leaves his
+  // The Eraser charges the party, rubbing the left stroke of 凵 into the page on every beat; Max's held note (130.585) leaves his
   // headstock as a beam and becomes the spiral; the five bug-features braid their own colours into it on the 8ths; on the half-time
   // hit 131.785 the braid fires a ring of coloured pencil along the page that meets the Eraser at the corner of 凵 on 132.603 and
   // knocks it sideways (the bottom stroke = its skid); it backs off rubbing the right stroke. Every attack drew part of 画.
@@ -514,13 +514,13 @@ export async function setup(ctx) {
     let qc = 0, best = 1e9; for (let i = 0; i <= 200; i++) { const d = tr6(i / 200).distanceTo(E); if (d < best) { best = d; qc = i / 200; } }
     const beats = T.beatsIn(K.dBack - 0.01, K.ht[3] + 0.01, 1);   // the charge: one push per beat
     const tHit = T.nearestBeat(132.603), tFire = K.ht[2], tSkid = K.ht[3], tHome = K.lineFC - 0.25;
-    const e8 = T.beatsIn(K.ht[1] - 0.01, K.ht[2] + 0.01, 2);       // the roll call: Ricky + the five bugs on the 8ths
-    // casters: [feature | 'ricky', strand colour, start]
-    const CAST = [['ricky', V(0.1, 0.45, 1.0)], ['lamp', V(1.0, 0.66, 0.04)], ['button', V(1.0, 0.08, 0.1)], ['bridge', V(0.22, 0.95, 0.12)], ['wheel', V(0.0, 0.85, 0.72)], ['glider', V(0.62, 0.22, 1.0)]]   // saturated pencil colours (they must survive the colour script's drain: HSV sat > 0.62)
+    const e8 = T.beatsIn(K.ht[1] - 0.01, K.ht[2] + 0.01, 2);       // the roll call: Max + the five bugs on the 8ths
+    // casters: [feature | 'max', strand colour, start]
+    const CAST = [['max', V(0.1, 0.45, 1.0)], ['lamp', V(1.0, 0.66, 0.04)], ['button', V(1.0, 0.08, 0.1)], ['bridge', V(0.22, 0.95, 0.12)], ['wheel', V(0.0, 0.85, 0.72)], ['glider', V(0.62, 0.22, 1.0)]]   // saturated pencil colours (they must survive the colour script's drain: HSV sat > 0.62)
       .map(([who, c], i) => ({ who, c, t0: e8[Math.min(i, e8.length - 1)] }));
     const P = {   // spots: a along F5 (screen right in the side view), b along RT5 (toward the side camera)
-      ricky: L(-64, -6), charlie: L(-132, -34), jade: L(52, -52),
-      lamp: L(-18, 34), button: L(-102, 42), wheel: L(-152, 12), bridge: L(-60, 64), glider: L(-30, -10, 112) };   // all five in front of Ricky, in S2's frame
+      max: L(-64, -6), charlie: L(-132, -34), jade: L(52, -52),
+      lamp: L(-18, 34), button: L(-102, 42), wheel: L(-152, 12), bridge: L(-60, 64), glider: L(-30, -10, 112) };   // all five in front of Max, in S2's frame
     const castOf = (n) => CAST.find((c) => c.who === n);
     return { C0, u, w, L, tr6, tr7, qc, beats, tHit, tFire, tSkid, tHome, e8, CAST, P, castOf };
   })();
@@ -547,7 +547,7 @@ export async function setup(ctx) {
     const d = look.clone().sub(pos); const sc = t < B.tHome - 0.6 ? FIGHT_SC : T.lerp(FIGHT_SC, 290, T.span(t, B.tHome - 0.6, B.tHome, T.ease.inOut));
     return { pos, sc, yaw: Math.atan2(d.x, d.z), tilt, q6, q7, st: { face, blink, scrub, lean, squash, crumbs: true } };
   }
-  // the casters' feeds: an arc of colour from each caster into the base of the spiral (Ricky's from his headstock)
+  // the casters' feeds: an arc of colour from each caster into the base of the spiral (Max's from his headstock)
   const feeds = B.CAST.map(({ c }) => {
     const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ transparent: true, depthWrite: true, blending: THREE.NormalBlending, side: THREE.DoubleSide,   // depthWrite: the post haze / DOF read the beam's own depth, not the sky's (else it washes out)
       uniforms: { uC: { value: c.clone() }, uF: { value: 0 }, uT: { value: 0 }, uA: { value: 1 }, uB: { value: 0 } },
@@ -618,7 +618,7 @@ export async function setup(ctx) {
     beacon.position.copy(J).add(V(0, 1, 0)); beacon.scale.set(5, 170, 5); beacon.material.uniforms.uA.value = (0.16 + 0.14 * p) * out; beacon.visible = !charge;
   }
   // (v47_boss 'coverage_ui') JRPG callouts in the battle UI's own window + pixel font (battle_ui.js win() / fp10), top of frame, clear of the
-  // subtitle band, only during the cast and the charge: WHO casts the braid (Ricky + the five bugs, each square lights in its colour as it
+  // subtitle band, only during the cast and the charge: WHO casts the braid (Max + the five bugs, each square lights in its colour as it
   // joins), WHAT the Eraser does, and the rule on the hit
   const B47UI = BOSS_V47 === 'coverage_ui';
   const UIC = { navy0: '#0d1022', navy1: '#161b38', navy2: '#222a52', slate: '#5a6080', gold: '#f5c542', goldHi: '#ffe58a', white: '#ffffff', red: '#ff4d6d' };
@@ -634,9 +634,9 @@ export async function setup(ctx) {
     if (!B47UI || t < K.ht[1] || t >= K.trip[0]) return;
     let key, paint, lw, lh, right = false;
     const pop = (t0) => (t - t0 < 0.07 ? 1 : 0);
-    if (t < B.tFire) {   // WHO: RICKY + BUGS · LIGHT BRAID, the five squares light on the 8ths
+    if (t < B.tFire) {   // WHO: MAX + BUGS · LIGHT BRAID, the five squares light on the 8ths
       const n = B.CAST.filter((c) => t >= c.t0).length - 1;
-      const r1 = uiTxt({ spans: [{ text: 'RICKY', color: hex(B.CAST[0].c.clone().addScalar(0.25)) }, { text: ' + BUGS', color: UIC.white }], font: 'fp10' });
+      const r1 = uiTxt({ spans: [{ text: 'MAX', color: hex(B.CAST[0].c.clone().addScalar(0.25)) }, { text: ' + BUGS', color: UIC.white }], font: 'fp10' });
       const r2 = uiTxt({ text: 'LIGHT BRAID', font: 'fp10', color: UIC.goldHi });
       lw = Math.max(r1.w + 5 * 9 + 10, r2.w) + 16; lh = 34; key = `who|${n}|${pop(B.CAST[Math.max(0, n)].t0)}`;
       paint = (g) => { uiWin(g, 0, 0, lw - 1, lh - 1, pop(B.CAST[Math.max(0, n)].t0) ? UIC.white : UIC.gold); g.drawImage(r1.canvas, 7, 4);
@@ -672,17 +672,17 @@ export async function setup(ctx) {
       return;
     }
     if (t < (r5 ? K.down : K.slam + 4.0) && t < K.down) {   // (v4b) r5: the vantage holds to the paper card (143.48): the front-on reaction shot
-      // ---------------- Ricky: sustain at the spiral base from the 2nd half-time hit
+      // ---------------- Max: sustain at the spiral base from the 2nd half-time hit
       const rp = at(spiralPoint(0), -14, 12).setY(GY);
-      if (B47) {   // (v47_boss) Ricky plays the band back in, then HOLDS the note: the beam leaves his headstock (feedState) and becomes the spiral
+      if (B47) {   // (v47_boss) Max plays the band back in, then HOLDS the note: the beam leaves his headstock (feedState) and becomes the spiral
         const rd = B.u.clone().multiplyScalar(0.55).addScaledVector(B.w, 0.83).normalize();
-        if (t < K.ht[1]) playFig(H.ricky, 'ricky', B.P.ricky, rd, strumP(t, T.beatsIn(K.dBack - 0.01, K.ht[1], 1), 0.08), { nod: T.beatPulse(t, 1, 0.13), lean: 0, dip: 0.4 * T.beatPulse(t, 2, 0.09) });
-        else playFig(H.ricky, 'ricky', B.P.ricky, rd, 0.75, { anim: 'sustain', nod: 0, lean: 0.8 * T.ease.out(T.span(t, K.ht[1], K.ht[1] + 0.25)) + 0.5 * T.pulse(t, [B.tFire, B.tHit], 0.3), dip: 0 });
-      } else if (t >= K.ht[1]) placeHero(H.ricky, rp, F.clone().negate().addScaledVector(RT, 0.2), { anim: 'sustain', t, pencil: false });
-      else placeHero(H.ricky, GROUND.ricky, fwd, { anim: 'idle', t: t + 0.5, pencil: false });
+        if (t < K.ht[1]) playFig(H.max, 'max', B.P.max, rd, strumP(t, T.beatsIn(K.dBack - 0.01, K.ht[1], 1), 0.08), { nod: T.beatPulse(t, 1, 0.13), lean: 0, dip: 0.4 * T.beatPulse(t, 2, 0.09) });
+        else playFig(H.max, 'max', B.P.max, rd, 0.75, { anim: 'sustain', nod: 0, lean: 0.8 * T.ease.out(T.span(t, K.ht[1], K.ht[1] + 0.25)) + 0.5 * T.pulse(t, [B.tFire, B.tHit], 0.3), dip: 0 });
+      } else if (t >= K.ht[1]) placeHero(H.max, rp, F.clone().negate().addScaledVector(RT, 0.2), { anim: 'sustain', t, pencil: false });
+      else placeHero(H.max, GROUND.max, fwd, { anim: 'idle', t: t + 0.5, pencil: false });
       // ---------------- Charlie: up the spiral first (132.2 -> 134.35), hat trampoline at the end
       const cT0 = B47 ? K.ht[3] : K.ht[2] + 0.4, cT1 = K.trip[0] + 1.2;
-      if (B47 && t < B.tHit) playFig(H.charlie, 'charlie', B.P.charlie, B.u.clone().multiplyScalar(0.5).addScaledVector(B.w, 0.87).normalize(), strumP(t, T.beatsIn(K.dBack - 0.01, B.tHit, 2), 0.06), { nod: T.beatPulse(t + 0.05, 1, 0.13), lean: 0.4 * T.pulse(t, [B.tFire], 0.3), dip: T.beatPulse(t, 2, 0.09), swing: T.span(t, K.dBack, K.dBack + 0.32) });   // (v47_boss) Charlie strums the 8ths with Ricky
+      if (B47 && t < B.tHit) playFig(H.charlie, 'charlie', B.P.charlie, B.u.clone().multiplyScalar(0.5).addScaledVector(B.w, 0.87).normalize(), strumP(t, T.beatsIn(K.dBack - 0.01, B.tHit, 2), 0.06), { nod: T.beatPulse(t + 0.05, 1, 0.13), lean: 0.4 * T.pulse(t, [B.tFire], 0.3), dip: T.beatPulse(t, 2, 0.09), swing: T.span(t, K.dBack, K.dBack + 0.32) });   // (v47_boss) Charlie strums the 8ths with Max
       else if (B47 && t < cT0) { const k = T.span(t, B.tHit, cT0); const p = lerpV(B.P.charlie, spiralPoint(0, 3), k); placeHero(H.charlie, p, spiralPoint(0, 3).sub(B.P.charlie).setY(0).normalize(), { anim: 'run', t, pencil: false }); }   // (v47_boss) on the hit he dashes for the spiral
       else if (t < cT0) placeHero(H.charlie, GROUND.charlie, fwd, { anim: 'idle', t: t + 0.2, pencil: false });
       else {
@@ -742,7 +742,7 @@ export async function setup(ctx) {
   // ================================================================ (act4 M2) 149.786 -> 173.02
   // REBUILD 149.786-154.26: Jade redraws the fixtures (the world comes back as a wave from her), hopping on "fixtures" and
   //   "functions"; the pink Eraser follows her and rubs out her stray lines; the graphite slab gag (drawn -> alive).
-  // GANG 154.26-160.83: all nine in parallel, facing the camera: Jade colours the chunks Charlie's hats seed, Ricky's rings run
+  // GANG 154.26-160.83: all nine in parallel, facing the camera: Jade colours the chunks Charlie's hats seed, Max's rings run
   //   them, the Eraser cleans, the wheel hauls, the glider flies, the lamp lights, the bridge spans, the button blinks.
   // ROLL 160.83-161.715: the features click together into the PARTY CART on the 16ths; everyone piles on.
   // BUILD 161.728-165.87: the cart revs at the start line while 出发 draws itself (the countdown); 165.87 Charlie SLAMS the
@@ -752,20 +752,20 @@ export async function setup(ctx) {
     const h = hops[k - 1]; const u = k ? T.ease.inOut(T.clamp01((t - h) / 0.26)) : 1;
     const p = k ? lerpV(RBP[k - 1], RBP[k], u) : RBP[0].clone(); if (k && u < 1) p.y += 10 * Math.sin(Math.PI * u); return { p, moving: k && u < 1 }; };
   const GANG3 = {   // the gang on / around the stage disc, facing +x (the camera, the low sun behind it)
-    jade: V(1394, 0, 452), ricky: V(1384, 0, 414), charlie: V(1384, 0, 490), eraser: V(1346, 0, 476),
+    jade: V(1394, 0, 452), max: V(1384, 0, 414), charlie: V(1384, 0, 490), eraser: V(1346, 0, 476),
     lamp: V(1402, 0, 384), button: V(1404, 0, 518), bridge: V(1322, 0, 430), wheel: V(1300, 0, 450), glider: V(1350, 0, 450),
   };
   // (act4 r5) the swarm: ONE locked wide from above and behind (camera at x ~1160 looking +x into the sunset), nine lanes in nine
-  // screen regions: near row Ricky L / Jade C / Charlie R (backs to us, working forward), mid row the Eraser L / the chunks + bridge C /
+  // screen regions: near row Max L / Jade C / Charlie R (backs to us, working forward), mid row the Eraser L / the chunks + bridge C /
   // the wheel's haul lane R, far row the lamp L / the glider top-C / the button R
   const GANG5 = {
-    jade: V(1262, 0, 452), ricky: V(1250, 0, 372), charlie: V(1250, 0, 532), eraser: V(1340, 0, 346),
+    jade: V(1262, 0, 452), max: V(1250, 0, 372), charlie: V(1250, 0, 532), eraser: V(1340, 0, 346),
     lamp: V(1452, 0, 376), button: V(1452, 0, 530), bridge: V(1372, 0, 452), wheel: V(1330, 0, 548), glider: V(1402, 0, 452),
   };
   const GANG = r5 ? GANG5 : GANG3;
   // (v48_act4) A4b the front-on peak shot (155.363-156.956, V4B.swarm[0..1]): the three in a line, the Eraser + features flanking at the
   // frame edges a step behind (screen right = -z from the camera at +x); everyone pops back to their lanes on the next cut
-  const FL48 = { ricky: V(1258, 0, 400), jade: V(1262, 0, 452), charlie: V(1258, 0, 504), eraser: V(1226, 0, 322), wheel: V(1252, 0, 290),
+  const FL48 = { max: V(1258, 0, 400), jade: V(1262, 0, 452), charlie: V(1258, 0, 504), eraser: V(1226, 0, 322), wheel: V(1252, 0, 290),
     lamp: V(1244, 0, 590), button: V(1262, 0, 566), bridge: V(1224, 0, 616), glider: V(1196, GY + 128, 452) };
   FL48.e8 = T.beatsIn(155.36 - 0.01, 156.96, 2); FL48.q = T.beatsIn(155.36 - 0.01, 156.96, 1);
   function inFront48(t) { return GANG_V48 === 'front' && r5 && t >= T.snap(V4B.swarm[0]) - 1e-6 && t < T.snap(V4B.swarm[1]) - 1e-6; }
@@ -802,10 +802,10 @@ export async function setup(ctx) {
     return { pos: p, yaw: T.lerp(Math.PI / 2 - 0.2, slot.yaw, u), wave: t >= K.chufa ? 1 : Math.sin(t * 6) };
   }
 
-  // ================================================================ (v45_jam) THE JAM 149.786-154.26: Charlie + Ricky play behind Jade
+  // ================================================================ (v45_jam) THE JAM 149.786-154.26: Charlie + Max play behind Jade
   // Guitar events measured on the demucs 'other' stem (work/demucs/htdemucs_ft/song/other.wav, 800-6000 Hz onset strength on the
   // 16th grid): the band's mini-stops 150.755-150.96 / 151.05-151.36 (cues act4.mini_stops) with the STAB 150.982 between them (the
-  // strongest guitar onset in the window), 151.779 (the chord under "functions"), 154.169 (into the gang vocal). Ricky plays quarters
+  // strongest guitar onset in the window), 151.779 (the chord under "functions"), 154.169 (into the gang vocal). Max plays quarters
   // (his big strums on the measured hits), Charlie strums 8ths; both freeze in the stops and hit the stab together.
   const JAM = (() => {
     const t0 = K.rebuilt, t1 = K.gang + 0.3, stops = C('mini_stops');
@@ -813,13 +813,13 @@ export async function setup(ctx) {
     const stab = T.nearestBeat(150.982), big = [stab, T.nearestBeat(151.779), T.nearestBeat(154.169)];
     const q = T.beatsIn(t0 - 0.01, t1, 1).filter((x) => !inStop(x) || Math.abs(x - stab) < 0.03);
     const e8 = T.beatsIn(t0 - 0.01, t1, 2).filter((x) => !inStop(x) || Math.abs(x - stab) < 0.03);
-    // the light rings (JAM_V45 'light'): Ricky's downbeats + the measured hits; k = strength
+    // the light rings (JAM_V45 'light'): Max's downbeats + the measured hits; k = strength
     const rings = [[t0, 0.55], [T.nearestBeat(150.185), 0.7], [stab, 1.0], [big[1], 1.0], [T.nearestBeat(152.576), 0.7], [T.nearestBeat(153.372), 0.7], [big[2], 1.0]];
     return { t0, t1, stops, inStop, stab, big, q, e8, rings, face: T.nearestBeat(151.779), back: T.nearestBeat(153.771) };
   })();
   K.jam = JAM;
-  // the duo's spots (RB = Jade's first drawing spot): both to Jade's left (screen right in R1 / R1b), Ricky upstage
-  const JAM_P = { charlie: RB.clone().add(V(-38, 0, -50)), ricky: RB.clone().add(V(-64, 0, -8)) };
+  // the duo's spots (RB = Jade's first drawing spot): both to Jade's left (screen right in R1 / R1b), Max upstage
+  const JAM_P = { charlie: RB.clone().add(V(-38, 0, -50)), max: RB.clone().add(V(-64, 0, -8)) };
   const figOf = (g) => { for (const o of g.children[0]?.children || []) if (o.visible && o.userData.F) return o.userData.F; return null; };
   /** the picking-hand phase for voxfig pose 'chord' (strum offset = 2.6 sin 2pi p): p 0.25 = hand up, 0.75 = hand down. The downstroke
    *  lands ON each hit (dn s long), then the hand floats back up before the next one; frozen (muted) in the mini-stops */
@@ -858,14 +858,14 @@ export async function setup(ctx) {
     const hitPulse = T.pulse(t, JAM.big, 0.28);                        // the big strums: lean back / rock out
     // turn to each other on "functions" (151.78) and play facing each other, back out to the front on the 153.77 downbeat
     const face = T.ease.inOut(T.span(t, JAM.face - 0.12, JAM.face + 0.25)) * (1 - T.ease.inOut(T.span(t, JAM.back - 0.1, JAM.back + 0.35)));
-    const cp = JAM_P.charlie.clone(), rp = JAM_P.ricky.clone();
-    // Ricky's step: he steps in toward Charlie as they turn (a little hop on the step), and back
+    const cp = JAM_P.charlie.clone(), rp = JAM_P.max.clone();
+    // Max's step: he steps in toward Charlie as they turn (a little hop on the step), and back
     const step = face; rp.addScaledVector(cp.clone().sub(rp).setY(0).normalize(), 12 * step);
     onFloor(cp); onFloor(rp);
     const toC = cp.clone().sub(rp).setY(0).normalize(), toR = rp.clone().sub(cp).setY(0).normalize();
     const rDir = V(1, 0, -0.15).normalize().lerp(toC, 0.75 * face).normalize(), cDir = V(1, 0, 0.35).normalize().lerp(toR, 0.7 * face).normalize();
     const dip = (x) => { const v = T.beatPulse(x, 2, 0.09); return stop ? 0 : v; };
-    playFig(H.ricky, 'ricky', rp, rDir, strumP(t, JAM.q, 0.08), { nod, lean: hitPulse, dip: 0.6 * dip(t) });
+    playFig(H.max, 'max', rp, rDir, strumP(t, JAM.q, 0.08), { nod, lean: hitPulse, dip: 0.6 * dip(t) });
     playFig(H.charlie, 'charlie', cp, cDir, strumP(t, JAM.e8, 0.06), { nod: T.beatPulse(t + 0.05, 1, 0.13) * (stop ? 0 : 1), lean: 0.5 * hitPulse, dip: dip(t), swing: T.span(t, JAM.t0, JAM.t0 + 0.32) });
   }
   // (v45_jam LOCK_V45) Charlie's strum on the lone hit + the bolt from his guitar to the top 一
@@ -892,7 +892,7 @@ export async function setup(ctx) {
     bolt.material.uniforms.uF.value = T.clamp01(age / 0.067 + 0.35); bolt.material.uniforms.uA.value = 1.6 * (1 - T.clamp01((age - 0.08) / 0.37));
   }
 
-  // (v45_jam CART_V45) the cart's guitar events: Ricky's quarters from the build + the measured drum accents (drums stem, 16th grid:
+  // (v45_jam CART_V45) the cart's guitar events: Max's quarters from the build + the measured drum accents (drums stem, 16th grid:
   // 163.715 164.112 164.708 164.907 165.502 165.701 166.098 166.694 166.892 167.288 167.883); big = rings + the bar's big steps
   const CART = (() => {
     const acc = [163.715, 164.112, 164.708, 164.907, 165.502, 165.701, 166.098, 166.694, 166.892, 167.288, 167.883];
@@ -906,7 +906,7 @@ export async function setup(ctx) {
   })();
   K.cartJam = CART;
 
-  // the light (JAM_V45 'light'): each ring is a warm band of light on the ground racing out from Ricky's guitar, a rainbow fringe at
+  // the light (JAM_V45 'light'): each ring is a warm band of light on the ground racing out from Max's guitar, a rainbow fringe at
   // its front, a lit wake behind it; it flares the guitar light and the firefly lamp as it passes, and lifts the sunset key
   const jamLight = (() => {
     const N = 8, R0 = new Array(N).fill(-1), A0 = new Array(N).fill(0);
@@ -971,13 +971,13 @@ export async function setup(ctx) {
       ground.visible = disc.visible = false; gl.intensity = 0; motes.visible = false; for (const w of walls) w.visible = false;
       if (CART_V45 === 'power' && t >= K.build && t < K.pshot) return cartState(t);
       if (JAM_V45 !== 'light' || t < JAM.t0 || t >= K.roll[0]) return { lift: 0 };
-      const src = (t < K.gang ? JAM_P.ricky : JAM_P.ricky).clone(); onFloor(src);
+      const src = (t < K.gang ? JAM_P.max : JAM_P.max).clone(); onFloor(src);
       const rs = ringsAt(t); for (let i = 0; i < N; i++) { R0[i] = i < rs.length ? rs[i].r : -1; A0[i] = i < rs.length ? rs[i].a : 0; }
       mat.uniforms.uC.value.copy(src); ground.visible = disc.visible = rs.length > 0;
       for (const m of [ground, disc]) { m.position.x = src.x; m.position.z = src.z; m.scale.set(3200, 1, 3200); }
       mat.uniforms.uGain.value = 1.0; moteState(t, src); wallState(t, src, rs);
-      // the guitar flare (on Ricky's strums: every beat a little, the rings big)
-      const gtr = heroes.ricky.visible ? figOf(heroes.ricky)?.items.guitar : null;
+      // the guitar flare (on Max's strums: every beat a little, the rings big)
+      const gtr = heroes.max.visible ? figOf(heroes.max)?.items.guitar : null;
       if (gtr) { gtr.updateWorldMatrix(true, false); gl.position.copy(gtr.localToWorld(gtr.userData.strum.clone())).add(V(16, 8, 0)); }   // just in front of the strings (no hot spot on him)
       else gl.position.copy(src).add(V(0, 40, 0));
       const strike = Math.max(...JAM.rings.map(([te, k]) => (t >= T.snap(te) - 1e-6 ? k * Math.exp(-(t - T.snap(te)) / 0.35) : 0)), 0);
@@ -989,7 +989,7 @@ export async function setup(ctx) {
       const lift = 0.4 * T.span(t, JAM.t0, K.gang, T.ease.inOut) + 0.6 * strike;
       return { lift, lampHit, strike };
     }
-    // (v45_jam CART_V45 'power') the cart: a ring of light under it on each of Ricky's power strums while it is on the mesa;
+    // (v45_jam CART_V45 'power') the cart: a ring of light under it on each of Max's power strums while it is on the mesa;
     // the launch chord (166.275) = a vertical ring of light left in the air behind the cart (the thrust)
     const boomMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uA: { value: 0 } },
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
@@ -1006,7 +1006,7 @@ export async function setup(ctx) {
       for (const m of [ground, disc]) { m.position.x = src.x; m.position.z = src.z; m.scale.set(3200, 1, 3200); }
       wallState(t, src, rs);
       const strike = CART.strike(t);
-      const gtr = heroes.ricky.visible ? figOf(heroes.ricky)?.items.guitar : null;
+      const gtr = heroes.max.visible ? figOf(heroes.max)?.items.guitar : null;
       if (gtr) { gtr.updateWorldMatrix(true, false); gl.position.copy(gtr.localToWorld(gtr.userData.strum.clone())).add(V(14, 8, -8)); gl.intensity = 1100 * (0.2 + strike); }
       // the thrust ring: born at the cart's tail on the launch chord, stays where it was born, grows and fades
       const tb = T.snap(K.chufaAcc); if (t >= tb && t < tb + 0.7) { const age = t - tb, c0 = K.cartFrame(tb).pos;
@@ -1023,14 +1023,14 @@ export async function setup(ctx) {
     if (t < K.gang) {   // ---- REBUILD
       const j = jadeRB(t); const toCam = V(1, 0, 0.35);
       placeHero(H.jade, onFloor(j.p.clone()), toCam, j.moving ? { anim: 'run', t, pencil: true } : { anim: t >= tFun ? 'draw_rainbow' : 'draw_graphite', frame: 0, pencil: true });
-      if (JAM_V45) { jamHeroes(t); return; }   // (v45_jam) Charlie + Ricky play
+      if (JAM_V45) { jamHeroes(t); return; }   // (v45_jam) Charlie + Max play
       placeHero(H.charlie, onFloor(RB.clone().add(V(-48, 0, -36))), V(1, 0, 0.5), { anim: t >= tFun && t < tFun + 0.3 ? 'throw' : 'idle', t: t >= tFun ? t - tFun : t + 0.4, pencil: false });
-      placeHero(H.ricky, onFloor(RB.clone().add(V(-62, 0, 26))), V(1, 0, 0.1), { anim: t >= tFun - 0.05 ? (t < tFun + 0.3 ? 'chord' : 'sustain') : 'idle', t: t >= tFun - 0.05 ? t - tFun + 0.05 : t, pencil: false });
+      placeHero(H.max, onFloor(RB.clone().add(V(-62, 0, 26))), V(1, 0, 0.1), { anim: t >= tFun - 0.05 ? (t < tFun + 0.3 ? 'chord' : 'sustain') : 'idle', t: t >= tFun - 0.05 ? t - tFun + 0.05 : t, pencil: false });
       return;
     }
     if (t < K.roll[0] && inFront48(t)) {   // (v48_act4) A4b the peak: the three in a line facing us, performing on the beat
       const nod = T.beatPulse(t, 1, 0.13), dip = T.beatPulse(t, 2, 0.09);
-      playFig(H.ricky, 'ricky', onFloor(FL48.ricky.clone()), V(1, 0, 0.18).normalize(), strumP(t, FL48.q, 0.08), { nod, lean: 0.4 * T.beatPulse(t, 1, 0.2), dip: 0.6 * dip });
+      playFig(H.max, 'max', onFloor(FL48.max.clone()), V(1, 0, 0.18).normalize(), strumP(t, FL48.q, 0.08), { nod, lean: 0.4 * T.beatPulse(t, 1, 0.2), dip: 0.6 * dip });
       playFig(H.charlie, 'charlie', onFloor(FL48.charlie.clone()), V(1, 0, -0.18).normalize(), strumP(t, FL48.e8, 0.06), { nod: T.beatPulse(t + 0.05, 1, 0.13), lean: 0, dip });
       placeHero(H.jade, onFloor(FL48.jade.clone()).add(V(0, 2 * b, 0)), V(1, 0, 0), { anim: 'victory', t, pencil: true });   // simple: arm up, singing (the dance library comes later)
       return;
@@ -1039,30 +1039,30 @@ export async function setup(ctx) {
       const ci = chunkT.filter((x) => t >= x).length - 1;                  // the newest chunk
       const throwing = gangBeats.some((x, i) => i % 3 === 0 && t >= x - 0.05 && t < x + 0.3);
       const tb = gangBeats.filter((x, i) => i % 3 === 0 && x - 0.05 <= t).pop() ?? K.gang;
-      // (act4 r5) backs to the camera, each turned toward their own lane (Charlie throws toward the far chunks, Ricky plays toward them, Jade colours ahead)
+      // (act4 r5) backs to the camera, each turned toward their own lane (Charlie throws toward the far chunks, Max plays toward them, Jade colours ahead)
       placeHero(H.charlie, GANG.charlie.clone().add(V(0, 2 * b, 0)), r5 ? V(1, 0, -0.55) : V(1, 0, -0.25), { anim: throwing ? 'throw' : 'idle', t: throwing ? t - tb + 0.05 : t + 0.4, pencil: false });
-      placeHero(H.ricky, GANG.ricky.clone().add(V(0, 2 * b, 0)), r5 ? V(1, 0, 0.6) : V(1, 0, 0.3), { anim: 'chord', frame: Math.floor(beat * 2) % 2, pencil: false });
+      placeHero(H.max, GANG.max.clone().add(V(0, 2 * b, 0)), r5 ? V(1, 0, 0.6) : V(1, 0, 0.3), { anim: 'chord', frame: Math.floor(beat * 2) % 2, pencil: false });
       const colouring = colourT.some((x) => t >= x && t < x + 0.9);
       placeHero(H.jade, GANG.jade.clone().add(V(0, 2 * b, 0)), r5 ? V(1, 0, -0.35) : V(1, 0, 0.05), colouring ? { anim: 'draw_rainbow', frame: 0, pencil: true } : { anim: 'sing', frame: Math.floor(beat) % 2, pencil: true });
       return;
     }
     // ---- ROLL (pile on) / BUILD (rev at the start line) / LAUNCH (ride)
     const cf = cartFrame(t);
-    const seat = { charlie: 'seat0', jade: 'seat1', ricky: 'seat2' };
-    for (const n of ['charlie', 'jade', 'ricky']) {
+    const seat = { charlie: 'seat0', jade: 'seat1', max: 'seat2' };
+    for (const n of ['charlie', 'jade', 'max']) {
       const sl = cartRig.world(seat[n], cf); const u = asmU(seat[n], t);
-      if (CART_V45 && n === 'ricky') sl.p.copy(cf.pos).add(V(-cartRig.halfL * 0.6, cartRig.top, -cartRig.halfW * 0.62));   // (v45_jam) Ricky stands on the camera side
+      if (CART_V45 && n === 'max') sl.p.copy(cf.pos).add(V(-cartRig.halfL * 0.6, cartRig.top, -cartRig.halfW * 0.62));   // (v45_jam) Max stands on the camera side
       const p = lerpV(GANG[n], sl.p, u); if (u < 1) p.y += 40 * Math.sin(Math.PI * u);
       const bob = t >= K.build ? 1.5 * T.beatPulse(t, 2, 0.06) : 0; p.y += bob;
       let st;
       if (u < 1 && u > 0) st = { anim: 'jump', frame: u < 0.5 ? 0 : 1, pencil: n === 'jade' };
       else if (n === 'charlie') st = t >= K.chufa - 0.12 && t < K.chufa + 0.25 ? { anim: 'throw', t: t - (K.chufa - 0.12), pencil: false } : { anim: 'idle', t: t + 0.4, pencil: false };
-      else if (n === 'ricky') st = { anim: 'chord', frame: Math.floor(beat * 2) % 2, pencil: false };
+      else if (n === 'max') st = { anim: 'chord', frame: Math.floor(beat * 2) % 2, pencil: false };
       else st = { anim: 'sing', frame: Math.floor(beat) % 2, pencil: true };
       if (CART_V45 && u >= 1 && t >= K.build && n !== 'jade' && !(n === 'charlie' && st.anim === 'throw')) {   // (v45_jam) both play on the ride
         const nod = T.beatPulse(t, 1, 0.13), str = CART.strike(t);
-        if (n === 'ricky') { const thrust = t >= K.chufaAcc - 0.03 && t < K.chufaAcc + 0.6;
-          playFig(H.ricky, 'ricky', p, V(1, 0, -0.45).normalize(), thrust ? 0 : strumP(t, CART.strums, 0.07), { anim: thrust ? 'sustain' : 'chord', nod: thrust ? 0 : nod, lean: thrust ? 0 : str, dip: 0.6 * T.beatPulse(t, 2, 0.09) }); }
+        if (n === 'max') { const thrust = t >= K.chufaAcc - 0.03 && t < K.chufaAcc + 0.6;
+          playFig(H.max, 'max', p, V(1, 0, -0.45).normalize(), thrust ? 0 : strumP(t, CART.strums, 0.07), { anim: thrust ? 'sustain' : 'chord', nod: thrust ? 0 : nod, lean: thrust ? 0 : str, dip: 0.6 * T.beatPulse(t, 2, 0.09) }); }
         else playFig(H.charlie, 'charlie', p, V(1, 0, -0.2).normalize(), strumP(t, CART.e8, 0.06), { nod, lean: 0.3 * str, dip: T.beatPulse(t, 2, 0.09), swing: T.span(t, K.build, K.build + 0.32) });
         continue;
       }
@@ -1142,7 +1142,7 @@ export async function setup(ctx) {
     // ---- the roll: every part flies to its slot on the 16ths (the beetle wheel's three copies pop out of it); then the cart
     const cf = cartFrame(t); const parts = { bridge: feats.bridge, lamp: feats.lamp, button: feats.button, glider: feats.glider };
     const from = { bridge: CHUNKS[0].clone().lerp(CHUNKS[1], 0.5).add(V(0, 18, 0)), lamp: GANG.lamp, button: GANG.button, glider: V(GANG.glider.x, GY + 105, GANG.glider.z) };
-    const pw = CART_V45 === 'power' && t >= K.build ? CART.strike(t) : 0;   // (v45_jam) Ricky's strums power the cart
+    const pw = CART_V45 === 'power' && t >= K.build ? CART.strike(t) : 0;   // (v45_jam) Max's strums power the cart
     const kick = CART_V45 === 'power' ? CART.strums.reduce((a, h) => a + (t >= T.snap(h) ? (CART.isBig(h) ? 10 : 4) * (1 - Math.exp(-(t - T.snap(h)) / 0.12)) : 0), 0) : 0;
     cartRig.pose(cf, { t, beat, dist: cf.dist + kick, glow: 1 + 0.8 * pw, flap: t < K.chufa && pw > 0.05 ? 0.4 * pw * Math.sin(t * 22) : undefined, press: t >= K.chufa - 0.03 ? Math.exp(-Math.max(0, t - K.chufa) * 4) : (t >= K.build ? 0 : undefined), flash: t >= K.chufa - 0.03 ? 1 : 0, ...(t >= K.chufa ? { flap: 0.35 * Math.sin(t * 18) } : {}) });
     for (const [n, o] of Object.entries(parts)) { const u = asmU(n, t); if (u >= 1) continue; const w = cartRig.world(n, cf); const p = lerpV(from[n], w.p, u); p.y += 30 * Math.sin(Math.PI * u); o.position.copy(p); o.rotation.y = T.lerp(o.rotation.y, w.yaw, u); }
@@ -1297,7 +1297,7 @@ export async function setup(ctx) {
       c.focus = V(1352, 20, 450); return c; }
     if (t < K.acc) { const u = T.span(t, K.dOut, K.acc, T.ease.inOut); return lookFrom(V(1420 + 120 * u, 120 + 140 * u, 820 + 300 * u), V(1300 - 50 * u, 420 - 260 * u, -2600 - 400 * u), 50 + 6 * u); }
     // the erased page: low, behind Jade, her painter's gesture toward the shards
-    // (act4 M3) from her LEFT side (the native heroes are bigger: from the right, Ricky and Charlie covered her): she draws the
+    // (act4 M3) from her LEFT side (the native heroes are bigger: from the right, Max and Charlie covered her): she draws the
     // pencils out of her bun (hair drops), then the painter's gesture toward the coloured shards, the firefly lamp at her feet
     if (B47 && t >= K.dBack && t < K.trip[0]) {   // (v47_boss) party left, the Eraser right, the vantage between: one screen axis for the whole fight
       const L = B.L;
@@ -1305,12 +1305,12 @@ export async function setup(ctx) {
         const ch = t >= K.ht[2] && BOSS_V47 !== 'arena', u = BOSS_V47 === 'arena' ? T.span(t, K.dBack, K.trip[0], T.ease.inOut) : ch ? T.span(t, K.ht[2], K.trip[0], T.ease.inOut) : T.span(t, K.dBack, K.ht[1], T.ease.inOut);
         const c = ch ? shot(L(-215 + 40 * u, 215 - 20 * u, 48), L(330, -80, 150 - 20 * u), 46) : shot(L(-340 + 40 * u, 270 - 25 * u, 66 - 8 * u), L(330, -130, 140), 46);
         c.focus = ch ? L(160, -40, 60) : L(-40, 0, 40); return c; }
-      // RICKY CASTS (130.585): low medium-wide on him and all five bugs; the beam leaves his headstock, each bug's colour joins it on its 8th
+      // MAX CASTS (130.585): low medium-wide on him and all five bugs; the beam leaves his headstock, each bug's colour joins it on its 8th
       const u = T.span(t, K.ht[1], K.ht[2], T.ease.inOut);
-      const c = shot(L(-78 + 10 * u, 200 - 10 * u, 40 + 4 * u), L(-44, -14, 52 + 8 * u), 50); c.focus = B.P.ricky.clone().add(V(0, 40, 0)); return c;
+      const c = shot(L(-78 + 10 * u, 200 - 10 * u, 40 + 4 * u), L(-44, -14, 52 + 8 * u), 50); c.focus = B.P.max.clone().add(V(0, 40, 0)); return c;
     }
     if (t < K.ht[1]) { const u = T.span(t, K.dBack, K.ht[1]); return lf5(at(GROUND.jade, -95 + 15 * u, -150 + 15 * u, 46), at(GROUND.jade, 50, 12, 40), 48, 0.02); }
-    // Ricky's note: low orbit around the spiral as it draws up
+    // Max's note: low orbit around the spiral as it draws up
     if (t < K.trip[0]) { const u = T.span(t, K.ht[1], K.trip[0], T.ease.inOut); const a = -0.7 + 1.2 * u; const c = SPIRAL.c;   // from the sun side: no glare
       return lf5(at(c, Math.cos(a) * 170, Math.sin(a) * 170, GY + 20 + 40 * u), at(c, 0, 0, GY + 35 + 20 * u), 52); }
     // the climb: wide side view of spiral + vantage + shards
@@ -1463,7 +1463,7 @@ export async function setup(ctx) {
     }
     else if (ws.erased) { L.exposure = t < K.fc ? 0.5 : 0.6; L.ao = 0.15; L.rays = t < K.fc ? 0.18 : 0.5; L.atmos = 0.6 * CRISP.atmos; L.bloomAmt = t < K.fc ? 0.2 : 0.35; }
     else { L.exposure = 0.6 + 0.12 * T.pulse(t, [K.slam], 0.5); L.rays = 0.45; }
-    if (jamS.lift) { L.exposure += 0.04 * jamS.lift; L.rays = (L.rays ?? 0.45) + 0.1 * jamS.lift; L.bloomAmt = (L.bloomAmt ?? 0.35) + 0.06 * jamS.lift; }   // (v45_jam) the light comes back with Ricky's guitar
+    if (jamS.lift) { L.exposure += 0.04 * jamS.lift; L.rays = (L.rays ?? 0.45) + 0.1 * jamS.lift; L.bloomAmt = (L.bloomAmt ?? 0.35) + 0.06 * jamS.lift; }   // (v45_jam) the light comes back with Max's guitar
     if (t >= K.chufa && t < K.pshot) { L.exposure = 0.5; L.rays = 0.0; L.atmos = 0.6 * CRISP.atmos; }
     if (t >= K.pshot) { L.exposure = 0.36; L.rays = 0.0; L.dof = 1; L.dofAmount = 0.7; L.bloomAmt = 0.14; L.atmos = 0.5 * CRISP.atmos; }
     if (r5) {   // (act4 r5) DOF belongs to look_r5's tilt-shift (r5Shot below); the dusk foreground lifted a little out of the mud
@@ -1558,7 +1558,7 @@ export async function setup(ctx) {
     heldCap.visible = false; flyCap.visible = false; bolt.visible = false; for (const m of feeds) m.visible = false; for (const l of lampLights) l.intensity = 0; for (const w of moreWheels) w.visible = false;
     eraserState(t); heroState(t); bugState(t); ring47(t); beacon47(t);   // (v47_boss) the ring, the goal beacon
     ringState(t); gateState(t); slabState(t); beamState(t); finaleState(t);
-    jamS = jamLight.state(t);   // (v45_jam) Ricky's light rings
+    jamS = jamLight.state(t);   // (v45_jam) Max's light rings
     if (jamS.lampHit) { lampLights[0].intensity += 2600 * jamS.lampHit; }
     lastCam = camera(t);
     fieldState(t);   // (act4 r5) the world text field faces the lens

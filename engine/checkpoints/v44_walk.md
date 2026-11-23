@@ -20,7 +20,7 @@ sheets out/review/v44/v44_walk/diag/v43_sheet.jpg (81.6-86.4 at 5 fps), v43_befo
   intent. 82.3-82.8 shows their backs (the whip's end pose).
 - **Composition**: the figures are ~1/3 of the frame height, left of centre, single file and in profile, overlapping each
   other. The bottom third of the frame is the dark side wall of the causeway. The action targets (switches, tree tips) are tiny
-  icons at the far right or off frame. Faces are barely readable (profiles, small, Jade often hidden behind Charlie/Ricky).
+  icons at the far right or off frame. Faces are barely readable (profiles, small, Jade often hidden behind Charlie/Max).
 - **Pacing**: a constant jog (2-3.7 m/s) for the whole shot. The footfalls run at arbitrary cadence (x1.15-1.3 of the model),
   so nothing lands on the beat, and the energy never changes on the accents.
 - **Characters**: all three do the same thing (jog right) at the same speed, in a line. Nobody looks at anybody, and nothing
@@ -35,8 +35,8 @@ sheets out/review/v44/v44_walk/diag/v43_sheet.jpg (81.6-86.4 at 5 fps), v43_befo
 - turn.js: the `(v44 walk)` block after walkZ (~:105-150): **`const WALK_V44 = '...'` = THE ONE-LINE SWITCH** ('orbit' | 'lead' | 'side' | null = v4.3 jog).
   V44 (step-off times, speeds, lanes), V44F (per-variant formation), CAM44 (camera keys), walkPaths44. Also: MO setup branch (`if (WALK_V44)`),
   extra looks/layers (`if (MO?.v44)`), cam44 + puffs44 before `const CH`, the camera override in the fly block (`if (cam44)`), and puffs in P.burst.
-- Shared: they land, step off (Jade + Ricky on the 82.294 accent, Charlie on 82.706), walk 1.24-1.68 m/s, EVERY footfall on the beat (log: r=1, phases 0.00-0.01),
-  a dust puff per footfall, Jade<->Charlie look exchange 83.2-84.2 (Charlie talks with his hands: mocap 'talk' on the arms), Ricky air-strums on the beats 83.4-84.95
+- Shared: they land, step off (Jade + Max on the 82.294 accent, Charlie on 82.706), walk 1.24-1.68 m/s, EVERY footfall on the beat (log: r=1, phases 0.00-0.01),
+  a dust puff per footfall, Jade<->Charlie look exchange 83.2-84.2 (Charlie talks with his hands: mocap 'talk' on the arms), Max air-strums on the beats 83.4-84.95
   then looks at Jade, Jade looks down the road 84.5-85.15. Cue times (switches, chunks, hat, whistle flicks) unchanged; the road now builds ahead of them.
 - Positions at 86.385 ~x 350-413 (was 561-613); act3.drop r5 is a different location, so the hard cut does not need them to match.
 - Helper: out/review/v44/v44_walk/render_variant.sh <v> (sets WALK_V44 and renders 77.5-88; ~1 min each).
@@ -45,7 +45,7 @@ sheets out/review/v44/v44_walk/diag/v43_sheet.jpg (81.6-86.4 at 5 fps), v43_befo
 - walk_v43_ref.mp4: v4.3 for comparison (cut from full_v4.3.mp4).
 - **walk_v44_lead.mp4 (RECOMMENDED, INSTALLED: WALK_V44 = 'lead', turn.js:115)**: a hero walk into the lens. The camera swoops round from the whip
   to the front and backs up ahead of them, low with a long lens. Jade is at the point of a V, the faces read, and they grow in frame, footfalls on the beat. It's the reverse
-  angle of act3.drop's next shot (their backs). Trade-off: the switch / chunk events are behind the camera (you see Ricky's beams and the hat fly out past it).
+  angle of act3.drop's next shot (their backs). Trade-off: the switch / chunk events are behind the camera (you see Max's beams and the hat fly out past it).
 - walk_v44_orbit.mp4: the camera orbits from behind round to a front 3/4 on their faces (Jade near lane, the far two in echelon), then cranes up
   and to the side at 85.2-86.385 to reveal the road ahead (switches 3/4, the hat ping). More camera motion; the trio overlaps while the camera passes profile.
 - walk_v44_side.mp4: the v4.3 side-scroller idea, fixed: low hip-height side dolly, closer, a loose file ~30 apart, the camera lags so they stride across
@@ -60,9 +60,9 @@ sheets out/review/v44/v44_walk/diag/v43_sheet.jpg (81.6-86.4 at 5 fps), v43_befo
 ## Status 10:50: DONE + SAFE. node --check OK on both files; installed = 'lead'; no render running; spend $0. Reported to the coordinator 10:48. Test mp4s deleted (sheets kept in tests/ and diag/).
 ## Open: the full-stitch 540p will be the real check of 77.5-81.6 (section renders show a brown causeway wall at ~81.1 that the full stitch shows grey; pre-existing, not from this unit). The hat flights to switches 3/4 are now longer (~300 u in 0.3 s) because the party is ~200 u further back; it reads as a fast zip.
 
-## 4. Lead polish (coordinator 10:50: V too tight, Charlie half hidden, Ricky's guitar arm over Jade) — done 10:53
+## 4. Lead polish (coordinator 10:50: V too tight, Charlie half hidden, Max's guitar arm over Jade) — done 10:53
 - Backup of the pre-polish turn.js: out/bak_v44/v44_walk/turn.js.v1_lead_1050.
-- turn.js V44F.lead (:123-125): a wide V. Lanes are Charlie -24 / Jade +2 / Ricky +24, out to the plaster lips: |z| 24-30 is walkable at y 0 along the risen
+- turn.js V44F.lead (:123-125): a wide V. Lanes are Charlie -24 / Jade +2 / Max +24, out to the plaster lips: |z| 24-30 is walkable at y 0 along the risen
   segments and feet reach |z| <= 28.4. Speeds are J 1.5 / C 1.43 / R 1.42 m/s, so both flankers end ~27-30 behind her (x at 86.385: J 406, C 379, R 376).
   Lanes don't cross during the merge (ZOF 0/-7/+7 -> 2/-24/+24). CAM44.lead last keys pulled back slightly (85.2: d 175 fov 31; 86.385: d 152 fov 36) so the wide V fits.
 - Result: all three faces and bodies read separately from 84 to 86.385 (diag/lead3_sheet.jpg). Overlaps are screen-space only, with 27+ units of depth between them.

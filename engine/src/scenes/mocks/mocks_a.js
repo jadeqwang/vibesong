@@ -96,14 +96,14 @@ export async function setup(ctx) {
     crumbs(b, 3, 70, 120, 36, 44, 11);
     b.end();
     eraserQ(A.frameCanvas(lib, 'eraser_chase_x2', 0), 6, 38);
-    hero('ricky', { x: 192, y: 60, anim: 'idle', frame: 0, facing: -1 }, Z.ACTOR);
+    hero('max', { x: 192, y: 60, anim: 'idle', frame: 0, facing: -1 }, Z.ACTOR);
     hero('charlie', { x: 236, y: 63, anim: 'jump', frame: 0 }, Z.ACTOR + 1);
     hero('jade', { x: JX, y: 60, anim: 'run', frame: 2, pencil: false }, Z.ACTOR + 2);   // bun still up: the pencils come out at 17.38
     bang(192, 108); bang(236, 111); bang(284, 108);
   }
   // ================================================================ A2 · 17.45 · RUN: twin pencils, NOT VERY EFFECTIVE
   {
-    const k = kf.A2; OX = k.ox; k.blankX = 128; k.active = 'ricky'; k.slot = 'ricky0';
+    const k = kf.A2; OX = k.ox; k.blankX = 128; k.active = 'max'; k.slot = 'max0';
     parallax(k.blankX);
     st.add(new Quad(canvasTex(A.rubStreaks(150, 110, 5)), 150, 110), Z.BG2).place(OX - 4, 38);
     const b = batches(k.blankX);
@@ -123,7 +123,7 @@ export async function setup(ctx) {
     // Pokemon-style battle text
     const box = st.add(panel(184, 20, 'dialog'), Z.TEXT); box.place(OX + 2, 124);
     pop('NOT VERY EFFECTIVE...', 94, 134, { color: PAL.white, outline: null, z: Z.TEXT + 1 });
-    hero('ricky', { x: 152, y: 60, anim: 'chord', frame: 1, facing: -1 }, Z.ACTOR);
+    hero('max', { x: 152, y: 60, anim: 'chord', frame: 1, facing: -1 }, Z.ACTOR);
     hero('charlie', { x: 210, y: 60, anim: 'run', frame: 3 }, Z.ACTOR + 1);
     hero('jade', { x: 268, y: 60, anim: 'drum', frame: 1, facing: -1 }, Z.ACTOR + 2);   // twin pencils drawn like swords; hair down
     pop('SHING!', 268, 116, { color: PAL.yellow, font: 'sk' });
@@ -144,9 +144,9 @@ export async function setup(ctx) {
       if (drop[i] > 3) for (let j = 0; j < 3; j++) b.fx.draw('crumb' + (j % 3), OX + cx - 8 + j * 7, cy - 20 - j * 4);
     });
     spr(A.motionLines(3, 10, 8), 0, 0, Z.FX, 210, 84);          // the last 'e' dropping away
-    // the gap: Charlie's hat flipped down as a trampoline; Ricky bounces off it back up to the ledge
+    // the gap: Charlie's hat flipped down as a trampoline; Max bounces off it back up to the ledge
     spr(A.frameCanvas(lib, 'charlie_prop_trampoline', 1), 29, 29, Z.ACTOR + 3, 230, 40);
-    rot(A.frameCanvas(lib, 'ricky_jump', 0), 10, [18, 43], Z.ACTOR + 2, 231, 50);
+    rot(A.frameCanvas(lib, 'max_jump', 0), 10, [18, 43], Z.ACTOR + 2, 231, 50);
     spr(A.arcDots(26, 14, 20), 0, 14 + 20, Z.FX, 240, 98);
     pop('BOING!', 186, 64, { color: PAL.yellow, font: 'px' });
     b.fx.draw('puff2', OX + 206, 46); b.fx.draw('puff2', OX + 256, 46);
@@ -178,7 +178,7 @@ export async function setup(ctx) {
     // the life sign, lit, behind the human chain; everything else dimmed (freeze)
     st.add(new Quad(canvasTex(A.lifeSignBacklit(226, 104)), 226, 60), Z.PROP + 7).place(OX + 44, 62);
     k.dimRect = st.add(rect(1, 1, '#14141a', 0.66), Z.PROP + 6);
-    // human chain: Charlie hangs from his hat hooked on the chain, Jade holds his hand, Ricky holds hers. Mid-swing.
+    // human chain: Charlie hangs from his hat hooked on the chain, Jade holds his hand, Max holds hers. Mid-swing.
     const HX = 78, hook = [HX, cy(HX)];
     const RS = (cv) => A.rimSilhouette(cv);           // silhouette + 1 px rim light, grip shifts by the 1 px border
     spr(RS(A.frameCanvas(lib, 'charlie_hat_boomerang', 0)), 9, 16, Z.ACTOR + 4, hook[0], hook[1] - 6);
@@ -186,7 +186,7 @@ export async function setup(ctx) {
     const cFoot = c1.at([21, 41]);                                  // Jade grabs his hand, down by his boots
     const j1 = rot(RS(hangCv('jade', 1)), 36, [19, 2], Z.ACTOR + 2, cFoot[0], cFoot[1] + 2);
     const jFoot = j1.at([21, 41]);
-    const r1 = rot(RS(hangCv('ricky', 0)), 46, [19, 2], Z.ACTOR + 1, jFoot[0], jFoot[1] + 2);
+    const r1 = rot(RS(hangCv('max', 0)), 46, [19, 2], Z.ACTOR + 1, jFoot[0], jFoot[1] + 2);
     void r1;
     b.end(); b.fx.renderOrder = Z.ACTOR + 5;
     k.subFrozen = true;
@@ -211,10 +211,10 @@ export async function setup(ctx) {
     // the landing platform: the word "life"
     const bt = blockText('life', { cell: 4, face: '#fff6d0', hi: '#ffffff', lo: '#d9b24a', edge: '#3a2f10' });
     st.add(new Quad(canvasTex(bt.canvas), bt.w, bt.h), Z.PLATFORM + 2).place(OX + 176, 64 - bt.h);
-    // Charlie under the hat-parachute; Jade and Ricky dangle from his boots, holding hands (a chain)
+    // Charlie under the hat-parachute; Jade and Max dangle from his boots, holding hands (a chain)
     hero('charlie', { x: 230, y: 103, anim: 'parachute', frame: 0 }, Z.ACTOR + 2);
     const jr = rot(hangCv('jade', 0), -22, [18, 1], Z.ACTOR + 1, 221, 105);
-    const rr = rot(hangCv('ricky', 1), 22, [18, 1], Z.ACTOR, 241, 104);
+    const rr = rot(hangCv('max', 1), 22, [18, 1], Z.ACTOR, 241, 104);
     void jr; void rr;
     spr(A.motionLines(2, 10, 8), 0, 0, Z.FX, 202, 140); spr(A.motionLines(2, 10, 8), 0, 0, Z.FX, 252, 140);
     b.end();
@@ -239,7 +239,7 @@ export async function setup(ctx) {
     // the shield: Charlie's hat held up over the three (big hat dome tilted toward the spray)
     const dome = A.cropX(A.frameCanvas(lib, 'charlie_prop_parachute', 0), 6, 6);
     rot(dome, 14, [dome.width / 2, dome.height - 4], Z.ACTOR + 4, 170, 104);
-    hero('ricky', { x: 144, y: 60, anim: 'run', frame: 1 }, Z.ACTOR + 2);
+    hero('max', { x: 144, y: 60, anim: 'run', frame: 1 }, Z.ACTOR + 2);
     hero('charlie', { x: 168, y: 60, anim: 'shield', frame: 0, facing: -1 }, Z.ACTOR + 3);
     hero('jade', { x: 194, y: 60, anim: 'run', frame: 0 }, Z.ACTOR + 1);
     bang(146, 106); sweat(136, 98); sweat(158, 100);
@@ -262,7 +262,7 @@ export async function setup(ctx) {
     pop('SQUEAK!', 136, 122, { color: PAL.red, outline: null, z: Z.TEXT + 1 });
     hero('jade', { x: 172, y: 60, anim: 'draw_rainbow', frame: 0, facing: -1 }, Z.ACTOR + 2);
     hero('charlie', { x: 236, y: 60, anim: 'run', frame: 2 }, Z.ACTOR + 1);
-    hero('ricky', { x: 284, y: 60, anim: 'run', frame: 4 }, Z.ACTOR);
+    hero('max', { x: 284, y: 60, anim: 'run', frame: 4 }, Z.ACTOR);
   }
   // ================================================================ A8 · 33.3 · DRAW AHEAD: 一 platforms, 丶 spring, erase a door
   {
@@ -276,8 +276,8 @@ export async function setup(ctx) {
     const dian = await Hanzi2D.create('丶', { size: 80, bold: 3, style: 'rainbow' }); dian.place(0, 0); const db = dian.strokeBox(0);
     const SPR = 14; spr(A.springCanvas(SPR), 6, SPR - 1, Z.PLATFORM + 3, 102, 66);
     dian.place(OX + 102 - (db.x0 + db.x1) / 2, 66 + SPR - db.y0 - 1); st.add(dian.group, Z.PLATFORM + 4);
-    // Ricky launched up off the spring (his short jump could never make this gap)
-    rot(A.frameCanvas(lib, 'ricky_jump', 0), 10, [18, 43], Z.ACTOR, 116, 112);
+    // Max launched up off the spring (his short jump could never make this gap)
+    rot(A.frameCanvas(lib, 'max_jump', 0), 10, [18, 43], Z.ACTOR, 116, 112);
     spr(A.motionLines(3, 14, 6, PAL.rainbow[8]), 0, 0, Z.FX, 104, 108);
     pop('BOING!', 64, 132, { color: PAL.rainbow[9], font: 'px' });
     hero('charlie', { x: 190, y: 90, anim: 'run', frame: 2 }, Z.ACTOR + 1);
@@ -310,8 +310,8 @@ export async function setup(ctx) {
     eraserQ(A.frameCanvas(lib, 'eraser_chase_x2', 1), 170, 60, Z.PROP + 5, -9, [122, ER.ay]);
     pop('?', 204, 124, { color: PAL.white, font: 'px', scale: 2 });
     pop('...', 200, 108, { color: PAL.g4, font: 'px', outline: null });
-    // the party, falling into the VOID (Ricky just off the edge, Jade furthest and lowest)
-    rot(A.frameCanvas(lib, 'ricky_jump', 1), 24, [18, 22], Z.ACTOR, 206, 80);
+    // the party, falling into the VOID (Max just off the edge, Jade furthest and lowest)
+    rot(A.frameCanvas(lib, 'max_jump', 1), 24, [18, 22], Z.ACTOR, 206, 80);
     rot(A.frameCanvas(lib, 'charlie_jump', 1), -22, [18, 22], Z.ACTOR + 1, 244, 70);
     rot(hangCv('jade', 1), 10, [18, 20], Z.ACTOR + 2, 284, 64);
     spr(A.motionLines(3, 12, 7, PAL.blueHi), 0, 0, Z.FX, 198, 116);
@@ -328,7 +328,7 @@ export async function setup(ctx) {
   const hi = new Quad(canvasTex(A.hudHi()), 36, 36);
   const slotHi = new Quad(canvasTex(A.hudHi(20, 20, '#ffffff')), 20, 20);
   hudTop.add(jadeP, hi, slotHi); st.addUI(hudTop, ZUI.HUD + 1);
-  const HUD_I = { charlie: 0, jade: 1, ricky: 2 };
+  const HUD_I = { charlie: 0, jade: 1, max: 2 };
   const subTop = st.addUI(new Subtitle({ y: 150 }), ZUI.SUBS);
   const tip = st.addUI(new Banner({ text: "TIP: COLOR CAN'T BE ERASED", font: 'skb', color: PAL.yellow }, { style: 'dialog', padX: 6, padY: 4 }), ZUI.BANNER);
   const words = [5, 6, 7, 8, 9].flatMap((id) => T.words(id));

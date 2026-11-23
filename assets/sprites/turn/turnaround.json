@@ -59,8 +59,8 @@
    "source": "assets/sheets/raw/a4_charlie_t1.png",
    "colors": 39
   },
-  "turn_ricky_front": {
-   "file": "turn/turn_ricky_front.png",
+  "turn_max_front": {
+   "file": "turn/turn_max_front.png",
    "size": [
     72,
     96
@@ -105,7 +105,7 @@
      80
     ]
    },
-   "source": "assets/sheets/raw/a4_ricky_t2.png",
+   "source": "assets/sheets/raw/a4_max_t2.png",
    "colors": 21
   },
   "turn_jade_up_front": {
@@ -293,8 +293,8 @@
    "source": "assets/sheets/raw/a4_charlie_t1.png",
    "colors": 37
   },
-  "turn_ricky_side": {
-   "file": "turn/turn_ricky_side.png",
+  "turn_max_side": {
+   "file": "turn/turn_max_side.png",
    "size": [
     72,
     96
@@ -328,11 +328,11 @@
     ],
     "arm": null
    },
-   "source": "assets/sheets/raw/a4_ricky_t2.png",
+   "source": "assets/sheets/raw/a4_max_t2.png",
    "colors": 22
   },
-  "turn_ricky_back": {
-   "file": "turn/turn_ricky_back.png",
+  "turn_max_back": {
+   "file": "turn/turn_max_back.png",
    "size": [
     72,
     96
@@ -377,7 +377,7 @@
      79
     ]
    },
-   "source": "assets/sheets/raw/a4_ricky_t2.png",
+   "source": "assets/sheets/raw/a4_max_t2.png",
    "colors": 21
   },
   "turn_jade_up_side": {

@@ -507,7 +507,7 @@ export async function buildProps({ scene, lib, groundY }) {
   arch.position.set(S.x + 95, B.top, S.z - 20); arch.rotation.y = Math.PI / 2; scene.add(arch); P.arch = arch;
   // spotlights (volumetric cones + real spot lights)
   P.spots = [];
-  for (const col of ['#fff2d8', '#ff4fb8', '#3fd8ff']) {   // warm white (Jade), magenta (Charlie), cyan (Ricky)
+  for (const col of ['#fff2d8', '#ff4fb8', '#3fd8ff']) {   // warm white (Jade), magenta (Charlie), cyan (Max)
     const cone = new THREE.Mesh(new THREE.ConeGeometry(16, 170, 32, 1, true).translate(0, -85, 0),
       new THREE.MeshBasicMaterial({ color: C(col).multiplyScalar(0.8), transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
     cone.userData.noAO = true; cone.frustumCulled = false;

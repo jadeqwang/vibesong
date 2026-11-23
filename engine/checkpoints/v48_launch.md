@@ -3,7 +3,7 @@ Method: checkpoints/launch.md + v46_launch.md (seg/render_all.sh, seg/assemble.p
 Dance-insert note: v48_dance may add inserts at ~88-93 s (outside all cuts: cut 2 ends 86.4) and/or ~181-183 s (INSIDE cut 3, 169.668-186.66, the graphite-terraces pan 181.13-183.3) -> if an insert lands in 181-183, re-render c3_wide and re-assemble cut 3.
 ## State
 - started; backed up out/launch -> out/bak_v48/launch_v46/. assemble.py MASTER -> full_v4.8_1080p.mp4. Running seg/render_all.sh (6 renders, workers 1) -> seg/render_all.log.
-- Renders (6 segs, exit 0) done. assemble.py cut2 pan re-tuned for WALK_V48 'twirl' (keys in assemble.py; v4.6 keys in its comment): Jade's body + all 3 faces in; outer hand / Ricky headstock trimmed in the close-up (as v4.6). Cut 1 + cut 3 unchanged windows/pans, checked in frames.
+- Renders (6 segs, exit 0) done. assemble.py cut2 pan re-tuned for WALK_V48 'twirl' (keys in assemble.py; v4.6 keys in its comment): Jade's body + all 3 faces in; outer hand / Max headstock trimmed in the close-up (as v4.6). Cut 1 + cut 3 unchanged windows/pans, checked in frames.
 - Stills s140.6 / s179.5 / s183.733 re-rendered from v4.8; new s3.0 (opening) -> thumb D. B terraces kept at 179.5 (tried 178.0-178.4: no frame has all four chars; 179.5 has 笔一画 whole). make_thumbs.py (+D; v4.6 copy .v46), sheet.py (4 thumbs, B [recommended]; .v46 copy). launch_sheet.jpg rebuilt.
 - Known: cut 1 insert pill shows a faint 1420 MHz patch through the translucent subtitle box (same as the master).
 - Review page source docs/pages/v48_launch/ (index.html + v/: 3 cuts 540x960 + 8 thumbs + sheet, 11 MB). Not published.

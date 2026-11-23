@@ -23,25 +23,25 @@ Default path re-checked after M4: 88.3 md5 4d8b44a4b562, 104.0 md5 29095f0a98a5 
   Driver: `node out/dev/collide.mjs <log>` (prints collisions + support + closest beam-to-hero-axis distances).
 - Found: the stroke bridge's 一 glyph rises ~10 to the right, so its top was y 1.5-6 over most of the chasm while the heroes ran at
   11.5 (they ran in the air behind it). Fix: Room B levels it (rotation.z -0.1113, +12.35 y; restored after render), single-file
-  lanes z 500 +-1. Room 2: Ricky started off the mesa at x 552 (over the sea) -> 568; the M5 lift-ride offset doubled the ride
+  lanes z 500 +-1. Room 2: Max started off the mesa at x 552 (over the sea) -> 568; the M5 lift-ride offset doubled the ride
   (the track ground already includes the lift) -> removed. Room A: Charlie's extra waypoint (648,0) removed (he swung off the
   bridge foot); planks 46 wide (were 36) + graphite hinge pads at the foot and each base (shown when the plank lands) so the
   runners' corner-cutting stays on the bridge. Room B: Jade's pickup spot pulled in from the mesa edge (TRIPOD0 990,524).
-- (16:2x) Capsules start at the soles (the visible box included props hanging off Ricky); crystals w/2+11; Room 2: Ricky shuffles
+- (16:2x) Capsules start at the soles (the visible box included props hanging off Max); crystals w/2+11; Room 2: Max shuffles
   on the risen lift (the hop-off now starts from its top), lift tops out at 96.3 (was 96.45), two-foot landing; Room B: Jade's
   bridge entry straightened, the stroke bridge also scaled 1.4 in z in this room (lane |z-500| < 12); support check: 'planted' =
-  contact flag AND the foot not moving; Ricky's designed foot-tap test (100.2-100.66) exempt. Counts: dump7 66 -> dump10 10.
-- (final) Ricky's Room 2 hop-off: a quick shuffle on the risen lift (the track's jump took off from the lift's rest height, so he
+  contact flag AND the foot not moving; Max's designed foot-tap test (100.2-100.66) exempt. Counts: dump7 66 -> dump10 10.
+- (final) Max's Room 2 hop-off: a quick shuffle on the risen lift (the track's jump took off from the lift's rest height, so he
   dipped through the terrace edge), lift tops out at 96.3, two-foot landing (recover 0.2); Jade arrives at the gate already facing
   it (her turn step left a foot hovering 9 above the terrace 100.8-101.0); parseDump drops duplicated frames.
 - Counts (same checker, all frames 86.385-107.2 at 30 fps, 626 frames): before (the M5 sources with the M6 dump) 141 frame-pairs,
   all support failures (out/review/talos_r4/check_before_m6.txt); after 0 (check_after_m6.txt). Beam vs hero capsules (soles to the top of the head):
-  0; closest approaches: Room A relay 5.6-6.1 from a runner's axis (it stops at them), Room B amp beam > 20 from Ricky (the 107.0
+  0; closest approaches: Room A relay 5.6-6.1 from a runner's axis (it stops at them), Room B amp beam > 20 from Max (the 107.0
   "touch" is screen overlap only). Stroke bridge top at z 500, x 1000-1100: before 3 / 3 / 6.5 / 8 / 9.75 / 11.5, after 13.3 / 11 /
   10.5 / 11.5 / 11 / 10.5 (feet at 11.5).
 - Review: talos_m6.mp4 / talos_m6_sheet.jpg. Backup out/bak_r4/talos_r4/m6/. Default 88.3 / 104.0 md5 unchanged.
-- Leftover warnings: Jade's third-hey hop lands 0.09 s late, Ricky's hop-off 0.07 s after RK.off (inside the 96.66 cutaway).
-- (superseded) crystal offset vs the wider planks (relay grazes slab 1 by 1.2), Ricky x lift at 96.23-96.4 (capsule vs lift box while
+- Leftover warnings: Jade's third-hey hop lands 0.09 s late, Max's hop-off 0.07 s after RK.off (inside the 96.66 cutaway).
+- (superseded) crystal offset vs the wider planks (relay grazes slab 1 by 1.2), Max x lift at 96.23-96.4 (capsule vs lift box while
   riding: check y0), Room 2 planted gaps, Jade x R stride over x 1002 z 521 at 106.07 (route clip at the bridge foot), then
   render talos_m6.mp4 + sheet.
 
@@ -54,10 +54,10 @@ Default path re-checked after M4: 88.3 md5 4d8b44a4b562, 104.0 md5 29095f0a98a5 
 - Before: 458 frame-pairs in 26 groups (out/review/talos_r4/collide_before.txt). After: 0 (collide_after.txt).
 - Fixes: Room A amp aimed at the receiver; test pulse now splashes on the wall face (A.wallHit; it stopped in mid-air);
   wall shorter + south (c 720,207, len 84; battlements inside its ends) so the low bridge beam clears it; crystals 4 units further
-  out on the slabs; the relay stops (with a splash) at any hero who crosses it (heroBlock); Ricky's run starts via (622,0) (went
-  through the amp plinth). Room 2: the lift ride offset was never applied (Ricky sank into the rising lift): applied; planted poses
+  out on the slabs; the relay stops (with a splash) at any hero who crosses it (heroBlock); Max's run starts via (622,0) (went
+  through the amp plinth). Room 2: the lift ride offset was never applied (Max sank into the rising lift): applied; planted poses
   clamped to the floor (turn steps/landings dipped 5-10 units); Charlie's cap spot (608,392) + boing landing (668) so his arc
-  clears the terrace edge. Room B: Ricky stands 20 back from his amp (was inside it); the stroke bridge moved south of the tripod
+  clears the terrace edge. Room B: Max stands 20 back from his amp (was inside it); the stroke bridge moved south of the tripod
   (z 500) so nobody crosses the amp -> tripod beam; crossing routes go around the tripod (>= 20 units); the crossing pan follows
   them down onto the bridge.
 - Review: talos_m5.mp4 / talos_m5_sheet.jpg. Backup out/bak_r4/talos_r4/m5/ (pre-M5: m5_pre/). Default 88.3 / 104.0 md5 unchanged.
@@ -75,23 +75,23 @@ Default path re-checked after M4: 88.3 md5 4d8b44a4b562, 104.0 md5 29095f0a98a5 
 ## M4 changes
 - Room A (option a, talos_plan RA): amp (600,18) + slabs strung along the causeway's sea edge and the gap, wall in the middle
   (x 720, z 110-230), receiver (760,300) + gate (826,294) on mesa A. Topology unchanged. FUNCTIONS! stops are now a diagonal row
-  along the causeway's north edge: Ricky (580,-20) at the amp's jack, Charlie (626,-22), Jade (664,-16) (slab 1 hid Jade from every
-  west camera at her old spot). Reveal starts spread out: Jade (624,2), Charlie (590,-9), Ricky (552,8). Charlie's run starts
+  along the causeway's north edge: Max (580,-20) at the amp's jack, Charlie (626,-22), Jade (664,-16) (slab 1 hid Jade from every
+  west camera at her old spot). Reveal starts spread out: Jade (624,2), Charlie (590,-9), Max (552,8). Charlie's run starts
   SWING0+0.4 (was +0.5): he now arrives 93.84 (< 93.95; was 94.43).
 - A1 reveal: from over the meadow north of the trio looking south (628,128,-78) -> (660,-6,110), fov 66, slow crane up; the trio sits
   across the lower right, wall / gate / mesa A behind, test-pulse splash on the wall kept. The north ruin meshes hide in A1 only.
 - A2: over the sea south-west of the slabs, looking east along the causeway, following the hat (no more column / head in the lens).
-- A3 glamour: (470,101,23) -> (670,19,66), fov 54: Ricky playing nearest (left), Charlie, Jade behind in a diagonal row, the
+- A3 glamour: (470,101,23) -> (670,19,66), fov 54: Max playing nearest (left), Charlie, Jade behind in a diagonal row, the
   zig-zag amp -> 1 -> 2 -> 3 -> receiver left to right, receiver (right edge) + lit gate (top right), sunbeam on.
 - Room B re-laid to match k08b (talos_plan RB; the wall-with-window is gone): ruined sea stack in the chasm (1046,406) blocks the
   amp's straight shot (splash on the stack); socket on the cliff edge (990,468) sees both; receiver 2 (1118,392) behind a field
-  curtain (square to the socket's line) on mesa B, open only while the plate is held; plate (936,510), Ricky + amp (950,422)/(962,420),
+  curtain (square to the socket's line) on mesa B, open only while the plate is held; plate (936,510), Max + amp (950,422)/(962,420),
   tripod start (990,532), Jade's stand (982,487) with her right hand on the planted tripod to 105.7; bridge (yiBridge) at z 444.
   Cameras look north along the cliff edge; sun turned ahead-right for this room (LOOK k8SunAz 42).
 - Room B shots: B1 lock wide 101.0-102.768 (1.77 s, cut moved to beat 245) | first person 102.768-104.396 (view turned +33 deg
   toward socket + receiver 2, crosshair snaps 102.9-103.0) | k08b frame (992,75,637) -> (1010,19,325), fov 44, pan right with the
   crossing from 105.7.
-- Crossing re-staged: Jade first (105.75), Ricky (105.98), Charlie last (106.08), turn while walking (autoTurn off): gaps >= 34 units
+- Crossing re-staged: Jade first (105.75), Max (105.98), Charlie last (106.08), turn while walking (autoTurn off): gaps >= 34 units
   in 105.6-107.2 (no pass-behind at 105.95-106.55). Charlie's threat step goes right (no edge crop).
 - First-person pink wash: the crystal is not lit and glows are small in FP (checked at 103.15 / 103.3: clean).
 
@@ -103,7 +103,7 @@ Default path re-checked after M4: 88.3 md5 4d8b44a4b562, 104.0 md5 29095f0a98a5 
   closest to the keyframe; 105.2-105.62 hat trick; 105.75-107.15 crossing pan.
 
 ## M4 open problems (honest)
-- k08b frame: composition matches (Charlie on the glowing plate left fg, Ricky playing centre-left, Jade right with her hand on
+- k08b frame: composition matches (Charlie on the glowing plate left fg, Max playing centre-left, Jade right with her hand on
   the tripod, beam to receiver 2 at right, bridge across the chasm, sunbeam top left, backlit ruins) but the look differs: our sky is
   hazy cream, not the keyframe's purple/orange; the bridge is the straight 一 stroke (dark until 105.85), not a curving stone arm;
   the curtain/receiver sit closer than in the keyframe; Charlie sometimes leans. 104.6 is inside the threat (curtain closed, beam
@@ -111,10 +111,10 @@ Default path re-checked after M4: 88.3 md5 4d8b44a4b562, 104.0 md5 29095f0a98a5 
 - Reveal: the camera looks south from the meadow (the only side where the trio sits in front of wall/gate/receiver); pitch ~30 deg
   (establishing beat). In it the trio walks slightly right-to-left/into depth; the beam axis runs into depth, so the A1 -> A3
   change of side is soft but present. Jade's slash streak crosses the frame at 86.6; the green sign prop sits bottom left.
-- Glamour: all three read, but Charlie is half behind Ricky; the trio faces the amp/camera rather than the beam.
+- Glamour: all three read, but Charlie is half behind Max; the trio faces the amp/camera rather than the beam.
 - A2 shows mostly slabs + the tower; the trio is small at the left; slab 1 still hides Jade during the hat taps.
-- Jade's third-hey hop lands 0.09 s late (was 0.05); Room B screenCheck still flags Jade/Ricky (7 deg apart in the k08b frame,
-  readable on screen: Ricky is behind, between Charlie and Jade).
+- Jade's third-hey hop lands 0.09 s late (was 0.05); Room B screenCheck still flags Jade/Max (7 deg apart in the k08b frame,
+  readable on screen: Max is behind, between Charlie and Jade).
 - B1 is high and wide (lock read over hero size); the curtain is small in it.
 
 ## M3 changes
@@ -125,7 +125,7 @@ Default path re-checked after M4: 88.3 md5 4d8b44a4b562, 104.0 md5 29095f0a98a5 
   sides at beam height (they still ride the planks when the slabs lie down: the honest-power logic is unchanged).
 - Reveal: the red X and dashes are gone; at 86.45 the amp fires a short test pulse along its aim that splashes on the wall
   (flare + sparks ~86.58) before slab 1 rises into that line (86.67). A1 is one 1.67 s shot from behind the trio.
-- Glamour stop (A3): lower 3/4 behind Ricky (he plays in the right foreground), Jade + Charlie stand back (east) during it; world_look's
+- Glamour stop (A3): lower 3/4 behind Max (he plays in the right foreground), Jade + Charlie stand back (east) during it; world_look's
   sunbeam is on; gate lamps lit.
 - Bridge run (A4): a tracking shot alongside the runners at their height, from the west (left -> right), the low beam on the planks
   beside their feet; it swings round (up and over) to face the three past the gate for hey hey hey. Single file staged by start
@@ -137,19 +137,19 @@ Default path re-checked after M4: 88.3 md5 4d8b44a4b562, 104.0 md5 29095f0a98a5 
   folded legs just under the head, forearms from below), pitch -34 deg, view turned 22 deg toward receiver 2, a soft glow on
   receiver 2 as the target, crosshair dot ~2% of frame height with a ring that snaps onto the socket (102.73); a hard cut into
   first person on beat 244 (102.361) instead of the dive (the dive flew through Charlie's guitar).
-- Room B k08b frame: plate moved to (948,470) right of the wall, tripod start (898,486); camera (780,80,520): Ricky at the amp left,
+- Room B k08b frame: plate moved to (948,470) right of the wall, tripod start (898,486); camera (780,80,520): Max at the amp left,
   Jade at the tripod centre, Charlie on the plate right, nobody covering anyone in 103.99-105.62 (screenCheck clean).
 
 ## M3 open problems (honest)
 - The FUNCTIONS! stop is not the k08b frame: from behind the trio the wall and the tall slabs stand right in front of them, so the
-  zig-zag past the wall's east end is small and partly hidden, and the trio is cropped (only Ricky's head/shoulders read). A real
+  zig-zag past the wall's east end is small and partly hidden, and the trio is cropped (only Max's head/shoulders read). A real
   k08b composition needs the puzzle laid out laterally (heroes on one side, the beam crossing to the far mesa on the other), i.e.
   another Room A re-layout (or a separate glamour camera that breaks the eye-height rule). Proposal in the report.
 - The reveal reads (gate + receiver backlit on the far mesa, wall, trio), but 87.2-88.0 (after the slabs rise) is crowded: slab 1
   and the wall fill the centre and the heroes are heads at the bottom of frame.
 - B1 (Room B's lock wide) is 1.36 s now (lyric cut 101.0 -> beat 102.361); the first-person shot still washes pink for ~0.1 s at
   the plant when the beam passes the lens; Jade still leans forward while carrying.
-- Room B crossing (B4): Ricky passes behind Charlie 105.95-106.55 (side-on overlap, 0.6 s).
+- Room B crossing (B4): Max passes behind Charlie 105.95-106.55 (side-on overlap, 0.6 s).
 - Charlie's third-hey hop lands 0.18 s late.
 
 ## M2 changes (coordinator notes 1-8 + motion_r2's delivery)
@@ -168,7 +168,7 @@ Default path re-checked after M4: 88.3 md5 4d8b44a4b562, 104.0 md5 29095f0a98a5 
    broadside with the straight shot drawn as dashes from the receiver that stop at the wall under a red X (from the reveal
    until FUNCTIONS!). The glamour frame (89.7-91.75) shows the zig-zag around the wall's east end.
 4. Honest power: the crystals ride the planks when they swing down (counter-rotated, upright, on the plank rim) and the beam keeps
-   relaying along them, low across the bridge, to the receiver until all three are through the gate (Ricky ~93.2); then it fades,
+   relaying along them, low across the bridge, to the receiver until all three are through the gate (Max ~93.2); then it fades,
    the lamps go out and the field re-forms behind them.
 5. Slabs: dark glossy graphite (plaster 0x34343c, painted = hue) + a pencil-hatch overlay on both faces; bigger gold aim fins
    and a faint ray along each wrong aim from the rise until the hat's tap swings it to the next node.
@@ -178,9 +178,9 @@ Default path re-checked after M4: 88.3 md5 4d8b44a4b562, 104.0 md5 29095f0a98a5 
    nobody hides anyone (checked with the MotionGroup screen rule, see below).
 7. Canon crops: done (see open problems for what can and can't be checked).
 8. r4cam.json hook removed.
-- motion_r2 features used: ground(x, z, t) for Ricky's lift (feet ride it; the y-offset is gone), `step` (Charlie's threat step off
+- motion_r2 features used: ground(x, z, t) for Max's lift (feet ride it; the y-offset is gone), `step` (Charlie's threat step off
   and back, his step onto the cap), `MotionGroup({ sideways: false })` for the single-file plank crossing in Room A, `press`
-  (Ricky's jack into the amp in both rooms), `carry` + `hold` (tripod carry + plant), `onJoint` (Charlie's hand to his cap) +
+  (Max's jack into the amp in both rooms), `carry` + `hold` (tripod carry + plant), `onJoint` (Charlie's hand to his cap) +
   `place` (the spare cap set on the plate; he crouches with the pickup clip), split rig on by default at 2.5.
 - Also fixed: drop.js hid compose.root and left it hidden for whatever the same worker rendered next (frames must be order-free):
   now restored after each render, like the A2 cypresses.
@@ -196,7 +196,7 @@ Room 2: 94.42-94.889 flip vault; 95.16 / 95.255 / 95.6 cap bounce; 95.831 stomp 
 Room B: 101.0 lock; 101.28 jack in, 101.36 chord -> window flare; 101.83 plate -> window opens, beam misses; 101.5-102.0 pickup;
 102.2 dive into first person; 102.73 crosshair snaps onto the socket; 103.105 plant (thunk, legs splay), receiver 2 lit 103.14;
 threat 103.86-104.32 (dark 103.96-104.26); moth 104.396 / 104.803; bridge full 104.82; 104.95 hand to his cap, 105.25 the spare
-cap out, 105.52 on the plate, 105.62 off; crossing Jade 105.8, Ricky ~105.6 (from the amp), Charlie 105.62.
+cap out, 105.52 on the plate, 105.62 off; crossing Jade 105.8, Max ~105.6 (from the amp), Charlie 105.62.
 
 ## Flag / old staging (verified)
 - New staging only with `--figres 2.5` (heroes.js RES >= 2) or `?pb=r4`; `?pb=v2` / globalThis.PB_STAGING='v2' forces the old one.
@@ -211,7 +211,7 @@ cap out, 105.52 on the plate, 105.62 off; crossing Jade 105.8, Ricky ~105.6 (fro
 - `src/scenes/act3/talos_plan.js` (NEW, node-safe): MotionTrack planner `plan()` (until / hopAt), `springCam()` (deterministic
   follow cam: under-damped spring re-simulated from max(t-1.2, shot start)), `holdClock()` (camera clock across the song's stops),
   the three room layouts RA / R2 / RB + their hero tracks (roomATracks / room2Tracks / roomBTracks), plateHeld, liftY.
-- `src/scenes/act3/prebattle_props.js`: + R4 flag, ensureR4 (MotionFigures jade_down / charlie / charlie_nohat / ricky; beams,
+- `src/scenes/act3/prebattle_props.js`: + R4 flag, ensureR4 (MotionFigures jade_down / charlie / charlie_nohat / max; beams,
   dashes, glow pool, cable, crosshair overlay), Crystal (connector: gem, aim fin, glow, sound-ring pulse), Dashes, Field (hex
   force field that dissolves), amp-emitter, receiver, gate (3 lamps + field), Tripod (UPRIGHT: legs splay down, crystal on top,
   set(splay)), r4Stone / r4Graphite (shared triplanar marble + plaster tags -> world_look's k08b kinds). Old exports untouched.
@@ -225,18 +225,18 @@ ROOM A (cameras look east from over the sea west of the gap: the crossing (+z) r
   gap, the wall down the middle (end-on), the gate with the blue field + the dark receiver on mesa A (right). (sheet 87.233)
 - 86.63 / 86.87 / 87.13 slabs 1-3 shoot up out of the sea (spray, punch); crystals on top, fins aimed wrong. Freeze 87.26-87.83.
 - 88.48 throw; taps 88.878 / 89.284 / 89.55 turn each crystal toward the next; orange dotted trail + faint pink aim rays (89.3).
-- 88.5-89.3 Ricky plugs the cable into the amp; 89.95 chord: amp -> 1 -> 2 -> 3 -> receiver (reaches it 90.27), around the
+- 88.5-89.3 Max plugs the cable into the amp; 89.95 chord: amp -> 1 -> 2 -> 3 -> receiver (reaches it 90.27), around the
   wall; receiver lights + ring pulse, lamps 90.29 / 90.32 / 90.35; freeze 90.375-91.11 = the glamour frame (sheet 90.5).
 - 91.11 slabs swing down one by one into a zig-zag bridge (gravity ease, dust on each slam); the beam drops; lamps + receiver stay
   lit (latched = unlocked). Jade on the bases 91.51 / 91.96 / 92.31, each plank takes colour from her foot; field dissolves
   bottom-up as she reaches it (gate 92.64); 92.78 fist pump through the gate, 93.25 Charlie's high five, 93.65 Jade + Charlie hop,
-  Ricky arrives arms up. They end side by side facing camera (93.8).
+  Max arrives arms up. They end side by side facing camera (93.8).
 ROOM 2 (cameras look north): 94.42-94.889 Jade's flip vault over the block onto the terrace (a real somersault about the hips);
   94.97-95.6 Charlie's cap down, onto it 95.16, BOING 95.255, lands on the terrace 95.6, cap flies back 95.8 (ladybug rides it);
-  95.831 Ricky's heavy hop onto the lift (stomp on "life"): its plate glows, the lift rises 95.9-96.45, he hops off onto the
+  95.831 Max's heavy hop onto the lift (stomp on "life"): its plate glows, the lift rises 95.9-96.45, he hops off onto the
   terrace 96.61 and it sinks again (the plate holds the lift). Beetle 95.84-97.07. 96.659-98.292 cutaway: firefly on the 82.93
   cypress, checker glitch 97.45-97.55. 98.292-101.0 crane along the terrace (colour path in Jade's wake) to b | e | cause;
-  Ricky's two-tap foot test 100.2-100.62, steps on 100.66; Charlie has the cap ready.
+  Max's two-tap foot test 100.2-100.62, steps on 100.66; Charlie has the cap ready.
 ROOM B (cameras look north-east): 101.0 lock shown: amp on a plinth behind the wall, closed field window, plate, tripod (folded)
   south of the wall, socket ring at the edge, receiver 2 dark across the chasm. 101.36 chord: the beam hits the closed window
   (flare). 101.78 Charlie on the plate: conduit lights, window dissolves, the beam flies on and misses (glow on the far column).
@@ -255,14 +255,14 @@ All >= 1.5 s. 94.204 / 101.0 are the lyric-line cuts that already existed (101.0
 ## Motion (M1)
 Every hero position comes from MotionTrack (motion_r2's current track.js: named speeds, arriveAt / landAt, jerk-limited starts,
 turn steps) + MotionFigure (foot lock + leg IK). Actions are voxfig anim layers (draw_graphite, throw, chord, victory, pull) or
-mocap clips (interact = plug in, pickup = tripod, carry_walk arms). Joint overrides: Jade's slash arm, her flip tuck, Ricky's
-foot taps. Lift ride = a y offset on Ricky's group (MotionTrack ground has no time). Remaining warnings (all < 0.1 s): Charlie's
+mocap clips (interact = plug in, pickup = tripod, carry_walk arms). Joint overrides: Jade's slash arm, her flip tuck, Max's
+foot taps. Lift ride = a y offset on Max's group (MotionTrack ground has no time). Remaining warnings (all < 0.1 s): Charlie's
 cap step 95.16 (reached 95.17), his last hop 93.83 (+0.06 s).
 
 ## REQUESTS
 - motion_r2 (done: timed ground, step, column/sideways:false, onJoint/place, carry/hold/press; all used). New:
   (1) MotionGroup's speed governor opens 1.8 s before a crossing conflict, so one late conflict on the Room B bridge slowed
-  Ricky's whole walk to the edge by 2-3 s (and its standing-spot staging moved him off the amp's jack). An option to stage only
+  Max's whole walk to the edge by 2-3 s (and its standing-spot staging moved him off the amp's jack). An option to stage only
   standing heroes for the camera (no speed yields), or a narrower governor window, would let me use it in Room B; for now Room
   B is hand-staged and checked with the same screen rule (talos_plan.js screenCheck). (2) `carry` + a hip bend: carrying the
   tripod at chest height she still leans forward a lot (the hip bend decides by the farther hand); a carry mode without the bend.
@@ -279,7 +279,7 @@ cap step 95.16 (reached 95.17), his last hop 93.83 (+0.06 s).
   turns to it after the plant.
 - Room A board (87.24-88.05): the wall is the hero of the frame; the trio is small at the top left and partly behind the wall top.
   The crane start still has slab 1 rising large at the right of frame (it is the action, not a pass).
-- Single file on the planks works (gaps >= 22 units); Ricky arrives on the third hey without a hop; Charlie's hop lands 0.08 s
+- Single file on the planks works (gaps >= 22 units); Max arrives on the third hey without a hop; Charlie's hop lands 0.08 s
   late.
 - Charlie's hat trick reads at 540p only as "hand to cap, crouch, cap on the plate": the spare cap coming out is small.
 - Canon: hair is down with the pencils in her hands for this whole range (canon allows it), so the "both bun caps up" check does
@@ -294,12 +294,12 @@ cap step 95.16 (reached 95.17), his last hop 93.83 (+0.06 s).
   in the board shot (87.2-88.0).
 - Receiver latch: after the swing the beam is gone but the lamps / receiver stay lit (= unlocked). Readable, not Talos-literal.
 - A2 Charlie's hat follow is busy (cypress / colonnade crowd it); A4's high truck sees the wall briefly as the heroes pass it.
-- Room 2: the terrace and lift are bare boxes; C1 is wide and Ricky blocks the lift at times; C3 is close on the letters (the
+- Room 2: the terrace and lift are bare boxes; C1 is wide and Max blocks the lift at times; C3 is close on the letters (the
   b·cause word reads only partially). Jade's flip has no hand plant on the block.
 - Room B: the first-person view is bloom-heavy when the beam is close (102.6-103.0); the tripod sits low in frame; B1 is 1.2 s
-  wide + 1.8 s FP inside one continuous shot. The k08b composition in B3 is close but Charlie and Ricky overlap at moments.
+  wide + 1.8 s FP inside one continuous shot. The k08b composition in B3 is close but Charlie and Max overlap at moments.
   The hat trick is fast (0.4 s) and the spare cap pops out without a hand IK.
-- Ricky has no hop on the third hey (arrives arms up instead).
+- Max has no hop on the third hey (arrives arms up instead).
 - Not re-checked: carve figures (no R4 without figres anyway), Jade's canon crops at 3x (models' heads; the FP sleeves show the
   orange band and the patch).
 

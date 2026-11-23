@@ -115,7 +115,7 @@ def k03(src="k03_v1.png"):
     cards = [
         (350, "CHARLIE", ["SINGER-SONGWRITER", "GUITARIST", "TECH DEMOS"], "ITEM: HAT"),
         (768, "JADE", ["MUSICIAN", "SCIENTIST · POET", "MARTIAL ARTIST"], "ITEM: 2 PENCILS"),
-        (1186, "RICKY", ["ELECTRIC GUITAR", "HACKER", "PM EXTRAORDINAIRE"], "ITEM: GUITAR"),
+        (1186, "MAX", ["ELECTRIC GUITAR", "HACKER", "PM EXTRAORDINAIRE"], "ITEM: GUITAR"),
     ]
     for cx, name, bio, item in cards:
         put(im, ptext(name, 4, yel if name == "JADE" else white, shadow=(0, 0, 0, 255)), (X(cx), Y(598)), "mm")

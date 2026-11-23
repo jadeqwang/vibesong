@@ -73,7 +73,7 @@ $0 (no generation).
    (colorscript.js VARIANTS; backup of the M1 version: out/bak_v4b/color/colorscript.m1.js)
 2. Spotlights 107.15-110.41: the HDR protect does not catch them (additive cones at 0.16, basic pools at 0.5); added a timed
    chroma protect for that window (protSat 0.42) and kept the exact tag as hook H12. Live-tree stills 107.8 / 108.4 / 109.0
-   with and without the grade: the rose (Charlie) and teal (Ricky) light on the heroes survives; the pale pools read the same.
+   with and without the grade: the rose (Charlie) and teal (Max) light on the heroes survives; the pale pools read the same.
 3. Drain made continuous: it now starts at 1.15 (the flood hold) instead of 1.0 (was a 0.15 step on the 123.354 cut).
 
 ### M2 (narrow, per the coordinator): engine/out/review/passB/color/
@@ -96,7 +96,7 @@ $0 (no generation).
   - :464 H2 `eraserQ.userData.cs = 1` (the rainbow smudge)
   - begin / end of cxFx + cxHi beside the other batches (:565, :729)
   - H3 redirected to the colour batches: the flower-bloom sparkle (:580), the latched-link sparkle (:618), the 来 sparkle (:662), the rainbow squeak sparks (:713)
-  - H4 (:602) `linkBatch / linkedLbl / underline .userData.cs = t >= tClick ? 1 : 0`: graphite until Ricky's chord clicks the link (22.98), then the hyperlink blue / visited purple (the colour is the gag). The pre-click part is now under the paper unit's #03 close-up.
+  - H4 (:602) `linkBatch / linkedLbl / underline .userData.cs = t >= tClick ? 1 : 0`: graphite until Max's chord clicks the link (22.98), then the hyperlink blue / visited purple (the colour is the gag). The pre-click part is now under the paper unit's #03 close-up.
 - src/scenes/act2/chorus.js (re-read right before editing; the type unit's cut snap at :53-56 untouched; tags only):
   - :97-98 H5 two new tagged batches `cTiles` (Z.PLATFORM, 1500) and `cFx` (Z.FX, 600)
   - :183 H7 the 出 发 chant characters
@@ -142,8 +142,8 @@ a one-frame ripple from left to right with a small sparkle. When the rubbing edg
 - src/scenes/act1/level.js
   - :12-25 `BRIDGE_WORD`, `BRIDGE_CELL` 4, `BRIDGE_GLYPHS` (b l o s m), `bridgeDropX` (60 % across a letter, as before), `FLOOR_LYRIC`.
   - :49-53 `X.bridge` letter layout: [608, 764), 156 px; it was [608, 777) for "because". pit0/pit1/ledge0 are unchanged, so the hat, BOING and ledge keep their positions.
-  - :103-108 rubX re-timed. The edge now trails Ricky's heels by about 13 px from the stop to 19.0. **Before, it ran 8-25 px ahead of him (16.9-19.3), so he ran on rubbed-out floor and on letters that had already dropped** (seen at 18.8 in the old frames). The new keys are F1a+0.17 -72, F1b -69, beat 41 -68, 18.0 533, 18.5 627, 19.0 725, 19.30 759, then 790 / 840 unchanged.
-  - Drops: b 18.46, l 18.56, o 18.64, s 18.74, s 18.84, o 18.96, m 19.11, then the last s on 19.30 (the frame Ricky falls short off it). "because" ran 18.29-19.27; the first drop is about 0.15 s later because the edge has to stay behind Ricky.
+  - :103-108 rubX re-timed. The edge now trails Max's heels by about 13 px from the stop to 19.0. **Before, it ran 8-25 px ahead of him (16.9-19.3), so he ran on rubbed-out floor and on letters that had already dropped** (seen at 18.8 in the old frames). The new keys are F1a+0.17 -72, F1b -69, beat 41 -68, 18.0 533, 18.5 627, 19.0 725, 19.30 759, then 790 / 840 unchanged.
+  - Drops: b 18.46, l 18.56, o 18.64, s 18.74, s 18.84, o 18.96, m 19.11, then the last s on 19.30 (the frame Max falls short off it). "because" ran 18.29-19.27; the first drop is about 0.15 s later because the edge has to stay behind Max.
   - :155-157 the LOC blocks use FLOOR_LYRIC (33 tiles) and the 8 bridge letters. Totals are the same once the edge passes; LOC is not drawn anywhere now. :200 flowerTimes keeps the full line, so the same flowers bloom.
 - src/scenes/act1/kaizo.js
   - :14-17 header.
@@ -153,7 +153,7 @@ a one-frame ripple from left to right with a small sparkle. When the rubbing edg
   - :113 floor tiles = FLOOR_LYRIC: the floor reads "...about life just" and the bridge completes it with "blossoms". It was "...just blossoms" followed by "blossoms" again.
   - :118-137 the bridge: textures `blossomLetter` (closed/open), `colTop`, `bridgeH` (the highest cell under a 6 px foot; the l's lone base serif counts as a gap, not a 16 px pothole), letterFall via bridgeDropX, `tChew`.
   - :212 ground.
-  - :284-292 Ricky runs to `rEdge = BX1-4`. The old `BX1-14` would have walked him backwards on the shorter bridge.
+  - :284-292 Max runs to `rEdge = BX1-4`. The old `BX1-14` would have walked him backwards on the shorter bridge.
   - :497 the NOT VERY EFFECTIVE banner moved from y 42 to y 6, below the bridge. It hid the b l, so the whole word was never on screen at once.
   - :600-607 open / fall / sparkle / petal burst.
   - :724-727 petals instead of crumbs in tChew.
@@ -162,8 +162,8 @@ a one-frame ripple from left to right with a small sparkle. When the rubbing edg
 - NEW tools/v4/color/m3_sheet.py.
 
 **Checks**
-- Walking: debug log from a snapshot tree, every frame 16.6-20.2, with hero x/y against each letter's drop time. **0 frames of anyone grounded on a dropped letter.** Before, Ricky stood on dropped letters for 16 frames (18.33-18.9).
-- Beats on their times: Jade's lead keys untouched (ledge 19.095). Ricky falls on 19.30, BOING 19.46, ledge landing on beat 46 (19.941). Charlie's throw / hat unchanged (19.8 / 20.1 frames match before apart from petals).
+- Walking: debug log from a snapshot tree, every frame 16.6-20.2, with hero x/y against each letter's drop time. **0 frames of anyone grounded on a dropped letter.** Before, Max stood on dropped letters for 16 frames (18.33-18.9).
+- Beats on their times: Jade's lead keys untouched (ledge 19.095). Max falls on 19.30, BOING 19.46, ledge landing on beat 46 (19.941). Charlie's throw / hat unchanged (19.8 / 20.1 frames match before apart from petals).
 - Outside 14-21, A (pre-M3) vs B (M3) from one frozen tree, `--look k08b+cs`: 1080p 12 / 25 and 540p 5 / 13.5 / 13.95 / 23.8 / 24.5 / 27 / 30 / 35 / 40 / 60 are **all byte-identical**.
 - `node --check` OK on both files. 0 page errors.
 - Review: `engine/out/review/passB/color/m3_blossoms_14-21.mp4` (540p, 30 fps, audio, live tree, 210 frames).
@@ -176,7 +176,7 @@ a one-frame ripple from left to right with a small sparkle. When the rubbing edg
 - The four clue flowers that bloomed on the old "blossoms" floor tiles (x 524-578) now bloom on bare floor. They were kept so the bloom count and the LOC stay the same.
 
 ## M3b (blossoms look, coordinator review) · 2026-10-18
-Review: the M3 geometry, timing, Ricky-on-air fix, floor lyric, banner move and petal bursts were approved and are kept exactly. The look was not
+Review: the M3 geometry, timing, Max-on-air fix, floor lyric, banner move and petal bursts were approved and are kept exactly. The look was not
 approved: pale dotted beads with low contrast on the cream page. New direction: a graphite branch bent into each letter, with real blossoms on it. Gen spend **$0**.
 
 **What changed (src/scenes/act1/kaizo.js only; level.js untouched; backup of the M3 state: out/bak_v4b/color/m3/kaizo.js.m3)**

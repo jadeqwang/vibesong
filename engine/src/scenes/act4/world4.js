@@ -11,7 +11,7 @@
 //   paper ground   the blank page left behind (pale paper) + the Eraser's white rub trails = the 凵 of 画 seen from E
 //   glyph field    the anamorphic 画 (glyph.js)
 //   the Eraser     procedural (eraser3d.js), gray -> pink
-//   spiral         Ricky's sound-wave bridge (glowing ribbon, draws on along its length)
+//   spiral         Max's sound-wave bridge (glowing ribbon, draws on along its length)
 //   vantage        a floating 丶 stepping stone (the high vantage point); E = Jade's eye on it
 //   props          hat trampoline (art-dept strip, voxelised), the every-colour pencil (3D), bug features, 出发 gate
 // begin()/end() wrap every Act IV render: they switch the Act IV layer + erase patch on, and afterwards restore the
@@ -44,12 +44,12 @@ export const PAPER_Y = GY + 0.3;
 // the vantage point (a floating 丶) and Jade's eye, on the page at the land end of mesa B
 export const J = V(1150, GY + 90, 470);                     // Jade's feet on the vantage
 export const E = J.clone().addScaledVector(F, 10).add(V(0, 31, 0));
-// Ricky's spiral (behind the vantage)
+// Max's spiral (behind the vantage)
 export const SPIRAL = { c: J.clone().addScaledVector(F, -50).setY(0), r: 34, y0: GY + 2, y1: GY + 68, turns: 1.62 };
 const along = (p, f, r, y = 0) => p.clone().addScaledVector(F, f).addScaledVector(RT, r).add(V(0, y, 0));
 export const at = along;
 // heroes on the erased page (around the spiral base)
-export const GROUND = { jade: along(SPIRAL.c, -20, -30).setY(GY), charlie: along(SPIRAL.c, -2, 42).setY(GY), ricky: along(SPIRAL.c, -42, 18).setY(GY) };
+export const GROUND = { jade: along(SPIRAL.c, -20, -30).setY(GY), charlie: along(SPIRAL.c, -2, 42).setY(GY), max: along(SPIRAL.c, -42, 18).setY(GY) };
 
 /** facing helper: rotation.y so a side-view voxel sprite (drawn facing +x) faces horizontal direction d */
 export const yawFor = (d) => Math.atan2(-d.z, d.x);
@@ -136,14 +136,14 @@ function makeSpiral() {
     if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
-  const U = { uProg: { value: 0 }, uT: { value: 0 }, uAmp: { value: 1 }, uLen: { value: SPIRAL.turns * 2 * Math.PI * SPIRAL.r }, uGap: { value: new THREE.Vector2(2, 2) }, uBraid: { value: 0 }, uStrP: { value: [0, 0, 0, 0, 0, 0] }, uStrC: { value: [V(1, 1, 1), V(1, 1, 1), V(1, 1, 1), V(1, 1, 1), V(1, 1, 1), V(1, 1, 1)] }, uFlash: { value: 0 }, uGainB: { value: 0.75 } };   // (v47_boss) uBraid 1 = the braided spiral: strand k (Ricky + 5 bugs) drawn up to uStrP[k] in colour uStrC[k]   // (act4 M3) uGap: the stretch the caterpillar bridge spans
+  const U = { uProg: { value: 0 }, uT: { value: 0 }, uAmp: { value: 1 }, uLen: { value: SPIRAL.turns * 2 * Math.PI * SPIRAL.r }, uGap: { value: new THREE.Vector2(2, 2) }, uBraid: { value: 0 }, uStrP: { value: [0, 0, 0, 0, 0, 0] }, uStrC: { value: [V(1, 1, 1), V(1, 1, 1), V(1, 1, 1), V(1, 1, 1), V(1, 1, 1), V(1, 1, 1)] }, uFlash: { value: 0 }, uGainB: { value: 0.75 } };   // (v47_boss) uBraid 1 = the braided spiral: strand k (Max + 5 bugs) drawn up to uStrP[k] in colour uStrC[k]   // (act4 M3) uGap: the stretch the caterpillar bridge spans
   const mat = new THREE.ShaderMaterial({
     uniforms: U, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: /* glsl */`uniform float uProg, uT, uAmp, uLen, uBraid, uFlash, uGainB; uniform float uStrP[6]; uniform vec3 uStrC[6]; uniform vec2 uGap; varying vec2 vUv;
       vec3 hue(float h){ return clamp(abs(fract(h + vec3(0.0, 2.0/3.0, 1.0/3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0); }
       void main(){
-        if (uBraid > 0.5) {   // (v47_boss) the braid: six strands (Ricky + the five bugs) twisting round each other up the ribbon, solid colour like pencil
+        if (uBraid > 0.5) {   // (v47_boss) the braid: six strands (Max + the five bugs) twisting round each other up the ribbon, solid colour like pencil
           float s = vUv.x * uLen; float v = vUv.y * 2.0 - 1.0; vec3 c = vec3(0.0); float wsum = 0.0, amax = 0.0;
           for (int k = 0; k < 6; k++) { float fk = float(k);
             if (vUv.x > uStrP[k]) continue;
@@ -243,7 +243,7 @@ async function build(ctx) {
   const heroes = {
     jade: new Actor(measureLib, 'jade', { name: 'jade' }).voxel({ scale: 1, back: true, depth: HERO_DEPTH }),
     charlie: new Actor(lib, 'charlie', { name: 'charlie' }).voxel({ scale: 1, back: true, depth: HERO_DEPTH }),
-    ricky: new Actor(lib, 'ricky', { name: 'ricky' }).voxel({ scale: 1, back: true, depth: HERO_DEPTH }),
+    max: new Actor(lib, 'max', { name: 'max' }).voxel({ scale: 1, back: true, depth: HERO_DEPTH }),
   };
   for (const h of Object.values(heroes)) scene.add(h);
 
@@ -295,7 +295,7 @@ async function build(ctx) {
   // the flying cap (Charlie's hat out of his hat, SHIP): the Eraser's own cap geometry, flown in world space then handed over
   const flyCap = new THREE.Mesh(eraser.userData.cap.geometry, eraser.userData.cap.material); flyCap.castShadow = true; flyCap.visible = false; scene.add(flyCap);
   const heldCap = new THREE.Mesh(eraser.userData.cap.geometry, eraser.userData.cap.material); heldCap.castShadow = true; heldCap.visible = false; scene.add(heldCap);
-  // Ricky's chord rings (RUN): rainbow sound rings that sweep up the Eraser and run the colour
+  // Max's chord rings (RUN): rainbow sound rings that sweep up the Eraser and run the colour
   const ringMat = new THREE.ShaderMaterial({
     uniforms: { uT: { value: 0 }, uA: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -369,7 +369,7 @@ export function makeCartRig(P) {
     eraser: { p: new THREE.Vector3(-halfL + 6, top - 4, 0), yaw: Math.PI / 2, k: CART.eraserSc },          // its face (+z) turned forward (+x)
     seat0: { p: new THREE.Vector3(halfL * 0.12, top, -halfW * 0.35), yaw: 0, k: 1 },                     // Charlie, beside the button
     seat1: { p: new THREE.Vector3(-halfL * 0.12, top, halfW * 0.25), yaw: 0, k: 1 },                     // Jade
-    seat2: { p: new THREE.Vector3(-halfL * 0.42, top, -halfW * 0.25), yaw: 0, k: 1 },                    // Ricky
+    seat2: { p: new THREE.Vector3(-halfL * 0.42, top, -halfW * 0.25), yaw: 0, k: 1 },                    // Max
   };
   const wx = halfL * 0.62, wz = halfW + (bw.max.z - bw.min.z) / 2 * CART.wheelK + 1;
   [[wx, wz], [-wx, wz], [wx, -wz], [-wx, -wz]].forEach(([x, z], i) => { S['wheel' + i] = { p: new THREE.Vector3(x, 0, z), yaw: z > 0 ? 0 : Math.PI, k: CART.wheelK }; });

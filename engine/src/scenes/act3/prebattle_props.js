@@ -6,7 +6,7 @@
 //   trails[5]     the graphite slash ribbons in the air (setArc)
 //   streaks[5]    the stroke's ground line from Jade to where the slab erupts
 //   pings[5]      Charlie's waypoint pings (diamond + order number + ring + light pillar), the act3.turn look
-//   blocks        room 1 remix plaster blocks (jade / charlie / ricky), paintable
+//   blocks        room 1 remix plaster blocks (jade / charlie / max), paintable
 //   cap           Charlie's flat cap as a 3D prop (the hat-trampoline), voxfig capGeo
 //   letters       'b' (with the fresh eraser bite) / 'e' (toppled flat: the doorstep) / 'cause'; crumbs
 //   bugs          ladybug, beetle, firefly, moth (creatures module, small scale)
@@ -82,7 +82,7 @@ export async function ensurePB(W) {
   // ---------------------------------------------------------------- room 1 remix: plaster blocks (paintable)
   const stone = (col = '#efe2c8') => { const m = new THREE.MeshStandardMaterial({ color: C(col), roughness: 0.8 }); patchPaint(m, { plaster: PLASTER.stone }); return m; };
   PB.blocks = {};
-  for (let [n, [w, h, d], col] of [['jade', [16, 22, 26], '#f5a27a'], ['charlie', [18, 18, 24], '#8fcfe6'], ['ricky', [30, 18, 26], '#dba6d6']]) {
+  for (let [n, [w, h, d], col] of [['jade', [16, 22, 26], '#f5a27a'], ['charlie', [18, 18, 24], '#8fcfe6'], ['max', [30, 18, 26], '#dba6d6']]) {
     const m = stone(col); w *= hs; h *= hs; d *= hs; const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), m); shadowAll(b); b.userData = { w, h, d, mat: m }; root.add(b); PB.blocks[n] = b;
   }
 
@@ -226,7 +226,7 @@ export { MESA_A };
 // =====================================================================================================================
 // ROUND 4 (talos_r4): the rebuilt Talos rooms (docs/pages/talos_level.svg). Opt-in: R4 (the --figres 2.5 review path, or
 // ?pb=r4); the default staging above is untouched. Everything hangs under R.root (inside PB.root, so W.reset() hides it).
-//   R.figs        MotionFigures (core/motion) for the heroes: jade (hair down, pencils in hand), charlie, charlieNH (cap off), ricky
+//   R.figs        MotionFigures (core/motion) for the heroes: jade (hair down, pencils in hand), charlie, charlieNH (cap off), max
 //   Crystal       a Talos-style connector: a glass crystal on a mount, an aim fin, a glow where beams meet, a sound-ring pulse
 //   Dashes        a dotted line (instanced), for aim rays and Charlie's trail
 //   Field         a force field (blue hex shimmer) that dissolves (open 0..1)
@@ -353,7 +353,7 @@ export class Field extends THREE.Mesh {
   set(t, open, flash = 0) { this.U.uT.value = t; this.U.uOpen.value = open; this.U.uFlash.value = flash; this.visible = open < 0.999; return this; }
 }
 
-/** Ricky's fixed amp-emitter: plaster pedestal + amp cabinet + brass lens (faces local +x). userData.lens (local), jack (local) */
+/** Max's fixed amp-emitter: plaster pedestal + amp cabinet + brass lens (faces local +x). userData.lens (local), jack (local) */
 function makeAmp(stone) {
   const g = new THREE.Group(); const dark = new THREE.MeshStandardMaterial({ color: C('#2b2a30'), roughness: 0.6 }); patchPaint(dark, { noPaint: true });
   const grille = new THREE.MeshStandardMaterial({ color: C('#6b5a4a'), roughness: 0.9 }); patchPaint(grille, { noPaint: true });
@@ -420,7 +420,7 @@ export async function ensureR4(W, ctx) {
   // ---- heroes (MotionFigures; full colour, never plaster; hero lighting)
   const heroMat = () => { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75 }); m.userData.noPaint = true; patchPaint(m, { noPaint: true, hero: true }); return m; };
   R.figs = { jade: new MotionFigure(ctx.lib, 'jade', { variant: 'jade_down', material: heroMat() }), charlie: new MotionFigure(ctx.lib, 'charlie', { material: heroMat() }),
-    charlieNH: new MotionFigure(ctx.lib, 'charlie', { variant: 'charlie_nohat', material: heroMat() }), ricky: new MotionFigure(ctx.lib, 'ricky', { material: heroMat() }) };
+    charlieNH: new MotionFigure(ctx.lib, 'charlie', { variant: 'charlie_nohat', material: heroMat() }), max: new MotionFigure(ctx.lib, 'max', { material: heroMat() }) };
   for (const f of Object.values(R.figs)) { root.add(f.group); f.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); }
   R.unit = R.figs.jade.unit;
   const stone = r4Stone('#efe3cc'), rock = r4Stone('#d9ccb4', PLASTER.rock); R.stone = stone; R.rock = rock;

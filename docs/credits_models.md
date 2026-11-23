@@ -8,7 +8,7 @@ Acts II–III load no model media (procedural + sprites only).
 
 | Model (official name) | Shots that use its output | Approx. screen time |
 |---|---|---|
-| **Veo 3.1** (Veo 3.1 + Veo 3.1 Fast) | Act IV bridge 128.18–129.39: Charlie / Ricky play clips (`media/cutscenes/*_play_bridge_1`, Veo 3.1). Act V 176.6–183.87: top-down sweep (`act5_sweep2_a`, Veo 3.1 Fast). Outro 186.65–194.4: the living sketchbook spread (`act5_spreadR`, `act5_spreadF2`, Veo 3.1 Fast) | ~14 s |
+| **Veo 3.1** (Veo 3.1 + Veo 3.1 Fast) | Act IV bridge 128.18–129.39: Charlie / Max play clips (`media/cutscenes/*_play_bridge_1`, Veo 3.1). Act V 176.6–183.87: top-down sweep (`act5_sweep2_a`, Veo 3.1 Fast). Outro 186.65–194.4: the living sketchbook spread (`act5_spreadR`, `act5_spreadF2`, Veo 3.1 Fast) | ~14 s |
 | **GPT Image 2.5** | Every pixel / voxel hero sprite strip (Acts I–V: run, jump, abilities, hat props, backs, hang, bun pull; `assets/sprites`, gpt-image-2.5-sunburst per assets/sheets/NOTES.md); the paper Jade turnaround + expression sheets (`paper_jade_turnaround`, `paper_expr_jade`), whose crops are the Act IV montage / paper stills (`act4/assets/jade_laugh.jpg`, `jade_sing_*.jpg`) | most of the video (sprites on screen in nearly every scene) |
 | **Nano Banana Pro** | Outro + last screen 186.65–207 (minus 194–198): the sketchbook spread (`spread_v1` + Charlie-alone left-page edit `left_v2`). Act V 180.21–183.30: the FIXTURES graphite redraw (`pencil_v4`). Paper sheet edits on screen in Act IV stills (lineup `lineup.jpg`, Charlie expressions, v9 brows) | ~22 s |
 | **Seedance 2.0** | Act V 175.5–176.6: photoreal resolve under the subdivision wave (`act5_resolve2`); 183.87–186.65: the dive into 一 (`act5_dive2_sd`) | ~3.9 s |

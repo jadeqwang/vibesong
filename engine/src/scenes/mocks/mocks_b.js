@@ -1,12 +1,12 @@
 // MOCKS B · 34.69-87 · keyframe tableaux for the game-design pass (docs/game_design_acts1-3.md, beats 34.69-86.4).
 // STATIC: update(t) picks the nearest keyframe at or below t and poses that composition (no in-betweens).
-//   B1 35.60 VOID FALL         hat-parachute trio falling; 说出来 dropping out of Jade's bubble; Ricky's chord slams 说
+//   B1 35.60 VOID FALL         hat-parachute trio falling; 说出来 dropping out of Jade's bubble; Max's chord slams 说
 //   B2 39.70 未来 WHILE DRAWN   rainbow tip mid-丿 on 未 (一 一 丨 丿 乀); heroes hop onto unfinished strokes
-//   B3 40.90 UPDRAFT           来 done; Ricky's sustain = rising waves; the parachute rides the updraft; pages above
-//   B4 43.95 READING FREEZE    page sky; Jade 字帖, Ricky TAB, Charlie SPEC
+//   B3 40.90 UPDRAFT           来 done; Max's sustain = rising waves; the parachute rides the updraft; pages above
+//   B4 43.95 READING FREEZE    page sky; Jade 字帖, Max TAB, Charlie SPEC
 //   B5 52.70 THE PROMPT        prompt box + 3 attachment chips, ENTER just pressed, build bar docks (2%)
 //   B6 60.00 OH OH OH          coloured level; chord clicks switch 2 (spring / lift / door), bar 55%
-//   B7 64.00 GOES FROM THERE   pulled back; sound rings from Ricky; hats seed new chunks; Jade colours ahead; bar 75%
+//   B7 64.00 GOES FROM THERE   pulled back; sound rings from Max; hats seed new chunks; Jade colours ahead; bar 75%
 //   B8 73.30 出发 GATE           three pressure plates, 出 lit, 发 still a blueprint; bar stuck at 99%
 //   B9 79.60 LAUNCH            graphite steps + note ramp + trampoline; 一笔一画 slammed; bar 100%
 //   B10 81.80 THE TURN         OVERLAY ONLY on a #ff00ff key (parachute trio + REALITY LV 2 card); composited in
@@ -92,10 +92,10 @@ export async function setup(ctx) {
   // ---------------------------------------------------------------- shared actors
   const jade = lay(new Actor(lib, 'jade', { name: 'jade' }), Z.ACTOR + 2);
   const charlie = lay(new Actor(lib, 'charlie'), Z.ACTOR + 1);
-  const ricky = lay(new Actor(lib, 'ricky'), Z.ACTOR);
+  const max = lay(new Actor(lib, 'max'), Z.ACTOR);
   const J = (s) => jade.set({ facing: 1, ...s, pencil: true });     // CANON: pencils in hand in every B frame -> hair DOWN
   const C = (s) => charlie.set({ facing: 1, ...s });
-  const R = (s) => ricky.set({ facing: 1, ...s });
+  const R = (s) => max.set({ facing: 1, ...s });
 
   // ---------------------------------------------------------------- UI (shared)
   const hud = st.addUI(new HUD(lib), ZUI.HUD);
@@ -124,7 +124,7 @@ export async function setup(ctx) {
       C({ x: 204, y: 104, anim: 'charlie_hang', frame: 0 });
       J({ x: 236, y: 64, anim: 'sing', frame: 1 });
       R({ x: 182, y: 60, anim: 'chord', frame: 1, facing: -1 });
-      // Ricky's guitar strap hooked on Charlie's boot (he dangles and plays)
+      // Max's guitar strap hooked on Charlie's boot (he dangles and plays)
       // shockwave: chord blast -> 说
       ['arc8', 'arc12', 'arc16', 'arc20'].forEach((a, i) => fx.draw(a, 150 - i * 3, 82, { flip: true }));
       fx.draw('impact', 150, 84);
@@ -136,7 +136,7 @@ export async function setup(ctx) {
       [[20, 140, 'cube18'], [60, 46, 'cubeD14'], [150, 150, 'cube14'], [300, 40, 'cubeD24']].forEach(([x, y, n]) => par.draw(n, x, y));
       [[12, 104], [70, 156], [154, 44]].forEach(([x, y]) => par.draw('chk', x, y));
     };
-    rope(id, 194, 104, 180, 88, '#3a2a10');   // strap: Charlie's boot -> Ricky's shoulder
+    rope(id, 194, 104, 180, 88, '#3a2a10');   // strap: Charlie's boot -> Max's shoulder
     rope(id, 214, 104, 222, 98, '#3a2a10', Z.ACTOR + 3);   // Jade's grip hand
     const lorem = add(id, new TextSprite({ text: 'lorem ipsum dolor sit amet\nTODO: level_1_2.json\nnull', font: 'fp8', color: '#2a4a8a' }, { anchor: 'bl' }), Z.PARALLAX + 2); lorem.place(8, 150);
   }
@@ -162,7 +162,7 @@ export async function setup(ctx) {
       C({ x: WX + 82, y: s1R, anim: 'idle', frame: 0 });                                // Charlie on the long 一 (just drawn)
       const jx = WX + 14, jy = tip[1] + 14;
       J({ x: jx, y: jy, anim: 'run_pencil', frame: 1, facing: -1 });                  // Jade mid-hop: she lands where the tip is drawing
-      R({ x: 100, y: 116, anim: 'jump', frame: 0 });                                    // Ricky (heavy) still in the air from 在
+      R({ x: 100, y: 116, anim: 'jump', frame: 0 });                                    // Max (heavy) still in the air from 在
       const arc = (x0, y0, x1, y1, h, c) => { for (let k = 1; k < 12; k++) { const u = k / 12; fx.draw('px2', x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + h * 4 * u * (1 - u), { solid: c }); } };
       arc(52, 104, 96, 116, 14, '#ffffff');
       arc(WX + 32, s1L, jx + 4, jy, 10, '#ffffff');
@@ -181,12 +181,12 @@ export async function setup(ctx) {
     const CX = 196, CY = 106;                                    // Charlie's feet (hang)
     const canopy = add(id, spriteQuad('charlie_prop_parachute', 1), Z.ACTOR + 3); canopy.place(CX, CY + 44);
     rope(id, CX - 26, CY + 46, CX - 10, CY + 41, '#5a3a18'); rope(id, CX + 26, CY + 46, CX + 10, CY + 41, '#5a3a18');
-    rope(id, CX - 4, CY + 14, CX - 22, CY - 6, '#3a2a10');      // Ricky's strap
+    rope(id, CX - 4, CY + 14, CX - 22, CY - 6, '#3a2a10');      // Max's strap
     const lbl = add(id, new TextSprite({ text: 'UPDRAFT', font: 'px', color: '#9ee6ff', outline: '#05060d', outline8: true }, { anchor: 'bc' }), Z.TEXT); lbl.place(64, 118);
     K.B3 = (t) => {
       C({ x: CX, y: CY, anim: 'charlie_hang', frame: 1 });
       J({ x: CX + 18, y: CY - 38, anim: 'drum', frame: 1 });                          // Jade hangs from Charlie's boots
-      R({ x: CX - 24, y: CY - 40, anim: 'sustain', frame: 1, facing: -1 });            // Ricky dangles by his strap, holding the note
+      R({ x: CX - 24, y: CY - 40, anim: 'sustain', frame: 1, facing: -1 });            // Max dangles by his strap, holding the note
       // his held note: rising sound waves from the headstock up into the canopy = the updraft they ride
       [6, 10, 14, 18, 22, 26].forEach((r, i) => back.draw('wup' + r, CX - 42 + i * 3, CY - 8 + i * 9));
       // the updraft also rises off the finished 来
@@ -255,7 +255,7 @@ export async function setup(ctx) {
     lbls.forEach(([s, x, c]) => add(id, new TextSprite({ text: s, font: 'skb', color: c, outline: '#05060d', outline8: true }, { anchor: 'bc' }), Z.TEXT).place(x, 46));
     K.B6 = (t) => {
       for (let x = -16; x < 340; x += 16) { tiles.draw('grass' + (((x / 16) % 3 + 3) % 3), x, 44); tiles.draw('dirt' + ((x / 16) & 1), x, 28); }
-      [16, 32, 48].forEach((x) => tiles.draw('brick', x, 100));                        // Ricky's ledge
+      [16, 32, 48].forEach((x) => tiles.draw('brick', x, 100));                        // Max's ledge
       R({ x: 36, y: 116, anim: 'chord', frame: 1 });
       // the chord shot travels across the screen and clicks switch 2
       for (let x = 74; x < 168; x += 3) fx.draw('px1', x, SHOT, { solid: '#ffe14d' });
@@ -341,7 +341,7 @@ export async function setup(ctx) {
   {
     const id = 'B8';
     faGhost.place(LAUNCH.fa.x, LAUNCH.fa.y); faGhost.u.uColor.value.set('#1f3d7a'); add(id, faGhost.group, Z.PLATFORM + 1);
-    const plates = [LAUNCH.party.ricky, LAUNCH.party.charlie, LAUNCH.party.jade].map((x) => add(id, quad(B.plateCanvas(true), [15, 0]), Z.ACTOR_FRONT).place(x, 58));
+    const plates = [LAUNCH.party.max, LAUNCH.party.charlie, LAUNCH.party.jade].map((x) => add(id, quad(B.plateCanvas(true), [15, 0]), Z.ACTOR_FRONT).place(x, 58));
     void plates;
     const W17 = T.words(17);
     const CH = [['一', 0], ['切', 1], ['从', 2], ['这', 3], ['里', 3], ['出', 4], ['发', 5]];
@@ -349,7 +349,7 @@ export async function setup(ctx) {
     K.B8 = (t) => {
       st.cam.set({ x: LAUNCH.camera.x, y: LAUNCH.camera.y, zoom: 1, shake: [0, 0] }); bg.cover(st.cam);
       set.update(t); set.chu.setAll(1); set.chu.place(LAUNCH.chu.x, LAUNCH.chu.y); set.chu.group.visible = true; set.fa.group.visible = false;
-      R({ x: LAUNCH.party.ricky, y: 62, anim: 'idle', frame: 0 });
+      R({ x: LAUNCH.party.max, y: 62, anim: 'idle', frame: 0 });
       C({ x: LAUNCH.party.charlie, y: 62, anim: 'idle', frame: 0 });
       J({ x: LAUNCH.party.jade, y: 62, anim: 'drum', frame: 0 });
       // plates wired to the gate: all three pressed -> 出 lights
@@ -369,7 +369,7 @@ export async function setup(ctx) {
       set.update(t);
       // Jade's drummed graphite steps
       [[128, 1], [144, 2], [160, 3]].forEach(([x, n]) => { for (let k = 0; k < n; k++) tiles.draw('fix', x, 60 + k * 16); });
-      // Ricky's rising note bends the last stroke up into the ramp
+      // Max's rising note bends the last stroke up into the ramp
       [[176, 96], [187, 99], [197, 103], [206, 108]].forEach(([x, y], i) => props.draw('note' + (i * 3), x, y));
       // launch: Charlie's trampoline under them, all three airborne together
       C({ x: 232, y: 116, anim: 'jump', frame: 1 });
@@ -413,7 +413,7 @@ export async function setup(ctx) {
       st.cam.set({ x: 160, y: 90, zoom: 1, shake: [0, 0] });
       if (cur === 'B7') st.cam.set({ x: 176, y: 100, zoom: 0.5 });
       BATCHES.forEach((b) => b.begin());
-      [jade, charlie, ricky].forEach((a) => (a.visible = true));
+      [jade, charlie, max].forEach((a) => (a.visible = true));
       K[cur](kt);
       bg.cover(st.cam); bg.u.uTime.value = kt; bg.u.uGlitch.value = cur === 'B1' ? 0.06 : 0;
       BATCHES.forEach((b) => b.end());

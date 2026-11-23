@@ -1,4 +1,4 @@
-// 3D-native hero models (MODELS team; round 2, 2026-10-16): Jade (hair up / hair down), Charlie (cap / hatless), Ricky.
+// 3D-native hero models (MODELS team; round 2, 2026-10-16): Jade (hair up / hair down), Charlie (cap / hatless), Max.
 // Stylized adults like k08b / k09: ~97 design units tall, head ~1/5 of the height, chunky limbs, big hands and feet. Built from
 // part primitives (sdf.js) in DESIGN units and voxelized at RES voxels per unit, per rig part (voxfig.js buildFigure / pose
 // drive them exactly like the carved figures). One flat colour per material; the mesher adds a per-voxel value jitter and a
@@ -99,7 +99,7 @@ function headBase(M, o) {
 }
 /**
  * Face: rects [y0, y1, z0, z1, mat] painted on the front skin layer; nose bump rects; profile eye (the eye wraps the face corner
- * so a side view shows it, like k08b's Ricky)
+ * so a side view shows it, like k08b's Max)
  */
 function face(M, feats, nose, eye, cheeks) {
   if (cheeks) for (const sg of [1, -1]) M.prims.push(P(ellipsoid([cheeks.x, cheeks.y, sg * cheeks.z], cheeks.r), 'head', 'skin'));   // cheek volume
@@ -110,7 +110,7 @@ function face(M, feats, nose, eye, cheeks) {
 const mirror = (rects) => rects.flatMap(([y0, y1, z0, z1, m]) => [[y0, y1, z0, z1, m], [y0, y1, -z1, -z0, m]]);
 /**
  * r4 face volume: ONE flat front plane (x = front) with rounded side corners; the width tapers from the cheekbones (wCheek at
- * yCheek) to a soft rounded chin (wChin at yChin): heart (Jade) or square-ish (Charlie / Ricky). No jaw box, so no stair-step
+ * yCheek) to a soft rounded chin (wChin at yChin): heart (Jade) or square-ish (Charlie / Max). No jaw box, so no stair-step
  * under the cheeks. o = { front, back, yChin, yCheek, yTop, wCheek, wChin, r }
  */
 function faceShape(o) {
@@ -362,13 +362,13 @@ function charlie(hat) {
   return { M, S };
 }
 
-// ------------------------------------------------------------------------------------------------ RICKY
-// stripe colour: ricky-anime.png (muted blue stripes on white) / party_pixel_sheet (light blue on white)
-const RICKY_PAL = { skin: '#e9b993', skinShade: '#d29d78', lash: '#18120f', iris: '#2e2018', white: '#f6f1ea', jeansHi: '#6c92c8', hair: '#211b20', hairHi: '#433842', shirt: '#eef1f6', stripe: '#6f8fca', button: '#b9bfcc', strap: '#26304e', jeans: '#5578ad',
+// ------------------------------------------------------------------------------------------------ MAX
+// stripe colour: max-anime.png (muted blue stripes on white) / party_pixel_sheet (light blue on white)
+const MAX_PAL = { skin: '#e9b993', skinShade: '#d29d78', lash: '#18120f', iris: '#2e2018', white: '#f6f1ea', jeansHi: '#6c92c8', hair: '#211b20', hairHi: '#433842', shirt: '#eef1f6', stripe: '#6f8fca', button: '#b9bfcc', strap: '#26304e', jeans: '#5578ad',
   shoe: '#f3f3f1', sole: '#c6c7cc', eye: '#18120f', brow: '#17151b', mouth: '#bc5f52', irisHi: '#5e4635', mouthD: '#9a4a3f', mouthIn: '#3f1a16' };   // mouthD / mouthIn: r6 visemes
-function ricky() {
+function max() {
   const S = skeleton();
-  const M = { prims: [], cuts: [], decals: [], palette: RICKY_PAL };
+  const M = { prims: [], cuts: [], decals: [], palette: MAX_PAL };
   // vertical stripes, 1 blue + 2 white VOXELS by arc length around the torso / each sleeve's own axis
   const stripeOn = (f) => HI ? f - 3 * Math.floor(f / 3) < 1.25 : Math.floor(f) % 3 === 0;   // HI: same period in design units, ~1.25-voxel-wide stripe (the 1.25 read)
   const torsoStripe = (x, y, z) => { const f = (Math.atan2(z / 11.4, x / 6.2) / (2 * Math.PI) + 0.5) * 57.7 * (HI ? BASE_RES : RES); return stripeOn(f) ? 'stripe' : 'shirt'; };
@@ -480,7 +480,7 @@ const NAME_IDX = { head: 1, torso: 2, uarmR: 3, larmR: 4, uarmL: 5, larmL: 6, th
 // ------------------------------------------------------------------------------------------------ r6 rig split (HI only, opt-in in voxfig)
 /** per hero: waist cut height (just above the belt), foot materials, top of the foot (above: the shin / boot shaft), toe break x */
 const RIG = { jade: { waist: 51.6, footMats: ['shoe', 'sole'], ankleTop: 7.4, ballX: 5.4 }, charlie: { waist: 50.4, footMats: ['boot', 'bootSole'], ankleTop: 6.6, ballX: 4.6 },
-  ricky: { waist: 49.8, footMats: ['shoe', 'sole'], ankleTop: 6.6, ballX: 4.8 } };
+  max: { waist: 49.8, footMats: ['shoe', 'sole'], ankleTop: 6.6, ballX: 4.8 } };
 /** finger poses (besides 'fist' = the mitten as voxelized in the forearm part): skin primitives around the hand of side A */
 function handPose(pose, S, A) {
   const z = A.sh[2], sg = A.sg, hy = S.wrY - 3.3, sk = (sh) => P(sh, 'hv', 'skin', { prio: 6 }); const out = [];
@@ -633,7 +633,7 @@ function faceRig(m, palette) {
   return { geo: g, head: new Uint32Array(hi), fp: sel, used: used.map((c) => ({ gj: c.gj, gk: c.gk, mat: c.mat })), col0, fac, lin, mats, eyes: eyes.length, mouth: { mb, mt, czc, hw }, visemes: ['rest', ...Object.keys(VISEMES)] };
 }
 /**
- * Build a native model for a voxfig variant name ('jade_up' | 'jade_down' | 'charlie' | 'charlie_nohat' | 'ricky').
+ * Build a native model for a voxfig variant name ('jade_up' | 'jade_down' | 'charlie' | 'charlie_nohat' | 'max').
  * Returns the carveFigure() shape { source: 'native', parts, piv, u, height, hands, handY, J } plus `native` (items, bun,
  * hand offsets, guitar rigs) for voxfig buildFigure.
  */
@@ -655,9 +655,9 @@ function bunPlace(s) {
 }
 export function nativeModel(vname, s = UNIT) {
   const t0 = performance.now();
-  const { M, S } = vname === 'jade_up' ? jade(false) : vname === 'jade_down' ? jade(true) : vname === 'charlie' ? charlie(true) : vname === 'charlie_nohat' ? charlie(false) : ricky();
+  const { M, S } = vname === 'jade_up' ? jade(false) : vname === 'jade_down' ? jade(true) : vname === 'charlie' ? charlie(true) : vname === 'charlie_nohat' ? charlie(false) : max();
   const { parts, voxels, top } = voxelizeParts(M, PARTS, S.pivots, s, RES, LOOK);
-  UNIT_S = s; const hero = vname.startsWith('jade') ? 'jade' : vname.startsWith('charlie') ? 'charlie' : 'ricky';
+  UNIT_S = s; const hero = vname.startsWith('jade') ? 'jade' : vname.startsWith('charlie') ? 'charlie' : 'max';
   const V3 = (a) => new THREE.Vector3(a[0] * s, a[1] * s, a[2] * s);
   const freeLattices = () => { for (const p of Object.values(parts)) { delete p.G; delete p.look; delete p.palette; } };   // only needed for the rig split
   // r6 split rig data (HI): built LAZILY on the first native.rig read (voxfig buildFigure with rig on), then the lattices are freed
@@ -674,7 +674,7 @@ export function nativeModel(vname, s = UNIT) {
     if (M.bun && !HI) { native.bun = V3(M.bun); native.bunPencil = { blue: pencilGeo('blue', s, 20, false, 1.6, 3.5), pink: pencilGeo('pink', s, 20, false, 1.6, 3.5) }; /* bun: caps ~1.1x the original length, thinner (no antennae read) */ }
     else if (M.bun) { native.bun = V3(M.bun); native.bunPencil = { blue: pencilGeo('blue', s, R6_BUN.len, false, 1.6, 3.5), pink: pencilGeo('pink', s, R6_BUN.len, false, 1.6, 3.5), place: bunPlace(s) }; }
   }
-  if (vname === 'ricky') native.strat = { geo: stratGeo(s), base: V3([9.4, 7.5, 2.8]), fret: V3([24, 0, 1.5]), strum: V3([-1.5, 0, 2.5]) };
+  if (vname === 'max') native.strat = { geo: stratGeo(s), base: V3([9.4, 7.5, 2.8]), fret: V3([24, 0, 1.5]), strum: V3([-1.5, 0, 2.5]) };
   if (vname.startsWith('charlie')) {
     // the acoustic: slung on his back (neck up toward his left shoulder, top facing back) unless he plays it (chord / sustain)
     const X = new THREE.Vector3(0, Math.cos(0.45), -Math.sin(0.45)), Z = new THREE.Vector3(-1, 0, 0), Y = new THREE.Vector3().crossVectors(Z, X);

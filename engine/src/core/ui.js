@@ -93,7 +93,7 @@ export class HUD extends THREE.Group {
   }
   /** s: { singing: {jade:true}, alert: bool (show LEVEL NOT FOUND instead of the counter), alertOn: blink phase, loc: number,
    *       jadeHair: 'down' (default: pencils in hand, 17.38 on) | 'up' (bun + crossed pencils, hands empty),
-   *       active: 'jade'|'charlie'|'ricky'|null (lit portrait frame), slot: 0|1|null (that hero's item slot outlined),
+   *       active: 'jade'|'charlie'|'max'|null (lit portrait frame), slot: 0|1|null (that hero's item slot outlined),
    *       slotFlash: 0..1 (white flash in the slot on ability use) }
    *  All new keys are opt-in and sticky like the others; omit them and the HUD looks as before (plus Jade hair DOWN). */
   set(s = {}) {

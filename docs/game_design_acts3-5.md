@@ -1,6 +1,6 @@
 # 一笔一画: Game design pass, second half (1:26.4–3:27)
 
-Status: **DECIDED (2026-10-15, late).** Jade delegated the calls; all of the "For Jade to decide" items are taken as recommended. See `docs/decisions.md` (2026-10-15 late) and the section at the end. Mocks: `engine/out/mocks/half2/`. This doc picks up where `game_design_acts1-3.md` (approved) stops: half 1 ends at 86.385, on the frame where Ricky's chord raises the last causeway chunk. Everything here is song time. Measured cues are in `src/scenes/act3/common.js` (CUE), `data/cues.json` (act4, act5) and `analysis/lyrics_timed.json` (word times). Where those disagree with `timing.json`, the measured cue wins: the final-chorus slam is at 139.395, not 139.70, and the drop-2 stops are about 0.4 s early.
+Status: **DECIDED (2026-10-15, late).** Jade delegated the calls; all of the "For Jade to decide" items are taken as recommended. See `docs/decisions.md` (2026-10-15 late) and the section at the end. Mocks: `engine/out/mocks/half2/`. This doc picks up where `game_design_acts1-3.md` (approved) stops: half 1 ends at 86.385, on the frame where Max's chord raises the last causeway chunk. Everything here is song time. Measured cues are in `src/scenes/act3/common.js` (CUE), `data/cues.json` (act4, act5) and `analysis/lyrics_timed.json` (word times). Where those disagree with `timing.json`, the measured cue wins: the final-chorus slam is at 139.395, not 139.70, and the drop-2 stops are about 0.4 s early.
 
 The ask: make the second half play like the first, as a real co-op game where every hero's ability is needed and the combo beats any one of them; turn the bug dance into a **turn-based RPG battle that ends with the bugs joining the party**; and make Reality Lv 2 at least as voxel-dense as the concept keyframes.
 
@@ -50,9 +50,9 @@ Each bug is a real kind of software bug, shows its problem in the world, is fixe
 
 | Bug | Software bug | Its enemy turn (the problem) | Tech | Heroes | Becomes | Used later |
 |---|---|---|---|---|---|---|
-| **Firefly** | flaky test | blinks off the beat; colored lights it lands on flicker at random | **ON BEAT**: Ricky's three chords give it the tempo, and Charlie drops his hat over it as a lampshade | RUN + SHIP | **lamp** | lights the floating fragments at dusk so Jade can measure (130–135); the cart's headlight |
-| **Moth** | crash loop | keeps diving into the stage spotlights and knocking them out, one by one | **UPDRAFT**: Jade colors its wings with the flowers from her one sentence, and Ricky's sustain becomes an updraft (the 未来 verb), so it glides instead of crashing | PAINT + RUN | **glider** | flies Jade up to the Eraser's face (145–147); the cart's wings |
-| **Beetle** | infinite loop | rolls in endless circles, grinding glitch rings into the stage floor | **BREAK**: Jade draws a graphite 丨 axle through the loop; Charlie's boomerang hooks the axle and its curve pulls the loop out straight (`break;`) | PAINT + SHIP | **wheel** | gives slow Ricky a ride; the cart's wheels |
+| **Firefly** | flaky test | blinks off the beat; colored lights it lands on flicker at random | **ON BEAT**: Max's three chords give it the tempo, and Charlie drops his hat over it as a lampshade | RUN + SHIP | **lamp** | lights the floating fragments at dusk so Jade can measure (130–135); the cart's headlight |
+| **Moth** | crash loop | keeps diving into the stage spotlights and knocking them out, one by one | **UPDRAFT**: Jade colors its wings with the flowers from her one sentence, and Max's sustain becomes an updraft (the 未来 verb), so it glides instead of crashing | PAINT + RUN | **glider** | flies Jade up to the Eraser's face (145–147); the cart's wings |
+| **Beetle** | infinite loop | rolls in endless circles, grinding glitch rings into the stage floor | **BREAK**: Jade draws a graphite 丨 axle through the loop; Charlie's boomerang hooks the axle and its curve pulls the loop out straight (`break;`) | PAINT + SHIP | **wheel** | gives slow Max a ride; the cart's wheels |
 | **Caterpillar** | stack overflow | keeps adding segments until it spills off the stage | triple tech | all three | **bridge** | spans the gap between floating fragments in the erased world; the cart's chassis |
 | **Ladybug** (boss) | *the* bug: red spots are error dots | flashes its spots, and a glitch wave rolls over the party | triple tech **一笔一画** | all three | **the big red SHIP button** | Charlie presses it to say YES to the recruit, and to launch at 出发 |
 
@@ -65,23 +65,23 @@ Dual techs cover every pair (RUN+SHIP, PAINT+RUN, PAINT+SHIP), then the triple. 
 ### 86.385–94.20 · Drop 1: "FIXTURES! / FUNCTIONS!" (PAINT → SHIP → RUN) ★
 The causeway ends at a gap over the sea. The meadow mesa is across it.
 - **86.63–87.26 FIXTURES!** The slabs don't rise on their own anymore: **Jade slashes the air with the graphite pencil and each stroke slams up as a monumental graphite slab** (fixtures = what she draws). Stop 87.26–87.81: freeze. The slabs stand scattered at random angles: a draft, not a bridge.
-- **88.48–89.88 (whistle answer, accents 88.86 / 89.68):** **Charlie's boomerang hat tags the slabs in order** with the waypoint pings from the turn (SHIP = the plan). Ricky aims.
-- **89.95 FUNCTIONS!** Ricky's chord beam connects the slabs **in Charlie's order** (Talos connectors). Stop 90.375–91.085: freeze with the beam lit. On the 91.11 re-hit the slabs swing into a bridge, and Jade colors each one as they cross (a cypress-style flick), so it's a function now and stays.
+- **88.48–89.88 (whistle answer, accents 88.86 / 89.68):** **Charlie's boomerang hat tags the slabs in order** with the waypoint pings from the turn (SHIP = the plan). Max aims.
+- **89.95 FUNCTIONS!** Max's chord beam connects the slabs **in Charlie's order** (Talos connectors). Stop 90.375–91.085: freeze with the beam lit. On the 91.11 re-hit the slabs swing into a bridge, and Jade colors each one as they cross (a cypress-style flick), so it's a function now and stays.
 - **92.56 hey hey hey:** the three co-op gestures (keep). Combo order PAINT → SHIP → RUN, so it isn't a repeat of the turn's SHIP → RUN.
 
 ### 94.22–100.10 · "Everything I love about life just blossoms" (the room 1 remix) ★
-The same lyric as 14.01, so it's the same room in 3D: **each hero does their room 1 solo move again in depth.** Jade vaults a plaster block with the martial-arts flip, Ricky lumbers onto it with the short heavy jump, and Charlie bounces off his own hat. Viewers who watched half 1 will get it. The meadow takes color in Jade's wake (keep).
+The same lyric as 14.01, so it's the same room in 3D: **each hero does their room 1 solo move again in depth.** Jade vaults a plaster block with the martial-arts flip, Max lumbers onto it with the short heavy jump, and Charlie bounces off his own hat. Viewers who watched half 1 will get it. The meadow takes color in Jade's wake (keep).
 - **Bug plants (new):** a tiny ladybug rides on Charlie's cap; a cypress Jade colored at 82.93 flickers to checkerboard for 3 frames as a firefly crawls over it; a beetle rolls past in a tight circle. Three seconds of screen time total, but when the bugs show up at 107 we've seen them, and we've seen that they glitch color.
 
 ### 100.12–100.98 · "because" ★
-The stone letters are a gate (keep). Callback gag: Ricky, the one who fell through the graphite `because` in Act I, **tests the stone `e` with one foot** before stepping on it; Charlie has the hat-trampoline ready, just in case. Foreshadow: one letter has a fresh **eraser bite** rubbed out of its corner. The Eraser has been here.
+The stone letters are a gate (keep). Callback gag: Max, the one who fell through the graphite `because` in Act I, **tests the stone `e` with one foot** before stepping on it; Charlie has the hat-trampoline ready, just in case. Foreshadow: one letter has a fresh **eraser bite** rubbed out of its corner. The Eraser has been here.
 
 ### 101.00–107.13 · "linked": the co-op crossing (keep, k08b)
-Pressure plate (Charlie), tripod (Jade), beam (Ricky), hat out of the hat to hold the plate (Charlie). Small addition: **the moth flutters in Ricky's beam and bonks off it twice** (the moth's bug, planted). The bridge stroke stays colored.
+Pressure plate (Charlie), tripod (Jade), beam (Max), hat out of the hat to hold the plate (Charlie). Small addition: **the moth flutters in Max's beam and bonks off it twice** (the moth's bug, planted). The bridge stroke stays colored.
 
 ### 107.15–110.41 · 世界 是我的舞台: ENCOUNTER ★
 - **107.15 世界:** the party steps onto the amphitheater stage. The five bugs that have been tailing them land on the far side. Three `!`s pop over the heroes (half-1 grammar). **The battle transition:** for 4 frames the 3D image breaks into the half-1 pixel grid and swirls (the old 2D game cutting in), then snaps back with the battle camera (bugs on the left, party on the right) and the battle windows slide up.
-- **Stutter stops 107.615 / 108.195 / 108.835:** each spotlight that slams onto a hero is that hero's **party intro**: they strike their class pose, and their row pops into the party window: portrait, `JADE · PAINT`, `CHARLIE · SHIP`, `RICKY · RUN`. These are the k08 shots, plus the window.
+- **Stutter stops 107.615 / 108.195 / 108.835:** each spotlight that slams onto a hero is that hero's **party intro**: they strike their class pose, and their row pops into the party window: portrait, `JADE · PAINT`, `CHARLIE · SHIP`, `MAX · RUN`. These are the k08 shots, plus the window.
 - **109.14 舞台:** the bugs answer with their own intro, a synchronized glitch dance. The stage floor under them flickers to checkerboard. The enemy window lists five names, each with an empty ♥ meter. Message window: `世界 是我的舞台`.
 
 ### 110.41–112.07 · Turn 1, JADE: 不用背语法 我只说出想法 ★
@@ -90,13 +90,13 @@ Pressure plate (Charlie), tripod (Jade), beam (Ricky), hat out of the hat to hol
 
 ### 112.07–113.68 · Turn 2, FIREFLY: ON BEAT (RUN + SHIP) ★
 - **Enemy half:** the firefly blinks off the beat, and the spotlight it lands on flickers.
-- **112.33 / 112.56 / 112.78 eh eh eh:** Ricky's three chords are a metronome. By the third, its blink is locked to the beat.
+- **112.33 / 112.56 / 112.78 eh eh eh:** Max's three chords are a metronome. By the third, its blink is locked to the beat.
 - **113.28:** Charlie drops his hat over it as a lampshade: **firefly → lamp.** ♥ full, name yellow, `BUG → FEATURE`. Charlie is hatless (`set({ hat: false })`) until he pulls another.
 
 ### 113.68–115.30 · Turn 3, MOTH: UPDRAFT (PAINT + RUN) ★
 - **Enemy half:** the moth dives at the spotlights and knocks one out (the stage gets darker).
 - **113.82 一句话 屏幕上就开出花:** "one sentence, and flowers bloom on the screen." **The screen is our battle UI:** Jade's one sentence types into the window, and flowers burst out of the window frames and spill onto the stage (this replaces the monolith; its beat moves here). She colors the moth's wings in those flower colors.
-- **114.95 accent:** Ricky's sustain rises as an updraft and the moth rides it: **moth → glider.**
+- **114.95 accent:** Max's sustain rises as an updraft and the moth rides it: **moth → glider.**
 
 ### 115.30–116.91 · Turn 4, BEETLE: BREAK (PAINT + SHIP) ★
 - **Enemy half (115.30):** the beetle charges in endless circles, grinding glitch rings into the floor around the party.
@@ -107,7 +107,7 @@ Pressure plate (Charlie), tripod (Jade), beam (Ricky), hat out of the hat to hol
 - **Enemy half (116.88 Bug):** the ladybug flashes its red error spots, the caterpillar overflows across the whole stage, and a glitch wave rolls at the party. The party windows corrupt into garbage glyphs.
 - **117.23 也不怕 ("not afraid"):** Charlie's hat shield takes the wave (`GUARD`, the Act I crumbs callback), and the three step forward together without flinching.
 - **117.65 就当草稿 ("call it a draft"):** banner `TRIPLE TECH · 一笔一画`. **Jade sketches both bugs as graphite drafts** (outline only, on 草 118.02 and 稿 118.28).
-- **118.175 accent:** Ricky's chord **runs** the drafts (a sound ring passes through them, and they animate).
+- **118.175 accent:** Max's chord **runs** the drafts (a sound ring passes through them, and they animate).
 - **118.38 strong accent:** Charlie **ships**: two hats drop over them.
 - **118.47 / 118.66 再画 ("draw it again"):** they come out redrawn: **caterpillar → bridge, ladybug → the big red button.** All five names yellow.
 
@@ -122,12 +122,12 @@ Keep the flood: Jade plants the every-color pencil and the wave races to the hor
 ### 123.18–129.34 · Bridge: "THE ERASER draws near!" (rule fixed) ★
 - **123.18 是一幅画 也是一段代码:** dusk. The battle music (drums) stops. The Eraser rises over the horizon, mountain-sized, and the window flashes once in red: `THE ERASER draws near!` (the classic DQ line, and an eraser that draws).
 - **124.5–129.3 (drums out), the rub. Rule-consistent now:** it rubs out **the graphite**, which is the structure of the plaster world, and nothing else. **Everything colored stays, hanging in the air** over blank paper: the cypresses Jade flicked, the meadow trail, the crossing's bridge stroke, the flood's color skin with nothing under it, the heroes and their 5 features. It's the 16.73 image from Act I (flowers hanging on the blank page), now at world scale. Nobody's HP moves.
-- **125.86–129.34:** PAPER cutscene, Jade singing, Charlie and Ricky playing (keep).
+- **125.86–129.34:** PAPER cutscene, Jade singing, Charlie and Max playing (keep).
 
 ### 129.36–136.10 · The erased world: reaching the vantage point (keep, plus recruits)
 - The floating colored shards and the Eraser's white trails are the illegible chaos of the script, and now we know why they exist.
 - ★ **The firefly lamp lights the shards** in the dusk so Jade can see and measure them (the painter's arm-length pencil, keep).
-- Ricky's sound-wave spiral bridge, held while Charlie's trampoline launches Jade the last stretch (keep). ★ The caterpillar bridge spans one gap between shards on the way up.
+- Max's sound-wave spiral bridge, held while Charlie's trampoline launches Jade the last stretch (keep). ★ The caterpillar bridge spans one gap between shards on the way up.
 - Triplet fill (133.105–135.81): she climbs three steps.
 
 ### 135.60–143.48 · The perspective lock (keep, re-motivated)
@@ -137,14 +137,14 @@ From Jade's eye, **the colored shards they left all over the world** plus the Er
 The same lyric was the prompt in half 1 (`> level up reality` at 52.62). Here it's the boss's command menu.
 - **143.48:** the command window opens for the last time. `FIGHT` is struck through. Jade's text field.
 - **144.27–147.36:** she types along the line, and the answer is the twist: **`> an eraser`**. She doesn't need to beat it. She needs it: you can't draw without erasing. **ENTER on "need" (147.36).** (Backups: `> undo`, `> you, on our team`.)
-- **The finisher, triple tech once more:** the **moth glider flies Jade up to its face** and she colors it the pink of her pencil's eraser cap (PAINT). **Ricky's chord runs the color** and it smiles (RUN). **Charlie pulls one more hat out of the hat and puts it on the Eraser's head**: the PM giving it a role (SHIP).
+- **The finisher, triple tech once more:** the **moth glider flies Jade up to its face** and she colors it the pink of her pencil's eraser cap (PAINT). **Max's chord runs the color** and it smiles (RUN). **Charlie pulls one more hat out of the hat and puts it on the Eraser's head**: the PM giving it a role (SHIP).
 - **149.22 "That's it":** `THE ERASER joined the party! Class: UNDO`. Party 8 → 9.
 
 ### 149.22–154.24 · "That's it, the fixtures and the functions": the rebuild ★
 Jade redraws the fixtures in graphite under the floating color, and each shard snaps back onto its structure. **The pink Eraser follows her and tidies her stray lines**, the first time its power helps. The features haul and light. A bar docks at the top, half-1 style: `REALITY LV2 → LV3 ░░░░ 0%`.
 
 ### 154.26–162.81 · "And everything goes from there": all nine in parallel ★
-The mirror of 61.30. The gang vocal is the whole party, and every member's ability runs at once in one wide shot: Jade colors, Ricky's rings run what she colors, Charlie's hats seed new chunks, the Eraser cleans, the wheel hauls, the glider flies, the lamp lights, the bridge spans and the button blinks. The bar races 0 → 99%.
+The mirror of 61.30. The gang vocal is the whole party, and every member's ability runs at once in one wide shot: Jade colors, Max's rings run what she colors, Charlie's hats seed new chunks, the Eraser cleans, the wheel hauls, the glider flies, the lamp lights, the bridge spans and the button blinks. The bar races 0 → 99%.
 - **160.83–161.715 snare roll, "everyone grabs on":** the features click together into **the party cart**: caterpillar chassis, beetle wheels, moth wings, firefly headlight, the ladybug button on the dash. **The bugs became the product we ship.** Everyone piles on, and the pink Eraser rides on the back as the bumper.
 
 ### 161.73–173.02 · Final build: 99%, 出发, the speedrun ★
@@ -168,7 +168,7 @@ The mirror of 61.30. The gang vocal is the whole party, and every member's abili
 |---|---|---|---|
 | 86.6 | slabs | draw slabs → tag order → beam connects | PAINT → SHIP → RUN |
 | 94.2 | blossoms | room 1 solos, remixed in 3D | each |
-| 100.1 | because | stone test + trampoline ready | Ricky, Charlie |
+| 100.1 | because | stone test + trampoline ready | Max, Charlie |
 | 101.0 | crossing | plate + tripod + beam + hat-in-hat | all three (keep) |
 | 107.2 | encounter | party intro spotlights | each |
 | 110.4 | syntax | prompt instead of menu | Jade |

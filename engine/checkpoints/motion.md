@@ -8,7 +8,7 @@ edited is `src/show/dev.js` (three new dev entries; backup `out/bak_motion/dev.j
 - `motion_old_vs_new.mp4`: 8 s, 960x540, 2.7 MB. Left: OLD (today's polyline lerp + `pose('run')` on time, sin-arc jump with the
   2-frame jump pose). Right: NEW. Same three heroes (native, figscale 1.3), same segment times. They idle, walk, speed up to a jog along an
   S-curve, brake to a stop, turn, jump onto a 16-unit step, land, take settle steps and idle.
-- `contact_strip_30fps.png`: 24 consecutive frames (30 fps, 0.8 s) from a fixed low camera on Ricky's feet during his walk-in.
+- `contact_strip_30fps.png`: 24 consecutive frames (30 fps, 0.8 s) from a fixed low camera on Max's feet during his walk-in.
   Each frame is labelled with t, the frame number and each foot's state. Red and blue crosses mark the lock pivots. The right foot stays
   on its spot from f45 to f65 (heel strike, then roll onto the toe) while the left foot swings.
 - `old_vs_new_sheet.jpg`: every 10th frame of the mp4.
@@ -108,7 +108,7 @@ fig.apply(tr, t, { layers: [{ anim: 'chord', t0, t1, mask: 'armsHead', rate: 2 }
 - Between walk (30 u/s) and jog (181 u/s) only the blend exists: a "power walk" with rising cadence. A real ~3 m/s jog clip would help.
 - No start / stop / turn transition clips (UAL Pro has them; procedural stand-ins: stride warp, settle steps, damped turn).
 - Turning in place twists the planted feet (the pole follows the hips). There is no pivot-step logic yet.
-- Without a layer, Ricky's mocap arm swing can pass through the Strat (use a layer such as `chord`, or an arms mask, while walking).
+- Without a layer, Max's mocap arm swing can pass through the Strat (use a layer such as `chord`, or an arms mask, while walking).
 - The ankle seam can show at extreme plantarflexion (toe-off in fast swings). The proper fix is real foot parts.
 - Segment timing isn't beat-locked yet (no `arriveAt` / `landAt` constraints).
 

@@ -17,7 +17,7 @@ export const SHOTS = {
     const y = stylobateTop();
     return {
       sun: V(-0.86, 0.10, 0.50), cam: V(-395, y + 16, -112), target: V(-760, y + 38, -128), fov: 52,
-      heroPos: { jade: [-505, y, -128], charlie: [-535, y, -98], ricky: [-612, y, -116], rotY: [1.25, 1.45, 1.4] }, hideFar: true,
+      heroPos: { jade: [-505, y, -128], charlie: [-535, y, -98], max: [-612, y, -116], rotY: [1.25, 1.45, 1.4] }, hideFar: true,
       focus: V(-520, y + 20, -124), shadowExtent: 900, look: { dofAmount: 0.55, rays: 1.2 },
     };
   },
@@ -30,7 +30,7 @@ export const SHOTS = {
   stroke_sky: () => ({
     sun: V(-700, 560, 22).normalize(), cam: V(-1180, 7, 4), target: V(-1880, 350, 0), fov: 62, hideFar: true,
     extraHanzi: [['画', [-1900, 330, 0], 9, Math.PI / 2, 6, 0.0]],
-    heroPos: { jade: [-1330, 0, -6], charlie: [-1360, 0, 14], ricky: [-1372, 0, -18], rotY: [0.35, 0.6, -0.2] },
+    heroPos: { jade: [-1330, 0, -6], charlie: [-1360, 0, 14], max: [-1372, 0, -18], rotY: [0.35, 0.6, -0.2] },
     focus: V(-1880, 470, 0), shadowExtent: 1400, look: { dofAmount: 0.0, rays: 0.9, exposure: 0.55, fill: 0.1, atmos: 0.45 },
   }),
   // the colour flood ("functions 上色") mid-wave, seen from the turn's end camera
@@ -55,7 +55,7 @@ export async function setup(ctx) {
   if (S.paint) { G.uPaintC.value.copy(S.paint.c); G.uPaintR.value = S.paint.r; G.uPaintW.value = S.paint.w; } else G.uPaintR.value = -1;
   function update(t) {
     W.hua.setAll(1);
-    W.heroes.jade.setTime(t, 0); W.heroes.charlie.setTime(t, 0.25); W.heroes.ricky.setTime(t, 0.5);
+    W.heroes.jade.setTime(t, 0); W.heroes.charlie.setTime(t, 0.25); W.heroes.max.setTime(t, 0.5);
     W.applyLook(t, { ...LOOK3D, ...S.look }, { camera, target, dist, focus: S.focus, shadowExtent: S.shadowExtent || 700, virtFov: 0, distOffset: 0 });
   }
   void smoothstep;

@@ -55,7 +55,7 @@ render.js --r5 now: edit the one line). The session was cut once mid-way (coordi
   the focal subject at >= 1/3 of the frame height (measured on the 1080p stills: lamp card ~40%, firefly silhouette ~45%, moth
   ~45%, glider ~55%, beetle silhouette ~60%, wheel ~50%), the hero's shoulder / arm cropped at the frame edge:
   - T2 party half (112.33, EH[0]): over Charlie, who **steps up** beside Jade's pool (JRPG grammar; 112.1-112.32, back
-    113.5-113.68) to R5_C_T2 (1482, 534): the firefly in the pool, Ricky's rings, the cap flies in, LAMP card.
+    113.5-113.68) to R5_C_T2 (1482, 534): the firefly in the pool, Max's rings, the cap flies in, LAMP card.
   - T3: enemy half 113.68-113.82 a low shot from the party's side up at Charlie's lamp (the moth dives into it); party half 113.82
     over Jade's shoulder on the moth (from the arch side), the camera rises with the updraft and lifts / widens for the card
     (114.9-115.12) so the glider's wings fit; GLIDER card.
@@ -85,7 +85,7 @@ render.js --r5 now: edit the one line). The session was cut once mid-way (coordi
 - Camera: HANDOVER_CAM pos (1380, 52, 610), tgt (1350, top + 26, 430) = (1350, 36, 430); fov as RENDERED = 45 (ACT4_FOV: act4's
   lookFrom keeps the constructor fov 45; our move lands on 45 at END). The move is one continuous path from the recruit framing
   (REVEAL + 0.5 -> END).
-- Band: handoverBand(t) (BAND spots: jade (1378, 16, 454) sing, charlie (1402, 16, 442) idle hat on, ricky (1424, 10, 460) sustain;
+- Band: handoverBand(t) (BAND spots: jade (1378, 16, 454) sing, charlie (1402, 16, 442) idle hat on, max (1424, 10, 460) sustain;
   facing -1, rotY 0 from 122.95); features: handoverFeature(b, t) at BUGP (moth circling, beetle rolling in, firefly glow 1);
   props: the six books in Act IV's domino layout (coloured), the planted giant pencil at PENCIL (1354, 4, 454) rot z -0.08.
 - UI: the battle windows have slid away (close 122.95 + 0.22); from 123.18 the 'THE ERASER draws near!' banner (battle_ui `near`
@@ -115,7 +115,7 @@ final-boss window (keep every timing). Four fixes, all done (2026-10-17 ~11:40):
    (Charlie's cap + guitar, Jade's hair + jacket) in the lower corner, ~1/4 of the frame; the bug stays >= 1/3 (firefly ~35%,
    lamp ~40%, moth ~45%, glider ~50%, beetle ~45%, wheel ~45%). The high angle is the JRPG behind-the-party battle camera; it
    breaks the "chest height" rule on purpose (at chest height a floor-level bug and the hero's head cannot share the frame).
-   T3 sits above Charlie / Ricky (who stand on the +z side behind Jade; the first try put the camera inside Ricky).
+   T3 sits above Charlie / Max (who stand on the +z side behind Jade; the first try put the camera inside Max).
 3. Glitch duty cycle: battle_cast `glitch` is now the whole-body frame duty directly (parts at 0.4 x): taunt 0.3, battle
    min(0.5, 0.1 + 0.2 (1 - ♥/5) + 0.25 while acting), waiting 0.12. True colours show most of the time; the solid snap on the
    conversion frame stays.

@@ -1,8 +1,13 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
+## 2026-11-23 HANDOFF — READ docs/handoff_2026-11-23_characters.md FIRST
+Ricky→Max rename done repo-wide (uncommitted; Max was always the guitarist). PixelLab 2D cast built (assets/sprites/pixellab/, not wired in).
+NEXT SESSION: improve the 3D character design (engine/src/core/heromodels/heroes.js); plan + pointers in the handoff file.
+
 ## V4 (2026-10-18) — CURRENT. Jade approved the v3 critique; start with docs/v4_brief.md (plan + checkpoints + verification).
 
 ### v4.8 PLANNING (2026-10-21) — READ docs/v48_brief.md FIRST
+NOTE 10-23: Jade deleted all v4.8 review artifacts; every claude.ai link in this block is dead. Page sources stay in docs/pages/v48_*/ (republish to get new links).
 Critique of v4.7 (A1-A12, Jade agreed to all) + acting direction with her subtext (Part B), results in Part D. Spend this round ~$16.
 Card 03 acting test DONE ($4.63): page https://claude.ai/artifact/NiDpjK6aTKVuGNktyG8U41, state engine/checkpoints/v48_acting03.md; waiting on her pick. Lesson: never name a shot size in a first-frame Seedance prompt (it recomposes); pin the composition.
 A/V note 10-22: Jade hears full_v4.7 (Debian default player, USB headphones) with different sync than the browser pages, though the files are frame/audio identical; sync test engine/out/review/av_sync_test.mp4 + https://claude.ai/artifact/JzqKio9KnYCRB2qyb4pmid . Result: browser perfect, Debian player slightly off -> ALWAYS publish full cuts on a browser page for her review.
@@ -26,7 +31,7 @@ Her notes (verbatim) + unit plan: docs/v47_brief.md. Unit checkpoints engine/che
 - **Applying her picks:** each pick maps to one switch value above (variant names on the page = switch suffixes; card variants per checkpoint, e.g. CARDS_V47.p04 = 'v47_<take>_shift+2'; JADE_SING_V47 '-4'..'+6' or null; "Keep v4.6" = null).
   Small swaps: do directly, re-stitch 540p (~6.5 min). Anything needing new gens: brief a fresh agent from the unit checkpoint.
 - **Open / known soft spots** (tell her if she asks): 0:49 lean-in lands after the 2.1 s card (would need a longer card); 2:24 'expressive' alt loses the pencil + patch unfixed; card 05 alt a1 patch unfixed;
-  boss: Eraser look-down at 141.8-142.2 is subtle, braid thin early in the Ricky shot, black crumbs not thinned, 'arena' variant built but unreviewed; drop 'punch' clip predates the hands fix;
+  boss: Eraser look-down at 141.8-142.2 is subtle, braid thin early in the Max shot, black crumbs not thinned, 'arena' variant built but unreviewed; drop 'punch' clip predates the hands fix;
   outro patch is a crisp disc (slightly cleaner than the drawing), end-page patch blank (19 px). Spend this round ~$16.2 (cards $13.58, trio $2.61); project ~$150 of $500.
 - **Then:** apply picks -> stitch full_v4.7b 540p -> checks -> 1080p master (`--res 1920x1080 --mblur 8 --shutter 0.33`, ~23 min, ~420 MB; disk has ~2.7 GB free, so delete
   out/master/full_v4.6_1080p.mp4 first only with Jade's OK) -> refresh launch cuts/thumbnails (engine/checkpoints/launch.md; the 186-203 outro, 0:04 intro and boss changed).
@@ -35,8 +40,8 @@ Her notes (verbatim) + unit plan: docs/v47_brief.md. Unit checkpoints engine/che
 Unit results (newest last):
 - v47_intro DONE ($0; engine/checkpoints/v47_intro.md): paint_run_ship.js INTRO_V47 'plate' (live) | 'card' (HUD portraits) | null; clips engine/out/review/v47/v47_intro/. Coordinator looked at compare_v46_plate_card.jpg: both clean.
 - v47_drop DONE ($0; engine/checkpoints/v47_drop.md): the 1:27 freeze was intentional (tau() pinned the clock in the stops 87.26-87.83 / 90.375-91.11); drop_r5.js:50 DROP_V47 'drift' (live) | 'punch' | null; 1:32 pull-back V47.pull :468. Coord asked for a polish pass on the dark FUNCTIONS slab back in the wide. Re-render drop clips once HANDS_V47 is on.
-- v47_hands DONE ($0; engine/checkpoints/v47_hands.md): cause = core/voxfig.js playGuitar (picking fist half inside the body, elbow behind). Fix HANDS_V47 'grip' (voxfig.js:780; null = v4.6), also core/motion/figure.js (backup bak_v47/v47_hands/figure.js.v46), slab_insert.js strumPose, drop_r5.js rickyPick/laser chord t1. Before/after crops engine/out/review/v47/v47_hands/crops/ (coord checked 158.9, 152.5: hands on neck/strings). WATCH in the full stitch: one batched still render lost Jade's head at 84.2 (order-dependent; alone it was fine).
-- v47_boss Phase 1 DONE (docs/v47_boss_design.md, mocks engine/out/review/v47/v47_boss/design/sheet_before_after.jpg): every Eraser attack draws part of 画; Ricky's held note becomes the braid fed by the 5 bugs; ring hit at 132.603. Coord approved option A 'coverage' + a callout sub-variant 'coverage_ui'; Phase 2 building (BOSS_V47 in act4/main3d.js).
+- v47_hands DONE ($0; engine/checkpoints/v47_hands.md): cause = core/voxfig.js playGuitar (picking fist half inside the body, elbow behind). Fix HANDS_V47 'grip' (voxfig.js:780; null = v4.6), also core/motion/figure.js (backup bak_v47/v47_hands/figure.js.v46), slab_insert.js strumPose, drop_r5.js maxPick/laser chord t1. Before/after crops engine/out/review/v47/v47_hands/crops/ (coord checked 158.9, 152.5: hands on neck/strings). WATCH in the full stitch: one batched still render lost Jade's head at 84.2 (order-dependent; alone it was fine).
+- v47_boss Phase 1 DONE (docs/v47_boss_design.md, mocks engine/out/review/v47/v47_boss/design/sheet_before_after.jpg): every Eraser attack draws part of 画; Max's held note becomes the braid fed by the 5 bugs; ring hit at 132.603. Coord approved option A 'coverage' + a callout sub-variant 'coverage_ui'; Phase 2 building (BOSS_V47 in act4/main3d.js).
 - v47_trio DONE ($2.61; engine/checkpoints/v47_trio.md): card05.js:21 CARD05_V47 'b2up_shift+0' (alt a1; null = v4.6), paper.js:17 JADE_SING_V47 '+3' (variants -4..+6 + loops for Jade's ear; v4.6 card also had a 25->30 fps judder, fixed). Coord sent it back to fix b2's gibberish sleeve patch (reuse v47_outro's method if any).
 - v47_trio patch fix DONE ($0): card05.js:21 CARD05_V47 'b2fix_shift+0' (patch asset inputs/sleeve_patch_1420MHz.png from v47_outro, tool tools/cutscenes/pb_trio47_patch.py); coord checked patch_before_after_3x.jpg: reads 1420 MHz. For the page, re-render the c05 shift clips from the b2fix slots (old ones show the gibberish).
 - v47_cards DONE ($13.58; engine/checkpoints/v47_cards.md): paper_inserts.js:17-28 CARDS_V47 {p03,p04,p06:'v47'} (null = v4.6 per card); clips engine/out/review/v47/v47_cards/ (old, new +0/+2/+4/+6, alt). 04's lean-in lands after the cut (card is 2.1 s). 06 = pencil kept (canon); more expressive alt p06_alt_r1cur1 loses the pencil. Patch fixed on 06 (pb_patchtrack47.py).
@@ -44,39 +49,39 @@ Unit results (newest last):
 - v47_boss Phase 2 DONE ($0): main3d.js ~:62 BOSS_V47 'coverage' (live) | 'coverage_ui' (callouts) | 'arena' (unreviewed) | null; clips engine/out/review/v47/v47_boss/boss_{v46,coverage,coverage_ui}.mp4. Coord fixed callout spelling colour->color (main3d.js:639). Coord recommends coverage_ui to Jade.
 
 ### v4.6 (done; master + launch cuts made) (started 2026-10-19 ~13:20) — READ THIS FIRST
-Jade's v4.5 picks: **docs/v46_brief.md**. All picks already live except the outro -> r2 (act5/spread.js:79 LIVE = LIVES.v45r2). full_v4.5_preRicky.mp4 deleted (her OK).
+Jade's v4.5 picks: **docs/v46_brief.md**. All picks already live except the outro -> r2 (act5/spread.js:79 LIVE = LIVES.v45r2). full_v4.5_preMax.mp4 deleted (her OK).
 - Build next (her pick): v46_outstrum = Charlie strums on the 2011 page at the end (~194-195.4), reusing v45_open's rig. Checkpoint engine/checkpoints/v46_outstrum.md.
 - v46_outstrum DONE ($0.13; engine/checkpoints/v46_outstrum.md): act5/spread.js:104 END_STRUM_V46 'groove'|'strum'|null (own rig cut from the spread page; Veo->still crossfade moved to 193.55-194.0 when on). Clips engine/out/review/v46/v46_outstrum/.
 - full_v4.6.mp4 540p rendered (exit 0, 340.7 s, 135 MB). SENT review page https://claude.ai/artifact/X8jk9qk6ZhjPHyVt5BNXNi (source docs/pages/v46_review/, root = that dir). Waiting on "v4.6 review: ...".
 - Found: a black blob in the montage at 171.467-171.600 in every full stitch (v4.4-v4.6), absent in a section render from 165 -> state leak. Unit v46_blob investigating (engine/checkpoints/v46_blob.md).
 - v46_blob DONE ($0; engine/checkpoints/v46_blob.md): cause = act5/drop2.js rebinding the shared GTAO pass (post.setScene) at init, so every Act III/IV 3D frame in a render reaching 173.02 (full stitches' worker 2 = 101.5-203) took AO from the Act V world. Fix drop2.js:83 (own AO pass, shared one restored) + :232 (swap in only around its own render). Backup engine/out/bak_v46/v46_blob/drop2.js.start. Expect AO changes across 101.5-173 in the next stitch (darker wedges gone, e.g. 155, 112, 172.2-172.7). Verified engine/out/review/v46/v46_blob/{fix_171-173.mp4,before_after_1715_155.jpg}. Re-stitch after v46_outro lands.
 - Jade v4.6 pick: end strum = groove (already live). Next: v46_outro (r2 1080 upscale + lag) and v46_blob, then 1080p master + launch cuts + thumbnail.
-- v46_outro r1 DONE ($3.64; engine/checkpoints/v46_outro.md): flux-video-upscale 2x precise (creativity 0) of hyb_br1 -> spreadR_v46r2 (v45r2 entry seq/tex, spread.js:75-77); lip lag measured <1 frame, rt.lag stays 0. Found the v45r2 hybrid cut beside Jade's shoulder (vertical line through hill tip / Ricky's shirt edge, ~186.8-188.6, x~1165). Coordinator OK'd the proper fix (re-cut on take B's shoulder outline + re-upscale ~$2.33, cap $10) -> in progress, new set spreadR_v46r2b.
+- v46_outro r1 DONE ($3.64; engine/checkpoints/v46_outro.md): flux-video-upscale 2x precise (creativity 0) of hyb_br1 -> spreadR_v46r2 (v45r2 entry seq/tex, spread.js:75-77); lip lag measured <1 frame, rt.lag stays 0. Found the v45r2 hybrid cut beside Jade's shoulder (vertical line through hill tip / Max's shirt edge, ~186.8-188.6, x~1165). Coordinator OK'd the proper fix (re-cut on take B's shoulder outline + re-upscale ~$2.33, cap $10) -> in progress, new set spreadR_v46r2b.
 - v46_outro r2 DONE (total $5.97): seam re-cut on take B's shoulder outline (tools/cutscenes/pb_spread46_hybrid.py -> media/act5/_work/v46/hyb_br1b.mp4), 2x upscale -> spreadR_v46r2b (v45r2 entry, spread.js:75-78; backup engine/out/bak_v46/v46_outro/spread.js.r2a; fallback spreadR_v45r2 kept). Coordinator checked ab_seamfix_187.10.jpg + seamfix_sway: clean. Lag 0. Superseded media/gen/v46_outro_up20_ab78fbca00.mp4 (23 MB) can go.
 - full_v4.6b.mp4 540p DONE (checks engine/out/review/full_v4.6b_check/: 84 cuts / 34 luma drops; the AO fix also removed black patches at 114.5, 118.93 (was a scan 'cut') and 119.7 that were in v4.4/v4.5).
 - 1080p MASTER DONE 16:53: engine/out/master/full_v4.6_1080p.mp4 (421 MB; decodes clean; luma = 540p + 1 borderline montage cut at 170.700 dY -35.2 from motion blur; spot frames OK incl. 171.53 no blob). v4.1 master full_v4_1080p.mp4 deleted (Jade OK). v4.2 master deleted later (Jade OK).
-- v46_launch DONE ($0; engine/checkpoints/v46_launch.md, launch.md updated): engine/out/launch/ 3x 9:16 (+_clean) + thumbs A (now 183.733) / B / C + launch_sheet.jpg rebuilt with v4.6 code. Cut 2: new pan for the orbit walk (close-up trims Jade's outer arm + Ricky's headstock, faces in), slate moved to the ground y1680, 0.85 s fade -> Jade to judge. Old files in engine/out/bak_v46/launch_v41/ (247 MB; seg/*.mp4 166 MB deletable with her OK). Coordinator checked launch_sheet + cut-2 end strip: OK.
+- v46_launch DONE ($0; engine/checkpoints/v46_launch.md, launch.md updated): engine/out/launch/ 3x 9:16 (+_clean) + thumbs A (now 183.733) / B / C + launch_sheet.jpg rebuilt with v4.6 code. Cut 2: new pan for the orbit walk (close-up trims Jade's outer arm + Max's headstock, faces in), slate moved to the ground y1680, 0.85 s fade -> Jade to judge. Old files in engine/out/bak_v46/launch_v41/ (247 MB; seg/*.mp4 166 MB deletable with her OK). Coordinator checked launch_sheet + cut-2 end strip: OK.
 - Deleted with Jade's OK: v4.2 master, engine/out/bak_v46/launch_v41/seg/ (old scripts there were superseded copies; current ones in engine/out/launch/seg). Only master left: out/master/full_v4.6_1080p.mp4. WAITING on Jade: launch cut 2 look.
 - (old plan) review page (v46) with the end strum variants + re-stitch full_v4.6 540p (coordinator renders in Bash; codex = file checks only).
 - Before the 1080p master: upscale the r2 outro 1080 frames (lanczos from 720p now), measure the outro lag, then master + launch cuts + thumbnail.
 
 ### v4.5 (done; sent, picks in v46_brief) (started 2026-10-19 11:45) — READ THIS FIRST
-Jade's v4.4 picks + notes and the unit plan: **docs/v45_brief.md**. Unit state: engine/checkpoints/v45_<unit>.md (ricky, open, laser, lvl, jam, scout).
+Jade's v4.4 picks + notes and the unit plan: **docs/v45_brief.md**. Unit state: engine/checkpoints/v45_<unit>.md (max, open, laser, lvl, jam, scout).
 - Applied 11:45: walk = orbit (act3/turn.js:115), outro = take B (act5/spread.js:71). Backups engine/out/bak_v45/. Card 03 R18, card 05 long +0, open-mouth face were already live.
-- Wave 1 launched 11:47: v45_ricky (outro take B, Ricky likeness), v45_open (0:00 Charlie strums on the 2011 sketch), v45_laser (~1:30 Ricky's strum turns on the laser).
-- 11:55 Jade added: Ricky's guitar powers the party cart ride (~160.8-168, act4/main3d.js) -> given to v45_jam (same file).
-- Wave 2 (launched 11:50): v45_lvl (~1:15 Ricky's guitar levels up reality), v45_jam (~2:30 Charlie + Ricky play, Ricky's guitar brings light), v45_scout (read-only list of more Charlie/Ricky moments).
-- 12:00 v45_scout DONE (engine/checkpoints/v45_scout.md, 8 ranked proposals). Routed: #3 prompt-box ENTER chord (46-52.6) -> v45_lvl; #5 cart both play + #2 lock-shot strum (138.6) -> v45_jam; NEW unit v45_accents builds #1 drop-2 slab strums (180/183, act3/slab_insert.js) + #6 recruit chord (121.3, act3/battle.js). Later: #4 outro sketch strum (after open+ricky, spread.js), #7 2D Charlie on the save screen (needs new art; ask Jade), #8 skipped.
+- Wave 1 launched 11:47: v45_max (outro take B, Max likeness), v45_open (0:00 Charlie strums on the 2011 sketch), v45_laser (~1:30 Max's strum turns on the laser).
+- 11:55 Jade added: Max's guitar powers the party cart ride (~160.8-168, act4/main3d.js) -> given to v45_jam (same file).
+- Wave 2 (launched 11:50): v45_lvl (~1:15 Max's guitar levels up reality), v45_jam (~2:30 Charlie + Max play, Max's guitar brings light), v45_scout (read-only list of more Charlie/Max moments).
+- 12:00 v45_scout DONE (engine/checkpoints/v45_scout.md, 8 ranked proposals). Routed: #3 prompt-box ENTER chord (46-52.6) -> v45_lvl; #5 cart both play + #2 lock-shot strum (138.6) -> v45_jam; NEW unit v45_accents builds #1 drop-2 slab strums (180/183, act3/slab_insert.js) + #6 recruit chord (121.3, act3/battle.js). Later: #4 outro sketch strum (after open+max, spread.js), #7 2D Charlie on the save screen (needs new art; ask Jade), #8 skipped.
 - 12:15 v45_lvl DONE ($0; engine/checkpoints/v45_lvl.md): chorus.js:278 LVL_V45 'notes'|'bolt'|null, :283 ENTER_V45 'chord'|'hat'|null; clips engine/out/review/v45/v45_lvl/{lvl_*,enter_*}.mp4. Coord look: reads, sprites small (~45 px) so the strum is subtle; ENTER chord good.
 - 12:20 v45_open DONE ($0.13; engine/checkpoints/v45_open.md): cold_open.js:35 STRUM_V45 'groove'|'strum'|null (2D puppet forearm, page01 untouched; arm01/hole01/strum01 in media/act5/tex/). Clips engine/out/review/v45/v45_open/ (closeup_L-v44_M-strum_R-groove is the A/B). Coord look: clean, stays a drawing.
-- 12:25 v45_laser DONE ($0; engine/checkpoints/v45_laser.md): act3/drop_r5.js:61 LASER_V45 'wave'|'strum'|null; Ricky plugs in 89.69, power chord 89.933 -> beam 89.95 (unchanged); 'wave' adds a Ricky insert 89.284-90.105 and nudges the glamour wide (still-10 framing). Clips engine/out/review/v45/v45_laser/. Overlap fixed 12:35 (Jade hidden during the insert, drop_r5.js:149 inIns; backup drop_r5.js.wave1); insert stays 0.82 s (longer would cut Charlie's landing).
+- 12:25 v45_laser DONE ($0; engine/checkpoints/v45_laser.md): act3/drop_r5.js:61 LASER_V45 'wave'|'strum'|null; Max plugs in 89.69, power chord 89.933 -> beam 89.95 (unchanged); 'wave' adds a Max insert 89.284-90.105 and nudges the glamour wide (still-10 framing). Clips engine/out/review/v45/v45_laser/. Overlap fixed 12:35 (Jade hidden during the insert, drop_r5.js:149 inIns; backup drop_r5.js.wave1); insert stays 0.82 s (longer would cut Charlie's landing).
 - 12:45 v45_jam DONE ($0; engine/checkpoints/v45_jam.md): act4/main3d.js:49 JAM_V45 'light'|'play'|null (149.79-154.26), :55 CART_V45 'power'|null (161.73-168.08, + hud2d.js:53-80 bar steps), :59 LOCK_V45 'strum'|null (138.595 bolt to the top 一). Clips engine/out/review/v45/v45_jam/{jam,cart,lock}_*.mp4. Coord look: jam reads well; lock bolt is bold.
 - 13:05 v45_accents DONE ($0; engine/checkpoints/v45_accents.md): act3/slab_insert.js:33 SLAB_STRUM 'new'|'off' (180.233 / 183.300), act3/battle.js:59 RECRUIT_CHORD 'new'|'off' (121.433 chord, RECRUIT? sign 121.523, YES 121.745; sign = in-world UI in the flood window, Jade's call). Clips engine/out/review/v45/v45_accents/.
-- Review page docs/pages/v45_review/ (encode.sh <src> <name>); all cards encoded except the outro (waiting on v45_ricky; /*OUTVERS*/ /*OUTNOTES*/ /*OUTPICKS*/ placeholders).
-- 13:15 Jade: delegate mechanical render work to codex via tmux. Codex (tmux session vibesong-codex, log engine/out/review/v45/codex_stitch.log) is stitching full_v4.5 540p (pre-Ricky outro = take B) + checks per engine/out/review/v45/codex_stitch_task.md -> engine/out/review/full_v4.5_check/REPORT.md. Re-stitch (or re-run that task) once v45_ricky lands.
-- 12:52 full_v4.5 540p rendered by the coordinator (codex sandbox can't render: no localhost listen/GPU; full-access codex is blocked by the auto-mode classifier, so render in Bash, give codex only file checks). engine/out/review/full_v4.5.mp4 = pre-Ricky (outro take B). Checks (codex, workspace-write) engine/out/review/full_v4.5_check/REPORT.md: 85 cuts / 34 luma drops like v4.4; +cut 89.300 (laser insert), 163.733 still a cut (lamp flare lowered its score); log warnings identical to v4.4.
-- ~13:10 v45_ricky DONE ($4.43; engine/checkpoints/v45_ricky.md): hybrid = take B pixels for Jade/Charlie + Ricky from Seedance re-runs of a fixed first frame (tools/cutscenes/pb_spread45_hybrid.py); spread.js:78 LIVE = LIVES.v45r1 (alt v45r2; take B line commented at :77). Open: Jade's sleeve patch in take B is a rectangular label (not the round 1420 MHz patch), flagged to Jade. 1080 outro frames still not upscaled.
-- SENT: review page https://claude.ai/artifact/XVVnCgrsuQCrnYynZx6Ygb (source docs/pages/v45_review/, republish with root = that dir; 26 clips). Pre-Ricky full cut kept as engine/out/review/full_v4.5_preRicky.mp4; full_v4.5.mp4 re-rendered with v45r1 at 13:03 (exit 0, 6090 frames; outro checked at 188 s). full_v4.5_preRicky.mp4 (135 MB) can be deleted with her OK. Waiting on her picks ("v4.5 review: ..."). Spend this round ~$4.6 (open $0.13 + ricky $4.43).
+- Review page docs/pages/v45_review/ (encode.sh <src> <name>); all cards encoded except the outro (waiting on v45_max; /*OUTVERS*/ /*OUTNOTES*/ /*OUTPICKS*/ placeholders).
+- 13:15 Jade: delegate mechanical render work to codex via tmux. Codex (tmux session vibesong-codex, log engine/out/review/v45/codex_stitch.log) is stitching full_v4.5 540p (pre-Max outro = take B) + checks per engine/out/review/v45/codex_stitch_task.md -> engine/out/review/full_v4.5_check/REPORT.md. Re-stitch (or re-run that task) once v45_max lands.
+- 12:52 full_v4.5 540p rendered by the coordinator (codex sandbox can't render: no localhost listen/GPU; full-access codex is blocked by the auto-mode classifier, so render in Bash, give codex only file checks). engine/out/review/full_v4.5.mp4 = pre-Max (outro take B). Checks (codex, workspace-write) engine/out/review/full_v4.5_check/REPORT.md: 85 cuts / 34 luma drops like v4.4; +cut 89.300 (laser insert), 163.733 still a cut (lamp flare lowered its score); log warnings identical to v4.4.
+- ~13:10 v45_max DONE ($4.43; engine/checkpoints/v45_max.md): hybrid = take B pixels for Jade/Charlie + Max from Seedance re-runs of a fixed first frame (tools/cutscenes/pb_spread45_hybrid.py); spread.js:78 LIVE = LIVES.v45r1 (alt v45r2; take B line commented at :77). Open: Jade's sleeve patch in take B is a rectangular label (not the round 1420 MHz patch), flagged to Jade. 1080 outro frames still not upscaled.
+- SENT: review page https://claude.ai/artifact/XVVnCgrsuQCrnYynZx6Ygb (source docs/pages/v45_review/, republish with root = that dir; 26 clips). Pre-Max full cut kept as engine/out/review/full_v4.5_preMax.mp4; full_v4.5.mp4 re-rendered with v45r1 at 13:03 (exit 0, 6090 frames; outro checked at 188 s). full_v4.5_preMax.mp4 (135 MB) can be deleted with her OK. Waiting on her picks ("v4.5 review: ..."). Spend this round ~$4.6 (open $0.13 + max $4.43).
 - Then: collect clips, review page docs/pages/v45_review/ (from v44_review), stitch full_v4.5 540p, checks vs full_v4.4_check, send. Outro 1080 upscale + lag still open before the master.
 
 ### v4.4 IN PROGRESS (started 2026-10-19 10:15) — READ THIS FIRST
@@ -87,7 +92,7 @@ Jade's v4.3 notes + unit plan: **docs/v44_brief.md**. Unit state: engine/checkpo
 - v44_open DONE 10:36 (engine/checkpoints/v44_open.md): 0:06 thrown hat tagged (paint_run_ship.js:66); sweep found 3D battle caps 113-118.4 washed out -> battle_fx.js:44 hero mat (outside listed ownership, 1 line, backed up); new save-screen sprite face (jade_face.py, variant A in show, B=smile). Clips engine/out/review/v44/v44_open/. Flagged not changed: 116.9-117.3 cap cream in the white bloom flash.
 - v44_paper DONE 10:42 (engine/checkpoints/v44_paper.md): card 03 = R18 warp (+0 through "because" 20.13-21.15, flow ramp 20.40-21.00, then +6; alts _R15/_R24); card 05 = new Seedance take a1 at +0 (variants _v44_shift*), $3.62.
   Coordinator installed card-05 V2: show/main.js card05 t1 109.62, type.wutai t0 109.58; type/beats.js wutai strokes 舞 109.62-109.92 台 109.92-110.24 (lyrics_timed line 27 is a syllable early; stem 舞 = 109.62). Backups engine/out/bak_v44/{main.js.pre_coord_V2,beats.js.pre_coord}. Check clip engine/out/review/v44/coord/p05_V2_installed.mp4 (looks right).
-- v44_walk SAFE 10:48 (engine/checkpoints/v44_walk.md): variants lead (installed) / orbit / side behind `const WALK_V44` at src/scenes/act3/turn.js:115 (null = v4.3); beat-locked footfalls via additive follow({beats}) in track.js. Clips engine/out/review/v44/v44_walk/. DONE: lead polished (wide V, Charlie -24 / Jade +2 / Ricky +24), canon passes; re-render one variant: `bash out/review/v44/v44_walk/render_variant.sh <v>` from engine/ (rewrites the flag; reset it after).
+- v44_walk SAFE 10:48 (engine/checkpoints/v44_walk.md): variants lead (installed) / orbit / side behind `const WALK_V44` at src/scenes/act3/turn.js:115 (null = v4.3); beat-locked footfalls via additive follow({beats}) in track.js. Clips engine/out/review/v44/v44_walk/. DONE: lead polished (wide V, Charlie -24 / Jade +2 / Max +24), canon passes; re-render one variant: `bash out/review/v44/v44_walk/render_variant.sh <v>` from engine/ (rewrites the flag; reset it after).
 - 10:55 coordinator: card-05 shift variants DONE (+0 restored) (engine/out/review/v44/coord/p05_variants.sh swaps paper_0147.mp4; IF INTERRUPTED restore: `cp media/cutscenes/paper_0147/paper_0147_v44_shift+0.mp4 media/cutscenes/paper_0147/paper_0147.mp4`). Review page being built at docs/pages/v44_review/ (from v43_review). v44_spread still running (state in its checkpoint; 2 Seedance takes in flight at 10:51).
 - 11:07 v44_spread agent STOPPED (weekly API limit, resets 21:00); coordinator finished it: see the 11:07 section of engine/checkpoints/v44_spread.md. Installed v44a1 + 'page' (spread.js `const LIVE = ...` line); variants rendering via coord/spread_variant.sh.
 - **11:35 SENT to Jade:** review page https://claude.ai/artifact/62wkmo7X1ozr2rDeuW9XLs (source docs/pages/v44_review/, republish with root = that dir). Full cut engine/out/review/full_v4.4.mp4 (checks full_v4.4_check/: same 34 luma drops as v4.3; 85 cuts, only change 107.633 -> 109.633 = card 05). Waiting on her picks ("v4.4 review: ..."). Switches: sprite face (jade_face.py smile + build_save02.py), card 03 (tools/cutscenes/pb_warp03.py variants R15/R24 in media/cutscenes/paper_0020/), card 05 length (main.js card05 t1 109.03 short / 109.62 long) + timing (paper_0147_v44_shift*.mp4), walk (turn.js:115 WALK_V44), outro (spread.js:71 LIVE/CAMV). Outro: lag not measured, 1080 frames not upscaled (do before the master). Spend this round ~$9.9.
@@ -435,7 +440,7 @@ node render.js --show main --from 105 --to 126 --fps 30 --res 960x540 --fig nati
 **Budget:** $500 overall cap. Overnight spend was $2.15 of a $15 overnight cap (mocks only; all builds were code-only). Round 2 art spent $4.31.
 Every paid-gen step needs its own cap, and its spend goes in that unit's checkpoint.
 
-**Sharing:** the design page for Charlie and Ricky (https://claude.ai/artifact/8mZdwYEJGbSqq8EBsQxA1U) no longer exists as of 2026-10-16 ~14:00 (deleted or unshared). The source is still docs/pages/half2_design.html (v2); republish only if Jade asks.
+**Sharing:** the design page for Charlie and Max (https://claude.ai/artifact/8mZdwYEJGbSqq8EBsQxA1U) no longer exists as of 2026-10-16 ~14:00 (deleted or unshared). The source is still docs/pages/half2_design.html (v2); republish only if Jade asks.
 It is private. Only Jade can share it. If cuts change, update that page in place (same file path, same URL), don't create a new one.
 
 **Transcripts for exact details:** round 3 is `~/.claude/projects/-home-jade-Documents-vibesong/403d79b5-caea-45a3-8d32-3d77a3ecf8ab.jsonl`,
@@ -476,8 +481,8 @@ which answers §2.1 if she approves). Don't build until she answers its "For Jad
 ### Morning summary for Jade (written 04:05, updated 04:40, 10-16)
 **Ready to watch: START HERE → `engine/out/review/half2_v1.mp4`** (the whole second half, 1:26-3:27, one file, 3,624 frames checked,
 seams verified; sheet `engine/out/review/half2_v1_sheet.jpg`). Per-section cuts below (960x540 with audio; native 3D heroes, which you haven't approved yet, so they're only in these review cuts):
-- 1:26-1:47 before the battle: `engine/out/review/prebattle/prebattle_v2.mp4`. Your slashes make the slabs, Charlie tags the order, Ricky's beam
-  links them into a bridge; the room-1 moves in 3D; Ricky tests the stone "e"; the first bug sightings.
+- 1:26-1:47 before the battle: `engine/out/review/prebattle/prebattle_v2.mp4`. Your slashes make the slabs, Charlie tags the order, Max's beam
+  links them into a bridge; the room-1 moves in 3D; Max tests the stone "e"; the first bug sightings.
 - 1:47-2:03 THE BUG BATTLE: `engine/out/review/battle/battle_v4.mp4`. Encounter, 5 turns with dual/triple techs, Victory flood, the recruit.
 - 2:01-2:23 the Eraser rubs out the graphite, color floats, the lock: `engine/out/review/act4/act4_m3.mp4`.
 - 2:19-2:36 the Eraser joins: `engine/out/review/act4/act4_m1.mp4`. `> an eraser`, glider lift, gray → pink, cap, party 8 → 9.
@@ -486,7 +491,7 @@ seams verified; sheet `engine/out/review/half2_v1_sheet.jpg`). Per-section cuts 
   a world-map route with flags and nine party dots on the photoreal 一, lamp + pink-Eraser doodles in the sketchbook margins.
 - Hero models: `engine/out/review/models/` (face_jade_r5.jpg, turnarounds_r3.jpg, inscene_r4.jpg, caps_inhand_3x.jpg).
 - Bugs/Eraser: `engine/out/review/creatures/` (upright_sheet_r2.jpg, features_sheet_r2.jpg, eraser_sheet.jpg).
-- Page for Charlie/Ricky (share it from its menu): https://claude.ai/artifact/8mZdwYEJGbSqq8EBsQxA1U
+- Page for Charlie/Max (share it from its menu): https://claude.ai/artifact/8mZdwYEJGbSqq8EBsQxA1U
 **Still in progress:** nothing. Every team stopped at an approved state with a current checkpoint.
 **Needs you:**
 1. Your face on the new 3D model (face_jade_r5.jpg and the cuts). Likeness is your call; I stopped iterating at r5.
@@ -506,7 +511,7 @@ Spend: $2.15 so far (mocks only; all builds are code-only).
 | m3 mock fix | DONE | passed (pants/straps/bands/patch/Charlie cap OK at 3x); page republished v2 | none | engine/out/mocks/half2/spend.txt |
 | BATTLE UI (src/show/battle_ui.js) | DONE | PASSED (out/review/battle_ui/) | none; the battle team may make the one-line tag-overlap fix | checkpoints/battle_ui.md |
 | CREATURES (src/core/creatures/) | DONE (r2) | r1 + r2 PASSED (out/review/creatures/, *_r2) | none; the battle team flips STANCE to upright | checkpoints/creatures.md |
-| MODELS (FIGURE_SRC switch, default 'carve'; render.js --fig native --figscale 1.3) | pencil-cap fix RUNNING | r1 no; r2 provisional; r3 bodies PASS; r4 accepted; r5 = morning candidate | r4: Jade face toward k09, hair grooves not speckles, Ricky hair, Charlie cap -> _r4 face sheets | checkpoints/models.md |
+| MODELS (FIGURE_SRC switch, default 'carve'; render.js --fig native --figscale 1.3) | pencil-cap fix RUNNING | r1 no; r2 provisional; r3 bodies PASS; r4 accepted; r5 = morning candidate | r4: Jade face toward k09, hair grooves not speckles, Max hair, Charlie cap -> _r4 face sheets | checkpoints/models.md |
 | BATTLE SCENE (act3/battle.js, battle_cast.js, battle_fx.js; stage.js/rap.js are thin entries) | DONE (v4 approved) | v4 APPROVED = morning cut: out/review/battle/battle_v4.mp4 (v3 fallback) | v4: widen the 107.7 master, Charlie unobstructed at 121.5, re-render with the r4 heads (if r4 is >60 min late, render with r3 heads) -> battle_v4.mp4 | checkpoints/battle_scene.md |
 | PRE-BATTLE (act3 drop.js/verse2.js, 86.385-107.15) | DONE (v2 approved) | v2 APPROVED = morning cut: out/review/prebattle/prebattle_v2.mp4 | none tonight | checkpoints/prebattle.md |
 | ACT IV (act4/*, build_bar.js LV2->LV3) | M2 RUNNING | M1 APPROVED (out/review/act4/act4_m1.mp4) | M1 -> stop for review; then M2 rebuild/gang/cart/speedrun/bar, M3 Eraser rule fix (color shells) | checkpoints/act4_ship.md |
@@ -519,14 +524,14 @@ Morning cuts so far: out/review/prebattle/prebattle_v2.mp4 (86.4-107.15), out/re
 out/review/act4/act4_m1.mp4 (141-156). Models: out/review/models/face_jade_r5.jpg + *_r3/_r4 sheets (default still 'carve').
 Deferred to Jade (touch approved art or likeness): headphone removal on the bridge clip, skid-Eraser eyes. Act IV renders at fov 45
 by design (lookFrom); the Act IV team made it explicit.
-Battle mocks (image model + code UI, $1.08): engine/out/mocks/half2/. Page for Charlie/Ricky: https://claude.ai/artifact/8mZdwYEJGbSqq8EBsQxA1U (source docs/pages/half2_design.html).
+Battle mocks (image model + code UI, $1.08): engine/out/mocks/half2/. Page for Charlie/Max: https://claude.ai/artifact/8mZdwYEJGbSqq8EBsQxA1U (source docs/pages/half2_design.html).
 
 The 8-bit half (0–1:26.4) is shipped for review: **engine/out/review/half1_v4.mp4** (960x540, audio, 1:26.40).
 The seams at 41.028 and 77.757 are verified frame for frame. Jade has the link but has NOT watched it or given notes yet.
 **Update (10-15, Jade's notes on v4):** the level card now reads "The Vibe Coding Song / (一笔一画)" instead of
 LEVEL 1-1 · DRAFT / PASSWORD (act1/common.js buildLevelCard). Character-select hops are evenly spaced every 3 beats
 (cues.json select_hops 7.183/8.466/9.749), so each hero is on screen for ~1.28 s; Jade used to get only 0.46 s. Charlie's
-and Ricky's demos were compressed to fit. The new cut is out/review/half1_v5.mp4. Backups are in engine/out/bak_2026-10-15b/.
+and Max's demos were compressed to fit. The new cut is out/review/half1_v5.mp4. Backups are in engine/out/bak_2026-10-15b/.
 
 | Unit | State | Checkpoint / output |
 |---|---|---|
@@ -576,9 +581,9 @@ When she gives notes on half1_v4, sort them by owner (Act I / Act II / Turn / de
 ## 4. Known minor issues (acceptable; fix only if Jade flags them)
 
 - Act I A4 linked-freeze silhouettes overlap slightly.
-- ~41.8: Charlie swoops left fast after Ricky lets go (story motion, but it can read as a jump).
+- ~41.8: Charlie swoops left fast after Max lets go (story motion, but it can read as a jump).
 - 81.8: the parachute descent is still flat pixel art. The look switches to the 3D sculpted figures at landing.
-- Ricky's left (fret) hand is mostly hidden behind the guitar neck from the usual cameras; no hand-keyed animation.
+- Max's left (fret) hand is mostly hidden behind the guitar neck from the usual cameras; no hand-keyed animation.
 - Mesa A grass reads a little gravelly at the 101.5 low camera.
 
 ## 5. Rules that always apply
@@ -587,7 +592,7 @@ When she gives notes on half1_v4, sort them by owner (Act I / Act II / Turn / de
   (rainbow core) and one pink/orange cap (graphite core); the hair rule (up in a bun with pencils, DOWN from 17.38 with the twin-pencil draw); white jacket with
   orange stripes, black crop top, small pale-blue chest dot, 1420 MHz patch; back = big dot + RARE EARTH.
   **Audit every frame you ship against it** (crop at 3x).
-- Approved design: docs/game_design_acts1-3.md, with the "Round 2 notes". PAINT IT (Jade) / RUN IT (Ricky) / SHIP IT
+- Approved design: docs/game_design_acts1-3.md, with the "Round 2 notes". PAINT IT (Jade) / RUN IT (Max) / SHIP IT
   (Charlie). Color is hard to erase. Prompt `> level up reality`. Log every decision in docs/decisions.md.
 - LOC counter: +1 per drawn stroke/block; decreases only while the Eraser rubs graphite; colored lines are locked.
 - No real photos of anyone; illustrations only.
@@ -611,7 +616,7 @@ node render.js --show main --from 77.76 --to 123.35 --res 960x540 --sheet out/re
 tools/stills.sh out/dev/x 1920x1080 101.5 108
 # live preview
 node render.js --serve   # http://localhost:8123/web/?show=main&t=101.5&w=960&h=540
-# dev turntable for the heroes: show 'dev' t 40..76 (Jade close-up 66-68.5, Charlie hat/hatless 68.5-70, Ricky 70-72)
+# dev turntable for the heroes: show 'dev' t 40..76 (Jade close-up 66-68.5, Charlie hat/hatless 68.5-70, Max 70-72)
 # keyframe mocks: show 'mocks' (src/scenes/mocks/)
 ```
 - Gotcha: `ffmpeg -ss` on a review mp4 can land one frame late. Compare by frame index (round((t - start) * 30)) or
@@ -626,6 +631,6 @@ node render.js --serve   # http://localhost:8123/web/?show=main&t=101.5&w=960&h=
 
 - Review page artifact (decisions store): https://claude.ai/artifact/FhEr3QNn8JzPRh2VXuReLx
   (artifact links have died before when auth dropped; docs/decisions.md is the mirror of record). Optional: put
-  half1_v4 and the density sheets on it for Charlie and Ricky.
+  half1_v4 and the density sheets on it for Charlie and Max.
 - Previous session transcript (for exact details):
   ~/.claude/projects/-home-jade-Documents-vibesong/76555f03-a4c7-4120-a7f3-503912b5cb7c.jsonl

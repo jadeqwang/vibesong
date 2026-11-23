@@ -36,7 +36,7 @@ Scenes that play video frames must preload every frame in setup (as <img>) becau
 Status: DONE (2026-10-14, return `prepare: async (t) => {...}` next to update(); ShowRunner.prepare awaits it for active entries before every render (ENGINE.render awaits))
 
 ## R-C1 · Team C · deterministic video clips (AI PAPER cutscenes drop-in)
-Act IV has 3 PAPER placeholder slots (jade_sing_bridge_1 125.769–128.18, charlie/ricky_listen_bridge_1 128.18–129.385,
+Act IV has 3 PAPER placeholder slots (jade_sing_bridge_1 125.769–128.18, charlie/max_listen_bridge_1 128.18–129.385,
 see src/scenes/act4/paper.js SLOTS) that will become Seedance/Veo clips. Need a core `VideoClip` that gives a texture of
 frame `round((t - t0) * clipFps)` deterministically (pre-decode to an image sequence/atlas via ffmpeg at load, or
 WebCodecs seek), plus `video/mp4` in render.js MIME and a static mount for media/ (e.g. `/media/`). API wish:
@@ -50,15 +50,15 @@ Actor.voxel() extrudes the side-view strip symmetrically, so from behind (Act IV
 1. core: Actor.voxel({ back: 'jade_back' }) (or a per-hero map) that builds the -z half of the extrusion from a back-view
    strip (colours of the back strip on the rear faces, front strip on the front), and a deeper default pillow
    (maxDepth ~16 for 36-px-wide heroes) so the silhouette has volume from 3/4 angles;
-2. art dept: back-view strips `charlie_back` and `ricky_back` (36x44, idle, same palette; hat/guitar on the back) to match
+2. art dept: back-view strips `charlie_back` and `max_back` (36x44, idle, same palette; hat/guitar on the back) to match
    the existing `jade_back` (note jade_back is hair-up: for pencil-in-hand moments a hair-down back view is also needed).
-Status: DONE (2026-10-14) 1. `actor.voxel({ back: true })` (or `back: 'strip_name'`). The rear half (-z) is built from BACKS[hero] (`jade_back`, `jade_back_hairdown` when pencil:true, `charlie_back`, `ricky_back`; used automatically once they exist in sprites.json, until then the front is mirrored). The default pillow is now `{ baseDepth: 2, depthPerPixel: 2, maxDepth: 16 }` (override with `depth: {...}`). Also `g.prebuild(['idle','run'], pencil)`. Test: scenes/dev/voxel_back_test.js. 2. The art request was filed in ART_REQUESTS.md (A-1: charlie_back, ricky_back, jade_back_hairdown).
+Status: DONE (2026-10-14) 1. `actor.voxel({ back: true })` (or `back: 'strip_name'`). The rear half (-z) is built from BACKS[hero] (`jade_back`, `jade_back_hairdown` when pencil:true, `charlie_back`, `max_back`; used automatically once they exist in sprites.json, until then the front is mirrored). The default pillow is now `{ baseDepth: 2, depthPerPixel: 2, maxDepth: 16 }` (override with `depth: {...}`). Also `g.prebuild(['idle','run'], pencil)`. Test: scenes/dev/voxel_back_test.js. 2. The art request was filed in ART_REQUESTS.md (A-1: charlie_back, max_back, jade_back_hairdown).
 
 ## R-B1 · Team B · allow jade_back_hairdown_run under the hair canon
 `sprites.js` HAIR_DOWN lists `jade_back_hairdown` but not `jade_back_hairdown_run`, so `actor.set({ anim: 'jade_back_hairdown_run', pencil: true })`
-throws in strict mode. Please add it (and ideally map an anim name, e.g. jade `back_run_pencil`, plus charlie/ricky `back_run`) so
+throws in strict mode. Please add it (and ideally map an anim name, e.g. jade `back_run_pencil`, plus charlie/max `back_run`) so
 running-away shots can use the back-run strips.
-Status: DONE (director): HAIR_DOWN now includes jade_back_hairdown_run and jade_back_down; anims added: jade back_pencil / back_run_pencil (PENCIL_REMAP maps back→back_pencil, back_run→back_run_pencil when pencil:true; NOTE: back+pencil previously remapped to 'sing'), charlie/ricky back + back_run.
+Status: DONE (director): HAIR_DOWN now includes jade_back_hairdown_run and jade_back_down; anims added: jade back_pencil / back_run_pencil (PENCIL_REMAP maps back→back_pencil, back_run→back_run_pencil when pencil:true; NOTE: back+pencil previously remapped to 'sing'), charlie/max back + back_run.
 
 ## R-D5 · Team D · a 'tear' (torn-paper) transition type
 The core 'stroke' wipe's black zig-zag edge reads as a render glitch between the PAPER spread and the pixel SAVE screen. Act V
@@ -69,7 +69,7 @@ Status: OPEN (nice to have; workaround in place)
 ## R-B2 · act3.turn (world note for the DENSITY agent) · causeway chunks in 80.815-86.385
 FYI, no change needed: act3.turn (src/scenes/act3/turn.js + turn_props.js) hides `W.props.drawnStrip` in its own frames and
 draws the causeway itself as chunks built with `makeDrawnStrip({ x0, x1 })` (x -408..240 up; 240..352 / 352..552 / 552..664
-rise out of the plaster on Ricky's clicks 82.265 / 83.09 / 85.56; 664..1400 stays sunk until act3.drop's first frame).
+rise out of the plaster on Max's clicks 82.265 / 83.09 / 85.56; 664..1400 stays sunk until act3.drop's first frame).
 W.reset() is wrapped there to give the strip back to every other scene. Please keep `makeDrawnStrip(x0, x1)` exported, and keep
 any new causeway detailing INSIDE the drawnStrip group (or tell me), or it would float over the sunken chunks.
 Status: OPEN (note)
@@ -81,12 +81,12 @@ whitelist gate (src/scenes/act2/chorus.js JADE_OK). Please add them (and an anim
 Status: OPEN
 
 ## R-A1 · Team A1 (Act I) · game-design core pieces (NOTICE for all teams, opt-in, backwards compatible)
-1. `core/ui.js` HUD: `hud.set({ jadeHair: 'down'|'up', active: 'jade'|'charlie'|'ricky'|null, slot: 0|1|null, slotFlash: 0..1 })`.
+1. `core/ui.js` HUD: `hud.set({ jadeHair: 'down'|'up', active: 'jade'|'charlie'|'max'|null, slot: 0|1|null, slotFlash: 0..1 })`.
    **jadeHair now DEFAULTS to 'down'** (Jade holds her pencils from 17.38 on): the HUD shows `portrait_jade_hairdown` once the
    art lands (ART_REQUESTS A-2), else a code-made hair-down overlay of portrait_jade (`jadePortraitHairDown`). Any scene where
    the pencils are back in her bun must pass `jadeHair: 'up'` for that window (Act II chorus.js: PENCILS_IN 41.45 -> 48.62).
    `active` lights the hero's portrait frame, `slot` outlines one item slot, `slotFlash` flashes it white on ability use.
-2. `core/choreo.js`: `HERO_JUMP` (apex multiplier / hop / reach per hero: Jade 1.0, Charlie 0.8, Ricky 0.58), `heroApex`,
+2. `core/choreo.js`: `HERO_JUMP` (apex multiplier / hop / reach per hero: Jade 1.0, Charlie 0.8, Max 0.58), `heroApex`,
    `breathe(t, i, {min:12,max:40})` (breathing formation spacing), `Party(leadTrack, {speed})` (followers on the lead's course
    with delays + overrides), and `Track.at(t, { apexScale })` (default 1: unchanged).
 3. `show/loc.js` ACT I block is now derived from `scenes/act1/level.js act1LocEvents()` (exact draw/erase frames). Act I ends
@@ -107,7 +107,7 @@ build one with `new Actor(lib, 'jade', { name: 'jade' }).voxel({ figure: false, 
 In turn_v12 (out/review/turn_v12_keys/turn_v12_85.6.png, Jade at x≈550 in her `draw_rainbow` flick on the whistle note
 85.63) the blue-cap pencil hangs ~15 world units right of her extended hand, not in it. Other canon reads right at 3x (hair
 down, white cropped jacket + orange stripes, chest dot, yellow pencils, caps blue / pink). The chute (80.9-81.8) keeps the art
-dept's extruded strips (charlie_parachute_carry / jade_dangle / ricky_dangle); the figures take over on landing.
+dept's extruded strips (charlie_parachute_carry / jade_dangle / max_dangle); the figures take over on landing.
 Status: DONE (density PHASE 2b, verified in turn_v13)
 
 ## N-DEN2 · Density team → Act III TURN team + all acts (info) · 2026-10-15

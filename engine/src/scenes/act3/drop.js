@@ -2,12 +2,12 @@
 // talos_r4 (round 4). The approved v2 staging lives on in drop_v2.js and is what default renders run (see prebattle_props R4).
 //
 // Room A: the near ledge (the causeway) | a sea gap with a tall wall in it | mesa A's north lip with a force-field gate + a
-// dark receiver. Goal: power the receiver so the field drops. The wall blocks the straight shot from Ricky's fixed amp-emitter.
+// dark receiver. Goal: power the receiver so the field drops. The wall blocks the straight shot from Max's fixed amp-emitter.
 //   86.385-87.26  reveal: a crane up and back over the sea shows the gap, the wall, the dark receiver and the blue field
 //   86.63/86.87/87.13  FIXTURES!  Jade's three slashes raise three graphite slabs out of the sea, a crystal connector on each,
 //                 their aim fins pointing the wrong way; freeze on the stop (87.26-87.83)
-//   88.48-89.88   Charlie's hat taps each crystal 1 -> 2 -> 3 and turns it to face the next, leaving a dotted trail; Ricky plugs in
-//   89.95         FUNCTIONS!  Ricky's chord switches the amp on (it keeps running): amp -> 1 -> 2 -> 3 -> receiver, around the
+//   88.48-89.88   Charlie's hat taps each crystal 1 -> 2 -> 3 and turns it to face the next, leaving a dotted trail; Max plugs in
+//   89.95         FUNCTIONS!  Max's chord switches the amp on (it keeps running): amp -> 1 -> 2 -> 3 -> receiver, around the
 //                 wall; the receiver lights (sound-ring pulse), the gate's three lamps light one by one = unlocked (latched).
 //                 Freeze on the stop (90.375-91.11) = the glamour frame
 //   91.11         re-hit: the slabs swing down along the trail into a bridge; Jade colours each as she crosses; the field
@@ -47,16 +47,16 @@ async function setupR4(ctx) {
   const A = buildRoomA(R); await dumpInit();
 
   // ---------------------------------------------------------------------------------------------- hero tracks (song time)
-  const { jade, charlie, ricky } = roomATracks(R, { jade: F.jade.unit, charlie: F.charlie.unit, ricky: F.ricky.unit }, SWING0);
-  const TR = { jade, charlie, ricky };
+  const { jade, charlie, max } = roomATracks(R, { jade: F.jade.unit, charlie: F.charlie.unit, max: F.max.unit }, SWING0);
+  const TR = { jade, charlie, max };
   // when each hero reaches the gate (the field dissolves as Jade gets there)
   const reach = (tr, p, r) => { for (let t = SWING0; t < 94; t += 1 / 120) { const s = tr.state(t); if (Math.hypot(s.x - p[0], s.z - p[1]) < r) return t; } return 94; };
   const tGate = reach(jade, [GATE[0], GATE[1] - 6], 34);
   const tPlank = BASE.map((b) => reach(jade, b, 10));
-  const tAll = reach(ricky, [GATE[0], GATE[1] + 8], 14) + 0.1;     // all three through the gate: then the amp's beam may fade
+  const tAll = reach(max, [GATE[0], GATE[1] + 8], 14) + 0.1;     // all three through the gate: then the amp's beam may fade
   const OFF = (tt) => smooth(tAll, tAll + 0.35, tt);
   console.log(`[engine] [talos_r4] room A: jade at the gate ${tGate.toFixed(3)}, on the bases ${tPlank.map((x) => x.toFixed(2)).join(' ')}; hops ${jade.segs.filter((s) => s.kind === 'jump').map((s) => s.t1.toFixed(2)).join(' ')}`);
-  for (const tr of [jade, charlie, ricky]) for (const w of tr.warnings || []) console.log('[engine] [talos_r4] motion warning: ' + w);
+  for (const tr of [jade, charlie, max]) for (const w of tr.warnings || []) console.log('[engine] [talos_r4] motion warning: ' + w);
 
   // upper-body actions (layers on top of the mocap) ------------------------------------------------------------
   const vic = (t0, t1, mask = 'arms') => ({ anim: 'victory', t0, t1, mask, p: (t) => t * 2 });
@@ -64,10 +64,10 @@ async function setupR4(ctx) {
     jade: [{ anim: 'draw_graphite', t0: SLASH[0] - 0.12, t1: SLASH[2] + 0.35, mask: 'upper', p: () => 0.4 }, vic(HEY[0] - 0.15, HEY[0] + 0.3), vic(HEY[1] - 0.15, HEY[1] + 0.3), vic(HEY[2] - 0.2, HEY[2] + 0.4)],
     charlie: [{ anim: 'throw', t0: THROW - 0.3, t1: THROW + 0.5, mask: 'upper', p: (t) => clamp01((t - THROW + 0.3) / 0.62) },
       { anim: 'throw', t0: CATCH - 0.12, t1: CATCH + 0.3, mask: 'arms', p: () => 0.25 }, vic(HEY[1] - 0.15, HEY[1] + 0.3), vic(HEY[2] - 0.2, HEY[2] + 0.4)],
-    ricky: [{ anim: 'chord', t0: 89.55, t1: SWING0 + 0.1, mask: 'armsHead', rate: 2 }, vic(HEY[2] - 0.2, HEY[2] + 0.4)],
+    max: [{ anim: 'chord', t0: 89.55, t1: SWING0 + 0.1, mask: 'armsHead', rate: 2 }, vic(HEY[2] - 0.2, HEY[2] + 0.4)],
   };
-  // Ricky plugs his jack into the amp (arm IK: reach, push in along the socket axis, let go)
-  const plugT0 = ricky.segs.find((s) => s.kind === 'clip').t0, ampFwd = V(1, 0, 0).applyQuaternion(A.amp.quaternion);
+  // Max plugs his jack into the amp (arm IK: reach, push in along the socket axis, let go)
+  const plugT0 = max.segs.find((s) => s.kind === 'clip').t0, ampFwd = V(1, 0, 0).applyQuaternion(A.amp.quaternion);
   A.amp.updateMatrixWorld(true); const plug = press(A.amp.localToWorld(A.amp.userData.jack.clone()), plugT0, { tHit: plugT0 + 0.32, depth: 2, dir: ampFwd.toArray(), pose: 'grip' });
   const hatOff = (t) => t >= THROW - 0.42 && t < CATCH + 0.12;    // cap in his hand or in the air
 
@@ -95,13 +95,13 @@ async function setupR4(ctx) {
       // ---------------------------------------------------------------------------------- heroes
       const hNH = hatOff(tc);
       const ch = hNH ? F.charlieNH : F.charlie;
-      F.jade.group.visible = ch.group.visible = F.ricky.group.visible = true;
+      F.jade.group.visible = ch.group.visible = F.max.group.visible = true;
       F.jade.apply(jade, tc, { layers: layers.jade, pencil: true });
       ch.apply(charlie, tc, { layers: layers.charlie });
-      F.ricky.apply(ricky, tc, { layers: layers.ricky, hands: { R: plug.spec } });
+      F.max.apply(max, tc, { layers: layers.max, hands: { R: plug.spec } });
       slashPose(F.jade, tc);
-      const st = { jade: jade.state(tc), charlie: charlie.state(tc), ricky: ricky.state(tc) };
-      carry.update(t, { ricky: { x: st.ricky.x, z: st.ricky.z }, jade: { x: st.jade.x, z: st.jade.z }, charlie: { x: st.charlie.x, z: st.charlie.z } });
+      const st = { jade: jade.state(tc), charlie: charlie.state(tc), max: max.state(tc) };
+      carry.update(t, { max: { x: st.max.x, z: st.max.z }, jade: { x: st.jade.x, z: st.jade.z }, charlie: { x: st.charlie.x, z: st.charlie.z } });
       if (t >= CUE.pairs[3] + 0.2) P.beam.visible = false;   // the turn's switch-4 click beam lasts 0.2 s (it stayed on in R4)
 
       // ---------------------------------------------------------------------------------- the room: wall, amp, receiver, gate
@@ -120,10 +120,10 @@ async function setupR4(ctx) {
       // the amp: a fixed emitter, its aim ray shows where it points (at slab 1's spot)
       const lens = A.amp.localToWorld(A.amp.userData.lens.clone());
       A.amp.userData.lensMat.color.set('#ff5fd2').multiplyScalar(tc >= FUN ? 3 : 0.25);
-      // cable: Ricky's guitar -> the amp's jack once he plugs in (88.6 -> 89)
+      // cable: Max's guitar -> the amp's jack once he plugs in (88.6 -> 89)
       const jack = A.amp.localToWorld(A.amp.userData.jack.clone());
-      const gtr = F.ricky.F.items.guitar; const plugT = ricky.segs.find((s) => s.kind === 'clip').t0 + 0.35;
-      const gj = gtr ? gtr.localToWorld(gtr.userData.strum.clone()) : F.ricky.hand('R');
+      const gtr = F.max.F.items.guitar; const plugT = max.segs.find((s) => s.kind === 'clip').t0 + 0.35;
+      const gj = gtr ? gtr.localToWorld(gtr.userData.strum.clone()) : F.max.hand('R');
       if (tc >= plugT && tc < SWING0 + 0.32) R.setCable(gj, jack, 10);
 
       // ---------------------------------------------------------------------------------- slabs: rise, aim, swing, colour
@@ -190,7 +190,7 @@ async function setupR4(ctx) {
         const low = smooth(SWING0, SWING0 + 0.5, tc);   // once the slabs lie down the beam runs low along the bridge: thinner
         // a hero crossing the beam stops it (splash on them; the relays past them go dark for those frames: the gate stays latched)
         const drawn = [pts[0]]; { let r = d; for (let i = 1; i < pts.length && r > 0; i++) { const l = L[i] - L[i - 1]; drawn.push(r >= l ? pts[i] : pts[i - 1].clone().lerp(pts[i], r / l)); r -= l; } }
-        const blk = heroBlock(drawn, [st.jade, st.charlie, st.ricky]);
+        const blk = heroBlock(drawn, [st.jade, st.charlie, st.max]);
         R.beams[0].visible = off < 0.999; R.beams[0].set(blk.pts, 1, { width: (1 - 0.35 * low) * (1 - off) * (1 + 0.35 * T.pulse(tc, [FUN], 0.2) + 0.12 * Math.sin(tc * 40)) });
         if (blk.hit && off < 0.999) R.glowAt(6, blk.hit, 16, 0.9 * (1 - off));
         pts.slice(1).forEach((p, i) => { if (tt >= H[i + 1] && i < blk.seg) R.glowAt(i, p, (26 - 12 * low) + 14 * T.pulse(tc, [FUN + H[i + 1]], 0.15), 0.9 * (1 - off)); });
@@ -218,7 +218,7 @@ async function setupR4(ctx) {
       if (t < SHOT[3]) for (const m of W.avenue) if (m.position.x > 500 && m.position.x < 820) m.visible = false;   // A1-A3 look over the avenue: its cypresses here would wall off the lens
       const camera = aim(persp('dropR4', aspect), cam.pos, cam.tgt, cam.fov);
       talosDump(t, { room: 'A', solids: { wall: A.wall, amp: A.amp, plinth: A.plinth, gate: A.gate, recv: A.recv, ...Object.fromEntries(A.slabs.map((s, k) => ['slab' + k, s.group])) },
-        heroes: { jade: F.jade, charlie: ch, ricky: F.ricky }, states: st, supports: { ...Object.fromEntries(A.slabs.map((s, k) => ['slab' + k, s.group])), ...Object.fromEntries(A.pads.map((m, k) => ['pad' + k, m])) }, beams: { relay: R.beams[0], pulse: R.beams[1], beam2: R.beams[2], switch: P.beam }, camera });
+        heroes: { jade: F.jade, charlie: ch, max: F.max }, states: st, supports: { ...Object.fromEntries(A.slabs.map((s, k) => ['slab' + k, s.group])), ...Object.fromEntries(A.pads.map((m, k) => ['pad' + k, m])) }, beams: { relay: R.beams[0], pulse: R.beams[1], beam2: R.beams[2], switch: P.beam }, camera });
       return { camera, target: cam.tgt, focus: cam.focus || cam.tgt, look: LOOK({ rays: 0.3, dofAmount: 0.18 }), shadowExtent: 650 };
     },
   });
@@ -264,7 +264,7 @@ async function setupR4(ctx) {
         return { pos, tgt, fov: 60 };
       }, t, SHOT[1], { w: 6, zeta: 0.72 });
     }
-    if (t < SHOT[3]) {   // A3: FUNCTIONS! the glamour stop: Ricky playing nearest (left), the zig-zag across, the lit gate backlit (right)
+    if (t < SHOT[3]) {   // A3: FUNCTIONS! the glamour stop: Max playing nearest (left), the zig-zag across, the lit gate backlit (right)
       const c = holdClock(t, STOPS); const k = smooth(89.694, 91.4, c);
       return { pos: V(470 - 4 * k, 101 + 2 * k, 23 + 2 * k), tgt: V(670, 19, 66), fov: 54, focus: V(600, 30, -15) };
     }

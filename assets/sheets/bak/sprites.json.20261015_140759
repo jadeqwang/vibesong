@@ -254,8 +254,8 @@
    "source": "assets/sheets/raw/charlie_pixel_t2.png",
    "note": "pulls another cap out of the cap"
   },
-  "ricky_idle": {
-   "file": "ricky_idle.png",
+  "max_idle": {
+   "file": "max_idle.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -266,10 +266,10 @@
    "fps": 3,
    "loop": true,
    "colors": 16,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png"
+   "source": "assets/sheets/raw/max_pixel_t2.png"
   },
-  "ricky_jump": {
-   "file": "ricky_jump.png",
+  "max_jump": {
+   "file": "max_jump.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -280,11 +280,11 @@
    "fps": 8,
    "loop": false,
    "colors": 18,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png",
+   "source": "assets/sheets/raw/max_pixel_t2.png",
    "note": "0 = rising, 1 = falling"
   },
-  "ricky_run": {
-   "file": "ricky_run.png",
+  "max_run": {
+   "file": "max_run.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 6,
@@ -295,11 +295,11 @@
    "fps": 12,
    "loop": true,
    "colors": 18,
-   "source": "assets/sheets/raw/ricky_run_t1.png",
+   "source": "assets/sheets/raw/max_run_t1.png",
    "note": "contact, down, passing x2 (dedicated run sheet)"
   },
-  "ricky_power_chord": {
-   "file": "ricky_power_chord.png",
+  "max_power_chord": {
+   "file": "max_power_chord.png",
    "frame_w": 64,
    "frame_h": 44,
    "frames": 2,
@@ -310,11 +310,11 @@
    "fps": 8,
    "loop": false,
    "colors": 19,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png",
+   "source": "assets/sheets/raw/max_pixel_t2.png",
    "note": "1 = blast with muzzle flash baked in"
   },
-  "ricky_sustain": {
-   "file": "ricky_sustain.png",
+  "max_sustain": {
+   "file": "max_sustain.png",
    "frame_w": 44,
    "frame_h": 44,
    "frames": 2,
@@ -325,11 +325,11 @@
    "fps": 4,
    "loop": true,
    "colors": 19,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png",
+   "source": "assets/sheets/raw/max_pixel_t2.png",
    "note": "sound-wave arcs baked in"
   },
-  "ricky_victory": {
-   "file": "ricky_victory.png",
+  "max_victory": {
+   "file": "max_victory.png",
    "frame_w": 36,
    "frame_h": 48,
    "frames": 1,
@@ -340,7 +340,7 @@
    "fps": 8,
    "loop": false,
    "colors": 16,
-   "source": "assets/sheets/raw/ricky_pixel_t2.png"
+   "source": "assets/sheets/raw/max_pixel_t2.png"
   },
   "eraser_chase": {
    "file": "eraser_chase.png",
@@ -665,8 +665,8 @@
    "source": "assets/sheets/raw/portraits_t1.png",
    "note": "0 = neutral, 1 = singing/excited"
   },
-  "portrait_ricky": {
-   "file": "portrait_ricky.png",
+  "portrait_max": {
+   "file": "portrait_max.png",
    "frame_w": 32,
    "frame_h": 32,
    "frames": 2,
@@ -843,8 +843,8 @@
    "source": "assets/sheets/raw/hang_t1.png",
    "note": "hanging from a bar/ledge (bar baked in at the top, hands at y~2): 0 legs forward, 1 legs back; anchor = hands"
   },
-  "ricky_hang": {
-   "file": "ricky_hang.png",
+  "max_hang": {
+   "file": "max_hang.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -903,8 +903,8 @@
    "source": "assets/sheets/raw/backs_t1.png",
    "note": "back view, running away"
   },
-  "ricky_back": {
-   "file": "ricky_back.png",
+  "max_back": {
+   "file": "max_back.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 2,
@@ -918,8 +918,8 @@
    "source": "assets/sheets/raw/backs_t1.png",
    "note": "back view (A-1), idle; voxel rear half"
   },
-  "ricky_back_run": {
-   "file": "ricky_back_run.png",
+  "max_back_run": {
+   "file": "max_back_run.png",
    "frame_w": 36,
    "frame_h": 44,
    "frames": 4,

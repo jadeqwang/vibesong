@@ -31,7 +31,7 @@ export async function setup(ctx) {
   const save = st.add(new TextSprite({ text: 'SAVE COMPLETE', font: 'px', color: PAL.gold, outline: PAL.ink, outline8: true, shadow: { dx: 1, dy: -1, color: '#3a2a08' } }, { anchor: 'c' }), Z.TEXT);
   const sub = st.add(new TextSprite({ text: '2011 -> 2026', font: 'px', color: PAL.g1 }, { anchor: 'c' }), Z.TEXT);
   const bar = []; for (let i = 0; i < 8; i++) { const q = st.add(new Quad(null, 9, 6, { color: PAL.g4 }), Z.TEXT); q.place(150 + i * 10, 76); bar.push(q); }
-  const heroes = { jade: st.add(new Actor(ctx.lib, 'jade', { name: 'jade' }), Z.ACTOR), charlie: st.add(new Actor(ctx.lib, 'charlie', { name: 'charlie' }), Z.ACTOR), ricky: st.add(new Actor(ctx.lib, 'ricky', { name: 'ricky' }), Z.ACTOR) };
+  const heroes = { jade: st.add(new Actor(ctx.lib, 'jade', { name: 'jade' }), Z.ACTOR), charlie: st.add(new Actor(ctx.lib, 'charlie', { name: 'charlie' }), Z.ACTOR), max: st.add(new Actor(ctx.lib, 'max', { name: 'max' }), Z.ACTOR) };
   const cart = st.add(new Quad(texOf(cartridgeCanvas()), 34, 38, { anchor: [17, 0] }), Z.ACTOR_BACK);
   const batch = st.add(new Batch(act1Atlas(ctx.lib)), Z.FX);
   const clackTxt = st.add(new TextSprite({ text: 'CLACK!', font: 'px', color: PAL.white, outline: PAL.ink, outline8: true }, { anchor: 'c' }), Z.HERO);
@@ -51,7 +51,7 @@ export async function setup(ctx) {
       bar.forEach((q, i) => { q.material.setColor(i < filled ? PAL.rainbow[(i * 3) % 12] : PAL.g4); q.place(150 + i * 10, 76); });
       // heroes on the ledge (Jade: hair up, pencils in the bun; Charlie flips the hat on the tag hit)
       const bob = (ph) => Math.round(Math.max(0, Math.sin((T.beatAt(tau) + ph) * Math.PI)) * 1);
-      heroes.ricky.set({ x: 222, y: ledge.strokeTopAt(0, 222), anim: 'idle', t: tau, facing: -1 });
+      heroes.max.set({ x: 222, y: ledge.strokeTopAt(0, 222), anim: 'idle', t: tau, facing: -1 });
       heroes.jade.set({ x: 160, y: ledge.strokeTopAt(0, 160) + bob(0.5), anim: 'idle', t: tau + 0.2, pencil: false, facing: 1 });
       const kneel = t >= T.snap(beats[beats.length - 3] ?? 196.76);
       const pf = t >= T.snap(HIT) ? 2 : t >= T.snap(beats[beats.length - 2] ?? 197.19) ? 1 : 0;

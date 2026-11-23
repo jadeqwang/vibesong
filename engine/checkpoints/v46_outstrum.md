@@ -1,6 +1,6 @@
 # v46_outstrum: 3:14 outro push (194.06-195.40), Charlie strums on the 2011 page (spread left page)
 
-Brief: docs/v46_brief.md (+ docs/v45_brief.md hygiene). Predecessors: v45_scout.md #4, v45_open.md, v45_ricky.md.
+Brief: docs/v46_brief.md (+ docs/v45_brief.md hygiene). Predecessors: v45_scout.md #4, v45_open.md, v45_max.md.
 Owns: engine/src/scenes/act5/spread.js (outro push / left-page layer only; NOT LIVES/LIVE), new media/act5/tex/*, assets/v4_stills/tools/v46_outstrum/ (+ work/v46_outstrum/).
 Backups: engine/out/bak_v46/v46_outstrum/{spread.js.start, cold_open.js.start}. Review: engine/out/review/v46/v46_outstrum/. Spend: $0.13 (cap $5).
 
@@ -43,7 +43,7 @@ Sync (sync_check.py, camera push undone analytically, motion-energy peaks in the
   (194.033 .. 195.594); strum 4/4 downstrokes +8..+18 ms (its lift-backs peak ~140 ms before each down, off-beat by design).
   The wipe reaches Charlie at ~195.75, so 195.829+ crossings are covered (harmless).
 Canon: Charlie keeps his flat cap in every audited frame (193.7-195.75, all 3 variants; graphite page by design, the cap is the page's
-  own light cap, never a grey patch); the head patch ellipse contains the whole cap. No Jade/Ricky on this page.
+  own light cap, never a grey patch); the head patch ellipse contains the whole cap. No Jade/Max on this page.
 Montage: no callback into act5 (CUTS stop at 166.4; 0.62 = cold_open, unchanged): spot 168.1 identical to full_v4.5. The 171.6 Act IV frame
   differs slightly from full_v4.5 (softer, no black blob) = other units' post-v4.5 changes, not this unit.
 Spend: $0.1344 (1 NBP edit, in media/genlog.jsonl).

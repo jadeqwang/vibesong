@@ -4,9 +4,9 @@
 // facing snapped per segment, pose('run') cycling on time, sin-arc jump with the 2-frame 'jump' pose).
 import { MotionTrack } from '../../core/motion/index.js';
 
-export const HEROES = ['jade', 'charlie', 'ricky'];
-const LANE = { jade: 0, charlie: -46, ricky: 46 };
-const DELAY = { jade: 0, charlie: 0.3, ricky: 0.55 };
+export const HEROES = ['jade', 'charlie', 'max'];
+const LANE = { jade: 0, charlie: -46, max: 46 };
+const DELAY = { jade: 0, charlie: 0.3, max: 0.55 };
 /** the step everyone jumps onto (world units): x0..x1, z0..z1, height */
 export const STEP = { x0: 150, x1: 240, z0: -75, z1: 75, h: 16 };
 export const ground = (x, z) => (x >= STEP.x0 && x <= STEP.x1 && z >= STEP.z0 && z <= STEP.z1 ? STEP.h : 0);
@@ -33,9 +33,9 @@ export function buildTracks(clips, unit, t0) {
   }
   return tracks;
 }
-/** Ricky strums (keyed voxfig 'chord' pose) on his arms + head while his legs walk: an upper-body layer */
+/** Max strums (keyed voxfig 'chord' pose) on his arms + head while his legs walk: an upper-body layer */
 export function layersFor(h, tr) {
-  if (h !== 'ricky') return [];
+  if (h !== 'max') return [];
   const mv = tr.segs[1]; return [{ anim: 'chord', t0: mv.t0 + 0.2, t1: mv.t0 + 1.6, mask: 'armsHead', rate: 2 }];
 }
 

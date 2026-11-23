@@ -46,7 +46,7 @@ src = R + "/assets/sheets/raw/portraits_t1.png"; b = comps(src)
 def sq(bx, h=None):
     x0, y0, x1, y1 = bx; w = x1 - x0; h = h or w; cx = (x0 + x1) // 2
     return [cx - h // 2, y0, cx + h // 2, y0 + h]
-for k, who in enumerate(["jade", "charlie", "ricky"]):
+for k, who in enumerate(["jade", "charlie", "max"]):
     n, s = b[1 + 2 * k], b[2 + 2 * k]
     extra = dict(force=[[248, 96, 116], [248, 184, 40], [40, 104, 216]], protect=[[248, 96, 116], [248, 184, 40], [40, 104, 216]], boost=3.0) if who == "jade" else {}
     cfg["sheets"].append(dict(name="portraits_" + who, src=src, target_h=32, ref_box=[0, 0, 1, 300], palette_n=20, cover=0.5, dark_boost=1.0, fit_phase=True, inner=0.6,

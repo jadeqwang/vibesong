@@ -243,7 +243,7 @@ async function build(ctx) {
 
   // heroes (full colour voxels, never plaster) + bugs
   const heroes = {};
-  for (const n of ['jade', 'charlie', 'ricky']) {
+  for (const n of ['jade', 'charlie', 'max']) {
     const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75 }); mat.userData.noPaint = true;
     const a = new Actor(lib, n, { name: n }); const g = a.voxel({ scale: 1, material: mat, back: true, depth: { baseDepth: 3, depthPerPixel: 2.2, maxDepth: 18 } }); g.actor = a; g.name = n;
     patchPaint(mat, { noPaint: true, hero: true }); scene.add(g); heroes[n] = g;
@@ -283,7 +283,7 @@ async function build(ctx) {
   const avenueLP = avenue.map((m) => m.material.userData.lp);
 
   post.setScene(scene, new THREE.PerspectiveCamera());
-  const spriteStrips = Object.keys(lib.meta).filter((k) => /^(jade|charlie|ricky|bug)_/.test(k));
+  const spriteStrips = Object.keys(lib.meta).filter((k) => /^(jade|charlie|max|bug)_/.test(k));
   post.setPalette([...PALETTE_2D, ...lib.colors(spriteStrips)]);
 
   // everything a scene may toggle; reset() puts it back each frame (pure function of t per scene)

@@ -114,7 +114,7 @@ With --r5 (read R5() from act3/common.js), in the 'final' phase:
    are far; they fill the frame from 133.1 (the climb) and 135.6 (the hold).
 5. 157: camera ~35 deg down (1088 -> 1128, GY+205, target (1380, GY+6), fov 55), no sky by design, r5Shot({ beam: 0, dof: 0.3,
    pairAmt: 0.25 }); lanes spread (near row x 1250, mid 1340-1372, far 1452); chunks are graphite wireframe drafts (translucent +
-   pencil edges) turning solid colour; Charlie's hat flies from his hand to the chunk spot (0.32 s) and the chunk sprouts; Ricky's
+   pencil edges) turning solid colour; Charlie's hat flies from his hand to the chunk spot (0.32 s) and the chunk sprouts; Max's
    rings run up each chunk as Jade colours it; the wheel hauls a block up and down its lane; the Eraser rubs strays.
 Verification stills were rendered (out/dev/act4_r5/t3, deleted); M2 renders from this state.
 
@@ -138,7 +138,7 @@ Verification stills were rendered (out/dev/act4_r5/t3, deleted); M2 renders from
   minus --r5, 1080p): 139.4 / 157.0 / 131.0 `cmp` IDENTICAL.
 - Lip sync, paper clip 125.8-129.3 (m2_lipsync_paper.jpg, every 2nd frame): the cutscene card (paper.js, Jade's pick, lag 0.00, NOT
   mine) opens the mouth from ~126.4 and sings through 都是我的回答; the first 一 (125.86) is nearly closed, i.e. the clip reads ~0.4 s
-  late on the first word; Charlie | Ricky split from 128.18 as before. If Jade wants it tighter: paper.js CLIPS lag.
+  late on the first word; Charlie | Max split from 128.18 as before. If Jade wants it tighter: paper.js CLIPS lag.
 - Lip sync, 3D page 129.9-133.0 (m2_lipsync_3d.jpg): 129.9-130.58 is the over-shoulder (her back); 130.63-131.8 her face reads 3/4
   front and the mouth cells change with the words (是一幅画 也是一段代码), but a 540p crop at 2x is too small to verify each viseme
   frame by frame; recommend a 1080p stills pass over 130.6-131.8 (every 2nd frame) at the M3 gate.

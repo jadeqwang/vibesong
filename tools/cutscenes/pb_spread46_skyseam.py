@@ -1,10 +1,10 @@
 """v4.6 v46_outro: soften the v45r2 hybrid's SKY seam (the vertical line x=800 above Jade's shoulder, pb_spread45_hybrid.py), which cut the
 re-run's hill tip with a vertical edge (visible at 1080 once upscaled, ~186.8-188.5). Same alignment / colour / sleeve seam as v4.5
 (lines below copied verbatim from pb_spread45_hybrid.py); only rows ~215-310 (the hill tip beside Jade's shoulder) change: there the
-blend into the Ricky clip becomes a ONE-SIDED ramp starting AT the seam (nothing left of the seam changes, so no ghost of the re-run's
+blend into the Max clip becomes a ONE-SIDED ramp starting AT the seam (nothing left of the seam changes, so no ghost of the re-run's
 Jade) over F2 px to the right, so the re-run's hill tip fades in out of take B's sea instead of starting on a vertical cut. Output = the per-frame DELTA (new - old composite) in a band only,
 so it can be added onto the upscaled frames without touching anything else.
-    $OSPY tools/cutscenes/pb_spread46_skyseam.py TAKE_B.mp4 RICKY_SRC.mp4 OUT_DELTA.npz [--ramp=24] [--debug=DIR]
+    $OSPY tools/cutscenes/pb_spread46_skyseam.py TAKE_B.mp4 MAX_SRC.mp4 OUT_DELTA.npz [--ramp=24] [--debug=DIR]
 (the 3rd positional arg of the v4.5 script is unused for video here)"""
 import sys, os, subprocess, numpy as np, cv2
 FF = "/home/jade/Documents/vibesong/.venv/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
@@ -33,7 +33,7 @@ for k in range(N):
     Ms.append(M)
 Ms = np.array(Ms)
 Ms = np.stack([cv2.GaussianBlur(Ms[:, i, j].reshape(-1, 1).astype(np.float64), (1, 0), 3).ravel() for i in range(2) for j in range(3)], 1).reshape(N, 2, 3).astype(np.float32)
-# 2. colour (background right of Jade, minus Ricky's box)
+# 2. colour (background right of Jade, minus Max's box)
 cm = np.zeros((H, W), bool); cm[30:300, 960:1160] = True; cm[0:90, 760:1150] = True
 CG = []
 for k in range(N):
@@ -92,7 +92,7 @@ seamsA = track(lambda k: gray(A[k]))
 seamsR = track(lambda k: gray(np.clip(aligned(k), 0, 255).astype(np.uint8)))
 seams = np.maximum(seamsA, seamsR)        # the cut sits right of BOTH Jades' sleeves; take B's sleeve is stretched to it (no ghost)
 feath = np.full(H, 2.0, np.float32); feath[:Y_TOP - 30] = 22.0; feath[Y_TOP - 30:Y_TOP] = np.linspace(22, 2, 30)
-print("seam x at y=400: take B", seamsA[:, 400].min().round(1), seamsA[:, 400].max().round(1), "| Ricky clip", seamsR[:, 400].min().round(1), seamsR[:, 400].max().round(1),
+print("seam x at y=400: take B", seamsA[:, 400].min().round(1), seamsA[:, 400].max().round(1), "| Max clip", seamsR[:, 400].min().round(1), seamsR[:, 400].max().round(1),
       "| max stretch px", (seamsR - seamsA).max().round(1))
 BAND = 24.0
 xs = np.arange(W, dtype=np.float32)[None, :]

@@ -1,11 +1,11 @@
 """v4.6 v46_outro: A/B crop sheet, lanczos 1080 vs upscaled 1080 of the outro spread layer (same 30 fps FrameSeq index k).
     $OSPY tools/cutscenes/pb_spread46_ab.py SEQ_A,SEQ_B[,SEQ_C] OUT.jpg K[,K...] [REGION ...] [--zoom=2]
-SEQ_* = media/act5/frames/<name>/1080 (2 or more, side by side, labelled in order). REGION = name:x0,y0,x1,y1 in 1080 px (defaults: jade, charlie, ricky, seam).
+SEQ_* = media/act5/frames/<name>/1080 (2 or more, side by side, labelled in order). REGION = name:x0,y0,x1,y1 in 1080 px (defaults: jade, charlie, max, seam).
 Each row = one (frame, region): A | B | ..., nearest-neighbour zoom so pencil grain and sharpening halos are visible."""
 import sys, os, numpy as np, cv2
 a = [x for x in sys.argv[1:] if not x.startswith('--')]; o = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--'))
 S, out, ks = a[0].split(','), a[1], [int(v) for v in a[2].split(',')]
-R = {"jade": (870, 100, 1190, 430), "charlie": (520, 190, 760, 410), "ricky": (1290, 200, 1540, 430), "seam": (1060, 380, 1260, 700)}
+R = {"jade": (870, 100, 1190, 430), "charlie": (520, 190, 760, 410), "max": (1290, 200, 1540, 430), "seam": (1060, 380, 1260, 700)}
 if len(a) > 3: R = {r.split(':')[0]: tuple(int(v) for v in r.split(':')[1].split(',')) for r in a[3:]}
 z = float(o.get('zoom', 2)); rows = []
 for k in ks:

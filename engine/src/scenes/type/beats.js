@@ -35,7 +35,7 @@ export const BIG = {
   },
   wutai: {
     // proposal A (coordinator 2026-10-18): 舞台 together on ONE shot across the sung span 109.09-110.41, never split by a cut.
-    // Over the front-on band shot (still 08): 舞 in the rose light above Charlie, 台 in the teal light above Ricky, the sky
+    // Over the front-on band shot (still 08): 舞 in the rose light above Charlie, 台 in the teal light above Max, the sky
     // under the arch stays clear for Jade's raised fist; the gloss top centre. The entry follows whatever shot stage_3d puts
     // there (show/main.js splits a type entry at every scene that starts inside it).
     chars: [{ ch: '舞', box: [0.035, 0.02], S: 0.34 }, { ch: '台', box: [0.775, 0.03], S: 0.34 }],
@@ -43,9 +43,9 @@ export const BIG = {
     halo: 0.5, out: [110.36, 110.41],
   },
   da: {
-    // drawn on the jade card (125.769-128.18), then held over the cut onto the Charlie | Ricky split frame through its
+    // drawn on the jade card (125.769-128.18), then held over the cut onto the Charlie | Max split frame through its
     // syllable (128.62) to 128.9 (coordinator 2026-10-18; card timing unchanged)
-    // on the split frame the right margin is Ricky's face, so after the cut 答 sits on the seam between the two portraits
+    // on the split frame the right margin is Max's face, so after the cut 答 sits on the seam between the two portraits
     // (the clear sky above their shoulders), with a light paper halo over the hatching
     chars: [{ ch: '答', box: [0.685, 0.10], S: 0.5 }],
     line: 35, glossText: 'every stroke is my answer', glossAt: [0.80, 0.71], glossSize: 0.042,
@@ -77,7 +77,7 @@ export async function prepareBig(key) {
     B.chars[1].sched = schedule(B.chars[1].hv, { a: 109.92, b: 110.24 });
     B.glossIn = 109.62;
   } else if (key === 'da') {
-    B.after.t = T.nearestBeat(T.word(35, 6).start - 0.2);   // = act4.paper_listen's t0 (the cut to the Charlie | Ricky frame)
+    B.after.t = T.nearestBeat(T.word(35, 6).start - 0.2);   // = act4.paper_listen's t0 (the cut to the Charlie | Max frame)
     // stroke by stroke over "一笔一画 都是我的" (125.86 -> the card's last frames); 答 completes as 回 is reached
     B.chars[0].sched = schedule(B.chars[0].hv, { a: W35[0].start, b: 128.06 });
     B.glossIn = W35[0].start + 0.15;

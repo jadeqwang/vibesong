@@ -701,7 +701,7 @@
    }
   },
   {
-   "name": "portraits_ricky",
+   "name": "portraits_max",
    "src": "/home/jade/Documents/vibesong/assets/sheets/raw/portraits_t1.png",
    "target_h": 32,
    "ref_box": [
@@ -716,8 +716,8 @@
    "fit_phase": true,
    "inner": 0.6,
    "anims": {
-    "ricky": {
-     "name": "portrait_ricky",
+    "max": {
+     "name": "portrait_max",
      "frames": [
       [
        [

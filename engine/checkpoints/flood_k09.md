@@ -17,7 +17,7 @@ see it"). Target: keyframes/concepts/k09_bug_dance_paint_flood.png. Gate M1 = 10
   frame/surface/crest/trough helpers, colour(x, z, t) for W.colorMap, rainbowTip() (k09 rainbow core on the giant pencil).
 - src/scenes/act3/battle.js (flood parts only, all behind `k9`): K9_* staging constants, setupK9 (wave, Jade MotionFigure +
   MotionTrack, grips), k9Pencil (plant timeline), k9Paint (flood sphere + W.colorMap), k9Frame, k9Riders, K9_SHOTS
-  (hero 118.927-120.135, race 120.135-121.405), heroesAt tweaks (Ricky+Charlie strum in the hero shot, old Jade hidden
+  (hero 118.927-120.135, race 120.135-121.405), heroesAt tweaks (Max+Charlie strum in the hero shot, old Jade hidden
   117.65-120.135, hand-over walk moved to 120.3-121.1), old flood burst + rider trails off under k9.
 - Not touched: battle_fx.js, world/paint.js, world/k08b.js, look.js (verified cmp vs backups), battle_ui.js (cue times as before),
   talos_r4 files, src/core/*. W.colorMap used through world_look's public API only.
@@ -137,7 +137,7 @@ tail at the far shoulder; the curl reads best at 119.4-119.5.
 ## M5 (impact + orientation) · DONE 2026-10-16 ~15:10
 - Camera rebuilt in world coords from the front (+z): looks INTO the wave's concave face (the spine ends its sweep at 172 deg, so
   its face / lip point at the camera); tight on Jade's back-view wind-up at 118.525 -> the k09 framing by ~119.45.
-  At 119.7 (1080p): Jade ~19-20% of frame height, Ricky/Charlie ~20-25% on the right, the face ~50% of the width, the crest
+  At 119.7 (1080p): Jade ~19-20% of frame height, Max/Charlie ~20-25% on the right, the face ~50% of the width, the crest
   touching the top edge, the button / bridge / lamp in front above the lyric strip, garden in the left foreground.
 - Wave bigger in the world: spine to ~300 u (was ~230), crest height 182 (x1.12) (was 140).
 - Bands now run along the curl (by profile position: red at the trough leaving the pencil tip -> violet / pink over the lip), so
@@ -173,7 +173,7 @@ the white foam edge is thin and reads only in places; the wide's band is pale (f
   (2) a thin pale stick across her loose hair from behind (jade_down variant, 118.767 crop).
 
 ## Open problems (honest, M1)
-1. The hero frame is k09-like in shape and staging (rainbow curl left, Jade lunging into the pencil centre-right, Ricky + Charlie
+1. The hero frame is k09-like in shape and staging (rainbow curl left, Jade lunging into the pencil centre-right, Max + Charlie
    strumming right, wheel on the trough, glider on the crest, ladybug/caterpillar in front) but not k09's finish: our strokes are
    saturated and fibrous ("hair") where k09's hatching is fine, pastel and dense; the white crest chips are big flecks; the far
    (violet/pink) end still dominates as the wave grows. The colour behind the wave is mostly off-screen in the hero frame, so

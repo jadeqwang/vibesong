@@ -79,7 +79,7 @@ def place(sp, view):
 
 SHEETS = [  # (sheet, rows, [(name per row)], palette hero, exclude pencils per row)
     ("a4_charlie_t1.png", 1, ["charlie"], "charlie", [False]),
-    ("a4_ricky_t2.png", 1, ["ricky"], "ricky", [False]),
+    ("a4_max_t2.png", 1, ["max"], "max", [False]),
     ("a4_jade_t1.png", 2, ["jade_up", "jade_down"], "jade", [True, False]),
 ]
 if __name__ == "__main__" and sys.argv[1] == "build":
@@ -191,7 +191,7 @@ if __name__ == "__main__" and sys.argv[1] == "install":
                        "and centre x=36 (front/back: centre of hips/legs; side: centre of the hip column). Jade jade_up: pencil caps poke above the 80 px.",
         "views": {}, "items": {}}
     raw = json.load(open(stage + "/turn_raw.json"))
-    for name in ("charlie", "ricky", "jade_up", "jade_down"):
+    for name in ("charlie", "max", "jade_up", "jade_down"):
         for v in which:
             n = f"turn_{name}_{v}"; f = np.array(Image.open(f"{stage}/{n}.png").convert("RGBA"))
             Image.fromarray(f).save(D + n + ".png")
@@ -207,7 +207,7 @@ def mirror_iou(f, b):
     return (f & bm).sum() / (f | bm).sum()
 if __name__ == "__main__" and sys.argv[1] == "align_back":
     stage = sys.argv[2]
-    for name in ("charlie", "ricky", "jade_up", "jade_down"):
+    for name in ("charlie", "max", "jade_up", "jade_down"):
         f = np.array(Image.open(f"{stage}/turn_{name}_front.png"))[..., 3] > 0
         B_ = np.array(Image.open(f"{stage}/turn_{name}_back.png").convert("RGBA"))
         best = max((mirror_iou(f, np.roll(B_[..., 3] > 0, s, 1)), s) for s in (-2, -1, 0, 1, 2))
@@ -216,7 +216,7 @@ if __name__ == "__main__" and sys.argv[1] == "align_back":
 
 # ------------------------------------------------------------------ items (front + side, same scale as the turnarounds)
 ITEM_SCALE = 7.1   # sheet px per texel: Charlie's acoustic in turn_charlie_back is ~51 px long, his cap ~32 px wide (front)
-ITEMS = [("item_strat", "ricky", 0), ("item_acoustic", "charlie", 2), ("item_flatcap", "charlie", 4)]
+ITEMS = [("item_strat", "max", 0), ("item_acoustic", "charlie", 2), ("item_flatcap", "charlie", 4)]
 def pencil(kind, L=28):
     """vertical pencil, cap at the top, tip at the bottom; 5 px wide incl. outline (3 px body). front == side (round body)."""
     W = 5; a = np.zeros((L + 2, W, 4), np.uint8)
@@ -266,7 +266,7 @@ if __name__ == "__main__" and sys.argv[1] == "review":
     D = SP + "turn/"; meta = json.load(open(D + "turnaround.json")); z = 6
     try: FONT = ImageFont.truetype(R + "/engine/assets/fonts/Inter.ttf", 18)
     except OSError: FONT = ImageFont.load_default()
-    heroes = ["charlie", "ricky", "jade_up", "jade_down"]
+    heroes = ["charlie", "max", "jade_up", "jade_down"]
     W = 3 * (FW * z + 16) + 32; Hh = len(heroes) * (FH * z + 40) + 420
     c = Image.new("RGB", (W, Hh), (30, 32, 40)); d = ImageDraw.Draw(c); y = 10
     for h in heroes:

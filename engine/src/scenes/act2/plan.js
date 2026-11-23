@@ -26,19 +26,19 @@ export const CUE = {
 };
 
 export const FLOOR = 60;
-/** layout (world game-px, y up). Reading / prompt order left->right: Charlie, Jade, Ricky (mock B5: Jade centred
+/** layout (world game-px, y up). Reading / prompt order left->right: Charlie, Jade, Max (mock B5: Jade centred
  *  under the prompt), so nobody crosses anybody between the page sky, the prompt and the three functions. */
 export const LAY = {
-  read: { charlie: [-800, 226], jade: [-700, 240], ricky: [-600, 214] },   // page-platform centre x, top y
-  party: { charlie: -800, jade: -700, ricky: -600 },                        // on the editor floor (prompt)
+  read: { charlie: [-800, 226], jade: [-700, 240], max: [-600, 214] },   // page-platform centre x, top y
+  party: { charlie: -800, jade: -700, max: -600 },                        // on the editor floor (prompt)
   core: [-864, -448],                    // fixtures ground columns (16 px tiles, 2 rows)
   spring: -704,                          // function 1 (Jade bounces)
   lift: { x0: -808, w: 32, top: [68, 116] },  // function 2 (Charlie rides it up to his throwing perch)
-  door: -560, lintel: [[-576, 90], [-560, 90]], // function 3 (Ricky walks through), door frame 20x30 centred at x
+  door: -560, lintel: [[-576, 90], [-560, 90]], // function 3 (Max walks through), door frame 20x30 centred at x
   switches: [[-660, 128], [-836, 128], [-760, 100]],   // ▶ switch centres for spring / lift / door
-  muzzle: [-630, 84],                    // Ricky's guitar (standing at party.ricky facing LEFT)
+  muzzle: [-630, 84],                    // Max's guitar (standing at party.max facing LEFT)
   bricks: [[-504, 116], [-488, 116], [-472, 88], [-456, 88]],  // floating function bricks (execute on rings)
-  rickyPlay: -520,                       // Ricky plays the rings from here (61.3-67.78)
+  maxPlay: -520,                       // Max plays the rings from here (61.3-67.78)
   charliePerch: [-792, 116],             // Charlie on top of the raised lift
   ringC: [-520, 84],
   jadeLand: [-440, 61.94], jadeSpeed: 44.5,   // Jade lands from the spring launch and runs right, painting
@@ -46,7 +46,7 @@ export const LAY = {
   // the build-run course (67.78-70): two of the hat-seeded chunks are shaped: a PIT with a spring in it, then a TOWER
   pit: { x0: -96, rows: [12, -4], spring: -72 },      // floor top 28; the spring (alive) launches them onto the tower
   tower: { x0: -48, rows: [92, 76, 60, 44, 28, 12, -4] },  // top 108
-  plates: { charlie: 96, jade: 138, ricky: 54 },      // = LAUNCH.party (spread 42 px)
+  plates: { charlie: 96, jade: 138, max: 54 },      // = LAUNCH.party (spread 42 px)
 };
 
 const S = (x) => T.snap(x);
@@ -140,7 +140,7 @@ export function plan() {
     c.size = c.n * 2 + (c.kind === 'spring' ? 1 : 0);
     chunks.push(c);
   });
-  for (const c of chunks) if (c.throw === undefined) { const f = flight(c.tx, c.ty); c.throw = S(c.land - f.dur); c.apex = 4 + Math.hypot(c.tx - hand[0], c.ty - hand[1]) * 0.03; }   // ground seeds: flat frisbee throws (they cross the Ricky / Jade shots)
+  for (const c of chunks) if (c.throw === undefined) { const f = flight(c.tx, c.ty); c.throw = S(c.land - f.dur); c.apex = 4 + Math.hypot(c.tx - hand[0], c.ty - hand[1]) * 0.03; }   // ground seeds: flat frisbee throws (they cross the Max / Jade shots)
   chunks.sort((a, b) => a.throw - b.throw);
   chunks.forEach((c, i) => { c.i = i; });
   // colour: Jade paints ground chunks as she runs over them; at 66.11 her rainbow flood reaches every other chunk
@@ -152,7 +152,7 @@ export function plan() {
   }
   for (const c of chunks) { loc.push([c.land, c.size]); bar.push([c.land, 39 / chunks.length]); }
 
-  // ------------------------------------------------------------------ rings (Ricky's runtime) and the gate
+  // ------------------------------------------------------------------ rings (Max's runtime) and the gate
   const RINGS = [...T.beatsIn(T.beat(145) - 0.01, T.beat(152) - 0.01, 1), ...T.beatsIn(T.beat(152) - 0.01, CUE.build - 0.05, 2)].map(S);
   const strokes = (erupt, n, step) => [...Array(n).keys()].map((i) => S(erupt - 0.06 + i * step));
   const GATE = { chu: strokes(CUE.chu, 5, 0.072), fa: strokes(CUE.fa, 5, 0.084), dur: 0.07, half: fpsHalf };

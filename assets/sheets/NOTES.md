@@ -6,7 +6,7 @@
 - All PAPER cutscene first frames (media/cutscenes/) start from these v9 panels.
 
 ## A-4 orthographic turnarounds + item props (2026-10-15)
-Spend: $1.12 (5 gpt-image-2.5-sunburst calls `art11_turn_*`: charlie, ricky, ricky2 = no guitar, jade = up + down rows in one sheet, items). Raw: `raw/a4_*_t1/t2.png`; prompts `prompts/a4_*.txt`. Tool: `tools/sprites/a4_turn.py` with steps build, canon, align_back, install, items, review (STAGE = scratch dir). Output: `assets/sprites/turn/` + `turnaround.json`; review `review/a4_turnarounds_x6.png`.
+Spend: $1.12 (5 gpt-image-2.5-sunburst calls `art11_turn_*`: charlie, max, max2 = no guitar, jade = up + down rows in one sheet, items). Raw: `raw/a4_*_t1/t2.png`; prompts `prompts/a4_*.txt`. Tool: `tools/sprites/a4_turn.py` with steps build, canon, align_back, install, items, review (STAGE = scratch dir). Output: `assets/sprites/turn/` + `turnaround.json`; review `review/a4_turnarounds_x6.png`.
 Method: each view is pixelized with the hero's palette. Every view is scaled so the figure is 80 px tall (the jade_up row reuses the jade_down scale), set on baseline y=95, and centred on the hips at x=36. The back views are then shifted for the best front/back mirror match. Jade canon post-pass: the X crossing is hidden in the bun (back view), the tip cores are fixed by hand, and RARE / EARTH is set in 3x4 letters. The pencil props are code-drawn.
 Weak spots: listed in ART_REQUESTS A-4. Part boxes are approximate.
 
@@ -14,7 +14,7 @@ Weak spots: listed in ART_REQUESTS A-4. Part boxes are approximate.
 
 ## A-3 2x-density `_hi` strips for the voxel heroes (density team request, 2026-10-15)
 Spend: **$1.68** list (7 nano-banana-pro 4K edits, tags `art11_hi_*`). Inputs/outputs: `raw/a3_<batch>_in.png/.json`, `raw/a3_<batch>_out_t1.*`; prompts `prompts/a3_hi*.txt`.
-**Installed (36 strips, all P1 + P2 + P3):** jade idle/run/back/run_hairdown/back_hairdown/back_hairdown_run/draw_rainbow/draw_graphite/sing/jump/victory/drum; charlie idle/run/back/back_run/jump/hat_throw; ricky idle/run/back/back_run/jump/power_chord/sustain/victory; bug_{ladybug,beetle,moth,caterpillar,firefly}_{idle,dance} — each `<name>_hi`, frame size exactly 2x, same frame count/fps/loop, anchor = 2x + [0,1].
+**Installed (36 strips, all P1 + P2 + P3):** jade idle/run/back/run_hairdown/back_hairdown/back_hairdown_run/draw_rainbow/draw_graphite/sing/jump/victory/drum; charlie idle/run/back/back_run/jump/hat_throw; max idle/run/back/back_run/jump/power_chord/sustain/victory; bug_{ladybug,beetle,moth,caterpillar,firefly}_{idle,dance} — each `<name>_hi`, frame size exactly 2x, same frame count/fps/loop, anchor = 2x + [0,1].
 
 **Method** (`tools/sprites/a3_hi.py`, `a3_post.py`)
 1. `a3_hi.py compose`: the low-res frames NEAREST-upscaled 16x per texel on a 5504x3072 grey canvas (8 px per new texel).
@@ -22,7 +22,7 @@ Spend: **$1.68** list (7 nano-banana-pro 4K edits, tags `art11_hi_*`). Inputs/ou
 3. `a3_hi.py extract`: per frame, ±12 px registration (silhouette overlap 0.91-0.99), median of each texel's central half, palette = hero palette + its 10 most used in-between shades, despeckle, 1-px interior outline. **Alpha = Scale2x of the low-res alpha**, so silhouettes, poses, timing and anchors are exactly 2x the low-res strips (and back strips keep the low-res back silhouettes).
 4. `a3_post.py`: Jade pencil canon: wherever the audited low-res has a pencil colour the _hi pixel takes it (caps, bodies, rainbow/graphite tips exactly as audited); in hair-up strips any pencil colour the model added on the head is reverted. Installs via `a2_install` (sprites.json backup each time) and writes the review sheets.
 
-**Review:** `review/a3_jade_hi_x8.png`, `a3_charlie_hi_x8.png`, `a3_ricky_hi_x8.png`, `a3_bugs_hi_x8.png` (4x per hi texel = 8x per game pixel).
+**Review:** `review/a3_jade_hi_x8.png`, `a3_charlie_hi_x8.png`, `a3_max_hi_x8.png`, `a3_bugs_hi_x8.png` (4x per hi texel = 8x per game pixel).
 
 **Weak spots**
 - jade_back_hi has no RARE EARTH lettering (only the big dot); the jacket band under the dot is ~4 px tall at 2x, too small for 5-px letters without changing the silhouette.
@@ -38,7 +38,7 @@ Spend: **$1.68** list (7 nano-banana-pro 4K edits, tags `art11_hi_*`). Inputs/ou
 - Weak spots of this pass: the pencils are short (about 4-6 px visible per arm) because the bun sits about 6 px under the frame top. The faces of the hair-down strips are partly back to the blockier 1x pixels where the headphones were. The back panel is slightly longer than the cropped 1x jacket.
 
 ## A-2 game-design pass (engine request, 2026-10-15)
-Spend: **$1.52** list (7 gpt-image-2.5-sunburst calls, tags `art11_*`: jade_a, jade_b, ricky, ricky_dangle, charlie, charlie_carry, eraser). Raw sheets: `raw/a2_*_t1/t2.png`; prompts: `prompts/a2_*.txt`.
+Spend: **$1.52** list (7 gpt-image-2.5-sunburst calls, tags `art11_*`: jade_a, jade_b, max, max_dangle, charlie, charlie_carry, eraser). Raw sheets: `raw/a2_*_t1/t2.png`; prompts: `prompts/a2_*.txt`.
 Pipeline: `tools/sprites/a2_cfg.py STAGE` → `build.py tools/sprites/a2.json` (builds into a staging dir, palettes locked with `palette_from`) → `tools/sprites/a2_post.py STAGE` (canon fixes, anchors, Scale2x, code-made strips, installs through `a2_install.py`, which backs sprites.json up to `sheets/bak/` first) → `a2_review.py`. `--dry` on a2_post writes to STAGE/final instead of assets/sprites.
 
 **P1 `portrait_jade_hairdown`** (32x32 x2, $0, `tools/sprites/a2_portrait.py`): `portrait_jade` with the bun + pencils replaced by a hand-drawn crown and long loose hair framing the face, hanging BEHIND the shoulders (jacket white, orange stripes and chest dot stay visible). Same 13 colours as portrait_jade.
@@ -46,10 +46,10 @@ Pipeline: `tools/sprites/a2_cfg.py STAGE` → `build.py tools/sprites/a2.json` (
 **P2 hero poses** (all palette-locked; off-palette check = 0 for every hero strip)
 - `jade_twin_draw` 44x44 x4: bun with X'd pencils → twin swords → hair falling → stance (blue-cap pencil forward with rainbow tip, pink-cap back). One light-yellow pixel at the crossing in f0 recoloured to hair so the X stays inside the bun.
 - `jade_erase` 36x44 x3: pink cap forward on the wall to her right, pink/peach rubber crumbs added in code (the cleanup pass eats 1-px specks).
-- `jade_dangle` / `ricky_dangle` 36x44 x2: frames shifted so the raised fist sits on the same pixel; anchor = the fist ([27,2] / [10,2]). Jade f1 got a painted rainbow tip. Ricky's first take mirrored frame 2 (faced left); retake `raw/a2_ricky_dangle_t2.png`.
-- `ricky_dangle_play` 36x48 x2: hangs from the strap loop (anchor [16,1] = loop top), Strat neck up.
+- `jade_dangle` / `max_dangle` 36x44 x2: frames shifted so the raised fist sits on the same pixel; anchor = the fist ([27,2] / [10,2]). Jade f1 got a painted rainbow tip. Max's first take mirrored frame 2 (faced left); retake `raw/a2_max_dangle_t2.png`.
+- `max_dangle_play` 36x48 x2: hangs from the strap loop (anchor [16,1] = loop top), Strat neck up.
 - `charlie_parachute_carry` 48x56 x3: retake t2 (t1 kept his cap on and the canopy was too wide for 48 px). No cap on his head: the cap is the canopy (button on top + a code-drawn peak on the left rim). sprites.json carries per-frame `boots` grab points.
-- `jade_read` / `charlie_read` / `ricky_read` 36x44 x2: small plain page in the hands; Jade's page-side pencil end recoloured from pure blue to the red/green core (it read as a 2nd blue cap).
+- `jade_read` / `charlie_read` / `max_read` 36x44 x2: small plain page in the hands; Jade's page-side pencil end recoloured from pure blue to the red/green core (it read as a 2nd blue cap).
 
 **P3 Eraser** (x2 strips = Scale2x of a 66x62 base, like the existing ones)
 - `eraser_skid_x2` x3 and `eraser_peer_x2` x2 from `raw/a2_eraser_t1.png`; peer has a baked-in pixel "?" above its head.
@@ -58,13 +58,13 @@ Pipeline: `tools/sprites/a2_cfg.py STAGE` → `build.py tools/sprites/a2.json` (
 
 **P4 props** (code): `prop_page_zitie` (red 田字格 cell with 画 from Fusion Pixel 12), `prop_page_tab` (3x5 "TAB", 6 strings, fret blobs), `prop_page_spec` (blue "SPEC" bar, checkbox bullets), `prop_hat_canopy` (cut from charlie_parachute_carry f0).
 
-**Review:** `review/a2_portrait_x8.png`, `a2_jade_x8.png`, `a2_ricky_charlie_x8.png`, `a2_eraser_x8.png` (x2 strips at 4x/texel = 8x/game px), `a2_props_x8.png`. Magenta cross = anchor.
+**Review:** `review/a2_portrait_x8.png`, `a2_jade_x8.png`, `a2_max_charlie_x8.png`, `a2_eraser_x8.png` (x2 strips at 4x/texel = 8x/game px), `a2_props_x8.png`. Magenta cross = anchor.
 
 **Weak spots**
 - Eraser skid/peer faces use big round cartoon eyes (startled / puzzled), not the chase strips' heavy-lidded eyes; body, bands and outline match.
 - The canopy's cap peak is a flat 2-px plank; it reads as "hat" mostly through the beige colour and the top button.
 - jade_dangle / jade_read show only the blue-cap pencil (the pink one is implied in the other fist / off-frame). Twin-draw f1-f2 hide the tips in her fists (only caps show).
-- Ricky's strap loop in dangle_play is thin (1 px per side) at 1x.
+- Max's strap loop in dangle_play is thin (1 px per side) at 1x.
 - The smear overlay is keyed to the chase pose; on skid it needs the per-frame offset and may spill past the silhouette by a pixel or two.
 - Read strips draw a small plain page; the 20x24 prop pages are bigger than the hands, so place them beside/over the hands.
 
@@ -72,7 +72,7 @@ Pipeline: `tools/sprites/a2_cfg.py STAGE` → `build.py tools/sprites/a2.json` (
 Generated with gpt-image-2.5-sunburst: 1 call, $0.21, tag `art10_backs`. Raw sheet: `raw/backs_t1.png`. Config: `tools/sprites/backs_cfg.py`. Each strip uses its hero's existing palette.
 
 **Strips**
-- `charlie_back`, `ricky_back`, `jade_back_hairdown`: 2-frame idle each.
+- `charlie_back`, `max_back`, `jade_back_hairdown`: 2-frame idle each.
 - `_run` versions of each: 4-frame back-view run.
 - `jade_back_down` is an alias of `jade_back_hairdown`.
 
@@ -319,7 +319,7 @@ All calls are logged in `media/genlog.jsonl` with tags `art2_*`. Note that `spen
 |---|---|
 | `paper/paper_jade_turnaround(_2x).png` | Chain of gpt-image-2.5 edits: `raw/jade2_turn_gpt_a` (redesign) → `_b` (X pencils) → `_d` (likeness from the trace) → `_e` (taller forehead), then the patch and lettering composite. Prompts: `prompts/jade2_turn*.txt`. |
 | `paper/paper_expr_jade.png` | `raw/jade2_expr_gpt_b` → `_c` (forehead edit). Prompts: `jade2_expr*.txt`. |
-| `paper/paper_lineup.png` | nano-banana-pro edit of the v1 lineup (`raw/jade2_lineup_nbp_a`); Charlie and Ricky unchanged; real patch composited. |
+| `paper/paper_lineup.png` | nano-banana-pro edit of the v1 lineup (`raw/jade2_lineup_nbp_a`); Charlie and Max unchanged; real patch composited. |
 | `../sprites/jade_*.png` | 10 strips at 36x44 (abilities wider), 18 colours in total. New strips: `jade_back` (shows the big dot) and `jade_run_hairdown`. Sources: `raw/jade2_pix_updo_a/_b`, `raw/jade2_pix_down_b`. |
 | `../sprites/portrait_jade.png` | From `raw/jade2_portraits_b`: collar tab, dot, X pencils. |
 | `sprites.json` | Updated; 55 entries. |
@@ -354,10 +354,10 @@ Pencils follow the correction from Jade: two **yellow** pencils, one with a **bl
 | `bugs_sheet.png` | 5 bugs at 6x: 2-frame idle, dance pose and feature form |
 | `party_paper_sheet.png` | Two PAPER lineups (nano-banana-pro, gpt alt), Jade turnaround, 3 expression sheets |
 | `paper/*.png` | The PAPER sources at full resolution (2752x1536). Stray model text is painted out. |
-| `../sprites/*.png` + `../sprites/sprites.json` | 53 engine strips. Horizontal strips, binary alpha, ≤24 colours per character (Jade 18, Charlie 19, Ricky 20 across all strips). Anchor is the feet: (w/2, h-1). Each entry also gives fps, loop, source file and notes. |
+| `../sprites/*.png` + `../sprites/sprites.json` | 53 engine strips. Horizontal strips, binary alpha, ≤24 colours per character (Jade 18, Charlie 19, Max 20 across all strips). Anchor is the feet: (w/2, h-1). Each entry also gives fps, loop, source file and notes. |
 | `review/` | 8x review sheets, animated GIFs (runs, sing, drum, eraser...), and `paper_face_compare.jpg` (reference faces next to the generated ones) |
 
-Hero frames are **36x44** (characters are about 40 px tall, with the head about 12 px). They are not 28x44: at 28 px wide, the run strides and Ricky's guitar neck would be clipped. Ability frames are wider where they bake in an effect, for example `ricky_power_chord` at 64x44 and `jade_draw_rainbow` at 56x44.
+Hero frames are **36x44** (characters are about 40 px tall, with the head about 12 px). They are not 28x44: at 28 px wide, the run strides and Max's guitar neck would be clipped. Ability frames are wider where they bake in an effect, for example `max_power_chord` at 64x44 and `jade_draw_rainbow` at 56x44.
 The eraser is about 60 px (chase) and 86 px (loom) tall. The `eraser_*_x2.png` files are Scale2x versions at 2x pixel density, for a screen-filling wall.
 
 ## Pipeline (reproducible, `tools/sprites/`)
@@ -366,7 +366,7 @@ The eraser is about 60 px (chase) and 86 px (loom) tall. The `eraser_*_x2.png` f
 2. Detect the sprites: `boxes.py` finds alpha blobs, and `heroes_cfg.py` / `others_cfg.py` map blobs or rectangles to animations.
 3. Turn each frame into true pixel art: `pixelize.py` via `build.py`.
    - Alpha is thresholded at 128, which drops the model's soft glow.
-   - A palette is built per character: median-cut, then near-duplicate blacks merged, plus forced colours (Jade's pencil yellow, blue cap and pink cap; Ricky's shirt stripe blue). Orange "AI skin" is remapped to peach for Ricky and Charlie.
+   - A palette is built per character: median-cut, then near-duplicate blacks merged, plus forced colours (Jade's pencil yellow, blue cap and pink cap; Max's shirt stripe blue). Orange "AI skin" is remapped to peach for Max and Charlie.
    - The sample grid is snapped to the source's own approximate pixel grid (phase fit), and each cell takes the mode colour from its central 60%.
    - Cleanup: orphans and pinholes are fixed, lone off-colour pixels removed, and tiny detached specks dropped.
    - A consistent 1-px dark outline is applied on the silhouette, except on protected prop colours.
@@ -379,8 +379,8 @@ Rebuild everything with:
 
 | Raw | Model | Prompt | Used? |
 |---|---|---|---|
-| jade/charlie/ricky_pixel_t1 | sunburst + char sheet | `*_pixel.txt` | No. The pixels were too fine (about 60 px native) and faces turned to mush when downscaled. |
-| charlie/ricky_pixel_t2 | sunburst + sheet + t1 | `*_pixel_v2.txt` (low-res grid) | **Yes**: idle, jump, abilities |
+| jade/charlie/max_pixel_t1 | sunburst + char sheet | `*_pixel.txt` | No. The pixels were too fine (about 60 px native) and faces turned to mush when downscaled. |
+| charlie/max_pixel_t2 | sunburst + sheet + t1 | `*_pixel_v2.txt` (low-res grid) | **Yes**: idle, jump, abilities |
 | jade_pixel_t3 | sunburst + turnaround + t2 + pencil sheet | `jade_pixel_v3.txt` (pencil fix) | **Yes** |
 | *_run_t1 | sunburst + own pixel sheet | `*_run.txt` (explicit contact/down/passing keys) | **Yes**: replaced the sheets' run rows, which were 6 near-identical strides |
 | charlie_hat_props_t1 | sunburst + charlie sheet | `charlie_hat_props.txt` | **Yes**: trampoline (squash/spring), boomerang spin, parachute canopy, hat stack |
@@ -393,10 +393,10 @@ Rebuild everything with:
 | paper_jade_turn_t1 | nbp | `paper_jade_turn.txt` | **Yes** |
 | paper_expr_jade_t1 → t2 | nbp | `paper_expr_jade(_v2).txt` | t1 **rejected**: off-model, with a Western-looking older face and a blue-bodied pencil. t2 used the paper-turnaround heads as the face ref. |
 | paper_expr_charlie_t1 → t2 | nbp | `paper_expr_charlie(_v2).txt` | t2 is the main sheet: its face is fuller and closer to the ref. t1 is kept as `paper/paper_expr_charlie_alt.png` ("ah" painted out). |
-| paper_expr_ricky_t1 | nbp | `paper_expr_ricky.txt` | **Yes** (panel numbers ①–⑥ painted out) |
+| paper_expr_max_t1 | nbp | `paper_expr_max.txt` | **Yes** (panel numbers ①–⑥ painted out) |
 
 **Model comparison, PAPER lineup.**
-- nano-banana-pro has the best face likeness for Charlie and Ricky. But it draws Jade in her clean anime style, crisper than the boys' hatching.
+- nano-banana-pro has the best face likeness for Charlie and Max. But it draws Jade in her clean anime style, crisper than the boys' hatching.
 - gpt-image-2.5 gives the more unified colored-pencil look across all three, but its faces are smaller and a little less exact.
 - Pixel art: only gpt-image was tried. Its transparent background is a big win for extraction.
 
@@ -404,7 +404,7 @@ Rebuild everything with:
 - The sprites read as real 16-bit pixel art at 8x (`review/*_x8.png`): hard pixels, 1-px outlines, 13–20 colours. The blue and pink pencil caps survive at 40 px tall.
 - The run cycles have real contact, down and passing keys (`review/*_run.gif`). Lost Vikings-type silhouettes are distinct per hero: bun with pencils, flat cap with guitar on back, spiky hair with the Strat in front.
 - The bugs and the eraser are charming and on-brief. The eraser's sleepy-grumpy to pink-and-happy turn reads instantly at every scale.
-- PAPER faces for Charlie and Ricky closely match `charlie_anime.png` and `ricky-anime.png` (see `review/paper_face_compare.jpg`). Jade t2 matches her anime canon well.
+- PAPER faces for Charlie and Max closely match `charlie_anime.png` and `max-anime.png` (see `review/paper_face_compare.jpg`). Jade t2 matches her anime canon well.
 
 ## What's weak / open
 - **Jade pixel**: in the draw, sing and drum frames she holds pencils while both are still in her bun. The model drew it that way. Either accept it ("spares"), or delete the bun pencils in those frames.
@@ -414,7 +414,7 @@ Rebuild everything with:
 - **Idle** is 2 nearly identical frames, so the breathing is very subtle.
 - **Charlie**: his hat_shield and parachute body poses reuse the "hat overhead" pose. `charlie_hat_trampoline` (the character strip) shows him crouched by a bowl-like cap; the real trampoline is the `charlie_prop_trampoline` prop.
   His portrait and paper faces are the weakest likeness of the three (the paper one is slightly more angular than the ref).
-- **Ricky**: the power-chord blast and sound waves are baked into the frames. In the engine you may want them as separate FX sprites (redraw them procedurally).
+- **Max**: the power-chord blast and sound waves are baked into the frames. In the engine you may want them as separate FX sprites (redraw them procedurally).
 - **Eraser**: the 3 chase frames differ only slightly (it wobbles rather than scrubs). Its outlines are 2 px on the shadow side.
   The 3D concept still has a bit of an "angry" brow in the looming panel. The painterly concept has model-lettered labels.
 - **PAPER**:

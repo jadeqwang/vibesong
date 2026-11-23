@@ -25,7 +25,7 @@ export async function setup(ctx) {
     for (let i = 0; i < W.hz.strokeCount; i++) W.hua.setProgress(i, i < 6 ? 1 : 0);
     W.hua.setProgress(6, smoothstep(0.0, 0.55, t));
     W.hua.setProgress(7, smoothstep(0.45, 0.95, t));
-    W.heroes.jade.setTime(t, 0.0); W.heroes.charlie.setTime(t, 0.25); W.heroes.ricky.setTime(t, 0.5);
+    W.heroes.jade.setTime(t, 0.0); W.heroes.charlie.setTime(t, 0.25); W.heroes.max.setTime(t, 0.5);
     W.backdrop.userData.update(camera.position.x - 20, t, p.backdropFade);
     const L = { ...p, atmos: smoothstep(0.15, 0.7, u), rays: 0.25 * smoothstep(0.45, 1.0, u), ao: smoothstep(0.3, 0.8, u) };
     W.applyLook(t, L, { camera, target, dist, focus: FOCUS, virtFov: 1 - smoothstep(0.35, 0.97, u), distOffset: Math.max(0, dist - 420) });

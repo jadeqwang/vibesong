@@ -1,0 +1,127 @@
+{
+  "group_id": "90eabded-54e2-4cab-847a-2222af6adaa4",
+  "states": [
+    {
+      "character": {
+        "id": "53f6328f-fce8-43e2-91aa-6869b2e160f4",
+        "name": "Idle",
+        "prompt": "slim young man, curly dark brown hair under a light beige tweed flat cap, charcoal grey t-shirt, dark blue jeans, brown leather boots, honey-wood acoustic guitar on a brown leather strap",
+        "size": {
+          "width": 88,
+          "height": 88
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-11-23T19:25:22.668406+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "idle": {
+            "east": [
+              "Idle/animations/idle/east/frame_000.png",
+              "Idle/animations/idle/east/frame_001.png",
+              "Idle/animations/idle/east/frame_002.png",
+              "Idle/animations/idle/east/frame_003.png"
+            ],
+            "north": [
+              "Idle/animations/idle/north/frame_000.png",
+              "Idle/animations/idle/north/frame_001.png",
+              "Idle/animations/idle/north/frame_002.png",
+              "Idle/animations/idle/north/frame_003.png"
+            ],
+            "west": [
+              "Idle/animations/idle/west/frame_000.png",
+              "Idle/animations/idle/west/frame_001.png",
+              "Idle/animations/idle/west/frame_002.png",
+              "Idle/animations/idle/west/frame_003.png"
+            ],
+            "south": [
+              "Idle/animations/idle/south/frame_000.png",
+              "Idle/animations/idle/south/frame_001.png",
+              "Idle/animations/idle/south/frame_002.png",
+              "Idle/animations/idle/south/frame_003.png"
+            ]
+          },
+          "run_pmm": {
+            "east": [
+              "Idle/animations/run_pmm/east/frame_000.png",
+              "Idle/animations/run_pmm/east/frame_001.png",
+              "Idle/animations/run_pmm/east/frame_002.png",
+              "Idle/animations/run_pmm/east/frame_003.png",
+              "Idle/animations/run_pmm/east/frame_004.png",
+              "Idle/animations/run_pmm/east/frame_005.png",
+              "Idle/animations/run_pmm/east/frame_006.png",
+              "Idle/animations/run_pmm/east/frame_007.png"
+            ]
+          },
+          "run_v3": {
+            "north": [
+              "Idle/animations/run_v3/north/frame_000.png",
+              "Idle/animations/run_v3/north/frame_001.png",
+              "Idle/animations/run_v3/north/frame_002.png",
+              "Idle/animations/run_v3/north/frame_003.png",
+              "Idle/animations/run_v3/north/frame_004.png",
+              "Idle/animations/run_v3/north/frame_005.png"
+            ],
+            "west": [
+              "Idle/animations/run_v3/west/frame_000.png",
+              "Idle/animations/run_v3/west/frame_001.png",
+              "Idle/animations/run_v3/west/frame_002.png",
+              "Idle/animations/run_v3/west/frame_003.png",
+              "Idle/animations/run_v3/west/frame_004.png",
+              "Idle/animations/run_v3/west/frame_005.png"
+            ],
+            "east": [
+              "Idle/animations/run_v3/east/frame_000.png",
+              "Idle/animations/run_v3/east/frame_001.png",
+              "Idle/animations/run_v3/east/frame_002.png",
+              "Idle/animations/run_v3/east/frame_003.png",
+              "Idle/animations/run_v3/east/frame_004.png",
+              "Idle/animations/run_v3/east/frame_005.png"
+            ]
+          },
+          "run": {
+            "west": [
+              "Idle/animations/run/west/frame_000.png",
+              "Idle/animations/run/west/frame_001.png",
+              "Idle/animations/run/west/frame_002.png",
+              "Idle/animations/run/west/frame_003.png",
+              "Idle/animations/run/west/frame_004.png",
+              "Idle/animations/run/west/frame_005.png"
+            ],
+            "east": [
+              "Idle/animations/run/east/frame_000.png",
+              "Idle/animations/run/east/frame_001.png",
+              "Idle/animations/run/east/frame_002.png",
+              "Idle/animations/run/east/frame_003.png",
+              "Idle/animations/run/east/frame_004.png",
+              "Idle/animations/run/east/frame_005.png"
+            ],
+            "north": [
+              "Idle/animations/run/north/frame_000.png",
+              "Idle/animations/run/north/frame_001.png",
+              "Idle/animations/run/north/frame_002.png",
+              "Idle/animations/run/north/frame_003.png",
+              "Idle/animations/run/north/frame_004.png",
+              "Idle/animations/run/north/frame_005.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-23T19:31:16.804343"
+}

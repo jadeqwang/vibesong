@@ -17,11 +17,11 @@ export async function init({ width = 1920, height = 1080 } = {}) {
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.25; Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 400 }); scene.add(sun);
   const fill = new THREE.DirectionalLight(0xbfd2ff, 0.55); fill.position.set(-80, 40, -40); scene.add(fill);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.MeshStandardMaterial({ color: '#ece0cc', roughness: 0.95 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const lib = await SpriteLib.load('/sprites/'); await lib.preloadAll(['jade', 'charlie', 'ricky']);
+  const lib = await SpriteLib.load('/sprites/'); await lib.preloadAll(['jade', 'charlie', 'max']);
   const t0 = performance.now();
-  const heroes = {}; for (const n of ['jade', 'charlie', 'ricky']) { const g = new Actor(lib, n, { name: n }).voxel({}); g.visible = false; scene.add(g); heroes[n] = g; }
+  const heroes = {}; for (const n of ['jade', 'charlie', 'max']) { const g = new Actor(lib, n, { name: n }).voxel({}); g.visible = false; scene.add(g); heroes[n] = g; }
   // build every variant once (timing = figure init cost)
-  heroes.jade.set({ anim: 'idle', t: 0, pencil: false }); heroes.jade.set({ anim: 'run', t: 0, pencil: true }); heroes.charlie.set({ anim: 'idle', t: 0 }); heroes.charlie.set({ anim: 'idle', t: 0, hat: false }); heroes.ricky.set({ anim: 'idle', t: 0 });
+  heroes.jade.set({ anim: 'idle', t: 0, pencil: false }); heroes.jade.set({ anim: 'run', t: 0, pencil: true }); heroes.charlie.set({ anim: 'idle', t: 0 }); heroes.charlie.set({ anim: 'idle', t: 0, hat: false }); heroes.max.set({ anim: 'idle', t: 0 });
   const buildMs = performance.now() - t0;
   const cam = new THREE.PerspectiveCamera(30, width / height, 0.5, 2000);
   R = { renderer, scene, heroes, cam, lib, sun };

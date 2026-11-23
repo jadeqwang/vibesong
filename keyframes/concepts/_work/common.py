@@ -18,7 +18,7 @@ JADE = ("JADE: young East Asian woman, long straight black hair falling past her
         "(no patches, no lettering), black crop top, very baggy navy cargo pants with dangling orange straps, chunky white sneakers")
 CHARLIE = ("CHARLIE: young man, curly dark hair under a beige newsboy flat cap, plain charcoal t-shirt, blue jeans, brown "
            "leather boots, acoustic guitar on a brown strap")
-RICKY = ("RICKY: young East Asian man, short spiky black hair, blue-and-white vertical-striped button shirt with rolled "
+MAX = ("MAX: young East Asian man, short spiky black hair, blue-and-white vertical-striped button shirt with rolled "
          "sleeves, blue jeans, white sneakers, natural-wood Stratocaster electric guitar with white pickguard and navy strap")
 
 
@@ -40,7 +40,7 @@ def refs():
     specs = {
         "jade": (f"{IN}/jade_anime.png", (0, 0, 500, 657)),
         "charlie": (f"{IN}/charlie_anime.png", (0, 0, 500, 784)),
-        "ricky": (f"{IN}/ricky-anime.png", (0, 0, 500, 784)),
+        "max": (f"{IN}/max-anime.png", (0, 0, 500, 784)),
         "jade_paper": (f"{IN}/rewind_thumb_C_ghost_sprint.png", (520, 0, 1280, 720)),
     }
     for k, (p, box) in specs.items():
@@ -51,7 +51,7 @@ def refs():
     # three-character lineup in one image
     o = os.path.join(REF, "trio.png")
     if not os.path.exists(o):
-        ims = [Image.open(out[k]) for k in ("jade", "charlie", "ricky")]
+        ims = [Image.open(out[k]) for k in ("jade", "charlie", "max")]
         h = 784; ims = [im.resize((int(im.width * h / im.height), h)) for im in ims]
         tw = sum(im.width for im in ims)
         c = Image.new("RGB", (tw, h), (240, 240, 238)); x = 0

@@ -16,16 +16,16 @@ Brief: docs/half2_cinematic_pass.md §3. Owner: MODELS density spike agent (2026
 - src/core/heromodels/heroes.js
   - RES flag (BASE_RES 1.25, HI = RES != BASE_RES, bi() = base-lattice index, bvox(n) = n base voxels in design units).
   - Every feature authored in voxel-index units is remapped only when HI, so 1.25 runs the old code path: rib width, crease and
-    hair-groove depth (2 base voxels deep in design units), Jade's centre part, Charlie's cap ridges, Ricky's stripes (same
+    hair-groove depth (2 base voxels deep in design units), Jade's centre part, Charlie's cap ridges, Max's stripes (same
     period, ~1.25-base-voxel stripe for the same weight) + placket + buttons, throat-tab 'add' thickness (n = RES / 1.25).
-  - maskFace: the approved r5 (and Charlie / Ricky r4) masks sampled in base-lattice units (each feature voxel -> a 2x2 block at
+  - maskFace: the approved r5 (and Charlie / Max r4) masks sampled in base-lattice units (each feature voxel -> a 2x2 block at
     2.5, no redesign) + an eyelid row (skinShade, right above the lash) + a lighter bottom iris row (irisHi). Catchlight unchanged.
   - jacketBack(): big pale-blue dot (#94BEE4, r 7.1 design) over ONE line "RARE EARTH" (FONT46, #272729, the artwork's colours),
     44 x 6 voxels = 17.6 design units wide vs the 14.2-unit dot (the cropped back is too short for a dot as wide as the line).
     RES >= 2.3: dot + text; 1.25: the approved 2-line layout, unchanged; any other RES < 2.3: the dot alone (Jade's priority).
   - HI-only details: round chest dot, the 1420 MHz patch laid out like the artwork (pale disc, thick black ring, two dark "text"
     lines), silver strap buckles (belt straps + thigh straps), pocket-flap snaps, a second finer set of 1-voxel strand grooves
-    (Jade up / down, Ricky).
+    (Jade up / down, Max).
   - Palettes add irisHi (all), dotArt + letter (Jade). Unused at 1.25 (no colour changes there).
 - src/core/heromodels/sdf.js: FONT46 (4x6 bold sans R A E T H + space); textTest(str, gap, font) (legacy call identical);
   'add' decal takes n (thickness, default 1).
@@ -34,7 +34,7 @@ Brief: docs/half2_cinematic_pass.md §3. Owner: MODELS density spike agent (2026
 ## Evidence: engine/out/review/models/density/
 - turnaround_jade_125_vs_250.jpg: front, 3/4, side, back, 3/4 back, 1.25 | 2.5 pairs; rows = hair up / hair down
 - jacket_back_250_3x.jpg (artwork | 1.25 back 3x | 2.5 back 3x | 2.5 close-up), jacket_back_250_hairdown.jpg
-- charlie_ricky_250.jpg (front + 3/4, each next to 1.25); faces_125_vs_250.jpg
+- charlie_max_250.jpg (front + 3/4, each next to 1.25); faces_125_vs_250.jpg
 - inscene_{086.8,104.6}_{default,figres2.5}.jpg (1920x1080) + inscene_*_side_by_side.jpg + inscene_jade_crops.jpg
 - canon_audit_3x_250.jpg
 Regenerate (from engine/, W=out/dev/mdens, scripts kept there): `python specs.py $W r250`, then
@@ -46,10 +46,10 @@ Temp frames were deleted after the sheets were built.
 ## Perf (RTX 3090)
 | | 1.25 (default) | 2.5 |
 |---|---|---|
-| build per hero, Chrome (bench init) | jade_up 76-79 ms, jade_down 80-85, charlie 42, charlie_nohat 46, ricky 48 | 295, 312, 225, 207, 225 ms |
+| build per hero, Chrome (bench init) | jade_up 76-79 ms, jade_down 80-85, charlie 42, charlie_nohat 46, max 48 | 295, 312, 225, 207, 225 ms |
 | all 5 variants | ~0.29 s | ~1.27 s |
 | voxels per figure | 47-62k | 376-492k (8x) |
-| quads per figure (body parts) | jade_up 128k, jade_down 140k, charlie 104k, ricky 107k | 523k, 579k, 421k, 436k (~4.1x) |
+| quads per figure (body parts) | jade_up 128k, jade_down 140k, charlie 104k, max 107k | 523k, 579k, 421k, 436k (~4.1x) |
 | triangles per figure (+ items) | 257k / 280k / 209k / 214k (+10-43k) | 1.05M / 1.16M / 0.84M / 0.87M (+42-170k) |
 | 1080p wall, 86.4-87.4 | 216.7 ms/frame (submit 6.9) | 210.2 ms/frame (7.0) |
 | 1080p wall, 104-105 (two runs) | 210.5 / 227.8 ms/frame | 242.6 / 209.3 ms/frame |

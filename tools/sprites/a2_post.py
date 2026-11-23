@@ -94,22 +94,22 @@ entry("jade_dangle", 2, 36, 44, a, 4, True,
       "A-2 chain/parachute: HAIR DOWN, hanging by her raised hand (anchor = that fist), free hand down-left holding the blue-cap "
       "pencil (rainbow tip) and free to take the next hero's hand. 0 legs forward, 1 legs back. No bar baked in.",
       SRC + "a2_jade_b_t1.png", hand_free=None)
-a = dangle("ricky_dangle", 36, 44)
-entry("ricky_dangle", 2, 36, 44, a, 4, True,
+a = dangle("max_dangle", 36, 44)
+entry("max_dangle", 2, 36, 44, a, 4, True,
       "A-2 chain/parachute: hanging by his raised hand (anchor = that fist), free hand reaching down-right, Strat on its strap at the hip. "
-      "0 legs forward, 1 legs back. No bar baked in.", SRC + "a2_ricky_dangle_t2.png")
+      "0 legs forward, 1 legs back. No bar baked in.", SRC + "a2_max_dangle_t2.png")
 
-# ---------------------------------------------------------------- ricky_dangle_play (36x48 x2): anchor = top of the strap loop
-fs = frames(load("ricky_dangle_play"), 36)
+# ---------------------------------------------------------------- max_dangle_play (36x48 x2): anchor = top of the strap loop
+fs = frames(load("max_dangle_play"), 36)
 for f in fs:   # stray pickup-yellow pixels on the neck -> neck wood
     m = HT.near(f, np.array([0xfc, 0xc9, 0x08]), 40)
     for y, x in zip(*np.nonzero(m)): f[y, x, :3] = [0xdf, 0x9d, 0x6b]
 tb = [top_blob(f, 2) for f in fs]; x0 = tb[0][0]; y0 = min(t[1] for t in tb)
 fs = [shift(f, x0 - t[0], y0 - t[1]) for f, t in zip(fs, tb)]
-save("ricky_dangle_play", strip(fs))
-entry("ricky_dangle_play", 2, 36, 48, [x0, y0 + 1], 4, True,
-      "A-2 updraft 40.6-41.6: Ricky hangs from his guitar STRAP (anchor = top of the strap loop, hook it on Charlie's boot), "
-      "Strat neck pointing UP, sustained note; 1 = sway + mouth open.", SRC + "a2_ricky_t1.png")
+save("max_dangle_play", strip(fs))
+entry("max_dangle_play", 2, 36, 48, [x0, y0 + 1], 4, True,
+      "A-2 updraft 40.6-41.6: Max hangs from his guitar STRAP (anchor = top of the strap loop, hook it on Charlie's boot), "
+      "Strat neck pointing UP, sustained note; 1 = sway + mouth open.", SRC + "a2_max_t1.png")
 
 # ---------------------------------------------------------------- charlie_parachute_carry (48x56 x3): hat brim on the canopy, anchor = boots
 fs = frames(load("charlie_parachute_carry"), 48)
@@ -137,12 +137,12 @@ for f in fs:
 save("charlie_parachute_carry", strip(fs))
 entry("charlie_parachute_carry", 3, 48, 56, [24, 55], 6, True,
       "A-2 parachute 25.0/35.6/40.9: Charlie (no cap: the cap IS the canopy, inverted crown dome + peak on the left rim) holding the "
-      "strings, both boots out sideways for Jade/Ricky to hang from. anchor = bottom centre between the boots; per-frame boot grab "
+      "strings, both boots out sideways for Jade/Max to hang from. anchor = bottom centre between the boots; per-frame boot grab "
       "points in 'boots' [[lx,ly],[rx,ry]].", SRC + "a2_charlie_t2.png", boots=boots)
 
 # ---------------------------------------------------------------- reads (36x44 x2)
 for n, src, extra in (("jade_read", "a2_jade_b_t1.png", "HAIR DOWN; blue-cap pencil (rainbow tip) follows the lines. "),
-                      ("ricky_read", "a2_ricky_t1.png", "Strat on its strap. "), ("charlie_read", "a2_charlie_t1.png", "")):
+                      ("max_read", "a2_max_t1.png", "Strat on its strap. "), ("charlie_read", "a2_charlie_t1.png", "")):
     a = load(n)
     if n == "jade_read":   # the pencil's far (page-side) end is drawn pure blue: make it the multicolour core, so it never reads as a 2nd blue cap
         from scipy import ndimage

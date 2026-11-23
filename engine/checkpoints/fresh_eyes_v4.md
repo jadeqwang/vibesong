@@ -14,7 +14,7 @@ Most of the should-fix items are about legibility (the glosses are too small and
 - Overview: a 2 fps pass as 14 contact sheets (`sheet2fps_*.jpg`). **Note:** the fps filter put each sheet frame ~0.23 s after its label
   (checked against the frame-exact index). All times below are frame-exact (frame/30) unless I say otherwise.
 - Every-frame strips around every cut, transition and hand-off: the 2011 tear 2.8, SHIP→SAVE 6.6, SAVE→START 11.0, title→level 13.9, cards in/out at 20.17/23.77/48.57/50.67,
-  the shatter 80.8, card 05 at 107.2, the couplet 123.37, couplet→bridge card 125.8, Ricky 128.2, back to 3D 129.4, the 画 slam 139.4, card 06 at 143.4/146.2, the drop-2 pencil 172.7–174.6,
+  the shatter 80.8, card 05 at 107.2, the couplet 123.37, couplet→bridge card 125.8, Max 128.2, back to 3D 129.4, the 画 slam 139.4, card 06 at 143.4/146.2, the drop-2 pencil 172.7–174.6,
   terraces→outro 186.8, the sketchbook pull-back 192.2, the rainbow wipe 195.2, the tag/stamp 197.5, and the end 199.8–203.0.
 - 1:1 crops of every Jade appearance (paper ×8, 3D ×7, pixel), of all text and glosses, and of the mouths on cards 03, 04 and 06.
 - A full-video frame-difference scan at 96x54 (cuts, frozen runs, one-frame outliers), a check of the cuts against the 8th-note grid (timing.json beats),

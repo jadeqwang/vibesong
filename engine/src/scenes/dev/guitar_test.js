@@ -1,6 +1,6 @@
-// (v47_hands) Dev bench for the guitar-playing rig: Ricky (Strat) / Charlie (acoustic) posed by voxfig pose('chord' | 'sustain' | 'idle')
+// (v47_hands) Dev bench for the guitar-playing rig: Max (Strat) / Charlie (acoustic) posed by voxfig pose('chord' | 'sustain' | 'idle')
 // at fixed strum phases, close-up from 5 angles, plus a numeric penetration check (arm / hand / torso vertices inside the guitar's solid).
-//   u = t - t0:  hero = u < 100 ? ricky : charlie (u -= 100);  anim = ['chord', 'sustain', 'idle'][floor(u / 25)];
+//   u = t - t0:  hero = u < 100 ? max : charlie (u -= 100);  anim = ['chord', 'sustain', 'idle'][floor(u / 25)];
 //   phase p = [0, 0.25, 0.5, 0.75, 0.9][floor(u % 25 / 5)];  view = floor(u % 5): 0 3/4 front (picking side), 1 front, 2 3/4 fretting side, 3 top, 4 low side
 // Logs '[engine] [gtest] ...' once per pose (view 0) with the counts of vertices inside the guitar (margin 0.35 model px).
 import * as THREE from 'three';
@@ -43,7 +43,7 @@ export async function setup(ctx) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#c9d6e6');
   scene.add(new THREE.HemisphereLight(0xdde8ff, 0x8a7050, 1.4)); const sun = new THREE.DirectionalLight(0xfff0dd, 2.2); sun.position.set(90, 140, 120); scene.add(sun);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: '#e8dcc6' })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
-  const heroes = { ricky: new Actor(ctx.lib, 'ricky', { name: 'ricky' }).voxel({}), charlie: new Actor(ctx.lib, 'charlie', { name: 'charlie' }).voxel({}) };
+  const heroes = { max: new Actor(ctx.lib, 'max', { name: 'max' }).voxel({}), charlie: new Actor(ctx.lib, 'charlie', { name: 'charlie' }).voxel({}) };
   for (const g of Object.values(heroes)) scene.add(g);
   const cam = new THREE.PerspectiveCamera(26, ctx.width / ctx.height, 1, 3000);
   const t0 = ctx.entry.t0; const logged = new Set();
@@ -51,15 +51,15 @@ export async function setup(ctx) {
     stage: { kind: '3d', fx: { flash: 0, fade: 0 } },
     update(t) {
       let u = t - t0 + 1e-6; const v46 = u >= 200 && u < 400; if (u >= 400) u -= 400; if (v46) u -= 200; globalThis.__HANDS47 = v46 ? null : 'grip';   // u >= 200: the v4.6 rig
-      const hero = u < 100 ? 'ricky' : 'charlie'; if (u >= 100) u -= 100;
+      const hero = u < 100 ? 'max' : 'charlie'; if (u >= 100) u -= 100;
       const anim = ANIMS[Math.min(2, Math.floor(u / 25))], p = PH[Math.floor((u % 25) / 5)], view = Math.floor(u % 5);
       for (const [n, g] of Object.entries(heroes)) { g.visible = n === hero; }
       const g = heroes[hero]; g.set({ x: 0, y: 0, anim: 'chord', frame: 0, pencil: false, facing: 1 }); const F = figOf(g);
       figPose(F, anim, p, { hero }); g.updateMatrixWorld(true);
       const key = (t - t0 >= 400 ? 'flip' : '') + (v46 ? 'v46' : '') + hero + anim + p;
       if (!logged.has(key) && F.items.guitar) { logged.add(key);
-        const test = hero === 'ricky' ? stratIn : acouIn, J = F.J;
-        const fz = hero === 'ricky' ? 2 : 5; const R = inside(F, [J.elbowR], test, fz), L = inside(F, [J.elbowL], test, fz), uR = inside(F, [J.shoulderR], test, fz), uL = inside(F, [J.shoulderL], test, fz), tor = inside(F, [J.chest || J.body], test, fz);
+        const test = hero === 'max' ? stratIn : acouIn, J = F.J;
+        const fz = hero === 'max' ? 2 : 5; const R = inside(F, [J.elbowR], test, fz), L = inside(F, [J.elbowL], test, fz), uR = inside(F, [J.shoulderR], test, fz), uL = inside(F, [J.shoulderL], test, fz), tor = inside(F, [J.chest || J.body], test, fz);
         const gm = F.items.guitar.children.find((c) => c.isMesh); const q = new THREE.Quaternion(); (J.wristL || J.elbowL).getWorldQuaternion(q);
         const hx = new THREE.Vector3(1, 0, 0).applyQuaternion(q), hz = new THREE.Vector3(0, 0, 1).applyQuaternion(q), gx = new THREE.Vector3().setFromMatrixColumn(gm.matrixWorld, 0).normalize(), gz = new THREE.Vector3().setFromMatrixColumn(gm.matrixWorld, 2).normalize();
         const hl = J.handL.getWorldPosition(new THREE.Vector3()).applyMatrix4(new THREE.Matrix4().copy(gm.matrixWorld).invert()).divideScalar(F.model.u);

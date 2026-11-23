@@ -82,7 +82,7 @@ uses it with `rig: true`.
 - sdf.js: meshGrid keeps its lattice (G, crop, vs, org) for the split; faceBlocks(), voxelAt(), splitMesh(), plugMesh().
 - heroes.js: RIG (per-hero waist / foot / toe cut), handPose() (grip / point / open hand meshes), buildRig() (voxel-exact
   partition of the r5 part meshes + hidden interior plug meshes at each cut), springSpecs() (motion_r2 spring parts),
-  faceRig() (eye / mouth faceplate + state -> material map, VISEMES), palettes + mouthIn (all) + mouthD (Charlie, Ricky).
+  faceRig() (eye / mouth faceplate + state -> material map, VISEMES), palettes + mouthIn (all) + mouthD (Charlie, Max).
 - voxfig.js: FIGRIG flag, buildFigure(..., { rig }), splitRig(), setHand(), setFace(), rest() resets the new joints / springs /
   fingers / face, ikArm() handles shoulders under J.chest and the hand under the wrist, guitars ride J.chest in the split rig
   (playGuitar converts chest space -> body space), bun pencils ride J.bun, root.userData.F = the figure (bench lookups).
@@ -100,7 +100,7 @@ Joint tree (r5 names kept; new in CAPS):
           J.WRISTR/L -> J.handR/L (the item anchor, pencils / cap follow the hand)
   items.guitar (Strat / acoustic) hangs from J.CHEST in the split rig (its userData.base / slung.pos are chest space).
 Pivots (design units, model space = these x UNIT; F.rig.piv has them as Vector3 in model space):
-  waist y = 51.6 (Jade) / 50.4 (Charlie) / 49.8 (Ricky), x 0 z 0.  ankle [0.6, 5.4 (Jade) / 5.2 (Charlie, Ricky), +-legZ].  toe (ball) [ballX
+  waist y = 51.6 (Jade) / 50.4 (Charlie) / 49.8 (Max), x 0 z 0.  ankle [0.6, 5.4 (Jade) / 5.2 (Charlie, Max), +-legZ].  toe (ball) [ballX
   5.4 / 4.6 / 4.8, 0.6, +-legZ].  wrist [0.4, wrY - 0.4 = 41.6, +-shZ].
 F.rig.foot[sd] = { heel, toe, ball, ankle } in ANKLE space (sole points, ankle = origin) -- names as motion_r2 already uses.
 Finger poses: F.setHand(sd, 'fist' | 'grip' | 'point' | 'open') (also export setHand(F, sd, pose)); F.handPose = { R, L }.
@@ -129,11 +129,11 @@ Determinism: all pure functions of the inputs; nothing is cached across frames e
 - rig_joints_r6b.jpg (chest twist / back / bend, all three; guitars ride the chest), rig_feet_hands_r6b.jpg (ankle + toe pitch,
   fist / grip / point / open, all three), rig_springs_r6b.jpg (bun + pencils, hair back 2-segment + side locks, straps, cap + brim).
 - face_states_jade_r6b.jpg (rest, blink .5 / 1, look L / R / U / D, A E O U M F, close), face_states_trio_close_r6b.jpg (Charlie,
-  Ricky), face_states_medium_r6b.jpg (all three at a medium close-up, 3/4: rest, blink, look, A, O, M).
+  Max), face_states_medium_r6b.jpg (all three at a medium close-up, 3/4: rest, blink, look, A, O, M).
 - Rest identity (split rig ON vs OFF, 36 shots: 18 poses incl. run / draw lunge / sing / jump / throw / shield / chord / sustain /
   dance / hang, 3/4 + back, 1080p): at most 455 of 2,073,600 pixels differ by > 8/255 (0.02%), all at mesh edges / shadow
   boundaries (float re-composition of the joint offsets); run-to-run noise is 0, so these are real but invisible (checked zoomed).
-- Canon audit at 2.5: canon_audit_jade_3x_r6b.jpg (tools/models_gate.py audit), canon_audit_charlie_ricky_r6b.jpg,
+- Canon audit at 2.5: canon_audit_jade_3x_r6b.jpg (tools/models_gate.py audit), canon_audit_charlie_max_r6b.jpg,
   canon_audit_faces_inscene_r6b.jpg. Results below.
 - Default identity after ALL edits: carve 86.8 / 104.6, native 1.25 86.8 / 104.6, 25 1.25 bench shots: max diff 0. The 2.5 path
   without the rig is unchanged by the gate B code (40 shots vs the r6b gate renders: max diff 0).
@@ -146,7 +146,7 @@ Determinism: all pure functions of the inputs; nothing is cached across frames e
   small pale-blue dot, ONE orange band per upper arm, 1420 MHz patch on her LEFT upper arm, back = big dot + RARE EARTH on one line.
 - [PASS] pants: full-length baggy navy cargo, pockets + flaps, pooled hem over chunky white sneakers, orange straps hanging.
 - [PASS] headphones AROUND THE NECK (Jade only): black band, dark cups with orange rims on the collar; never on the ears.
-- [PASS] no glasses on anyone; no headphones on Charlie / Ricky; Charlie keeps his flat cap (hatless variant only where the hat is a prop).
+- [PASS] no glasses on anyone; no headphones on Charlie / Max; Charlie keeps his flat cap (hatless variant only where the hat is a prop).
 - [CAVEAT] hair down + a forward-pitched head from above (118.4 lunge): the near cup can be hidden by the side lock / jaw.
 
 ## REQUESTS
@@ -182,7 +182,7 @@ To the coordinator: flipping the split rig on everywhere = FIGRIG default (one l
 1. "Pale stick across the loose hair" = the 2.5 strand grooves (2 base voxels deep = the full 1.6-unit hair shell) cut THROUGH to
    the skin-coloured scalp; looking down a groove (bent forward, from behind) showed a skin line. Not a pencil / headphone part
    (both checked). Fix (HI): the scalp under the hair is painted hair colour (Jade: outside the face window above y 80 / 82.5;
-   Ricky: same idea above y 88.5), plus a backing hair sheet inside Jade's back curtain (gaps between clumps show hair).
+   Max: same idea above y 88.5), plus a backing hair sheet inside Jade's back curtain (gaps between clumps show hair).
    Spring pieces now overlap their neighbours by a 3-voxel band (sdf.js splitMesh band; identical faces at rest), so a swinging
    hairBack / strap never opens a crack. A ~8-px pale fleck remains at 118.767 near the crown (the canon centre part / forehead
    seen from above); the stick is gone.

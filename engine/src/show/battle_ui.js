@@ -45,7 +45,7 @@ export const BATTLE = {
   ownsSubs: [[107.03, 123.41], [143.36, 154.49]],   // the message window IS the subtitle in these ranges (123.41: line 33's
                                                     // hold ends; act3/act4 currentSub would otherwise pop the stale line 33 back for 0.23 s)
   // ---- party intros (stage stops: each spotlight slam pops that hero's row)
-  intro: { jade: 107.615, charlie: 108.195, ricky: 108.835 },
+  intro: { jade: 107.615, charlie: 108.195, max: 108.835 },
   // ---- enemies (109.14 舞台: the list fills one name per 8th, empty ♥)
   enemiesIn: 109.14,
   enemies: [
@@ -67,21 +67,21 @@ export const BATTLE = {
 
 /** active (highlighted) heroes per turn: [t, [ids]] — the first id is the one that acts first */
 export const ACTIVE = [
-  [107.615, ['jade']], [108.195, ['charlie']], [108.835, ['ricky']], [109.14, []],
+  [107.615, ['jade']], [108.195, ['charlie']], [108.835, ['max']], [109.14, []],
   [110.41, ['jade']],                       // Turn 1 JADE: 不用背语法 我只说出想法
-  [112.07, []], [112.33, ['ricky', 'charlie']],   // Turn 2 FIREFLY: ON BEAT (RUN + SHIP)
-  [113.68, []], [113.82, ['jade', 'ricky']],      // Turn 3 MOTH: UPDRAFT (PAINT + RUN)
+  [112.07, []], [112.33, ['max', 'charlie']],   // Turn 2 FIREFLY: ON BEAT (RUN + SHIP)
+  [113.68, []], [113.82, ['jade', 'max']],      // Turn 3 MOTH: UPDRAFT (PAINT + RUN)
   [115.30, []], [115.6, ['jade', 'charlie']],     // Turn 4 BEETLE: BREAK (PAINT + SHIP)
-  [116.88, []], [117.23, ['charlie']], [117.65, ['jade', 'ricky', 'charlie']],   // Turn 5 BOSS: GUARD, triple tech
+  [116.88, []], [117.23, ['charlie']], [117.65, ['jade', 'max', 'charlie']],   // Turn 5 BOSS: GUARD, triple tech
   [119.02, []], [121.745, ['charlie']], [122.0, []],
-  [143.48, ['jade']], [147.6, ['jade', 'ricky', 'charlie']], [149.22, []],
+  [143.48, ['jade']], [147.6, ['jade', 'max', 'charlie']], [149.22, []],
 ];
 /** a hero acts: white flash on their portrait (item-slot flash, half-1 HUD grammar) */
 export const ACTS = [
-  [111.705, 'jade'], [112.33, 'ricky'], [112.56, 'ricky'], [112.78, 'ricky'], [113.28, 'charlie'],
-  [113.82, 'jade'], [114.95, 'ricky'], [115.6, 'jade'], [116.11, 'charlie'], [116.51, 'charlie'],
-  [117.23, 'charlie'], [118.017, 'jade'], [118.175, 'ricky'], [118.278, 'jade'], [118.38, 'charlie'],
-  [121.745, 'charlie'], [147.358, 'jade'], [148.191, 'jade'], [148.59, 'ricky'], [148.989, 'charlie'],
+  [111.705, 'jade'], [112.33, 'max'], [112.56, 'max'], [112.78, 'max'], [113.28, 'charlie'],
+  [113.82, 'jade'], [114.95, 'max'], [115.6, 'jade'], [116.11, 'charlie'], [116.51, 'charlie'],
+  [117.23, 'charlie'], [118.017, 'jade'], [118.175, 'max'], [118.278, 'jade'], [118.38, 'charlie'],
+  [121.745, 'charlie'], [147.358, 'jade'], [148.191, 'jade'], [148.59, 'max'], [148.989, 'charlie'],
 ];
 /** ♥ meter events [t, enemy id, +n]. Each one also floats a ♥+n tag at that enemy's anchor. */
 export const HEARTS = [
@@ -100,7 +100,7 @@ export const CONVERT = [[113.28, 'firefly'], [114.95, 'moth'], [116.51, 'beetle'
 /** extra floating tags [t, kind, target]: kind 'miss' | 'guard' */
 export const TAGS = [
   [111.705, 'miss', 'jade'], [112.33, 'miss', 'jade'], [112.56, 'miss', 'jade'],    // the syntax books land around her
-  [117.23, 'guard', 'charlie'], [117.311, 'miss', 'jade'], [117.406, 'miss', 'ricky'],  // 也不怕: the wave hits nobody
+  [117.23, 'guard', 'charlie'], [117.311, 'miss', 'jade'], [117.406, 'miss', 'max'],  // 也不怕: the wave hits nobody
 ];
 /** the message window's third line (battle text). '' clears it. */
 export const ACTION = [
@@ -113,7 +113,7 @@ export const ACTION = [
   [117.65, 'PAINT + RUN + SHIP'], [118.38, 'LADYBUG · CATERPILLAR ♥ MAX'], [118.469, 'CATERPILLAR → BRIDGE', 'green'],
   [118.659, 'LADYBUG → BUTTON', 'green'], [119.02, 'Every bug is a feature now.', 'green'],
   [143.36, ''], [143.48, 'THE ERASER looms over the page.', 'red'], [147.358, "You can't draw without erasing."],
-  [147.793, 'GLIDER lifts JADE up!'], [148.191, 'PAINT: pink, like her pencil cap'], [148.59, 'RUN: RICKY plays the color'],
+  [147.793, 'GLIDER lifts JADE up!'], [148.191, 'PAINT: pink, like her pencil cap'], [148.59, 'RUN: MAX plays the color'],
   [148.989, 'SHIP: CHARLIE gives it a hat'], [149.22, 'THE ERASER joined the party! Class: UNDO', 'gold'],
 ];
 /** (r5) act4_r5's `> you` is ENTERed on 147.693 (y/o/u on the 16ths from 147.394): the ENTER line and the first ♥ move with it */
@@ -163,12 +163,12 @@ const GOLD = '#f5c542', GOLD_HI = '#ffe58a', WHITE = '#ffffff', GREEN = '#4fd06a
 const RAINBOW = ['#ff4d6d', '#ff7a3d', '#ffb02e', '#ffe14d', '#b6e84a', '#4fd06a', '#2ec4a6', '#2bb4e8', '#3b7bff', '#6a5cff', '#a35cff', '#e858d0'];
 const CLASS_COL = { SHIP: '#cdae74', RUN: '#7fc4ff', UNDO: '#ff9ec0' };
 const ACT_COL = { red: '#ff8a9a', green: LIME, gold: GOLD_HI };
-const HEROES = [['jade', 'JADE', 'PAINT'], ['charlie', 'CHARLIE', 'SHIP'], ['ricky', 'RICKY', 'RUN']];
+const HEROES = [['jade', 'JADE', 'PAINT'], ['charlie', 'CHARLIE', 'SHIP'], ['max', 'MAX', 'RUN']];
 const CMD_ITEMS = ['FIGHT', 'PAINT', 'RUN', 'SHIP', 'TECH'];
 /** preview-only anchor fallbacks (normalized screen, top-left origin), roughly where the mocks put things */
 export const DEFAULT_ANCHORS = {
   ladybug: [0.14, 0.42], beetle: [0.25, 0.38], moth: [0.36, 0.30], caterpillar: [0.45, 0.44], firefly: [0.52, 0.28],
-  jade: [0.56, 0.40], charlie: [0.65, 0.38], ricky: [0.74, 0.40], eraser: [0.5, 0.22],
+  jade: [0.56, 0.40], charlie: [0.65, 0.38], max: [0.74, 0.40], eraser: [0.5, 0.22],
 };
 
 // =================================================================== pure state
@@ -210,7 +210,7 @@ export function convertedAt(t, id) { return CONVERT.some(([e, who]) => who === i
 export function activeAt(t) { return lastAt(t, ACTIVE)?.[1] || []; }
 /** party roster at t: ids in order (3 heroes, + features one per 8th, + the eraser) */
 export function partyAt(t) {
-  const out = ['jade', 'charlie', 'ricky'];
+  const out = ['jade', 'charlie', 'max'];
   const R = BATTLE.recruit;
   if (t >= 140) out.push(...R.order); else R.joins.forEach((e, i) => { if (on(t, e)) out.push(R.order[i]); });
   if (t >= 140 && on(t, BATTLE.final.join)) out.push('eraser');
@@ -356,14 +356,14 @@ const SWIRL_FS = /* glsl */`
 export async function makeBattleUI(ctx, { fallbackAnchors = false } = {}) {
   await loadFonts(['fp12', 'fp10', 'fp8']);
   const lib = ctx.lib;
-  const need = ['portrait_jade', 'portrait_charlie', 'portrait_ricky', 'eraser_redeemed', ...BATTLE.enemies.map((e) => e.fsprite)];
+  const need = ['portrait_jade', 'portrait_charlie', 'portrait_max', 'eraser_redeemed', ...BATTLE.enemies.map((e) => e.fsprite)];
   if (lib.has('portrait_jade_hairdown')) need.push('portrait_jade_hairdown');
   await lib.preload(need.filter((n) => lib.has(n)));
   // ---- portraits (16 px, half-1 HUD art; Jade hair DOWN: she holds the pencils all second half)
   const P = {};
   const fr0 = (name) => { const s = lib.get(name); return [s.img, 0, 0, s.w, s.h]; };
   const jadeSrc = lib.has('portrait_jade_hairdown') ? fr0('portrait_jade_hairdown') : [jadePortraitHairDown(lib), 0, 0, 32, 32];
-  P.jade = fitSprite(...jadeSrc, 16); P.charlie = fitSprite(...fr0('portrait_charlie'), 16); P.ricky = fitSprite(...fr0('portrait_ricky'), 16);
+  P.jade = fitSprite(...jadeSrc, 16); P.charlie = fitSprite(...fr0('portrait_charlie'), 16); P.max = fitSprite(...fr0('portrait_max'), 16);
   for (const e of BATTLE.enemies) P[e.id] = lib.has(e.fsprite) ? fitSprite(...fr0(e.fsprite), 16) : null;
   P.eraser = lib.has('eraser_redeemed') ? fitSprite(...fr0('eraser_redeemed'), 16) : null;
   const flowers = Array.from({ length: 8 }, (_, i) => flowerCanvas(i, 3));

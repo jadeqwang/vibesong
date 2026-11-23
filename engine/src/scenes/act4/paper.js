@@ -1,7 +1,7 @@
 // ACT IV · PAPER cutscenes. The bridge cutscene clips (media/cutscenes/, see its README) play frame-exact through
 // core/video.js VideoClip: frame = round((t - slot in) * 30). Subtitles stay on top in the handwritten (kai) style.
 //   act4.paper_jade_sing  125.769 -> 128.180  Jade sings (lip-sync B, lag 0.00): the 1920x1080 sketchbook card, full frame
-//   act4.paper_listen     128.180 -> 129.385  split frame Charlie | Ricky (centre ~50 % crops; Ricky's face at ~0.45)
+//   act4.paper_listen     128.180 -> 129.385  split frame Charlie | Max (centre ~50 % crops; Max's face at ~0.45)
 // The CLIPS table below is the single place to swap takes; the split frame auto-prefers the *_play_bridge_1 (playing
 // guitar) clips when they exist and falls back to the *_listen_bridge_1 clips.
 // buildPaper() (framed paper stills with code-driven motion) is still used by the recap montage and as a fallback if a
@@ -29,7 +29,7 @@ export const CLIPS = {
     : JADE_SING_V47 === 'v48' ? CUT + 'jade_sing_bridge_1/fallback_card_v48.mp4'
     : CUT + `jade_sing_bridge_1/fallback_card_v47_shift${JADE_SING_V47}.mp4`,
   charlie: [CUT + 'charlie_play_bridge_1/charlie_play_bridge_1.mp4', CUT + 'charlie_listen_bridge_1/charlie_listen_bridge_1.mp4'],
-  ricky: [CUT + 'ricky_play_bridge_1/ricky_play_bridge_1.mp4', CUT + 'ricky_listen_bridge_1/ricky_listen_bridge_1.mp4'],
+  max: [CUT + 'max_play_bridge_1/max_play_bridge_1.mp4', CUT + 'max_listen_bridge_1/max_listen_bridge_1.mp4'],
 };
 export const SLOTS = {
   'act4.paper_jade_sing': {
@@ -40,7 +40,7 @@ export const SLOTS = {
   'act4.paper_listen': {
     frames: [
       { id: 'charlie_listen_bridge_1', img: 'charlie_listen.jpg', x: 0.27, y: 0.575, h: 0.66, push: [1.03, 1.0], drift: [0.006, 0], note: 'Charlie listens, silent reaction' },
-      { id: 'ricky_listen_bridge_1', img: 'ricky_listen.jpg', x: 0.73, y: 0.575, h: 0.66, push: [1.0, 1.03], drift: [-0.006, 0], note: 'Ricky listens, silent reaction', right: true },
+      { id: 'max_listen_bridge_1', img: 'max_listen.jpg', x: 0.73, y: 0.575, h: 0.66, push: [1.0, 1.03], drift: [-0.006, 0], note: 'Max listens, silent reaction', right: true },
     ],
     subs: [35],
   },
@@ -168,7 +168,7 @@ const SLOT_CLIPS = {
   'act4.paper_jade_sing': { panels: [{ src: CLIPS.jade_sing, x0: 0, w: 1, crop: [0, 0, 1, 1] }], subs: [34, 35], subPos: { x: 0.72, y: 0.1 } },   // beside the card, off her sheet
   'act4.paper_listen': { panels: [
     { src: CLIPS.charlie, x0: 0, w: 0.5, crop: [0.25, 0, 0.5, 1] },                 // centre 50 %
-    { src: CLIPS.ricky, x0: 0.5, w: 0.5, crop: [0.20, 0, 0.5, 1] },                  // Ricky's face sits at ~0.45
+    { src: CLIPS.max, x0: 0.5, w: 0.5, crop: [0.20, 0, 0.5, 1] },                  // Max's face sits at ~0.45
   ], subs: [35] },
 };
 

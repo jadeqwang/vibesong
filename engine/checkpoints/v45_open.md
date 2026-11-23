@@ -37,4 +37,4 @@ Changes (uncommitted):
 Backup: engine/out/bak_v45/v45_open/cold_open.js.v44 (or just set STRUM_V45 = null; the new tex files are inert then).
 Review (540p, audio): engine/out/review/v45/v45_open/open_0-8_{v44,strum,groove}.mp4, closeup_L-v44_M-strum_R-groove_0-3.4.mp4 (Charlie 1.5x crop,
 3-up), stills/ (1080p). Spend $0.13 (1 NBP edit).
-Canon: Charlie keeps his flat cap in every frame (page is graphite by design, as approved); no Jade/Ricky on the page.
+Canon: Charlie keeps his flat cap in every frame (page is graphite by design, as approved); no Jade/Max on the page.

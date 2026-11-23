@@ -28,7 +28,7 @@ Everything below is in world game-pixels (y up). These are the constants in `LAU
 
 | Hero | x | Anim / strip | Notes |
 |---|---|---|---|
-| Ricky | `LAUNCH.party.ricky` = **54** | `idle` | guitar ready |
+| Max | `LAUNCH.party.max` = **54** | `idle` | guitar ready |
 | Charlie | `LAUNCH.party.charlie` = **96** | `idle` (hat on) | |
 | Jade | `LAUNCH.party.jade` = **138** | `drum` frame 0, **pencil: true (hair DOWN)** | both pencils in hand: ready for B's triplet-roll drumming |
 
@@ -39,7 +39,7 @@ Everything below is in world game-pixels (y up). These are the constants in `LAU
 - **Pressure plates (game-design pass):** three recessed plates, one per hero, centred on `LAUNCH.party` x (54 / 96 / 138),
   `LAUNCH.plates.w` = 26 px wide, flush with the ground: their frame sits at y 56..59 and a pressed pad is flush with
   `groundTop` (feet stay at **y = 60**). Pressed (latched, glowing yellow) front to back: 从 72.466 (Jade), 这里 72.656 (Charlie),
-  出 73.057 (Ricky, trailing: his plate completes the exit) = `LAUNCH.plates.step`; all three are pressed at 77.757. A dotted wire per plate runs along the grass
+  出 73.057 (Max, trailing: his plate completes the exit) = `LAUNCH.plates.step`; all three are pressed at 77.757. A dotted wire per plate runs along the grass
   (y 56..58) from the plate to the foot of 出 (x 186), yellow when pressed. `buildLaunchSet` builds them (`set.plates`,
   `set.pressed(t)`); after 77.757 B decides whether they stay lit when the heroes leave them (they are latched by default).
   The `EXIT n/3` label is gone by 74.06.
@@ -74,4 +74,4 @@ BuildBar(), ZUI.BANNER); bar.update(t)`; panel 216x15 at UI x 52..268, y 164..17
 ## HUD at 77.757
 
 `hud.set({ active: null, slot: null, jadeHair: 'down', loc: locAt(t) })`: no active-hero highlight on the frame (the last
-one, Ricky on his plate, ends at 73.955). The hat counter in Charlie's 2nd item slot is gone from 72.125 (Act II only).
+one, Max on his plate, ends at 73.955). The hat counter in Charlie's 2nd item slot is gone from 72.125 (Act II only).

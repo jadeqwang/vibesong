@@ -15,7 +15,7 @@ another unit's scene.
 | type.zhan | 94.204-100.5 | 24 "...just blossoms" | big graphite 绽 drawn **one stroke per beat** (11 strokes on the 11 beats 94.204..98.292), last stroke on "blossoms", then it opens slightly and the strokes she just drew take a petal wash; gloss = the sung line in English, written in word by word as sung |
 | type.wutai | 109.09-110.41 | 27 世界 是我的舞台 | 舞 and 台 together on ONE shot (proposal A): 舞 top-left in the rose light, 台 top-right in the teal light, gloss "the world is my stage" top centre |
 | type.couplet | 123.354-125.769 | 34 是一幅画 也是一段代码 | split couplet (below) |
-| type.da | 125.769-128.9 | 35 一笔一画 都是我的回答 | big graphite 答 in the bridge card's right margin, drawn stroke by stroke while "一笔一画 都是我的" is sung; held over the 128.18 cut onto the Charlie / Ricky split frame (moved onto the seam between the two portraits, clear of both faces) through the sung 答 (128.62); gloss "every stroke is my answer" |
+| type.da | 125.769-128.9 | 35 一笔一画 都是我的回答 | big graphite 答 in the bridge card's right margin, drawn stroke by stroke while "一笔一画 都是我的" is sung; held over the 128.18 cut onto the Charlie / Max split frame (moved onto the seam between the two portraits, clear of both faces) through the sung 答 (128.62); gloss "every stroke is my answer" |
 
 **The look.** Moongazing's device (the held 你 over a small "I miss you.", 04_hook.js: ~540 px brush character in the 留白, ink creeping, 34 px
 italic gloss) done in this video's own big-hanzi language: Make Me a Hanzi outlines drawn **stroke by stroke in true stroke order** (the
@@ -52,7 +52,7 @@ Frame-by-frame 540p stills 59.30-60.70, first frame of each flash (luma mean-abs
 | 59.975 | 59.967 (-94 ms) | 60.067 | 60.061 | +6 ms |
 | 60.425 | 60.433 (-45 ms) | 60.467 | 60.478 | -11 ms |
 
-The whole "oh" event moves together (Ricky's chord click, switch, sparkle, 0.45 flash, shake); it now sits 50-90 ms after the sung onsets,
+The whole "oh" event moves together (Max's chord click, switch, sparkle, 0.45 flash, shake); it now sits 50-90 ms after the sung onsets,
 on the drum grid.
 
 ## Commands (from engine/, `export TMPDIR=$PWD/out/dev/tmp`)
@@ -89,7 +89,7 @@ Backups of the type files at M1: engine/out/bak_v4b/type/{beats,lib,couplet,over
    台 on card 05) are removed. If stage_3d puts another shot inside the span, onTop() splits the entry so the type stays on top.
    In the M2 render, stage_3d already holds the 3D band shot through 110.41.
 2. **答 persists across the 128.18 cut** to 128.9 (`type.da` + its split `type.da#1`). Card timing is unchanged. In the original right-margin spot it
-   would sit on Ricky's face, so after the cut it moves onto the seam between the two portraits (BIG.da.after: box centred, S 0.42 H,
+   would sit on Max's face, so after the cut it moves onto the seam between the two portraits (BIG.da.after: box centred, S 0.42 H,
    light paper halo; gloss at 0.515 H between them). It is on screen when 答 is sung (128.62) and fades 128.82-128.9.
 3. **绽's gloss is English**, the sung line "everything I love about life just blossoms", 0.036 H, written in word by word from lyrics_timed
    (lib.js gloss() now takes `n` = characters written, measured per prefix).
@@ -109,7 +109,7 @@ Sheets: m2_085-135_sheet_01..04.jpg, m2_055-062_sheet_01.jpg (1 fps, labelled in
 | Cut-vs-grid, others in range (FYI) | 57.433 is +88 ms (chorus 1, outside my snap window; Tier 1 listed it), 107.167 is -71 ms, 121.400 is +58 ms, 113.833 is -52 ms (stage_3d's). |
 | UI budget | Type frames hold only their type + its gloss: no HUD, no bar. Clear frames respected: 绽 starts at 94.204 (drop 1 ends 94.204), the couplet starts at 123.354 (the flood ends 123.354), and nothing from type falls in 80.81-94.204 or 119.0-123.354. Stage_3d's "!" markers at 108-109 and BUG → FEATURE stamps are theirs. |
 | Subtitle audit | One style throughout (the rounded bar, its pixel twin in chorus 1). No line is both type and bar: no bar on 94.2-100.1 (绽), 109.1-110.4 (舞台), 123.35-129.34 (couplet + 答). Lines 26, 28, 30, 32, 36 and 37 keep the bar. |
-| Faces | 答 stays clear of Jade's, Charlie's and Ricky's faces (margin, then the seam). 舞台 sits above the players. 绽 sits in the ruins. |
+| Faces | 答 stays clear of Jade's, Charlie's and Max's faces (margin, then the seam). 舞台 sits above the players. 绽 sits in the ruins. |
 
 Open after M2: the 0-14 s gloss (yibi) gets re-checked after open_close lands. At 540p, 绽's English gloss (0.036 H ≈ 19 px) is small but
 legible, and 39 px at 1080p.

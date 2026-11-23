@@ -19,9 +19,9 @@ v2 deliverables in out/review/prebattle/: prebattle_v2.mp4 (85-108, 960x540, aud
 stills_v2/prebattle_v2_<t>.png (87.5 89.0 90.7 91.5 95.5 97.5 100.4 104.0) + extra_86.8/92.2/94.62/100.6, jade_canon_crops_3x_v2.jpg,
 seam_v2_86.385.jpg + seam_v2_107.15.jpg (frames in seams_v2/). v1 files kept alongside.
 v2 changes (coordinator notes 1-6): S4 3/4 wide over the sea gap (915,108,215) -> pans slabs -> crossing; S2a Charlie medium /
-S2b cap follow (capAt) / S2c Ricky over-the-shoulder; because: condensed monumental letters (b 158, cause 106 tall), gate at
+S2b cap follow (capAt) / S2c Max over-the-shoulder; because: condensed monumental letters (b 158, cause 106 tall), gate at
 x 850, bite on the b's bowl corner + white rub + 70 crumbs, Charlie holds the cap (shield), camera arcs 100.12-100.75 from the
-word to Ricky's foot test; slash = wind-up / strike / hold phases + push-in on Jade; party fans out in z after 86.45; checker
+word to Max's foot test; slash = wind-up / strike / hold phases + push-in on Jade; party fans out in z after 86.45; checker
 patch = vertical streak; co-op cams moved past the gate (x 902 / 872). Max saturated fraction 22% (107.0, existing).
 
 (v1 state, for reference:)
@@ -48,21 +48,21 @@ Render with native heroes (coordinator, 2026-10-16): ~69 units tall; use g.hand(
   missing-texture checker overlay for one avenue cypress. Helpers heroJoints/setJ (joint overrides), headTop, heroH, putHero.
 - drop.js: party decelerates from the turn hand-off (86.385 identical); 5 slashes 86.63-87.13 (big FIXTURES slab on the
   86.87 accent), freeze tau() over both stops; Charlie's cap tags in order 88.62/88.86/89.12/89.4/89.68 (numbered pings);
-  Ricky aims; 89.95 beam through the slabs in Charlie's order; 91.11 swing into a crosswise plank bridge (x 700, z 24-260);
+  Max aims; 89.95 beam through the slabs in Charlie's order; 91.11 swing into a crosswise plank bridge (x 700, z 24-260);
   Jade flicks each plank coloured as she crosses (flickT); hey hey hey kept. Cameras S1-S5 (S4 now from mesa A looking
   back; the compose s88 sea column is hidden in this scene via an update wrapper — make3D is async, must be awaited).
 - verse2.js: room 1 remix (Jade flip vault 94.42-94.889 with a full somersault; Charlie cap-trampoline bounce 94.97-95.8;
-  Ricky heavy hop + stomp 95.831, drop 96.613); blocks colour on touch (lp.all); ladybug rides the cap; beetle loop
+  Max heavy hop + stomp 95.831, drop 96.613); blocks colour on touch (lp.all); ladybug rides the cap; beetle loop
   95.84-97.07; firefly cutaway 97.07-97.88 with the 3-frame checker glitch at 97.45-97.55 on avenue tree 1; crane;
-  because with b|e(flat)|cause, Ricky's two-tap foot test 100.2-100.62, step 100.66; Charlie beyond with the cap;
-  co-op crossing kept + the moth in Ricky's beam bonking at 104.396 / 104.803; tripod + beam use posed hands.
+  because with b|e(flat)|cause, Max's two-tap foot test 100.2-100.62, step 100.66; Charlie beyond with the cap;
+  co-op crossing kept + the moth in Max's beam bonking at 104.396 / 104.803; tripod + beam use posed hands.
 - paintlog.js: PATH_V2 {x0 588, x1 820, t1 99.0} + jadeV2X(t) (Jade's feet and the colour path share it).
 - tools/pbstills.sh + tools/pb_strip.py (stills + strip sheet).
 
 ## Gap list (v1)
 - Slashes read as a dark ribbon + ground streak + slab; Jade's arm swing is a joint override on the carve/native rig (fast, 0.12 s), small in S1.
-- S2 (88.48-89.95) is wide: the hat is small, pings + numbers carry the order. Ricky's "aim" is a pose + yaw track only.
-- The swing (91.11) is seen from mesa A; the sea arcade frames the bottom at 91.1-91.5. Ricky brushes the camera at ~92.45.
+- S2 (88.48-89.95) is wide: the hat is small, pings + numbers carry the order. Max's "aim" is a pose + yaw track only.
+- The swing (91.11) is seen from mesa A; the sea arcade frames the bottom at 91.1-91.5. Max brushes the camera at ~92.45.
 - Remix: Charlie's cap-trampoline is the voxfig capGeo cap (beige), the ladybug ~6 units on it. Beetle in C2 is small/low in frame.
 - because: the letters are pixel-font block letters (~hero height, not monumental); the eraser bite (top corner of the b ascender)
   is hard to see in the because shot (camera from the +x side); crumbs are there.

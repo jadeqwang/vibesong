@@ -1,10 +1,10 @@
-"""Charlie / Ricky PLAYING first frames: nano-banana-pro edits of waist-up crops of the v9 paper lineup, dusk like ff_<n>1."""
+"""Charlie / Max PLAYING first frames: nano-banana-pro edits of waist-up crops of the v9 paper lineup, dusk like ff_<n>1."""
 import sys
 sys.path.insert(0, "/home/jade/Documents/vibesong/tools/gen"); import cf
 O = "media/cutscenes/_work/play/"
 WHO = {"charlie": ("the young man with curly dark hair, a beige flat newsboy cap and a charcoal tee, playing his acoustic guitar "
                    "on a brown strap", "his right hand strumming the strings over the sound hole, his left hand fretting a chord on the neck"),
-       "ricky": ("the young man with short black hair and a blue and white vertical-striped shirt with rolled sleeves, playing his "
+       "max": ("the young man with short black hair and a blue and white vertical-striped shirt with rolled sleeves, playing his "
                  "natural-wood Stratocaster-style electric guitar on a navy strap",
                  "his right hand holding a pick over the strings between the pickups, his left hand fretting a chord on the neck")}
 n = sys.argv[1]; who, hands = WHO[n]

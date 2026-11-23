@@ -47,13 +47,13 @@ export function patchVoxelEdges(material, voxelWorldSize, edge = 0.2) {
  *  per figure with buildFigure(model, mat, { rig: false }). Carve and native 1.25 have no rig data: unchanged either way. */
 export const FIGRIG = (() => { try { const q = new URLSearchParams(globalThis.location?.search || '').get('figrig'); if (q !== null) return !(q === '0' || q === 'false'); } catch (e) { /* no location */ }
   return globalThis.FIGRIG !== false; })();
-/** model for a hero variant ('jade_up' | 'jade_down' | 'charlie' | 'charlie_nohat' | 'ricky') from the active source */
+/** model for a hero variant ('jade_up' | 'jade_down' | 'charlie' | 'charlie_nohat' | 'max') from the active source */
 export function figureModel(vname, turn, src = FIGURE_SRC) {
   if (src === 'native') return nativeModel(vname);
   const V = turn.heroes[vname]; return carveFigure(V, { u: turn.unitsPerPx ?? (V.source === 'art' ? 0.64 : 0.6) });
 }
 
-const HEROES = ['jade_up', 'jade_down', 'charlie', 'ricky'];
+const HEROES = ['jade_up', 'jade_down', 'charlie', 'max'];
 const D2R = Math.PI / 180;
 
 // ------------------------------------------------------------------------------------------------ loading
@@ -151,7 +151,7 @@ const W0 = 48, H0 = 86, BL = 85, CX = 24;
 const PAL = {
   jade: { skin: '#f0c29c', skinD: '#d9a27c', hair: '#1c1616', hairH: '#3a2c2c', jacket: '#f5f3ef', jacketD: '#d9d6d0', stripe: '#ff7a1a', top: '#1b1b22', pants: '#1f2a4a', pantsD: '#18213b', strap: '#ff7a1a', shoe: '#f2f2f2', sole: '#b9b9bf', dot: '#8cc8ff', eye: '#1a1414', mouth: '#c4504a', blush: '#f2a08c' },
   charlie: { skin: '#dba277', skinD: '#c08560', hair: '#3a2618', hairH: '#5a3c26', cap: '#cdae74', capD: '#a88a54', tee: '#3c3c42', teeD: '#2e2e33', jeans: '#2f5ea8', jeansD: '#264e8e', boot: '#6b4428', bootD: '#4f3120', eye: '#1a1414', mouth: '#a65040' },
-  ricky: { skin: '#c98d5e', skinD: '#ab734a', hair: '#121212', hairH: '#2a2a2a', s1: '#5b8fd6', s2: '#f2f4f8', jeans: '#2f5ea8', jeansD: '#264e8e', shoe: '#f2f2f2', sole: '#b9b9bf', eye: '#141010', mouth: '#a65040' },
+  max: { skin: '#c98d5e', skinD: '#ab734a', hair: '#121212', hairH: '#2a2a2a', s1: '#5b8fd6', s2: '#f2f4f8', jeans: '#2f5ea8', jeansD: '#264e8e', shoe: '#f2f2f2', sole: '#b9b9bf', eye: '#141010', mouth: '#a65040' },
 };
 const FONT = { R: ['110', '101', '110', '101', '101'], A: ['010', '101', '111', '101', '101'], E: ['111', '100', '110', '100', '111'], T: ['111', '010', '010', '010', '010'], H: ['101', '101', '111', '101', '101'] };
 function canvasView(w = W0, h = H0) {
@@ -627,7 +627,7 @@ export function buildFigure(model, material, { hero = 'jade', down = false, item
       items.bunPencils = bun;
     }
   }
-  if (hero === 'ricky') { // the Strat on its strap in front of the belly, neck to his left and up; the hands reach it by IK (poses)
+  if (hero === 'max') { // the Strat on its strap in front of the belly, neck to his left and up; the hands reach it by IK (poses)
     const uu = model.u; const gt = im(artItem('item_strat', (g) => { g.translate(0, -11 * uu, 0); g.rotateZ(-Math.PI / 2); }) || stratGeo(0.48));
     const holder = new THREE.Group(); holder.add(gt); J.body.add(holder); items.guitar = holder;
     holder.userData = { base: new THREE.Vector3(9 * uu, 8 * uu, 3 * uu), fret: new THREE.Vector3(22 * uu, 0, 3.5 * uu), strum: new THREE.Vector3(-3 * uu, 0, 4.5 * uu) };
@@ -735,7 +735,7 @@ function nativeItems(model, J, im, hero, down) {
       bun.add(a, b); items.bunPencils = bun;
     }
   }
-  if (hero === 'ricky' && N.strat) {
+  if (hero === 'max' && N.strat) {
     const holder = new THREE.Group(); holder.add(im(N.strat.geo)); (J.chest || J.body).add(holder); items.guitar = holder;   // r6 rig: on the chest (strap over the shoulder)
     holder.userData = { base: N.strat.base.clone().sub(J.chest ? J.chest.position : new THREE.Vector3()), fret: N.strat.fret.clone(), strum: N.strat.strum.clone() };
     holder.position.copy(holder.userData.base); holder.rotation.set(0.5, Math.PI / 2, 0);
@@ -848,7 +848,7 @@ export function pose(F, a, p, { hero = 'jade', pencil = false } = {}) {
   F._gtr47 = null;
   if (it.guitar && it.guitar.userData.slung) { it.guitar.position.copy(it.guitar.userData.slung.pos); it.guitar.quaternion.copy(it.guitar.userData.slung.quat); }   // native Charlie: on his back
   else if (it.guitar && it.guitar.userData.base) { it.guitar.position.copy(it.guitar.userData.base); it.guitar.rotation.set(0.5, Math.PI / 2, 0); }
-  let base = a.replace(/^(jade|charlie|ricky)_/, '').replace(/^hat_/, '').replace(/^back_/, '').replace(/_pencil$/, '').replace(/_hairdown$/, '');
+  let base = a.replace(/^(jade|charlie|max)_/, '').replace(/^hat_/, '').replace(/^back_/, '').replace(/_pencil$/, '').replace(/_hairdown$/, '');
   base = ({ power_chord: 'chord', run_hairdown: 'run', bun_pull: 'victory', twin_draw: 'draw_rainbow', erase: 'drum', dangle: 'hang', dangle_play: 'sustain', parachute_carry: 'parachute' })[base] || base;
   switch (base) {
     case 'run': case 'back_run': {
@@ -889,7 +889,7 @@ export function pose(F, a, p, { hero = 'jade', pencil = false } = {}) {
     case 'pull': { set('body', 14); set('shoulderR', 72, -6); set('shoulderL', 68, 6); set('elbowR', 35); set('elbowL', 40); set('hipR', 28); set('hipL', -22); set('kneeL', -15); break; }
     case 'chord': { set('body', -5); set('head', -9); set('hipR', 14); set('hipL', -14); set('kneeL', -6); bob(0.4 * Math.abs(s));
       if (it.guitar && it.guitar.userData.base) playGuitar(F, { strum: 2.6 * s, neck: 0.5 }); else { set('shoulderR', 25 + 12 * Math.max(0, s), -18); set('elbowR', 75 - 10 * s); set('shoulderL', 72, 22); set('elbowL', 85); } break; }
-    case 'sustain': { set('body', 13); set('head', 12); set('hipR', 20); set('hipL', -12); set('kneeR', -14); set('kneeL', -6); // leaning back, neck up (k08b Ricky)
+    case 'sustain': { set('body', 13); set('head', 12); set('hipR', 20); set('hipL', -12); set('kneeR', -14); set('kneeL', -6); // leaning back, neck up (k08b Max)
       if (it.guitar && it.guitar.userData.base) playGuitar(F, { strum: 0, neck: 0.95, lift: 2 }); else { set('shoulderR', 140, -20); set('elbowR', 20); set('shoulderL', 80, 18); set('elbowL', 80); } break; }
     case 'dance': { set('shoulderR', 60 + 50 * s, -25); set('shoulderL', -30 * s, 30); set('elbowR', 40); set('elbowL', 40); set('hipR', 18 * s); set('hipL', -18 * s); set('kneeR', -20 * Math.max(0, s)); set('kneeL', -20 * Math.max(0, -s)); bob(1.2 * Math.abs(s)); break; }
     case 'hang': { set('shoulderR', 178, -6); set('shoulderL', 178, 6); set('hipR', 6 + 4 * s); set('hipL', -6 - 4 * s); set('kneeR', -12); set('kneeL', -18); break; }
@@ -897,7 +897,7 @@ export function pose(F, a, p, { hero = 'jade', pencil = false } = {}) {
     default: { // idle / back / anything unknown: breathing stand
       armsA(9 + 2 * s); set('elbowR', 10); set('elbowL', 10); set('head', 2 * s); bob(0.3 * (0.5 + 0.5 * s));
       if (pencil) { set('elbowR', 35); set('elbowL', 35); }
-      if (it.guitar && it.guitar.userData.base && hero === 'ricky') playGuitar(F, { strum: 0.6 * s, neck: 0.45 });   // Ricky idles with his hands on the Strat
+      if (it.guitar && it.guitar.userData.base && hero === 'max') playGuitar(F, { strum: 0.6 * s, neck: 0.45 });   // Max idles with his hands on the Strat
     }
   }
 }

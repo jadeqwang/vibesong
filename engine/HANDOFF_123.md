@@ -11,7 +11,7 @@ shot (from 122.35) descending onto the same camera as before. The battle UI (src
 - **Camera at 123.354 (unchanged):** perspective, position (1380, 52, 610), looking at (1350, 36, 430), fov 52
   (`HANDOVER_CAM` exported from act3/rap.js).
 - **Party (unchanged x/z, facing -x, rotY 0):** Jade (1378, **16**, 454) `sing` hair DOWN (pencils in hand), Charlie
-  (1402, **16**, 442) idle **with his cap on**, Ricky (1424, 10, 460) `sustain`. CHANGED: Jade and Charlie stand ON the stage
+  (1402, **16**, 442) idle **with his cap on**, Max (1424, 10, 460) `sustain`. CHANGED: Jade and Charlie stand ON the stage
   disc (top y = 16); at y = 10 their feet were buried 6 units in it.
 - **Features: CHANGED to the creatures module** (src/core/creatures, `makeMorph` per bug, upright stance, scale `CAST_S` = 2.0 x VOXEL),
   owned by the act3 battle cast (`getCast(W, ctx)` in act3/battle_cast.js; not part of `W.reset()`). The old sprite bugs

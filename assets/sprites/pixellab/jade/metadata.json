@@ -1,0 +1,36 @@
+{
+  "group_id": "2faf81f3-d2dd-4733-86d3-ccca9cd55674",
+  "states": [
+    {
+      "character": {
+        "id": "660905c5-039e-4e66-9bf1-f9a51ef3c321",
+        "name": "Idle",
+        "prompt": "young East Asian woman, long black hair tied up in a high bun with two yellow pencils stuck through the bun crossing in an X like hair sticks, one pencil with a blue eraser cap and one with a pink eraser cap, both eraser ends pointing up; large dark eyes; black over-ear headphones with orange rims resting around her neck; cropped white racer jacket with a band collar, one horizontal orange stripe across the chest and one horizontal orange band around each upper arm, small round black-and-white patch on her left upper arm; black high-neck crop top showing a strip of bare midriff; very baggy wide-leg navy cargo pants with long orange straps hanging from belt to knee; chunky white sneakers",
+        "size": {
+          "width": 88,
+          "height": 88
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-11-23T19:09:17.310736+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-23T19:11:35.115959"
+}

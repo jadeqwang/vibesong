@@ -14,13 +14,13 @@ OUT = os.path.join(ROOT, 'out', 'review', 'models')
 K = 1.3                                  # native world scale (heroes.js SCALE): bench framings scale with it
 CAM = dict(yaw=0, pitch=6, dist=125 * K, ty=27 * K)
 VARIANTS = [('jade_up', dict(name='jade', pencil=False)), ('jade_down', dict(name='jade', pencil=True)), ('charlie_hat', dict(name='charlie')),
-            ('charlie_nohat', dict(name='charlie', hat=False)), ('ricky', dict(name='ricky'))]
+            ('charlie_nohat', dict(name='charlie', hat=False)), ('max', dict(name='max'))]
 VIEWS = [('front', -90), ('34', -45), ('side', 0), ('back', 90)]
 ACTS = [('jade_run', dict(name='jade', anim='run', t=0.12, pencil=True)), ('jade_draw_lunge', dict(name='jade', anim='draw_rainbow', t=0.1, pencil=True)),
         ('jade_sing', dict(name='jade', anim='sing', t=0.1, pencil=True)), ('jade_jump', dict(name='jade', anim='jump', t=0.05)),
         ('charlie_chord', dict(name='charlie', anim='chord', t=0.1)), ('charlie_throw', dict(name='charlie', anim='throw', t=0.35)),
         ('charlie_run', dict(name='charlie', anim='run', t=0.1)), ('charlie_shield', dict(name='charlie', anim='shield', t=0.1)),
-        ('ricky_chord', dict(name='ricky', anim='chord', t=0.1)), ('ricky_sustain', dict(name='ricky', anim='sustain', t=0.1))]
+        ('max_chord', dict(name='max', anim='chord', t=0.1)), ('max_sustain', dict(name='max', anim='sustain', t=0.1))]
 
 def font(n=22):
     try: return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', n)
@@ -32,15 +32,15 @@ def specs(wd):
         for wn, r in VIEWS: S.append(dict(file=f'{wd}/{vn}_{wn}.png', heroes=[dict(h, x=0, rotY=r, anim='idle', t=0.0)], cam=CAM))
     S.append(dict(file=f'{wd}/jade_up_left.png', heroes=[dict(name='jade', x=0, rotY=180)], cam=CAM))
     for an, h in ACTS: S.append(dict(file=f'{wd}/act_{an}.png', heroes=[dict(h, x=0, rotY=-50)], cam=CAM))
-    S.append(dict(file=f'{wd}/kf_k08b.png', bg='#e3b9a6', heroes=[dict(name='charlie', x=-30 * K, z=16 * K, rotY=105, anim='idle', t=0.2), dict(name='ricky', x=-4 * K, z=-16 * K, rotY=-130, anim='sustain', t=0.1),
+    S.append(dict(file=f'{wd}/kf_k08b.png', bg='#e3b9a6', heroes=[dict(name='charlie', x=-30 * K, z=16 * K, rotY=105, anim='idle', t=0.2), dict(name='max', x=-4 * K, z=-16 * K, rotY=-130, anim='sustain', t=0.1),
               dict(name='jade', x=18 * K, z=-2 * K, rotY=65, anim='idle', t=0.2)], cam=dict(yaw=-24, pitch=9, dist=150 * K, ty=27 * K, tx=-6 * K)))
     S.append(dict(file=f'{wd}/kf_k09.png', bg='#eae6df', heroes=[dict(name='jade', x=-30 * K, z=10 * K, rotY=-70, anim='draw_rainbow', t=0.1, pencil=True), dict(name='charlie', x=22 * K, z=-18 * K, rotY=-80, anim='chord', t=0.2),
-              dict(name='ricky', x=44 * K, z=-8 * K, rotY=-80, anim='chord', t=0.1)], cam=dict(yaw=-8, pitch=26, dist=210 * K, ty=20 * K, tx=8 * K)))
+              dict(name='max', x=44 * K, z=-8 * K, rotY=-80, anim='chord', t=0.1)], cam=dict(yaw=-8, pitch=26, dist=210 * K, ty=20 * K, tx=8 * K)))
     # 3x granularity comparisons: k08b's on-screen scale (its Charlie head is ~120 px tall at 1080p -> camera 242 units away)
     S.append(dict(file=f'{wd}/close_charlie.png', bg='#e3b9a6', heroes=[dict(name='charlie', rotY=105, anim='idle', t=0.2)], cam=dict(yaw=-24, pitch=9, dist=242, ty=61)))
     S.append(dict(file=f'{wd}/close_jade_legs.png', bg='#e3b9a6', heroes=[dict(name='jade', rotY=65, anim='idle', t=0.2)], cam=dict(yaw=-24, pitch=9, dist=242, ty=19)))
     # face close-ups at the k09 / k08b reference angles (head ~60% of the frame height)
-    for n, h, r in [('jade', dict(name='jade', pencil=True), -62), ('charlie', dict(name='charlie'), -100), ('ricky', dict(name='ricky'), -125)]:
+    for n, h, r in [('jade', dict(name='jade', pencil=True), -62), ('charlie', dict(name='charlie'), -100), ('max', dict(name='max'), -125)]:
         S.append(dict(file=f'{wd}/face_{n}.png', heroes=[dict(h, rotY=r, anim='idle', t=0.0)], cam=dict(yaw=0, pitch=14, dist=64, ty=61)))
     # heads-only turnaround (r4): each variant, 4 views, head filling the frame
     for vn, h in VARIANTS:
@@ -108,7 +108,7 @@ def faces(wd, sfx):
     """per hero, 1920x1080: the keyframe face (left, upscaled) next to the native face at a matching angle (right)"""
     F = font(30)
     k09 = Image.open(f'{PROJ}/keyframes/concepts/k09_bug_dance_paint_flood.png').convert('RGB'); k08b = Image.open(f'{PROJ}/keyframes/concepts/k08b_coop_crossing.png').convert('RGB')
-    refs = {'jade': (k09, (1100, 490, 1220, 610), 'k09'), 'charlie': (k09, (1450, 440, 1570, 560), 'k09 (his face is not visible in k08b)'), 'ricky': (k08b, (400, 380, 520, 500), 'k08b')}
+    refs = {'jade': (k09, (1100, 490, 1220, 610), 'k09'), 'charlie': (k09, (1450, 440, 1570, 560), 'k09 (his face is not visible in k08b)'), 'max': (k08b, (400, 380, 520, 500), 'k08b')}
     for n, (im, box, lab) in refs.items():
         out = Image.new('RGB', (1920, 1080), (18, 18, 18)); D = ImageDraw.Draw(out)
         out.paste(fit(im.crop(box), 940, 1000), (10, 60)); nat = Image.open(f'{wd}/face_{n}.png').convert('RGB')
@@ -121,7 +121,7 @@ def faces3(wd, sfx, prev='_r3'):
     """per hero, 1920x1080: keyframe | previous round | this round"""
     F = font(28)
     k09 = Image.open(f'{PROJ}/keyframes/concepts/k09_bug_dance_paint_flood.png').convert('RGB'); k08b = Image.open(f'{PROJ}/keyframes/concepts/k08b_coop_crossing.png').convert('RGB')
-    refs = {'jade': (k09, (1100, 490, 1220, 610), 'k09'), 'charlie': (k09, (1450, 440, 1570, 560), 'k09'), 'ricky': (k08b, (400, 380, 520, 500), 'k08b')}
+    refs = {'jade': (k09, (1100, 490, 1220, 610), 'k09'), 'charlie': (k09, (1450, 440, 1570, 560), 'k09'), 'max': (k08b, (400, 380, 520, 500), 'k08b')}
     for n, (im, box, lab) in refs.items():
         out = Image.new('RGB', (1920, 1080), (18, 18, 18)); D = ImageDraw.Draw(out); W = 630
         out.paste(fit(im.crop(box), W, 1000), (5, 60))

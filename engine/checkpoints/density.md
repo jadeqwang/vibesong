@@ -59,7 +59,7 @@ Backup of the phase-1 state: out/bak_density_p1/. Review: out/review/density/p2/
   10 parts (head, torso, upper/lower arms, thighs/shins) under pivots + carved items (strat, flat cap, pencils; the acoustic
   and Jade's bun pencils come carved from the views). Procedural poses for every Actor anim (idle run jump victory sing draw_*
   drum throw shield parachute trampoline pull chord sustain dance hang read back/back_run). Actor.voxel() returns a figure
-  for jade/charlie/ricky by default (same set()/prebuild() API, hair canon picks jade_up / jade_down, facing -1 turns
+  for jade/charlie/max by default (same set()/prebuild() API, hair canon picks jade_up / jade_down, facing -1 turns
   around, back anims turn the back to camera); voxel({ figure: false }) = the extruded sprite fallback. Bugs stay extruded.
   Dev turntable: show dev, t 40..70 (scenes/dev/figure_test.js).
 - WORLD: src/scenes/act3/world/compose.js. Floating ink strokes (丿 丶 ㇏ 一, voxel stone slabs with dry-brush tails, a
@@ -88,10 +88,10 @@ heroes_vs_k08b_p2b_sheet.jpg; acts3-5_sanity_p2b.jpg 77.8..207 clean). All in sr
    jade_down = jade_up body + hair-down head/hair (the hair-down art's part boxes were distorted by the hair).
    Strat on a strap at the belly; both hands placed on it by 2-bone IK (fret hand on the neck, pick hand at the strings).
 4. chord: strumming pick hand + fretting hand on the neck, head down; sustain: lean back 13 deg, neck raised, knee bent;
-   Ricky idles with his hands on the Strat.
+   Max idles with his hands on the Strat.
 (b) Charlie hatless: set({ hat: false }) -> model carved from the turnarounds with the cap pixels turned into curly hair and the
    brim cut; auto-hatless (hat undefined) for hat_shield / hat_parachute / hat_trampoline / hat_pull. Per call, not sticky.
-- Perf 1080p ~213 ms/frame wall. Dev turntable: show dev t 40..76 (Jade close-up 66-68.5, Charlie hat/hatless 68.5-70, Ricky 70-72).
+- Perf 1080p ~213 ms/frame wall. Dev turntable: show dev t 40..76 (Jade close-up 66-68.5, Charlie hat/hatless 68.5-70, Max 70-72).
 - Gaps: Charlie's 3/4 face is still busier than k08b (his art has heavy hair strands across the cheeks); the left (fret) hand
   is mostly hidden behind the neck from the usual cameras; no hand-keyed animation.
 

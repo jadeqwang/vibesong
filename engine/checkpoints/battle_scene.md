@@ -18,7 +18,7 @@ v3 items: [x] 1 spacing: ~one hero height (69 u) of floor between the bug row an
  [x] 2 119.02-119.45 flood: higher 3/4 on the ring racing out from the pencil, wheel on its edge, glider on its crest, Jade
        small AT the pencil (she jumps to it 118.75-118.95); aerial after 119.45 unchanged
  [x] 3 recruit: Charlie waits by the button from the cut, presses on YES in frame; one continuous move from the recruit
-       framing into the hand-over camera (no cut at 122.35); Jade + Ricky react
+       framing into the hand-over camera (no cut at 122.35); Jade + Max react
  [x] 4 GUARD/MISS overlap at 117.3: Charlie's GUARD spot farther from Jade + his anchor raised in 117.2-117.7
  [x] 5 moth: natural colors from the start; Jade's coloring tints the wings with flower colors (wing material, restored after render)
  [x] 6 light: golden-hour lift in the battle (exposure, warm key, face fill), eased in after the swirl, eased back to the

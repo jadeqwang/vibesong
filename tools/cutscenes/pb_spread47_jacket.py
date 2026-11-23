@@ -191,7 +191,7 @@ if do_patch or do_epa:
     print("tracked", flush=True)
 
 # ---- (a) erase the label in keyframe space: Telea inpaint INSIDE the arm only; the label's right border sits on the arm's own
-# outline (x ~1164-1171), so that dark edge is kept as the outline and nothing beyond it (Ricky's moving shirt) is ever touched
+# outline (x ~1164-1171), so that dark edge is kept as the outline and nothing beyond it (Max's moving shirt) is ever touched
 LBL = (1131, 511, 1169, 559)
 fk_e = fk.copy()
 lm = np.zeros(fk.shape[:2], np.uint8); lm[LBL[1]:LBL[3], LBL[0]:LBL[2]] = 255
@@ -271,7 +271,7 @@ for k in fr:
         fo = rd(k)
         gain = (fo[rg].astype(np.float32).mean(0) + 1) / (er[rg].astype(np.float32).mean(0) + 1)
         f[:] = np.clip(f * (1 - em) + er * gain * em, 0, 255).astype(np.uint8)
-        # the arm's right outline in THIS frame (scan in from Ricky's light shirt for the first dark pencil px, per row, row-median)
+        # the arm's right outline in THIS frame (scan in from Max's light shirt for the first dark pencil px, per row, row-median)
         (lx0, ly0), (lx1, ly1) = tf_pt(Wf, LBL[0], LBL[1]), tf_pt(Wf, LBL[2], LBL[3])
         pcx = tf_pt(Wf, PC[0], PC[1])[0]
         rows = np.arange(int(ly0) - 4, int(ly1) + 5); vv = cv2.cvtColor(fo, cv2.COLOR_BGR2HSV)[..., 2]
@@ -290,7 +290,7 @@ for k in fr:
         if xo is not None:
             # label px left between the (warped) erase box and this outline -> inpainted from the band / outline around them
             gm = np.zeros(f.shape[:2], np.uint8)
-            for i, y in enumerate(rows):   # the frame's own outline + Ricky's shirt beyond it are never replaced
+            for i, y in enumerate(rows):   # the frame's own outline + Max's shirt beyond it are never replaced
                 f[y, int(xi[i]):int(lx1) + 14] = fo[y, int(xi[i]):int(lx1) + 14]
             for i, y in enumerate(rows):
                 if xi[i] > pcx: gm[y, int(pcx):int(xi[i])] = 255      # from the patch centre up to (never over) the outline

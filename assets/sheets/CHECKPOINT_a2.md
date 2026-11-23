@@ -1,7 +1,7 @@
 # CHECKPOINT A-2 / A-3 (art dept, 2026-10-15) — BOTH DONE
 ## A-2 (18 strips) — DONE
 - P1 portrait_jade_hairdown (code, tools/sprites/a2_portrait.py, $0).
-- P2 jade_twin_draw, jade_erase, jade_dangle, ricky_dangle, ricky_dangle_play, charlie_parachute_carry, jade/charlie/ricky_read.
+- P2 jade_twin_draw, jade_erase, jade_dangle, max_dangle, max_dangle_play, charlie_parachute_carry, jade/charlie/max_read.
 - P3 eraser_blink_x2 (code), eraser_skid_x2, eraser_peer_x2, eraser_smear_x2 (code overlay).
 - P4 prop_page_zitie/tab/spec, prop_hat_canopy (code).
 - Rebuild: a2_cfg.py STAGE && build.py tools/sprites/a2.json && a2_post.py STAGE && a2_review.py. Review: assets/sheets/review/a2_*.png

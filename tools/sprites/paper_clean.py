@@ -16,6 +16,6 @@ num = []
 for cx in (75, 735, 1390):
     for cy in (62, 632):
         num.append([int((cx - 42) * s), int((cy - 42) * s), int((cx + 42) * s), int((cy + 42) * s)])
-clean("raw/paper_expr_ricky_t1.png", "paper/paper_expr_ricky.png", num)
+clean("raw/paper_expr_max_t1.png", "paper/paper_expr_max.png", num)
 clean("raw/paper_expr_charlie_t1.png", "paper/paper_expr_charlie_alt.png", [[int(1440 * s), int(282 * s), int(1500 * s), int(318 * s)]])
 Image.open(R + "raw/paper_expr_jade_t2.png").convert("RGB").save(R + "paper/paper_expr_jade.png")

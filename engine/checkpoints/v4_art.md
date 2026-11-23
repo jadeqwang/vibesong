@@ -26,8 +26,8 @@ These are stills only: nothing animated, no engine code edited, no loaded asset 
 | v4s_06 x3 + patchfix | 4 | 0.54 | #06 |
 | v4s_07 x3 | 3 | 0.40 | #07 |
 | v4s_08 x2 + pencilfix + chestfix | 4 | 0.54 | #08 |
-| v4s_09 x2 + charliefix x2 + rickyfix | 5 | 0.67 | #09 |
-| v4s_10 x2 + rickyfix | 3 | 0.40 | #10 |
+| v4s_09 x2 + charliefix x2 + maxfix | 5 | 0.67 | #09 |
+| v4s_10 x2 + maxfix | 3 | 0.40 | #10 |
 | v4s_11 x2 + layoutfix x2 | 4 | 0.54 | #11 |
 
 ## Step 1: brows v11 = candidate A (v3 + about 25%)
@@ -69,13 +69,13 @@ Method (tool: `assets/sheets/v11/tools/brow_composite.py`, jobs in `brow_jobs.js
 | 02 | 02_save_file_continue.png | **code-built** pixel UI in the v3 7 s look (brick board, gold frames, PressStart2P) + approved sprites `portrait_charlie`, `jade_draw_graphite_hi` (graphite line cropped; she presses CONTINUE? with the pencil's pink eraser end) | PASS with a flag: hair down + pencil in hand OK, white jacket/orange, navy pants. **The approved sprite predates the neck-headphones canon, so no headphones read at sprite scale**; the patch can't be read at this scale | - |
 | 03 | 03_paper_0020.png | NBP (expr_v11 + turn_v11) + patch-fix edit | PASS: bun X, caps up blue/pink, patch on her LEFT (far, image-right) arm on the band, headphones on neck, v11 brows, mouth open | - (s03_a had the patch on the wrong arm; deleted) |
 | 04 | 04_paper_0048.png | NBP **edit of approved expr panel 1** (text-to-image drifted off-model twice) | PASS: on-model face, X caps up, patch image-right on the band, horizontal bands only. Prompt-window catch-lights in both irises (subtle) | work/s04_d.png (more frontal, smaller head) |
-| 05 | 05_paper_0147.png | NBP (expr, turn, lineup) | PASS: Jade X caps up (one tip shows by her ear, as in the approved sheets), patch on band, headphones on neck, wide navy pants + strap; Charlie flat cap + acoustic; Ricky Strat + stripes; mic below the mouth | - |
+| 05 | 05_paper_0147.png | NBP (expr, turn, lineup) | PASS: Jade X caps up (one tip shows by her ear, as in the approved sheets), patch on band, headphones on neck, wide navy pants + strap; Charlie flat cap + acoustic; Max Strat + stripes; mic below the mouth | - |
 | 06 | 06_paper_0223.png | NBP (+ eraser_boss_sheet) + patch-fix edit | PASS with a minor note: hair long/down, blue-cap rainbow-tip pencil in hand, headphones on neck, midriff. The patch is on the raised LEFT arm but sits on the **top edge** of the band, not centred | - |
 | 07 | 07_flood_full_frame.png | NBP (v3 frame 121.5 + k09 + turn) | PASS: front-on, hair down, giant yellow pencil blue cap / rainbow tip, patch image-right on the band, headphones on neck, baggy navy + orange straps, chunky sneakers, no UI | work/s07_a.png (3/4 lunge, stronger wave, not front-on) |
 | 08 | 08_band_on_stage_0147.png | NBP (v3 107.8 + k08 + lineup) + 2 fix edits | PASS with a flag: chest dot, patch on the raised arm band, headphones, pants/straps OK, singing into the yellow pink-cap pencil. **The pencil-mic touches the corner of her mouth**, and her raised fist is empty (only one pencil shown) | - |
-| 09 | 09_slab_fixtures.png | NBP (v3 87.5 + k06 + 90.8) + Charlie and Ricky fixes | PASS: back view, hair down, pencils in hands, RARE EARTH back; Charlie charcoal tee + cap + acoustic; Ricky jeans. FIXTURES spelled right by the model (kept) | work/s09_a.png (pixel-font carving; Ricky's pants striped there) |
-| 10 | 10_slab_functions.png | NBP edit of #09 + Ricky fix | PASS: FUNCTIONS spelled right, rainbow grooves; Ricky's beam links the slabs | - |
-| 11 | 11_outro_page.png | NBP colour version of #01 (s11_c), re-laid **in code** onto #01's page at the same position and scale (aligned on Charlie's cap/desk) + a pixel recolor of one hair-pencil cap (the model drew both caps blue) + stamp/captions/dedication in code | PASS after the fix: bun X with blue + pink/orange caps up, patch on the left-arm band, headphones on neck, wide navy pants pooling + straps, midriff. Charlie same pose + cap; Ricky Strat. The end-card wording is verbatim from decisions 2026-10-17 | work/s11_c.png (the colour drawing before layout) |
+| 09 | 09_slab_fixtures.png | NBP (v3 87.5 + k06 + 90.8) + Charlie and Max fixes | PASS: back view, hair down, pencils in hands, RARE EARTH back; Charlie charcoal tee + cap + acoustic; Max jeans. FIXTURES spelled right by the model (kept) | work/s09_a.png (pixel-font carving; Max's pants striped there) |
+| 10 | 10_slab_functions.png | NBP edit of #09 + Max fix | PASS: FUNCTIONS spelled right, rainbow grooves; Max's beam links the slabs | - |
+| 11 | 11_outro_page.png | NBP colour version of #01 (s11_c), re-laid **in code** onto #01's page at the same position and scale (aligned on Charlie's cap/desk) + a pixel recolor of one hair-pencil cap (the model drew both caps blue) + stamp/captions/dedication in code | PASS after the fix: bun X with blue + pink/orange caps up, patch on the left-arm band, headphones on neck, wide navy pants pooling + straps, midriff. Charlie same pose + cap; Max Strat. The end-card wording is verbatim from decisions 2026-10-17 | work/s11_c.png (the colour drawing before layout) |
 
 Text in #11, verbatim:
 - `Charlie wrote this about product management in 2011.`
@@ -104,11 +104,11 @@ Text in #11, verbatim:
   - Needs headphones on the native model, if the canon on-neck rule applies to 3D too (the models were built with headphones OFF per decision 7).
 - **08:** 107.15 amphitheatre.
   - Camera: front-on medium.
-  - Lights: three coloured SpotLights + light shafts (gold Jade, rose Charlie, teal Ricky).
+  - Lights: three coloured SpotLights + light shafts (gold Jade, rose Charlie, teal Max).
   - Remove the hanging lyric sign; pencil-mic below the chin.
 - **09 / 10:** slabs at 86.87.
   - Carving: extruded-text CSG or a height/normal-map decal on the slab front.
-  - FUNCTIONS: emissive rainbow gradient in the grooves; reuse Ricky's beam connector.
+  - FUNCTIONS: emissive rainbow gradient in the grooves; reuse Max's beam connector.
   - Reuse at 180.23 / 183.07 if drop 2 brings the slabs back (v3 uses the aerial pencil view there).
 
 ## Unsure / flags for Jade

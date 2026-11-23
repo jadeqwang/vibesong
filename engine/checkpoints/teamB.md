@@ -55,15 +55,15 @@
   band shot 121.95-123.354; features retimed (118.175/118.38/118.785, 122.22/122.62); paint.js rainbow rim on the flood edge; lush meadow colours.
 - [done] item 4 stage: spots now front-light from the audience side (stage.js spots()), lights 45% white, bloom 0.16, subtitles top.
 - [done] item 5 co-op: InkStroke bridge (props.js, tapered pillow + dry brush, graphite -> rainbow via setColour as they cross),
-  follow-cam 3/4 on the tripod carry, Ricky's spot moved (905,470), Jade start (898,298), tripod x1.4.
+  follow-cam 3/4 on the tripod carry, Max's spot moved (905,470), Jade start (898,298), tripod x1.4.
 - [done] item 6: chant 一笔一画 big (cells 52, bold 1, centres CH in turn.js), apex positions moved right; Team A gizmo cubes (props.gizmos, gizmoCube) that tumble away in the turn.
 - NEXT: full act3_v5 render + review, then report.
 - [done] act3_v5 rendered (engine/out/review/act3_v5.mp4 + sheet); v4 deleted; PNG frames deleted; HANDOFF_123 + WORLD_API updated for the mesa shift.
 - Open core request worth filing: Actor HAIR_DOWN set lacks 'jade_back_hairdown_run' (strict canon throws), so Jade's back-run strip is unused.
 
 ## v6 (done)
-- Stage 107.6-109.3: warm ambient (dim 1-0.38*dark), three front keys at ~45° (warm white Jade, magenta Charlie, cyan Ricky; light colour 80% white so outfits keep true colour), tinted floor pools, faint beams, bloom 0.16. (Fixed a bug where inline comments had swallowed the spotlight position/target lines.)
-- Co-op 101-103: Ricky waits at (962,300) behind the action; tripod follow-cam from the front-right 3/4.
+- Stage 107.6-109.3: warm ambient (dim 1-0.38*dark), three front keys at ~45° (warm white Jade, magenta Charlie, cyan Max; light colour 80% white so outfits keep true colour), tinted floor pools, faint beams, bloom 0.16. (Fixed a bug where inline comments had swallowed the spotlight position/target lines.)
+- Co-op 101-103: Max waits at (962,300) behind the action; tripod follow-cam from the front-right 3/4.
 - Rendered engine/out/review/act3_v6.mp4 (+ sheet); v5 and PNG frames deleted. R-B1 done by the engine owner (not yet used in Act III).
 
 ## v7 (done)

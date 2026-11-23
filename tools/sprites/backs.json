@@ -100,7 +100,7 @@
    }
   },
   {
-   "name": "ricky_backsheet",
+   "name": "max_backsheet",
    "src": "/home/jade/Documents/vibesong/assets/sheets/raw/backs_t1.png",
    "target_h": 41,
    "ref_box": [
@@ -114,13 +114,13 @@
     44
    ],
    "palette_from": [
-    "/home/jade/Documents/vibesong/assets/sprites/ricky_hang.png",
-    "/home/jade/Documents/vibesong/assets/sprites/ricky_sustain.png",
-    "/home/jade/Documents/vibesong/assets/sprites/ricky_idle.png",
-    "/home/jade/Documents/vibesong/assets/sprites/ricky_victory.png",
-    "/home/jade/Documents/vibesong/assets/sprites/ricky_run.png",
-    "/home/jade/Documents/vibesong/assets/sprites/ricky_jump.png",
-    "/home/jade/Documents/vibesong/assets/sprites/ricky_power_chord.png"
+    "/home/jade/Documents/vibesong/assets/sprites/max_hang.png",
+    "/home/jade/Documents/vibesong/assets/sprites/max_sustain.png",
+    "/home/jade/Documents/vibesong/assets/sprites/max_idle.png",
+    "/home/jade/Documents/vibesong/assets/sprites/max_victory.png",
+    "/home/jade/Documents/vibesong/assets/sprites/max_run.png",
+    "/home/jade/Documents/vibesong/assets/sprites/max_jump.png",
+    "/home/jade/Documents/vibesong/assets/sprites/max_power_chord.png"
    ],
    "fit_phase": true,
    "inner": 0.6,
@@ -128,7 +128,7 @@
    "min_blob": 2,
    "anims": {
     "idle": {
-     "name": "ricky_back",
+     "name": "max_back",
      "frames": [
       [
        [
@@ -151,7 +151,7 @@
      "note": "back view (A-1), idle; voxel rear half"
     },
     "run": {
-     "name": "ricky_back_run",
+     "name": "max_back_run",
      "frames": [
       [
        [

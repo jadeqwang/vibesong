@@ -1,7 +1,7 @@
 """v4.3 spread reshoot: face / eye-band review sheets for the outro living layer (all three characters, tracked).
     $OSPY tools/cutscenes/pb_facesheet.py SRC OUT.jpg [--fps=6] [--scale=3] [--cols=2] [--who=CJR] [--eyes] [--start=I --end=I]
 SRC = frame dir (1080 f_*.jpg @30 fps) or an mp4 (sampled at --fps). Faces are tracked by NCC template match, starting from the
-v11 still layout (C = Charlie, J = Jade, R = Ricky); --eyes crops each face to its eye band."""
+v11 still layout (C = Charlie, J = Jade, R = Max); --eyes crops each face to its eye band."""
 import sys, os, glob, subprocess, tempfile, shutil, cv2, numpy as np
 a=[x for x in sys.argv[1:] if not x.startswith('--')]; o=dict((x[2:].split('=')+[True])[:2] for x in sys.argv[1:] if x.startswith('--'))
 src,out=a; sc=float(o.get('scale',3)); who=o.get('who','CJR'); cols=int(o.get('cols',2)); fps=float(o.get('fps',6))

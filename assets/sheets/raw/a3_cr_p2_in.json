@@ -34,7 +34,7 @@
 "h": 44
 },
 {
-"name": "ricky_jump",
+"name": "max_jump",
 "k": 0,
 "x": 2680,
 "y": 24,
@@ -42,7 +42,7 @@
 "h": 44
 },
 {
-"name": "ricky_jump",
+"name": "max_jump",
 "k": 1,
 "x": 3280,
 "y": 24,
@@ -50,7 +50,7 @@
 "h": 44
 },
 {
-"name": "ricky_power_chord",
+"name": "max_power_chord",
 "k": 0,
 "x": 3880,
 "y": 24,
@@ -58,7 +58,7 @@
 "h": 44
 },
 {
-"name": "ricky_power_chord",
+"name": "max_power_chord",
 "k": 1,
 "x": 24,
 "y": 752,
@@ -66,7 +66,7 @@
 "h": 44
 },
 {
-"name": "ricky_sustain",
+"name": "max_sustain",
 "k": 0,
 "x": 1072,
 "y": 752,
@@ -74,7 +74,7 @@
 "h": 44
 },
 {
-"name": "ricky_sustain",
+"name": "max_sustain",
 "k": 1,
 "x": 1800,
 "y": 752,
@@ -82,7 +82,7 @@
 "h": 44
 },
 {
-"name": "ricky_victory",
+"name": "max_victory",
 "k": 0,
 "x": 2528,
 "y": 752,

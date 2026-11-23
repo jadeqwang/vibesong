@@ -29,14 +29,14 @@ b = comps("a2_jade_b_t1")
 cfg["sheets"].append(dict(name="a2_jade_b", src=RAW + "a2_jade_b_t1.png", target_h=38, ref_box=b[2], frame=[36, 44], palette_from=pal("jade"), **common,
     anims={"dangle": dict(name="jade_dangle", frames=[[x] for x in b[0:2]], fps=4, align="center"),
            "read": dict(name="jade_read", frames=[[x] for x in b[2:4]], fps=2)}))
-# ---- Ricky: dangle (t2 sheet), dangle_play + read (t1 sheet)
-b = comps("a2_ricky_t1")
-cfg["sheets"].append(dict(name="a2_ricky", src=RAW + "a2_ricky_t1.png", target_h=40, ref_box=b[4], frame=[36, 44], palette_from=pal("ricky"), **common,
-    anims={"dangle_play": dict(name="ricky_dangle_play", frames=[[x] for x in b[2:4]], frame=[36, 48], fps=4, align="center"),
-           "read": dict(name="ricky_read", frames=[[x] for x in b[4:6]], fps=2)}))
-b2 = comps("a2_ricky_dangle_t2")
-cfg["sheets"].append(dict(name="a2_ricky_dangle", src=RAW + "a2_ricky_dangle_t2.png", target_h=42, ref_box=b2[0], frame=[36, 44], palette_from=pal("ricky"), **common,
-    anims={"dangle": dict(name="ricky_dangle", frames=[[x] for x in b2[0:2]], fps=4, align="center")}))
+# ---- Max: dangle (t2 sheet), dangle_play + read (t1 sheet)
+b = comps("a2_max_t1")
+cfg["sheets"].append(dict(name="a2_max", src=RAW + "a2_max_t1.png", target_h=40, ref_box=b[4], frame=[36, 44], palette_from=pal("max"), **common,
+    anims={"dangle_play": dict(name="max_dangle_play", frames=[[x] for x in b[2:4]], frame=[36, 48], fps=4, align="center"),
+           "read": dict(name="max_read", frames=[[x] for x in b[4:6]], fps=2)}))
+b2 = comps("a2_max_dangle_t2")
+cfg["sheets"].append(dict(name="a2_max_dangle", src=RAW + "a2_max_dangle_t2.png", target_h=42, ref_box=b2[0], frame=[36, 44], palette_from=pal("max"), **common,
+    anims={"dangle": dict(name="max_dangle", frames=[[x] for x in b2[0:2]], fps=4, align="center")}))
 # ---- Charlie: parachute carry (t2), read (t1)
 b = comps("a2_charlie_t1"); c2 = comps("a2_charlie_t2")
 cfg["sheets"].append(dict(name="a2_charlie_carry", src=RAW + "a2_charlie_t2.png", target_h=55, ref_box=c2[0], frame=[48, 56], palette_from=pal("charlie"), **common,

@@ -220,7 +220,7 @@ export async function setup(ctx) {
       const tau = t < TIMES.sil0 ? t : (t < TIMES.drop ? TIMES.sil0 : t);
       W.heroes.jade.set({ anim: 'draw_rainbow', t: tau, pencil: true });
       W.heroes.charlie.set({ anim: 'idle', t: tau + 0.3 });
-      W.heroes.ricky.set({ anim: 'idle', t: tau + 0.6 });
+      W.heroes.max.set({ anim: 'idle', t: tau + 0.6 });
       this._speed = camAt(t); updatePuffs(t);
       lookFor(t);
       fx.flash = T.exactFrame(t, [TIMES.drop]) ? 0.6 : 0;

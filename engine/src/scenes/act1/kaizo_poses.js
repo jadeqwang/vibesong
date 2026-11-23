@@ -46,14 +46,14 @@ export function buildPoses(lib) {
     });
   }), [36, 43], 12);
   const dangle = (who) => { const nm = who + '_dangle'; if (has(nm)) return fromLib(lib, nm); return fromCanvases([0, 1].map((f) => A.cropTop(A.frameCanvas(lib, who + '_hang', f), 3)), [18, 1], 4); };
-  P.jade_dangle = dangle('jade'); P.ricky_dangle = dangle('ricky'); P.charlie_dangle = dangle('charlie');
+  P.jade_dangle = dangle('jade'); P.max_dangle = dangle('max'); P.charlie_dangle = dangle('charlie');
   // the free hand (canvas coords) the next hero in a human chain hangs from (art: Jade's pencil hand is down-LEFT)
   P.jade_dangle.free = P.jade_dangle.art ? [10, 29] : [21, 41];
-  P.ricky_dangle.free = P.ricky_dangle.art ? [29, 25] : [21, 41];
+  P.max_dangle.free = P.max_dangle.art ? [29, 25] : [21, 41];
   P.charlie_dangle.free = P.charlie_dangle.art ? [21, 41] : [21, 41];
-  // ---------------------------------------------------------------- Ricky hanging from his strap, sustaining, neck UP
-  P.ricky_dangle_play = has('ricky_dangle_play') ? fromLib(lib, 'ricky_dangle_play')
-    : (() => { const r = rotAll([0, 1].map((f) => A.frameCanvas(lib, 'ricky_sustain', f)), 14, [20, 6]); return fromCanvases(r.cvs, r.anchor, 4); })();
+  // ---------------------------------------------------------------- Max hanging from his strap, sustaining, neck UP
+  P.max_dangle_play = has('max_dangle_play') ? fromLib(lib, 'max_dangle_play')
+    : (() => { const r = rotAll([0, 1].map((f) => A.frameCanvas(lib, 'max_sustain', f)), 14, [20, 6]); return fromCanvases(r.cvs, r.anchor, 4); })();
   // ---------------------------------------------------------------- Charlie under a big hat canopy, boots out (anchor = boots)
   P.charlie_parachute_carry = has('charlie_parachute_carry') ? fromLib(lib, 'charlie_parachute_carry')
     : fromCanvases([0, 1, 2].map((f) => A.frameCanvas(lib, 'charlie_hat_parachute', f)), [18, 47], 6);

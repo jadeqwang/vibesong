@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw, ImageFont
 src, out = sys.argv[1], sys.argv[2]
 TS = ['18.3', '18.8', '19.3', '19.8', '20.1']
 NOTE = {'18.3': 'bloomed on the sung "blossoms" (18.10); banner moved below the bridge',
-        '18.8': 'b l o dropped as the edge reaches them (s going), petals; Ricky on solid letters (he used to run on air)',
-        '19.3': 'the last s drops under Ricky (19.30); m bursts into petals',
+        '18.8': 'b l o dropped as the edge reaches them (s going), petals; Max on solid letters (he used to run on air)',
+        '19.3': 'the last s drops under Max (19.30); m bursts into petals',
         '19.8': 'BOING off the hat, same frame',
         '20.1': 'ledge (beat 46) unchanged; card 03 cuts in at 20.167'}
 W, H, PAD, HEAD = 960, 540, 8, 64

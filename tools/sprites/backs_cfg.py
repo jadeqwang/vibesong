@@ -6,7 +6,7 @@ R = "/home/jade/Documents/vibesong"; SP = R + "/assets/sprites/"
 src = R + "/assets/sheets/raw/backs_t1.png"; b = B.components(src)[1]
 def pal(who): return [f for f in glob.glob(SP + who + "_*.png") if "_x2" not in f and "prop" not in f and "back" not in f]
 cfg = {"root": R, "out_dir": SP, "review_dir": R + "/assets/sheets/review", "meta": SP + "sprites.json", "sheets": []}
-for k, (who, name) in enumerate([("charlie", "charlie_back"), ("ricky", "ricky_back"), ("jade", "jade_back_hairdown")]):
+for k, (who, name) in enumerate([("charlie", "charlie_back"), ("max", "max_back"), ("jade", "jade_back_hairdown")]):
     r = b[6 * k:6 * k + 6]
     cfg["sheets"].append(dict(name=name + "sheet", src=src, target_h=41, ref_box=r[0], frame=[36, 44], palette_from=pal(who),
         fit_phase=True, inner=0.6, dark_boost=1.3, min_blob=2, anims={

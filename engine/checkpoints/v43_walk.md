@@ -9,7 +9,7 @@ Scene `act3.turn` (src/scenes/act3/turn.js, 77.757-86.385; the 3D part runs from
 were not on the mocap system that act3.drop and later scenes use. Specifically:
 - Each hero had a 2-frame `run` pose that flipped on a beat counter (`runFrame`). There was no gait cycle and no foot contact. The root
   slid along `runX()`, so **every foot slid**.
-- The speed table swung from 3.0 to 0.9 and back to 2.8 m/s within 0.3 s for each action (Jade's flicks were cut by 70%, Ricky's chords by 85%),
+- The speed table swung from 3.0 to 0.9 and back to 2.8 m/s within 0.3 s for each action (Jade's flicks were cut by 70%, Max's chords by 85%),
   plus a small y-bob.
 - `faceCam` turned the whole body up to ~33 deg toward the camera, so they crab-walked.
 - Jade looked worst. Her native pose with `pencil: true` keeps both pencil hands out in front with straight, stiff legs, and her
@@ -21,16 +21,16 @@ same figures, materials and rig as act3.drop. They are driven by MotionTracks:
 - **Landing** out of the parachute: a squash and a quick recovery. Jade runs straight out of hers.
 - **Path**: each hero's old table x(t) (`runX`), smoothed with a Gaussian in time (sigma 0.30-0.36 s). The near-stops become gentle
   slow-downs, and the party stays where the camera was keyed. Jade lands 37 units behind her table spot, so she makes that up in her first
-  0.6 s (a burst past Charlie). Ricky lands 14 units ahead and eases off over his first 35% (he never backs up). The z weave is unchanged.
+  0.6 s (a burst past Charlie). Max lands 14 units ahead and eases off over his first 35% (he never backs up). The z weave is unchanged.
   The hand-off at 86.385 is unchanged.
 - **Gait**: the cadence/stride model with planted feet (foot-lock IK), arm swing and weight shift. Per-hero cadence varies: Jade x1.30
-  (light and quick), Charlie x1.22, Ricky x1.15 (longer strides). Speeds differ, so they never move in lockstep.
+  (light and quick), Charlie x1.22, Max x1.15 (longer strides). Speeds differ, so they never move in lockstep.
 - **Actions** are upper-body layers on the gait:
   - Jade's cypress flicks (`draw_rainbow`, right arm and head only; she keeps both pencils in fists).
   - Charlie's boomerang throws and catches (`throw`). He swaps to `charlieNH` while the hat is in the air.
-  - Ricky's switch chords (`chord`).
-- **Looks**: Jade looks at the cypress she colours, Charlie follows his hat, Ricky looks at the switch he clicks.
-- **Beams**: Ricky's beam now starts at his guitar and Jade's at her rainbow pencil, both on the mocap figures. The hat returns to Charlie's
+  - Max's switch chords (`chord`).
+- **Looks**: Jade looks at the cypress she colours, Charlie follows his hat, Max looks at the switch he clicks.
+- **Beams**: Max's beam now starts at his guitar and Jade's at her rainbow pencil, both on the mocap figures. The hat returns to Charlie's
   mocap position.
 
 Speeds come out at ~2.1-3.7 m/s, so the motion reads as a light **jog**, not a walk. The world's timing (the switches and the causeway
@@ -76,5 +76,5 @@ copy them back.
 
 ## Open
 - The heroes run with their backs to the camera for the first ~0.5 s of the fly shot (82.31-82.8). That was the old pose too, before faceCam ramped in.
-- Ricky's chord dips touch the walk band (1.85 m/s) briefly. It reads as easing off to strum.
+- Max's chord dips touch the walk band (1.85 m/s) briefly. It reads as easing off to strum.
 - 81.6-82.3: the three bunch together right after the landing, seen far away in the camera whip (same as v4.2).

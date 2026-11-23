@@ -59,7 +59,7 @@ const WIPE_FS = /* glsl */`
 
 // (v4.4 v44_spread, Jade 10-19 "i wish it were as good as the other colored pencil singing scenes") THE LIVING RIGHT PAGE: one switch.
 //   LIVE = LIVES.v44a1  new card-style jam (NBP still + Seedance 2.5 lip-synced to the vocal stem, played in REAL TIME from rt.t0)
-//          LIVES.v44b1  same still, livelier take (turns to Ricky)
+//          LIVES.v44b1  same still, livelier take (turns to Max)
 //          LIVES.v14    v4.3 (Veo 3.1, stretched over 186.65-194.31, v11 spread still, old close-up) = the old behaviour exactly
 //   CAMV = 'page' (close-up, pull back to the whole spread at 191.95) | 'hold' (no pull-back: close-up until the 194.06 push) |
 //          'fill' (the jam fills the frame, held until the 194.06 push). v14 always uses 'page' with its own close-up.
@@ -67,13 +67,13 @@ const LIVES = {
   v14: { seq: 'spreadR_v14', tex: 'v11', rt: null, close: [0.56, 0.51], cy: 0.515, feather: [0.04, 0.0001, 0.03, 0.04] },
   v44a1: { seq: 'spreadR_v44a1', tex: 'spreadR_v44a1', rt: { t0: 186.30, lag: 0 }, close: [0.50, 0.45], cy: 0.515, feather: [0.08, 0.035, 0.05, 0.05] },
   v44b1: { seq: 'spreadR_v44b1', tex: 'spreadR_v44b1', rt: { t0: 186.30, lag: 0 }, close: [0.50, 0.45], cy: 0.515, feather: [0.08, 0.035, 0.05, 0.05] },
-  // (v4.5 v45_ricky, Jade: "the body language of outro take B is good, but Ricky needs to look more like himself") take B kept frame for
-  // frame for Jade, Charlie and the page; Ricky's region swapped in from a Seedance re-run off the same still with Ricky redrawn on model
+  // (v4.5 v45_max, Jade: "the body language of outro take B is good, but Max needs to look more like himself") take B kept frame for
+  // frame for Jade, Charlie and the page; Max's region swapped in from a Seedance re-run off the same still with Max redrawn on model
   // (short tousled hair, slim face, long rolled sleeves, natural-wood Strat, navy strap), cut along take B's own Jade sleeve outline
-  // (tools/cutscenes/pb_spread45_hybrid.py; engine/checkpoints/v45_ricky.md).  r1 = Ricky re-run "watching Jade" (bk2), r2 = exact take-B prompt (br1)
+  // (tools/cutscenes/pb_spread45_hybrid.py; engine/checkpoints/v45_max.md).  r1 = Max re-run "watching Jade" (bk2), r2 = exact take-B prompt (br1)
   v45r1: { seq: 'spreadR_v45r1', tex: 'spreadR_v45r1', rt: { t0: 186.30, lag: 0 }, close: [0.50, 0.45], cy: 0.515, feather: [0.08, 0.035, 0.05, 0.05] },
   // (v4.6 v46_outro) r2 = the same take, hybrid shoulder seam fixed (tools/cutscenes/pb_spread46_hybrid.py: cut on take B's own shoulder
-  //   outline, no vertical line through the hill / Ricky's shirt), then flux-video-upscale precise 2x (creativity 0) -> 1080 instead of
+  //   outline, no vertical line through the hill / Max's shirt), then flux-video-upscale precise 2x (creativity 0) -> 1080 instead of
   //   lanczos from 720p (spreadR_v46r2b; the lanczos v4.5 set spreadR_v45r2 is kept as the fallback). Lip lag on word events = 0..+0.04 s (< 1 frame): lag 0.
   v45r2: { seq: 'spreadR_v46r2b', tex: 'spreadR_v46r2b', rt: { t0: 186.30, lag: 0 }, close: [0.50, 0.45], cy: 0.515, feather: [0.08, 0.035, 0.05, 0.05] },
   // (v4.7 v47_outro, Jade: "the arm patch is gibberish, and the shoulder epaulette detail is wrong, and the bottom of the jacket and cuffs
@@ -86,8 +86,8 @@ const LIVES = {
   //   Built by tools/cutscenes/pb_open48_pages.py. Same right-page performance as v47.
   v48: { seq: 'spreadR_v47', tex: 'spreadR_v48', age: '_v48', rt: { t0: 186.30, lag: 0 }, close: [0.50, 0.45], cy: 0.515, feather: [0.08, 0.035, 0.05, 0.05] },
 };
-// const LIVE = LIVES.v44b1, CAMV = 'page';   // (v4.5) Jade picked take B (pre-v45_ricky; A/B: swap with the line below)
-// const LIVE = LIVES.v45r1, CAMV = 'page';   // (v4.5 v45_ricky) take B + Ricky on model (r1)
+// const LIVE = LIVES.v44b1, CAMV = 'page';   // (v4.5) Jade picked take B (pre-v45_max; A/B: swap with the line below)
+// const LIVE = LIVES.v45r1, CAMV = 'page';   // (v4.5 v45_max) take B + Max on model (r1)
 // const LIVE = LIVES.v45r2, CAMV = 'page';   // (v4.6) Jade picked "fixed, alt" = r2 (= the v4.7 fallback)
 // const LIVE = LIVES.v47, CAMV = 'page';   // (v4.7 v47_outro) r2 with the jacket fixed
 const LIVE = LIVES.v48, CAMV = 'page';   // (v4.8 v48_open) v47 + aged 2011 page, erasers on both desks (LIVES.v47 = back to v4.7)

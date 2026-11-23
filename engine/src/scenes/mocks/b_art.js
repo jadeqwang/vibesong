@@ -155,7 +155,7 @@ export function plateCanvas(on) {
     if (on) { px(5, 2, '#ffffff', 5, 1); px(2, 0, '#ffe14d', 1, 1); px(27, 0, '#ffe14d', 1, 1); px(14, 0, '#fff6b0', 2, 1); }
   });
 }
-/** a rising-note block (Ricky's pitch ramp) */
+/** a rising-note block (Max's pitch ramp) */
 export function noteBlock(hue) {
   return pixelCanvas(12, 12, (g, px) => {
     px(0, 0, OUT, 12, 12); px(1, 1, hue, 10, 10); px(1, 1, '#ffffff', 10, 1);

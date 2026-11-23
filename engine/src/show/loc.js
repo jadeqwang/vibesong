@@ -27,7 +27,7 @@ function build() {
     // ---------------------------------------------------------------- ACT III-V: Teams B/C/D append here
     // act3.turn (triplet roll, measured hits = act3/common.js CUE.roll): each drum hit pumps a graphite pillar up by c+1
     // bricks (pillar c = 0..2), the last triplet taps out the 一 (3 segments), 一笔一画 = 1+10+1+8 strokes in stroke order,
-    // the impact loads Reality Lv 2 (one generated 16x16x16 chunk), Ricky's clicks raise causeway chunks (16-px tiles x 4 rows)
+    // the impact loads Reality Lv 2 (one generated 16x16x16 chunk), Max's clicks raise causeway chunks (16-px tiles x 4 rows)
     ...[77.757, 77.895, 78.033, 78.17, 78.308, 78.446, 78.583, 78.721, 78.859, 78.996, 79.134, 79.272].map((e, i) => [T.snap(e) - 1e-6, 0, i < 9 ? Math.floor(i / 3) + 1 : 1]),
     [79.36, 0.025, 1], [79.536, 0.25, 10], [79.767, 0.025, 1], [80.309, 0.2, 8],
     [T.snap(80.815) - 1e-6, 0.3, 4096, 'in'],

@@ -49,7 +49,7 @@ def sheet(rows, title, sub, out, z=4, pad=40, label_w=260):
 rows = []
 for who, abil in [("jade", ["bun_pull", "draw_rainbow", "draw_graphite", "sing", "drum", "run_hairdown", "victory"]),
                   ("charlie", ["hat_shield", "hat_parachute", "hat_trampoline", "hat_throw", "hat_boomerang", "hat_pull"]),
-                  ("ricky", ["power_chord", "sustain", "victory"])]:
+                  ("max", ["power_chord", "sustain", "victory"])]:
     rows.append((who.upper(), [f"{who}_idle", f"{who}_jump", f"{who}_run", f"{who}_hang"] + (["jade_back"] if who == "jade" else [])))
     rows.append(("  abilities", [f"{who}_{a}" for a in abil]))
     if who == "charlie":
@@ -67,7 +67,7 @@ sheet([(L, [f"bug_{b}_idle", f"bug_{b}_dance", f"bug_{b}_{f}"]) for L, b, f in b
 z = 4; P = 32 * z
 bar = Image.new("RGBA", (3 * (P + 24 + 4 * 52) + 4 * 30, P + 60), (20, 20, 28, 255)); d = ImageDraw.Draw(bar)
 x = 30
-for who in ["jade", "charlie", "ricky"]:
+for who in ["jade", "charlie", "max"]:
     d.rectangle((x - 6, 24, x + P + 6, 30 + P + 6), fill=(70, 74, 92), outline=(170, 176, 196), width=3)
     im = Image.open(S + f"portrait_{who}.png").convert("RGBA").crop((0, 0, 32, 32)).resize((P, P), Image.NEAREST)
     bgc = Image.new("RGBA", (P, P), (40, 46, 70, 255)); bgc.alpha_composite(im); bar.alpha_composite(bgc, (x, 30))
@@ -82,7 +82,7 @@ c = Image.new("RGBA", (W, 150 + bar.height + 60 + 32 * z2 + 90), BG + (255,)); d
 d.text((40, 34), "HUD PORTRAITS (32x32, neutral / singing)", font=F(44), fill=INK)
 d.text((40, 92), "assets/sprites/portrait_<name>.png: 2-frame strip, frame 0 = neutral, 1 = singing. Bar below is a layout mock (4x).", font=FM(20), fill=SUB)
 c.alpha_composite(bar, (40, 150)); y = 150 + bar.height + 60; x = 40
-for who in ["jade", "charlie", "ricky"]:
+for who in ["jade", "charlie", "max"]:
     st = Image.open(S + f"portrait_{who}.png").convert("RGBA")
     for k, lab in enumerate(["neutral", "singing"]):
         f = st.crop((k * 32, 0, k * 32 + 32, 32)).resize((32 * z2, 32 * z2), Image.NEAREST)
@@ -109,7 +109,7 @@ c.save(SH + "eraser_boss_sheet.png"); print("eraser", c.size)
 # 5. paper sheet (v9 = Jade-approved likeness 2026-10-14, on the v3 base)
 lin = Image.open(SH + "paper/paper_lineup.png").convert("RGB")
 turn = Image.open(SH + "paper/paper_jade_turnaround_2x.png").convert("RGB")
-ex = [Image.open(SH + f"paper/paper_expr_{w}.png").convert("RGB") for w in ["jade", "charlie", "ricky"]]
+ex = [Image.open(SH + f"paper/paper_expr_{w}.png").convert("RGB") for w in ["jade", "charlie", "max"]]
 W = 3400; m = 40; CREAM = (247, 241, 228); INK2 = (60, 52, 44)
 def fitw(im, w): return im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
 l1 = fitw(lin, W - 2 * m); tu = fitw(turn, W - 2 * m); e = [fitw(x, (W - 4 * m) // 3) for x in ex]
@@ -119,6 +119,6 @@ d.text((m, 34), "PAPER: cutscene look (colored pencil on cream)", font=F(44), fi
 y = 120; c.paste(l1, (m, y)); d.text((m, y - 26), "lineup (v9 = Jade-approved likeness 2026-10-14; v3 base: jacket from a same-image nano-banana-pro edit, real 1420 MHz patch composited, brows thickened)", font=FM(20), fill=INK2)
 y += l1.height + 70; d.text((m, y - 30), "Jade turnaround (v9 = Jade-approved likeness 2026-10-14; v3 base: collar/epaulets/dots from a same-image edit, real patch + RARE EARTH artwork, blue cap fixed, rainbow leads)", font=FM(20), fill=INK2); c.paste(tu, (m, y))
 y += tu.height + 70; x = m
-for w, im in zip(["Jade", "Charlie", "Ricky"], e):
+for w, im in zip(["Jade", "Charlie", "Max"], e):
     d.text((x, y - 30), f"{w}: expressions (neutral, smile, sing soft, sing loud, laugh, determined)", font=FM(18), fill=INK2); c.paste(im, (x, y)); x += im.width + m
 c.save(SH + "party_paper_sheet.png"); print("paper", c.size)

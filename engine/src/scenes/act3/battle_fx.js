@@ -6,7 +6,7 @@
 //   caps[3]      Charlie's beige flat caps (onto the firefly; onto the two triple-tech drafts)
 //   boomer       the boomerang cap of turn 4
 //   axle         Jade's graphite 丨 (turn 4)
-//   rings[4]     Ricky's sound rings (metronome eh eh eh, the triple-tech run ring)
+//   rings[4]     Max's sound rings (metronome eh eh eh, the triple-tech run ring)
 //   draft        the updraft streaks (turn 3)
 //   wave         the boss's glitch wave (a checker wall)
 //   shield       Charlie's GUARD bubble

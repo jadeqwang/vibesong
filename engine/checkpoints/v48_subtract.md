@@ -27,7 +27,7 @@ Brief: docs/v48_brief.md A7 (minus act4 HUD + BUG→FEATURE), A8, A10. $0. Backu
 | 111 | > let… ENTER prompt | rap | act3 unit |
 | 112-121 | BUG→FEATURE tags (doubled ~118.3) | rap | act3 unit |
 | 121.4-121.8 | RECRUIT? YES/NO sign | rap | keep (in-world) |
-| 129-134 | RICKY + BUGS LIGHT BRAID, THE ERASER uses RUB OUT! | bridge | act4 unit (BOSS 'coverage' drops them) |
+| 129-134 | MAX + BUGS LIGHT BRAID, THE ERASER uses RUB OUT! | bridge | act4 unit (BOSS 'coverage' drops them) |
 | 147-149 | > you are my friend ENTER | final chorus | keep (story beat) |
 | 149.2-150.6 | PARTY 8→9 strip with portraits | final chorus | **CUT** (show/battle_ui.js PARTY_V48 'off', :35 / :678) |
 | 161-173.0 | REALITY LV2→LV3 % bar | final build + montage + 一笔一画 slam | **violates (the slam)**; act4 unit (hud2d.js) |

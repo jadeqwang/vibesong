@@ -1,5 +1,5 @@
 import os
-from common import JADE, CHARLIE, RICKY, refs, W, CONC
+from common import JADE, CHARLIE, MAX, refs, W, CONC
 
 R = refs()
 LAY = os.path.join(W, "layout")
@@ -32,7 +32,7 @@ P["k01"] = (GPT, PIX + (
 
 P["k02"] = (GPT, PIX + (
     "A smash-cut title-card frame for a pixel-art music video, Lost Vikings logo energy. LEFT third: a big pixel-art "
-    "sprite of " + RICKY + ", low-angle heroic rock pose, legs wide, striking a power chord, hair blown back. From his "
+    "sprite of " + MAX + ", low-angle heroic rock pose, legs wide, striking a power chord, hair blown back. From his "
     "guitar a huge expanding shockwave of concentric bright cyan and white pixel rings blasts across the screen to the "
     "RIGHT, where it slams into a GIANT chunky pixel-art arcade PLAY switch (a fat green triangle 'play' symbol on a round "
     "red-rimmed button on a pedestal) that is being pushed in, with sparks, flying pixel debris and a white impact flash. "
@@ -40,20 +40,20 @@ P["k02"] = (GPT, PIX + (
     "electric-blue and cream rays exploding from the impact point. The UPPER-MIDDLE region of the frame (roughly the "
     "middle 60% of width, from 18% to 45% of the height) must be kept clear of any objects or characters: only the plain "
     "ray burst there (a big title will be stamped there later). " + PIXREF + CROP + NOTEXT),
-    [R["pixel"], R["ricky"]])
+    [R["pixel"], R["max"]])
 
 P["k03"] = (GPT, PIX + (
     "A Lost Vikings (SNES)-style CHARACTER SELECT screen. Dark indigo stone board with a thick riveted bronze/steel "
     "frame. Across the top: an empty blank header plaque. Three large framed portrait panels side by side, each showing a "
     "pixel-art bust portrait (head and shoulders, facing camera, expressive 16-bit portrait like Lost Vikings / Chrono "
     "Trigger dialogue portraits): LEFT = " + CHARLIE + " (smirking); MIDDLE = " + JADE + " (confident smile); RIGHT = "
-    + RICKY + " (cool, calm). The MIDDLE portrait (Jade) is selected: a thick blinking yellow pixel selection frame "
+    + MAX + " (cool, calm). The MIDDLE portrait (Jade) is selected: a thick blinking yellow pixel selection frame "
     "with corner arrows around it, and it is slightly brighter. Under each portrait: one empty dark name plate (blank), "
     "then a row of three square item slots with clear pixel icons — Charlie: beige flat cap, parachute, little trampoline; "
-    "Jade: gray graphite pencil with pink-orange eraser, rainbow-colored pencil with blue eraser, microphone; Ricky: "
+    "Jade: gray graphite pencil with pink-orange eraser, rainbow-colored pencil with blue eraser, microphone; Max: "
     "wood-colored electric guitar, cyan sound-wave, small bridge. Under the slots: one empty dark text box per hero "
     "(blank). Along the bottom edge: one long empty black marquee strip (blank). " + PIXREF + CROP + NOTEXT),
-    [R["charlie"], R["jade"], R["ricky"], R["pixel"]])
+    [R["charlie"], R["jade"], R["max"], R["pixel"]])
 
 P["k04"] = (GPT, PIX + (
     "Side-scrolling platformer screenshot, Kaizo-hard autoscroll level. The ENTIRE world is drawn in graphite pencil on "
@@ -65,7 +65,7 @@ P["k04"] = (GPT, PIX + (
     "chasm. Across the chasm hangs a sagging chain of bright BLUE pixel chain links (the only saturated object in the "
     "world besides the heroes), arcing from a left ledge to a right ledge. The three heroes swing across it, Lost "
     "Vikings style, in full color: " + CHARLIE + " hangs by one hand from his flat cap which is hooked over the chain; "
-    + JADE + " swings below him holding the chain, legs kicked forward; " + RICKY + " grabs the chain one-handed, guitar "
+    + JADE + " swings below him holding the chain, legs kicked forward; " + MAX + " grabs the chain one-handed, guitar "
     "on his back. Directly above the middle of the blue chain leave a small clear patch of plain paper (a label goes "
     "there). BOTTOM of the frame: a Lost Vikings-style HUD bar (dark stone panel) with three small pixel face portraits "
     "of the heroes and item slots, and on the right an empty black counter box (blank). " + PIXREF + CROP + NOTEXT),
@@ -81,7 +81,7 @@ P["k05"] = (GPT, PIX + (
     "level end abruptly at a cliff. A small pixel-art speech bubble trail of sparkles arcs from the left down onto the "
     "platforms. ADD the three pixel-art heroes landing on the platforms: " + JADE + " standing on top of the sixth "
     "platform, singing into one of her pencils like a microphone; " + CHARLIE + " just landing on top of the fourth "
-    "platform with a dust puff; " + RICKY + " mid-air dropping onto the second platform. Heroes are about one sixth of "
+    "platform with a dust puff; " + MAX + " mid-air dropping onto the second platform. Heroes are about one sixth of "
     "the frame height. Upper-left area of the frame stays plain dark grid (a HUD message goes there). " + PIXREF + CROP
     + NOTEXT), [os.path.join(LAY, "k05.png"), R["pixel"], R["trio"]])
 
@@ -93,7 +93,7 @@ P["k06"] = (GPT, PIX + (
     "platforms with motion arrows, a coiled spring bouncing, a door swinging open with light, a pixel waterfall pouring, "
     "pixel flowers blooming, sparkles. On the seam in the middle: " + JADE + " swinging a big rainbow-gradient colored "
     "pencil like a magic wand, a bright rainbow stroke trailing from its tip across the seam, color spreading from it. "
-    + CHARLIE + " is bouncing high on the colored spring (right side); " + RICKY + " rides a moving colored platform "
+    + CHARLIE + " is bouncing high on the colored spring (right side); " + MAX + " rides a moving colored platform "
     "playing guitar (right side). In the lower-left there is one large wide flat blank gray stone block face (empty, for "
     "carved text) and in the lower-right one large wide flat blank glossy block face (empty, for text). " + PIXREF + CROP
     + NOTEXT), [R["pixel"], R["trio"]])
@@ -102,7 +102,7 @@ VOX = ("The three heroes are VOXEL figures exactly like the engine render attach
        "cubes, about 1:3 head-to-body, simple pixel faces), in full saturated color: Jade (long straight black hair, two "
        "pencils in a top bun, white cropped jacket with orange stripes, black crop top, baggy navy cargo pants with orange "
        "straps, white sneakers), Charlie (beige flat cap, curly dark hair, charcoal tee, jeans, brown boots, acoustic "
-       "guitar), Ricky (short spiky black hair, blue-and-white vertical-striped shirt, jeans, white sneakers, wood-color "
+       "guitar), Max (short spiky black hair, blue-and-white vertical-striped shirt, jeans, white sneakers, wood-color "
        "electric guitar). ")
 TALOS = ("Cinematic real-time 3D game render (Unreal-quality lighting on a voxel/low-poly world, The Talos Principle "
          "meets Monument Valley), volumetric light, long soft shadows, gentle bloom, shallow depth of field, 16:9 film frame. ")
@@ -124,7 +124,7 @@ P["k08"] = (NBP, TALOS + (
     "sky deep saturated violet-to-amber, the sea glowing beyond. Stepped semicircular plaster seating, broken columns, "
     "cypresses also of white plaster. On the round stage: three hard white SPOTLIGHT cones slam down from above through "
     "atmospheric haze, each isolating one band member: Charlie on the left playing acoustic guitar, Jade in the center "
-    "singing into one of her pencils like a microphone, one arm raised, Ricky on the right playing electric guitar, "
+    "singing into one of her pencils like a microphone, one arm raised, Max on the right playing electric guitar, "
     "leaning back. For one bar they are a band on a stage. Behind the stage, a broken stone lintel/arch spanning the "
     "back wall with a long EMPTY flat dark rectangular sign panel on it (blank, for marquee light-bulb lettering added "
     "later). " + VOX + "Low camera from the seats, wide. No text."), [R["voxel"], R["trio"]])
@@ -136,7 +136,7 @@ P["k09"] = (NBP, TALOS + (
     "grass, warm terracotta and ochre stone, red and blue banners, turquoise tiles, blooming flowers), ahead of it "
     "everything is still white plaster; the wavefront edge itself is a crisp band of visible rainbow pencil strokes and "
     "sparkling color. Center: Jade has just planted a giant rainbow-gradient colored pencil in the ground like a flag, "
-    "the color wave radiating out from it. Around her, a DANCE BATTLE: Charlie and Ricky strike dance poses, facing cute "
+    "the color wave radiating out from it. Around her, a DANCE BATTLE: Charlie and Max strike dance poses, facing cute "
     "chunky VOXEL bugs (a red ladybug, a green beetle, a pale moth, a striped caterpillar, a glowing firefly) who dance "
     "back; the firefly is turning into a lamp and the beetle into a wheel. " + VOX + "Energetic low wide angle. No text."),
     [R["voxel"], R["trio"]])
@@ -182,7 +182,7 @@ P["k12"] = (NBP, TALOS + (
 R["vtrio"] = os.path.join(W, "refs", "voxel_trio_k08.png")
 VOX2 = ("The three heroes must look EXACTLY like the voxel characters in the attached hero reference image (same blocky "
         "cube-built voxel style, same faces, outfits and instruments): Charlie with beige flat cap and ACOUSTIC guitar, Jade "
-        "with long black hair, pencils in her bun, white-and-orange cropped jacket, navy cargo pants; Ricky with blue-white "
+        "with long black hair, pencils in her bun, white-and-orange cropped jacket, navy cargo pants; Max with blue-white "
         "striped shirt and a natural-wood ELECTRIC Stratocaster guitar. ")
 P["k07b"] = (NBP, TALOS + (
     "The moment just after the camera swung 90 degrees: the 2D pixel level has turned out to be one slice of a vast "
@@ -204,7 +204,7 @@ P["k09b"] = (NBP, TALOS + (
     "warm terracotta and ochre stone, red and blue banners, turquoise tiles, blooming flowers); ahead of it, on the right, "
     "everything is still pure white plaster. The wavefront edge itself is a crisp curling wave of visible rainbow pencil "
     "strokes and sparkling color. Center: Jade has just planted a giant rainbow-gradient colored pencil in the ground like "
-    "a flag, color radiating from it. Around her a DANCE BATTLE: Charlie (acoustic guitar slung) and Ricky (electric "
+    "a flag, color radiating from it. Around her a DANCE BATTLE: Charlie (acoustic guitar slung) and Max (electric "
     "guitar slung) strike big dance poses facing cute chunky VOXEL bugs (red ladybug, green beetle, pale moth, striped "
     "caterpillar, glowing firefly) who dance back; the firefly is turning into a lamp and the beetle into a wheel. " + VOX2 +
     "Energetic low wide angle. No text."), [R["vtrio"], R["voxel"]])
@@ -281,9 +281,9 @@ P["k08b"] = (NBP, TALOS + (
     "crumbs scattered around, glowing blue and orange from inside; through each ring you see the view out of the other. "
     "CHARLIE (beige flat cap, curly dark hair, charcoal tee, jeans, brown boots, acoustic guitar on his back) is flying "
     "mid-fling in a long arc out of the blue wall portal across the chasm, one hand holding his flat cap on, motion "
-    "streaks along his arc. RICKY (blue-white striped shirt, jeans, wood-color electric Stratocaster) stands on the near "
+    "streaks along his arc. MAX (blue-white striped shirt, jeans, wood-color electric Stratocaster) stands on the near "
     "side playing a sustained note; his sound wave becomes a translucent cyan HARD-LIGHT BRIDGE, a flat glowing ribbon "
-    "with faint wave ripples, that runs from near Ricky into the orange floor portal and emerges from the blue wall "
+    "with faint wave ripples, that runs from near Max into the orange floor portal and emerges from the blue wall "
     "portal across the chasm. JADE stands at the edge with her LONG BLACK HAIR FULLY DOWN and loose (no bun, nothing "
     "in her hair), white cropped jacket with orange stripes, navy cargo pants with orange straps, white sneakers; she "
     "holds a YELLOW pencil flipped around, its BLUE eraser cap pointed out toward the wall portal like a wand, the other "
@@ -291,13 +291,13 @@ P["k08b"] = (NBP, TALOS + (
     "the world stays plaster-white. Wide cinematic three-quarter view. No logos, no text, no letters."),
     [R["vtrio"], os.path.join(W, "raw", "k07c_v1.png")])
 _k08b_fix = (" IMPORTANT CHARACTER STYLE: all three heroes are blocky VOXEL figures built from visible small cubes (Minecraft-"
-             "like, pixel-art faces), exactly the style of the attached heroes - NOT smooth low-poly. Ricky has SHORT SPIKY "
+             "like, pixel-art faces), exactly the style of the attached heroes - NOT smooth low-poly. Max has SHORT SPIKY "
              "BLACK hair and a shirt with VERTICAL blue-and-white stripes. The hard-light bridge must visibly go INTO the "
-             "orange floor portal and come OUT of the blue wall portal (it is not a straight beam across the chasm); Ricky "
+             "orange floor portal and come OUT of the blue wall portal (it is not a straight beam across the chasm); Max "
              "stands beside the orange portal, not on it.")
 P["k08b2"] = (NBP, P["k08b"][1] + _k08b_fix, [R["vtrio"], os.path.join(W, "raw", "k08_v1.png")])
 P["k08b3"] = (NBP, (
-    "Edit this image. Keep EVERYTHING identical (composition, lighting, Ricky, Charlie, portals, bridge, architecture) "
+    "Edit this image. Keep EVERYTHING identical (composition, lighting, Max, Charlie, portals, bridge, architecture) "
     "and change ONLY the girl on the right (Jade): (1) remove the small bun/top-knot and the little orange things on top "
     "of her head: her long black voxel hair hangs fully DOWN and loose, smooth top of head, nothing in her hair. (2) The "
     "yellow pencil in her RAISED hand is held reversed: its BLUE eraser cap points out toward the blue wall portal and "
@@ -347,7 +347,7 @@ P["k08c"] = (NBP, TALOS + (
     "lens head) just planted by JADE, who stands right beside it with EMPTY hands, one hand still lifting off it; Jade "
     "has long black hair up in a bun with two YELLOW pencils stuck through the bun crossing in an X (one blue eraser "
     "cap, one pink-orange eraser cap), white cropped jacket with orange stripes, navy cargo pants with orange straps, "
-    "white sneakers. RIGHT-CENTER near side: RICKY (short spiky black hair, blue-and-white vertical-striped shirt, "
+    "white sneakers. RIGHT-CENTER near side: MAX (short spiky black hair, blue-and-white vertical-striped shirt, "
     "jeans, white sneakers, natural-wood Stratocaster) leans back playing a sustained note; from his guitar a glowing "
     "COLORED sound beam (warm magenta-to-gold light with faint sine ripples, the only colored light in the world) runs "
     "into the tripod's crystal, which bends it at an angle and fires it straight across the chasm into a round crystal "
@@ -359,7 +359,7 @@ P["k08c"] = (NBP, TALOS + (
 P["k08c2"] = (NBP, (
     "Edit this image. Keep the style, lighting, sky, architecture, Charlie on the glowing pressure plate with the second "
     "flat cap beside him, Jade at the tripod, the tripod, and the stroke-shaped bridge growing across the chasm. Fix "
-    "these things: (1) RICKY must be on the NEAR side with the others (nobody has crossed yet): move him to the near "
+    "these things: (1) MAX must be on the NEAR side with the others (nobody has crossed yet): move him to the near "
     "cliff, standing just behind and to the right of Jade on the near ledge, leaning back playing his electric guitar; "
     "his warm magenta-gold sound beam runs from his guitar a short way INTO the tripod's crystal, and the tripod "
     "redirects it as a second beam straight ACROSS the chasm into the round crystal receiver on its plinth on the far "
@@ -370,6 +370,6 @@ P["k08c3"] = (NBP, (
     "Edit this image. Keep everything exactly the same except two fixes: (1) Charlie (left, on the glowing plate) has "
     "TWO acoustic guitars; remove the second one hanging at his right hip so he carries exactly ONE acoustic guitar "
     "slung on his back, and show his right arm and hand normally at his side. (2) Add a glowing magenta-to-gold SOUND "
-    "BEAM with faint sine-wave ripples flowing from the body of Ricky's electric guitar straight into the crystal head "
+    "BEAM with faint sine-wave ripples flowing from the body of Max's electric guitar straight into the crystal head "
     "of the tripod (same colour as the beam that leaves the tripod toward the far receiver), so the beam path reads: "
     "guitar -> tripod crystal -> far receiver. No text."), [os.path.join(W, "raw", "k08c2_v1.png")])

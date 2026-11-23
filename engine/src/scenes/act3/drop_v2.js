@@ -1,11 +1,11 @@
 // ACT III · 86.385-94.204 · DROP 1 in 3D: "FIXTURES! / FUNCTIONS!"  combo PAINT -> SHIP -> RUN (pre-battle pass)
-//   86.385           seam: Ricky's 4th chord clicks switch 4, the last causeway chunk rises (act3.turn's turnCarry)
+//   86.385           seam: Max's 4th chord clicks switch 4, the last causeway chunk rises (act3.turn's turnCarry)
 //   86.63-87.13      FIXTURES!  Jade slashes the air with the graphite (pink-cap) pencil, five strokes; each stroke runs
 //                    along the ground and SLAMS UP as a monumental graphite slab (she makes them). Big one on the 86.87 accent.
 //   87.26-87.83      stop: freeze. The slabs stand scattered at random angles (a draft, not a bridge).
 //   88.48-89.88      whistle answer: Charlie's boomerang hat tags the slabs IN ORDER with numbered waypoint pings (SHIP =
-//                    the plan; tags 2 and 5 on the accents 88.86 / 89.68). Ricky aims, tracking the hat.
-//   89.95            FUNCTIONS!  Ricky's chord beam connects the slabs in Charlie's order (Talos connectors); freeze 90.375-91.11
+//                    the plan; tags 2 and 5 on the accents 88.86 / 89.68). Max aims, tracking the hat.
+//   89.95            FUNCTIONS!  Max's chord beam connects the slabs in Charlie's order (Talos connectors); freeze 90.375-91.11
 //   91.11            re-hit: the slabs swing out over the sea and lie down crosswise as a bridge to mesa A, in Charlie's order
 //   91.72-92.5       the party crosses; Jade flicks each plank with the rainbow (blue-cap) pencil as she reaches it: colour stays
 //   92.56            hey hey hey: the three co-op gestures on mesa A
@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import * as T from '../../show/timing.js';
 import { getWorld, MESA_A } from './world/build.js';
 import { make3D, CUE, V, aim, persp, runFrame, smooth, clamp01, LOOK, faceCam, pathAt } from './common.js';
-import { turnCarry } from './turn.js';   // act3.turn team: the 86.385 click (Ricky's 4th chord, switch 4, last causeway chunk)
+import { turnCarry } from './turn.js';   // act3.turn team: the 86.385 click (Max's 4th chord, switch 4, last causeway chunk)
 import { ensurePB, setArc, heroJoints, setJ, heroH, putHero, SLAB_DIMS } from './prebattle_props.js';
 
 const C0 = V(630, 0, 0);
@@ -70,11 +70,11 @@ export function slabsAt(PB, W, t) {
 function partyAt(t) {
   // run in from the fly-over (identical to the turn's hand-off at 86.385), then each decelerates to a stop
   const P = {};
-  const base = [['jade', 0, 0, 86.66], ['charlie', -28, -7, 86.85], ['ricky', -52, 7, 86.95]];
+  const base = [['jade', 0, 0, 86.66], ['charlie', -28, -7, 86.85], ['max', -52, 7, 86.95]];
   for (const [n, dx, z, stop] of base) {
     const x0 = LAND_J + dx + RUN_V * (86.385 - LAND_T); const dur = stop - 86.385; const s = clamp01((Math.min(t, stop) - 86.385) / dur) * dur;
     const x = t < 86.385 ? LAND_J + dx + RUN_V * (t - LAND_T) : x0 + RUN_V * (s - s * s / (2 * dur));
-    const zs = z + (n === 'charlie' ? -13 : n === 'ricky' ? 11 : 0) * smooth(86.45, 86.85, t);   // the three fan out (native figures are wide)
+    const zs = z + (n === 'charlie' ? -13 : n === 'max' ? 11 : 0) * smooth(86.45, 86.85, t);   // the three fan out (native figures are wide)
     P[n] = t < stop - 0.06 ? { x, y: 0, z: zs, anim: 'run', frame: n === 'jade' ? runFrame(t, 2, 2) : runFrame(t, 6, 3) } : { x, y: 0, z: zs, anim: 'idle', t: t - stop };
   }
   P.jade.pencil = true;
@@ -85,7 +85,7 @@ export async function setup(ctx) {
   const W = await getWorld(ctx); const P = W.props; const aspect = ctx.width / ctx.height;
   const carry = await turnCarry(ctx, W);
   const PB = await ensurePB(W);
-  const H = { jade: heroH(W, 'jade'), charlie: heroH(W, 'charlie'), ricky: heroH(W, 'ricky') };
+  const H = { jade: heroH(W, 'jade'), charlie: heroH(W, 'charlie'), max: heroH(W, 'max') };
   const hs = H.jade / 52;                      // 1 = carve figures, ~1.3 = native
   const slabTop = (i, out = V(0, 0, 0)) => { const s = PB.slabs[i]; s.updateMatrixWorld(true); return s.localToWorld(out.set(0, s.userData.h + 2, 0)); };
   const yawTo = (from, to) => Math.atan2(-(to.z - from.z), to.x - from.x);
@@ -124,17 +124,17 @@ export async function setup(ctx) {
       if (tc >= THROW - 0.1 && tc < CATCH + 0.3) party.charlie.rotY = yawTo(V(party.charlie.x, 0, party.charlie.z), V(650, 0, -40)) * 0.6;
       if (hatOut) party.charlie.hat = false;
 
-      // ---------------------------------------------------------- Ricky: aims (88.48), the big chord on FUNCTIONS!
+      // ---------------------------------------------------------- Max: aims (88.48), the big chord on FUNCTIONS!
       if (tc >= CUE.answer[0] - 0.1 && tc < 91.75) {
         const blast = tc >= CUE.functions && tc < CUE.functions + 0.2;
-        Object.assign(party.ricky, { anim: 'chord', frame: blast ? 1 : 0 });
+        Object.assign(party.max, { anim: 'chord', frame: blast ? 1 : 0 });
       }
 
       // ---------------------------------------------------------- the crossing (91.72 -> 92.5)
       const cross = (n, delay) => {
         const a = CROSS0 + delay; if (t < a) return;
         const u = crossU(t, delay); const s = party[n];
-        const lane = n === 'charlie' ? -18 : n === 'ricky' ? 18 : 0;
+        const lane = n === 'charlie' ? -18 : n === 'max' ? 18 : 0;
         s.x = BRIDGE_X + lane; s.z = u * 300; s.y = u < 0.08 ? 0 : 1 + 9 * Math.min(1, (u - 0.08) / 0.8);
         s.anim = 'run'; s.frame = n === 'jade' ? runFrame(t, 2, 2) : runFrame(t, 6, 3); s.rotY = -Math.PI / 2; s.t = t;
         if (u >= 1) { s.anim = 'idle'; s.t = t - a - CROSS_DUR; s.rotY = 0; }
@@ -142,20 +142,20 @@ export async function setup(ctx) {
       // before the crossing the three line up at the bridge foot (during the swing)
       if (t >= SWING0 && t < CROSS0 + 0.2) {
         const k = smooth(SWING0 + 0.05, CROSS0, t);
-        for (const [n, lane] of [['jade', 0], ['charlie', -18], ['ricky', 18]]) {
+        for (const [n, lane] of [['jade', 0], ['charlie', -18], ['max', 18]]) {
           const s = party[n]; s.x += (BRIDGE_X + lane - s.x) * k; s.z += (-6 - s.z) * k; if (k > 0 && k < 1) { s.anim = 'run'; s.frame = runFrame(t, n === 'jade' ? 2 : 6, 3); }
         }
       }
-      cross('jade', 0); cross('charlie', 0.08); cross('ricky', 0.16);
+      cross('jade', 0); cross('charlie', 0.08); cross('max', 0.16);
       // Jade's flick on each plank (blue-cap rainbow pencil): a quick draw_rainbow pose + sparks from the pencil tip
       let flick = -1; for (let k = 0; k < 5; k++) if (t >= flickT(k) - 0.03 && t < flickT(k) + 0.1) flick = k;
       if (flick >= 0) Object.assign(party.jade, { anim: 'draw_rainbow', t: 0.3, frame: null });
 
       // ---------------------------------------------------------- hey hey hey on mesa A
       if (t >= 92.5) {
-        const base = { jade: [700, 342], charlie: [664, 354], ricky: [736, 354] };
+        const base = { jade: [700, 342], charlie: [664, 354], max: [736, 354] };
         for (const [n, [x, z]] of Object.entries(base)) Object.assign(party[n], { x, z, y: MESA_A.top, anim: 'idle', t: t - 92.5, rotY: 0 });
-        const pairs = [['jade', 'charlie'], ['charlie', 'ricky'], ['jade', 'charlie', 'ricky']];
+        const pairs = [['jade', 'charlie'], ['charlie', 'max'], ['jade', 'charlie', 'max']];
         CUE.hey.forEach((te, i) => {
           const s = t - te; if (s < -0.12 || s > 0.3) return;
           const u = clamp01((s + 0.12) / 0.42);
@@ -213,17 +213,17 @@ export async function setup(ctx) {
         pil.scale.set(1, 18 * hs, 1);
       });
 
-      // ---------------------------------------------------------- FUNCTIONS!: Ricky's beam through the slabs in Charlie's order
+      // ---------------------------------------------------------- FUNCTIONS!: Max's beam through the slabs in Charlie's order
       const beamT0 = CUE.functions, beamT1 = CUE.functions + 0.38;
       const lit = clamp01((tc - beamT0) / (beamT1 - beamT0));
       PB.glowMat.color.set('#ffe7b0').multiplyScalar(4 * smooth(beamT0, beamT1, tc) * (1 - smooth(SWING0, SWING0 + 0.5, t)));
       PB.functions.material.opacity = smooth(CUE.functions + 0.15, CUE.functions + 0.35, tc);
-      const gtr = W.heroes.ricky.hand('R', V(0, 0, 0));
+      const gtr = W.heroes.max.hand('R', V(0, 0, 0));
       if (tc >= beamT0 && tc < SWING0 + 0.05) {
         P.beam.visible = true; P.beam.set([gtr, ...ORDER.map((i) => slabTop(i))], lit, { width: (1 + 0.4 * T.pulse(tc, [CUE.functions], 0.2)) * hs });
       }
-      if (tc >= CUE.answer[0] - 0.1 && tc < CUE.functions) {   // Ricky tracks the hat
-        const r = W.heroes.ricky; const aimAt = PB.cap.visible ? PB.cap.position : slabTop(ORDER[0]);
+      if (tc >= CUE.answer[0] - 0.1 && tc < CUE.functions) {   // Max tracks the hat
+        const r = W.heroes.max; const aimAt = PB.cap.visible ? PB.cap.position : slabTop(ORDER[0]);
         r.rotation.y = yawTo(r.position, aimAt) * 0.7;
       }
 
@@ -258,12 +258,12 @@ export async function setup(ctx) {
       } else if (t < TAGS[3] - 0.04) {     // S2b: follow the cap across the first slabs (pings 1-3)
         const hp = capAt(tc), lag = capAt(tc - 0.14);
         pos = lag.clone().add(V(-6, 22, 112)); tgt = hp.clone().add(V(0, -6, 0)); fov = 48; focus = hp.clone(); ext = 500;
-      } else if (t < CUE.functions) {      // S2c: on Ricky, aiming, as the cap tags 4 and 5
-        const k = smooth(TAGS[3], CUE.functions, tc); const r = party.ricky;
+      } else if (t < CUE.functions) {      // S2c: on Max, aiming, as the cap tags 4 and 5
+        const k = smooth(TAGS[3], CUE.functions, tc); const r = party.max;
         pos = V(r.x - 34 - 4 * k, 50 * hs, r.z + 40 * hs); tgt = V(r.x + 130, 50 * hs, -44); fov = 50; focus = V(r.x, 30, r.z);
-      } else if (t < SWING0) {             // S3: FUNCTIONS! low from behind Ricky (freeze in the stop)
+      } else if (t < SWING0) {             // S3: FUNCTIONS! low from behind Max (freeze in the stop)
         const k = smooth(CUE.functions, CUE.funStop[0], tc);
-        pos = V(520 - 10 * k, 52 + 10 * k, 170 + 12 * k); tgt = V(660, 52, -36); fov = 54; focus = V(party.ricky.x, 30, party.ricky.z);
+        pos = V(520 - 10 * k, 52 + 10 * k, 170 + 12 * k); tgt = V(660, 52, -36); fov = 54; focus = V(party.max.x, 30, party.max.z);
       } else if (t < 92.5) {               // S4: clear 3/4 wide from off mesa A's corner: the swing into a bridge, then the crossing
         const k = smooth(SWING0, 92.5, t);
         const kp = smooth(SWING0 + 0.25, CROSS0 + 0.2, t); pos = V(915 + 40 * k, 108, 215 + 25 * k); tgt = V(690 + 10 * kp, 52 - 22 * kp, 10 + 150 * kp); fov = 52; focus = V(700, 10, 120 + 80 * k); ext = 800;

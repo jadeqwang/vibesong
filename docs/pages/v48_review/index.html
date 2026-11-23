@@ -88,10 +88,10 @@ const CARDS = [
     dir: "“NOT VERY EFFECTIVE...” and SHING! are gone. BOING! and SQUEAK! stay (SQUEAK pays off “TIP: COLOR IS HARD TO ERASE”)." },
   { id: "chorus", ts: "0:41", title: "Chorus 1: the huddle and a full-frame fixtures/functions", t0: 40, loop: [40, 62],
     subtext: "Plan A2: chorus 1 was the most static stretch.",
-    dir: "While you type the prompt, Charlie and Ricky run in and huddle around you (nodding, strumming on the beat), the camera pushes in and punches on ENTER. On “the fixtures and the functions” a graphite hatch sweeps the whole frame, then a rainbow wave from the pencil switches the level on; the two words stamp in. Your 0:48 card is your new pick (t2)." },
+    dir: "While you type the prompt, Charlie and Max run in and huddle around you (nodding, strumming on the beat), the camera pushes in and punches on ENTER. On “the fixtures and the functions” a graphite hatch sweeps the whole frame, then a rainbow wave from the pencil switches the level on; the two words stamp in. Your 0:48 card is your new pick (t2)." },
   { id: "walk", ts: "1:21", title: "The dance-walk", t0: 79, loop: [81, 88],
     subtext: "Your note: “maybe it can be more joyful, like dance moves maybe?”",
-    dir: "A bounce on every footfall and a groove in the upper body; Ricky swings his guitar neck up after the accent chords, Charlie tips his hat to you, and you hop-twirl into the whistle note at 1:24." },
+    dir: "A bounce on every footfall and a groove in the upper body; Max swings his guitar neck up after the accent chords, Charlie tips his hat to you, and you hop-twirl into the whistle note at 1:24." },
   { id: "rap", ts: "1:48", title: "Rap facing camera, and the flood as one wide", t0: 108, loop: [110, 124],
     subtext: "Plan A4 + A9: your showcase was half shot from behind Charlie; the flood read as a rainbow donut.",
     dir: "You perform the rap facing camera, nodding and swaying on the beat; Charlie keeps his cap. The doubled BUG→FEATURE tag is single. The paint flood is now one high wide shot with the colour wave sweeping across the whole world to the horizon. The 1:47 card before it is your pick (t1, at your +2)." },
@@ -103,7 +103,7 @@ const CARDS = [
     dir: "One continuous camera move from a wrong angle into your eye-line: the shards barely move, so 画 forms because of where the camera stands, landing on the 2:19.7 slam. Watch 2:18.2–2:18.6, where your back passes through frame during the whip." },
   { id: "gang", ts: "2:34", title: "Everyone sings the peak", t0: 152, loop: [154, 158.5],
     subtext: "Plan A4: the +7-semitone peak was a still voxel close-up.",
-    dir: "A front-on wide: the three of you centred (Charlie strumming, Ricky playing, you with your arm up), the pink Eraser and the bug-features flanking you. The bugs stand in a different layout for this one shot, so they jump between cuts." },
+    dir: "A front-on wide: the three of you centred (Charlie strumming, Max playing, you with your arm up), the pink Eraser and the bug-features flanking you. The bugs stand in a different layout for this one shot, so they jump between cuts." },
   { id: "drop2", ts: "2:48", title: "Drop-2 setup without HUD, paper under the pencil", t0: 168, loop: [170, 178],
     subtext: "Plan A7 + A10.",
     dir: "No REALITY/LOADING bars over the pencil close-up, the 一笔一画 slam or the drop. The pink-striped “tablecloth” under the pencil now reads as cream paper with the pencil's rainbow line." },
@@ -113,7 +113,7 @@ const CARDS = [
 ].map(c => ({ ...c, extra: ["needs work"], takes: VS(c.id) }));
 CARDS.push({ id: "dance", ts: "demo", title: "Dance library demo (not in the cut yet)", t0: 161.5, loop: [161.5, 168.2],
   subtext: "Your v4.7 note: “wondering if her choreography while they're playing could be better, like dance moves as good as the shots in rare earth techno remix.”",
-  dir: "A bench test of the new beat-locked dance moves (groove, two-step, sharp points on the accents, a spin, a finishing pose) on plain floor. If you like the direction, I'll wire it into the shots where Charlie and Ricky play (1:30 laser, 1:47 band, 2:30 jam, the cart ride, the drop-2 slabs). The voxel figures have no fingers and blocky joints, so it's livelier, not K-pop sharp.",
+  dir: "A bench test of the new beat-locked dance moves (groove, two-step, sharp points on the accents, a spin, a finishing pose) on plain floor. If you like the direction, I'll wire it into the shots where Charlie and Max play (1:30 laser, 1:47 band, 2:30 jam, the cart ride, the drop-2 slabs). The voxel figures have no fingers and blocky joints, so it's livelier, not K-pop sharp.",
   takes: [{ k: "demo", f: "demo", d: "" }], pickOnly: ["wire it in", "needs work", "skip it"] });
 const KEY = "v48-review-picks"; let st = {};
 try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { st = {}; }

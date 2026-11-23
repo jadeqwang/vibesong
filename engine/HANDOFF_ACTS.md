@@ -69,7 +69,7 @@ const jade = st.add(new Actor(ctx.lib, 'jade', { name: 'jade' }), Z.ACTOR);
 jade.set({ x, y, anim: 'run', frame, t, facing: 1, pencil: true, flash: 0, sil: [0,0,0,1] });
 ```
 
-- Strips are read live from `assets/sprites/sprites.json` (art-dept updates drop in). Animation names are in `core/sprites.js STRIPS`: jade `idle run jump victory back draw_graphite draw_rainbow sing drum run_pencil`, charlie `idle run jump shield parachute trampoline throw pull`, ricky `idle run jump chord sustain victory`, eraser `chase loom redeemed` (x2 density) and `chase1 loom1 redeemed1`.
+- Strips are read live from `assets/sprites/sprites.json` (art-dept updates drop in). Animation names are in `core/sprites.js STRIPS`: jade `idle run jump victory back draw_graphite draw_rainbow sing drum run_pencil`, charlie `idle run jump shield parachute trampoline throw pull`, max `idle run jump chord sustain victory`, eraser `chase loom redeemed` (x2 density) and `chase1 loom1 redeemed1`.
 - **Jade hair canon is enforced.** Pass `pencil: true` whenever a pencil is in her hand. Then `run` maps to `jade_run_hairdown`, and a hair-up strip with `pencil: true` (or a hair-down strip without it) throws. Once she takes the pencils out, keep `pencil: true` until she puts them back (hair up again).
 - `x, y` is the feet contact point. `frame` overrides `t`. Use beat-locked cycles from choreo: `run(..., { cycle: 'beat', per: 8 })`.
 - Choreography: `new Track(start).run(t0, t1, x).jump(t0, t1, x, y, { apex }).hold(...).path(...)`, then `actor.set(track.at(t))`. Land jumps on `T.snap(T.beat(n))`. A party of three can follow one track with delays (see `kaizo.js heroState`).
@@ -121,7 +121,7 @@ Rules: all text is in code, never in generated images. The names come from `show
 
 - Look: VOID. Black with the blueprint grid (minor 8 / major 32 px), wireframe cube gizmos, an axis gizmo top-right (UI), a few missing-texture squares. The HUD shows `LEVEL NOT FOUND` blinking at 4 Hz in the LINES OF CODE panel.
 - Platforms: the 说出来 and 它就存在 rows (white blocks with blue extrusion), and the rainbow 未来 staircase (Hanzi2D size 96, rainbow, fully drawn by 39.97).
-- Jade (hair DOWN, both pencils in hand) lands on 来's long horizontal (stroke 3) exactly on 41.028. Charlie (an 8th behind) and Ricky (a beat behind) are mid-hop on 未. The camera is tilted up and still rising (`kaizo.js` lines marked VOID camera).
+- Jade (hair DOWN, both pencils in hand) lands on 来's long horizontal (stroke 3) exactly on 41.028. Charlie (an 8th behind) and Max (a beat behind) are mid-hop on 未. The camera is tilted up and still rising (`kaizo.js` lines marked VOID camera).
 - If Act II starts with a different framing, cut on 41.028 (chorus downbeat) or continue the climb on the held 来 (vocal to 41.6).
 
 ## 10. Performance tips

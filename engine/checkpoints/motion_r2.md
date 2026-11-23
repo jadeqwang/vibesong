@@ -33,7 +33,7 @@ Re-render: `TMPDIR=$PWD/out/dev/tmp node render.js --show dev --from 2300 --to 2
   for both, and it "jumps" the ledge.
 - **Landing**: squash depth scales with impact speed (hop ~0.25, a 1.25-hip drop ~1.0), crouch peak at ~0.1 s, recovered by
   0.3–0.65 s (spike: ~0.75 s down + settle steps to 1.15 s). Step-offs use a small push (no pop-up).
-- **Trio**: naive staging (two paths that cross, Ricky following Jade to the SAME stop). r2 `MotionGroup`: the lower-priority
+- **Trio**: naive staging (two paths that cross, Max following Jade to the SAME stop). r2 `MotionGroup`: the lower-priority
   hero slows to let the other pass (re-simulated), then sideways separation (only while moving, <= 0.45 x speed, so nobody
   slides). Min centre distance 30 units (spike: overlapping). Everyone reaches their own target except the shared stop,
   which is pushed ~1.1 hip apart.
@@ -70,7 +70,7 @@ Re-render: `TMPDIR=$PWD/out/dev/tmp node render.js --show dev --from 2300 --to 2
 4. **Standing / hand-placed spacing**: `MotionGroup` now has a staging pass: where two heroes STAND too close (or, with
    `camera: { pos }`, one hides the other on screen), the yielder's rest spot itself (its start, or the end of the move that
    brought it there) is moved and the track re-simulated; nobody slides. `add(track, { pin: true })` for heroes tied to a prop.
-   Life scene: Ricky (staged right behind Charlie) is moved 14 units sideways; Charlie pinned (holds the post).
+   Life scene: Max (staged right behind Charlie) is moved 14 units sideways; Charlie pinned (holds the post).
    Life scene restaged too: the YES console is waist height (top y 36; at 26 she had to fold 40 deg over it) and Jade starts
    level with it in depth, so she walks straight to it side-on to the camera (no arrival turn, nothing hides her). Measured:
    stops facing it within 0.5 deg of the bearing, feet settle 10 units apart, hip bend ~3 deg over her base posture.
@@ -93,7 +93,7 @@ New API: `approach()`, `carryBody()` (+ `.mid` for `carryFrame`), `MotionGroup({
 ## r2c + talos_r4 requests (12:45)
 - **Standing arms relaxed** (coordinator): the UAL idle held them ~19 deg out + armOut 7 = ~26 deg (A-pose). Standing arms now
   hang at each figure's own clearance, measured once from its meshes (sweep the abduction, measure how deep the arm vertices go
-  into the jacket / pants cells; shoulder cap skipped): Jade 12-13 deg (her baggy pants), Charlie 5-9, Ricky 7-8; soft elbow
+  into the jacket / pants cells; shoulder cap skipped): Jade 12-13 deg (her baggy pants), Charlie 5-9, Max 7-8; soft elbow
   14 deg, 4.6 deg forward, swaying with breathing and weight shifts. Tunable: `ARM_CLEAR` in figure.js. Gait arms unchanged.
 - **Cap brim** reads now: ~1 deg mean / 2.8 peak walking, 5 deg on landings, ~1 deg on Charlie's slow look turns. Spring inputs
   are low-passed (heel-strike jolts in the IK pelvis drop were flicking light parts; `smooth` / `smoothAng` per spring).
@@ -107,7 +107,7 @@ New API: `approach()`, `carryBody()` (+ `.mid` for `carryFrame`), `MotionGroup({
 ### Snippets for talos_r4
 ```js
 import { MotionTrack, MotionFigure, carry, carryFrame, onJoint, place, press, hold, column, MotionGroup } from '../../core/motion/index.js';
-// Ricky on the lift (95.8-96.6): a ground that changes with time; his feet ride the plate; hop off at the top
+// Max on the lift (95.8-96.6): a ground that changes with time; his feet ride the plate; hop off at the top
 const liftY = (t) => T.keys(t, [[95.8, 0], [96.6, LIFT_H]], T.ease.inOut);
 const ground = (x, z, t) => (onLift(x, z) ? baseY + liftY(t) : world.groundAt(x, z));
 const tr = new MotionTrack(clips, { t0, pos, unit: fig.unit, ground }).move([onPlate]).idle(null, { until: 96.7 }).hop({ to: ledgePt }).build();
@@ -125,9 +125,9 @@ const handsPlant = { R: hold(legPtR, tPlant - 0.2, tPlant + 0.4), L: hold(legPtL
 const toCap = onJoint(charlie, 'cap', [2, 3, 0], tReach, tPull);       // parent the spare cap mesh to charlie.F.J.handR at tPull
 const pl = place(platePt, tPull + 0.3, { tDown: tPull + 0.8 });         // reparent it to the world at pl.down; crouch with trC.clip('pickup') if the plate is on the floor
 charlie.apply(trC, t, { hands: { R: t < tPull ? toCap : pl.spec } });
-// Ricky plugs the jack into the amp: push in along the socket axis (x here), grip pose; the jack mesh rides J.handR until hit
+// Max plugs the jack into the amp: push in along the socket axis (x here), grip pose; the jack mesh rides J.handR until hit
 const plug = press(socketPt, tReach, { tHit, depth: 2, dir: [1, 0, 0], pose: 'grip' });
-ricky.apply(trR, t, { hands: { R: plug.spec } });
+max.apply(trR, t, { hands: { R: plug.spec } });
 ```
 
 ## API (for talos_r4 and other stagers)
@@ -164,7 +164,7 @@ weight shift, glances, blinks), `springs: false`, `freezeAt: t` (hold everything
   `hold(point, t0, t1)` (tripod legs, a rail, a post; pose 'grip'), `press(point, t0, { tHit, depth })` -> `{ spec, hit }`
   (YES button / plate; drive the button's travel from `hit`; pose 'point'), `onObject(obj, localPt, t0, t1)` / `carry(obj,
   { R, L }, t0, t1)` (pose the prop first each frame, e.g. from `carryFrame(fig)`), `neckHand(fig, t0, t1)` / `guitarPoint`.
-  Ricky's playing is still the voxfig 'chord' / 'sustain' layers (their own guitar IK); `strumLayer` puts the downstrokes on beats.
+  Max's playing is still the voxfig 'chord' / 'sustain' layers (their own guitar IK); `strumLayer` puts the downstrokes on beats.
 - **Beats** (`beats.js`): `stopOn(T, beat)`, `beatPhase(T, { every })`, `strumLayer(T, t0, t1, { every })`, `footfallReport(tr, T)`,
   `landings(tr)`. Measured: beat-locked footfalls within 4.2 ms of the grid (the 240 Hz step); arriveAt / landAt exact to 4 ms.
 - **Lip sync** (`lipsync.js`): `lipSync(T.raw().lyrics, { lines: [24, 25, 26], open: 1 })` -> `(t) => { rest, A, E, O, M }`

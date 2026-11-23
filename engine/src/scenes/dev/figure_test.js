@@ -9,7 +9,7 @@ export async function setup(ctx) {
   scene.add(new THREE.HemisphereLight(0xdde8ff, 0x8a7050, 1.3)); const sun = new THREE.DirectionalLight(0xfff0dd, 2.4); sun.position.set(90, 140, 120); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.3;
   Object.assign(sun.shadow.camera, { left: -120, right: 120, top: 120, bottom: -120 }); scene.add(sun);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: '#e8dcc6' })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const names = ['jade', 'charlie', 'ricky'];
+  const names = ['jade', 'charlie', 'max'];
   const heroes = names.map((n) => { const g = new Actor(ctx.lib, n, { name: n }).voxel({}); scene.add(g); return g; });
   const cam = new THREE.PerspectiveCamera(30, ctx.width / ctx.height, 1, 3000);
   const t0 = ctx.entry.t0;
@@ -24,7 +24,7 @@ export async function setup(ctx) {
         heroes.forEach((g, i) => { g.visible = true; g.set({ x: (i - 1) * 40, y: 0, anim: 'idle', t: 0, facing: 1, pencil: false, hat: u >= 33 && i === 1 ? false : undefined }); g.rotation.y = -Math.PI / 2 + 0.25; });
         cam.position.set(0, 44, 150); cam.lookAt(0, 32, 0); return; }
       heroes.forEach((g) => { g.rotation.y = 0; });
-      if (u >= 30) { // close-up: Ricky with the Strat (idle / chord / sustain, 0.66 s each), 3/4 front-right
+      if (u >= 30) { // close-up: Max with the Strat (idle / chord / sustain, 0.66 s each), 3/4 front-right
         const P3 = ['idle', 'chord', 'sustain']; const k = Math.min(2, Math.floor((u - 30) / 0.667));
         heroes.forEach((g, i) => { g.visible = i === 2; }); heroes[2].set({ x: 0, y: 0, anim: P3[k], t: (u - 30) % 0.667, facing: 1 });
         cam.position.set(58, 36, 52); cam.lookAt(0, 26, 0); return; }

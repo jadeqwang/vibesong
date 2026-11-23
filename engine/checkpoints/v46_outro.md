@@ -28,14 +28,14 @@ Review out: engine/out/review/v46/v46_outro/.
   1.5x draws heavier/darker outlines (more "inked"), 2x->1080 is cleaner and closer to the pencil look -> CHOSEN = 2x (u20).
   Installed as media/act5/frames/spreadR_v46r2 (renamed from spreadR_v46u20) + tex spread_{full,half}_spreadR_v46r2.jpg (pb_spread44_tex.py lag 0).
 - Seam finding: the hybrid's cut beside Jade's shoulder (720p x~797, rows ~250-340; = 1080 render ~x1165,y380-470) chops the re-run's hill tip
-  and Ricky's shirt edge with a vertical line, ~186.8-188.6 (k 15-70). PRE-EXISTING in v45r2 (soft under lanczos, crisper after upscale).
+  and Max's shirt edge with a vertical line, ~186.8-188.6 (k 15-70). PRE-EXISTING in v45r2 (soft under lanczos, crisper after upscale).
   Tried NEW tools/cutscenes/pb_spread46_skyseam.py (one-sided 24 px ramp right of the seam, rows 215-310, as a delta for the upscaled
   frames): only a marginal softening, the vertical edge stays -> NOT applied. Proper fix = move the cut onto take B's shoulder outline in
   rows 250-340 (hybrid geometry), out of this unit's scope.
 - 15:30 spread.js:75-77 v45r2 entry -> seq/tex 'spreadR_v46r2' (+2 comment lines); rt.lag 0 kept. node --check OK. LIVE line and
   END_STRUM_V46 byte-identical to the start backup.
   1080 stills engine/out/review/v46/v46_outro/stills/{before_lanczos,after_upscale}_<t>.png (186.70 187.10 189.633 191.30 193.00 [+195.00 after]);
-  render-level A/B ab_render_faces{,_2}.jpg (2x crops, Jade/Charlie/Ricky/seam).
+  render-level A/B ab_render_faces{,_2}.jpg (2x crops, Jade/Charlie/Max/seam).
   LAG after (upscaled clip, lag_up20.*): identical events (b 191.258, m 191.842, I 187.508, about 188.383); envelope peak -0.15 (same, untrusted).
   Cleaned: spreadR_v46u15 frames, crf16 test, sky/hill debug + deltas.
   RUNNING: 540p clip 184-196 with audio -> engine/out/review/v46/v46_outro/outro_v46r2_upscale_184-196.mp4.
@@ -56,7 +56,7 @@ Review out: engine/out/review/v46/v46_outro/.
   Jade's outline neck->shoulder->upper arm found per frame in BOTH clips by a polar DP on the darkest pencil line (centre 650,330,
   -62..22 deg, temporal prior); shoulder top refined to the OUTER line (DP can sit on the stripe's inner line); rows >= 300 clamped
   to the v4.5 tracked sleeve lines. Cut = take B's outline per row; the re-run's background is slid LEFT per row by (re-run Jade edge
-  - take B edge + 3, max +-5 rows, smoothed over rows), decaying over 80 px, so the hill/sea/Ricky's shirt drawn next to the re-run's
+  - take B edge + 3, max +-5 rows, smoothed over rows), decaying over 80 px, so the hill/sea/Max's shirt drawn next to the re-run's
   Jade land next to take B's Jade (Jade herself is never warped); re-run never used left of x~738 (its chin/hair); row ramps in/out.
   Tried and dropped on the way: inpainting the gap (smeared), polar stretch of take B's band (tore the patch, stretched headphones).
   Output media/act5/_work/v46/hyb_br1b.mp4 (hyb_br1 untouched). Outside the box = encode noise only (0.2 % px > 6 levels).

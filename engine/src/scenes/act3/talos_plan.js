@@ -54,7 +54,7 @@ export const RA = {
   // the gap: amp + slabs strung along the causeway's sea edge and the gap (left), the wall in the middle, the receiver + gate on
   // mesa A to the east-south-east (right, backlit). Topology as talos_level.svg Room A: amp -> 1 -> 2 -> 3 -> receiver around the
   // wall's north end; the wall cuts the straight shot.
-  AMP: [600, 18], AMP_Y: 16,                       // Ricky's fixed amp-emitter (plinth), aimed straight at the receiver
+  AMP: [600, 18], AMP_Y: 16,                       // Max's fixed amp-emitter (plinth), aimed straight at the receiver
   BASE: [[620, 40], [742, 76], [780, 176]],        // slab bases in Charlie's order; slab 1 rises in the amp's line at the causeway edge
   BY: [1, 4, 7],                                   // deck height at each base (the bridge climbs to the mesa, y 10)
   CH: [29, 83, 76],                                // crystal mount heights on the slabs' sides (C1 in the amp's line, C2 / C3 above the wall)
@@ -68,8 +68,8 @@ export const RA = {
   HOP: [0.08, 0.16, 0.24, 0.32], LAMPS: [90.29, 90.32, 90.35],
   SWING_DT: 0.12, SWING_DUR: 0.36,
   HEY: [92.78, 93.25, 93.65],
-  STOP: { jade: [664, -16], charlie: [626, -22], ricky: [580, -20] },   // a diagonal row along the causeway's north edge (Ricky nearest the west cameras)
-  SPOT: { jade: [834, 330], charlie: [814, 316], ricky: [856, 318] },   // past the gate, facing west (the camera)
+  STOP: { jade: [664, -16], charlie: [626, -22], max: [580, -20] },   // a diagonal row along the causeway's north edge (Max nearest the west cameras)
+  SPOT: { jade: [834, 330], charlie: [814, 316], max: [856, 318] },   // past the gate, facing west (the camera)
 };
 /** deck height along the bridge (projection onto the polyline foot -> bases -> landing), causeway 0, mesa 10 */
 export function deckYA(x, z) {
@@ -79,7 +79,7 @@ export function deckYA(x, z) {
     const d = Math.hypot(a[0] + dx * u - x, a[1] + dz * u - z); if (d < best) { best = d; y = a[2] + (b[2] - a[2]) * u; } }
   return y;
 }
-/** the three Room A tracks (song time). R = { clips }, units = { jade, charlie, ricky } (fig.unit) */
+/** the three Room A tracks (song time). R = { clips }, units = { jade, charlie, max } (fig.unit) */
 export function roomATracks(R, units, SWING0) {
   const A = RA, g = deckYA, face = (a, b) => ({ face: headingTo(a, b) });
   const bridge = [A.FOOT, ...A.BASE, A.LAND];
@@ -95,19 +95,19 @@ export function roomATracks(R, units, SWING0) {
   const charlie = plan(R, { unit: units.charlie }, { t0: 86.385, pos: [590, -9], v0: 82, ground: g, name: 'charlie' })
     .move([S.charlie], { speed: 82, decel: 420 }).until(SWING0 + 0.4, face(S.charlie, A.BASE[0]))
     .move([...bridge, [A.GATE[0] + 4, A.GATE[1]], A.SPOT.charlie], { speed: 'sprint', accel: 700, decel: 950, jerk: 9000 });
-  const ricky = plan(R, { unit: units.ricky }, { t0: 86.385, pos: [552, 8], v0: 82, ground: g, name: 'ricky' })
-    .move([S.ricky], { speed: 82, decel: 420 }).until(88.5, face(S.ricky, A.AMP))
-    .clip('interact', { rate: 2.4 }).until(SWING0 + 0.16, face(S.ricky, A.BASE[0]))
-    .move([[622, 0], ...bridge, [A.GATE[0] - 4, A.GATE[1]], A.SPOT.ricky], { speed: 'sprint', accel: 700, decel: 950, jerk: 9000 });
-  for (const [p, n] of [[jade, 'jade'], [charlie, 'charlie'], [ricky, 'ricky']]) p.name = n;
-  // single file over the planks: a MotionGroup with no sideways push (speed yielding keeps the gaps); Ricky arrives on the third
+  const max = plan(R, { unit: units.max }, { t0: 86.385, pos: [552, 8], v0: 82, ground: g, name: 'max' })
+    .move([S.max], { speed: 82, decel: 420 }).until(88.5, face(S.max, A.AMP))
+    .clip('interact', { rate: 2.4 }).until(SWING0 + 0.16, face(S.max, A.BASE[0]))
+    .move([[622, 0], ...bridge, [A.GATE[0] - 4, A.GATE[1]], A.SPOT.max], { speed: 'sprint', accel: 700, decel: 950, jerk: 9000 });
+  for (const [p, n] of [[jade, 'jade'], [charlie, 'charlie'], [max, 'max']]) p.name = n;
+  // single file over the planks: a MotionGroup with no sideways push (speed yielding keeps the gaps); Max arrives on the third
   // hey with his arms up (no time to hop)
   // (single file is staged by the start times: 0.24 s apart on the same path; MotionGroup's yields slowed the whole run by ~0.5 s)
-  return { jade: hop3(jade).build(), charlie: charlie.until(93.95, face(A.SPOT.charlie, [700, 350])).idle(0.6).build(), ricky: ricky.until(93.95, face(A.SPOT.ricky, [700, 350])).idle(0.6).build() };   // Charlie + Ricky arrive on the third hey, arms up
+  return { jade: hop3(jade).build(), charlie: charlie.until(93.95, face(A.SPOT.charlie, [700, 350])).idle(0.6).build(), max: max.until(93.95, face(A.SPOT.max, [700, 350])).idle(0.6).build() };   // Charlie + Max arrive on the third hey, arms up
 }
 
 // =====================================================================================================================
-// ROOM B (101.0-107.15): the co-op crossing (k08b). A ruined sea stack in the chasm blocks Ricky's fixed amp's straight shot at
+// ROOM B (101.0-107.15): the co-op crossing (k08b). A ruined sea stack in the chasm blocks Max's fixed amp's straight shot at
 // receiver 2; the tripod socket on the cliff edge sees both. Receiver 2 sits behind a field curtain on mesa B, open only while
 // the pressure plate is held. Receiver 2 lit -> the pencil-stroke bridge (world props yiBridge) draws.
 // The cameras look north along the cliff edge (mesa B and the crossing on the right, the sun turned to ahead-right).
@@ -118,7 +118,7 @@ export const RB = {
   // tripod socket on the near cliff edge is the one spot that sees both; receiver 2 sits behind a field curtain on the far cliff,
   // open only while the plate is held. Laid out for the k08b frame (camera 3/4 behind the trio, looking north along the edge).
   TOP: 10,
-  AMP: [962, 420],                               // Ricky's fixed amp at his feet (aimed at receiver 2: the stack takes it)
+  AMP: [962, 420],                               // Max's fixed amp at his feet (aimed at receiver 2: the stack takes it)
   STACK: { c: [1046, 406], w: 22, d: 18, h: 40 },   // the ruined sea stack in the chasm
   PLATE: [936, 510],                             // pressure plate (Charlie): the left foreground of the k08b frame
   TRIPOD0: [990, 524],                           // the tripod stands here at first (folded)
@@ -130,7 +130,7 @@ export const RB = {
   WORD: WORDB,
   T: { amp: 101.36, plate: 101.955, plant: 103.105, threat: [104.42, 104.62], pull: 105.2, hatDrop: 105.52, off: 105.618, fp: [102.768, 104.396] },
   MOTH: [104.396, 104.803],
-  ENTER: { jade: [962, 528], charlie: [892, 506], ricky: [912, 418] },
+  ENTER: { jade: [962, 528], charlie: [892, 506], max: [912, 418] },
 };
 export const groundB = (x, z) => (x > RB.BRIDGE.x0 - 4 && x < RB.BRIDGE.x1 + 4 && Math.abs(z - RB.BRIDGE.z) < 12 && (x > 996 && x < 1094) ? RB.TOP + 1.5 : RB.TOP);
 /** Room B tracks (song time). The plate is "held" while Charlie's track is on it (see plateHeld) or the spare hat is down. */
@@ -155,11 +155,11 @@ export function roomBTracks(R, units) {
     .until(T.pull + 0.04, face(P, [1010, 440])).clip('pickup', { rate: 2.2 })
     .until(106.25, face(P, [1010, 440]))
     .move([[966, 506], [FOOTB[0] + 14, B.BRIDGE.z + 1], [B.BRIDGE.x1, B.BRIDGE.z + 1], [1124, 514]], { speed: [[0, 'brisk'], [0.5, 'run']], accel: 800, decel: 700, jerk: 9000, autoTurn: false }).idle(0.6);
-  // Ricky: at his amp, plugs in + chord (the amp keeps running); plays on; crosses second
-  const ricky = plan(R, { unit: units.ricky }, { t0: 101.0, pos: B.ENTER.ricky, heading: 0, v0: 20, ground: g, name: 'ricky' })
+  // Max: at his amp, plugs in + chord (the amp keeps running); plays on; crosses second
+  const max = plan(R, { unit: units.max }, { t0: 101.0, pos: B.ENTER.max, heading: 0, v0: 20, ground: g, name: 'max' })
     .move([[B.AMP[0] - 20, B.AMP[1] + 3]], { speed: 'walk', ...fast }).until(105.8, face([B.AMP[0] - 20, B.AMP[1] + 3], [1000, 470]))
     .move([[944, 460], [962, 492], [FOOTB[0] + 14, B.BRIDGE.z - 1], [B.BRIDGE.x1, B.BRIDGE.z - 1], [1134, 494]], { speed: [[0, 'jog'], [0.4, 'run']], accel: 700, decel: 600, jerk: 9000, autoTurn: false }).idle(0.6);
-  const out = { jade: jade.build(), charlie: charlie.build(), ricky: ricky.build() };
+  const out = { jade: jade.build(), charlie: charlie.build(), max: max.build() };
   out.screen = screenCheck(out, RB_CAM, 101.0, 107.15); return out;
 }
 /** is the plate held at t (Charlie's track on it, or the spare hat down) */
@@ -167,24 +167,24 @@ export function plateHeld(charlie, t) { if (t >= RB.T.hatDrop + 0.06) return tru
 
 // =====================================================================================================================
 // ROOM 2 (94.204-101.0): the climb. A raised terrace on mesa A; each hero gets up it with their room-1 solo (Jade's flip vault
-// over a block, Charlie's hat-trampoline bounce, Ricky's heavy hop onto a LIFT whose pressure plate raises it while he stands on
+// over a block, Charlie's hat-trampoline bounce, Max's heavy hop onto a LIFT whose pressure plate raises it while he stands on
 // it, sinking again once he steps off). On the terrace: the stone-letter gate b | e | cause (the e toppled flat in the gap as
-// the doorstep), Ricky tests the e with one foot. Jade's lane is the paint ledger's colour path (paintlog PATH_V2, z 348).
+// the doorstep), Max tests the e with one foot. Jade's lane is the paint ledger's colour path (paintlog PATH_V2, z 348).
 // Cameras look north (+x reads left -> right).
 // =====================================================================================================================
 export const R2 = {
   TOP: 10, TER: { x0: 652, x1: 905, z0: 300, z1: 422, y: 44 },
-  LANE: { jade: 348, charlie: 392, ricky: 312 },   // Charlie in front (south), Ricky's lift at the back so it rises above the others
+  LANE: { jade: 348, charlie: 392, max: 312 },   // Charlie in front (south), Max's lift at the back so it rises above the others
   BLOCK: [634, 348],                               // Jade's vault block
   CAPSPOT: [608, 392],                             // Charlie's cap on the ground before the terrace wall
-  LIFT: [624, 314], LIFT_UP: 56,                   // Ricky's lift pad (rises to y 56 while held), its plate on top
+  LIFT: [624, 314], LIFT_UP: 56,                   // Max's lift pad (rises to y 56 while held), its plate on top
   VAULT: [94.42, 94.889], CH: { throw: 94.97, hatDown: 95.06, on: 95.16, boing: 95.255, land: 95.6, caught: 95.8 },
   RK: { stomp: 95.831, off: 96.613 }, LIFT_T: [95.9, 96.3],
   GATE_X: 862, GZ: 348, BC: { test: [100.2, 100.62], step: 100.66, ready: 99.3 },
 };
 /** ground (x, z, t): the terrace, and the lift pad whose height changes with time (motion_r2: feet ride it) */
 export function groundR2(x, z, t = 0) { const T = R2.TER; if (Math.abs(x - R2.LIFT[0]) < 16 && Math.abs(z - R2.LIFT[1]) < 16) return R2.TOP + 1.6 + liftY(t); return x >= T.x0 && x <= T.x1 && z >= T.z0 && z <= T.z1 ? T.y : R2.TOP; }
-/** the lift's height above the mesa top at t (pure): rises after Ricky's stomp, sinks after he steps off */
+/** the lift's height above the mesa top at t (pure): rises after Max's stomp, sinks after he steps off */
 export function liftY(t) { const [a, b] = R2.LIFT_T; const up = PLAN.r5 ? liftRise5(t) : smooth01((t - a) / (b - a)); const down = smooth01((t - R2.RK.off - 0.05) / 0.5); return (R2.LIFT_UP - R2.TOP) * up * (1 - down); }
 /** round-5 staging switch for the node-safe planner (set by the r5 scenes before they build tracks; tools may set it too) */
 export const PLAN = { r5: false };
@@ -199,7 +199,7 @@ export function liftRise5(t) {
 const smooth01 = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
 export function room2Tracks(R, units) {
   const A = R2, g = groundR2, face = (a, b) => ({ face: headingTo(a, b) }); const L = A.LANE, T = A.TER;
-  const eX = A.GATE_X - 52;                       // the doorstep e's near edge (Ricky's toes)
+  const eX = A.GATE_X - 52;                       // the doorstep e's near edge (Max's toes)
   // Jade: run in, flip vault over the block onto the terrace (lands on "I"), on along the colour path through the gap, waits past it
   const jade = plan(R, { unit: units.jade }, { t0: 94.204, pos: [606, L.jade], heading: 0, v0: 0, ground: g, name: 'jade' })
     .jump({ to: [674, L.jade], style: 'jump', air: A.VAULT[1] - A.VAULT[0], crouch: 0.02, landAt: A.VAULT[1], recover: 0.45, settle: false })
@@ -211,14 +211,14 @@ export function room2Tracks(R, units) {
     .jump({ to: [668, L.charlie], style: 'jump', air: A.CH.land - A.CH.boing, crouch: A.CH.boing - A.CH.on - 0.075, landAt: A.CH.land, recover: 0.45, settle: false })
     .until(96.7, face([668, L.charlie], [760, L.charlie]))
     .move([[760, L.charlie + 6], [eX - 4, L.jade - 24]], { speed: 'walk', arriveAt: A.BC.ready + 0.6 }).until(101.1, face([eX - 4, L.jade - 24], [eX - 18, L.jade])).build();
-  const ricky = plan(R, { unit: units.ricky }, { t0: 94.204, pos: [568, L.ricky], heading: 0, v0: 70, ground: g, name: 'ricky' })
-    .move([[596, L.ricky]], { speed: 'jog', decel: 500 }).until(95.3, face([596, L.ricky], A.LIFT))
+  const max = plan(R, { unit: units.max }, { t0: 94.204, pos: [568, L.max], heading: 0, v0: 70, ground: g, name: 'max' })
+    .move([[596, L.max]], { speed: 'jog', decel: 500 }).until(95.3, face([596, L.max], A.LIFT))
     .jump({ to: A.LIFT, style: 'hop', air: 0.26, crouch: 0.16, landAt: A.RK.stomp, recover: 0.1, settle: false })
     .move([[A.LIFT[0] + 1.5, A.LIFT[1]]], { speed: 'jog', accel: 1400, decel: 1400, jerk: 30000 })   // a shuffle on the risen lift: the hop-off then starts from its top (M6)
-    .jump({ to: [672, L.ricky], style: 'jump', air: 0.24, crouch: 0.03, landAt: A.RK.off, recover: 0.2, settle: true })
-    .move([[730, L.ricky], [eX - 30, L.jade + 8], [eX - 14, L.jade]], { speed: 'brisk', arriveAt: A.BC.test[0] - 0.08 }).until(A.BC.step, face([eX - 14, L.jade], [A.GATE_X + 60, L.jade]))
+    .jump({ to: [672, L.max], style: 'jump', air: 0.24, crouch: 0.03, landAt: A.RK.off, recover: 0.2, settle: true })
+    .move([[730, L.max], [eX - 30, L.jade + 8], [eX - 14, L.jade]], { speed: 'brisk', arriveAt: A.BC.test[0] - 0.08 }).until(A.BC.step, face([eX - 14, L.jade], [A.GATE_X + 60, L.jade]))
     .move([[A.GATE_X + 20, L.jade + 6]], { speed: 'walk' }).idle(0.5).build();
-  return { jade, charlie, ricky };
+  return { jade, charlie, max };
 }
 
 /** heroes hiding behind each other from a camera (the MotionGroup rule: view-angle gap >= the hero width + a gap): list of [t, a, b, deg] */
@@ -338,7 +338,7 @@ export function supportReport(frames) {
 // All cameras look +z (toward the sea / mesa A) from behind the party at chest height.
 // =====================================================================================================================
 export const RA5 = {
-  AMP: [670, 18], AMP_Y: 16,                                     // Ricky's fixed amp on its plinth at the causeway's sea edge, aimed at the socket
+  AMP: [670, 18], AMP_Y: 16,                                     // Max's fixed amp on its plinth at the causeway's sea edge, aimed at the socket
   STUB: { x0: 740, x1: 820, z0: 24, z1: 76, bite: { x: 780, z: 96, r: 36 } },   // the eaten road: a stub with a clean eraser bite at its end, crumbs on the lip
   BASE: [812, 250], BY: 10, FOOT: [800, 72], HINGE: [812, 252],  // the one slab's pier at mesa A's lip, in the sea beside the wall's east end; its plank falls SOUTH into the bite (M1 notes: a bend in plan, not in elevation)
   LAND: [806, 64], LY: 10,                                       // where the plank's free end lands: on the stub, across the bite
@@ -351,11 +351,11 @@ export const RA5 = {
   POP: 88.3, LAND_T: 88.86, RISE_R: 89.68,                       // Charlie pops the hat at the bite, lands on the plate on the accent; the receiver rises
   HOP: [0.1, 0.2], LAMPS: [90.29, 90.32, 90.35],                 // the beam reaches the crystal / the receiver after the chord; the gate lamps
   SWING0: 91.11, JOLT: 0.2, SWING_DUR: 0.36, RESUME: 92.56, SLAM: 92.86,   // the swing starts on the re-hit, jolts to a stop at 20 %, resumes on the first hey, slams down
-  HEY: [92.56, 93.18, 93.58],                                    // the hey hey hey ad-libs (analysis/lyrics_timed.json word onsets): Ricky's metronome chords
+  HEY: [92.56, 93.18, 93.58],                                    // the hey hey hey ad-libs (analysis/lyrics_timed.json word onsets): Max's metronome chords
   FF: { on: 90.9, hop: [92.56, 93.18], off: 93.58, gone: 94.3 },  // the firefly on the receiver lens
-  STOP: { jade: [782, 10], charlie: [758, 36], ricky: [738, 2] },   // the reveal: the party at the bite (Ricky walks back to the amp after the slab stop)
-  GLAM: { jade: [674, -8] },                                       // in front of the amp from the glamour camera (k08b: the beam emerges past her)                                       // beside the amp, screen-right of the beam's start (the beam emerges past her, k08b-style)                                     // FUNCTIONS!: Jade beside the amp (the tripod-equivalent spot), Ricky at its jack, Charlie far on the plate
-  RICKY_AMP: [648, -16],                                         // Ricky at the amp's jack
+  STOP: { jade: [782, 10], charlie: [758, 36], max: [738, 2] },   // the reveal: the party at the bite (Max walks back to the amp after the slab stop)
+  GLAM: { jade: [674, -8] },                                       // in front of the amp from the glamour camera (k08b: the beam emerges past her)                                       // beside the amp, screen-right of the beam's start (the beam emerges past her, k08b-style)                                     // FUNCTIONS!: Jade beside the amp (the tripod-equivalent spot), Max at its jack, Charlie far on the plate
+  MAX_AMP: [648, -16],                                         // Max at the amp's jack
   RUN: 92.02, OFFPLATE: 93.7, TIP: 93.85,                        // she anticipates the slab's swing (resumes 92.56, lands 92.86): on the plank as it settles                        // Jade runs as the slab lands; Charlie steps off the plate and tips his hat
   OFFSPOT: [768, 296],                                           // where Charlie steps to (between the socket and the plate, clear of Jade's lane)
   CAM: { reveal: [[822, 60, -112], [770, 18, 300]], reveal1: [[830, 104, -98], [776, -12, 212]], reveal2: [[832, 112, -96], [776, -16, 210]], glamour: [[672, 44, -152], [740, 36, 230]], close: [[730, 60, 352], [756, 54, 310]], cross: [[848, 36, 42], [776, 28, 330]] },
@@ -365,7 +365,7 @@ export function deckYA5(x, z) {
   if (z <= RA5.LAND[1]) return 0; if (z >= RA5.HINGE[1] - 10) return RA5.LY;   // the stub (0) -> up the plank (0 .. 10 from its free end to the hinge) -> the mesa (10)
   return RA5.LY * clamp01((z - RA5.LAND[1]) / (RA5.HINGE[1] - 10 - RA5.LAND[1]));
 }
-/** the three Room A r5 tracks (song time). R = { clips }, units = { jade, charlie, ricky } */
+/** the three Room A r5 tracks (song time). R = { clips }, units = { jade, charlie, max } */
 export function roomATracksR5(R, units) {
   const A = RA5, g = deckYA5, face = (a, b) => ({ face: headingTo(a, b) }); const S = A.STOP;
   const bridge = [A.FOOT, [804, 150], [806, 240], [806, 268]];   // the stub's lip -> up the plank (x 789-835) -> the mesa
@@ -382,20 +382,20 @@ export function roomATracksR5(R, units) {
     .jump({ to: A.PLATE, style: 'jump', air: A.LAND_T - A.POP, apex: 40, crouch: 0.05, landAt: A.LAND_T, recover: 0.3, settle: false })
     .until(A.OFFPLATE, face(A.PLATE, [A.LAND[0] - 10, A.LAND[1] - 40]))
     .step(A.OFFSPOT, { dur: 0.26, shuffle: true, face: headingTo(A.OFFSPOT, [800, 200]) }).until(94.4);
-  // Ricky: at the bite for the reveal, back to the amp after the stop, plugs in, plays (FUNCTIONS!, the three metronome chords),
+  // Max: at the bite for the reveal, back to the amp after the stop, plugs in, plays (FUNCTIONS!, the three metronome chords),
   // then follows Jade over the bridge
-  const ricky = plan(R, { unit: units.ricky }, { t0: 86.385, pos: [A.STOP.ricky[0] + 10, A.STOP.ricky[1] - 8], v0: 55, heading: 2.5, ground: g, name: 'ricky' })
-    .move([S.ricky], { speed: 55, decel: 400 }).until(87.84)
-    .move([A.RICKY_AMP], { speed: 130, accel: 800, decel: 800, jerk: 12000, arriveAt: 89.0 }).until(89.06, face(A.RICKY_AMP, A.AMP))
-    .clip('interact', { rate: 2.4 }).until(93.76, face(A.RICKY_AMP, [A.BASE[0], 150]))
+  const max = plan(R, { unit: units.max }, { t0: 86.385, pos: [A.STOP.max[0] + 10, A.STOP.max[1] - 8], v0: 55, heading: 2.5, ground: g, name: 'max' })
+    .move([S.max], { speed: 55, decel: 400 }).until(87.84)
+    .move([A.MAX_AMP], { speed: 130, accel: 800, decel: 800, jerk: 12000, arriveAt: 89.0 }).until(89.06, face(A.MAX_AMP, A.AMP))
+    .clip('interact', { rate: 2.4 }).until(93.76, face(A.MAX_AMP, [A.BASE[0], 150]))
     .move([[712, -2], [750, 4], [778, 30], ...bridge, [818, 300]], { speed: 'sprint', accel: 700, decel: 900, jerk: 9000 }).idle(0.5);
-  for (const [p, n] of [[jade, 'jade'], [charlie, 'charlie'], [ricky, 'ricky']]) p.name = n;
-  return { jade: jade.build(), charlie: charlie.build(), ricky: ricky.build() };
+  for (const [p, n] of [[jade, 'jade'], [charlie, 'charlie'], [max, 'max']]) p.name = n;
+  return { jade: jade.build(), charlie: charlie.build(), max: max.build() };
 }
 
 // ---------------------------------------------------------------------------------------------- ROOM 2 r5: the beetle in the lift
 export const R2_5 = {
-  HOUSING: [668, 44, 329], HOUSING_W: 22,                      // between Ricky's hop-off landing (672, 304) and Jade's lane (z 348): box z 318-340                      // the lift's gear housing (an open cage) on the terrace top's north-west corner, beside the lift
+  HOUSING: [668, 44, 329], HOUSING_W: 22,                      // between Max's hop-off landing (672, 304) and Jade's lane (z 348): box z 318-340                      // the lift's gear housing (an open cage) on the terrace top's north-west corner, beside the lift
   LIFT5: { t0: 95.9, stall: 96.18, free: 96.26, top: 96.36 },  // the rise: three jerks (the beetle), a stall, free after the poke
   POKE: { reach: 96.02, hit: 96.2, done: 96.34 },              // Jade pokes the housing with the graphite pencil
   BEETLE: { out: 96.26, gone: 97.2 },                          // the beetle rolls out and away, still circling
@@ -419,14 +419,14 @@ export function room2TracksR5(R, units) {
     .until(96.7, face([668, L.charlie], [760, L.charlie]))
     .move([[760, L.charlie + 6], [eX - 4, L.jade - 24]], { speed: 'walk', arriveAt: A.BC.ready + 0.6 }).until(Q.DUCK.t0 - 0.3, face([eX - 4, L.jade - 24], [eX - 18, L.jade]))
     .move([[eX - 8, L.jade - 6], [A.GATE_X + 4, L.jade], [A.GATE_X + 30, L.jade + 2]], { speed: 120, accel: 800, decel: 800, jerk: 12000, arriveAt: Q.DUCK.t1 + 0.3 }).until(101.5).build();
-  const ricky = plan(R, { unit: units.ricky }, { t0: 94.204, pos: [568, L.ricky], heading: 0, v0: 70, ground: g, name: 'ricky' })
-    .move([[596, L.ricky]], { speed: 'jog', decel: 500 }).until(95.3, face([596, L.ricky], A.LIFT))
+  const max = plan(R, { unit: units.max }, { t0: 94.204, pos: [568, L.max], heading: 0, v0: 70, ground: g, name: 'max' })
+    .move([[596, L.max]], { speed: 'jog', decel: 500 }).until(95.3, face([596, L.max], A.LIFT))
     .jump({ to: A.LIFT, style: 'hop', air: 0.26, crouch: 0.16, landAt: A.RK.stomp, recover: 0.1, settle: false })
     .move([[A.LIFT[0] + 1.5, A.LIFT[1]]], { speed: 'jog', accel: 1400, decel: 1400, jerk: 30000 })
-    .jump({ to: [672, L.ricky - 3], style: 'jump', air: 0.24, crouch: 0.03, landAt: A.RK.off, recover: 0.2, settle: true })   // z 309: inside the terrace's north edge (300), clear of the housing (z 318-340)
-    .move([[730, L.ricky], [eX - 30, L.jade + 8], [eX - 14, L.jade]], { speed: 'brisk', arriveAt: A.BC.test[0] - 0.08 }).until(A.BC.step, face([eX - 14, L.jade], [A.GATE_X + 60, L.jade]))
+    .jump({ to: [672, L.max - 3], style: 'jump', air: 0.24, crouch: 0.03, landAt: A.RK.off, recover: 0.2, settle: true })   // z 309: inside the terrace's north edge (300), clear of the housing (z 318-340)
+    .move([[730, L.max], [eX - 30, L.jade + 8], [eX - 14, L.jade]], { speed: 'brisk', arriveAt: A.BC.test[0] - 0.08 }).until(A.BC.step, face([eX - 14, L.jade], [A.GATE_X + 60, L.jade]))
     .move([[A.GATE_X + 20, L.jade + 6]], { speed: 'walk' }).idle(0.5).build();
-  return { jade, charlie, ricky };
+  return { jade, charlie, max };
 }
 
 // ---------------------------------------------------------------------------------------------- ROOM B r5: the acting
@@ -458,11 +458,11 @@ export function roomBTracksR5(R, units) {
     .until(T.pull + 0.04, face(P, [1010, 440])).clip('pickup', { rate: 2.2 })
     .until(106.25, face(P, [1010, 440]))
     .move([[966, 506], [FOOTB[0] + 14, B.BRIDGE.z + 1], [B.BRIDGE.x1, B.BRIDGE.z + 1], [1124, 514]], { speed: [[0, 'brisk'], [0.5, 'run']], accel: 800, decel: 700, jerk: 9000, autoTurn: false }).idle(0.6);
-  // Ricky: at his amp, plugs in + chord (the amp keeps running); plays on; crosses second
-  const ricky = plan(R, { unit: units.ricky }, { t0: 101.0, pos: B.ENTER.ricky, heading: 0, v0: 20, ground: g, name: 'ricky' })
+  // Max: at his amp, plugs in + chord (the amp keeps running); plays on; crosses second
+  const max = plan(R, { unit: units.max }, { t0: 101.0, pos: B.ENTER.max, heading: 0, v0: 20, ground: g, name: 'max' })
     .move([[B.AMP[0] - 20, B.AMP[1] + 3]], { speed: 'walk', ...fast }).until(105.8, face([B.AMP[0] - 20, B.AMP[1] + 3], [1000, 470]))
     .move([[944, 460], [962, 492], [FOOTB[0] + 14, B.BRIDGE.z - 1], [B.BRIDGE.x1, B.BRIDGE.z - 1], [1134, 494]], { speed: [[0, 'jog'], [0.4, 'run']], accel: 700, decel: 600, jerk: 9000, autoTurn: false }).idle(0.6);
-  const out = { jade: jade.build(), charlie: charlie.build(), ricky: ricky.build() };
+  const out = { jade: jade.build(), charlie: charlie.build(), max: max.build() };
   out.screen = screenCheck(out, RB5_CAM, 101.0, 107.15); return out;
 }
 /** r5: the plate is held once Charlie stands on it (no step-off threat) or the spare hat is down */

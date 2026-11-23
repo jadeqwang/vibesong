@@ -151,7 +151,7 @@ function charlie(f) {
   return c;
 }
 
-function ricky(f) {
+function max(f) {
   const c = new Canvas(FW, FH);
   const SK = '#eabf98', SKs = '#c4936f', HR = '#121216', HRh = '#2e2e38';
   const SW = '#f4f6fb', SB = '#5f86c8', SBd = '#3f62a0';
@@ -190,7 +190,7 @@ function ricky(f) {
   return c;
 }
 
-const CHARS = { jade, charlie, ricky };
+const CHARS = { jade, charlie, max };
 const NFRAMES = 2;
 
 for (const [name, fn] of Object.entries(CHARS)) {

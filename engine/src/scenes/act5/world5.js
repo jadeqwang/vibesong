@@ -382,8 +382,8 @@ export async function buildWorld5(ctx) {
   const yiMinX = Math.min(...yi.map((c) => c.x)), yiMaxX = Math.max(...yi.map((c) => c.x));
   const yiZ = yi.reduce((a, c) => a + c.z, 0) / yi.length;
   const S = 0.2;
-  const spots = { jade: [yiMinX + (yiMaxX - yiMinX) * 0.47, yiZ + 1], charlie: [yiMinX + (yiMaxX - yiMinX) * 0.41, yiZ - 8], ricky: [yiMinX + (yiMaxX - yiMinX) * 0.36, yiZ - 3] };
-  for (const n of ['jade', 'charlie', 'ricky']) {
+  const spots = { jade: [yiMinX + (yiMaxX - yiMinX) * 0.47, yiZ + 1], charlie: [yiMinX + (yiMaxX - yiMinX) * 0.41, yiZ - 8], max: [yiMinX + (yiMaxX - yiMinX) * 0.36, yiZ - 3] };
+  for (const n of ['jade', 'charlie', 'max']) {
     const a = new Actor(ctx.lib, n, { name: n }).voxel({ scale: S });
     a.set({ anim: n === 'jade' ? 'draw_rainbow' : 'idle', t: 0, pencil: n === 'jade' });
     a.position.set(spots[n][0], GLYPH.top, spots[n][1]);

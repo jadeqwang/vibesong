@@ -27,14 +27,14 @@ content unchanged), CORE_REQUESTS.md R-C1.
 
 ## Placeholder slots
 - jade_sing_bridge_1 125.769–128.180 (Jade sings 一笔一画 都是我的, PAPER, from paper_expr_jade v5 panel 3)
-- charlie_listen_bridge_1 / ricky_listen_bridge_1 128.180–129.385 (silent reactions, split frame)
+- charlie_listen_bridge_1 / max_listen_bridge_1 128.180–129.385 (silent reactions, split frame)
 
-## Core requests: R-C1 (deterministic video clips + /media mount + mp4 MIME) OPEN; R-C2 (voxel back views + charlie/ricky back strips) OPEN
+## Core requests: R-C1 (deterministic video clips + /media mount + mp4 MIME) OPEN; R-C2 (voxel back views + charlie/max back strips) OPEN
 
 ## v5 bridge (2026-10-15): PAPER cutscene clips wired (src/scenes/act4/paper.js)
 - `CLIPS` constant = single place to swap takes. jade_sing = media/cutscenes/jade_sing_bridge_1/fallback_card_480p_portrait_lag0.00.mp4
-  (full frame, frame = round((t - 125.769) * 30), core/video.js VideoClip). Split frame 128.18–129.385: Charlie | Ricky,
-  centre-50 % crops (Ricky window 0.20–0.70); each slot auto-prefers *_play_bridge_1 (playing guitar) and falls back to
+  (full frame, frame = round((t - 125.769) * 30), core/video.js VideoClip). Split frame 128.18–129.385: Charlie | Max,
+  centre-50 % crops (Max window 0.20–0.70); each slot auto-prefers *_play_bridge_1 (playing guitar) and falls back to
   *_listen_bridge_1. If a clip fails to load, the old framed-still PLACEHOLDER slot comes back.
 - Handwritten subtitles stay on top (Jade card: placed beside the card at x 0.72 so they don't cover her sheet).
 - Review: out/review/act4_v5_bridge.mp4 (+_sheet.jpg), 120–145 with audio.

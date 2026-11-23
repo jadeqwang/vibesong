@@ -45,7 +45,7 @@ export class PixelCamera {
 // ------------------------------------------------------------------ v4 colour script: the 2D grade path (unit "color")
 // Only when the colour script is enabled (`--look k08b+cs`, src/core/colorscript.js). Each world / UI material is patched
 // once (its main() wrapped: csGrade on gl_FragColor) and gets a per-material keep value every frame from state the scenes
-// already set: hero Actors (jade / charlie / ricky), Pencil props, rainbow Hanzi2D (style 1 or an active colour flood),
+// already set: hero Actors (jade / charlie / max), Pencil props, rainbow Hanzi2D (style 1 or an active colour flood),
 // PixelMaterial rainbow FX, or an explicit `userData.cs` (0..1, inherited by children; scenes' hooks: engine/COLOR_REQUESTS.md).
 // UI: the subtitle layer (ZUI.SUBS) is exempt; every other UI layer is graded like the world. Disabled: nothing is patched.
 const CSU = { uCsOn: { value: 0 }, uCsSat: { value: 1 }, uCsTintAmt: { value: 0 }, uCsKeepAmt: { value: 1 }, uCsTint: { value: new THREE.Vector3(1, 1, 1) } };
@@ -71,7 +71,7 @@ function csPatch(m) {
 /** the auto exemption of one object (null = inherit from the parent) */
 function csKeepOf(o) {
   if (o.userData.cs != null) return +o.userData.cs;
-  if (o.lib && o.strips && /^(jade|charlie|ricky)/.test(o.name || '')) return 1;     // a hero Actor: canon colours (they bring the colour)
+  if (o.lib && o.strips && /^(jade|charlie|max)/.test(o.name || '')) return 1;     // a hero Actor: canon colours (they bring the colour)
   if (o.kinds && o.kinds.rainbow) return 1;                                           // a Pencil prop (either kind: the pencils are canon)
   const U = o.material && o.material.uniforms;
   if (U) {

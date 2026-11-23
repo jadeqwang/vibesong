@@ -3,7 +3,7 @@
 //   new MotionTrack(clips, { ..., timing: T }).move(pts, { beats: true })          // every footfall on a beat (or { every: 2 })
 //   .move(pts, { arriveAt: stopOn(T, T.bar(64, 1)) })                              // the stop lands on bar 64 beat 1
 //   .jump({ to, landAt: T.bar(65, 1) })                                            // touchdown on the downbeat
-//   layers: [strumLayer(T, t0, t1, { every: 1 })]                                  // Ricky's downstrokes on every beat
+//   layers: [strumLayer(T, t0, t1, { every: 1 })]                                  // Max's downstrokes on every beat
 /** song time a move should "arrive" so its final plant (double support, ~0.07 cycles after the last strike) sits on beat time b */
 export const stopOn = (T, b, lag = 0.06) => b + lag;
 /** phase function for a voxfig cyclic pose so that phase `hitPhase` falls on every `every`-th beat (chord downstroke = 0.5) */

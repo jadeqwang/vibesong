@@ -22,13 +22,13 @@ CARDS = {
              "She sings it to the camera like a dare between friends: one eyebrow lifts and a sly half-smile spreads, as if to say "
              "'...right?' Small and confident, mostly in the eyes. ")),
     "05": dict(s0=106.85, ff="passB/c05/ff_v2.jpg", ref="v44/c05/voc05_106.85_5s.mp3",
-        sing="Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Ricky don't sing. ",
-        canon=(BUN + "Charlie keeps his flat cap on; Charlie and Ricky keep their hands on their guitars and look like themselves. "),
+        sing="Jade sings the words of the reference audio into the microphone with precise lip sync; Charlie and Max don't sing. ",
+        canon=(BUN + "Charlie keeps his flat cap on; Charlie and Max keep their hands on their guitars and look like themselves. "),
         pin=("Animate the first frame exactly as drawn: same framing and composition, Jade at the microphone in the centre spotlight, "
-             "Charlie with his acoustic guitar in the left spotlight, Ricky with his electric guitar in the right spotlight, on the "
+             "Charlie with his acoustic guitar in the left spotlight, Max with his electric guitar in the right spotlight, on the "
              "wooden stage. The camera holds, drifting in very slightly. "),
         act=("The spotlights have just come up, and the three friends realise the crowd out in the dark is cheering for them. Jade "
-             "sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Ricky keep playing and trade a look of "
+             "sings, surprised and overjoyed, a disbelieving laugh in her eyes. Charlie and Max keep playing and trade a look of "
              "'is this really happening?', then grin. Then all three look out to the crowd, chins up, riding the music. ")),
     # bridge: first frame = frame 0 of the v11-brow 1.5x upscale (media/gen/pB_bridge_upscale_t1_7d8eb60840.mp4 = take time 0.125 s;
     # source take cut_jsing_centre_t2 audio = song 125.56 -> S0 = 125.685). Portrait, like the source take (aspect param as the source spec).
@@ -51,8 +51,8 @@ CARDS = {
 # 05h: Jade "the original v4.7 direction beat the 'surprise' takes; on a stage, performing IS natural" -> hype the crowd, energy not surprise.
 CARDS["05h"] = dict(CARDS["05"], act=(
     "The band is playing a show and hyping up the crowd. Jade sings out to the crowd with her chin up and gets them going: an arm "
-    "up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Ricky step forward into the light and "
-    "rock out, heads bobbing hard on the beat, Ricky swinging his guitar neck up, big grins. Pure stage energy. "))
+    "up, then the microphone tilted out toward them, inviting them to sing along. Charlie and Max step forward into the light and "
+    "rock out, heads bobbing hard on the beat, Max swinging his guitar neck up, big grins. Pure stage energy. "))
 # 06: Jade "the current take still beats the new ones ... it needs to feel like love, forgiveness, understanding". The Eraser = her inner critic.
 _06 = ("She sings to the eraser creature, never to the camera. He is her own inner critic, the voice that kept her projects in a drawer, "
        "and she is making peace with him: 'I know you were only trying to protect me. It's okay.' Her pencil stays lowered in the same "

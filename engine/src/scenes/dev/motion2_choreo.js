@@ -32,13 +32,13 @@ export const SCENARIOS = {
       r2: (clips, unit, t0) => ({ charlie: new MotionTrack(clips, { t0, pos: [-170, 0], heading: 0, unit, ground, name: 'charlie' })
         .idle(0.4).traverse({ to: [215, 0] }).idle(2.5).build() }) };
   })(),
-  // the trio, staged naively: paths that cross (Jade / Charlie) and Ricky following Jade to the SAME stop point
+  // the trio, staged naively: paths that cross (Jade / Charlie) and Max following Jade to the SAME stop point
   trio: (() => {
     const boxes = [], ground = groundOf(boxes);
-    const P = { jade: [[-220, 30], [-80, 10], [60, -30], [170, -40]], charlie: [[-220, -40], [-80, -20], [60, 20], [170, 30]], ricky: [[-250, 30], [-80, 10], [60, -30], [170, -40]] };
-    const D = { jade: 0.3, charlie: 0.45, ricky: 0.6 }, END = { jade: 0, charlie: Math.PI / 2, ricky: -Math.PI / 2 };
+    const P = { jade: [[-220, 30], [-80, 10], [60, -30], [170, -40]], charlie: [[-220, -40], [-80, -20], [60, 20], [170, 30]], max: [[-250, 30], [-80, 10], [60, -30], [170, -40]] };
+    const D = { jade: 0.3, charlie: 0.45, max: 0.6 }, END = { jade: 0, charlie: Math.PI / 2, max: -Math.PI / 2 };
     const hd = (p) => Math.atan2(p[1][1] - p[0][1], p[1][0] - p[0][0]);
-    return { heroes: ['jade', 'charlie', 'ricky'], boxes, ground, cam: { dist: 300, height: 300, fov: 34 },
+    return { heroes: ['jade', 'charlie', 'max'], boxes, ground, cam: { dist: 300, height: 300, fov: 34 },
       spike: (clips, unit, t0) => Object.fromEntries(Object.entries(P).map(([h, p]) => [h, new SpikeTrack(clips, { t0, pos: p[0], heading: hd(p), unit, ground })
         .idle(D[h]).move(p.slice(1), { speed: [[0, 'walk']], accel: 260, decel: 240 }).idle(0.5, { face: END[h] }).idle(2.5).build()])),
       r2: (clips, unit, t0) => { const g = new MotionGroup({ radius: 0.55 }); const out = {};
@@ -46,14 +46,14 @@ export const SCENARIOS = {
           .idle(D[h]).move(p.slice(1), { speed: [[0, 'walk']] }).idle(0.6, { face: END[h] }).idle(2.5));
         g.build(); out._group = g; return out; } };
   })(),
-  // Ricky on a long straight: walk -> brisk -> jog -> run -> sprint -> brake (the same speed profile for both)
+  // Max on a long straight: walk -> brisk -> jog -> run -> sprint -> brake (the same speed profile for both)
   ramp: (() => {
     const boxes = [], ground = groundOf(boxes);
     const prof = (unit) => [[0, SPEEDS.walk], [1.8, SPEEDS.brisk], [3.2, SPEEDS.jog], [4.6, SPEEDS.run], [6.0, SPEEDS.sprint]].map(([a, v]) => [a, v * M(unit)]);
     const L = 1500;
-    return { heroes: ['ricky'], boxes, ground, cam: { dist: 300, height: 60, fov: 30, side: true },
-      spike: (clips, unit, t0) => ({ ricky: new SpikeTrack(clips, { t0, pos: [-200, 0], heading: 0, unit, ground }).idle(0.4).move([[L / 2 - 200, 0], [L - 200, 0]], { speed: prof(unit), accel: 300, decel: 260 }).idle(2).build() }),
-      r2: (clips, unit, t0) => ({ ricky: new MotionTrack(clips, { t0, pos: [-200, 0], heading: 0, unit, ground, name: 'ricky' }).idle(0.4).move([[L / 2 - 200, 0], [L - 200, 0]], { speed: prof(unit), accel: 300, decel: 260 }).idle(2).build() }) };
+    return { heroes: ['max'], boxes, ground, cam: { dist: 300, height: 60, fov: 30, side: true },
+      spike: (clips, unit, t0) => ({ max: new SpikeTrack(clips, { t0, pos: [-200, 0], heading: 0, unit, ground }).idle(0.4).move([[L / 2 - 200, 0], [L - 200, 0]], { speed: prof(unit), accel: 300, decel: 260 }).idle(2).build() }),
+      r2: (clips, unit, t0) => ({ max: new MotionTrack(clips, { t0, pos: [-200, 0], heading: 0, unit, ground, name: 'max' }).idle(0.4).move([[L / 2 - 200, 0], [L - 200, 0]], { speed: prof(unit), accel: 300, decel: 260 }).idle(2).build() }) };
   })(),
   // Jade turns in place 120 deg right, then 180 deg left, then walks a path with a sharp corner, stops and turns to camera
   turn: (() => {
@@ -65,13 +65,13 @@ export const SCENARIOS = {
       r2: (clips, unit, t0) => ({ jade: seq(new MotionTrack(clips, { t0, pos: [0, 0], heading: 0, unit, ground, name: 'jade' }), {}).build() }) };
   })(),
   // r2 only: life + contacts. A bug orbits; heads track it, then each other; Jade walks to a YES button and presses it;
-  // Charlie holds a post with both hands; Ricky strums on the beat (timing grid). Springs everywhere (bun pencils, guitars).
+  // Charlie holds a post with both hands; Max strums on the beat (timing grid). Springs everywhere (bun pencils, guitars).
   life: (() => {
     const boxes = [], ground = groundOf(boxes);
     const BTN = [74, 36, 28], POST = [-70, 0, 8];   // a YES console at waist height
     const bug = (t) => { const a = t * 1.3; return [-10 + 70 * Math.cos(a), 52 + 10 * Math.sin(t * 2.7), 40 + 45 * Math.sin(a)]; };
     let T0 = 0; const head = (tr) => (t) => { const s = tr.state(t); return [s.x, s.y + 60, s.z]; };
-    return { heroes: ['jade', 'charlie', 'ricky'], boxes, ground, only: true, cam: { dist: 330, height: 120, fov: 30, at: [-10, 0, 0] },
+    return { heroes: ['jade', 'charlie', 'max'], boxes, ground, only: true, cam: { dist: 330, height: 120, fov: 30, at: [-10, 0, 0] },
       props(scene, t0) { T0 = t0; const g = new THREE.Group();
         const btn = new THREE.Mesh(new THREE.BoxGeometry(14, BTN[1] - 2, 14), new THREE.MeshStandardMaterial({ color: '#8a8f99' })); btn.position.set(BTN[0], (BTN[1] - 2) / 2, BTN[2]);
         const cap = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 2.4, 20), new THREE.MeshStandardMaterial({ color: '#3fbf5f', emissive: '#000000' })); cap.position.set(BTN[0], BTN[1] - 0.8, BTN[2]);
@@ -80,14 +80,14 @@ export const SCENARIOS = {
         for (const m of [btn, cap, post, bb]) { m.castShadow = true; g.add(m); } scene.add(g);
         return (t, tr) => { const p = bug(t - t0); bb.position.set(...p); const hit = tr.jade._press.hit; const k = Math.max(0, 1 - Math.abs(t - hit - 0.08) / 0.12); cap.position.y = BTN[1] - 0.8 - 1.4 * Math.min(1, k * 2); cap.material.emissive.set(t > hit ? '#1f7a33' : '#000000'); }; },
       r2: (clips, unit, t0, timing) => {
-        // staged naively on purpose: Ricky starts right behind Charlie from this camera; the group's staging pass moves him
+        // staged naively on purpose: Max starts right behind Charlie from this camera; the group's staging pass moves him
         const g = new MotionGroup({ radius: 0.55, camera: { pos: [155, 120, 330] } });
         const tj = g.add(new MotionTrack(clips, { t0, pos: [10, 34], heading: Math.PI / 2, unit, ground, name: 'jade', timing }).idle(6.2).approach(BTN, { speed: 'walk' }).idle(5));   // level with the console in depth: side-on to the camera, nothing hides her
         const tc = g.add(new MotionTrack(clips, { t0, pos: [POST[0], POST[2]], heading: 0, unit, ground, name: 'charlie' }).idle(13), { pin: true });   // holds the post
-        const tr = g.add(new MotionTrack(clips, { t0, pos: [-150, -75], heading: 0.75, unit, ground, name: 'ricky' }).idle(13));
+        const tr = g.add(new MotionTrack(clips, { t0, pos: [-150, -75], heading: 0.75, unit, ground, name: 'max' }).idle(13));
         g.build();
         const mv = tj.segs.find((q) => q.kind === 'move'); tj._press = press(BTN, mv.t1 + 0.55, { tHit: mv.t1 + 1.0 });
-        return { jade: tj, charlie: tc, ricky: tr, _group: g };
+        return { jade: tj, charlie: tc, max: tr, _group: g };
       },
       opts: (h, t, tr, T) => {
         const t0 = tr[h].t0, b = (tt) => bug(tt - t0);
@@ -97,17 +97,17 @@ export const SCENARIOS = {
         const o = { look };
         if (h === 'jade') o.hands = { R: tr.jade._press.spec };
         if (h === 'charlie') o.hands = { R: hold([POST[0] + 17, 40, POST[2] + 2], t0 + 3, t0 + 9, { fade: 0.35 }), L: hold([POST[0] + 17, 33, POST[2] - 2], t0 + 3.2, t0 + 9, { fade: 0.35 }) };
-        if (h === 'ricky' && T) o.layers = [strumLayer(T, t0 + 2, t0 + 11, { every: 1 })];
+        if (h === 'max' && T) o.layers = [strumLayer(T, t0 + 2, t0 + 11, { every: 1 })];
         return o;
       } };
   })(),
-  // r2 only: Ricky carries a crate in front of his chest across the floor, sets off at a walk (body-relative carry, both hands)
+  // r2 only: Max carries a crate in front of his chest across the floor, sets off at a walk (body-relative carry, both hands)
   carry: (() => {
     const boxes = [], ground = groundOf(boxes);
-    return { heroes: ['ricky'], boxes, ground, only: true, cam: { dist: 280, height: 90, fov: 30, side: true },
+    return { heroes: ['max'], boxes, ground, only: true, cam: { dist: 280, height: 90, fov: 30, side: true },
       props(scene) { const crate = new THREE.Mesh(new THREE.BoxGeometry(12, 9, 14), new THREE.MeshStandardMaterial({ color: '#a8743e' })); crate.castShadow = true; scene.add(crate);
-        return (t, tr, figs) => { if (!figs) return; const f = carryFrame(figs.ricky, carryBody(figs.ricky).mid); crate.position.copy(f.position); crate.quaternion.copy(f.quaternion); }; },
-      r2: (clips, unit, t0) => ({ ricky: new MotionTrack(clips, { t0, pos: [-160, 0], heading: 0, unit, ground, name: 'ricky' }).idle(0.6).move([[0, 10], [140, 0]], { speed: 'walk' }).idle(0.6, { face: Math.PI / 2 }).idle(1.5).build() }),
+        return (t, tr, figs) => { if (!figs) return; const f = carryFrame(figs.max, carryBody(figs.max).mid); crate.position.copy(f.position); crate.quaternion.copy(f.quaternion); }; },
+      r2: (clips, unit, t0) => ({ max: new MotionTrack(clips, { t0, pos: [-160, 0], heading: 0, unit, ground, name: 'max' }).idle(0.6).move([[0, 10], [140, 0]], { speed: 'walk' }).idle(0.6, { face: Math.PI / 2 }).idle(1.5).build() }),
       opts: (h, t, tr, T, figs) => (figs ? { hands: carryBody(figs[h]) } : {}) };
   })(),
   // r2 only, close-up (split rig): Jade, hair down (so pencils in hand, the hair rule), sings line 35 (一笔一画 都是我的回答)
@@ -126,15 +126,15 @@ export const SCENARIOS = {
         return { look: [{ at: head(tr.jade), t0: t0 + 0.8, t1: t0 + 12 }] };
       } };
   })(),
-  // talos_r4 requests. LIFT: Ricky walks onto a plate, it rises 30 units in 0.8 s (feet ride it), he hops off onto the ledge
+  // talos_r4 requests. LIFT: Max walks onto a plate, it rises 30 units in 0.8 s (feet ride it), he hops off onto the ledge
   lift: (() => {
     const PL = { x0: 40, x1: 90, z0: -25, z1: 25 }, LEDGE = { x0: 90, x1: 300, z0: -90, z1: 90, h: 30 };
     const lifted = (t) => 30 * (t < 4.0 ? 0 : t > 4.8 ? 1 : (1 - Math.cos(Math.PI * (t - 4.0) / 0.8)) / 2);   // scene time
     let T0 = 0; const ground = (x, z, t = 0) => { if (x >= LEDGE.x0 && x <= LEDGE.x1 && z >= LEDGE.z0 && z <= LEDGE.z1) return LEDGE.h; if (x >= PL.x0 && x < PL.x1 && z >= PL.z0 && z <= PL.z1) return 1 + lifted(t - T0); return 0; };
-    return { heroes: ['ricky'], boxes: [{ ...LEDGE }], ground, only: true, cam: { dist: 260, height: 70, fov: 30, side: true },
+    return { heroes: ['max'], boxes: [{ ...LEDGE }], ground, only: true, cam: { dist: 260, height: 70, fov: 30, side: true },
       props(scene) { const plate = new THREE.Mesh(new THREE.BoxGeometry(PL.x1 - PL.x0, 2, PL.z1 - PL.z0), new THREE.MeshStandardMaterial({ color: '#7d8796' })); plate.receiveShadow = plate.castShadow = true; scene.add(plate);
         return (t) => { plate.position.set((PL.x0 + PL.x1) / 2, ground((PL.x0 + PL.x1) / 2, 0, t) - 1, 0); }; },
-      r2: (clips, unit, t0) => { T0 = t0; return { ricky: new MotionTrack(clips, { t0, pos: [-60, 0], heading: 0, unit, ground, name: 'ricky' }).idle(0.4).move([[62, 0]], { speed: 'walk' }).idle(null, { until: t0 + 5.2 }).hop({ to: [118, 0] }).idle(1.5).build() }; } };
+      r2: (clips, unit, t0) => { T0 = t0; return { max: new MotionTrack(clips, { t0, pos: [-60, 0], heading: 0, unit, ground, name: 'max' }).idle(0.4).move([[62, 0]], { speed: 'walk' }).idle(null, { until: t0 + 5.2 }).hop({ to: [118, 0] }).idle(1.5).build() }; } };
   })(),
   // QUICK: Charlie's threat step (12 units, 0.2 s, no shuffle), a sidestep left (14 units, 0.24 s) and a step onto a spot
   quick: (() => {
@@ -146,9 +146,9 @@ export const SCENARIOS = {
   // FILE: single file on a plank (no sideways pushes), the leader stops early; the followers keep their gaps and stop short
   file: (() => {
     const boxes = [], ground = groundOf(boxes); const P = [[-200, 0], [0, 0], [200, 0]];
-    return { heroes: ['jade', 'charlie', 'ricky'], boxes, ground, only: true, cam: { dist: 330, height: 120, fov: 32 },
+    return { heroes: ['jade', 'charlie', 'max'], boxes, ground, only: true, cam: { dist: 330, height: 120, fov: 32 },
       r2: (clips, unit, t0) => { const F = column(P, 3, 34); const g = new MotionGroup({ radius: 0.5, sideways: false }); const out = {};
-        ['jade', 'charlie', 'ricky'].forEach((h, i) => { out[h] = g.add(new MotionTrack(clips, { t0, pos: F[i].start, heading: F[i].heading, unit, ground, name: h }).idle(0.3 + 0.15 * i).move(F[i].pts, { speed: i === 0 ? 'brisk' : 'jog' }).idle(2), { weight: 1 + i }); });
+        ['jade', 'charlie', 'max'].forEach((h, i) => { out[h] = g.add(new MotionTrack(clips, { t0, pos: F[i].start, heading: F[i].heading, unit, ground, name: h }).idle(0.3 + 0.15 * i).move(F[i].pts, { speed: i === 0 ? 'brisk' : 'jog' }).idle(2), { weight: 1 + i }); });
         g.build(); out._group = g; return out; } };
   })(),
 };

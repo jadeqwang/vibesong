@@ -28,7 +28,7 @@
   <circle cx="1040" cy="395" r="15" fill="#333" stroke="#d6338a" stroke-width="3"/>
   <text x="975" y="430" font-size="14" fill="#222">receiver (dark → lit)</text>
   <!-- heroes -->
-  <circle cx="190" cy="285" r="13" fill="#c78a3d"/><text x="95" y="260" font-size="14" fill="#222">Ricky's amp (emitter)</text>
+  <circle cx="190" cy="285" r="13" fill="#c78a3d"/><text x="95" y="260" font-size="14" fill="#222">Max's amp (emitter)</text>
   <circle cx="150" cy="340" r="13" fill="#f3f3f3" stroke="#222"/><text x="70" y="372" font-size="14" fill="#222">Jade</text>
   <circle cx="140" cy="210" r="13" fill="#6b8f3a"/><text x="70" y="190" font-size="14" fill="#222">Charlie</text>
   <!-- slabs -->
@@ -50,7 +50,7 @@
     <text x="30" y="524">1. Reveal (crane up): the gap, the wall in the way, the dark receiver and the blue force field on the far mesa. Nothing else yet.</text>
     <text x="30" y="546">2. FIXTURES! Jade's three slashes raise three graphite slabs out of the sea, each with a crystal connector on top (aimed wrong).</text>
     <text x="30" y="568">3. Charlie throws the hat; it taps each crystal in order and turns it to face the next one (SHIP = the plan, and the aiming).</text>
-    <text x="30" y="590">4. FUNCTIONS! Ricky's chord fires the beam: slab 1 → 2 → 3 → around the wall → receiver. Receiver lights, gate lamps light one by one.</text>
+    <text x="30" y="590">4. FUNCTIONS! Max's chord fires the beam: slab 1 → 2 → 3 → around the wall → receiver. Receiver lights, gate lamps light one by one.</text>
     <text x="30" y="612">5. The powered slabs swing down into a bridge along the dotted trail; Jade colors each as she crosses; the force field drops as they arrive.</text>
   </g>
 
@@ -64,8 +64,8 @@
   <text x="640" y="782" font-size="13" fill="#555">ruined sea stack</text>
   <line x1="80" y1="735" x2="680" y2="820" stroke="#999" stroke-dasharray="6 6"/>
   <text x="300" y="790" font-size="13" fill="#999">✕ amp can't see receiver 2</text>
-  <!-- ricky + amp -->
-  <circle cx="80" cy="735" r="13" fill="#c78a3d"/><text x="45" y="712" font-size="13" fill="#222">Ricky + amp (emitter)</text>
+  <!-- max + amp -->
+  <circle cx="80" cy="735" r="13" fill="#c78a3d"/><text x="45" y="712" font-size="13" fill="#222">Max + amp (emitter)</text>
   <!-- plate -->
   <rect x="150" y="815" width="60" height="40" fill="#fff" stroke="#e0b000" stroke-width="3"/>
   <circle cx="180" cy="835" r="11" fill="#6b8f3a"/>

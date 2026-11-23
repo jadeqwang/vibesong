@@ -1,7 +1,7 @@
 // ACT V · the party's route as a Mario-style WORLD MAP over the 一笔一画 landscape (docs/game_design_acts3-5.md, drop 2 ★)
 //   174.85-175.35  the dotted path draws itself along the four characters in stroke order (一 → 笔 → 一 → 画), a little
 //                  flag pops up at each place the party played: the causeway (一), the crossing (笔), the stage (一),
-//                  the vantage point (画). NINE tiny dots march along the first 一: Jade, Charlie, Ricky, the pink Eraser
+//                  the vantage point (画). NINE tiny dots march along the first 一: Jade, Charlie, Max, the pink Eraser
 //                  (beige cap), lamp, glider, wheel, bridge, button, each in its main colour, hopping on the beat.
 //   175.5-176.6    the subdivision wave eats the map: each path dot / flag turns into a pixel and is gone when the wave
 //                  reaches it (same progress field as drop2.js WAVE_FS). The nine party dots SURVIVE: they are composited
@@ -25,7 +25,7 @@ export const ROUTE_T = { draw0: 174.85, draw1: 175.35, out0: 179.75, out1: 180.1
 export const PARTY = [
   { id: 'jade', c: '#f5f3ef', b: '#ff7a1a', band: 'mid' },     // white racer jacket, orange stripe
   { id: 'charlie', c: '#3c3c42', b: '#cdae74', band: 'cap' },  // dark tee, beige flat cap
-  { id: 'ricky', c: '#5b8fd6', b: '#f2f4f8', band: 'mid' },    // blue striped shirt
+  { id: 'max', c: '#5b8fd6', b: '#f2f4f8', band: 'mid' },    // blue striped shirt
   { id: 'eraser', c: '#f2788f', b: '#cdae74', band: 'cap' },   // the pink Eraser wearing Charlie's spare (beige) cap
   { id: 'lamp', c: '#ffe45c', glow: true },
   { id: 'glider', c: '#f2e4c4', b: '#8a5a36', band: 'mid' },   // moth-cream wing, brown band

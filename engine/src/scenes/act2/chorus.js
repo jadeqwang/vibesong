@@ -1,9 +1,9 @@
 // ACT II · 41.028-77.757 · VOID / EDITOR (chorus 1 + build) · v5, game-design pass (docs/game_design_acts1-3.md)
-//  41.03  CUT: the party rides Charlie's hat-parachute up into a sky of floating pages (Jade on the left boot, Ricky on
-//         the right boot playing the updraft). Jade drops onto her page (41.45), Ricky onto his (41.86), Charlie
+//  41.03  CUT: the party rides Charlie's hat-parachute up into a sky of floating pages (Jade on the left boot, Max on
+//         the right boot playing the updraft). Jade drops onto her page (41.45), Max onto his (41.86), Charlie
 //         steers back and lands in the middle (42.28). Each grabs a page they'd really read: Jade 字帖, Charlie SPEC.
-//  42.42  "stuff": Ricky's TAB blows out of reach; 42.70 Charlie's boomerang hat curves out, hooks it (43.12) and
-//         drops it in Ricky's hands (43.54). 43.72 "read": all three read.  43.90-44.47 STOP = reading freeze.
+//  42.42  "stuff": Max's TAB blows out of reach; 42.70 Charlie's boomerang hat curves out, hooks it (43.12) and
+//         drops it in Max's hands (43.54). 43.72 "read": all three read.  43.90-44.47 STOP = reading freeze.
 //  44.47  the pages fold into the HUD as context chips (字帖 / tab / spec), one per beat; the pages carry them down
 //         onto the editor canvas (46.05).
 //  48.62  the prompt box lands with the chips attached; `// what do I need?` typed on "I just ask my-self",
@@ -11,16 +11,16 @@
 //         REALITY build bar docks (src/show/build_bar.js) and the answer sketches in as blueprints.
 //  55.7   "the fixtures": the graphite pencil sweeps the gray level in (every block = +1 LINE OF CODE, +bar);
 //  57.42  "the functions": the rainbow touch floods it alive (switches + their functions stay gray).
-//  59.56 / 59.98 / 60.43  oh oh oh: Ricky's chord clicks switch 1 (spring: Jade bounces), 2 (lift: Charlie rides
-//         up to his perch), 3 (door: Ricky walks through). +5% each.
+//  59.56 / 59.98 / 60.43  oh oh oh: Max's chord clicks switch 1 (spring: Jade bounces), 2 (lift: Charlie rides
+//         up to his perch), 3 (door: Max walks through). +5% each.
 //  61.30-67.78 "And everything goes from there": PAINT + RUN + SHIP in parallel, staged as three closer shots and a
 //         pull-back: S1 Charlie pulls hat after hat and throws them (HUD 🎩 ×1 -> ×99; every landing seeds a gray
-//         chunk: +chunk size LOC); S2 Ricky's sound rings make every COLOURED block they touch execute; S3 Jade runs
+//         chunk: +chunk size LOC); S2 Max's sound rings make every COLOURED block they touch execute; S3 Jade runs
 //         and paints the chunks Charlie seeds just ahead of her feet; S4 pull back: her rainbow floods the rest.
 //  67.78  the build: the bar sticks at 99%; everyone runs right to the start line.
-//  72.125 HARD CUT (shout) to the 出发 gate; three pressure plates: Ricky (从), Charlie (这里), Jade (出) -> exit open,
+//  72.125 HARD CUT (shout) to the 出发 gate; three pressure plates: Max (从), Charlie (这里), Jade (出) -> exit open,
 //         出 73.057 / 发 73.555 erupt; red lights 75.27 / 76.10 / 76.93; GREEN 77.757 = handoff (HANDOFF_77.md).
-//  v45_lvl: Ricky's power chord presses ENTER (ENTER_V45); in the 出发 shot the REALITY bar only jumps on Ricky's strums
+//  v45_lvl: Max's power chord presses ENTER (ENTER_V45); in the 出发 shot the REALITY bar only jumps on Max's strums
 //         (LVL_V45: notes / bolt), last big strum = windmill jump + slam at 77.367; Charlie nods/stomps. See the LVL block.
 // Timings / layout / every drawn block's frame: ./plan.js (shared with src/show/loc.js and src/show/build_bar.js).
 import * as THREE from 'three';
@@ -61,10 +61,10 @@ export async function setup(ctx) {
   // on the nearest 8th (57.345, frame-snapped 57.333 = -12 ms) instead of the sung onset (57.42, the cut read +88 ms off the grid).
   // plan.js's core flood still radiates from its own FUN (57.42), 0.09 s after the touch. Was: P.FUN everywhere below.
   const FUN = S(T.nearestBeat(P.FUN, 2));
-  const SHOTS = [GOES, B_(148), B_(152), B_(156), BUILD];          // S1 Charlie, S2 Ricky, S3 Jade, S4 pull back
+  const SHOTS = [GOES, B_(148), B_(152), B_(156), BUILD];          // S1 Charlie, S2 Max, S3 Jade, S4 pull back
   // v48_chorus (docs/v48_brief.md A2, Jade 2026-10-21): chorus 1 was three sprites standing in a row in an empty void under the prompt.
-  //   CHORUS_V48 = 'huddle' : after landing, Charlie and Ricky run in and huddle round Jade; they groove on the beat while she types
-  //                (Charlie nods, Ricky strums), the camera pushes in to 1.6 under a raised prompt box; on "That's it" they burst
+  //   CHORUS_V48 = 'huddle' : after landing, Charlie and Max run in and huddle round Jade; they groove on the beat while she types
+  //                (Charlie nods, Max strums), the camera pushes in to 1.6 under a raised prompt box; on "That's it" they burst
   //                back out to their posts; the fixtures sweep lays graphite hatching across the whole frame and the functions touch
   //                sends a full-frame rainbow wavefront (the same 800 px/s front that brings the level alive, plan.js tc)
   //                null : v4.7
@@ -78,7 +78,7 @@ export async function setup(ctx) {
   FLOWER_COLORS.forEach((c, i) => { for (let s = 0; s <= 4; s++) atlas.add(`flower${i}_${s}`, flowerCanvas(i, s), [2, 0]); });
   [8, 12, 16, 20, 24].forEach((r) => atlas.add('arc' + r, arcCanvas(r), [0, r + 1]));
   [6, 10, 14].forEach((L) => atlas.add('speed' + L, pixelCanvas(L, 1, (g, px) => px(0, 0, '#9ec2ff', L, 1)), [L, 0]));
-  // v45_lvl: pixel notes (white fill, ink outline; tinted per hit) for Ricky's strums -> the REALITY bar
+  // v45_lvl: pixel notes (white fill, ink outline; tinted per hit) for Max's strums -> the REALITY bar
   atlas.add('note8', pixelCanvas(8, 10, (g, px) => { const I = PAL.ink, W = '#ffffff';
     px(4, 0, I, 3, 1); px(3, 1, I, 1, 6); px(4, 1, W, 1, 6); px(5, 1, W, 2, 1); px(7, 1, I, 1, 3); px(5, 2, W, 1, 2); px(6, 2, W, 1, 1); px(5, 3, I, 2, 1); px(6, 4, I, 1, 1);
     px(0, 6, I, 4, 4); px(1, 5, I, 3, 1); px(1, 7, W, 3, 2); px(1, 6, W, 2, 1); px(4, 7, I, 1, 2); }), [2, 1]);
@@ -134,9 +134,9 @@ export async function setup(ctx) {
   // ---------------------------------------------------------------- page sky props (B4 canvases, Jade-approved)
   const pagePlat = Object.fromEntries(Object.entries(LAY.read).map(([h, [x, y]], i) => {
     const q = st.add(new Quad(canvasTex(B.platformPage(48, i + 1)), 48, 10), Z.PLATFORM); return [h, { q, x, y }]; }));
-  const readCv = { jade: B.copybookPage(), charlie: B.specPage(), ricky: B.tabPage() };
+  const readCv = { jade: B.copybookPage(), charlie: B.specPage(), max: B.tabPage() };
   const readQ = Object.fromEntries(Object.entries(readCv).map(([h, cv]) => [h, st.add(new Quad(canvasTex(cv), cv.width, cv.height, { anchor: [0, 0] }), Z.ACTOR_FRONT)]));
-  const PROP_PG = { jade: 'prop_page_zitie', charlie: 'prop_page_spec', ricky: 'prop_page_tab' };
+  const PROP_PG = { jade: 'prop_page_zitie', charlie: 'prop_page_spec', max: 'prop_page_tab' };
   const smallQ = Object.fromEntries(Object.entries(PROP_PG).map(([h, n]) => {
     if (lib.has(n)) { const sp = lib.get(n); return [h, st.add(new Quad(sp.tex, sp.w, sp.h, { anchor: [sp.meta.anchor[0], sp.h - 1 - sp.meta.anchor[1]] }), Z.ACTOR_FRONT)]; }
     const cv = readCv[h]; const q = st.add(new Quad(canvasTex(cv), cv.width, cv.height, { anchor: [Math.floor(cv.width / 2), cv.height - 1] }), Z.ACTOR_FRONT); q.setScale(0.45); return [h, q];
@@ -150,7 +150,7 @@ export async function setup(ctx) {
   // ---------------------------------------------------------------- actors (Jade: canon gate below)
   const jade = st.add(new Actor(lib, 'jade', { name: 'jade', strict: false }), Z.ACTOR + 2);
   const charlie = st.add(new Actor(lib, 'charlie'), Z.ACTOR + 1);
-  const ricky = st.add(new Actor(lib, 'ricky'), Z.ACTOR);
+  const max = st.add(new Actor(lib, 'max'), Z.ACTOR);
   const has = (n) => lib.has(n);
   const setJade = (s) => {
     let anim = s.anim; if (anim === 'jade_read' && !has('jade_read')) anim = 'sing'; if (anim === 'jade_dangle' && !has('jade_dangle')) anim = 'drum';
@@ -180,8 +180,8 @@ export async function setup(ctx) {
   const pauseLbl = st.addUI(new TextSprite({ text: '❚❚ READ', font: 'sk', color: '#9ec2ff', outline: '#05060d' }, { anchor: 'tl' }), ZUI.BANNER); pauseLbl.place(6, 176);
   // CONTEXT ASSEMBLY (44.5-47.7): the prompt box frames up out of blueprint gizmos while each reader's page flies into
   // it as an attachment chip, one per beat (CLICK); the box goes solid on beat 111 so 48.62 starts typing at once.
-  const CHIPS = [['charlie', 'spec'], ['jade', '字帖'], ['ricky', 'tab']];
-  const CLICK = { jade: B_(108), ricky: B_(109), charlie: B_(110) };
+  const CHIPS = [['charlie', 'spec'], ['jade', '字帖'], ['max', 'tab']];
+  const CLICK = { jade: B_(108), max: B_(109), charlie: B_(110) };
   const FOLD = Object.fromEntries(Object.entries(CLICK).map(([h, e]) => [h, e - 0.3]));   // a page leaves its reader
   const BOX_GIZMO = B_(107), BOX_EDGES = [B_(107), B_(108)], BOX_SOLID = B_(111);
   // the prompt box, staged like mock B5 but bigger: 290x66 centred over Jade; the command line at 2x
@@ -218,20 +218,20 @@ export async function setup(ctx) {
   const lerp = T.lerp, E = T.ease;
   const arc = (t, t0, t1, x0, y0, x1, y1, h) => { const q = T.clamp01((t - t0) / (t1 - t0)); return [x0 + (x1 - x0) * q, y0 + (y1 - y0) * q + h * 4 * q * (1 - q), q]; };
   const bob = (u, k) => Math.round(Math.sin(u * 2 + k * 1.7));
-  // parachute (Charlie's boots) path: rise with the updraft, drop Jade, drift right, drop Ricky, steer back, land
-  // 41.028 matches act1/level.js HANDOFF.screen (feet, zoom 1): Charlie (146,122), Jade (124,96), Ricky (168,94)
+  // parachute (Charlie's boots) path: rise with the updraft, drop Jade, drift right, drop Max, steer back, land
+  // 41.028 matches act1/level.js HANDOFF.screen (feet, zoom 1): Charlie (146,122), Jade (124,96), Max (168,94)
   // 41.028 continues Act I's last frame exactly (act1/level.js HANDOFF, final for act1_v5): same screen position and grips,
   // still rising/drifting at Act I's speed for the first frames, then easing into the page-sky framing.
   const HO = A1HANDOFF, HOdt = T0 - HO.t;
   const SC0 = [HO.screen.charlie[0] + HO.driftSpeed * HOdt, HO.screen.charlie[1] + HO.riseSpeed * HOdt];
   const GRIP = { jade: [HO.screen.jadeHand[0] - HO.screen.charlie[0], HO.screen.jadeHand[1] - HO.screen.charlie[1]],
-    ricky: [HO.screen.rickyHand[0] - HO.screen.charlie[0], HO.screen.rickyHand[1] - HO.screen.charlie[1]] };   // hand / strap points from Charlie's boots anchor
-  const FEET = { jade: [GRIP.jade[0] - 9, GRIP.jade[1] - 41], ricky: [GRIP.ricky[0] + 2, GRIP.ricky[1] - 46] };   // dangle strip anchor -> feet
+    max: [HO.screen.maxHand[0] - HO.screen.charlie[0], HO.screen.maxHand[1] - HO.screen.charlie[1]] };   // hand / strap points from Charlie's boots anchor
+  const FEET = { jade: [GRIP.jade[0] - 9, GRIP.jade[1] - 41], max: [GRIP.max[0] + 2, GRIP.max[1] - 46] };   // dangle strip anchor -> feet
   const LAI0 = [165, -40];   // 来's box bottom-left on screen at 41.028 (its top strokes peek over the HUD, as in Act I)
   const S0 = [-690, 248], CAM0 = [S0[0] - SC0[0] + 160, S0[1] - SC0[1] + 90];
   const V0 = [HO.driftSpeed, HO.riseSpeed], LIN = T0 + 0.12;
   const CHUTE = [[LIN, S0[0] + V0[0] * (LIN - T0), S0[1] + V0[1] * (LIN - T0)], [S(41.25), LAY.read.jade[0] - FEET.jade[0], LAY.read.jade[1] - FEET.jade[1] + 2],
-    [S(41.70), LAY.read.ricky[0] - FEET.ricky[0], LAY.read.ricky[1] - FEET.ricky[1] + 2], [B_(99), LAY.read.charlie[0], LAY.read.charlie[1]]];
+    [S(41.70), LAY.read.max[0] - FEET.max[0], LAY.read.max[1] - FEET.max[1] + 2], [B_(99), LAY.read.charlie[0], LAY.read.charlie[1]]];
   const chuteAt = (u) => {
     if (u < LIN) return [S0[0] + V0[0] * (u - T0), S0[1] + V0[1] * (u - T0)];
     let i = 0; while (i < CHUTE.length - 2 && u >= CHUTE[i + 1][0]) i++;
@@ -243,7 +243,7 @@ export async function setup(ctx) {
   const GUST = S(T.word(12, 3).start), THROW = B_(100), HOOK = B_(101), CATCH = B_(102), HATBACK = S(43.80), READ = S(T.word(12, 5).start);
   const DESC = [B_(105) + 0.02, B_(107)];                     // pages carry them down onto the editor canvas (still reading)
   const platTop = (h, u) => { const [, y] = LAY.read[h]; return Math.round(lerp(y, FLOOR, E.inOut(T.span(u, DESC[0], DESC[1])))) + (u < DESC[0] ? bob(u, h.length) : 0); };
-  // TAB: drifts in, gust blows it up-right, boomerang hooks it and brings it back to Ricky
+  // TAB: drifts in, gust blows it up-right, boomerang hooks it and brings it back to Max
   const TAB_FAR = [-568, 292];
   const handPt = (h, x, y) => [x + 16, y + 1];
   const boomPath = (u, rx, ry, cx, cy) => {          // -> [x, y] or null
@@ -262,9 +262,9 @@ export async function setup(ctx) {
   // build run (67.78-72.1): Jade jogs right to the start line; the others catch up from their posts
   // the course to the gate is built from the hat-seeded chunks: sprint, drop into the PIT onto the spring (a function
   // they made), launch onto the TOWER, hop down, jog to the start line. Followers run the same path behind her:
-  // Charlie an 8th, Ricky (heavy) a beat behind; his spring landing on the tower edge is the near-miss.
-  const STOPS = { jade: LAUNCH.party.jade - 34, charlie: LAUNCH.party.charlie - 34, ricky: LAUNCH.party.ricky - 34 };
-  const DELAY = { jade: 0, charlie: T.beat(162.5) - T.beat(162), ricky: T.beat(164) - T.beat(162) };   // Ricky (heaviest) trails two beats
+  // Charlie an 8th, Max (heavy) a beat behind; his spring landing on the tower edge is the near-miss.
+  const STOPS = { jade: LAUNCH.party.jade - 34, charlie: LAUNCH.party.charlie - 34, max: LAUNCH.party.max - 34 };
+  const DELAY = { jade: 0, charlie: T.beat(162.5) - T.beat(162), max: T.beat(164) - T.beat(162) };   // Max (heaviest) trails two beats
   const PIT = LAY.pit, TOWER_TOP = LAY.tower.rows[0] + 16, PIT_TOP = PIT.rows[0] + 16;
   const CRS = { a: S(68.45), spring: B_(162), tower: B_(163), off: S(69.22), down: B_(164), stop: S(71.75) };
   const course = (t, LX = LAY.tower.x0 + 16, LH = 46) => {          // Jade's path from the build downbeat; t < BUILD extends it left (followers sprint in)
@@ -281,28 +281,28 @@ export async function setup(ctx) {
   // plates: one per chant beat
   const PL = LAUNCH.plates.step;
 
-  // ================================================================ v45_lvl: Ricky's guitar levels up reality (72.125-77.757)
-  // Jade v4.4: "1:15, maybe Ricky's guitar playing is needed to help level up reality". After the run the REALITY bar stalls
-  // (it blinks at its run value) until Ricky is on his plate; then every strum is a real ricky_strum frame cycle
+  // ================================================================ v45_lvl: Max's guitar levels up reality (72.125-77.757)
+  // Jade v4.4: "1:15, maybe Max's guitar playing is needed to help level up reality". After the run the REALITY bar stalls
+  // (it blinks at its run value) until Max is on his plate; then every strum is a real max_strum frame cycle
   // (up -> hit -> ring) on an onset of the demucs "other" stem, and each strum's charge jumps the bar (no smooth fill).
   // The last big strum: windmill jump at 77.17, SLAM on landing at 77.367 (the beat before the LV2/green hit) -> 98%.
   // Charlie nods on every beat and stomps on the three red lights. Sprites: tools/sprites/v45_lvl_jam.py.
   //   LVL_V45 = 'notes' : each strum fires pixel notes up the left edge into the bar panel (bar jumps on arrival, 4 frames)
   //             'bolt'  : each strum fires a zig-zag charge from the headstock into the panel (bar jumps on the hit frame)
-  //             null    : v4.4 (bar fills smoothly beat by beat, Ricky and Charlie stand idle)
+  //             null    : v4.4 (bar fills smoothly beat by beat, Max and Charlie stand idle)
   const LVL_V45 = 'notes';
   // v45_lvl setup (coordinator, from the v45 scout): who presses ENTER on "need?" (52.62), so reality's level-up starts with them
-  //   ENTER_V45 = 'chord' : Ricky winds up on the 52.33 stem hit and his power chord shot presses ENTER
+  //   ENTER_V45 = 'chord' : Max winds up on the 52.33 stem hit and his power chord shot presses ENTER
   //               'hat'   : Charlie throws a spare hat on 52.33 (boomerang curve under the box); it lands on ENTER (presses it) and rides the box away
   //               null    : v4.4 (Jade's typing presses ENTER)
   const ENTER_V45 = 'chord';
   const ENTER_UP = S(52.334), ENTER_SHOT = 2 / T.fps();
   // v48_chorus huddle: positions (38 px apart, the formation spacing), run in over the two beats after landing, back out on "That's it"
-  const HUDDLE = { charlie: -738, jade: -700, ricky: -662 }, HIN = [DESC[1], B_(109)], HOUT = [S(54.84), S(54.84) + 0.5];
+  const HUDDLE = { charlie: -738, jade: -700, max: -662 }, HIN = [DESC[1], B_(109)], HOUT = [S(54.84), S(54.84) + 0.5];
   const HCAM = { zoom: 1.6, cy: 93.1 };   // floor at screen y 37 (as v4.7), heads clear of the raised box (UI y 108)
   const LVL = (() => {
     const hits = [73.190, 73.612, 74.859, 75.280, 75.709, 76.103, 76.550, 76.940].map(S);   // other-stem onset peaks (beats +0-36 ms)
-    const wind = S(77.172), slam = S(77.367), land = S(PL.ricky), X = LAUNCH.party.ricky;
+    const wind = S(77.172), slam = S(77.367), land = S(PL.max), X = LAUNCH.party.max;
     const travel = LVL_V45 === 'bolt' ? 0 : 4 / T.fps();
     const p0 = buildAt(SHOUT - 1e-3).pct, D = 98 - p0, dSlam = Math.round(D * 0.22);
     const w = hits.map((_, i) => 1 + 0.3 * i), ws = w.reduce((a, b) => a + b, 0);
@@ -312,15 +312,15 @@ export async function setup(ctx) {
     return { hits, wind, slam, land, X, travel, p0, steps, reds, beats,
       pct(t) { let p = p0; for (const q of steps) if (t >= q.at) p += q.d; return p; },
       flash(t) { for (const q of steps) { const a = t - q.at; if (a >= 0 && a < (q.big ? 0.2 : 0.1)) return q.big ? 2 : 1; } return 0; },
-      ricky(u) {
+      max(u) {
         if (u < land) return null;
-        if (u >= wind && u < slam) { const [x, y] = arc(u, wind, slam, X, FLOOR, X, FLOOR, 12); return { x, y, anim: 'ricky_strum', frame: 3 }; }
-        if (u >= slam) return { x: X, y: FLOOR, anim: 'ricky_strum', frame: u < slam + 0.23 ? 4 : 2 };
+        if (u >= wind && u < slam) { const [x, y] = arc(u, wind, slam, X, FLOOR, X, FLOOR, 12); return { x, y, anim: 'max_strum', frame: 3 }; }
+        if (u >= slam) return { x: X, y: FLOOR, anim: 'max_strum', frame: u < slam + 0.23 ? 4 : 2 };
         if (u < hits[0] - 0.1) return null;                                   // just landed: idle
         let f = 2;
         for (const h of hits) { if (u >= h - 0.1 && u < h) f = 0; else if (u >= h && u < h + 0.1) f = 1; }
         if (u >= hits[hits.length - 1] + 0.1 && u >= wind - 0.1) f = 3;
-        return { x: X, y: FLOOR, anim: 'ricky_strum', frame: f };
+        return { x: X, y: FLOOR, anim: 'max_strum', frame: f };
       },
       charlie(u) {
         if (u < S(PL.charlie) + 0.25 || u < beats[0]) return null;
@@ -346,10 +346,10 @@ export async function setup(ctx) {
       if (u < JDROP) Object.assign(J, has('jade_dangle') ? { x: cx + GRIP.jade[0], y: cy + GRIP.jade[1], anim: 'jade_dangle', frame: Math.floor(T.beatAt(u)) % 2 } : { x: cx + FEET.jade[0], y: cy + FEET.jade[1], anim: 'drum', frame: 1 });
       else if (u < JLAND) { const [x, y] = arc(u, JDROP, JLAND, cx + FEET.jade[0], cy + FEET.jade[1], LAY.read.jade[0], LAY.read.jade[1], 8); Object.assign(J, { x, y, anim: 'run_pencil', frame: 1 }); }
       else Object.assign(J, { x: LAY.read.jade[0], y: platTop('jade', u), anim: u >= GRAB.jade && u < FOLD.jade ? 'jade_read' : 'sing', frame: 0 });
-      // Ricky (hangs by his strap, playing the updraft)
-      if (u < RDROP) Object.assign(R, has('ricky_dangle_play') ? { x: cx + GRIP.ricky[0], y: cy + GRIP.ricky[1], anim: 'ricky_dangle_play', frame: Math.floor(T.beatAt(u) * 2) % 2 } : { x: cx + FEET.ricky[0], y: cy + FEET.ricky[1], anim: 'sustain', frame: Math.floor(u * 8) % 2, facing: -1 });
-      else if (u < RLAND) { const [x, y] = arc(u, RDROP, RLAND, cx + FEET.ricky[0], cy + FEET.ricky[1], LAY.read.ricky[0], LAY.read.ricky[1], 6); Object.assign(R, { x, y, anim: 'jump', frame: 1 }); }
-      else Object.assign(R, { x: LAY.read.ricky[0], y: platTop('ricky', u), anim: u >= CATCH && u < FOLD.ricky ? rawOr('ricky_read', 'idle') : 'idle', frame: 0 });
+      // Max (hangs by his strap, playing the updraft)
+      if (u < RDROP) Object.assign(R, has('max_dangle_play') ? { x: cx + GRIP.max[0], y: cy + GRIP.max[1], anim: 'max_dangle_play', frame: Math.floor(T.beatAt(u) * 2) % 2 } : { x: cx + FEET.max[0], y: cy + FEET.max[1], anim: 'sustain', frame: Math.floor(u * 8) % 2, facing: -1 });
+      else if (u < RLAND) { const [x, y] = arc(u, RDROP, RLAND, cx + FEET.max[0], cy + FEET.max[1], LAY.read.max[0], LAY.read.max[1], 6); Object.assign(R, { x, y, anim: 'jump', frame: 1 }); }
+      else Object.assign(R, { x: LAY.read.max[0], y: platTop('max', u), anim: u >= CATCH && u < FOLD.max ? rawOr('max_read', 'idle') : 'idle', frame: 0 });
       if (C.anim === 'idle' && u >= GRAB.charlie && u < FOLD.charlie) C.anim = rawOr('charlie_read', 'idle');
       return { J, C, R };
     }
@@ -358,17 +358,17 @@ export async function setup(ctx) {
       const P0 = LAY.party;
       Object.assign(J, { x: P0.jade, y: FLOOR, anim: 'sing', frame: 0 });
       Object.assign(C, { x: P0.charlie, y: FLOOR, anim: 'idle', frame: 0 });
-      Object.assign(R, { x: P0.ricky, y: FLOOR, anim: 'idle', frame: 0, facing: -1 });
+      Object.assign(R, { x: P0.max, y: FLOOR, anim: 'idle', frame: 0, facing: -1 });
       // v48_chorus huddle: run in round Jade, groove on the beat while she types, burst back out to the posts on "That's it"
       if (HUD48 && u < HOUT[1]) {
         const k = u < HOUT[0] ? E.inOut(T.span(u, HIN[0], HIN[1])) : 1 - E.inOut(T.span(u, HOUT[0], HOUT[1]));
-        C.x = lerp(P0.charlie, HUDDLE.charlie, k); R.x = lerp(P0.ricky, HUDDLE.ricky, k);
+        C.x = lerp(P0.charlie, HUDDLE.charlie, k); R.x = lerp(P0.max, HUDDLE.max, k);
         const inRun = u >= HIN[0] && u < HIN[1], outRun = u >= HOUT[0];
         if (inRun || outRun) { const f = Math.floor(T.beatAt(u) * 4) % 6; Object.assign(C, { anim: 'run', frame: f, facing: inRun ? 1 : -1 }); Object.assign(R, { anim: 'run', frame: (f + 3) % 6, facing: inRun ? -1 : 1 }); }
         else if (u >= HIN[1]) {
           const bt = T.beatAt(u), q = bt - Math.floor(bt);
           Object.assign(C, { anim: 'charlie_jam', frame: q < 0.28 ? 1 : 0, facing: 1 });                       // nods on every beat
-          Object.assign(R, { anim: 'ricky_strum', frame: q > 0.86 ? 0 : q < 0.24 ? 1 : 2, facing: -1 });       // strums on every beat
+          Object.assign(R, { anim: 'max_strum', frame: q > 0.86 ? 0 : q < 0.24 ? 1 : 2, facing: -1 });       // strums on every beat
         }
       }
       // typing: Jade drums the keys with her pencils on the syllables
@@ -399,10 +399,10 @@ export async function setup(ctx) {
         const h = 22 + 10 * Math.min(1, bt);
         Object.assign(J, { x: LAY.spring, y: 84 + Math.round(h * 4 * q * (1 - q)), anim: q > 0.15 && q < 0.85 ? 'drum' : 'sing', frame: q > 0.15 && q < 0.85 ? 1 : 0 });
       }
-      // Ricky clicks the switches (power chord facing left)
+      // Max clicks the switches (power chord facing left)
       OHS.forEach((e) => { if (u >= e - 0.03 && u < e + 0.22) Object.assign(R, { anim: 'chord', frame: u >= e ? 1 : 0, facing: -1 }); });
-      // oh 3: the door opens -> Ricky walks through to his post
-      if (u >= RWALK[0]) { const k = T.span(u, RWALK[0], RWALK[1]); Object.assign(R, { x: lerp(P0.ricky, LAY.rickyPlay, k), y: FLOOR, anim: k < 1 ? 'run' : 'sustain', frame: k < 1 ? Math.floor(T.beatAt(u) * 4) % 4 : 0, facing: 1 }); }
+      // oh 3: the door opens -> Max walks through to his post
+      if (u >= RWALK[0]) { const k = T.span(u, RWALK[0], RWALK[1]); Object.assign(R, { x: lerp(P0.max, LAY.maxPlay, k), y: FLOOR, anim: k < 1 ? 'run' : 'sustain', frame: k < 1 ? Math.floor(T.beatAt(u) * 4) % 4 : 0, facing: 1 }); }
       return { J, C, R };
     }
     // ------------------------------------------------ everything goes from there (61.30-67.78)
@@ -418,31 +418,31 @@ export async function setup(ctx) {
       else if (I > 0.28) Object.assign(C, { anim: 'pull', frame: Math.min(2, Math.floor(T.clamp01((a - 0.08) / (I - 0.16)) * 3)) });
       else Object.assign(C, { anim: 'throw', frame: 0 });
       Object.assign(C, { x: LAY.charliePerch[0], y: LAY.charliePerch[1], facing: face });
-      // Ricky plays the runtime
-      Object.assign(R, { x: LAY.rickyPlay, y: FLOOR, anim: 'sustain', frame: Math.floor(u * 8) % 2, facing: 1 });
+      // Max plays the runtime
+      Object.assign(R, { x: LAY.maxPlay, y: FLOOR, anim: 'sustain', frame: Math.floor(u * 8) % 2, facing: 1 });
       // the last bar: the others leave their posts and sprint after Jade (seen leaving in the pull-back)
       const LEAVE = S(67.36);
       if (u >= LEAVE) { const [x, y, q] = arc(u, LEAVE, LEAVE + 0.3, LAY.charliePerch[0], LAY.charliePerch[1], LAY.charliePerch[0] + 40, FLOOR, 10); Object.assign(C, u < LEAVE + 0.3 ? { x, y, anim: 'jump', frame: q < 0.5 ? 0 : 1, facing: 1 } : { x: LAY.charliePerch[0] + 40 + 240 * (u - LEAVE - 0.3), y: FLOOR, anim: 'run', frame: Math.floor(T.beatAt(u) * 4) % 4, facing: 1 }); }
-      if (u >= LEAVE + 0.1) Object.assign(R, { x: LAY.rickyPlay + 220 * (u - LEAVE - 0.1), anim: 'run', frame: Math.floor(T.beatAt(u) * 4) % 4 });
+      if (u >= LEAVE + 0.1) Object.assign(R, { x: LAY.maxPlay + 220 * (u - LEAVE - 0.1), anim: 'run', frame: Math.floor(T.beatAt(u) * 4) % 4 });
       // Jade: spring launch, then runs right painting the chunks as they land
       if (u < JLAUNCH[1]) { const [x, y, q] = arc(u, JLAUNCH[0], JLAUNCH[1], LAY.spring, 84, LAY.jadeLand[0], FLOOR, 90); Object.assign(J, { x, y, anim: 'run_pencil', frame: q < 0.5 ? 1 : 0 }); }
       else Object.assign(J, { x: P.jadeX(u), y: FLOOR, anim: 'run_pencil', frame: Math.floor(T.beatAt(u) * 4) % 2 ? 1 : 0 });
       return { J, C, R };
     }
     // ------------------------------------------------ the build run + the 出发 plates (67.78-77.76)
-    const leg = (h) => { const c = h === 'ricky' ? course(u - DELAY[h], LAY.tower.x0 + 3, 38) : course(u - DELAY[h]);   /* Ricky (shortest jump) lands on the very edge */ return !c.air && c.x >= STOPS[h] ? { ...c, x: STOPS[h], anim: 'idle', frame: 0 } : c; };
+    const leg = (h) => { const c = h === 'max' ? course(u - DELAY[h], LAY.tower.x0 + 3, 38) : course(u - DELAY[h]);   /* Max (shortest jump) lands on the very edge */ return !c.air && c.x >= STOPS[h] ? { ...c, x: STOPS[h], anim: 'idle', frame: 0 } : c; };
     const cj = leg('jade'); Object.assign(J, { ...cj, anim: cj.anim === 'run' || cj.anim === 'jump' ? 'run_pencil' : 'sing', frame: cj.anim === 'idle' ? 0 : cj.anim === 'jump' ? 1 : cj.frame % 2 });
-    Object.assign(C, leg('charlie')); Object.assign(R, leg('ricky'));
-    // staggered formation on the last stretch: never closer than 38 px (Ricky trails)
+    Object.assign(C, leg('charlie')); Object.assign(R, leg('max'));
+    // staggered formation on the last stretch: never closer than 38 px (Max trails)
     if (u >= CRS.down) { if (!C.air && C.x > J.x - 38 && J.x - 38 > 4) C.x = J.x - 38; if (!R.air && R.x > C.x - 38 && C.x - 38 > 4) R.x = C.x - 38; }
-    // plates, front to back, one per chant syllable (hops of 0.3 s): Jade 从, Charlie 这里, Ricky 出 (completes the exit)
+    // plates, front to back, one per chant syllable (hops of 0.3 s): Jade 从, Charlie 这里, Max 出 (completes the exit)
     const hop = (x0, x1, tl, h) => { const t0 = tl - 0.3; if (u < t0) return null; if (u >= tl) return { x: x1, y: FLOOR, anim: 'idle', frame: 0 }; const [x, y, q] = arc(u, t0, tl, x0, FLOOR, x1, FLOOR, h); return { x, y, anim: 'jump', frame: q < 0.5 ? 0 : 1 }; };
-    const rP = hop(STOPS.ricky, LAUNCH.party.ricky, S(PL.ricky), 12); if (rP) Object.assign(R, rP);
+    const rP = hop(STOPS.max, LAUNCH.party.max, S(PL.max), 12); if (rP) Object.assign(R, rP);
     const cP = hop(STOPS.charlie, LAUNCH.party.charlie, S(PL.charlie), 14); if (cP) Object.assign(C, cP);
     const jP = hop(STOPS.jade, LAUNCH.party.jade, S(PL.jade), 18); if (jP) Object.assign(J, { ...jP, anim: jP.anim === 'idle' ? 'sing' : 'run_pencil', frame: jP.anim === 'idle' ? 0 : 1 });
     if (t >= LAUNCH.lights.reds[0] && J.anim === 'sing') { J.anim = 'drum'; J.frame = 0; }
     if (u >= SHOUT) { R.facing = C.facing = J.facing = 1; }
-    if (LVL_V45 && u >= SHOUT) { const r = LVL.ricky(u); if (r) Object.assign(R, r); const c = LVL.charlie(u); if (c && C.anim === 'idle') Object.assign(C, c); }
+    if (LVL_V45 && u >= SHOUT) { const r = LVL.max(u); if (r) Object.assign(R, r); const c = LVL.charlie(u); if (c && C.anim === 'idle') Object.assign(C, c); }
     return { J, C, R };
   }
 
@@ -470,7 +470,7 @@ export async function setup(ctx) {
       zoom = lerp(HUD48 ? HCAM.zoom : 1.1, 1, k); cx = lerp(-700, -690, k); cy = lerp(HUD48 ? HCAM.cy : 108.2, 64, k) + 20 * k2;
       if (HUD48) zoom += 0.03 * T.span(u, P.FIX[0], P.FIX[1], E.out) * (1 - T.span(u, P.FIX[1], FUN)) + 0.06 * (u >= FUN ? Math.exp(-(u - FUN) / 0.15) : 0);   // lean into the sweep, punch on the touch
     } else if (u < SHOTS[1]) { zoom = 1.5; cx = -770; cy = 130; }                         // S1 Charlie
-    else if (u < SHOTS[2]) { zoom = 1.5; cx = LAY.rickyPlay - 6; cy = 73; }               // S2 Ricky
+    else if (u < SHOTS[2]) { zoom = 1.5; cx = LAY.maxPlay - 6; cy = 73; }               // S2 Max
     else if (u < SHOTS[3]) { zoom = 1.5; cx = H.J.x + 34; cy = 73; }                      // S3 Jade (tracking)
     else if (u < BUILD) {                                                                  // S4 pull back
       // ride Jade's rainbow flood back across everything they built (hats raining in, rings, chunks executing)
@@ -484,7 +484,7 @@ export async function setup(ctx) {
     return { cx, cy, zoom };
   }
 
-  // ---------------------------------------------------------------- rings: Ricky's runtime
+  // ---------------------------------------------------------------- rings: Max's runtime
   const RING_V = 230, RING_MAX = 700;
   const ringHit = (u, x, y) => {      // seconds since the latest ring reached (x, y), or Infinity
     const d = Math.hypot(x - LAY.ringC[0], y - LAY.ringC[1]);
@@ -494,12 +494,12 @@ export async function setup(ctx) {
   const execBob = (u, x, y) => { const a = ringHit(u, x, y); return a < 0.28 ? Math.round(3 * (1 - a / 0.28)) : 0; };
 
   // ---------------------------------------------------------------- active hero (HUD highlight) timeline
-  const ACT = [[T0, 'ricky', 0], [JDROP, 'charlie', 0], [GUST, 'ricky', null], [THROW, 'charlie', 0], [CATCH, 'ricky', null], [READ, null, null],
+  const ACT = [[T0, 'max', 0], [JDROP, 'charlie', 0], [GUST, 'max', null], [THROW, 'charlie', 0], [CATCH, 'max', null], [READ, null, null],
     [S(CUE.comment[0]), 'jade', null], [ENTER + 0.4, null, null], [P.FIX[0], 'jade', 0], [FUN - 0.2, 'jade', 1], [FUN + 0.8, null, null],
-    [OHS[0] - 0.05, 'ricky', 0], [RWALK[1], null, null], [GOES, 'charlie', 0], [SHOTS[1], 'ricky', 0], [SHOTS[2], 'jade', 1], [SHOTS[3], 'all', null],
-    [BUILD, null, null], [S(PL.ricky), 'ricky', null], [S(PL.charlie), 'charlie', null], [S(PL.jade), 'jade', null], [S(CUE.fa) + 0.4, null, null]];
+    [OHS[0] - 0.05, 'max', 0], [RWALK[1], null, null], [GOES, 'charlie', 0], [SHOTS[1], 'max', 0], [SHOTS[2], 'jade', 1], [SHOTS[3], 'all', null],
+    [BUILD, null, null], [S(PL.max), 'max', null], [S(PL.charlie), 'charlie', null], [S(PL.jade), 'jade', null], [S(CUE.fa) + 0.4, null, null]];
   ACT.sort((a, b) => a[0] - b[0]);
-  const FLASHES = { charlie: [THROW, ...P.chunks.map((c) => c.throw)], jade: [P.FIX[0], FUN], ricky: [...OHS] };
+  const FLASHES = { charlie: [THROW, ...P.chunks.map((c) => c.throw)], jade: [P.FIX[0], FUN], max: [...OHS] };
 
   return {
     stage: st,
@@ -527,7 +527,7 @@ export async function setup(ctx) {
           const x = -1000 + rr() * 560 - (u - T0) * (6 + rr() * 10), y = 150 + rr() * 260 - Math.max(0, 41.6 - u) * 60;
           clouds.draw('pg' + (i % 12), x, y + Math.round(2 * Math.sin(u * 1.5 + i)), { color: i % 2 ? '#5a6080' : '#8a90b0' });
         }
-        // the updraft (Ricky's held note) while they ride the chute
+        // the updraft (Max's held note) while they ride the chute
         if (u < RDROP) { const [cx, cy] = chuteAt(u); [6, 10, 14, 18, 22].forEach((r, i) => back.draw('wup' + r, cx + 24, cy - 8 + i * 8 + Math.floor(((u - T0) * 40) % 8))); }
         // parachute canopy + ropes
         canopy.visible = !CARRY && u < CLAND + 0.12;
@@ -536,23 +536,23 @@ export async function setup(ctx) {
           const fold = T.span(u, CLAND, CLAND + 0.12);
           canopy.setRect((Math.floor(u * 4) % 2) / chute.n, 0, 1 / chute.n, 1); canopy.setScale(1 - 0.7 * fold, 1 - 0.5 * fold); canopy.place(cx, cy + 46 - 10 * fold);
           if (fold === 0) { rope(fx, cx - 26, cy + 47, cx - 9, cy + 41, '#5a3a18'); rope(fx, cx + 26, cy + 47, cx + 9, cy + 41, '#5a3a18'); }
-          if (u < RDROP) rope(fx, cx + 4, cy + 1, cx + 12, cy - 12, '#3a2a10');   // Ricky's strap on Charlie's boot
+          if (u < RDROP) rope(fx, cx + 4, cy + 1, cx + 12, cy - 12, '#3a2a10');   // Max's strap on Charlie's boot
         }
         // page platforms
         for (const [h, p] of Object.entries(pagePlat)) { const y = platTop(h, u); p.q.visible = u < DESC[1] + 0.1; p.q.place(p.x - 24, y - 10); }
-        if (T.on(u, DESC[1])) ['jade', 'charlie', 'ricky'].forEach((h, i) => sparkle(fx, u, DESC[1], LAY.party[h], FLOOR + 2, { n: 8, r: 16, seed: i + 2, color: '#ffffff' }));
+        if (T.on(u, DESC[1])) ['jade', 'charlie', 'max'].forEach((h, i) => sparkle(fx, u, DESC[1], LAY.party[h], FLOOR + 2, { n: 8, r: 16, seed: i + 2, color: '#ffffff' }));
       } else { canopy.visible = false; Object.values(pagePlat).forEach((p) => (p.q.visible = false)); }
-      // reading pages: a small page drifts in and is grabbed (the hero switches to the *_read pose, page in hand); Ricky's
+      // reading pages: a small page drifts in and is grabbed (the hero switches to the *_read pose, page in hand); Max's
       // TAB blows away and the boomerang fetches it; on "read" each page opens as a big readable panel beside its reader
       // (the mocks' B4 pages); the panels fold into the HUD chips one per beat.
       const sOf = (h) => (h === 'jade' ? H.J : h === 'charlie' ? H.C : H.R);
-      for (const h of ['jade', 'charlie', 'ricky']) {
+      for (const h of ['jade', 'charlie', 'max']) {
         const sq = smallQ[h], q = readQ[h], s = sOf(h);
         let sx = null, sy = 0;
         if (h === 'jade' && u < GRAB.jade) { const k = E.out(T.span(u, T0, GRAB.jade)); sx = lerp(-880, s.x + 10, k); sy = lerp(300, s.y + 20, k) + Math.round(3 * Math.sin(u * 4)); }
         if (h === 'charlie' && u >= S(41.5) && u < GRAB.charlie) { const k = E.out(T.span(u, S(41.5), GRAB.charlie)); sx = lerp(-660, s.x + 10, k); sy = lerp(350, s.y + 20, k) + Math.round(3 * Math.sin(u * 4 + 1)); }
-        if (h === 'ricky' && u >= S(41.6) && u < CATCH) {
-          const hx = LAY.read.ricky[0] + 10, hy = LAY.read.ricky[1] + 20;
+        if (h === 'max' && u >= S(41.6) && u < CATCH) {
+          const hx = LAY.read.max[0] + 10, hy = LAY.read.max[1] + 20;
           if (u < GUST) { const k = E.out(T.span(u, S(41.6), GUST)); sx = lerp(-470, hx, k); sy = lerp(310, hy, k) + Math.round(2 * Math.sin(u * 5)); }
           else if (u < HOOK) { const k = E.out(T.span(u, GUST, GUST + 0.45)); sx = lerp(hx, TAB_FAR[0], k) + Math.round(3 * Math.sin(u * 13)); sy = lerp(hy, TAB_FAR[1] - 22, k) + Math.round(2 * Math.cos(u * 11)); }
           else { const b = boomPath(u, H.R.x, H.R.y, H.C.x, H.C.y); sx = b[0]; sy = b[1] - 24; }
@@ -576,7 +576,7 @@ export async function setup(ctx) {
       if (u >= GUST && u < GUST + 0.6) { fx.draw('bang', H.R.x, H.R.y + 48 + (u - GUST < 0.067 ? 3 : 0)); for (let k = 0; k < 4; k++) fx.draw('speed' + [14, 10, 6][k % 3], H.R.x - 10 + k * 9, H.R.y + 26 + k * 5); }
       if (u >= READ && u < S(STOP[1])) for (const s of [H.J, H.C, H.R]) for (let k = 0; k < 3; k++) fx.draw('px1', s.x + 8 + k * 2, s.y + 34 - k, { solid: '#ffffff' });
       STONE_DUST(fx, u);
-      { const e = CRS.tower + DELAY.ricky; if (u >= e && u < e + 0.45) { fx.draw('bang', H.R.x + 4, H.R.y + 48 + (u - e < 0.07 ? 3 : 0)); dust(fx, u, e, LAY.tower.x0 + 2, TOWER_TOP, { n: 5, seed: 31 }); debris(fx, u, e, LAY.tower.x0 + 1, TOWER_TOP - 2, { n: 4, seed: 32, names: ['crumb0', 'crumb1'], vx: [-40, -10], vy: [10, 60] }); } }
+      { const e = CRS.tower + DELAY.max; if (u >= e && u < e + 0.45) { fx.draw('bang', H.R.x + 4, H.R.y + 48 + (u - e < 0.07 ? 3 : 0)); dust(fx, u, e, LAY.tower.x0 + 2, TOWER_TOP, { n: 5, seed: 31 }); debris(fx, u, e, LAY.tower.x0 + 1, TOWER_TOP - 2, { n: 4, seed: 32, names: ['crumb0', 'crumb1'], vx: [-40, -10], vy: [10, 60] }); } }
 
       // ================================================================ the editor level (core)
       const showCore = u >= DESC[1] - 0.2;
@@ -624,7 +624,7 @@ export async function setup(ctx) {
           });
           ['1 SPRING', '2 LIFT', '3 DOOR'].forEach(() => {});
         }
-        // the clicks: chord shot from Ricky's guitar to the switch
+        // the clicks: chord shot from Max's guitar to the switch
         OHS.forEach((e, i) => {
           const ag = t - e; if (ag < 0 || ag > 0.16) return;
           const [x0, y0] = LAY.muzzle, [x1, y1] = LAY.switches[i]; const k = Math.min(1, ag / 0.1);
@@ -730,7 +730,7 @@ export async function setup(ctx) {
       debris(fx, t, LAUNCH.fa.erupt, LAUNCH.fa.x + 48, 62, { n: 12, seed: 6, names: ['crumb0', 'crumb2'], vx: [-90, 90], vy: [60, 180], floor: 60 });
       Object.entries(PL).forEach(([h, e], i) => sparkle(fx, t, S(e), LAUNCH.party[h], FLOOR + 3, { n: 6, r: 10, seed: 20 + i, color: PAL.yellow }));
       if (launchShot) [[60, 140, 'cube18'], [-8, 74, 'cubeD14']].forEach(([x, y, n], i) => clouds.draw(n, x, y + Math.round(3 * Math.sin(t + i))));
-      // v45_lvl: Ricky's strums -> sound rings + notes / bolt into the REALITY bar; Charlie's stomp dust on the reds
+      // v45_lvl: Max's strums -> sound rings + notes / bolt into the REALITY bar; Charlie's stomp dust on the reds
       if (LVL_V45 && launchShot) {
         const GX = LVL.X - 4, GY = FLOOR + 16;                        // guitar body (world px, launch camera = screen + 32)
         LVL.reds.forEach((r, i) => dust(fx, t, r, LAUNCH.party.charlie + 6, FLOOR, { n: 4, seed: 40 + i }));
@@ -762,18 +762,18 @@ export async function setup(ctx) {
       // ================================================================ heroes
       setJade(H.J);
       charlie.set({ facing: 1, ...H.C });
-      ricky.set({ facing: 1, ...H.R });
+      max.set({ facing: 1, ...H.R });
       clouds.end(); back.end(); tiles.end(); props.end(); fx.end(); cTiles.end(); cFx.end(); cHats.end(); cBack.end();
 
       // ================================================================ UI
       const singing = words.some((w) => t >= w.start && t < w.end) && Math.floor(t * 8) % 2 === 0;
       let act = null, slot = null, at = -1; for (const [e, h, s] of ACT) if (u >= e) { act = h; slot = s; at = e; }
-      if (act === 'all') { act = ['charlie', 'jade', 'ricky'][Math.floor(T.beatAt(u) * 2) % 3]; slot = 0; }
+      if (act === 'all') { act = ['charlie', 'jade', 'max'][Math.floor(T.beatAt(u) * 2) % 3]; slot = 0; }
       const fl = act && FLASHES[act] ? Math.max(0, ...FLASHES[act].filter((e) => e <= u).slice(-1).map((e) => 1 - (u - e) / 0.2)) : 0;
       void at; void fl; void singing;
       // build bar
       lvlUi.begin();
-      if (LVL_V45 && t >= SHOUT) {                                    // v45_lvl: the bar only moves on Ricky's strums
+      if (LVL_V45 && t >= SHOUT) {                                    // v45_lvl: the bar only moves on Max's strums
         const b = buildAt(t), pct = LVL.pct(t), fl = LVL.flash(t), wait = t < LVL.steps[0].at;
         bar.set({ ...b, pct, text: pct + '%', stuck: wait, glitch: 0, color: fl ? (fl > 1 ? PAL.goldHi : '#ffffff') : undefined }, t);
         bar.spin.visible = false; if (fl) bar.inner.position.y = fl;
@@ -825,7 +825,7 @@ export async function setup(ctx) {
         if (onL2) { cursor.setSize(9, 20); cursor.place(PB.x + 10 + (cmd ? l2.w * 2 : 0), PB.y + 7 + dy); }
         else { cursor.setSize(5, 10); cursor.place(PB.x + 9 + l1.w, PB.y + 36 + dy); }
         if (t >= S(CUE.cmd[2])) { const pressed = t >= ENTER && t < ENTER + 0.3; const q = entQ[pressed ? 1 : 0]; q.visible = true; q.place(PB.x + 14 + l2.w * 2, PB.y + 6 + dy - (pressed ? 2 : 0)); }
-        // v45_lvl: Ricky's chord shot / Charlie's hat presses ENTER (UI px; world -> UI through the camera)
+        // v45_lvl: Max's chord shot / Charlie's hat presses ENTER (UI px; world -> UI through the camera)
         if (ENTER_V45 && t >= ENTER_UP - 0.2) {
           const toUI = (x, y) => [(x - L) * 320 / st.cam.vw, (y - Bt) * 180 / st.cam.vh];
           const kx = PB.x + 14 + l2.w * 2 + 15, ky = PB.y + 6 + dy + 13, pressed = t >= ENTER && t < ENTER + 0.3 ? 2 : 0;
@@ -863,5 +863,5 @@ export async function setup(ctx) {
   };
   function boxDy(t) { return Math.round(120 * E.in(T.span(t, S(54.84), S(54.84) + 0.15))); }   // flies up into the bar on "That's it"
   function rope(b, x0, y0, x1, y1, c) { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0))); for (let i = 0; i <= n; i++) b.draw('px1', x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, { solid: c }); }
-  function STONE_DUST(b, u) { dust(b, u, JLAND, LAY.read.jade[0], LAY.read.jade[1], { n: 4, seed: 3 }); dust(b, u, RLAND, LAY.read.ricky[0], LAY.read.ricky[1], { n: 4, seed: 4 }); dust(b, u, CLAND, LAY.read.charlie[0], LAY.read.charlie[1], { n: 5, seed: 5 }); dust(b, u, DESC[1], -700, FLOOR, { n: 10, seed: 9, spread: 40 }); }
+  function STONE_DUST(b, u) { dust(b, u, JLAND, LAY.read.jade[0], LAY.read.jade[1], { n: 4, seed: 3 }); dust(b, u, RLAND, LAY.read.max[0], LAY.read.max[1], { n: 4, seed: 4 }); dust(b, u, CLAND, LAY.read.charlie[0], LAY.read.charlie[1], { n: 5, seed: 5 }); dust(b, u, DESC[1], -700, FLOOR, { n: 10, seed: 9, spread: 40 }); }
 }

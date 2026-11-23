@@ -2,11 +2,11 @@
 // Everything here lives in ONE group added to the shared world scene; turn.js shows it per frame and W.reset()
 // hides it again (patched in installReset), so no other scene ever sees these objects.
 //   steps        Jade's drummed graphite blocks (3 pillars pumped up in 3 hits each) + the 一 stroke she taps out
-//                in the last triplet, which Ricky's rising note bends up into the launch ramp
-//   waves        Ricky's rising sound-wave arcs (2D phase)
+//                in the last triplet, which Max's rising note bends up into the launch ramp
+//   waves        Max's rising sound-wave arcs (2D phase)
 //   segments     the causeway as raisable chunks (the old 2D strip + 4 segments sunk in the plaster)
 //   switches     4 far ▶ switches (same face as Act II's "oh oh oh" switches), Charlie's waypoint pings on them
-//   chute        Charlie's hat parachute carrying Jade and Ricky (art-dept strips when present, else cropped _hang)
+//   chute        Charlie's hat parachute carrying Jade and Max (art-dept strips when present, else cropped _hang)
 import * as THREE from 'three';
 import { makeDrawnStrip } from './world/props.js';
 import { patchPaint } from './world/paint.js';
@@ -42,7 +42,7 @@ function graphiteBrick(w, h, seed = 1) {
   });
 }
 
-/** sound-wave arc "(((" opening to the right (Ricky's held note) */
+/** sound-wave arc "(((" opening to the right (Max's held note) */
 function waveCanvas(r) {
   const W = r + 3, H = 2 * r + 3;
   return pixelCanvas(W, H, (g, px) => {
@@ -89,12 +89,12 @@ export async function buildTurnProps(W, lib) {
     const m = shadow(new THREE.Mesh(brickGeo, brickMat)); root.add(m);
     bricks.push({ mesh: m, c, k, hit: 3 * c + Math.floor(k / (c + 1)) });
   }
-  // ---- the 一 stroke: n graphite segments along a curve that bends up (Ricky's note)
+  // ---- the 一 stroke: n graphite segments along a curve that bends up (Max's note)
   const segLen = STROKE.len / STROKE.n;
   const strokeMat = std({ map: tex(graphiteBrick(6, STROKE.th, 2)), roughness: 0.5, metalness: 0.15 });
   const strokeGeo = new THREE.BoxGeometry(segLen + 0.8, STROKE.th, STEP.depth);
   const strokeSegs = []; for (let i = 0; i < STROKE.n; i++) { const m = shadow(new THREE.Mesh(strokeGeo, strokeMat)); root.add(m); strokeSegs.push(m); }
-  // ---- Ricky's sound-wave arcs (flat, they read in 2D)
+  // ---- Max's sound-wave arcs (flat, they read in 2D)
   const waveTex = tex(waveCanvas(9));
   const waves = []; for (let i = 0; i < 8; i++) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(12, 21), new THREE.MeshBasicMaterial({ map: waveTex, transparent: true, alphaTest: 0.5, depthWrite: false, toneMapped: false }));
@@ -148,19 +148,19 @@ export async function buildTurnProps(W, lib) {
   const voxActor = (strip, name, scale = 1) => { const a = new Actor(lib, { pose: strip }, { name }); const g = a.voxel({ scale, material: heroMat(), depth: DEPTH, figure: false }); root.add(g); return g; };
   const hasCarry = lib.has('charlie_parachute_carry');
   const jStrip = lib.has('jade_dangle') ? 'jade_dangle' : cropStrip(lib, 'jade_hang', 'turn_jade_hang', { top: 3, anchor: [18, 0] });
-  const rStrip = lib.has('ricky_dangle') ? 'ricky_dangle' : cropStrip(lib, 'ricky_hang', 'turn_ricky_hang', { top: 3, anchor: [18, 0] });
+  const rStrip = lib.has('max_dangle') ? 'max_dangle' : cropStrip(lib, 'max_hang', 'turn_max_hang', { top: 3, anchor: [18, 0] });
   const cStrip = hasCarry ? 'charlie_parachute_carry' : cropStrip(lib, 'charlie_hang', 'turn_charlie_hang', { top: 3, anchor: [18, 0] });
   const chute = {
     hasCarry,
     canopy: hasCarry ? null : voxActor('charlie_prop_parachute', 'canopy', 1.25),
     charlie: voxActor(cStrip, 'turn_charlie'),
     jade: voxActor(jStrip, 'turn_jade'),
-    ricky: voxActor(rStrip, 'turn_ricky'),
-    // Charlie's anchor height above his boots (stand-in hangs from its hands) and where Jade (front) / Ricky (back) grab
+    max: voxActor(rStrip, 'turn_max'),
+    // Charlie's anchor height above his boots (stand-in hangs from its hands) and where Jade (front) / Max (back) grab
     cH: hasCarry ? 0 : 41,
-    boot: (() => { if (!hasCarry) return { jade: [9, 0], ricky: [-10, 0] };
+    boot: (() => { if (!hasCarry) return { jade: [9, 0], max: [-10, 0] };
       const m = lib.meta.charlie_parachute_carry; const [ax, ay] = m.anchor; const [[lx, ly], [rx, ry]] = (m.boots && m.boots[0]) || [[ax - 17, ay - 3], [ax + 14, ay - 3]];
-      return { jade: [rx - ax, ay - ry], ricky: [lx - ax, ay - ly] }; })(),
+      return { jade: [rx - ax, ay - ry], max: [lx - ax, ay - ly] }; })(),
     pop: (t) => 1,
     strings: [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 1, 4).translate(0, 0.5, 0), std({ color: C('#5a3a18') })); root.add(m); return m; }),
   };
@@ -181,7 +181,7 @@ export async function buildTurnProps(W, lib) {
   // ---- front-only heroes for the side-on 2D phase: the shared world heroes carry a back-view half (voxel back:true)
   //      whose standing silhouette pokes out around crouched / action poses when seen exactly side-on
   const heroes2D = {};
-  for (const n of ['jade', 'charlie', 'ricky']) { const a = new Actor(lib, n, { name: n }); const g = a.voxel({ scale: 1, material: heroMat(), back: false, depth: DEPTH, figure: false }); g.visible = false; root.add(g); heroes2D[n] = g; }   // extruded sprite = pixel-matches Act II's 2D frame
+  for (const n of ['jade', 'charlie', 'max']) { const a = new Actor(lib, n, { name: n }); const g = a.voxel({ scale: 1, material: heroMat(), back: false, depth: DEPTH, figure: false }); g.visible = false; root.add(g); heroes2D[n] = g; }   // extruded sprite = pixel-matches Act II's 2D frame
 
   return { root, bricks, strokeSegs, segLen, waves, segments, lips, switches, pings, chute, heroes2D, launchSet, cubes2D };
 }

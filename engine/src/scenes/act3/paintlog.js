@@ -4,7 +4,7 @@
 // edge (the flood's shader, scoped to one object) from its beat / interaction hit.
 //   Jade      pencil flicks colour the cypress avenue (from the tip down) + her footsteps colour the flowers
 //   Charlie   whatever his hat touches (the pressure plate; in act3.turn his hat tags the far switches)
-//   Ricky     whatever his beam / chord hits (the two far switches, the tripod, the receiver, the stage arch)
+//   Max     whatever his beam / chord hits (the two far switches, the tripod, the receiver, the stage arch)
 //   stage     the coloured spotlights colour the steps under each band member
 // Large areas (hills, far ruins, the meadow, the cliffs) stay plaster until 119.02.
 import * as THREE from 'three';
@@ -12,7 +12,7 @@ import * as T from '../../show/timing.js';
 import { CUE, V, clamp01 } from './common.js';
 import { MESA_A, MESA_B, CHASM } from './world/build.js';
 
-// Jade's cypress flicks land on the five whistle-hook notes (CUE.whistle); the accent pairs belong to Ricky's chords (act3.turn)
+// Jade's cypress flicks land on the five whistle-hook notes (CUE.whistle); the accent pairs belong to Max's chords (act3.turn)
 export const TREE_HITS = [[81.87, 0], [82.93, 1], [84.15, 2], [85.19, 3], [85.63, 4]];
 // (game-design pass) Charlie's boomerang now tags act3.turn's far switches as waypoints; it no longer colours a temple column
 export const BOOMERANG = { throw: 84.55, hit: 1e9, back: 85.4, col: new THREE.Vector3(522, 0, -78) };
@@ -44,7 +44,7 @@ export function makeLedger(W) {
   const topA = lpOf(W.mesaA.userData.tops.material), topB = lpOf(W.mesaB.userData.tops.material);
   const S = P.stageC;
   // band positions on the stage (shared with stage.js)
-  const BAND = { jade: V(S.x, MESA_B.top + 6, S.z), charlie: V(S.x - 6, MESA_B.top + 6, S.z - 30), ricky: V(S.x - 6, MESA_B.top + 6, S.z + 30) };
+  const BAND = { jade: V(S.x, MESA_B.top + 6, S.z), charlie: V(S.x - 6, MESA_B.top + 6, S.z - 30), max: V(S.x - 6, MESA_B.top + 6, S.z + 30) };
   P.BAND = BAND;
 
   return function apply(t) {
@@ -57,14 +57,14 @@ export function makeLedger(W) {
     // Charlie's boomerang hat -> one temple column, bottom to top
     { const s = t - BOOMERANG.hit; if (s >= 0) { const u = ease(s / 0.5); const c = BOOMERANG.col;
       for (const m of ruinMats) for (let k = 0; k < 4; k++) { const r = 34 * clamp01(u * 4 - k); if (r > 1) lpOf(m).addSphere(c.x, W.groundY(c.x, c.z) + 25 + k * 50, c.z, r); } } }
-    // Ricky's far switches (accent pair 88.86 / 89.68)
+    // Max's far switches (accent pair 88.86 / 89.68)
     [CUE.pairs[4], CUE.pairs[5]].forEach((te, k) => { const s = t - te - 0.08; if (s >= 0) for (const m of switchMats[k]) lpOf(m).all(ease(s / 0.4)); });
     // Jade's path of colour through the flowers (and footstep trail on mesa A)
     if (t >= PATH_V2.t0) {
       const x = Math.min(PATH_V2.x1, jadeV2X(t));
       for (const lp of flowerLP) lp.capsule(V(PATH_V2.x0 - 10, MESA_A.top, PATH_V2.z), V(x + 10, MESA_A.top, PATH_V2.z), 24).edge(18);
     }
-    // co-op: plate (Charlie), tripod + receiver (Ricky's beam), the beam's pools on the mesa tops
+    // co-op: plate (Charlie), tripod + receiver (Max's beam), the beam's pools on the mesa tops
     if (t >= COOP.plate) plateMat.userData.lp.all(ease((t - COOP.plate) / 0.35));
     if (t >= COOP.tripod) for (const m of tripodMats) lpOf(m).all(ease((t - COOP.tripod) / 0.4));
     if (t >= COOP.receiver) for (const m of recvMats) lpOf(m).all(ease((t - COOP.receiver) / 0.4));
@@ -72,8 +72,8 @@ export function makeLedger(W) {
     if (t >= COOP.receiver) topB.addSphere(1125, MESA_B.top, 455, 28 * ease((t - COOP.receiver) / 0.6));
     // footsteps across the bridge onto mesa B
     if (t >= 106.2) topB.addSphere(CHASM.x1 + 30, MESA_B.top, 412, 34 * ease((t - 106.2) / 0.6));
-    // the stage: each spotlight slams colour onto the steps under its band member; the arch takes Ricky's chord
-    const order = ['jade', 'charlie', 'ricky'];
+    // the stage: each spotlight slams colour onto the steps under its band member; the arch takes Max's chord
+    const order = ['jade', 'charlie', 'max'];
     STAGE_HITS.forEach((te, i) => { const s = t - te; if (s < 0) return; const b = BAND[order[i]]; const u = ease(s / 0.3);
       lpOf(P.stageMat).addSphere(b.x, b.y, b.z, 22 * u); lpOf(P.seatMat).addSphere(b.x - 85, b.y, b.z, 46 * u); });
     if (t >= STAGE_HITS[2]) { const u = ease((t - STAGE_HITS[2]) / 0.5); const a = P.arch.position;

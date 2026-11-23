@@ -3,7 +3,7 @@
   python tools/cutscenes/compose.py lagopts TAKE.mp4 S0 LAG1,LAG2,LAG3 OUT.mp4   # 3 timing offsets side by side + song audio
   python tools/cutscenes/compose.py slot TAKE.mp4 S0 LAG IN OUT OUT.mp4           # exact slot clip, 30 fps, no audio
   python tools/cutscenes/compose.py veo CLIP.mp4 SKIP DUR OUT.mp4                 # trim Veo ease-in, conform to 30 fps
-  python tools/cutscenes/compose.py review JADE.mp4 CHARLIE.mp4 RICKY.mp4 OUT.mp4 # whole bridge slot run, song audio, + sheet
+  python tools/cutscenes/compose.py review JADE.mp4 CHARLIE.mp4 MAX.mp4 OUT.mp4 # whole bridge slot run, song audio, + sheet
 clip time = song time - S0 + LAG (S0 = audio-reference start in song time).
 """
 import sys, subprocess, os

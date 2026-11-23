@@ -47,9 +47,9 @@ cfg["sheets"].append(dict(name="charlie", src=src, target_h=40, ref_box=b[0], fr
     "hat_boomerang": dict(frames=F(b, [23], [24], [25]), frame=[16, 16], fps=12, align="center", note="projectile only"),
     "hat_pull": dict(frames=F(b, [26], [27], [28]), frame=[40, 44], fps=4, loop=False, note="pulls another cap out of the cap"),
 }))
-rs = R + "/assets/sheets/raw/ricky_run_t1.png"; rb = comps(rs)
-src = R + "/assets/sheets/raw/ricky_pixel_t2.png"; b = comps(src)
-cfg["sheets"].append(dict(name="ricky", src=src, target_h=40, ref_box=b[0], frame=FR, fit_phase=True, inner=0.6, dark_boost=1.3, min_blob=2, palette_n=24,
+rs = R + "/assets/sheets/raw/max_run_t1.png"; rb = comps(rs)
+src = R + "/assets/sheets/raw/max_pixel_t2.png"; b = comps(src)
+cfg["sheets"].append(dict(name="max", src=src, target_h=40, ref_box=b[0], frame=FR, fit_phase=True, inner=0.6, dark_boost=1.3, min_blob=2, palette_n=24,
     force=[[128, 160, 222], [246, 246, 246], [236, 236, 236]], protect=[[128, 160, 222]], boost=1.6,
     remap=[[[246, 166, 84], [238, 184, 140]], [[200, 116, 50], [200, 136, 100]]], anims={
     "idle": dict(frames=F(b, [0], [1]), fps=3),

@@ -7,7 +7,7 @@ SP = R + "/assets/sprites/"
 cfg = {"root": R, "out_dir": SP, "review_dir": R + "/assets/sheets/review", "meta": SP + "sprites.json", "sheets": []}
 H = R + "/assets/sheets/raw/hang_t1.png"; hb = B.components(H)[1]
 def pal(who): return [f for f in glob.glob(SP + who + "_*.png") if "_x2" not in f and "prop" not in f]
-for k, who in enumerate(["jade", "charlie", "ricky"]):
+for k, who in enumerate(["jade", "charlie", "max"]):
     cfg["sheets"].append(dict(name=who + "_hangsheet", src=H, target_h=43, ref_box=hb[2 * k], frame=[36, 44], palette_from=pal(who),
         fit_phase=True, inner=0.6, dark_boost=1.3, min_blob=2, align="center", review_bg=[104, 122, 140],
         anims={"hang": dict(name=who + "_hang", frames=[[hb[2 * k]], [hb[2 * k + 1]]], fps=4, align="center",

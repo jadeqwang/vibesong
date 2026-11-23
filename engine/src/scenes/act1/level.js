@@ -73,7 +73,7 @@ export function L() {
   X.wall = [X.XF + 300, 22, 52];                                 // [x, w, h] on the last platform's end, stands on the ledge
   X.ledge2 = [X.XF + 300, X.XF + 420, 90];                       // the last ledge (graphite), then the edge of the page
   X.edge = X.ledge2[1];
-  X.spring = [X.XF + 157, 60];                                   // the 丶 spring in Ricky's gap (bottom-centre)
+  X.spring = [X.XF + 157, 60];                                   // the 丶 spring in Max's gap (bottom-centre)
   const landK = [UB(74), UB(75), UB(76), UB(77)];
   const lead = [
     [13.0, J1(13.0)], [F1a + 1e-4, J1(F1a + 1e-4)], [uRe, X.freezeJ],
@@ -100,15 +100,15 @@ export function rubX(t) {
   const g = L(), X = g.X;
   if (t < g.F1a + 0.02) return -1e9;
   return T.keys(t, [
-    [g.F1a + 0.02, X.freezeJ - 260], [g.F1a + 0.17, X.freezeJ - 72], [g.F1b, X.freezeJ - 69],       // slides in, rubs to just behind Ricky
+    [g.F1a + 0.02, X.freezeJ - 260], [g.F1a + 0.17, X.freezeJ - 72], [g.F1b, X.freezeJ - 69],       // slides in, rubs to just behind Max
     [g.S(T.beat(41)), X.freezeJ - 68], [g.S(18.0), 533], [g.S(18.5), 627], [g.S(19.0), 725], [g.S(19.30), 759],   // chews "blossoms" letter by letter
     [19.75, 790], [20.4, 840],
-    // (v4b color M3) the edge now trails Ricky's heels by ~13 px from the stop to 19.0 (it used to run 8-25 px AHEAD of him, so he ran on
+    // (v4b color M3) the edge now trails Max's heels by ~13 px from the stop to 19.0 (it used to run 8-25 px AHEAD of him, so he ran on
     // rubbed-out floor and on letters that had already dropped). The drops run 18.44 (b) ... 19.08 (m), then the last s on 19.30, the
-    // frame Ricky falls short off it ("because" ran 18.29 ... 19.27). Was: F1a+0.17 -64, F1b -56, beat 41 -52, 18.6 690, 19.30 772.
+    // frame Max falls short off it ("because" ran 18.29 ... 19.27). Was: F1a+0.17 -64, F1b -56, beat 41 -52, 18.6 690, 19.30 772.
     [21.45, 980], [22.4, 1012], [23.3, 1060], [g.F2a, 1066], [g.F2b, 1072],                          // creeps up on the chasm edge
     [24.80, 1110], [25.20, 1116], [25.62, 1330], [25.75, 1360],                        // LUNGE: rushes the edge, leaps the chasm, the post is gone
-    [26.29, 1466], [27.13, 1502], [27.80, 1540], [28.32, X.colorL],     // the surge (Ricky half a step from it), then colour stops it
+    [26.29, 1466], [27.13, 1502], [27.80, 1540], [28.32, X.colorL],     // the surge (Max half a step from it), then colour stops it
     [31.0, X.colorL], [31.01, -1e9],
   ]);
 }
@@ -205,7 +205,7 @@ export function flowerTimes() {
 // ---------------------------------------------------------------- HANDOFF (41.028): see engine/HANDOFF_41.md
 export const HANDOFF = {
   t: 41.0,                                                              // the last Act I frame (kaizo ends at 41.028)
-  screen: { charlie: [211, 75], jadeHand: [194, 78], rickyHand: [225, 78] },   // 320x180 screen px, y up
+  screen: { charlie: [211, 75], jadeHand: [194, 78], maxHand: [225, 78] },   // 320x180 screen px, y up
   canopy: true, riseSpeed: 132, driftSpeed: 30,                         // px/s, still accelerating upward
-  jadeHair: 'down', active: 'ricky', poses: { charlie: 'charlie_parachute_carry', jade: 'jade_dangle', ricky: 'ricky_dangle_play' },
+  jadeHair: 'down', active: 'max', poses: { charlie: 'charlie_parachute_carry', jade: 'jade_dangle', max: 'max_dangle_play' },
 };

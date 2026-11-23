@@ -50,10 +50,10 @@ export async function setup(ctx) {
         NEW[h].apply(tracks[h], t, { layers: layersFor(h, tracks[h]) });
         const s = oldState(h, tracks[h], t); OLD[h].set({ x: s.x, y: s.y, anim: s.anim, t: s.t, frame: s.frame, facing: 1 }); OLD[h].position.z = s.z; OLD[h].rotation.y = -s.h;
       }
-      if (mode === 'feet') {   // fixed, low camera on Ricky's feet during his walk-in (the nearest lane); Ricky only
+      if (mode === 'feet') {   // fixed, low camera on Max's feet during his walk-in (the nearest lane); Max only
         cam.position.set(-207, 13, 150); cam.lookAt(-207, 6, 20); cam.fov = 22; cam.updateProjectionMatrix();
-        for (const h of HEROES) NEW[h].group.visible = h === 'ricky';
-        const D = NEW.ricky.debug, f = (sd) => (D[sd].pivot ? 'planted (' + D[sd].mode + ')' : 'swing');
+        for (const h of HEROES) NEW[h].group.visible = h === 'max';
+        const D = NEW.max.debug, f = (sd) => (D[sd].pivot ? 'planted (' + D[sd].mode + ')' : 'swing');
         for (const sd of ['R', 'L']) { marks[sd].visible = !!D[sd].pivot; if (D[sd].pivot) marks[sd].position.copy(D[sd].pivot).setY(D[sd].pivot.y + 0.1); }
         labels.neo.draw(`t ${(t - t0).toFixed(3)}  f${Math.round((t - t0) * 30)}   R: ${f('R')}   L: ${f('L')}`); }
       else { // tracking camera: the heroes' centroid averaged over +-0.5 s (pure in t), from the front-right 3/4
@@ -63,7 +63,7 @@ export async function setup(ctx) {
     },
     render(t, target) {
       const r = ctx.renderer; r.shadowMap.enabled = true; r.setRenderTarget(target); r.autoClear = false; r.setScissorTest(true);
-      const show = (o, n) => { for (const h of HEROES) { OLD[h].visible = o; NEW[h].group.visible = n && (mode !== 'feet' || h === 'ricky'); } };
+      const show = (o, n) => { for (const h of HEROES) { OLD[h].visible = o; NEW[h].group.visible = n && (mode !== 'feet' || h === 'max'); } };
       const pass = (x, w, o, n, lab) => { r.setViewport(x, 0, w, H); r.setScissor(x, 0, w, H); show(o, n); r.clear(); r.render(scene, cam); r.clearDepth(); r.render(lab.scene, lab.cam); };
       if (half) { pass(0, W / 2, true, false, labels.old); pass(W / 2, W / 2, false, true, labels.neo); }
       else if (mode === 'old') pass(0, W, true, false, labels.old); else pass(0, W, false, true, labels.neo);

@@ -58,35 +58,35 @@ the gap on the whistle line, landing on the far **pressure plate** on the 88.86 
 socket** on its post. Now there's a target, and the viewer sees the line: amp → slab crystal → around the wall → receiver.
 
 ### 89.95–91.085 · FUNCTIONS! ★ [staging] [art-dir]
-Ricky's chord fires. The beam relays off the slab crystal, around the wall, into the receiver. The receiver lights and the gate's
+Max's chord fires. The beam relays off the slab crystal, around the wall, into the receiver. The receiver lights and the gate's
 lamps light one by one. **Freeze 90.375–91.085 on the glamour frame**, composed like k08b: one diagonal, heroes from behind, the
 tiny lit receiver far away, two colors, long shadows.
 
 ### 91.11–92.56 · The flicker (firefly) ★ [logic] [staging]
 On the re-hit the receiver **flickers and drops**. Cut to it: a **firefly** is sitting on the lens, blinking off the beat. The
-slab had started to swing into a bridge and jolts to a stop. Ricky's three chords on **hey hey hey (92.56 / 92.9 / 93.2)** are a
+slab had started to swing into a bridge and jolts to a stop. Max's three chords on **hey hey hey (92.56 / 92.9 / 93.2)** are a
 metronome that scares it off; it flies away blinking on the beat now (a preview of ON BEAT, not the fix). The receiver holds.
 
 ### 92.56–94.20 · The bridge ★ [staging]
-The slab swings down into the gap along the beam line. Jade colors it as she runs across (a function now, it stays). Ricky
+The slab swings down into the gap along the beam line. Jade colors it as she runs across (a function now, it stays). Max
 follows. The force field drops as Jade reaches it. Charlie, already on the far side, steps off the plate and tips his hat.
 Combo: PAINT (slab) → SHIP (Charlie crosses, plate) → RUN (beam) → PAINT (color).
 
 ### 94.22–100.10 · The climb, "Everything I love about life just blossoms" (keep, plus one bug) [staging] [logic]
-The room-1 remix in 3D stays: Jade's flip vault, Ricky's heavy hop, Charlie's hat bounce. The lift that carries the terrace
+The room-1 remix in 3D stays: Jade's flip vault, Max's heavy hop, Charlie's hat bounce. The lift that carries the terrace
 **stutters** because the **beetle** is rolling in circles inside its gear housing (glitch rings on the housing, checkerboard
-flicker). Ricky's hop is heavy *because* the lift stalled under him; Charlie's trampoline covers it. Jade pokes the housing with
+flicker). Max's hop is heavy *because* the lift stalled under him; Charlie's trampoline covers it. Jade pokes the housing with
 the graphite pencil and the beetle rolls out and away, still circling. A ladybug rides on Charlie's cap the whole room; nobody
 notices it.
 
 ### 100.12–100.98 · because (keep) [staging]
-The stone-letter gate. Ricky tests the `e` with one foot (it holds). One letter has a fresh eraser bite. **One close-up beat on the
+The stone-letter gate. Max tests the `e` with one foot (it holds). One letter has a fresh eraser bite. **One close-up beat on the
 ladybug on Charlie's cap** as he ducks under the letters: the viewer sees it, the party doesn't.
 
 ### 101.00–107.13 · Room B, the co-op crossing (keep the k08b layout; add the acting) [staging]
 The reveal first: from the party's side, the ruined sea stack blocking the amp's line, the socket on the cliff edge, the field
 curtain, receiver 2 behind it, the plate. Hold a bar. Then: Charlie **points** at the plate and walks to it; Jade **nods**, picks up
-the tripod (the first-person shot, hands in frame, crosshair, plant it); Ricky plugs in and plays; the beam relays through the
+the tripod (the first-person shot, hands in frame, crosshair, plant it); Max plugs in and plays; the beam relays through the
 tripod to receiver 2 and the pencil-stroke bridge draws itself. The **moth** flutters into the beam and bonks off it twice (the
 bridge stutters twice as it draws). Charlie needs to cross but is holding the plate: he pulls a hat out of the hat, leaves it on
 the plate, and tips the one on his head. All three cross on the bridge. Every beat has an eye-line to the thing it's about.
@@ -135,7 +135,7 @@ The command window opens for the last time; `FIGHT` struck through, `not very ef
 The text field floats **in the world** between Jade and the Eraser's face, big. The cursor **blinks empty for the whole line**
 (143.48–147.0): she doesn't know what to type, and the viewer expects a weapon. On **"need?" (147.36)** she types three letters,
 one per frame-beat, and ENTER: **`> you`**. Camera on the Eraser: its eyes widen.
-- Then the finisher triple tech as designed: the glider flies Jade up (PAINT: she colors it pink), Ricky's chord runs the color
+- Then the finisher triple tech as designed: the glider flies Jade up (PAINT: she colors it pink), Max's chord runs the color
   (it smiles), Charlie pulls one more hat out of the hat and puts it on its head (SHIP: a role).
 - 149.22: `THE ERASER joined the party! Class: UNDO`. Party 8 → 9.
 - Why `> you` and not `> an eraser`: a prompt is addressed to something, and the answer to "what do I need" that the whole half has
@@ -148,7 +148,7 @@ Jade redraws the fixtures under the floating color, the shards snap back, the pi
 power helping for the first time). `REALITY LV2 → LV3 0%` docks.
 
 ### 154.26–160.83 · All nine in parallel ★ [staging]
-**One locked wide shot, the whole gang vocal, no line-up.** Nine agents work the level at once: Jade colors, Ricky's rings run
+**One locked wide shot, the whole gang vocal, no line-up.** Nine agents work the level at once: Jade colors, Max's rings run
 what she colors, Charlie's hats seed chunks, the Eraser cleans, the wheel hauls, the glider flies, the lamp lights, the bridge
 spans, the button blinks. The bar races 0 → 99%. This is the vibe-coding punchline of the whole song: you have a team now. Shot
 grammar: camera above and behind, slow push-in, every member in a distinct lane, no two in the same screen region.

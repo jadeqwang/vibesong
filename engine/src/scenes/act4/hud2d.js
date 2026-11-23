@@ -51,7 +51,7 @@ function cartCanvas() {
 }
 
 // (v45_jam) opts.steps (sorted song times, last = the montage start 168.075): the REALITY LV2 -> LV3 bar holds between them and
-// JUMPS on each (Ricky's strums power the cart, main3d.js CART_V45); outside [steps[0], last) the original curve, so the montage's bar is unchanged
+// JUMPS on each (Max's strums power the cart, main3d.js CART_V45); outside [steps[0], last) the original curve, so the montage's bar is unchanged
 export function makeAct4HUD(ctx, opts = {}) {
   const scene = new THREE.Scene(); const cam = new THREE.OrthographicCamera(0, 320, 180, 0, -10, 10);
   const add = (o, z) => { o.traverse((m) => { m.renderOrder = z + (m.userData.dz || 0); }); scene.add(o); return o; };

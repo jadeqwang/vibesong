@@ -65,11 +65,11 @@ export const STRIPS = {
   },
   charlie: { idle: 'charlie_idle', run: 'charlie_run', back: 'charlie_back', back_run: 'charlie_back_run', jump: 'charlie_jump', shield: 'charlie_hat_shield', parachute: 'charlie_hat_parachute',
     trampoline: 'charlie_hat_trampoline', throw: 'charlie_hat_throw', pull: 'charlie_hat_pull' },
-  ricky: { idle: 'ricky_idle', run: 'ricky_run', back: 'ricky_back', back_run: 'ricky_back_run', jump: 'ricky_jump', chord: 'ricky_power_chord', sustain: 'ricky_sustain', victory: 'ricky_victory' },
+  max: { idle: 'max_idle', run: 'max_run', back: 'max_back', back_run: 'max_back_run', jump: 'max_jump', chord: 'max_power_chord', sustain: 'max_sustain', victory: 'max_victory' },
   eraser: { chase: 'eraser_chase_x2', loom: 'eraser_loom_x2', redeemed: 'eraser_redeemed_x2', chase1: 'eraser_chase', loom1: 'eraser_loom', redeemed1: 'eraser_redeemed' },
 };
 /** back-view strips per hero (R-C2); used by Actor.voxel({ back: true }) when present in sprites.json */
-export const BACKS = { jade: 'jade_back', jade_pencil: 'jade_back_hairdown', charlie: 'charlie_back', ricky: 'ricky_back' };
+export const BACKS = { jade: 'jade_back', jade_pencil: 'jade_back_hairdown', charlie: 'charlie_back', max: 'max_back' };
 const HAIR_DOWN = new Set(['jade_back_hairdown', 'jade_back_hairdown_run', 'jade_back_down', 'jade_draw_graphite', 'jade_draw_rainbow', 'jade_sing', 'jade_drum', 'jade_run_hairdown']);
 /** when Jade holds a pencil, these hair-up anims are remapped to hair-down equivalents */
 const PENCIL_REMAP = { run: 'run_pencil', idle: 'sing', jump: 'run_pencil', victory: 'draw_rainbow', back: 'back_pencil', back_run: 'back_run_pencil' };
@@ -80,7 +80,7 @@ export const HI_HOLD = new Set(['jade_sing_hi', 'jade_draw_rainbow_hi', 'jade_dr
 /** timing for figure-only anims (a pose with no sprite strip; voxelFigure only) */
 const FIG_ONLY_TIMING = { n: 8, meta: { fps: 8, loop: true } };
 /** heroes built as sculpted voxel figures by Actor.voxel() (bugs and props stay extruded) */
-export const FIGURE_HEROES = ['jade', 'charlie', 'ricky'];
+export const FIGURE_HEROES = ['jade', 'charlie', 'max'];
 export const ALL_HERO_STRIPS = [...new Set(Object.values(STRIPS).flatMap((m) => Object.values(m)))];
 
 
@@ -150,7 +150,7 @@ export class Actor extends Quad {
    * opts: scale, material, depth { baseDepth, depthPerPixel, maxDepth } (pillow extrusion in sprite pixels; default max 16
    *       for volume from 3/4 angles), back: true | 'strip_name' | false. With back, the rear half (-z) of every frame is built
    *       from a BACK-VIEW strip (BACKS map: jade_back, jade_back_hairdown when a pencil is in hand, charlie_back,
-   *       ricky_back; used only if present in sprites.json), mirrored about the feet anchor, so a hero seen from
+   *       max_back; used only if present in sprites.json), mirrored about the feet anchor, so a hero seen from
    *       behind shows its back (dot + RARE EARTH, the guitar on Charlie's back...) instead of a mirrored relief.
    *       density (default 2 when scale >= 0.5, else 1): voxels per sprite pixel along each axis. The model keeps its world
    *       size; at density 2 every strip uses `<strip>_hi` (2x frame, anchor 2*[ax, ay] + [0, 1], ART_REQUESTS A-3) when it
