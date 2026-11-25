@@ -16,6 +16,7 @@ __pycache__/
 # Local service configuration and credentials
 /work/cf_account_id.txt
 /work/gen_kv_ns.txt
+/work/fal_key.txt
 
 # Video files stay local; source artwork and project files are tracked
 *.[mM][pP]4

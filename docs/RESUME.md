@@ -1,6 +1,55 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
-## 2026-11-23 HANDOFF — READ docs/handoff_2026-11-23_characters.md FIRST
+## 2026-11-25 (morning) HANDOFF: READ docs/handoff_2026-11-25_r9d.md FIRST
+r9 -> r9d 3D cast (whole-body Hunyuan voxels, Meshy paper retexture for natural eyes). Her r9d notes IN (see handoff): Max/Charlie lead = r9c; Jade lead = unpainted r9 eyes + fix pencils; keep native r9 face shape.
+Review page LOCAL only: docs/pages/r9_cast_local/index.html. r9 work committed.
+
+## 2026-11-24 (night) HANDOFF: READ docs/handoff_2026-11-24_r8f.md FIRST
+r8f sent (Jade GA from her anime sheet; Max/Charlie side and head shape). Idle; waiting on her r8f, headphones and half1 v4 notes.
+Review pages are LOCAL only (docs/pages/r8b_face_local/, docs/pages/r8_cast_local/). Nothing committed.
+
+## 2026-11-24 (late) JADE r8 FACE NOTES IN -> r8b mix running
+(r8 artifact BNxdToo9 no longer exists as of this note; use the local page.)
+Her paste: face = MIX (G's face; eye whites truly white like GC, G's sometimes go skin-toned; some dimensionality, not flat,
+but not GS's large non-Asian nose; GS chin + cheek shape OK). Head size as is; hair down fine; bun pencils fine.
+She also wants a LOCAL html page with all candidates together (no artifact): docs/pages/r8b_face_local/index.html.
+r8b DONE: FACEDESIGN GM (55% sculpt, lead) + GM2 (100%); $0 spend; r6 identity max diff 0. Local page SENT to Jade:
+docs/pages/r8b_face_local/index.html (rebuild: face_r8/run_mix.sh show + make_page_r8b.py). Her r8b pick: GM. r8c hair-down DONE: GMd1 (straight) / GMd2 (layered), top section of the same local page; HER PICK: GMd2. Note: headphones look unattached (neck band missing) -> r8d DONE (silver slider arms + charcoal band, GM family only; top of the r8b local page; awaiting her ok). Cast agents launched: Max + Charlie (GM treatment), pages local docs/pages/r8_cast_local/. MAX DONE (FACEDESIGN GM8; max.html sent; blink specks in shared facegen rig = also in Jade GM, open). CHARLIE DONE (charlie_r7.js; charlie.html + index.html sent). Open: ladybug float at 101.5, r6 thrown-cap prop, subtle smiles (Max+Charlie), blink specks, Jade crown rings in-cut.
+JADE (late): do those fixes; Max/Charlie must evoke inputs/{max-anime,charlie_anime}.png; try anime sheets -> Hunyuan 3D. Agents: cast_anime (Max+Charlie trial), fixes8 (specks, crown, ladybug, cap prop). Checkpoints in models_r7.md '## r8e anime' / '## r8e fixes'. MAX r8e DONE (hybrid: Hunyuan head-closeup hair + GM face recipe; raw Hunyuan trial on max.html; fal tally $7.97). CHARLIE r8e DONE (PixelLab cute redraw of sheet head -> Hunyuan -> GM recipe; new cap/curls; ladybug + cap props fixed). Max skin FIXED (--skin_to; remaining 156 darkness = act4 stage-right lighting ~0.6x, pre-existing, offer fill light). Face agent r8e fixes DONE (blink rig fix all 3; crown smooth at 150/156, faint steps 101.5 upper-left). Max/Charlie pages re-rendered post-fix; Max eye-white regression fixed. ALL r8e SENT to Jade (r8_cast_local/index.html + r8b_face_local/index.html). Her r8e verdict: better, good front, weird SIDE (jaw/head). r8f: use Hunyuan anime meshes for skull/jaw/profile (Max, Charlie agents); Jade anime-sheet trial + hybrid (face agent). Checkpoints '## r8f ...' in models_r7.md. MAX r8f DONE (Hunyuan head-closeup shape, --mix 1.0, r8e face baked; MAXDESIGN r8f default under GM8; $0). CHARLIE r8f pass2 DONE (GM8F; jaw/neck/nose fixed; side hair still boxy, jaw specks). JADE GA DONE (FACEDESIGN GA/GA8; fal +$1.275, ledger $9.245, now locked). ALL r8f SENT. Coord notes on GA: side profile face hidden by hair curtain, temple blotches/strays, 3/4 face pinched; raw Hunyuan head is nice. Open offer: fill light stage-right at 156.
+Checkpoint engine/checkpoints/models_r7.md "## r8b mix". Cast (Max/Charlie) still paused at 19:00 entry.
+
+## 2026-11-24 15:40 CHECKPOINT — READ docs/handoff_2026-11-24_v4_r8.md FIRST (v4 2D sent; r8 Jade face page v2 sent; cast r8 running)
+
+## 2026-11-24 (latest) v4 SENT to Jade — brief docs/half1_v4_brief.md
+Jade liked v3; asked to fix the §5 weak list + 0:24 purple chain and 0:28 pencil rainbow via PixelLab. act2 DONE (report in engine/checkpoints/half1_v4_act2.md; idents pass; hatch cut-outs softened in v4b follow-up, checked
+at 57.8). TODO after act1: Jade's pencil rainbow also appears in Act II chorus (~57.8 s), still flat bands; reuse act1's new
+rainbow there via the act2 agent. act1 DONE (engine/checkpoints/half1_v4_act1.md; idents pass; 50 PL gens). rainbow wired into chorus (v4c). BUILT engine/out/review/half1_pl_v4.mp4 (0 fallbacks); page https://claude.ai/artifact/9rebXTSrZQ3bfeMB1LneEg (GONE 11-24 late; use local docs/pages/half1_v4_review/index.html)
+(source docs/pages/half1_v4_review/, v4|v3). Merged identity checks PASS (engine/out/dev/half1_v4/merged_ident/RESULT.md); checkpoints engine/checkpoints/half1_v4_{act1,act2}.md. NEXT: Jade's notes on v4.
+Also in flight: r8 face agent (Jade's r7 face review: face mix / jaw wider / hair down needs work / "copy the PixelLab
+face"; asked which fal/Cloudflare tools fit). Checkpoint: engine/checkpoints/models_r7.md "## r8 face"; out
+engine/out/review/chars3d_r7/face_r8/; page source docs/pages/r8_face_review/ (coordinator publishes).
+Follow-ups sent to the r8 agent: cute cartoon, not skull (memory 3d-face-direction); lead = hy31_front face at 390
+(raw/clean); rebuild the bun pencils to canon; a cute hair-down variant; then Max + Charlie the same way
+(docs/pages/r8_cast_review/). r8 Jade page PUBLISHED https://claude.ai/artifact/BNxdToo9fFjH65J3u6x9ha (waiting on
+her paste; coordinator flagged 3/4 face streaks, ribbed crown, bun wedge to the agent). Agent now on Max + Charlie. fal cap lifted by Jade ($100 loaded; agent flags near $90).
+IF INTERRUPTED: no agents survive a restart. Read the three checkpoints (half1_v4_act1.md, half1_v4_act2.md, the
+models_r7.md r8 section), then relaunch each unfinished unit with its brief + "resume from your checkpoint".
+
+## 2026-11-24 (later) half1_pl_v3 SENT — READ docs/handoff_2026-11-24_half1_v3.md FIRST (brief: docs/half1_v3_brief.md)
+Jade liked half1_pl_v2 but everything around the new heroes read lower-bit. Units core / act1 / act2 upgraded backgrounds, props,
+UI/type and motion behind `--art2d pl` (checkpoints engine/checkpoints/half1_v3_{core,act1,act2}.md, proof engine/out/dev/half1_v3/).
+Cut: engine/out/review/half1_pl_v3.mp4 (720p, zero fallbacks). Review page (v3 | v2 switch): https://claude.ai/artifact/7LKJ9q5Dh3UUuaFSH5KixG (GONE as of 11-24 late; source still local)
+(source docs/pages/half1_v3_review/). Coordinator reviewed stills only, NOT playback. Uncommitted. PixelLab ~1427 gens left.
+Coordinator override: Act II tiles were redrawn at 2x in their original designs (Jade had said keep the originals); told her.
+Still weak: 1:16 zoom on rainbow 出发 blocky; PAINT IT card + FIXTURES/FUNCTIONS letters 1x (scene raster() needs dens); busy hatch
+55.7-61; flat grey void ground; press_start Jade two-pose pop; save screen untouched; Jade reaches the start line ~1.3 s early.
+NEXT: Jade's notes -> fix pass; then 1080p master + full stitch with `--art2d pl`.
+
+## 2026-11-24 HANDOFF — READ docs/handoff_2026-11-24_half1_pixellab.md FIRST
+First half (0–86.4 s) rebuilt with PixelLab heroes, Eraser v2, new Act I tiles, void objects behind `--art2d pl` (default off). Nothing committed.
+Cut awaiting Jade's notes: engine/out/review/half1_pl_v2.mp4. NEXT: her notes → fix pass; 1080p master + full stitch held until then.
+
+## 2026-11-23 HANDOFF (3D character thread) — READ docs/handoff_2026-11-23_characters.md FIRST
 Ricky→Max rename done repo-wide (uncommitted; Max was always the guitarist). PixelLab 2D cast built (assets/sprites/pixellab/, not wired in).
 NEXT SESSION: improve the 3D character design (engine/src/core/heromodels/heroes.js); plan + pointers in the handoff file.
 

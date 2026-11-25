@@ -24,13 +24,14 @@ export async function init({ width = 1920, height = 1080 } = {}) {
   heroes.jade.set({ anim: 'idle', t: 0, pencil: false }); heroes.jade.set({ anim: 'run', t: 0, pencil: true }); heroes.charlie.set({ anim: 'idle', t: 0 }); heroes.charlie.set({ anim: 'idle', t: 0, hat: false }); heroes.max.set({ anim: 'idle', t: 0 });
   const buildMs = performance.now() - t0;
   const cam = new THREE.PerspectiveCamera(30, width / height, 0.5, 2000);
-  R = { renderer, scene, heroes, cam, lib, sun };
+  R = { renderer, scene, heroes, cam, lib, sun, ground };
   for (const g of Object.values(heroes)) g.visible = true; cam.position.set(0, 30, 150); cam.lookAt(0, 26, 0); renderer.render(scene, cam); renderer.getContext().finish();   // warm-up (shader compile)
   const models = [...(lib._figModels || new Map()).entries()].map(([k, m]) => ({ k, ms: m.buildMs ?? null, voxels: m.native?.voxels ?? null, height: m.height }));
   return { buildMs, models };
 }
-export async function shot({ heroes = [], cam = {}, bg } = {}) {
+export async function shot({ heroes = [], cam = {}, bg, noGround } = {}) {
   const { renderer, scene, cam: C } = R;
+  R.ground.visible = !noGround;   // r9: plain-background turnarounds (review only)
   for (const g of Object.values(R.heroes)) g.visible = false;
   for (const h of heroes) { const g = R.heroes[h.name]; g.visible = true; g.set({ x: h.x || 0, y: 0, anim: h.anim || 'idle', t: h.t || 0, pencil: !!h.pencil, facing: h.facing ?? 1, hat: h.hat });
     g.position.z = h.z || 0; g.rotation.y = (h.rotY || 0) * Math.PI / 180;
