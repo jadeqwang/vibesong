@@ -28,7 +28,7 @@ import { WALK_R11, addHymoClips } from '../../core/motion/hymo.js';
 import { PANTS } from '../../core/heromodels/cast_r10.js';
 import { WALK_KEYA, keyAClips, keyAWrap, keyALayers } from '../../core/heromodels/walk_keyA.js';   // (walk_keyA) opt-in ?walk=keyA
 import { WALK_MB, mocapBSetup, mocapBLayers } from '../../core/motion/mocapB.js';   // (walk_mocapB) opt-in ?walk=mocapB
-import { WALK_MIX, mixSetup, mixLayers } from '../../core/motion/walkMix.js';   // (walk_mix) opt-in ?walk=mix | mix0
+import { WALK_MIX, mixSetup, mixLayers, PH as MIXPH } from '../../core/motion/walkMix.js';   // (walk_mix) opt-in ?walk=mix | mix0
 import { densFor } from '../../core/art2d.js';
 import { upgradeVoidWall, voidWallUpdate } from '../act2/void_bg.js';
 
@@ -414,13 +414,15 @@ export async function setup(ctx) {
   // Charlie's hand for the boomerang (the table's, or his mocap root when the heroes are on mocap)
   const charlieAt = (ts) => { if (!MO) return heroes(ts).charlie; const st = MO.tr.charlie.state(ts); return { x: st.x, z: st.z }; };
   // ---- Charlie's boomerang hat: a big readable arc out to the next switch, a loop around it (the tag), back to his hand
+  // (motion_r15b) with Jade ahead of Charlie (Max | Charlie | Jade) the boomerang leaves / comes back steeply over her, not through her
+  const HATLIFT = MO && WALK_MIX && MIXPH.r15 ? [210, 190] : null;
   const hatPos = (i, ts) => {
     const [a, tag, c] = HAT[i]; const sw = TP.switches[i].position; const chs = charlieAt(ts);
-    const hand = V(chs.x + 11, 34, chs.z), sp = V(sw.x, sw.y + 44, sw.z);
-    if (ts < tag) { const u = (ts - a) / (tag - a); const mid = hand.clone().lerp(sp, 0.5).add(V(0, 46, 40)); return hand.clone().multiplyScalar((1 - u) * (1 - u)).addScaledVector(mid, 2 * u * (1 - u)).addScaledVector(sp, u * u); }
+    const hand = HATLIFT ? V(chs.x + 2, 40, chs.z + 14) : V(chs.x + 11, 34, chs.z), sp = V(sw.x, sw.y + 44, sw.z);
+    if (ts < tag) { const u = (ts - a) / (tag - a); const mid = hand.clone().lerp(sp, 0.5).add(V(0, HATLIFT ? HATLIFT[0] : 46, 40)); return hand.clone().multiplyScalar((1 - u) * (1 - u)).addScaledVector(mid, 2 * u * (1 - u)).addScaledVector(sp, u * u); }
     const u = (ts - tag) / (c - tag); const loop = clamp01(u / 0.3) * Math.PI * 2;
     if (u < 0.3) return sp.clone().add(V(Math.cos(loop) * 13 - 13, 7 * Math.sin(loop), Math.sin(loop) * 13));
-    const v = clamp01((u - 0.3) / 0.7); const mid = sp.clone().lerp(hand, 0.5).add(V(0, 36, 44));
+    const v = clamp01((u - 0.3) / 0.7); const mid = sp.clone().lerp(hand, 0.5).add(V(0, HATLIFT ? HATLIFT[1] : 36, 44));
     return sp.clone().multiplyScalar((1 - v) * (1 - v)).addScaledVector(mid, 2 * v * (1 - v)).addScaledVector(hand, v * v);
   };
   // (v43 walk) the actions as upper-body layers on the gait, and where each hero looks
@@ -480,6 +482,7 @@ export async function setup(ctx) {
     const kA = K.map((k) => [k[0], V(k[1], k[2], k[3])]), kB = K.map((k) => [k[0], V(k[4], k[8], 0)]), kC = K.map((k) => [k[0], V(k[5], k[6], k[7])]);
     console.log(`[engine] [v44 walk] camera start key az ${k0[1].toFixed(1)} dist ${k0[2].toFixed(0)} h ${k0[3].toFixed(0)}`);
     return (t) => { const a = pathAt(t, kA), b = pathAt(t, kB), c = pathAt(t, kC); const O = anchor(t).add(V(b.x, 0, 0));
+      if (WALK_MIX && MIXPH.r15) a.y *= 1 + 0.15 * smooth(83.0, 83.85, t);   // (motion_r15b) Jade walks out ahead (nearest this camera): pull back so her landing is not cropped
       const pos = O.clone().add(V(Math.cos(a.x * DEG) * a.y, a.z, Math.sin(a.x * DEG) * a.y)); return { pos, tgt: O.clone().add(c), fov: b.y }; };
   })() : null;
   // (v44 walk) a dust puff on every footfall (plaster dust; the steps land on the beat)

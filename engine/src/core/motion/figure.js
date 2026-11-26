@@ -16,6 +16,7 @@ import { figureModel, buildFigure, pose as voxPose, patchVoxelEdges, FIGURE_SRC 
 import { Pose, blendPoses, layerPose, captureFigure, applyToFigure, sampleClip, warpPhase, scaleGaitPose, clipStats } from './clips.js';
 import { gaitInfo, GAITS, DT } from './track.js';
 import { defaultSprings, simSpring, rotvecQuat, GDT, SPRING_LOOK } from './springs.js';
+const DROP_W = 0.4;   // (motion_r15) pelvis-drop envelope half width (s)
 import { seedOf, blink, saccade, breath, weightShift, glance, exertion, follow } from './life.js';
 
 const V = () => new THREE.Vector3();
@@ -89,7 +90,8 @@ export class MotionFigure {
     const poses = [], ws = []; let k = 0; const take = () => this._pool[k++];
     for (const q of st.src) {
       if (q.w <= 1e-4 || k > 15) continue;
-      if (q.k === 'clip') { poses.push(sampleClip(track.clips[q.c], q.u, take(), this.rs)); ws.push(q.w); continue; }
+      if (q.k === 'clip') { const pc = sampleClip(track.clips[q.c], q.u, take(), this.rs); if (q.K) scaleGaitPose(pc, track.clips[q.c], q.K, this.rs);   // (motion_r15) q.K: stride scale (walkMix --phys r15)
+        poses.push(pc); ws.push(q.w); continue; }
       // gait blend: every gait sampled at the same (warped) phase so the stances line up with the track's contacts, its swing
       // scaled to the actual stride (k = stride / the clip's natural stride): longer walking strides, a real slow jog
       const gi = gaitInfo(track.G, q.v, st.f > 0 && q.v > 1e-4 ? st.f : null); const sub = [], sw = [];
@@ -305,14 +307,17 @@ export class MotionFigure {
   _liftOff(track, sd, iv, opts) {
     const key = track.id + sd + 'O' + iv.i0; let o = this._cache.get(key); if (o) return o;
     const L = this._lock(track, sd, iv, opts); const tl = Math.max(iv.t0, iv.t1 - DT);
-    this.poseAt(track, tl, opts); const fk = this._ankleW(sd, V()); const fq = this._footQ(sd, new THREE.Quaternion());
+    const dE = this.phys15 ? this._dropEnv(track, tl, opts) : 0;   // (motion_r15) offsets in the dropped frame: no foot snap at release
+    this.poseAt(track, tl, opts); if (dE > 0) { this.group.position.y -= dE; this.group.updateMatrixWorld(true); }
+    const fk = this._ankleW(sd, V()); const fq = this._footQ(sd, new THREE.Quaternion());
     this._stance(sd, this._lockAt(track, L, tl)); const ik = this._ankleW(sd, V()); const iq = this._footQ(sd, new THREE.Quaternion());
     o = { off: ik.sub(fk), dq: iq.multiply(fq.invert()), lock: L }; this._cache.set(key, o); return o;
   }
   /** stance-plan - FK ankle offset (and foot rotation) at the start of a contact: where the swing must arrive */
   _strikeOff(track, sd, iv, opts) {
     const key = track.id + sd + 'S' + iv.i0; let o = this._cache.get(key); if (o) return o;
-    const L = this._lock(track, sd, iv, opts); this.poseAt(track, iv.t0, opts);
+    const L = this._lock(track, sd, iv, opts); const dE = this.phys15 ? this._dropEnv(track, iv.t0, opts) : 0;   // (motion_r15)
+    this.poseAt(track, iv.t0, opts); if (dE > 0) { this.group.position.y -= dE; this.group.updateMatrixWorld(true); }
     const fk = this._ankleW(sd, V()), fq = this._footQ(sd, new THREE.Quaternion());
     let off, dq;
     if (this.ankles) { const sp = this._stancePlan(sd, L); off = sp.ankle.clone().sub(fk); dq = sp.q.clone().multiply(fq.clone().invert()); }
@@ -387,11 +392,29 @@ export class MotionFigure {
     if (!opts._inner && opts.face !== false) this._faceOut(track, t, opts);
     return st;
   }
+  // (motion_r15, fig.phys15 only: set by walkMix under ?phys=r15) the pelvis drop that keeps planted feet reachable is a pure function
+  // of t that never steps: a smooth max-envelope of the raw (capped) drop over +-DROP_W s (each raw sample's bump = 1 - smoothstep of
+  // its distance), raw samples cached on the 60 Hz grid. It is >= the raw drop at t (feet still reach), rises BEFORE a stretched lock
+  // (look-ahead) and releases over DROP_W after it, so its slope <= 1.5 x raw / DROP_W.
+  _rawDropAt(track, t, opts, k) {
+    const key = k === null ? null : track.id + 'D' + k; if (key) { const v = this._dropCache.get(key); if (v !== undefined) return v; }
+    this._apply(track, t, { ...opts, _dropOnly: true, springs: false }); const d = this.dropRaw;
+    if (key) { this._dropCache.set(key, d); if (this._dropCache.size > 20000) this._dropCache.delete(this._dropCache.keys().next().value); }
+    return d;
+  }
+  _dropEnv(track, t, opts) {
+    this._dropCache ||= new Map(); const Wd = DROP_W, k0 = Math.ceil((t - Wd) / GDT - 1e-9), k1 = Math.floor((t + Wd) / GDT + 1e-9);
+    let e = this._rawDropAt(track, t, opts, null);
+    for (let k = k0; k <= k1; k++) { const r = this._rawDropAt(track, k * GDT, opts, k); if (r <= e) continue; const x = Math.min(1, Math.abs(k * GDT - t) / Wd); e = Math.max(e, r * (1 - x * x * (3 - 2 * x))); }
+    return e;
+  }
   _apply(track, t, opts = {}) {
-    const ik = opts.ik !== false; const plan = {};
+    const ik = opts.ik !== false; const plan = {}; const dOnly = !!opts._dropOnly;
+    const env = this.phys15 && ik && !dOnly ? this._dropEnv(track, t, opts) : 0;   // (motion_r15) before anything is posed at t
     if (ik) for (const sd of ['R', 'L']) {
       const { cur, prev, next } = track.contactAt(sd, t);
       if (cur) { plan[sd] = { lock: this._lockAt(track, this._lock(track, sd, cur, opts), t) }; continue; }
+      if (dOnly) { plan[sd] = null; continue; }   // (motion_r15) the drop only needs the planted feet
       // swing: the IK correction blends across the whole swing from the lift-off lock to the next plant (both deterministic),
       // with a minimum clearance arc, so every swing is a real step even where the blended FK would drag the foot
       const A = prev ? this._liftOff(track, sd, prev, opts) : null, B = next ? this._strikeOff(track, sd, next, opts) : null;
@@ -410,6 +433,11 @@ export class MotionFigure {
       const sp = this._stancePlan(sd, L); plan[sd].sp = sp; const tgt = sp ? sp.ankle : L.heel; const e = sp ? this.foot[sd].ankleLocal : this.foot[sd].heel;
       const H = this.F.J['hip' + sd].getWorldPosition(_v[0]); const R = 0.995 * (this.thigh + e.length()) * this.scale;
       const dx = tgt.x - H.x, dz = tgt.z - H.z; const need = H.y - tgt.y - Math.sqrt(Math.max(0, R * R - dx * dx - dz * dz)); if (need > drop) drop = need; }
+    if (this.phys15) {   // (motion_r15)
+      if (drop > 0) { const m = this.maxDrop, k0 = 0.65 * m; if (drop > k0) drop = k0 + (m - k0) * Math.tanh((drop - k0) / (m - k0)); }
+      if (dOnly) { this.dropRaw = drop; return st; }
+      this.dropRaw = drop; drop = Math.max(drop, env); if (drop > 0) { this.group.position.y -= drop; this.group.updateMatrixWorld(true); }
+    } else
     if (drop > 0) { const m = this.maxDrop, k0 = 0.65 * m; if (drop > k0) drop = k0 + (m - k0) * Math.tanh((drop - k0) / (m - k0));   // exact up to 65% of the cap, then soft
       this.group.position.y -= drop; this.group.updateMatrixWorld(true); }
     this.drop = drop;

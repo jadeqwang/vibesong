@@ -26,6 +26,66 @@ export const SKIN = (() => { try { return new URLSearchParams(globalThis.locatio
 // longer swings the whole flared leg like a rigid block. Knees aim over the toes (F.kneePole, core/motion/figure.js). Off: nothing runs.
 export const PANTS = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('pants'); } catch (e) { return null; } })();
 const PANTS_HANG = 0.75, PANTS_FOOT = 0.8;   // hem: 0 = rigid with the shin, 1 = fully upright (in the pelvis frame)
+// (motion_r15) OPT-IN ?phys=r15 (render.js --phys r15): the loose parts baked into each head part's voxels (Jade's bun + pencils, Charlie's
+// cap + back hair, Max's / hatless Charlie's hair top) are split off at model build into their own meshes on new identity-rest joints
+// (F.J.bun / cap / hairBack / hairTop, pivot at the attachment) so core/motion/springs.js gives them follow-through; the pants hem bones
+// take a spring offset (HemBone.sq). Plugs: the head keeps the piece's INTERIOR voxels within R15_BAND voxels of the cut (recessed below
+// the surface, so nothing coincides at rest) and every newly exposed voxel takes the colour of the nearest original surface voxel.
+// Without the param nothing below runs. Regions are in head-grid voxel indices (x forward, y up; out/dev/motion_r15/springs/*.py views).
+export const PHYS = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('phys'); } catch (e) { return null; } })();
+const R15 = PHYS === 'r15', R15_BAND = 3;
+const capsule = (a, b, r, ext = 0) => { const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2], L = Math.sqrt(L2);
+  return (x, y, z) => { let t = ((x - a[0]) * d[0] + (y - a[1]) * d[1] + (z - a[2]) * d[2]) / L2; if (t < -ext / L || t > 1) return false; t = Math.max(0, t);
+    const ex = a[0] + d[0] * t - x, ey = a[1] + d[1] * t - y, ez = a[2] + d[2] * t - z; return ex * ex + ey * ey + ez * ez <= r * r; }; };
+const _pencilA = capsule([18.5, 90.7, 0.5], [24.7, 69.8, 25.3], 3.9, 2), _pencilB = capsule([20.9, 90.4, 69.4], [26.6, 65.3, 38.1], 4.0, 2);
+const _capCut = (x) => 54 + 3 * Math.min(1, Math.max(0, (x - 30) / 30));
+export const R15_SPLIT = {
+  // bun: back-top of the dome, behind the plane through its two notches (27,82)-(10,50) (z-independent), inside a ball; + both pencils
+  jade: [{ name: 'bun', pivot: [19, 66, 35], sel: (x, y, z) => (y > 44 && -32 * (x - 27) + 17 * (y - 82) > 0 && (x - 12) ** 2 + (y - 68) ** 2 + (z - 35) ** 2 < 26 * 26) || (y > 62 && (_pencilA(x, y, z) || _pencilB(x, y, z))) }],
+  // cap: everything above its lower edge (back y 53 -> front y 61) + the brim; hairBack: the curls below it at the back of the skull
+  charlie: [{ name: 'cap', pivot: [35, 58, 35], sel: (x, y) => y > _capCut(x) },
+    { name: 'hairBack', pivot: [15, 54, 35], sel: (x, y) => x < 28 && y >= 33 }],
+  charlie_nohat: [{ name: 'hairTop', pivot: [35, 62, 35], sel: (x, y) => y > 62 }],
+  max: [{ name: 'hairTop', pivot: [32, 64, 31], sel: (x, y) => y > 64 }],
+};
+/** label per head voxel: 0 head, k = R15_SPLIT[hero][k - 1] (first match wins); exported for the dev views */
+export function r15SplitLabels(hero, nx, ny, nz, occ) {
+  const S = R15_SPLIT[hero] || [], lab = new Uint8Array(nx * ny * nz);
+  for (let z = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const i = x + nx * (y + ny * z); if (!occ[i]) continue;
+    for (let k = 0; k < S.length; k++) if (S[k].sel(x, y, z)) { lab[i] = k + 1; break; } }
+  return lab;
+}
+function headSplitGeo(D, p, hero, u) {
+  const [nx, ny, nz] = p.dims, N = nx * ny * nz, occ = new Uint8Array(N), col = new Uint8Array(N * 3), has = new Uint8Array(N), s = D.meta.s;
+  const bits = D.bin.subarray(p.occ[0], p.occ[0] + p.occ[1]), cols = D.bin.subarray(p.col[0], p.col[0] + p.col[1]);
+  for (let i = 0; i < N; i++) occ[i] = (bits[i >> 3] >> (i & 7)) & 1;
+  const at = (x, y, z) => (x < 0 || y < 0 || z < 0 || x >= nx || y >= ny || z >= nz) ? 0 : occ[x + nx * (y + ny * z)];
+  const Q = new Int32Array(N); let qh = 0, qt = 0, c = 0;
+  for (let z = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const i = x + nx * (y + ny * z); if (!occ[i]) continue;
+    if (at(x - 1, y, z) && at(x + 1, y, z) && at(x, y - 1, z) && at(x, y + 1, z) && at(x, y, z - 1) && at(x, y, z + 1)) continue;
+    col[i * 3] = cols[c * 3]; col[i * 3 + 1] = cols[c * 3 + 1]; col[i * 3 + 2] = cols[c * 3 + 2]; c++; has[i] = 1; Q[qt++] = i; }
+  const surf = has.slice();
+  const NB = [1, -1, nx, -nx, nx * ny, -nx * ny];
+  const inb = (i, k) => { const x = i % nx, y = ((i / nx) | 0) % ny, z = (i / (nx * ny)) | 0;
+    return k === 0 ? x < nx - 1 : k === 1 ? x > 0 : k === 2 ? y < ny - 1 : k === 3 ? y > 0 : k === 4 ? z < nz - 1 : z > 0; };
+  while (qh < qt) { const i = Q[qh++]; for (let k = 0; k < 6; k++) { if (!inb(i, k)) continue; const j = i + NB[k]; if (!occ[j] || has[j]) continue;   // nearest-surface colour inward
+    col[j * 3] = col[i * 3]; col[j * 3 + 1] = col[i * 3 + 1]; col[j * 3 + 2] = col[i * 3 + 2]; has[j] = 1; Q[qt++] = j; } }
+  const lab = r15SplitLabels(hero, nx, ny, nz, occ), dist = new Uint8Array(N).fill(255); qh = qt = 0;
+  for (let i = 0; i < N; i++) if (occ[i] && !lab[i]) { dist[i] = 0; Q[qt++] = i; }
+  while (qh < qt) { const i = Q[qh++]; if (dist[i] >= R15_BAND) continue; for (let k = 0; k < 6; k++) { if (!inb(i, k)) continue; const j = i + NB[k];
+    if (!occ[j] || dist[j] <= dist[i] + 1) continue; dist[j] = dist[i] + 1; Q[qt++] = j; } }
+  const headOcc = new Uint8Array(N); for (let i = 0; i < N; i++) headOcc[i] = occ[i] && (!lab[i] || (dist[i] <= R15_BAND && !surf[i])) ? 1 : 0;
+  const opt = { s, ...LOOK10 }, out = { head: meshVoxelGrid({ nx, ny, nz, occ: headOcc, col }, { ...opt, origin: p.origin }), pieces: [] };
+  (R15_SPLIT[hero] || []).forEach((sp, k) => {
+    const po = new Uint8Array(N); let n = 0, cx = 0, cy = 0, cz = 0;
+    for (let i = 0; i < N; i++) if (lab[i] === k + 1) { po[i] = 1; n++; cx += i % nx; cy += ((i / nx) | 0) % ny; cz += (i / (nx * ny)) | 0; }
+    if (!n) return;
+    const pv = sp.pivot.map((v, a) => p.origin[a] + (v + 0.5) * s), cm = [cx / n, cy / n, cz / n].map((v, a) => p.origin[a] + (v + 0.5) * s);
+    out.pieces.push({ name: sp.name, n, pivot: pv, dir: cm.map((v, a) => v - pv[a]), geo: meshVoxelGrid({ nx, ny, nz, occ: po, col }, { ...opt, origin: p.origin.map((o, a) => o - pv[a]) }) });
+  });
+  console.log(`[engine] [phys r15] ${hero} head split: ${out.pieces.map((q) => q.name + ' ' + q.n).join(', ')}`);
+  return out;
+}
 let loading = null;
 /** fetch the r10 assets once (no-op unless CAST === 'r10') */
 export function loadCastR10(base = '/assets/cast_r10/') {
@@ -71,6 +131,8 @@ const V3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 export function castR10Model(vname) {
   const D = DATA[HERO_OF[vname]]; const M = D.meta; const t0 = performance.now();
   const geo = {}; for (const p of M.parts) { geo[p.name] = { geo: partGeo(D, p), quat: new THREE.Quaternion(...p.quat), joint: p.joint }; }
+  if (R15 && R15_SPLIT[HERO_OF[vname]]) { const p = M.parts.find((q) => q.name === 'head'); if (p) { const sp = headSplitGeo(D, p, HERO_OF[vname], M.u);   // (motion_r15)
+    geo.head.geo.dispose(); geo.head.geo = sp.head; geo.head.r15 = sp.pieces; } }
   const R = M.piv, piv = { 1: V3(R.neck), 2: V3(R.hip), 3: V3(R.shoulderR), 4: V3(R.elbowR), 5: V3(R.shoulderL), 6: V3(R.elbowL), 7: V3(R.hipR), 8: V3(R.kneeR), 9: V3(R.hipL), 10: V3(R.kneeL) };
   const u = M.u;
   const model = { source: 'native', r10: { meta: M, geo, vname }, parts: {}, piv, u, height: M.height, handY: R.wristR[1],
@@ -89,6 +151,9 @@ export function buildR10Figure(model, material, { hero = 'jade' } = {}) {
   joint(root, R.hip, null, 'body'); add(J.body, 'pelvis');
   joint(J.body, R.waist, R.hip, 'chest'); J.chest.userData.chest = true; add(J.chest, 'chest');
   joint(J.chest, R.neck, R.waist, 'head'); add(J.head, 'head');
+  if (geo.head?.r15) for (const pc of geo.head.r15) {   // (motion_r15) loose head parts on identity-rest spring joints (pivot head-local)
+    const j = new THREE.Group(); j.name = pc.name; j.position.set(...pc.pivot); j.userData.r15 = { dir: pc.dir }; J.head.add(j); J[pc.name] = j;
+    const m = new THREE.Mesh(pc.geo, material); m.castShadow = m.receiveShadow = true; m.userData.noPaint = true; m.name = 'r10_head_' + pc.name; j.add(m); }
   joint(root, R.hip, null, 'legs');
   const F = { root, J, items: {}, model, hands: {}, rig: { piv: {}, foot: {}, springs: [] } };
   for (const sd of ['R', 'L']) {
@@ -187,6 +252,7 @@ function addSkin(F, model, material, D) {
 // hem stays level-ish). It computes its matrixWorld in updateMatrixWorld from the already-updated leg joints (it is F.root's LAST child,
 // so a root / scene update reaches it after the legs).
 const _pq = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()], _pv = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+const _hq = [new THREE.Quaternion(), new THREE.Quaternion()], _hv = [new THREE.Vector3(), new THREE.Vector3()];
 class HemBone extends THREE.Object3D {
   constructor(F, sd) { super(); this.F = F; this.sd = sd; this.name = 'hem' + sd; this.matrixAutoUpdate = false; }
   updateWorldMatrix(updateParents) { if (updateParents && this.parent) this.parent.updateWorldMatrix(true, false); this.updateMatrixWorld(); }
@@ -197,6 +263,9 @@ class HemBone extends THREE.Object3D {
     const a = _pv[0].set(0, 1, 0).applyQuaternion(_pq[0]), up = _pv[3].set(0, 1, 0).applyQuaternion(_pq[2]);
     const up_q = new THREE.Quaternion().setFromUnitVectors(a, up).multiply(_pq[0]);
     _pq[0].slerp(up_q, PANTS_HANG);
+    if (this.sq) {   // (motion_r15) spring lag: sq (knee-local rotation, springs.js) swings the hem about the knee
+      kn.matrixWorld.decompose(_hv[0], _hq[0], _hv[1]); _hq[1].copy(_hq[0]).multiply(this.sq).multiply(_hq[0].invert());
+      _pv[2].sub(_hv[0]).applyQuaternion(_hq[1]).add(_hv[0]); _pq[0].premultiply(_hq[1]); }
     this.matrixWorld.compose(_pv[2], _pq[0], _pv[1]);
     for (const c of this.children) c.updateMatrixWorld(true);
   }
@@ -204,7 +273,7 @@ class HemBone extends THREE.Object3D {
 function addPants(F, model, material, D) {
   const geos = (model.r10.pantsGeo ||= D.meta.groups.map((_, g) => skinGeo(D, g))); const M = D.meta;
   for (const pn of M.hide) { F.root.traverse((o) => { if (o.isMesh && o.name === 'r10_' + pn) o.visible = false; }); }
-  for (const sd of ['R', 'L']) { const h = new HemBone(F, sd); F.root.add(h); F.J['hem' + sd] = h; }
+  for (const sd of ['R', 'L']) { const h = new HemBone(F, sd); if (R15) h.sq = new THREE.Quaternion(); F.root.add(h); F.J['hem' + sd] = h; }
   const bones = M.bones.map((b) => F.J[b.joint]);
   const inv = M.bones.map((b) => new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion(...b.quat)).multiply(new THREE.Matrix4().makeTranslation(-b.piv[0], -b.piv[1], -b.piv[2])));
   const sk = new THREE.Skeleton(bones, inv); F.pants = [];

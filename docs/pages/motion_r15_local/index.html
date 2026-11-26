@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion physics r15</title>
+<style>
+:root{--bg:#15140f;--fg:#ece6d6;--mut:#a59d88;--acc:#f2c230;--card:#211f18}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:18px 0 4px}p{margin:6px 0;color:var(--mut)}b{color:var(--fg)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.stage video{width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}.bar span{color:var(--mut);min-width:64px}
+button{background:var(--card);color:var(--fg);border:1px solid #444;border-radius:3px;padding:6px 10px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#16130a;border-color:var(--acc)}
+img{width:100%;display:block;margin:6px 0 14px;background:#fff}
+table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:14px}td,th{border-bottom:1px solid #333;padding:4px 8px;text-align:left}th{color:var(--mut);font-weight:500}
+ul{color:var(--mut);padding-left:22px}li{margin:4px 0}
+</style></head><body><main>
+<h1>Walk-dance physics fix (r15)</h1>
+<p>81.4–86.4 s at 540p with motion blur (--mblur 8 --shutter 0.33, as in the master). Pick a view and a version. Switching keeps the playhead, and the 0.25x close-up maps the time across. <b>V</b> cycles the versions. <b>Space</b> plays or pauses.</p>
+<div class="stage" id="stage"></div>
+<div class="bar"><span>view</span><button data-view="show">show camera</button><button data-view="trio">trio close-up</button><button data-view="trio_q">trio close-up 0.25x</button></div>
+<div class="bar"><span>version</span><button data-ver="cur">current (--walk mix)</button><button data-ver="r14">--phys r14</button><button data-ver="r15">--phys r15</button></div>
+<h2>What r15 changes</h2>
+<ul>
+<li><b>No hip pops.</b> The pelvis drop that keeps planted feet within reach is now smooth in time. It starts before a stretched step and releases over 0.4 s, where before it snapped back up in one frame. Feet also leave their locks without snapping.</li>
+<li><b>Feet push the body.</b> Each hero's travel now comes from their own take's root motion, not the old shared path. Stride scale: Jade ×1.09 (close to her own), Charlie ×0.68 and Max ×0.42, and their leg swing is scaled to match. <b>r15b formation:</b> the screen order is now Max | Charlie | Jade. Jade walks out ahead from level with Charlie, so nobody passes in front of her tuck jump. All three stay on the 48-unit causeway. The show camera sits about 15% further back from 83.0 s so her landing is not cropped. Charlie's boomerang hat now leaves and returns steeply, passing over her. Max and Charlie are still close in the show camera (about 0.5 m centre to centre).</li>
+<li><b>Real gravity.</b> Jade's centre of mass follows a 9.81 m/s² parabola in the tuck jump and in the small hop into the spin. The landing stays on the 84.35 bar: the takeoff moves later, and the crouch before it is slower and deeper.</li>
+<li><b>Squash.</b> The crouch now goes 28 cm below the apex, matching the source, and there is a short landing absorb.</li>
+<li><b>Follow-through.</b> Springs now move Jade's bun and pencils, Charlie's cap and back hair, Max's and hatless Charlie's hair, the pants hems, and the guitars while they are being played. r15b raises their range about 1.5x: the bun swings up to about 10° in the spin, and the hems flare about 5°.</li>
+</ul>
+<h2>Numbers (engine poses at 120 Hz; cm for a 1.6 m Jade)</h2>
+<table id="nums"><tr><th></th><th>current</th><th>r14</th><th>r15</th></tr></table>
+<h2>Jade's jump</h2>
+<img src="jade_jump_v1.png" alt="Jade centre-of-mass and pelvis height through the jump: current, r14, r15, and free fall at 9.81">
+<h2>Pelvis height, all three</h2>
+<img src="pelvis_pops_v1.png" alt="Pelvis height for Jade, Max and Charlie: current pops vs smooth r15">
+<img src="numbers_v1.png" alt="Bar charts: pelvis step per frame, implied g, crouch depth">
+<p>Notes: engine/checkpoints/motion_fix_r15.md (and motion_fix_r15_springs.md). Data and scripts: engine/out/dev/motion_r15/.</p>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const VER='2026-11-26r15b', stage=document.getElementById('stage');
+const LAB={cur:'current --walk mix',r14:'--phys r14',r15:'--phys r15',show:'show camera',trio:'trio close-up',trio_q:'trio close-up 0.25x'};
+const V={};
+for(const v of ['show','trio','trio_q'])for(const r of ['cur','r14','r15']){const el=document.createElement('video');el.src=`${v}_${r}_${r==='r15'?'v2':'v1'}.mp4?v=${VER}`;el.controls=true;el.loop=true;el.preload='auto';stage.appendChild(el);V[v+'|'+r]=el;}
+const ab=ABSwitch.create({stage,version:VER});
+for(const k in V){const [v,r]=k.split('|');ab.add(V[k],LAB[v]+' · '+LAB[r]);}
+let view='show',ver='r15';ab.start(V[view+'|'+ver]);
+const sync=()=>{document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));document.querySelectorAll('[data-ver]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ver===ver));};sync();
+const go=(nv,nr)=>{const was=view,el=V[nv+'|'+nr];let time;const t=ab.cur.currentTime;
+  if(was==='trio_q'&&nv!=='trio_q')time=t/4;else if(was!=='trio_q'&&nv==='trio_q')time=t*4;
+  view=nv;ver=nr;sync();ab.show(el,time!==undefined?{time}:{});};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view,ver));
+document.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>go(view,b.dataset.ver));
+ab.bindKeys(()=>go(view,{cur:'r14',r14:'r15',r15:'cur'}[ver]));
+const NUMS=[["Jade jump: implied g of the centre of mass (m/s², real 9.81)", "4.3", "9.9", "9.7"], ["Jade landing vs the 84.35 bar", "on the bar", "0.11 s early", "on the bar"], ["Jade crouch: pelvis apex − crouch bottom (cm; source 28)", "17.6", "17.6", "28.1"], ["Jade landing absorb (cm)", "1.4", "1.6", "9.8"], ["Max pelvis: max step per 30 fps frame (cm)", "15.4", "15.4", "1.2"], ["Charlie pelvis: max step per frame (cm)", "13.9", "13.9", "1.4"], ["Jade pelvis: max step per frame outside the jump (cm)", "18.1", "1.3", "2.4"], ["one-sample (8 ms) pelvis pops > 3 cm, Jade / Max / Charlie", "1 / 5 / 3", "0 / 5 / 3", "0 / 0 / 0"], ["planted-foot speed, median / p90 (cm/s; proxy = slower of ankle and toe joint, so heel/toe roll counts)", "J 4.4/16.6 · M 1.7/6.8 · C 2.6/6.7", "J 1.9/7.4", "J 2.2/11.9 · M 1.4/6.2 · C 2.4/6.7"]];
+const tb=document.getElementById('nums');for(const row of NUMS){const tr=document.createElement('tr');tr.innerHTML=row.map((c,i)=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('');tb.appendChild(tr);}
+</script>
+</main></body></html>

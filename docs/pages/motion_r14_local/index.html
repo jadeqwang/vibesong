@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion physics r14</title>
+<style>
+:root{--bg:#15140f;--fg:#ece6d6;--mut:#a59d88;--acc:#f2c230;--card:#211f18}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:18px 0 4px}p{margin:6px 0;color:var(--mut)}b{color:var(--fg)}
+.stage{position:relative;width:100%;aspect-ratio:2/1;background:#000}
+.stage video{width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{background:var(--card);color:var(--fg);border:1px solid #444;border-radius:3px;padding:6px 10px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#16130a;border-color:var(--acc)}
+img{width:100%;display:block;margin:6px 0 14px;background:#fff}
+ol,ul{color:var(--mut);padding-left:22px}li{margin:4px 0}
+</style></head><body><main>
+<h1>Why the walk-dance looks floaty: measured (r14)</h1>
+<p>Jade's jump, 83.50–85.50 s, close-up at 24 fps. Left: source ref D in real time. Middle: the current <b>--walk mix</b>. Right: <b>--walk mix --phys r14</b>, where the airborne frames play at a constant rate so the centre of mass falls at real gravity. Source and engine are aligned only roughly, at the jump apex. <b>V</b> switches 1x / 0.25x and keeps the playhead. <b>Space</b> plays or pauses.</p>
+<div class="stage" id="stage">
+<video id="a" src="motion_r14_sbs_v1.mp4" controls loop></video>
+<video id="b" src="motion_r14_sbs_quarter_v1.mp4" controls loop></video>
+<video id="c" src="motion_r14_cur_v1.mp4" controls loop></video>
+<video id="d" src="motion_r14_fix_v1.mp4" controls loop></video>
+</div>
+<div class="bar">
+<button id="ba">side by side 1x</button><button id="bb">side by side 0.25x</button><button id="bc">current only</button><button id="bd">phys r14 only</button>
+</div>
+<h2>Causes, ranked (numbers from the engine's evaluated poses at 120 Hz)</h2>
+<ol>
+<li><b>Pelvis pops (all variants).</b> When a planted foot is out of reach, the IK sinks the pelvis. When that contact ends, the pelvis comes back up in a single frame. Max under mix: +14 to +15 cm in 8 ms at 83.18, 83.60, 84.42 and 85.65, so his pelvis traces a sawtooth. Jade mix: +17 cm at 86.06. mocapB: +10 cm. cur and keyA: +18 cm at 82.80. hymo: four pops. This is a pipeline bug, not something a physics engine is needed for.</li>
+<li><b>The body is moved without the feet pushing it.</b> The root follows the v44 path on a shared group clock plus the spread offsets, not each take's own travel. Max's take walks at 0.30 m/s, but his root moves at 0.86 m/s (2.8x). The locked feet then over-stretch (reach up to 0.75 of leg length), and that stretch causes the sink and pop above.</li>
+<li><b>Jumps fall at 0.44 g.</b> The AI reference itself floats: D's centre of mass falls at about 0.6–0.74 g, and the hip hangs flat for 5 frames at the apex. Beat warping then slows the flight to 0.88x, which multiplies g by 0.78. The extractor and the leg-length scale take off another 15%. Rendered result: centre of mass 4.3 m/s² for mix and 4.8 for mocapB. The procedural tuck in cur and keyA falls at 7.5–7.8, and hymo's hop at 17.6. <b>--phys r14 brings mix to 9.9.</b></li>
+<li><b>The squash is clipped.</b> The crouch and the landing reach about 60% of the source depth: the pelvis goes 17 cm below the apex in the engine versus 28 cm in the source.</li>
+<li><b>No follow-through.</b> Hair, bun, pencils, cap and jacket are rigid. The pants hem hangs kinematically. The guitar springs are switched off while the chord layer plays.</li>
+<li><b>No motion blur, and impacts are smoothed.</b> The variant clips were rendered with no --mblur. Smoothing cuts the landing acceleration peaks by 35%.</li>
+</ol>
+<h2>Jump height around the apex</h2>
+<img src="jump_g_parabola.png" alt="Centre-of-mass and pelvis height around the jump apex: source, current, phys r14, and free fall at 9.81">
+<h2>Max's pelvis under --walk mix</h2>
+<img src="max_pelvis_pops.png" alt="Max pelvis height sawtooth with 15 cm one-frame pops, and his foot sole heights">
+<h2>Planted-foot slip</h2>
+<img src="foot_slip_contact.png" alt="Planted toe horizontal speed per variant">
+<p>Full notes: engine/checkpoints/motion_uncanny_r14.md. Data and scripts: engine/out/dev/motion_r14/.</p>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const V={a:document.getElementById('a'),b:document.getElementById('b'),c:document.getElementById('c'),d:document.getElementById('d')};
+const B={a:ba,b:bb,c:bc,d:bd};
+const ab=ABSwitch.create({stage:document.getElementById('stage'),version:'2026-11-26a'});
+ab.add(V.a,'side by side 1x');ab.add(V.b,'side by side 0.25x');ab.add(V.c,'current --walk mix');ab.add(V.d,'--phys r14');ab.start(V.a);
+ab.onchange=el=>{for(const k in V)B[k].setAttribute('aria-pressed',V[k]===el)};
+B.a.setAttribute('aria-pressed',true);
+// the 0.25x file is the same clip slowed 4x: map the playhead across
+B.a.onclick=()=>ab.show(V.a,{time:ab.cur===V.b?ab.cur.currentTime/4:undefined});
+B.b.onclick=()=>ab.show(V.b,{time:ab.cur===V.a?ab.cur.currentTime*4:undefined});
+B.c.onclick=()=>ab.show(V.c);B.d.onclick=()=>ab.show(V.d);
+ab.bindKeys(()=>ab.cur===V.a?B.b.onclick():B.a.onclick());
+</script>
+</main></body></html>

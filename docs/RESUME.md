@@ -1,5 +1,13 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
+## 2026-11-26 (late) HANDOFF: READ docs/handoff_2026-11-26_r15.md FIRST
+r15b DONE; nothing running. Waiting on Jade's verdict on docs/pages/motion_r15_local/index.html.
+
+## 2026-11-26 r14 DONE: why the motion is uncanny (both agents finished, nothing committed)
+Findings engine/checkpoints/motion_uncanny_r14.md + engine_options_r14.md; LOCAL page docs/pages/motion_r14_local/index.html.
+Ranked causes: (1) leg-IK pelvis pops 8-18 cm in one frame in ALL variants (figure.js), (2) root follows the old v44 path not the mocap travel (Max 2.8x too fast -> overstretched legs -> pops), (3) jumps fall at ~0.45 g (AI refs already ~0.7 g, beat-retime 0.78x, retarget -15%), (4) crouch/landing only ~60% as deep as the source, (5) no secondary motion, (6) no --mblur in the test clips.
+Proof flag --walk mix --phys r14 (airborne x1.37 -> 9.9 m/s^2; lands ~0.1 s before the 84.35 bar). Recommendation: no game engine; fix 1-4 in-engine + springs for hair/hem/hat; MuJoCo only as a gated experiment later. JADE 11-26: "fix it" -> agent building --phys r15 (fixes 1-5, landing kept ON the 84.35 bar by moving takeoff later), checkpoint engine/checkpoints/motion_fix_r15.md, LOCAL page docs/pages/motion_r15_local/. r15 DONE (page has cur/r14/r15; pops 0, g 9.9 on bar, crouch 28 cm) BUT trio bunches 82.4-84.4 (Jade covers Max at the jump) -> r15b formation + stronger springs agent running, checkpoint "## r15b formation" in motion_fix_r15.md, renders *_r15_v2.mp4. If interrupted, relaunch with "resume from your checkpoint".
+
 ## 2026-11-26 HANDOFF: READ docs/handoff_2026-11-26_r13.md FIRST
 r10d-r13 committed. NEXT: Jade wants to know why all walk-dance versions look uncanny / unphysical, and whether a physics/game engine can restore the mocap's gravity (hypotheses + plan in the handoff). Awaiting her verdicts on --pants v1 and --walk mix.
 
