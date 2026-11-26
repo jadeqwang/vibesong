@@ -1,7 +1,7 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
 ## 2026-11-26 (late) HANDOFF: READ docs/handoff_2026-11-26_r15.md FIRST
-r15b DONE; nothing running. Waiting on Jade's verdict on docs/pages/motion_r15_local/index.html.
+r14-r15 COMMITTED (d5c71bc). NEXT SESSION: Max/Charlie arms duplicated + weird -> clean video-game-style arms (see handoff bottom section).
 
 ## 2026-11-26 r14 DONE: why the motion is uncanny (both agents finished, nothing committed)
 Findings engine/checkpoints/motion_uncanny_r14.md + engine_options_r14.md; LOCAL page docs/pages/motion_r14_local/index.html.
