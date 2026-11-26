@@ -1,0 +1,105 @@
+<title>Half 1 v3 Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one editor-canvas column; the player is the page, notes sit under it like a level log. */
+:root{
+  --void:#0d0d0f; --panel:#17171b; --grid:#26262c; --paper:#ece6d8; --dim:#9a968c; --pencil:#f2c230; --rule:#34343b;
+  --display:"DotGothic16","IBM Plex Sans",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--void);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+main{max-width:1080px;margin-inline:auto;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:.02em;text-wrap:balance}
+h1 span{color:var(--pencil)}
+p{margin:0;max-width:68ch}
+.sub{color:var(--dim)}
+.stage{background:#000;border:1px solid var(--rule);aspect-ratio:16/9;max-width:100%;position:relative}
+.stage video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font-family:var(--display);font-size:15px;background:var(--panel);color:var(--paper);border:1px solid var(--rule);
+  padding:8px 14px;cursor:pointer;border-radius:2px}
+button:hover{border-color:var(--dim)}
+button:focus-visible{outline:2px solid var(--pencil);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--pencil);color:#16130a;border-color:var(--pencil)}
+.jumps{display:flex;flex-wrap:wrap;gap:8px}
+.jumps button{font-family:var(--body);font-size:13px;padding:5px 10px}
+.hint{color:var(--dim);font-size:13px}
+section{background:var(--panel);border:1px solid var(--rule);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+h2{font-family:var(--display);font-weight:400;font-size:18px;margin:0;color:var(--pencil)}
+ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.cols>*{min-width:0}
+</style>
+<main>
+  <header>
+    <h1>一笔一画 · first half <span>v3</span></h1>
+    <p class="sub">0:00 to 1:26. Switch between the new cut and the previous one; the playhead and sound carry over.</p>
+  </header>
+
+  <div class="stage">
+    <video id="v3" src="half1_pl_v3_web.mp4" preload="auto" playsinline controls></video>
+    <video id="v2" src="half1_pl_v2_web.mp4" preload="auto" playsinline controls hidden></video>
+  </div>
+
+  <div class="bar">
+    <button id="b3" aria-pressed="true">v3 new</button>
+    <button id="b2" aria-pressed="false">v2 previous</button>
+    <span class="hint">Key: press <b>V</b> to switch, space to play or pause.</span>
+  </div>
+  <div class="jumps" id="jumps"></div>
+
+  <div class="cols">
+    <section>
+      <h2>What changed</h2>
+      <ul>
+        <li><b>Act I backdrop</b>: the thin line skyline is now three parallax layers (pencil clouds, hatched hills, shaded ruins, cypress), and the Eraser rubs them out with a ragged edge.</li>
+        <li><b>Act I props</b>: flowers, bubbles, crate, pit, wall, spring, block-letter words, under-floor brick and paper grain are redrawn at the heroes' pixel size.</li>
+        <li><b>The void</b>: layered grids, guides and coordinate marks in place of flat black; tiles, switches, door, pages, cubes and the rainbow 出发 are redrawn in their original designs.</li>
+        <li><b>Type and HUD</b>: lyric boxes, captions, the REALITY bar and the brush characters are at double density.</li>
+        <li><b>Motion</b>: run cycles follow distance travelled, jumps hang and land, the three heroes no longer move in step, landings and skids throw dust, and the camera eases, looks ahead and shakes on Eraser hits.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Still weak</h2>
+      <ul>
+        <li>The camera push-in on the rainbow 出发 around 1:16 is still blocky.</li>
+        <li>The PAINT IT title card and the FIXTURES / FUNCTIONS block letters are at the old density.</li>
+        <li>The hatch field behind the heroes at 0:56 to 1:01 is busy.</li>
+        <li>The big grey ground in the void is still a flat mass.</li>
+        <li>On the start screen Jade still pops between two poses.</li>
+        <li>The save screen (0:07 to 0:11) is untouched.</li>
+        <li>Jade reaches the start line about 1.3 s earlier and waits there.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script>
+const v3=document.getElementById('v3'),v2=document.getElementById('v2'),b3=document.getElementById('b3'),b2=document.getElementById('b2');
+let cur=v3;
+function show(next){
+  if(next===cur)return;
+  const t=cur.currentTime,playing=!cur.paused;
+  cur.pause();next.currentTime=t;cur.hidden=true;next.hidden=false;cur=next;
+  b3.setAttribute('aria-pressed',String(cur===v3));b2.setAttribute('aria-pressed',String(cur===v2));
+  if(playing)next.play().catch(()=>{});
+}
+b3.addEventListener('click',()=>show(v3));b2.addEventListener('click',()=>show(v2));
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='BUTTON'&&e.key===' ')return;
+  if(e.key==='v'||e.key==='V')show(cur===v3?v2:v3);
+  else if(e.key===' '){e.preventDefault();cur.paused?cur.play().catch(()=>{}):cur.pause();}
+});
+const marks=[[11,'Start screen'],[15,'Eraser chase'],[26,'Parachute'],[31,'Ruins run'],[36,'Into the void'],[43,'Reading pages'],[55,'Fixtures'],[61,'Play tiles'],[67,'Build run'],[72,'出发'],[77.5,'The turn']];
+const j=document.getElementById('jumps');
+for(const [t,label] of marks){
+  const b=document.createElement('button');
+  const m=Math.floor(t/60),s=String(Math.floor(t%60)).padStart(2,'0');
+  b.textContent=m+':'+s+' '+label;
+  b.addEventListener('click',()=>{cur.currentTime=t;cur.play().catch(()=>{});});
+  j.appendChild(b);
+}
+</script>

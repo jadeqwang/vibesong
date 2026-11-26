@@ -42,11 +42,11 @@ function fontCss(f, size) { return `${size || f.size}px "${f.family}"`; }
 const isCJK = (ch) => /[　-鿿＀-￯]/.test(ch);
 
 /** Lay out text into lines of { chars:[{ch,x,adv,color}], w }. */
-function layout(spans, f, size, { maxWidth = 1e9, letterSpacing = 0 } = {}) {
+function layout(spans, f, size, { maxWidth = 1e9, letterSpacing = 0 } = {}, advOf = null) {
   measureCv.font = fontCss(f, size);
   const chars = [];
   for (const sp of spans) for (const ch of Array.from(sp.text)) chars.push({ ch, color: sp.color, span: sp });
-  for (const c of chars) c.adv = c.ch === '\n' ? 0 : Math.round(measureCv.measureText(c.ch).width) + letterSpacing;
+  for (const c of chars) c.adv = c.ch === '\n' ? 0 : (advOf ? advOf(c.ch) : Math.round(measureCv.measureText(c.ch).width)) + letterSpacing;
   const lines = []; let cur = []; let w = 0; let lastBreak = -1;
   for (let i = 0; i < chars.length; i++) {
     const c = chars[i];
@@ -75,6 +75,7 @@ function layout(spans, f, size, { maxWidth = 1e9, letterSpacing = 0 } = {}) {
  * returns { canvas, w, h, chars: [{ch, x, y, w, h, line, i}], ascent, lineH }
  */
 export function raster(spec) {
+  if ((spec.dens || 1) > 1) { const r = rasterHi(spec); if (r) return r; }
   const f = FONTS[spec.font || 'fp12']; const size = spec.size || f.size;
   const spans = spec.spans || [{ text: String(spec.text ?? ''), color: spec.color || PAL.white }];
   for (const s of spans) if (!s.color) s.color = spec.color || PAL.white;
@@ -112,6 +113,83 @@ export function raster(spec) {
   return { canvas: cv, w: W, h: H, chars, ascent, lineH, lines: lines.length };
 }
 
+// ------------------------------------------------------------------ hi-density type (half1_v3; `--art2d pl`, 640x360 grid)
+// Baked 1-bit atlases (tools/sprites/font_hi/bake_fonts.py -> assets/fonts/hi/<key>@<D>.png + .json): the font drawn at D x its
+// size with hinted monochrome rasterisation. raster({ ..., dens: D }) lays the text out in D-times-finer texels and returns the
+// SAME kind of record with w / h / chars / lineH in WORLD units (canvas = w * D x h * D texels), so a caller that positions by
+// r.w / r.h keeps working when it draws the canvas at 1 / D units per texel. Outline, shadow, pad, lineGap, letterSpacing and
+// maxWidth keep their world size. No atlas for the font at that density (or a size override) -> null -> the old raster.
+// TextSprite picks the density of the stage being set up / updated (setTextDens, driven by core/show.js) unless spec.dens is given.
+const HI = new Map();
+let TEXT_DENS = 1;
+export function setTextDens(d) { TEXT_DENS = d > 1 ? d : 1; }
+export const textDens = () => TEXT_DENS;
+export const hasHiFont = (font, dens = 2) => HI.has(font + '@' + dens);
+export async function loadHiFonts(base = '/assets/fonts/hi/') {
+  let idx; try { idx = await (await fetch(base + 'index.json', { cache: 'no-store' })).json(); } catch (e) { console.warn('[text] no hi fonts: ' + e.message); return; }
+  await Promise.all((idx.fonts || []).filter((k) => !HI.has(k)).map(async (k) => {
+    try {
+      const meta = await (await fetch(base + encodeURIComponent(k) + '.json', { cache: 'no-store' })).json();
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = base + encodeURIComponent(k) + '.png'; });
+      const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      HI.set(k, { meta, W: img.width, a: g.getImageData(0, 0, img.width, img.height).data });
+    } catch (e) { console.warn('[text] hi font ' + k + ': ' + (e && e.message)); }
+  }));
+}
+const HI_MISS = new Set();
+function rasterHi(spec) {
+  const key = spec.font || 'fp12', f = FONTS[key], D = spec.dens | 0; const A = HI.get(key + '@' + D);
+  if (!A || !f || f.smooth || (spec.size && spec.size !== f.size)) return null;
+  const size = f.size * D, G = A.meta.glyphs;
+  const spans = spec.spans || [{ text: String(spec.text ?? ''), color: spec.color || PAL.white }];
+  for (const s of spans) if (!s.color) s.color = spec.color || PAL.white;
+  const fb = (ch) => { measureCv.font = fontCss(f, size); return Math.round(measureCv.measureText(ch).width); };
+  const lines = layout(spans, f, size, { maxWidth: (spec.maxWidth ?? 1e9) * D, letterSpacing: (spec.letterSpacing || 0) * D }, (ch) => (G[ch] ? G[ch][6] : fb(ch)));
+  measureCv.font = fontCss(f, size);
+  const m = measureCv.measureText('Hg国');
+  const ascent = Math.ceil(m.fontBoundingBoxAscent ?? size * 0.8), descent = Math.ceil(m.fontBoundingBoxDescent ?? size * 0.2);
+  const lineGap = (spec.lineGap ?? 2) * D, glyphH = size, lineH = glyphH + lineGap;
+  const sh0 = spec.shadow === true ? { dx: 1, dy: -1, color: PAL.black } : spec.shadow;
+  const sh = sh0 ? { dx: sh0.dx * D, dy: sh0.dy * D, color: sh0.color } : null;
+  const o = spec.outline ? D : 0, pad = (spec.pad ?? 0) * D;
+  const padL = pad + o + Math.max(0, -(sh?.dx || 0)), padR = pad + o + Math.max(0, sh?.dx || 0);
+  const padT = pad + o + Math.max(0, sh?.dy || 0), padB = pad + o + Math.max(0, -(sh?.dy || 0));
+  const maxW = Math.max(D, ...lines.map((l) => l.w));
+  const W = Math.ceil((maxW + padL + padR) / D) * D, H = Math.ceil((lines.length * lineH - lineGap + padT + padB) / D) * D;
+  const cv = document.createElement('canvas'); cv.width = Math.max(D, W); cv.height = Math.max(D, H);
+  const g = cv.getContext('2d', { willReadFrequently: true });
+  g.font = fontCss(f, size); g.textBaseline = 'alphabetic';
+  const yOff = Math.round((size + ascent - descent) / 2), emTop = A.meta.ascent - (A.meta.top === 'pil' ? yOff : Math.round(0.88 * size));   // atlas glyph rows are measured from the line top; the em box sits emTop below it
+  const chars = [], blits = []; let idx = 0, anyFb = false;
+  lines.forEach((ln, li) => {
+    const ox = spec.align === 'center' ? Math.floor((maxW - ln.w) / 2 / D) * D : spec.align === 'right' ? maxW - ln.w : 0;
+    for (const c of ln.chars) {
+      const x = padL + ox + c.x, y = padT + li * lineH;
+      const vis = spec.reveal === undefined || idx < spec.reveal;
+      if (vis && c.ch !== ' ') {
+        const col = spec.charColor ? spec.charColor(idx, c.ch) : c.color, e = G[c.ch];
+        if (e) blits.push([e, x, y, col]);
+        else { g.fillStyle = col; g.fillText(c.ch, x, y + yOff); anyFb = true; if (!HI_MISS.has(c.ch)) { HI_MISS.add(c.ch); console.warn('[text] hi font ' + key + '@' + D + ' has no glyph for "' + c.ch + '" (old font used)'); } }
+      }
+      chars.push({ ch: c.ch, x: x / D, y: (H - (y + glyphH)) / D, w: c.adv / D, h: glyphH / D, line: li, i: idx, span: c.span });
+      idx++;
+    }
+  });
+  const im = g.getImageData(0, 0, cv.width, cv.height), d = im.data, CW = cv.width, CH = cv.height;
+  if (anyFb) for (let i = 3; i < d.length; i += 4) d[i] = d[i] >= 128 ? 255 : 0;
+  const hex = (c) => { const v = parseInt(String(c).slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
+  for (const [e, x, y, col] of blits) {
+    const [r, gg, b] = hex(col), x0 = x + e[4], y0 = y + e[5] - emTop;
+    for (let j = 0; j < e[3]; j++) { const yy = y0 + j; if (yy < 0 || yy >= CH) continue;
+      for (let i = 0; i < e[2]; i++) { const xx = x0 + i; if (xx < 0 || xx >= CW || A.a[((e[1] + j) * A.W + e[0] + i) * 4 + 3] < 128) continue; const k = (yy * CW + xx) * 4; d[k] = r; d[k + 1] = gg; d[k + 2] = b; d[k + 3] = 255; } }
+  }
+  if (spec.gradient) { const grad = spec.gradient.map(hex);
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const i = (y * CW + x) * 4; if (!d[i + 3]) continue; const ly = ((y - padT) % lineH + lineH) % lineH, k = Math.min(grad.length - 1, Math.max(0, Math.floor(ly / glyphH * grad.length))); d[i] = grad[k][0]; d[i + 1] = grad[k][1]; d[i + 2] = grad[k][2]; } }
+  g.putImageData(im, 0, 0);
+  if (o || sh) decorate(g, CW, CH, spec.outline, sh, spec.outline8, D);
+  return { canvas: cv, w: CW / D, h: CH / D, chars, ascent: ascent / D, lineH: lineH / D, lines: lines.length, dens: D };
+}
+
 function binarise(g, W, H, gradient, padT, lineH, glyphH) {
   const im = g.getImageData(0, 0, W, H), d = im.data;
   const grad = gradient ? gradient.map((c) => { const v = parseInt(c.slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; }) : null;
@@ -124,7 +202,7 @@ function binarise(g, W, H, gradient, padT, lineH, glyphH) {
   }
   g.putImageData(im, 0, 0);
 }
-function decorate(g, W, H, outline, sh, eight) {
+function decorate(g, W, H, outline, sh, eight, rad = 1) {
   const im = g.getImageData(0, 0, W, H), d = im.data; const src = new Uint8ClampedArray(d);
   const solid = (x, y) => x >= 0 && y >= 0 && x < W && y < H && src[(y * W + x) * 4 + 3] > 0;
   const hex = (c) => { const v = parseInt(c.slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
@@ -135,6 +213,10 @@ function decorate(g, W, H, outline, sh, eight) {
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     if (solid(x, y)) { om[y * W + x] = 2; continue; }
     if (oc && (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1) || (eight && (solid(x - 1, y - 1) || solid(x + 1, y - 1) || solid(x - 1, y + 1) || solid(x + 1, y + 1))))) om[y * W + x] = 1;
+  }
+  for (let r = 1; r < rad && oc; r++) {   // hi-density type: the outline keeps its world thickness (rad texels)
+    const prev = om.slice(), on = (x, y) => x >= 0 && y >= 0 && x < W && y < H && prev[y * W + x] > 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!prev[y * W + x] && (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1) || (eight && (on(x - 1, y - 1) || on(x + 1, y - 1) || on(x - 1, y + 1) || on(x + 1, y + 1))))) om[y * W + x] = 1;
   }
   if (sh) { // shadow = offset copy of glyph+outline mask (dy>0 means down in canvas space? we take dy as world-up)
     const sc = hex(sh.color);
@@ -158,10 +240,12 @@ function decorate(g, W, H, outline, sh, eight) {
 export class TextSprite extends Quad {
   constructor(spec, { anchor = 'bl' } = {}) {
     super(null, 1, 1);
+    this.dens = TEXT_DENS;   // hi-density type: the density of the stage this sprite is built for (1 = the old raster, always when the flag is off)
     this.spec = {}; this.anchorMode = anchor; this._key = ''; this.set(spec);
   }
   set(patch) {
     const spec = { ...this.spec, ...patch };
+    if (this.dens > 1 && spec.dens == null) spec.dens = this.dens;
     const key = JSON.stringify(spec, (k, v) => (typeof v === 'function' ? v.toString() : v));
     if (key === this._key) return this;
     this.spec = spec; this._key = key;

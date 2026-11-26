@@ -20,6 +20,7 @@ import * as THREE from 'three';
 import { pixelCanvas, canvasTex } from './gfx.js';
 import { PAL } from './palette.js';
 import { mulberry32 } from '../util.js';
+import { textDens } from './text.js';
 
 // ------------------------------------------------------------------ time warps
 export function freeze(t, a, b, { shift = false } = {}) { if (t >= a && t < b) return a; return t >= b && shift ? t - (b - a) : t; }
@@ -47,11 +48,11 @@ export function shake(t, events, { amp = 2, dur = 0.25, freq = 30, seed = 1 } = 
 // ------------------------------------------------------------------ atlas + batch
 export class Atlas {
   constructor(size = 1024) { this.size = size; this.cv = pixelCanvas(size, size); this.g = this.cv.getContext('2d'); this.map = new Map(); this.x = 1; this.y = 1; this.rowH = 0; this.tex = null; }
-  add(name, cv, anchor = [cv.width / 2, cv.height / 2]) {
+  add(name, cv, anchor = [cv.width / 2, cv.height / 2], k = 0) {   // k (half1_v3): world units per texel of this entry (0 = 1); Batch.draw scales by it
     if (this.map.has(name)) return this;
     if (this.x + cv.width + 1 > this.size) { this.x = 1; this.y += this.rowH + 1; this.rowH = 0; }
     this.g.drawImage(cv, this.x, this.y);
-    this.map.set(name, { x: this.x, y: this.y, w: cv.width, h: cv.height, anchor });
+    this.map.set(name, k ? { x: this.x, y: this.y, w: cv.width, h: cv.height, anchor, k } : { x: this.x, y: this.y, w: cv.width, h: cv.height, anchor });
     this.x += cv.width + 1; this.rowH = Math.max(this.rowH, cv.height);
     if (this.tex) this.tex.needsUpdate = true;
     return this;
@@ -82,9 +83,9 @@ export class Batch extends THREE.InstancedMesh {
   /** draw atlas entry `name` with its anchor at (x, y). o: { sx, sy, flip, color (multiply), solid (replace colour), snap=true, rot } */
   draw(name, x, y, o = {}) {
     const e = this.atlas.map.get(name); if (!e || this.n >= this.cap) return this;
-    const sx = (o.sx ?? o.s ?? 1) * (o.flip ? -1 : 1), sy = o.sy ?? o.s ?? 1, S = this.atlas.size;
+    const ek = e.k || 1, sx = (o.sx ?? o.s ?? 1) * (o.flip ? -1 : 1) * ek, sy = (o.sy ?? o.s ?? 1) * ek, S = this.atlas.size;
     let X = x - e.anchor[0] * sx, Y = y - e.anchor[1] * sy;
-    if (o.snap !== false) { X = Math.round(X); Y = Math.round(Y); }
+    if (o.snap !== false) { const d = this.dens || 1; X = Math.round(X * d) / d; Y = Math.round(Y * d) / d; }   // batch.dens = 2 (opt-in, half1_v3): snap to the 640x360 grid instead of whole units
     this._m.makeScale(e.w * sx, e.h * sy, 1); if (o.rot) this._m.premultiply(new THREE.Matrix4().makeRotationZ(o.rot));
     this._m.setPosition(X, Y, 0); this.setMatrixAt(this.n, this._m);
     this.rects.setXYZW(this.n, e.x / S, 1 - (e.y + e.h) / S, e.w / S, e.h / S);
@@ -122,13 +123,13 @@ export function dust(batch, t, t0, x, y, { n = 6, seed = 1, dur = 0.35, spread =
   }
 }
 /** ballistic debris (crumbs/rubble/sparks): names array, from (x,y) with velocity spread, gravity g */
-export function debris(batch, t, t0, x, y, { n = 10, seed = 1, dur = 0.8, vx = [-60, 60], vy = [40, 140], g = 420, names = ['crumb0', 'crumb1', 'crumb2'], color, floor = -1e9 } = {}) {
+export function debris(batch, t, t0, x, y, { n = 10, seed = 1, dur = 0.8, vx = [-60, 60], vy = [40, 140], g = 420, names = ['crumb0', 'crumb1', 'crumb2'], color, floor = -1e9, scale } = {}) {
   const s = t - t0; if (s < 0 || s > dur) return;
   const r = mulberry32(seed * 7919 + 1);
   for (let i = 0; i < n; i++) {
     const a = vx[0] + (vx[1] - vx[0]) * r(), b = vy[0] + (vy[1] - vy[0]) * r(), nm = names[Math.floor(r() * names.length)];
     const yy = Math.max(floor, y + b * s - 0.5 * g * s * s);
-    batch.draw(nm, x + a * s, yy, color ? { color } : {});
+    batch.draw(nm, x + a * s, yy, scale ? { s: scale, ...(color ? { color } : {}) } : color ? { color } : {});
   }
 }
 /** sparkle twinkles around a point */
@@ -140,7 +141,7 @@ export function sparkle(batch, t, t0, x, y, { n = 5, seed = 1, dur = 0.5, r: R =
 // ------------------------------------------------------------------ backgrounds
 const BG_VS = 'varying vec2 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xy; gl_Position = projectionMatrix * viewMatrix * w; }';
 const PAPER_FS = /* glsl */`
-  uniform vec3 uPaper, uHi, uLo, uSpeck, uBlank, uMissA, uMissB, uRule; uniform float uBlankX, uMissing, uRules, uMissCell, uTime;
+  uniform vec3 uPaper, uHi, uLo, uSpeck, uBlank, uMissA, uMissB, uRule; uniform float uBlankX, uMissing, uRules, uMissCell, uTime, uK;
   varying vec2 vW;
   float h21(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
@@ -148,15 +149,20 @@ const PAPER_FS = /* glsl */`
     float m[16] = float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.); return (m[i] + 0.5) / 16.0; }
   void main(){
     vec2 p = floor(vW);
-    float n = vn(p * 0.11) * 0.5 + vn(p * 0.37) * 0.3 + h21(p) * 0.2;
+    // half1_v3 (core): uK = grain cells per world unit (1 = the 320x180 grid; 2 under --art2d pl for first-half stages). The tonal
+    // patches keep their world size; the dither dots, specks and the rubbed edge are drawn on the finer grid. uK = 1 is the old maths.
+    vec2 pf = floor(vW * uK), pu = pf / uK;
+    float n = vn(pu * 0.11) * 0.5 + vn(pu * 0.37) * 0.3 + h21(pf) * 0.2;
     vec3 c = uPaper;
-    float b = bayer4(p);
+    float b = bayer4(pf);
     if (n > 0.66 && b > 0.72) c = uLo; else if (n < 0.30 && b > 0.66) c = uHi;
-    if (h21(p + 0.37) > 0.997) c = uSpeck;
+    if (uK > 1.5 && c == uPaper && n > 0.56 && n <= 0.66 && b > 0.88) c = mix(uPaper, uLo, 0.5);   // a half-tone step into the darker patches
+    if (h21(pf + 0.37) > (uK > 1.5 ? 0.99925 : 0.997)) c = uSpeck;
     if (uRules > 0.0 && mod(p.y, uRules) < 1.0) c = mix(c, uRule, 0.55);
     // erased: blank white paper left of uBlankX (ragged rubbing edge)
-    float edge = uBlankX + (vn(vec2(p.y * 0.25, 3.0)) - 0.5) * 10.0;
-    if (p.x < edge) c = uBlank;
+    float edge = uBlankX + (vn(vec2(pu.y * 0.25, 3.0)) - 0.5) * 10.0;
+    if (pu.x < edge) c = uBlank;
+    else if (uK > 1.5 && pu.x < edge + 2.0 && b < (edge + 2.0 - pu.x) * 0.45) c = uBlank;   // 2x: a stippled two-unit fringe instead of a hard step
     // missing-texture checkerboard creeping in
     if (uMissing > 0.0) {
       vec2 cell = floor(p / 16.0);
@@ -184,9 +190,9 @@ class ViewQuad extends THREE.Mesh {
   cover(cam, m = 16) { this.position.set(cam.left - m, cam.bottom - m, 0); this.scale.set(cam.vw + 2 * m, cam.vh + 2 * m, 1); return this; }
 }
 export class PaperBG extends ViewQuad {
-  constructor({ rules = 0 } = {}) {
+  constructor({ rules = 0, dens = null } = {}) {
     const u = { uPaper: col(PAL.paper), uHi: col(PAL.paperHi), uLo: col(PAL.paperLo), uSpeck: col(PAL.paperSpeck), uBlank: col(PAL.blank),
-      uMissA: col(PAL.missingA), uMissB: col(PAL.missingB), uRule: col('#c9d3e6'), uBlankX: { value: -1e9 }, uMissing: { value: 0 }, uRules: { value: rules }, uMissCell: { value: 4 }, uTime: { value: 0 } };
+      uMissA: col(PAL.missingA), uMissB: col(PAL.missingB), uRule: col('#c9d3e6'), uBlankX: { value: -1e9 }, uMissing: { value: 0 }, uRules: { value: rules }, uMissCell: { value: 4 }, uTime: { value: 0 }, uK: { value: dens ?? (textDens() > 1 ? 2 : 1) } };
     super(new THREE.ShaderMaterial({ uniforms: u, vertexShader: BG_VS, fragmentShader: PAPER_FS, depthTest: false, depthWrite: false }));
     this.u = u;
   }

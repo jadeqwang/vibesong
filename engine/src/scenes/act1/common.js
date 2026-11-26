@@ -9,6 +9,7 @@ import { Z } from '../../core/stage2d.js';
 import * as THREE from 'three';
 import * as T from '../../show/timing.js';
 import { panel } from '../../core/ui.js';
+import { addParticlesHi, speedLineHi, toCanvas } from './art_hi.js';
 
 /** Title layout in world px (zoom-1 framing = the 320x180 screen). */
 export const TITLE = { size: 64, y0: 74, xs: [17, 91, 165, 239], chars: ['一', '笔', '一', '画'], pinyin: ['yī', 'bǐ', 'yī', 'huà'] };
@@ -59,12 +60,21 @@ export class PencilRig {
 }
 
 /** Act I atlas: particles, flowers, speed lines, eraser crumbs (from the strip), tiles. */
-export function act1Atlas(lib) {
-  const a = addParticleSprites(new Atlas(1024));
+export function act1Atlas(lib, hi = null) {
+  const a = new Atlas(hi ? 2048 : 1024);
+  if (hi) {   // half1_v3 (art2d 'pl'): 2x versions registered FIRST under the same names with k = 0.5 (Atlas.add keeps the first; Batch.draw scales by k)
+    addParticlesHi(a);
+    for (const L of [6, 10, 14]) a.add('speed' + L, speedLineHi(L), [L * 2, 0], 0.5);
+    [8, 12, 16, 20, 24].forEach((r) => a.add('arc' + r, arcCanvas(r * 2), [0, r * 2 + 1], 0.5));
+    if (hi.flowers) [0, 1, 5, 3, 4, 2, 6].forEach((row, i) => { for (let s = 0; s <= 4; s++) a.add(`flower${i}_${s}`, toCanvas(hi.flowers, s * 32, row * 32, 32, 32), [16, 0], 0.5); });
+  }
+  addParticleSprites(a);
   FLOWER_COLORS.forEach((c, i) => { for (let s = 0; s <= 4; s++) a.add(`flower${i}_${s}`, flowerCanvas(i, s), [2, 0]); });
   for (const L of [6, 10, 14]) a.add('speed' + L, pixelCanvas(L, 1, (g, px) => px(0, 0, PAL.g3, L, 1)), [L, 0]);
   [8, 12, 16, 20, 24].forEach((r) => a.add('arc' + r, arcCanvas(r), [0, r + 1]));
-  if (lib?.has('eraser_crumbs')) { const sp = lib.get('eraser_crumbs'); a.addStrip('ecrumb', sp.img, sp.w, sp.h, sp.n, [7, 7]); }
+  const qc = lib?.pl && lib.pl.get('eraser_crumbs');   // art2d 'pl': 2x crumbs (drawn at a.ecrumbScale; engine/checkpoints/art2d_pl.md)
+  if (qc) { const d = qc.east; a.addStrip('ecrumb', d.img, d.w, d.h, d.n, [d.w / 2, d.h / 2]); a.ecrumbScale = qc.k; }
+  else if (lib?.has('eraser_crumbs')) { const sp = lib.get('eraser_crumbs'); a.addStrip('ecrumb', sp.img, sp.w, sp.h, sp.n, [7, 7]); }
   return a;
 }
 

@@ -192,9 +192,11 @@ export function meshGrid(G, palette, pivot, s, look = {}) {
   for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { if (!occ[i + nx * (j + ny * k)]) continue;
     cnt++; if (i < i0) i0 = i; if (i > i1) i1 = i; if (j < j0) j0 = j; if (j > j1) j1 = j; if (k < k0) k0 = k; if (k > k1) k1 = k; }
   if (!cnt) return null;
+  // r7 (FIGDESIGN 'r7' only): per-voxel tone (r7kit.js tonePart) -> the material's ramp colour; G.tone is absent on every r6 model
+  const tone = G.tone || null, rp = tone ? matNames.map((n) => { const r = G.ramp && G.ramp[n]; if (!r) return null; const o = {}; for (const [t, hx] of Object.entries(r)) o[t] = rgb(hx); return o; }) : null;
   const sx = i1 - i0 + 1, sy = j1 - j0 + 1, sz = k1 - k0 + 1; const o2 = new Uint8Array(sx * sy * sz), col = new Uint8Array(sx * sy * sz * 3);
   for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const n = i + nx * (j + ny * k); if (!occ[n]) continue;
-    const q = (i - i0) + sx * ((j - j0) + sy * (k - k0)); o2[q] = 1; const c = pal[mat[n]]; col[q * 3] = c[0]; col[q * 3 + 1] = c[1]; col[q * 3 + 2] = c[2]; }
+    const q = (i - i0) + sx * ((j - j0) + sy * (k - k0)); o2[q] = 1; const c = (tone && tone[n] && rp[mat[n]] && rp[mat[n]][tone[n]]) || pal[mat[n]]; col[q * 3] = c[0]; col[q * 3 + 1] = c[1]; col[q * 3 + 2] = c[2]; }
   const pv = pivot || [0, 0, 0];
   const geo = meshVoxelGrid({ nx: sx, ny: sy, nz: sz, occ: o2, col }, { s: s * h, origin: [(X0 + i0 * h - pv[0]) * s, (Y0 + j0 * h - pv[1]) * s, (Z0 + k0 * h - pv[2]) * s],
     ao: look.ao ?? 0.3, jitter: look.jitter || 0, edge: look.edge || 0, inset: look.inset ?? 0.14, hashOrigin: [I0 + i0, J0 + j0, K0 + k0], edgeAttr: !!look.edgeAttr });
@@ -268,9 +270,9 @@ export function voxelizeParts(M, partNames, pivots, s, res = 1, look = {}) {
   for (const pn of partNames) {
     const prims = M.prims.filter((p) => p.part === pn); if (!prims.length) continue;
     const sub = { prims, palette: M.palette, cuts: (M.cuts || []).filter((c) => !c.parts || c.parts.includes(pn)), decals: (M.decals || []).filter((d) => !d.parts || d.parts.includes(pn)) };
-    const G = voxelize(sub, res);
+    const G = voxelize(sub, res); if (M.post) M.post(G, pn);   // r7: tone pass (undefined for r6 models)
     for (let n = 0; n < G.occ.length; n++) if (G.occ[n]) { voxels++; const j = Math.floor(n / G.nx) % G.ny; top = Math.max(top, G.Y0 + (j + 1) * G.h); }
-    const m = meshGrid(G, M.palette, pivots[pn], s, look); if (m) { m.palette = M.palette; parts[pn] = m; }
+    const m = meshGrid(G, M.palette, pivots[pn], s, (M.partLook && M.partLook[pn]) || look); if (m) { m.palette = M.palette; parts[pn] = m; }   // r8: optional per-part look (grafted head; r6 models have none)
   }
   return { parts, voxels, top };
 }

@@ -1,0 +1,104 @@
+<title>Act II Fixes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one editor-canvas column; the player is the page, notes sit under it like a level log. */
+:root{
+  --void:#0d0d0f; --panel:#17171b; --grid:#26262c; --paper:#ece6d8; --dim:#9a968c; --pencil:#f2c230; --rule:#34343b;
+  --display:"DotGothic16","IBM Plex Sans",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--void);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+main{max-width:1080px;margin-inline:auto;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:.02em;text-wrap:balance}
+h1 span{color:var(--pencil)}
+p{margin:0;max-width:68ch}
+.sub{color:var(--dim)}
+.stage{background:#000;border:1px solid var(--rule);aspect-ratio:16/9;max-width:100%;position:relative}
+.stage video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font-family:var(--display);font-size:15px;background:var(--panel);color:var(--paper);border:1px solid var(--rule);
+  padding:8px 14px;cursor:pointer;border-radius:2px}
+button:hover{border-color:var(--dim)}
+button:focus-visible{outline:2px solid var(--pencil);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--pencil);color:#16130a;border-color:var(--pencil)}
+.jumps{display:flex;flex-wrap:wrap;gap:8px}
+.jumps button{font-family:var(--body);font-size:13px;padding:5px 10px}
+.hint{color:var(--dim);font-size:13px}
+section{background:var(--panel);border:1px solid var(--rule);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+h2{font-family:var(--display);font-weight:400;font-size:18px;margin:0;color:var(--pencil)}
+ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.cols>*{min-width:0}
+.win{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+<main>
+  <header>
+    <h1>一笔一画 · act II <span>duck + switches</span></h1>
+    <p class="sub">Two short windows at 540p with sound, rendered from the same tree twice: before (current) and after (<code>--act2fix v1</code>). Pick a window, then switch with the buttons or V; the playhead and sound carry over.</p>
+  </header>
+
+  <div class="win" id="wins">
+    <button data-w="a" aria-pressed="true">0:54 to 0:59 · the duck</button>
+    <button data-w="b" aria-pressed="false">0:58.5 to 1:03 · the switches</button>
+  </div>
+
+  <div class="stage">
+    <video id="a_after" src="a_after_v1.mp4" preload="auto" playsinline controls></video>
+    <video id="a_before" src="a_before_v1.mp4" preload="auto" playsinline controls></video>
+    <video id="b_after" src="b_after_v1.mp4" preload="auto" playsinline controls></video>
+    <video id="b_before" src="b_before_v1.mp4" preload="auto" playsinline controls></video>
+  </div>
+
+  <div class="bar">
+    <button id="bAfter" aria-pressed="true">after (fix)</button>
+    <button id="bBefore" aria-pressed="false">before</button>
+    <span class="hint">Key: press <b>V</b> to switch, space to play or pause. The timer starts at the window's start (0:54 or 0:58.5).</span>
+  </div>
+  <div class="jumps" id="jumps"></div>
+
+  <div class="cols">
+    <section>
+      <h2>What changed</h2>
+      <ul><li><b>The duck stays.</b> It used to vanish at 0:55.9. Now it stays on the ground next to Max to the end of the chorus. It hops when the pencil sweep draws the ground under it (0:56.1).</li>
+        <li><b>"Functions" colours the duck.</b> When the rainbow flood from Jade's pencil reaches it (0:57.5, on the touch), it goes from grey to yellow with an orange beak: a quick left-to-right fill, a white pop and a small hop. Then it stays yellow.</li>
+        <li><b>The switches light up.</b> At each guitar hit (0:59.6, 1:00.0, 1:00.4) the button flashes yellow, then settles into its own colour and stays: 1 green (spring), 2 blue (lift), 3 orange (door). Each has a pencil-rainbow stripe along the top. The wire from each switch to its function takes the same colour.</li></ul>
+    </section>
+    <section>
+      <h2>Still weak</h2>
+      <ul><li>The spring, lift and door the switches power are still grey; only the switches and wires are in colour.</li>
+        <li>Max's run-in at 1:00.4 passes right in front of the duck, so his muzzle flash covers it for a few frames.</li>
+        <li>The duck is drawn behind everything, so the heroes always pass in front of it.</li></ul>
+    </section>
+  </div>
+</main>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const V={a:{after:document.getElementById('a_after'),before:document.getElementById('a_before'),t0:54},b:{after:document.getElementById('b_after'),before:document.getElementById('b_before'),t0:58.5}};
+const bA=document.getElementById('bAfter'),bB=document.getElementById('bBefore');
+const ab=ABSwitch.create({stage:document.querySelector('.stage'),version:'act2-'+Date.now()});
+ab.add(V.a.after,'duck: after (fix)');ab.add(V.a.before,'duck: before');ab.add(V.b.after,'switches: after (fix)');ab.add(V.b.before,'switches: before');
+let w='a',ver='after';ab.start(V.a.after);
+function sync(){
+  bA.setAttribute('aria-pressed',String(ver==='after')); bB.setAttribute('aria-pressed',String(ver==='before'));
+  document.querySelectorAll('#wins button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===w)));
+}
+function show(nw,nv,keep=true){
+  const next=V[nw][nv]; if(next===ab.cur&&!ab.busy)return;
+  const k=keep&&nw===w; w=nw; ver=nv; sync(); buildJumps();
+  ab.show(next,{keep:k});
+}
+bA.addEventListener('click',()=>show(w,'after'));bB.addEventListener('click',()=>show(w,'before'));
+document.querySelectorAll('#wins button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.w,ver,false)));
+ab.bindKeys(()=>show(w,ver==='after'?'before':'after'));
+const MARKS={a:[[55.5,'Duck by Max'],[55.9,'Was: duck gone'],[56.0,'Sweep hop'],[57.3,'Functions touch'],[57.5,'Duck goes yellow']],
+  b:[[59.4,'Switch 1'],[59.85,'Switch 2'],[60.3,'Switch 3'],[61.5,'Lit switches, wide']]};
+const fmt=t=>{const m=Math.floor(t/60),s=(t%60).toFixed(1).padStart(4,'0');return m+':'+s;};
+function buildJumps(){const j=document.getElementById('jumps');j.textContent='';
+  for(const [t,label] of MARKS[w]){const b=document.createElement('button');b.textContent=fmt(t)+' '+label;
+    b.addEventListener('click',()=>ab.jump(t-V[w].t0));j.appendChild(b);}}
+buildJumps();
+</script>

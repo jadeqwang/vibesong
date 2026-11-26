@@ -1,0 +1,5 @@
+{ "_doc": "jade_trans (engine/checkpoints/jade_trans.md): pixel Jade sing f0 -> stand (drum f0) in-betweens. Loaded ONLY with --jadetrans (core/art2d.js). v1 = animate_image first/last (job 7e3e8766), v1b = animate_character v3 HairDown (group 0b09dbfd). Build: tools/sprites/pl_anims/jade_trans.py",
+  "entries": [
+  {"hero": "jade", "old_strip": "jade_sing_to_stand_v1", "dir": "east", "src": "jade_v4/strips/jade_sing_to_stand_v1/east", "frames": 5, "fps": 12, "loop": false, "canvas": [124, 124], "anchor": [62, 104]},
+  {"hero": "jade", "old_strip": "jade_sing_to_stand_v1b", "dir": "east", "src": "jade_v4/strips/jade_sing_to_stand_v1b/east", "frames": 5, "fps": 12, "loop": false, "canvas": [124, 124], "anchor": [62, 104]}
+] }

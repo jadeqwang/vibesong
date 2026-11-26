@@ -9,8 +9,9 @@
 //   Banner       centred stamped text on a panel (LEVEL 1-1 · DRAFT, LEVEL NOT FOUND ...)
 import * as THREE from 'three';
 import { Quad, rect, canvasTex, pixelCanvas } from './gfx.js';
-import { TextSprite } from './text.js';
-import { panelCanvas, iconCanvas, bubbleCanvas } from './props.js';
+import { TextSprite, textDens } from './text.js';
+import { panelCanvas, iconCanvas, bubbleCanvas, panelCanvasHi, subBoxCanvasHi, bubbleCanvasHi } from './props.js';
+import { quietRandom } from './art2d.js';
 import { PAL, hexToRgb } from './palette.js';
 import { CAST, HUD_ORDER } from '../show/cast.js';
 import { SUBS } from '../show/subtitles.js';
@@ -18,7 +19,10 @@ import * as T from '../show/timing.js';
 
 const texCache = new Map();
 function panelTex(w, h, style) { const k = `${w}x${h}:${style}`; if (!texCache.has(k)) texCache.set(k, canvasTex(panelCanvas(w, h, style))); return texCache.get(k); }
-export function panel(w, h, style) { return new Quad(panelTex(w, h, style), w, h); }
+// half1_v3: under --art2d pl a first-half entry (textDens() > 1) gets the 2x panel art. The 1x texture is still created (same
+// THREE object count as flag off: the RNG rule in checkpoints/art2d_pl.md); the 2x one is made under quietRandom.
+function panelTexHi(w, h, style) { const k = `${w}x${h}:${style}@2`; if (!texCache.has(k)) texCache.set(k, quietRandom(() => canvasTex(panelCanvasHi(w, h, style)))); return texCache.get(k); }
+export function panel(w, h, style) { const t1 = panelTex(w, h, style); return new Quad(textDens() > 1 && Number.isInteger(w) && Number.isInteger(h) ? panelTexHi(w, h, style) : t1, w, h); }
 
 // ------------------------------------------------------------------ HUD
 export const HUD_H = 36;
@@ -165,11 +169,13 @@ export function subtitleFor(t, id, { lit = SUB_LIT, unlit = SUB_UNLIT, hold = 0.
 
 /** the pixel version of the one subtitle style (see SUB_* above): fixed slot, bottom centre (y is ignored since v4) */
 const SUB_ALPHA = 0.62;
+const subTex = new Map();
 export class Subtitle extends THREE.Group {
   constructor({ maxWidth = 300 } = {}) {
     super();
     this.y = SUB_Y; this.maxWidth = maxWidth;
     this.box = rect(1, 1, PAL.subBox, SUB_ALPHA); this.add(this.box);
+    this.hi = textDens() > 1; this._bk = '';   // half1_v3: rounded 2x box art under --art2d pl
     this.top = new TextSprite({ text: '', font: 'fp12', maxWidth, align: 'center', shadow: { dx: 1, dy: -1, color: '#000000' } }, { anchor: 'bc' }); this.add(this.top);
     this.bot = new TextSprite({ text: '', font: 'fp10', color: SUB_BOT, maxWidth, align: 'center', shadow: { dx: 1, dy: -1, color: '#000000' } }, { anchor: 'bc' }); this.add(this.bot);
     this.visible = false;
@@ -185,6 +191,7 @@ export class Subtitle extends THREE.Group {
     h += pad - 1;
     const w = Math.max(c.top ? this.top.w : 0, c.bot ? this.bot.w : 0) + 10;
     this.box.setSize(w, h); this.box.place(160 - Math.floor(w / 2), y);
+    if (this.hi) { const k = `${w}x${h}`; if (k !== this._bk) { this._bk = k; let tx = subTex.get(k); if (!tx) { tx = quietRandom(() => canvasTex(subBoxCanvasHi(w, h))); subTex.set(k, tx); } this.box.material.setMap(tx); this.box.material.setColor(0xffffff); } }
     this.box.material.uniforms.opacity.value = SUB_ALPHA * opacity; this.top.opacity = opacity; this.bot.opacity = opacity;
     return this;
   }
@@ -225,7 +232,7 @@ export class PromptBox extends THREE.Group {
 }
 export class Bubble extends THREE.Group {
   constructor(spec = {}) {
-    super(); this.bg = new Quad(null, 1, 1); this.add(this.bg);
+    super(); this.bg = new Quad(null, 1, 1); this.add(this.bg); this.hi = textDens() > 1;
     this.text = new TextSprite({ text: '', font: 'fp12', color: PAL.ink, ...spec }, { anchor: 'bl' }); this.add(this.text); this._k = ''; this.text.userData.dz = 0.5;
   }
   /** s: { text|spans, x, y (tail tip), reveal } */
@@ -235,7 +242,7 @@ export class Bubble extends THREE.Group {
     this.text.set({ text: s.text, spans: s.spans, reveal: s.reveal }); this.text.setScale(sc);
     const tw = this.text.w * sc, th = this.text.h * sc;
     const w = tw + 10 + 2 * sc, h = th + 7 + sc, tail = 10, k = `${w}x${h}`;
-    if (k !== this._k) { this._k = k; this.bg.material.setMap(canvasTex(bubbleCanvas(w, h, tail))); this.bg.setSize(w, h + 5); }
+    if (k !== this._k) { this._k = k; const t1 = canvasTex(bubbleCanvas(w, h, tail)); this.bg.material.setMap(this.hi && Number.isInteger(w) && Number.isInteger(h) ? quietRandom(() => canvasTex(bubbleCanvasHi(w, h, tail))) : t1); this.bg.setSize(w, h + 5); }
     this.bg.place(s.x - tail - 1, s.y); this.text.place(s.x - tail - 1 + 5 + sc, s.y + 5 + 3 + Math.floor(sc / 2)); return this;
   }
 }

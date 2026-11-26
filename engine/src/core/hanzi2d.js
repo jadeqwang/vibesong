@@ -13,6 +13,7 @@
 import * as THREE from 'three';
 import { loadHanzi, voxelizeHanzi } from '../hanzi.js';
 import { PAL } from './palette.js';
+import { textDens } from './text.js';
 
 const cacheData = new Map();
 async function getData(ch) { if (!cacheData.has(ch)) cacheData.set(ch, await loadHanzi(ch)); return cacheData.get(ch); }
@@ -21,7 +22,7 @@ const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMat
 const FS = /* glsl */`
   uniform sampler2D tData; uniform float uSize; uniform float uProg[32]; uniform float uStyle; uniform float uTime;
   uniform vec3 uG0, uG1, uG2, uG3, uTip, uColor; uniform float uShadow; uniform vec3 uShadowCol;
-  uniform vec2 uFloodC; uniform float uFloodR, uFloodW; uniform float uErase, uEraseX, uAlpha, uHueShift, uTipAmt; uniform float uDim[32]; uniform float uHi[32]; uniform vec3 uDimCol, uHiCol;
+  uniform vec2 uFloodC; uniform float uFloodR, uFloodW; uniform float uErase, uEraseX, uAlpha, uHueShift, uTipAmt, uPix, uK; uniform float uDim[32]; uniform float uHi[32]; uniform vec3 uDimCol, uHiCol;
   varying vec2 vUv;
   vec3 hue(float h){ return clamp(abs(fract(h + vec3(0.0, 2.0/3.0, 1.0/3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0); }
   float h21(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -34,8 +35,8 @@ const FS = /* glsl */`
     int s = int(d.r * 255.0 + 0.5) - 1; float p = d.g; float e = d.b * 255.0;
     float prog = uProg[s];
     if (p > prog + 0.0001 || prog <= 0.0) discard;
-    vec2 tp = floor(vUv * uSize);
-    if (uEraseX > -1e8 && tp.x < uEraseX + h21(vec2(tp.y, 7.0)) * 3.0) discard;   // rubbed out left of a world-x line
+    vec2 tp = floor(vUv * uSize);                // texture cells (uK cells per world unit; uK = 1 unless the 2x build below)
+    if (uEraseX > -1e8 && tp.x < uEraseX * uK + h21(vec2(tp.y, 7.0)) * 3.0 * uK) discard;   // rubbed out left of a world-x line
     if (uErase > 0.0 && h21(tp + 3.1) < uErase) discard;                            // pixel dissolve
     if (uShadow > 0.5) { gl_FragColor = vec4(uShadowCol, uAlpha); return; }
     float n = h21(tp); float bay = bayer4(tp);
@@ -45,13 +46,17 @@ const FS = /* glsl */`
     if (e > 1.0 && streak > 0.72 && n > 0.45) gcol = uG1;
     if (e <= 1.0 && n > 0.8) gcol = uG3;
     vec3 rcol = hue(p * 0.55 + float(s) * 0.137 + uHueShift) ; rcol = s2l(mix(rcol, vec3(1.0), e <= 1.0 ? 0.35 : 0.0) * (e > 2.5 ? 0.92 : 1.0));
+    // half1_v3 (uPix = 1, set by scenes under art2d 'pl'; default 0 = the smooth ramp): pixel-art rainbow = 12 hue bands with an
+    // ordered-dither edge between bands, a dark outline cell, a light inner rim, a faint dither tooth in the core
+    if (uPix > 0.5) { float hq = (floor((p * 0.55 + float(s) * 0.137 + uHueShift) * 12.0 + (bay - 0.5) * 0.9) + 0.5) / 12.0; vec3 hc = hue(hq);
+      rcol = s2l(e <= 1.0 ? hc * 0.38 : e <= 2.0 ? mix(hc, vec3(1.0), 0.42) : hc * (bay > 0.8 ? 0.86 : 1.0)); }
     vec3 col = gcol;
     if (uStyle > 0.5 && uStyle < 1.5) col = rcol;
     else if (uStyle > 1.5 && uStyle < 2.5) col = e <= 1.0 ? uG1 : uG0;
     else if (uStyle > 2.5 && uStyle < 3.5) col = e <= 1.0 ? vec3(0.55, 0.65, 1.0) : vec3(1.0);
     else if (uStyle > 3.5) col = uColor * (e <= 1.0 ? 0.8 : 1.0);
     // flood: graphite -> rainbow with an ordered-dither (coloured pencil) edge
-    if (uFloodR > 0.0) { float dd = (uFloodR - distance(tp, uFloodC)) / max(uFloodW, 1.0); if (dd > bay * 1.0 - 0.0) col = rcol; else if (dd > -0.6 && bay > 0.6) col = mix(col, rcol, 0.5); }
+    if (uFloodR > 0.0) { float dd = (uFloodR - distance(tp / uK, uFloodC)) / max(uFloodW, 1.0); if (dd > bay * 1.0 - 0.0) col = rcol; else if (dd > -0.6 && bay > 0.6) col = mix(col, rcol, 0.5); }
     // the drawing tip glows
     float tip = (prog < 0.999) ? (1.0 - smoothstep(0.0, 0.07, prog - p)) : 0.0;
     col = mix(col, uTip, tip * uTipAmt);
@@ -65,7 +70,7 @@ const lin = (hex) => new THREE.Color(hex); // THREE.Color(hex) is linear (ColorM
 
 export class Hanzi2D {
   static async create(ch, opts = {}) { return new Hanzi2D(ch, await getData(ch), opts); }
-  constructor(ch, data, { size = 64, style = 'graphite', shadow = true, shadowColor = '#cdbf9f', tip = PAL.g4, bold = Math.round(size / 64) } = {}) {
+  constructor(ch, data, { size = 64, style = 'graphite', shadow = true, shadowColor = '#cdbf9f', tip = PAL.g4, bold = Math.round(size / 64), dens = null } = {}) {
     this.ch = ch; this.data = data; this.size = size; this.n = data.strokes.length;
     const vox = voxelizeHanzi(data, { cells: size }); this.vox = vox;
     // bold: dilate the strokes by `bold` cells (pixel glyphs read thin at game resolution)
@@ -77,16 +82,31 @@ export class Hanzi2D {
       }
       for (const v of vox.voxels) v.edge += 1; for (const v of add) v.edge = 1; vox.voxels.push(...add);
     }
-    const buf = new Uint8Array(size * size * 4);
-    for (const v of vox.voxels) { const i = (v.gy * size + v.gx) * 4; buf[i] = v.stroke + 1; buf[i + 1] = Math.round(v.param * 255); buf[i + 2] = Math.min(255, v.edge); buf[i + 3] = 255; }
-    const tex = new THREE.DataTexture(buf, size, size, THREE.RGBAFormat, THREE.UnsignedByteType);
+    // half1_v3 (core): under --art2d pl a first-half stage (textDens() > 1) draws the strokes from a voxelisation K times finer
+    // (K cells per world unit, on the 640x360 grid): same footprint, same stroke data, half-unit rim / streak / grain. Platform
+    // logic (grid, par, vox, topAt, solid ...) keeps the 1-cell-per-unit build above, so choreography is unchanged.
+    const K = this.K = dens ?? (textDens() > 1 ? 2 : 1), cells = size * K; let tv = vox;
+    if (K > 1) {
+      tv = voxelizeHanzi(data, { cells });
+      for (let b = 0; b < bold * K; b++) {
+        const occ = new Map(tv.voxels.map((v) => [v.gy * cells + v.gx, v])); const add = [];
+        for (const v of tv.voxels) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const x = v.gx + dx, y = v.gy + dy; if (x < 0 || y < 0 || x >= cells || y >= cells) continue;
+          const k = y * cells + x; if (occ.has(k)) continue; const nv = { gx: x, gy: y, stroke: v.stroke, param: v.param, edge: 0 }; occ.set(k, nv); add.push(nv);
+        }
+        for (const v of tv.voxels) v.edge += 1; for (const v of add) v.edge = 1; tv.voxels.push(...add);
+      }
+    }
+    const buf = new Uint8Array(cells * cells * 4);
+    for (const v of tv.voxels) { const i = (v.gy * cells + v.gx) * 4; buf[i] = v.stroke + 1; buf[i + 1] = Math.round(v.param * 255); buf[i + 2] = Math.min(255, v.edge); buf[i + 3] = 255; }
+    const tex = new THREE.DataTexture(buf, cells, cells, THREE.RGBAFormat, THREE.UnsignedByteType);
     tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.needsUpdate = true;
     const styles = { graphite: 0, rainbow: 1, ink: 2, block: 3, solid: 4 };
     this.u = {
-      tData: { value: tex }, uSize: { value: size }, uProg: { value: new Array(32).fill(1) }, uStyle: { value: styles[style] ?? 0 }, uTime: { value: 0 },
+      tData: { value: tex }, uSize: { value: cells }, uK: { value: K }, uProg: { value: new Array(32).fill(1) }, uStyle: { value: styles[style] ?? 0 }, uTime: { value: 0 },
       uG0: { value: lin('#2c2c31') }, uG1: { value: lin(PAL.g1) }, uG2: { value: lin(PAL.g2) }, uG3: { value: lin(PAL.g4) }, uTip: { value: lin(tip) }, uColor: { value: lin(PAL.white) },
       uShadow: { value: 0 }, uShadowCol: { value: lin(shadowColor) }, uFloodC: { value: new THREE.Vector2() }, uFloodR: { value: 0 }, uFloodW: { value: 6 },
-      uErase: { value: 0 }, uEraseX: { value: -1e9 }, uAlpha: { value: 1 }, uHueShift: { value: 0 }, uTipAmt: { value: 0.85 },
+      uErase: { value: 0 }, uEraseX: { value: -1e9 }, uAlpha: { value: 1 }, uHueShift: { value: 0 }, uTipAmt: { value: 0.85 }, uPix: { value: 0 },
       uDim: { value: new Array(32).fill(0) }, uHi: { value: new Array(32).fill(0) }, uDimCol: { value: lin(PAL.paperLo) }, uHiCol: { value: lin('#ffffff') },
     };
     const mk = (shadowFlag) => {

@@ -8,9 +8,17 @@
 //   node render.js --scene turn_demo --from 0 --to 6 --mp4 out/turn_demo.mp4      (legacy single scenes)
 //   --fig native|carve             hero figure source for this render (default: voxfig FIGURE_SRC)
 //   --figres 2.5                   native hero voxel density (heroes.js RES; opt-in, default 1.25 = the approved models)
+//   --figdesign r6|r7              hero model design (heroes.js FIGDESIGN; default r6 = the approved models; r7 = models_r7 redesign, needs --fig native --figres 2.5)
+//   --facedesign C|B|A --facejaw r6|wide --faceemote <name>   r7 Jade face (heromodels/face32.js): face candidate (default C), jaw shape, DEV forced emote (with --fig)
 //   --figrig 0|1                   r6 split rig on the native 2.5 heroes (voxfig FIGRIG; default ON at --figres 2.5; with --fig)
 //   --mblur N [--shutter 0.5] [--shutter-phase open|center] [--jitter 1] [--mblur-cut 40] [--mblur-turn 15]
 //                                  motion blur + AA: N jittered sub-frames per frame, averaged in HDR (3D only; UI crisp)
+//   --walk hymo|hymo2              (walk_r11) HY-Motion gait for the 82-86 walk-dance (src/core/motion/hymo.js); needs --fig native
+//   --skin jade                    (walk_r11) smooth-skinned r10 Jade (cast_r10 skin asset); with --cast r10
+//   --pants v1                     (pants_r12) r10 Jade's wide pants skinned as cloth over the legs + knee/landing fixes; with --cast r10
+//   --cast r10                     r10 voxel statues as the 3D heroes (src/core/heromodels/cast_r10.js; with --fig native --figres 2.5; default = r6)
+//   --art2d pl                     2D half (0-86.4 s) with the PixelLab heroes on a double-density pixel grid (src/core/art2d.js; default = old art)
+//   --jadetrans v1|v1b             with --art2d pl: pixel Jade's sing -> stand in-betweens (engine/checkpoints/jade_trans.md; default off)
 //   --look k08b                    opt-in look preset (warm grade / golden key / haze / rim; src/look.js)
 //   --r5 0                         opt OUT of the round-5 staging (default ON since v4; the page gets ?r5=0; R5() in src/scenes/act3/common.js).
 //                                  A bare --r5 is accepted and is a no-op.
@@ -147,7 +155,8 @@ async function openEngine(port, from, to) {
   page.on('console', (m) => { if (['error', 'warn', 'warning'].includes(m.type()) || /^\[engine\]/.test(m.text())) console.log('[page]', m.text()); });
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));
   await page.setViewport({ width: W, height: H });
-  await page.goto(`http://127.0.0.1:${port}/web/index.html${args.fig ? '?fig=' + encodeURIComponent(args.fig) + (args.figscale ? '&figscale=' + encodeURIComponent(args.figscale) : '') + (args.figres ? '&figres=' + encodeURIComponent(args.figres) : '') + (args.figrig !== undefined ? '&figrig=' + (args.figrig === true ? '1' : encodeURIComponent(args.figrig)) : '') : (args.figres ? '?figres=' + encodeURIComponent(args.figres) : '')}${String(args.r5) === '0' ? (args.fig || args.figres ? '&' : '?') + 'r5=0' : ''}`, { waitUntil: 'load' });   // --fig native|carve: hero figure source (src/core/voxfig.js FIGURE_SRC)
+  if (args.act2fix && args.act2fix !== true) await page.evaluateOnNewDocument((v) => { globalThis.__ACT2FIX = v; }, String(args.act2fix));   // --act2fix v1 (scenes/act2/art_hi.js ACT2FIX)
+  await page.goto(`http://127.0.0.1:${port}/web/index.html${args.fig ? '?fig=' + encodeURIComponent(args.fig) + (args.figscale ? '&figscale=' + encodeURIComponent(args.figscale) : '') + (args.figres ? '&figres=' + encodeURIComponent(args.figres) : '') + (args.figrig !== undefined ? '&figrig=' + (args.figrig === true ? '1' : encodeURIComponent(args.figrig)) : '') + (args.figdesign ? '&figdesign=' + encodeURIComponent(args.figdesign) : '') + ['facedesign', 'facejaw', 'faceemote', 'maxdesign', 'cast', 'walk', 'skin', 'pants'].map((k) => args[k] && args[k] !== true ? '&' + k + '=' + encodeURIComponent(args[k]) : '').join('') : (args.figres ? '?figres=' + encodeURIComponent(args.figres) : '')}${String(args.r5) === '0' ? (args.fig || args.figres ? '&' : '?') + 'r5=0' : ''}${args.art2d && args.art2d !== true ? (args.fig || args.figres || String(args.r5) === '0' ? '&' : '?') + 'art2d=' + encodeURIComponent(args.art2d) + (args['art2d-manifest'] ? '&art2d_manifest=' + encodeURIComponent(args['art2d-manifest']) : '') + (args['art2d-void'] ? '&art2d_void=' + encodeURIComponent(args['art2d-void']) : '') + (args.jadetrans && args.jadetrans !== true ? '&jadetrans=' + encodeURIComponent(args.jadetrans) : '') : ''}`, { waitUntil: 'load' });   // --fig native|carve: hero figure source (src/core/voxfig.js FIGURE_SRC)
   await page.waitForFunction(() => !!window.ENGINE);
   const t0 = Date.now();
   const info = await page.evaluate((o) => window.ENGINE.init(o),
@@ -158,6 +167,16 @@ async function openEngine(port, from, to) {
       ...(args.look ? { look: String(args.look) } : {}) });
   const gpu = await page.evaluate(() => window.ENGINE.gpu());
   return { browser, page, mode, info, gpu, initMs: Date.now() - t0 };
+}
+
+// --art2d pl: which hero strips were drawn from PixelLab frames and which fell back to the old strips (src/core/art2d.js report())
+async function art2dReport(page, label = '') {
+  if (!args.art2d) return;
+  const r = await page.evaluate(() => (window.__ART2D_REPORT ? window.__ART2D_REPORT() : null)); if (!r) return;
+  console.log(`${label}[art2d] pixellab: ${r.pixellab.map((e) => `${e.strip}(${e.where})`).join(' ') || '-'}`);
+  console.log(`${label}[art2d] fallbacks (old strips): ${r.fallbacks.map((e) => `${e.strip}(${e.where})`).join(' ') || '-'}`);
+  if (r.warnings.length) console.log(`${label}[art2d] warnings: ${r.warnings.join('; ')}`);
+  if (args['art2d-log']) { fs.mkdirSync(path.dirname(path.resolve(args['art2d-log'])), { recursive: true }); fs.writeFileSync(path.resolve(args['art2d-log']), JSON.stringify(r, null, 1)); }
 }
 
 function frameList(from, to) { const f0 = Math.round(from * FPS), f1 = Math.round(to * FPS); const out = []; for (let f = f0; f < f1; f++) out.push(f); return out; }
@@ -195,6 +214,7 @@ async function renderRange({ port, from, to, mp4, label = '' }) {
   }
   const wall = Date.now() - tStart;
   if (enc) { enc.stdin.end(); await new Promise((r) => enc.on('close', r)); }
+  await art2dReport(E.page, label);
   await E.browser.close();
   return { n: frames.length, wall, tr, tc };
 }
@@ -232,7 +252,7 @@ async function main() {
       const png = await E.page.evaluate(() => window.ENGINE.capture());
       fs.mkdirSync(path.dirname(j.file), { recursive: true }); fs.writeFileSync(j.file, Buffer.from(png, 'base64'));
     }
-    await E.browser.close(); srv.close(); console.log(`wrote ${jobs.length} stills`); return;
+    await art2dReport(E.page); await E.browser.close(); srv.close(); console.log(`wrote ${jobs.length} stills`); return;
   }
 
   const from = +(args.from || 0), to = +(args.to ?? 6);

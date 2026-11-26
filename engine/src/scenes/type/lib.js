@@ -9,7 +9,7 @@
 //                 (the colour rule: before 1:59 colour only at the tip and on what she just drew).
 //   gloss         the small gloss under a big character, in the page's own hand (LXGW WenKai), written in left to right.
 //   pixelText     a pixel-font line (Fusion Pixel / Silkscreen via core/text.js raster) scaled by whole game pixels.
-import { raster } from '../../core/text.js';
+import { raster, textDens } from '../../core/text.js';
 import { mulberry32, vnoise } from '../../util.js';
 
 export const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -157,7 +157,8 @@ export function gloss(g, text, { x, y, size, align = 'center', color = '#2a2a31'
 
 // ------------------------------------------------------------------------------------------------ pixel text
 const PXT = new Map();
-export function pixelRaster(text, font, color) { const k = `${text}|${font}|${color}`; if (!PXT.has(k)) PXT.set(k, raster({ text, font, color })); return PXT.get(k); }
+// (half1_v3 core) under --art2d pl a first-half entry rasterises at the stage density (core/text.js textDens(): baked 2x type; r.w / r.h stay in game px)
+export function pixelRaster(text, font, color) { const D = textDens(), k = `${text}|${font}|${color}|${D}`; if (!PXT.has(k)) PXT.set(k, raster(D > 1 ? { text, font, color, dens: D } : { text, font, color })); return PXT.get(k); }
 /** pixel-font text at whole-pixel scale k; (x, yTop) canvas px; reveal = number of characters shown (typewriter) */
 export function pixelText(g, text, { x, y, k, font = 'fp10', color = '#ffffff', align = 'left', reveal = Infinity, alpha = 1, cursor = false, cursorColor = '#ffffff' } = {}) {
   if (alpha <= 0) return null;
@@ -166,7 +167,8 @@ export function pixelText(g, text, { x, y, k, font = 'fp10', color = '#ffffff', 
   const n = Array.from(text).length; const shown = Math.min(n, Math.max(0, Math.floor(reveal)));
   let cw = r.w; if (shown < n) { const c = r.chars[shown]; cw = c ? c.x : r.w; }
   g.save(); g.imageSmoothingEnabled = false; g.globalAlpha = alpha;
-  if (cw > 0) g.drawImage(r.canvas, 0, 0, cw, r.h, x0, y0, cw * k, H);
+  const D = r.dens || 1;
+  if (cw > 0) g.drawImage(r.canvas, 0, 0, cw * D, r.h * D, x0, y0, cw * k, H);
   if (cursor) { g.fillStyle = cursorColor; g.fillRect(x0 + cw * k + k, y0 + k, Math.max(k, Math.round(r.h * k * 0.08) * 0 + k * 4), H - 2 * k); }
   g.restore();
   return { x0, y0, w: W, h: H, cw: cw * k };

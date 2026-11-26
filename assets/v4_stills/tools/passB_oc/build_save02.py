@@ -8,6 +8,30 @@ usage: .venv/bin/python assets/v4_stills/tools/passB_oc/build_save02.py"""
 import json, os, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 R = '/home/jade/Documents/vibesong/'
+
+# ---------------------------------------------------------------- --pl-jade: ONLY the PixelLab Jade layers, for `render.js --art2d pl`
+# (engine/checkpoints/art2d_pl.md). Writes media/act5/tex/save02_pl/{jade,jade_shadow}.png + layout.json (just those two keys); the
+# engine (char_select.js) overlays them on the approved save02 layers when the flag is on. Nothing in save02/ is touched.
+#   .venv/bin/python assets/v4_stills/tools/passB_oc/build_save02.py --pl-jade <frame.png | strip.png> --cap X,Y
+#        [--frame N --frames M]   pick frame N of an M-frame horizontal strip (default: the whole image is one frame)
+#        [--k 5]                  output px per texel (5 = the approved layer's scale for the 2x strip: ~84 px Jade -> ~420 px)
+#        [--out DIR]              default media/act5/tex/save02_pl/
+#   --cap = the texel (top-left origin) of the pencil's PINK ERASER END in the frame: it is put on the CONTINUE? button's left edge,
+#   where the approved sprite's cap (91,33 of jade_draw_graphite_hi) sits. Jade must face RIGHT, hair DOWN, pencil reaching right.
+if '--pl-jade' in sys.argv:
+    def opt(k, d=None): return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+    src = Image.open(opt('--pl-jade')).convert('RGBA'); M = int(opt('--frames', 1)); N = int(opt('--frame', 0)); fw = src.width // M
+    spr = src.crop((N * fw, 0, (N + 1) * fw, src.height)); k = int(opt('--k', 5))
+    if not opt('--cap'): sys.exit('--cap X,Y is required (texel of the pencil cap in the frame)')
+    cx, cy = [int(v) for v in opt('--cap').split(',')]
+    out = opt('--out', R + 'media/act5/tex/save02_pl/'); out = out if out.endswith('/') else out + '/'; os.makedirs(out, exist_ok=True)
+    base = json.load(open(R + 'media/act5/tex/save02/layout.json')); bx0, by0 = base['cont_down']['x'] + 110, base['cont_down']['y'] + 110
+    a = np.asarray(spr).copy(); a[..., 3] = np.where(a[..., 3] >= 128, 255, 0); spr = Image.fromarray(a)
+    spr = spr.resize((spr.width * k, spr.height * k), Image.NEAREST); sx, sy = bx0 + 6 - cx * k, by0 + 40 - cy * k
+    spr.save(out + 'jade.png'); sh = Image.new('RGBA', spr.size, (6, 8, 20, 0)); sh.putalpha(spr.split()[3].point(lambda v: 110 if v else 0)); sh.save(out + 'jade_shadow.png')
+    json.dump({'jade': {'x': sx, 'y': sy, 'w': spr.width, 'h': spr.height}, 'jade_shadow': {'x': sx + 2 * k, 'y': sy + 2 * k, 'w': spr.width, 'h': spr.height}}, open(out + 'layout.json', 'w'), indent=1)
+    print('wrote', out, 'jade at', (sx, sy), spr.size); sys.exit(0)
+
 sys.path.insert(0, R + 'assets/v4_stills/tools')
 from compose import bricks, frame, ptext, PX, GOLD, GOLD_HI, GOLD_LO, W, H
 OUT = R + 'media/act5/tex/save02/'; os.makedirs(OUT, exist_ok=True)

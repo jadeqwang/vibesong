@@ -1,0 +1,245 @@
+{
+ "eraser_chase_hi": {
+  "file": "eraser_chase_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 8,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 10,
+  "loop": true,
+  "colors": 19,
+  "bboxes": [
+   [
+    77,
+    36,
+    232,
+    248
+   ],
+   [
+    54,
+    36,
+    243,
+    248
+   ],
+   [
+    20,
+    41,
+    251,
+    248
+   ],
+   [
+    97,
+    55,
+    262,
+    248
+   ],
+   [
+    86,
+    54,
+    250,
+    248
+   ],
+   [
+    77,
+    38,
+    231,
+    248
+   ],
+   [
+    69,
+    36,
+    233,
+    248
+   ],
+   [
+    53,
+    36,
+    244,
+    248
+   ]
+  ]
+ },
+ "eraser_blink_hi": {
+  "file": "eraser_blink_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 2,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 4,
+  "loop": false,
+  "colors": 19,
+  "bboxes": [
+   [
+    82,
+    36,
+    236,
+    248
+   ],
+   [
+    82,
+    36,
+    236,
+    248
+   ]
+  ]
+ },
+ "eraser_skid_hi": {
+  "file": "eraser_skid_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 3,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 8,
+  "loop": false,
+  "colors": 21,
+  "bboxes": [
+   [
+    35,
+    14,
+    246,
+    248
+   ],
+   [
+    32,
+    22,
+    241,
+    248
+   ],
+   [
+    70,
+    24,
+    215,
+    248
+   ]
+  ]
+ },
+ "eraser_peer_hi": {
+  "file": "eraser_peer_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 2,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 3,
+  "loop": true,
+  "colors": 19,
+  "bboxes": [
+   [
+    6,
+    77,
+    228,
+    248
+   ],
+   [
+    7,
+    73,
+    228,
+    248
+   ]
+  ]
+ },
+ "eraser_leap_hi": {
+  "file": "eraser_leap_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 1,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 12,
+  "loop": false,
+  "colors": 19,
+  "bboxes": [
+   [
+    57,
+    47,
+    258,
+    248
+   ]
+  ]
+ },
+ "eraser_redeemed_hi": {
+  "file": "eraser_redeemed_hi.png",
+  "frame_w": 248,
+  "frame_h": 248,
+  "frames": 3,
+  "anchor": [
+   124,
+   247
+  ],
+  "fps": 6,
+  "loop": true,
+  "colors": 19,
+  "bboxes": [
+   [
+    77,
+    14,
+    236,
+    248
+   ],
+   [
+    69,
+    19,
+    235,
+    248
+   ],
+   [
+    70,
+    20,
+    238,
+    248
+   ]
+  ]
+ },
+ "eraser_loom_hi": {
+  "file": "eraser_loom_hi.png",
+  "frame_w": 248,
+  "frame_h": 352,
+  "frames": 1,
+  "anchor": [
+   124,
+   351
+  ],
+  "fps": 8,
+  "loop": false,
+  "colors": 19
+ },
+ "eraser_loom_pink_hi": {
+  "file": "eraser_loom_pink_hi.png",
+  "frame_w": 248,
+  "frame_h": 352,
+  "frames": 1,
+  "anchor": [
+   124,
+   351
+  ],
+  "fps": 8,
+  "loop": false,
+  "colors": 17
+ },
+ "eraser_smear_hi": {
+  "file": "eraser_smear_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 4,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 1,
+  "loop": false,
+  "note": "EPX 2x of eraser_smear_x2; skid_offset needs re-measuring on the new skid frames"
+ }
+}

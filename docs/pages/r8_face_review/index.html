@@ -1,0 +1,239 @@
+<title>Jade Face Round 8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* layout: one working column; candidate cards up top, then per-candidate sheets switched by a chip bar, the cut, pencils, research, the pick form */
+:root {
+  --bg: #f3f1ee; --panel: #fbfaf8; --ink: #1f1c1e; --muted: #6b6468; --line: #d9d4cf;
+  --accent: #e8742a; --accent-ink: #ffffff; --chip: #e9e5e0; --stage: #d9cbb8;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b191b; --panel: #252225; --ink: #efeae6; --muted: #a39b9f; --line: #3a3539;
+  --accent: #f08a45; --accent-ink: #1b191b; --chip: #322e31; --stage: #d9cbb8; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1b191b; --panel: #252225; --ink: #efeae6; --muted: #a39b9f; --line: #3a3539;
+  --accent: #f08a45; --accent-ink: #1b191b; --chip: #322e31; --stage: #d9cbb8; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 4px; text-wrap: balance; }
+p { margin: 0; max-width: 70ch; }
+.lede { color: var(--muted); margin-top: 8px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.note { color: var(--muted); font-size: 14px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bar button { font: 500 14px var(--body); color: var(--ink); background: var(--chip); border: 1px solid transparent; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.bar button:hover { border-color: var(--line); }
+.bar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.bar button:focus-visible, .pick input:focus-visible, textarea:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.bench { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.cand { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cand h3 { font-family: var(--display); font-size: 17px; font-weight: 600; margin: 0; }
+.cand .tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.cand img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--stage); }
+.cand ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+.cand ul li + li { margin-top: 3px; }
+.lead { border-color: var(--accent); }
+
+.sheet { overflow-x: auto; background: var(--stage); border-radius: 8px; border: 1px solid var(--line); }
+.sheet img { display: block; min-width: 900px; width: 100%; height: auto; }
+.sprite { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.sprite img { image-rendering: pixelated; background: var(--stage); border-radius: 6px; }
+
+table { border-collapse: collapse; font-size: 14px; width: 100%; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; }
+td.num { font-family: var(--mono); white-space: nowrap; }
+.tablewrap { overflow-x: auto; }
+
+.pick { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+.pick fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pick legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.pick label { display: flex; gap: 8px; align-items: baseline; }
+.pick .full { grid-column: 1 / -1; }
+textarea { width: 100%; min-height: 96px; box-sizing: border-box; font: 400 14px/1.5 var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; resize: vertical; }
+.copy { font: 600 14px var(--body); background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 10px 18px; cursor: pointer; }
+.copyrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#out { font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 0; user-select: all; }
+@media (max-width: 960px) { .bench { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .bench { grid-template-columns: 1fr; } .pick { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">models r8 · Jade's 3D face · engine renders</div>
+    <h1>Jade's 3D face, round 8: the generated face, made cute</h1>
+    <p class="lede">You liked the face on the Hunyuan "front only" model. These candidates put that face on the real 3D Jade, in the engine, with expressions that work. The aim was cute, not skull-like: flat open face, big eyes, small mouth, a soft blush, no hard shading. The bun pencils are now properly modelled, and the hair-down version has been rebuilt.</p>
+  </header>
+
+  <section aria-labelledby="h-cands">
+    <div>
+      <h2 id="h-cands">The four candidates</h2>
+      <p class="note">Each card shows the front and three-quarter close-ups. Use the chips to switch between the bun and hair down.</p>
+    </div>
+    <div class="bar" id="hairbar" role="group" aria-label="Hair">
+      <button type="button" data-hair="up" aria-pressed="true">Bun with pencils</button>
+      <button type="button" data-hair="down" aria-pressed="false">Hair down</button>
+    </div>
+    <div class="bench" id="bench"></div>
+    <div class="sprite">
+      <img src="img/sprite_face.png" width="180" height="180" alt="The PixelLab sprite's face, enlarged">
+      <p class="note">For reference: the PixelLab sprite (canon version) the 3D model is built from.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-turn">
+    <div>
+      <h2 id="h-turn">Turnaround and mid shot</h2>
+      <p class="note">Top row: bun with pencils. Bottom row: hair down, with the pencils in her hands. Columns: sprite, front, 3/4, side, other 3/4, back, mid shot.</p>
+    </div>
+    <div class="bar" id="turnbar" role="group" aria-label="Candidate"></div>
+    <div class="sheet"><img id="turnimg" src="img/turn_G.jpg" alt="Turnaround of the selected candidate" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-states">
+    <div>
+      <h2 id="h-states">Expressions and lip-sync</h2>
+      <p class="note">Top row: front. Middle row: 3/4. Bottom row: the mouth shapes the engine drives from the vocal, plus a half blink. Every expression was drawn by PixelLab on the face itself and then swapped onto the model.</p>
+    </div>
+    <div class="bar" id="statebar" role="group" aria-label="Candidate"></div>
+    <div class="sheet"><img id="stateimg" src="img/states_G.jpg" alt="Expressions of the selected candidate" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-cut">
+    <div>
+      <h2 id="h-cut">In the cut, at real shot sizes</h2>
+      <p class="note">The same moments rendered with each face. The first column is r7, what you reviewed last time. 1:41 has her hair down.</p>
+    </div>
+    <div class="bar" id="cutbar" role="group" aria-label="Moment">
+      <button type="button" data-cut="show_101.5.jpg" aria-pressed="true">1:41 close-up</button>
+      <button type="button" data-cut="show_150.5.jpg" aria-pressed="false">2:30 jam (small)</button>
+      <button type="button" data-cut="show_156.0.jpg" aria-pressed="false">2:36 trio</button>
+    </div>
+    <div class="sheet"><img id="cutimg" src="img/show_101.5.jpg" alt="The selected moment with each face" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-pencils">
+    <div>
+      <h2 id="h-pencils">Bun pencils, from every angle</h2>
+      <p class="note">The pencils baked into the generated model have been removed and replaced with modelled ones: a hexagonal yellow body, a silver band, and a rounded eraser. The pink cap is on her right and the blue cap on her left, both pointing up. They cross inside the bun, and both tips stay hidden in it.</p>
+    </div>
+    <div class="sheet"><img src="img/pencils.jpg" alt="The bun and pencils of candidate G from seven angles" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-research">
+    <div>
+      <h2 id="h-research">What fal and Cloudflare can do here</h2>
+      <p class="note">I checked both live catalogs before building anything.</p>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Option</th><th>What it does</th><th>Price</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Hunyuan3D 3.1 Pro (fal)</td><td>Turns an image into a textured 3D model. Takes one view, or up to six.</td><td class="num">$0.375, +$0.15 multi-view</td><td>Used. The front-only run gave the face you liked. G, GC and GS come from it, GK from a new run on the canon sprite.</td></tr>
+        <tr><td>Meshy retexture (fal)</td><td>Paints our own mesh from up to four reference views.</td><td class="num">$0.30</td><td>Not tried. It redraws the texture, so a pixel face comes out soft.</td></tr>
+        <tr><td>TRELLIS-2 retexture, Hi3D texture (fal)</td><td>Paints our own mesh from one reference image.</td><td class="num">$0.20–0.24, Hi3D unpriced</td><td>Not tried, for the same reason.</td></tr>
+        <tr><td>Cloudflare Workers AI</td><td>No 3D, multi-view or texturing models in the catalog today.</td><td class="num">n/a</td><td>Nothing to use.</td></tr>
+        <tr><td>Copy the sprite face directly</td><td>Paints the sprite's pixels onto a flat face plate.</td><td class="num">free</td><td>Expressions were made in PixelLab, but it was set aside when you said the generated face was the one to follow.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">fal spend this round: about $1.27 (three Hunyuan runs). Total on the account so far: about $3.55.</p>
+  </section>
+
+  <section aria-labelledby="h-pick">
+    <h2 id="h-pick">Your pick</h2>
+    <form class="pick" id="pick">
+      <fieldset>
+        <legend>Face</legend>
+        <label><input type="radio" name="face" id="face-g" value="G"> G, the face you liked, on a flat face (recommended)</label>
+        <label><input type="radio" name="face" id="face-gc" value="GC"> GC, the same face with fewer, cleaner colours</label>
+        <label><input type="radio" name="face" id="face-gk" value="GK"> GK, a new run from the canon sprite</label>
+        <label><input type="radio" name="face" id="face-gs" value="GS"> GS, the generated face shape left as it is</label>
+        <label><input type="radio" name="face" id="face-mix" value="mix"> A mix, described below</label>
+      </fieldset>
+      <fieldset>
+        <legend>Head size</legend>
+        <label><input type="radio" name="size" id="size-ok" value="as is"> As it is (a little bigger than r7, cuter)</label>
+        <label><input type="radio" name="size" id="size-small" value="smaller"> Smaller, back to the r7 head size</label>
+      </fieldset>
+      <fieldset>
+        <legend>Hair down</legend>
+        <label><input type="radio" name="hair" id="hair-ok" value="fine"> Fine as it is</label>
+        <label><input type="radio" name="hair" id="hair-fix" value="needs work"> Needs another pass (say what in the notes)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Bun pencils</legend>
+        <label><input type="radio" name="pencils" id="pen-ok" value="fine"> Right</label>
+        <label><input type="radio" name="pencils" id="pen-fix" value="needs work"> Not right yet (notes)</label>
+      </fieldset>
+      <div class="full">
+        <label for="notes" style="font-weight:600;display:block;margin-bottom:6px">Notes</label>
+        <textarea id="notes" placeholder="Eyes, brows, mouth, blush, ears, an expression that looks wrong, hair…"></textarea>
+      </div>
+      <div class="full copyrow">
+        <button type="submit" class="copy" id="copybtn">Copy answers</button>
+        <span class="note" id="copied" aria-live="polite"></span>
+      </div>
+      <pre id="out" class="full" hidden></pre>
+    </form>
+  </section>
+</div>
+
+<script>
+(function () {
+  var CANDS = [
+    { id: "G", name: "G · your favourite face", tag: "front-only model, full colour · recommended", lead: true,
+      notes: ["The face you picked, on a flat face so the cheeks read cleanly", "Brightest skin, soft blush, small nose", "The bun keeps the generated hair texture"] },
+    { id: "GC", name: "GC · fewer colours", tag: "front-only model, reduced palette",
+      notes: ["The same face with fewer, flatter colours", "Ears and hair edges pick up a reddish tint"] },
+    { id: "GK", name: "GK · canon re-run", tag: "new Hunyuan run from the canon sprite",
+      notes: ["Bigger eyes, fuller lips", "The bun hair is plain black, with no strands", "A slightly older look"] },
+    { id: "GS", name: "GS · generated shape", tag: "front-only model, face left as generated",
+      notes: ["A real nose and cheek shape", "Voxel steps show on the cheek in 3/4 and the nose casts a shadow", "Least cute of the four"] }
+  ];
+  var bench = document.getElementById("bench"), hair = "up";
+  CANDS.forEach(function (c) {
+    var el = document.createElement("article"); el.className = "cand" + (c.lead ? " lead" : "");
+    el.innerHTML = '<div><h3>' + c.name + '</h3><div class="tag">' + c.tag + '</div></div><img id="card-' + c.id + '" alt="Candidate ' + c.id + ' front and three-quarter" src="img/card_' + c.id + '_up.jpg"><ul>' + c.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul>";
+    bench.appendChild(el);
+  });
+  var hairbar = document.getElementById("hairbar");
+  hairbar.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return; hair = b.dataset.hair;
+    CANDS.forEach(function (c) { document.getElementById("card-" + c.id).src = "img/card_" + c.id + "_" + hair + ".jpg"; });
+    Array.prototype.forEach.call(hairbar.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+  function chips(barId, imgId, prefix) {
+    var bar = document.getElementById(barId), img = document.getElementById(imgId);
+    CANDS.forEach(function (c, i) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = c.id; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.addEventListener("click", function () { img.src = "img/" + prefix + c.id + ".jpg"; Array.prototype.forEach.call(bar.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); });
+      bar.appendChild(b);
+    });
+  }
+  chips("turnbar", "turnimg", "turn_"); chips("statebar", "stateimg", "states_");
+  var cutbar = document.getElementById("cutbar"), cutimg = document.getElementById("cutimg");
+  cutbar.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return; cutimg.src = "img/" + b.dataset.cut;
+    Array.prototype.forEach.call(cutbar.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+
+  var form = document.getElementById("pick"), out = document.getElementById("out"), copied = document.getElementById("copied");
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = function (n) { var e = form.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : "(no pick)"; };
+    var text = "r8 face review:\nface: " + v("face") + "\nhead size: " + v("size") + "\nhair down: " + v("hair") + "\nbun pencils: " + v("pencils") + "\nnotes: " + (document.getElementById("notes").value.trim() || "(none)");
+    out.textContent = text; out.hidden = false;
+    var done = function () { copied.textContent = "Copied. Paste it into the chat."; };
+    var fallback = function () { var r = document.createRange(); r.selectNodeContents(out); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); copied.textContent = "Selected below. Copy it and paste it into the chat."; };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>

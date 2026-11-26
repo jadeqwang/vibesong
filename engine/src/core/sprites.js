@@ -19,6 +19,8 @@ import * as THREE from 'three';
 import { Quad, imageTex, loadImage } from './gfx.js';
 import { meshVoxelGrid, distToEdge8, scale2x } from '../voxel.js';
 import { loadTurnarounds, buildFigure, pose, figureModel, FIGURE_SRC, patchVoxelEdges } from './voxfig.js';
+import { loadCastR10 } from './heromodels/cast_r10.js';
+import { noteUse, noteFallback, quietRandom } from './art2d.js';
 
 export class SpriteLib {
   static async load(base = '/sprites/') {
@@ -40,6 +42,7 @@ export class SpriteLib {
   async preloadAll(prefixes) {
     await this.preload(Object.keys(this.meta).filter((k) => !prefixes || prefixes.some((p) => k.startsWith(p))));
     // sculpted 3D hero turnarounds (A-4; built-in stand-ins until the art lands), used by Actor.voxel() figures
+    await loadCastR10();   // r10 cast (opt-in ?cast=r10; no-op otherwise): before any figure model is cached
     if (!this.turn) { try { this.turn = await loadTurnarounds(this.base); } catch (e) { console.warn('[sprites] turnarounds: ' + e.message); this.turn = null; } }
   }
   get(name) { const s = this.cache.get(name); if (!s) throw new Error(`sprite ${name} not preloaded`); return s; }
@@ -70,7 +73,7 @@ export const STRIPS = {
 };
 /** back-view strips per hero (R-C2); used by Actor.voxel({ back: true }) when present in sprites.json */
 export const BACKS = { jade: 'jade_back', jade_pencil: 'jade_back_hairdown', charlie: 'charlie_back', max: 'max_back' };
-const HAIR_DOWN = new Set(['jade_back_hairdown', 'jade_back_hairdown_run', 'jade_back_down', 'jade_draw_graphite', 'jade_draw_rainbow', 'jade_sing', 'jade_drum', 'jade_run_hairdown']);
+const HAIR_DOWN = new Set(['jade_back_hairdown', 'jade_back_hairdown_run', 'jade_back_down', 'jade_draw_graphite', 'jade_draw_rainbow', 'jade_sing', 'jade_drum', 'jade_run_hairdown', 'jade_sing_to_stand_v1', 'jade_sing_to_stand_v1b']);
 /** when Jade holds a pencil, these hair-up anims are remapped to hair-down equivalents */
 const PENCIL_REMAP = { run: 'run_pencil', idle: 'sing', jump: 'run_pencil', victory: 'draw_rainbow', back: 'back_pencil', back_run: 'back_run_pencil' };
 /** `_hi` strips held back from the voxel heroes (canon review, density team 2026-10-15): Actor.voxel falls back to the
@@ -127,6 +130,12 @@ export class Actor extends Quad {
     if (st.visible === false) { this.visible = false; return this; }
     this.visible = true;
     const name = this.stripFor(st.anim, st.pencil);
+    // art2d 'pl' (core/art2d.js): PixelLab frames at q.k world units per texel; lib.pl only exists under the flag, and Stage2D.add
+    // sets art2d = false on actors of stages that keep the old grid (the 3D half's 2D inserts)
+    if (this.lib.pl && this.art2d !== false) {
+      // Jade, pencil in hand: a real 8-frame run cycle / a real rise-fall jump when the scene asks for 'run' / 'jump' (the old art had one 2-frame strip for both)
+      let pn = name; if (this.name === 'jade' && st.pencil && name === 'jade_run_hairdown') { if (st.anim === 'run' && this.lib.pl.has('jade_run_hairdown_cycle')) pn = 'jade_run_hairdown_cycle'; else if (st.anim === 'jump' && this.lib.pl.has('jade_jump_hairdown')) pn = 'jade_jump_hairdown'; }
+      const q = this.lib.pl.get(pn); if (q) return this._setPL(q, pn); noteFallback(name, 'actor'); if (this._fxQ) this._fxQ.visible = false; }
     const sp = this.lib.get(name);
     if (this.material.uniforms.map.value !== sp.tex) this.material.setMap(sp.tex);
     let f;
@@ -145,6 +154,25 @@ export class Actor extends Quad {
     this.curStrip = name; this.curFrame = f;
     return this;
   }
+  /** art2d 'pl': the same state drawn from a PixelLab record (facing -1 uses the WEST frames when they exist: no mirrored guitar) */
+  _setPL(q, name) {
+    const st = this.state, pl = this.lib.pl, left = (st.facing ?? 1) < 0, d = left && q.west ? q.west : q.east, k = q.k;
+    if (this.material.uniforms.map.value !== d.tex) this.material.setMap(d.tex);
+    const f = st.frame !== undefined && st.frame !== null ? pl.frame(q, st.frame) : pl.frameAt(q, st.t);
+    this.setRect(f / d.n, 0, 1 / d.n, 1);
+    this.anchor = [d.ax * k, (d.h - 1 - d.ay) * k];
+    this.w = d.w * k; this.h = d.h * k;
+    this.setFlip(left && !q.west);
+    this.material.uniforms.flash.value = st.flash || 0;
+    if (st.sil) this.material.uniforms.sil.value.set(...st.sil); else this.material.uniforms.sil.value.set(0, 0, 0, 0);
+    this.material.uniforms.opacity.value = st.opacity ?? 1;
+    // half1_v3 (core): PixelLab heroes sit on the fine grid (k world units per texel), so they travel in half-unit steps like their own texels
+    // instead of jumping two texels at a time (st.snap === 1 keeps the old whole-unit snap for a scene that needs it)
+    if (st.snap === 1) this.place(st.x ?? this.px, st.y ?? this.py); else this.place(Math.round((st.x ?? this.px) / k) * k, Math.round((st.y ?? this.py) / k) * k, false);
+    this.curStrip = name; this.curFrame = f; noteUse(name, 'actor');
+    pl.fxShow(this, name, f, left, this.px, this.py, !(st.sil && st.sil[3] > 0) && (st.opacity ?? 1) > 0.5);   // effects the old strip had baked in
+    return this;
+  }
   /**
    * Build a voxel (3D) version: a Group with .set() taking the same state. Hair canon is shared.
    * opts: scale, material, depth { baseDepth, depthPerPixel, maxDepth } (pillow extrusion in sprite pixels; default max 16
@@ -159,7 +187,7 @@ export class Actor extends Quad {
    *       deoutline (default true, upscale fallback only): the 2D sprites' dark silhouette outline is recoloured from the
    *       adjacent interior colour (darkened), so the 3D figure is shaded by light instead of wrapped in a black shell.
    */
-  voxel({ scale = 1, material, back = false, depth = {}, density, ao = 0.32, deoutline = true, figure = 'auto' } = {}) {
+  voxel({ scale = 1, material, back = false, depth = {}, density, ao = 0.32, deoutline = true, figure = 'auto', pl = false } = {}) {
     if (figure !== false && FIGURE_HEROES.includes(this.name) && this.lib.turn) return this.voxelFigure({ scale, material });
     const self = this; const g = new THREE.Group(); const cache = new Map();
     const DEN = density ?? (scale >= 0.5 ? 2 : 1);
@@ -167,7 +195,16 @@ export class Actor extends Quad {
     material = material || new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75 }); // shared by every frame (patchable once)
     material.vertexColors = true; material.userData.noPaint = true;
     const raw = (sp) => { if (!sp._data) { const cv = document.createElement('canvas'); cv.width = sp.img.width; cv.height = sp.img.height; const c2 = cv.getContext('2d'); c2.drawImage(sp.img, 0, 0); sp._data = c2.getImageData(0, 0, cv.width, cv.height); } return sp._data; };
-    const pixels = (strip, f) => {
+    // art2d 'pl' (opt-in per call: pl: true, the turn's side-on 2D heroes): PixelLab frames stand in for the `_hi` strip (density 2)
+    const PL = pl && DEN === 2 && self.lib.pl ? self.lib.pl : null;
+    const plPixels = (q, f, west) => {
+      const d = west ? q.west : q.east, W = d.w, H = d.h, px = new Uint8ClampedArray(W * H * 4), src = d.data;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * src.width + f * W + x) * 4, o = (y * W + x) * 4; px[o] = src.data[i]; px[o + 1] = src.data[i + 1]; px[o + 2] = src.data[i + 2]; px[o + 3] = src.data[i + 3]; }
+      const mask = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) mask[i] = px[i * 4 + 3] >= 128 ? 1 : 0;
+      return { W, H, mask, px, dist: distToEdge8(mask, W, H), ax: d.ax, ay: d.ay };
+    };
+    const pixels = (strip, f, west = false) => {
+      const q = PL && PL.get(strip); if (q) return plPixels(q, f, west);
       const hiName = strip + '_hi'; const hi = DEN === 2 && !HI_HOLD.has(hiName) && self.lib.has(hiName) && self.lib.cache?.has(hiName);
       const sp = self.lib.get(hi ? hiName : strip); f = ((f % sp.n) + sp.n) % sp.n;
       const data = raw(sp); let W = sp.w, H = sp.h, px = new Uint8ClampedArray(W * H * 4);
@@ -182,9 +219,9 @@ export class Actor extends Quad {
     // pillow: total thickness in sprite pixels from the distance to the silhouette (in sprite pixels), soft-clamped at maxDepth
     const pillow = (dPx) => { const lin = D.baseDepth + D.depthPerPixel * (dPx - 1); const m = D.maxDepth; return Math.max(1, lin < m - 2 ? lin : m - 2 * Math.exp(-(lin - m + 2) / 2)); };
     const halfN = (dHi) => Math.max(1, Math.ceil(pillow((dHi + DEN - 1) / DEN) * DEN / 2)); // voxels per side
-    const frameMesh = (strip, f, bstrip) => {
-      const key = strip + ':' + f + ':' + (bstrip || ''); if (cache.has(key)) return cache.get(key);
-      const F = pixels(strip, f), Bk = bstrip ? pixels(bstrip, 0) : null;
+    const frameMesh = (strip, f, bstrip, west = false, F0 = null) => {
+      const key = strip + ':' + f + ':' + (bstrip || '') + (west ? ':w' : ''); if (cache.has(key)) return cache.get(key);
+      const F = F0 || pixels(strip, f, west), Bk = bstrip ? pixels(bstrip, 0) : null;
       const cells = new Map(); // key rx,ry (hi units, relative to the anchor) -> { f: [n, i, px], b: [n, i, px] }
       const put = (rx, ry, side, n, i, P) => { const k = rx + ',' + ry; const o = cells.get(k) || {}; o[side] = [n, i, P]; cells.set(k, o); };
       for (let y = 0; y < F.H; y++) for (let x = 0; x < F.W; x++) { const i = y * F.W + x; if (F.mask[i]) put(x - F.ax, F.ay - y, 'f', halfN(F.dist[i]), i, F.px); }
@@ -209,16 +246,21 @@ export class Actor extends Quad {
       Object.assign(self.state, s); const st = self.state;
       const strip = self.stripFor(st.anim, st.pencil); const sp = self.lib.get(strip);
       let f = st.frame ?? Math.floor(Math.max(0, st.t) * sp.meta.fps + 1e-6); f = sp.meta.loop ? f % sp.n : Math.min(sp.n - 1, f);
+      const q = PL && PL.get(strip), west = !!(q && q.west && (st.facing ?? 1) < 0);
+      if (q) { f = st.frame !== undefined && st.frame !== null ? PL.frame(q, st.frame) : PL.frameAt(q, st.t); noteUse(strip, 'voxel2d'); } else if (PL) noteFallback(strip, 'voxel2d');
       let bstrip = null;
       if (back) { const cand = typeof back === 'string' ? back : (self.name === 'jade' && st.pencil ? BACKS.jade_pencil : BACKS[self.name]); if (cand && self.lib.has(cand)) bstrip = cand; }
       for (const m of cache.values()) m.visible = false;
-      frameMesh(strip, f, bstrip).visible = true;
+      (q ? quietRandom(() => frameMesh(strip, f, bstrip, west)) : frameMesh(strip, f, bstrip, west)).visible = true;
+      // art2d 'pl': the effect / prop the old strip had baked in (core/art2d.js FX), as a second extruded mesh at the frame's attach point
+      if (q) { const fx = PL.fx(strip), off = fx && PL.fxOffset(q, fx, f), of = fx ? PL.fxFrame(fx, f) : null;
+        if (fx && off && of != null && fx.spec.at !== 'hands') { /* (the canopy is the scene's own voxel prop: turn_props chute.canopy) */ const m = quietRandom(() => frameMesh('fx:' + strip, of, null, false, PL.fxPixels(fx, of, distToEdge8))); m.visible = true; m.position.set(off[0] * scale, (off[1] + (fx.spec.dy || 0)) * scale, 0); } }
       if (st.x !== undefined) g.position.x = st.x; if (st.y !== undefined) g.position.y = st.y;
-      g.scale.x = (st.facing ?? 1) < 0 ? -1 : 1;
+      g.scale.x = (st.facing ?? 1) < 0 && !west ? -1 : 1;
       return g;
     };
     /** prebuild every frame of the given anims (so material patches / shader compiles happen in setup) */
-    g.prebuild = (anims, pencil = false) => { for (const a of anims) { const sp = self.lib.get(self.stripFor(a, pencil)); for (let f = 0; f < sp.n; f++) g.set({ anim: a, frame: f, pencil }); } return g; };
+    g.prebuild = (anims, pencil = false) => { for (const a of anims) { const sn = self.stripFor(a, pencil), sp = self.lib.get(sn), n = (PL && PL.get(sn)?.n) || sp.n; for (let f = 0; f < n; f++) g.set({ anim: a, frame: f, pencil }); } return g; };
     return g;
   }
   /**

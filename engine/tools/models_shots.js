@@ -6,6 +6,8 @@
 //   --perf  from:to            ms/frame of the main show over a range (render + readback, like render.js) + init time
 // usage: node tools/models_shots.js --fig native --res 1920x1080 --main 101.5:out/x.png
 //   --figres 2.5 / --figscale 1.3   pass-through to heroes.js RES / SCALE (density spike)
+//   --figdesign r6|r7             models_r7 design switch (heroes.js FIGDESIGN; default r6)
+//   --facedesign C|B|A / --facejaw r6|wide / --faceemote <name>   r7 Jade face switches (heromodels/face32.js)
 //   --figrig [0|1]                r6: split rig on native figures at --figres 2.5 (voxfig FIGRIG; default ON there, --figrig 0 = off)
 import { spawn } from 'node:child_process';
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -27,7 +29,7 @@ try {
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));
   // sacrificial context (as render.js launch() does): the first WebGL context on a fresh headless GPU process gets lost
   await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2')); await new Promise((r) => setTimeout(r, 1500));
-  await page.goto(`http://127.0.0.1:${port}/web/index.html?fig=${FIG}${args.figscale ? '&figscale=' + args.figscale : ''}${args.figres ? '&figres=' + args.figres : ''}${args.figrig !== undefined ? '&figrig=' + (args.figrig === true ? '1' : args.figrig) : ''}`, { waitUntil: 'load' }); await page.waitForFunction(() => !!window.ENGINE);
+  await page.goto(`http://127.0.0.1:${port}/web/index.html?fig=${FIG}${args.figscale ? '&figscale=' + args.figscale : ''}${args.figres ? '&figres=' + args.figres : ''}${args.figrig !== undefined ? '&figrig=' + (args.figrig === true ? '1' : args.figrig) : ''}${args.figdesign ? '&figdesign=' + args.figdesign : ''}${['facedesign', 'facejaw', 'faceemote', 'maxdesign', 'cast'].map((k) => args[k] && args[k] !== true ? '&' + k + '=' + args[k] : '').join('')}`, { waitUntil: 'load' }); await page.waitForFunction(() => !!window.ENGINE);
   if (args.main || args.perf) {
     const jobs = args.main ? String(args.main).split(',').map((s) => { const i = s.lastIndexOf(':'); return { t: +s.slice(0, i), file: path.resolve(s.slice(i + 1)) }; }) : [];
     let from = jobs.length ? Math.min(...jobs.map((j) => j.t)) : 0, to = jobs.length ? Math.max(...jobs.map((j) => j.t)) + 0.04 : 0;

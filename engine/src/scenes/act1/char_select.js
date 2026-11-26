@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import * as T from '../../show/timing.js';
 import { TEX, FrameLayer, loadImg, imgTex, loadJSON, FRAME_W, FRAME_H } from '../act5/paperkit.js';
+import { ART2D_PL } from '../../core/art2d.js';
 
 export const SAVE = { press: 7.183, roll: [7.611, 10.563] };
 
@@ -21,7 +22,11 @@ export async function setup(ctx) {
   const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, FRAME_W, 0, -FRAME_H, -10, 10);
   const root = new THREE.Group(); scene.add(root);
   const lay = await loadJSON(TEX + 'save02/layout.json');
-  const L = async (name, z) => { const l = lay[name]; const q = new FrameLayer(imgTex(await loadImg(`${TEX}save02/${name}.png`), { nearest }), l.w, l.h, { res, z }); q.place(l.x, l.y); root.add(q); return q; };
+  // art2d 'pl': layers present in media/act5/tex/save02_pl/layout.json (the PixelLab Jade + her shadow; build_save02.py --pl-jade)
+  // replace the baked ones; no such folder = the approved layers
+  let SRC = () => 'save02';
+  if (ART2D_PL) { try { const r = await fetch(TEX + 'save02_pl/layout.json', { cache: 'no-store' }); if (r.ok) { const pl = await r.json(); Object.assign(lay, pl); SRC = (n) => (pl[n] ? 'save02_pl' : 'save02'); } } catch (e) { /* approved layers */ } }
+  const L = async (name, z) => { const l = lay[name]; const q = new FrameLayer(imgTex(await loadImg(`${TEX}${SRC(name)}/${name}.png`), { nearest }), l.w, l.h, { res, z }); q.place(l.x, l.y); root.add(q); return q; };
   await L('bg', 0);
   const flames = await Promise.all([0, 1, 2].map((f) => L('flame' + f, 1)));
   const years = {}; for (let y = 2011; y <= 2026; y++) years[y] = await L('year' + y, 2);

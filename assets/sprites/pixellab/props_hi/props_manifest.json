@@ -1,0 +1,359 @@
+{
+ "version": 1,
+ "generated_by": "tools/sprites/pl_props/props_hi.py",
+ "note": "every strip = horizontal frames, frame size exactly 2x the old frame / old crop, anchor 2x; draw at 0.5 world units per texel",
+ "props": [
+  {
+   "old_strip": "charlie_prop_parachute",
+   "name": "charlie_prop_parachute",
+   "from_old_strip": "charlie_prop_parachute",
+   "old_frames": [
+    0,
+    1
+   ],
+   "old_crop": null,
+   "file": "charlie_prop_parachute.png",
+   "frame_w": 124,
+   "frame_h": 64,
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "anchor": [
+    62,
+    63
+   ],
+   "kind": "cap",
+   "note": "hat canopy (also the kaizo shield dome, frame 0)"
+  },
+  {
+   "old_strip": "prop_hat_canopy",
+   "name": "prop_hat_canopy",
+   "from_old_strip": "prop_hat_canopy",
+   "old_frames": [
+    0
+   ],
+   "old_crop": null,
+   "file": "prop_hat_canopy.png",
+   "frame_w": 80,
+   "frame_h": 40,
+   "frames": 1,
+   "fps": 1,
+   "loop": false,
+   "anchor": [
+    40,
+    39
+   ],
+   "kind": "cap",
+   "note": "open hat canopy"
+  },
+  {
+   "old_strip": "charlie_prop_trampoline",
+   "name": "charlie_prop_trampoline",
+   "from_old_strip": "charlie_prop_trampoline",
+   "old_frames": [
+    0,
+    1,
+    2
+   ],
+   "old_crop": null,
+   "file": "charlie_prop_trampoline.png",
+   "frame_w": 116,
+   "frame_h": 60,
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "anchor": [
+    58,
+    59
+   ],
+   "kind": "cap",
+   "note": "0 rest / 1 squash / 2 spring"
+  },
+  {
+   "old_strip": "charlie_prop_boomerang",
+   "name": "charlie_prop_boomerang",
+   "from_old_strip": "charlie_prop_boomerang",
+   "old_frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "old_crop": null,
+   "file": "charlie_prop_boomerang.png",
+   "frame_w": 92,
+   "frame_h": 56,
+   "frames": 4,
+   "fps": 16,
+   "loop": true,
+   "anchor": [
+    46,
+    55
+   ],
+   "kind": "cap",
+   "note": "big spinning cap"
+  },
+  {
+   "old_strip": "charlie_hat_boomerang",
+   "name": "charlie_hat_boomerang",
+   "from_old_strip": "charlie_hat_boomerang",
+   "old_frames": [
+    0,
+    1,
+    2
+   ],
+   "old_crop": null,
+   "file": "charlie_hat_boomerang.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "frames": 3,
+   "fps": 12,
+   "loop": true,
+   "anchor": [
+    16,
+    31
+   ],
+   "kind": "cap",
+   "note": "thrown cap projectile"
+  },
+  {
+   "old_strip": "charlie_prop_hat_stack",
+   "name": "charlie_prop_hat_stack",
+   "from_old_strip": "charlie_prop_hat_stack",
+   "old_frames": [
+    0
+   ],
+   "old_crop": null,
+   "file": "charlie_prop_hat_stack.png",
+   "frame_w": 96,
+   "frame_h": 88,
+   "frames": 1,
+   "fps": 8,
+   "loop": false,
+   "anchor": [
+    48,
+    87
+   ],
+   "kind": "cap",
+   "note": "not drawn in 0-86.4 s; included for completeness"
+  },
+  {
+   "old_strip": "prop_page_zitie",
+   "name": "prop_page_zitie",
+   "from_old_strip": "prop_page_zitie",
+   "old_frames": [
+    0
+   ],
+   "old_crop": null,
+   "file": "prop_page_zitie.png",
+   "frame_w": 40,
+   "frame_h": 48,
+   "frames": 1,
+   "fps": 1,
+   "loop": false,
+   "anchor": [
+    20,
+    47
+   ],
+   "kind": "page",
+   "note": ""
+  },
+  {
+   "old_strip": "prop_page_tab",
+   "name": "prop_page_tab",
+   "from_old_strip": "prop_page_tab",
+   "old_frames": [
+    0
+   ],
+   "old_crop": null,
+   "file": "prop_page_tab.png",
+   "frame_w": 40,
+   "frame_h": 48,
+   "frames": 1,
+   "fps": 1,
+   "loop": false,
+   "anchor": [
+    20,
+    47
+   ],
+   "kind": "page",
+   "note": ""
+  },
+  {
+   "old_strip": "prop_page_spec",
+   "name": "prop_page_spec",
+   "from_old_strip": "prop_page_spec",
+   "old_frames": [
+    0
+   ],
+   "old_crop": null,
+   "file": "prop_page_spec.png",
+   "frame_w": 40,
+   "frame_h": 48,
+   "frames": 1,
+   "fps": 1,
+   "loop": false,
+   "anchor": [
+    20,
+    47
+   ],
+   "kind": "page",
+   "note": ""
+  },
+  {
+   "old_strip": null,
+   "name": "fx_max_power_chord_flash",
+   "from_old_strip": "max_power_chord",
+   "old_frames": [
+    1
+   ],
+   "old_crop": [
+    33,
+    0,
+    64,
+    44
+   ],
+   "file": "fx_max_power_chord_flash.png",
+   "frame_w": 62,
+   "frame_h": 88,
+   "frames": 1,
+   "fps": 8,
+   "loop": false,
+   "anchor": [
+    2,
+    54
+   ],
+   "kind": "fx",
+   "note": "muzzle flash; engine FX.max_power_chord crop [33,0,64,44], old muzzle point (34,27)"
+  },
+  {
+   "old_strip": null,
+   "name": "fx_max_sustain_arcs",
+   "from_old_strip": "max_sustain",
+   "old_frames": [
+    0,
+    1
+   ],
+   "old_crop": null,
+   "file": "fx_max_sustain_arcs.png",
+   "frame_w": 88,
+   "frame_h": 88,
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "anchor": [
+    44,
+    86
+   ],
+   "kind": "arcs",
+   "note": "cyan sound arcs, full old frame, feet-registered"
+  },
+  {
+   "old_strip": null,
+   "name": "fx_jade_sing_notes",
+   "from_old_strip": "jade_sing",
+   "old_frames": [
+    0,
+    1
+   ],
+   "old_crop": [
+    43,
+    0,
+    56,
+    22
+   ],
+   "file": "fx_jade_sing_notes.png",
+   "frame_w": 26,
+   "frame_h": 44,
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "anchor": [
+    -30,
+    86
+   ],
+   "kind": "fxc",
+   "note": "orange notes; crop [43,0,56,22]; anchor = old feet anchor relative to the crop"
+  },
+  {
+   "old_strip": null,
+   "name": "fx_jade_draw_rainbow",
+   "from_old_strip": "jade_draw_rainbow",
+   "old_frames": [
+    0
+   ],
+   "old_crop": [
+    41,
+    0,
+    72,
+    26
+   ],
+   "file": "fx_jade_draw_rainbow.png",
+   "frame_w": 62,
+   "frame_h": 52,
+   "frames": 1,
+   "fps": 8,
+   "loop": false,
+   "anchor": [
+    -2,
+    22
+   ],
+   "kind": "fxc",
+   "note": "rainbow arc; crop [41,0,72,26], old pencil tip (40,11)"
+  },
+  {
+   "old_strip": null,
+   "name": "fx_jade_draw_graphite",
+   "from_old_strip": "jade_draw_graphite",
+   "old_frames": [
+    0
+   ],
+   "old_crop": [
+    47,
+    14,
+    72,
+    22
+   ],
+   "file": "fx_jade_draw_graphite.png",
+   "frame_w": 50,
+   "frame_h": 16,
+   "frames": 1,
+   "fps": 8,
+   "loop": false,
+   "anchor": [
+    -2,
+    8
+   ],
+   "kind": "line",
+   "note": "graphite line; crop [47,14,72,22], old pencil tip (46,18)"
+  },
+  {
+   "old_strip": null,
+   "name": "fx_charlie_hat_pull_cap",
+   "from_old_strip": "charlie_hat_pull",
+   "old_frames": [
+    1,
+    1,
+    1
+   ],
+   "old_crop": [
+    18,
+    33,
+    40,
+    44
+   ],
+   "file": "fx_charlie_hat_pull_cap.png",
+   "frame_w": 44,
+   "frame_h": 22,
+   "frames": 3,
+   "fps": 4,
+   "loop": false,
+   "anchor": [
+    4,
+    20
+   ],
+   "kind": "cap1",
+   "note": "cap on the ground, the cap of old frame 1 (hands keyed out) repeated x3 so the ground cap does not jump; crop [18,33,40,44]; anchor = old feet anchor relative to the crop"
+  }
+ ]
+}

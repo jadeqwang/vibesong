@@ -18,6 +18,7 @@ export async function init({ width = 1920, height = 1080 } = {}) {
   const fill = new THREE.DirectionalLight(0xbfd2ff, 0.55); fill.position.set(-80, 40, -40); scene.add(fill);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.MeshStandardMaterial({ color: '#ece0cc', roughness: 0.95 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   const lib = await SpriteLib.load('/sprites/'); await lib.preloadAll(['jade', 'charlie', 'max']);
+  await (await import('./cast_r10.js')).loadCastR10();   // r10 cast (no-op unless ?cast=r10)
   const t0 = performance.now();
   const heroes = {}; for (const n of ['jade', 'charlie', 'max']) { const g = new Actor(lib, n, { name: n }).voxel({}); g.visible = false; scene.add(g); heroes[n] = g; }
   // build every variant once (timing = figure init cost)

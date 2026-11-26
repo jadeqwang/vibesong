@@ -28,6 +28,27 @@
           "south-west": "Idle/rotations/south-west.png"
         },
         "animations": {
+          "hat_throw": {
+            "east": [
+              "Idle/animations/hat_throw/east/frame_000.png",
+              "Idle/animations/hat_throw/east/frame_001.png",
+              "Idle/animations/hat_throw/east/frame_002.png",
+              "Idle/animations/hat_throw/east/frame_003.png"
+            ],
+            "west": [
+              "Idle/animations/hat_throw/west/frame_000.png",
+              "Idle/animations/hat_throw/west/frame_001.png",
+              "Idle/animations/hat_throw/west/frame_002.png",
+              "Idle/animations/hat_throw/west/frame_003.png"
+            ]
+          },
+          "dangle_sk": {
+            "east": [
+              "Idle/animations/dangle_sk/east/frame_000.png",
+              "Idle/animations/dangle_sk/east/frame_001.png",
+              "Idle/animations/dangle_sk/east/frame_002.png"
+            ]
+          },
           "idle": {
             "east": [
               "Idle/animations/idle/east/frame_000.png",
@@ -52,6 +73,58 @@
               "Idle/animations/idle/south/frame_001.png",
               "Idle/animations/idle/south/frame_002.png",
               "Idle/animations/idle/south/frame_003.png"
+            ]
+          },
+          "parachute_carry": {
+            "south": [
+              "Idle/animations/parachute_carry/south/frame_000.png",
+              "Idle/animations/parachute_carry/south/frame_001.png",
+              "Idle/animations/parachute_carry/south/frame_002.png",
+              "Idle/animations/parachute_carry/south/frame_003.png"
+            ]
+          },
+          "read": {
+            "east": [
+              "Idle/animations/read/east/frame_000.png",
+              "Idle/animations/read/east/frame_001.png",
+              "Idle/animations/read/east/frame_002.png",
+              "Idle/animations/read/east/frame_003.png"
+            ]
+          },
+          "jump": {
+            "east": [
+              "Idle/animations/jump/east/frame_000.png",
+              "Idle/animations/jump/east/frame_001.png",
+              "Idle/animations/jump/east/frame_002.png",
+              "Idle/animations/jump/east/frame_003.png"
+            ]
+          },
+          "hat_shield2": {
+            "east": [
+              "Idle/animations/hat_shield2/east/frame_000.png",
+              "Idle/animations/hat_shield2/east/frame_001.png",
+              "Idle/animations/hat_shield2/east/frame_002.png",
+              "Idle/animations/hat_shield2/east/frame_003.png"
+            ]
+          },
+          "run_ta": {
+            "east": [
+              "Idle/animations/run_ta/east/frame_000.png",
+              "Idle/animations/run_ta/east/frame_001.png",
+              "Idle/animations/run_ta/east/frame_002.png",
+              "Idle/animations/run_ta/east/frame_003.png",
+              "Idle/animations/run_ta/east/frame_004.png",
+              "Idle/animations/run_ta/east/frame_005.png",
+              "Idle/animations/run_ta/east/frame_006.png",
+              "Idle/animations/run_ta/east/frame_007.png"
+            ]
+          },
+          "hat_shield": {
+            "east": [
+              "Idle/animations/hat_shield/east/frame_000.png",
+              "Idle/animations/hat_shield/east/frame_001.png",
+              "Idle/animations/hat_shield/east/frame_002.png",
+              "Idle/animations/hat_shield/east/frame_003.png"
             ]
           },
           "run_pmm": {
@@ -92,6 +165,22 @@
               "Idle/animations/run_v3/east/frame_005.png"
             ]
           },
+          "idle_v3": {
+            "east": [
+              "Idle/animations/idle_v3/east/frame_000.png",
+              "Idle/animations/idle_v3/east/frame_001.png",
+              "Idle/animations/idle_v3/east/frame_002.png",
+              "Idle/animations/idle_v3/east/frame_003.png"
+            ]
+          },
+          "jam": {
+            "east": [
+              "Idle/animations/jam/east/frame_000.png",
+              "Idle/animations/jam/east/frame_001.png",
+              "Idle/animations/jam/east/frame_002.png",
+              "Idle/animations/jam/east/frame_003.png"
+            ]
+          },
           "run": {
             "west": [
               "Idle/animations/run/west/frame_000.png",
@@ -117,11 +206,67 @@
               "Idle/animations/run/north/frame_004.png",
               "Idle/animations/run/north/frame_005.png"
             ]
+          },
+          "hat_pull": {
+            "east": [
+              "Idle/animations/hat_pull/east/frame_000.png",
+              "Idle/animations/hat_pull/east/frame_001.png",
+              "Idle/animations/hat_pull/east/frame_002.png",
+              "Idle/animations/hat_pull/east/frame_003.png",
+              "Idle/animations/hat_pull/east/frame_004.png",
+              "Idle/animations/hat_pull/east/frame_005.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "caa1caca-5ba0-4fa7-9005-5703cfd916b4",
+        "name": "NoCap",
+        "prompt": "slim young man, curly dark brown hair fully visible on his bare head, charcoal grey t-shirt, dark blue jeans, brown leather boots, honey-wood acoustic guitar on a brown leather strap",
+        "size": {
+          "width": 88,
+          "height": 88
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-11-24T16:28:57.659345+00:00"
+      },
+      "folder": "NoCap",
+      "frames": {
+        "rotations": {
+          "south": "NoCap/rotations/south.png",
+          "south-east": "NoCap/rotations/south-east.png",
+          "east": "NoCap/rotations/east.png",
+          "north-east": "NoCap/rotations/north-east.png",
+          "north": "NoCap/rotations/north.png",
+          "north-west": "NoCap/rotations/north-west.png",
+          "west": "NoCap/rotations/west.png",
+          "south-west": "NoCap/rotations/south-west.png"
+        },
+        "animations": {
+          "parachute_carry": {
+            "south": [
+              "NoCap/animations/parachute_carry/south/frame_000.png",
+              "NoCap/animations/parachute_carry/south/frame_001.png",
+              "NoCap/animations/parachute_carry/south/frame_002.png",
+              "NoCap/animations/parachute_carry/south/frame_003.png"
+            ]
+          },
+          "hat_trampoline": {
+            "east": [
+              "NoCap/animations/hat_trampoline/east/frame_000.png",
+              "NoCap/animations/hat_trampoline/east/frame_001.png",
+              "NoCap/animations/hat_trampoline/east/frame_002.png",
+              "NoCap/animations/hat_trampoline/east/frame_003.png"
+            ]
           }
         }
       }
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-11-23T19:31:16.804343"
+  "export_date": "2026-11-24T16:31:56.274527"
 }

@@ -31,8 +31,8 @@ import { Stage2D, Z, ZUI } from '../../core/stage2d.js';
 import { PAL } from '../../core/palette.js';
 import { BlueprintBG, Atlas, Batch, addParticleSprites, dust, debris, sparkle, shake, freeze } from '../../core/fx.js';
 import { Actor } from '../../core/sprites.js';
-import { TextSprite, blockText } from '../../core/text.js';
-import { Quad, canvasTex, pixelCanvas, rect } from '../../core/gfx.js';
+import { TextSprite, blockText, hasHiFont } from '../../core/text.js';
+import { Quad, canvasTex, pixelCanvas, rect, loadImage, imageTex } from '../../core/gfx.js';
 import { HUD, HUD_H, Subtitle, subtitleFor, panel } from '../../core/ui.js';
 import { Hanzi2D } from '../../core/hanzi2d.js';
 import { Pencil, flowerCanvas, FLOWER_COLORS, iconCanvas } from '../../core/props.js';
@@ -42,8 +42,13 @@ import * as A2 from './art.js';
 import * as B from './b_art.js';
 import { buildLaunchSet, LAUNCH } from './launch_set.js';
 import { plan, CUE, LAY, FLOOR } from './plan.js';
+import { upgradeVoid, voidUpdate } from './void_bg.js';
+import * as A2H from './art_hi.js';
+import { rainbowStream } from '../act1/art_hi.js';   // half1_v4: act1's PixelLab rainbow stream (null without art2d 'pl')
 import { HANDOFF as A1HANDOFF } from '../act1/level.js';
 import { mulberry32 } from '../../util.js';
+import { art2dOpt, quietRandom, loadVoidObjects, propTex, propRec, ART2D_PL, JADETRANS } from '../../core/art2d.js';
+import * as M from '../../core/motion2d.js';   // half1_v3 motion pass (flag-only: every use is behind MV)
 
 // Jade holds both pencils through all of Act II -> hair DOWN in every strip (canon gate, checked on every set()).
 const JADE_OK = new Set(['jade_sing', 'jade_drum', 'jade_draw_graphite', 'jade_draw_rainbow', 'jade_run_hairdown', 'jade_back_hairdown',
@@ -69,12 +74,20 @@ export async function setup(ctx) {
   //                sends a full-frame rainbow wavefront (the same 800 px/s front that brings the level alive, plan.js tc)
   //                null : v4.7
   const CHORUS_V48 = 'huddle';
+  const MV = ART2D_PL;   // half1_v3 motion pass (engine/checkpoints/half1_v3_act2.md, Fork C): eased / staggered moves, distance-driven run cycles, jump hang, contact effects, damped camera
   const HUD48 = CHORUS_V48 === 'huddle';
   const st = new Stage2D(ctx, { bg: PAL.void });
-  const bgq = st.add(new BlueprintBG(), Z.BG);
+  const bgq = st.add(new BlueprintBG(), Z.BG); upgradeVoid(bgq.material);   // half1_v3: the editor canvas with depth (act2/void_bg.js; no-op without art2d 'pl')
 
   // ---------------------------------------------------------------- atlas
-  const atlas = addParticleSprites(new Atlas(2048));
+  // art2d 'pl' (half1_v3): 2x redraws of the Act II art (./art_hi.js) go into the atlas FIRST under the same names (Atlas.add keeps the
+  // first entry; entries carry k = 0.5 world units per texel); the procedural adds below are then no-ops for those names.
+  const HI = ART2D_PL; if (HI) await A2H.readyHi();
+  const hiTex = (cv) => quietRandom(() => canvasTex(cv));
+  const atlas = addParticleSprites(HI ? A2H.registerParticlesHi(new Atlas(2048)) : new Atlas(2048));
+  if (HI) A2H.registerAtlasHi(atlas, { hud48: true });
+  if (HI) [0, 1, 2, 3].forEach((v) => [2, 3].forEach((d) => atlas.add(`dirtD${v}_${d}`, A2H.dirtDeepHi(v, d), [0, 0], 0.5)));   // half1_v4: deeper dirt rows darker + stratified (tonal structure in the ground mass)
+  const dirtNm = (col, r) => (HI && r >= 2 ? `dirtD${(((col * 5 + r * 3) % 4) + 4) % 4}_${Math.min(3, r)}` : 'dirt' + ((col + r) & 1));
   FLOWER_COLORS.forEach((c, i) => { for (let s = 0; s <= 4; s++) atlas.add(`flower${i}_${s}`, flowerCanvas(i, s), [2, 0]); });
   [8, 12, 16, 20, 24].forEach((r) => atlas.add('arc' + r, arcCanvas(r), [0, r + 1]));
   [6, 10, 14].forEach((L) => atlas.add('speed' + L, pixelCanvas(L, 1, (g, px) => px(0, 0, '#9ec2ff', L, 1)), [L, 0]));
@@ -107,11 +120,35 @@ export async function setup(ctx) {
   const PAGES = ['page', 'manual', 'forum', 'code'];
   for (let i = 0; i < 12; i++) atlas.add('pg' + i, A2.pageCanvas(PAGES[i % 4], i + 1), [0, 0]);
   [14, 18, 24].forEach((s) => { atlas.add('cube' + s, cubeCanvas(s, PAL.gizmoBlue, false), [0, 0]); atlas.add('cubeD' + s, cubeCanvas(s, PAL.gizmoBlue, true), [0, 0]); });
+  // art2d 'pl': hi-res cap strips (2x texels) go into the atlas under the same names and are drawn at HS / BS = 0.5
+  const hatHi = propRec(lib, 'charlie_hat_boomerang', 'chorus'), boomHi = propRec(lib, 'charlie_prop_boomerang', 'chorus'); const HS = hatHi ? hatHi.k * 0.75 : 1, BS = boomHi ? boomHi.k : 1;   // (thrown caps at 0.75: sized toward the cap on PixelLab Charlie's head)
+  if (hatHi) for (let f = 0; f < hatHi.n; f++) atlas.add('hat' + f, lib.pl.frameCanvas(hatHi, f), [hatHi.east.w / 2, 0]);
+  if (boomHi) for (let f = 0; f < boomHi.n; f++) atlas.add('boom' + f, lib.pl.frameCanvas(boomHi, f), [boomHi.east.ax, boomHi.east.h - 1 - boomHi.east.ay]);
   [0, 1, 2].forEach((f) => atlas.add('hat' + f, B.spriteFrame(lib, 'charlie_hat_boomerang', f), [8, 0]));
   { const sp = lib.get('charlie_prop_boomerang'); for (let f = 0; f < sp.n; f++) atlas.add('boom' + f, B.spriteFrame(lib, 'charlie_prop_boomerang', f), [sp.meta.anchor[0], sp.h - 1 - sp.meta.anchor[1]]); }
   const clouds = st.add(new Batch(atlas, 400), Z.PARALLAX);
   const back = st.add(new Batch(atlas, 4000), Z.BACK);
   const tiles = st.add(new Batch(atlas, 6000), Z.PLATFORM);
+  // art2d 'pl+tiles2' (TRIAL, engine/checkpoints/art2d_pl.md): the ground tiles (fixture / grass / dirt / brick) in their own batch whose
+  // shader adds fine-grid (640x360) pencil detail to the SAME 16 px tiles: ragged half-texel edges between rows, paper tooth, broken
+  // 45 deg hatch strokes. Tile-local + a per-column seed (moves with the tile, no shimmer); amplitude uHi fades out before the 77.757 seam.
+  const gTiles = art2dOpt('tiles2') ? quietRandom(() => { const b = st.add(new Batch(atlas, 6000), Z.PLATFORM); const m = b.material;
+    m.uniforms.uHi = { value: 1 }; m.uniforms.uAtlas = { value: atlas.size };
+    m.vertexShader = m.vertexShader.replace('varying float vWX;', 'varying float vWX; varying vec2 vLT; varying float vSeed; uniform float uAtlas;')
+      .replace('vWX = w.x;', 'vWX = w.x; vLT = uv * aRect.zw * uAtlas; vec4 o = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0); vSeed = fract(sin(floor(o.x / 16.0 + 0.5) * 12.9898) * 43758.5453);');
+    m.fragmentShader = m.fragmentShader.replace('varying float vWX;', `varying float vWX; varying vec2 vLT; varying float vSeed; uniform float uAtlas, uHi;
+      float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`)
+      .replace('vec4 c = texture2D(map, vUv);', `vec4 c = texture2D(map, vUv);
+      if (uHi > 0.0) {
+        vec2 tp = vUv * uAtlas; vec2 ctr = (floor(tp) + 0.5) / uAtlas; vec2 fc = floor(vLT * 2.0);
+        if (fract(tp.y) > 0.5) { vec4 up = texture2D(map, ctr + vec2(0.0, 1.0 / uAtlas)); if (up.a > 0.5 && c.a > 0.5 && distance(up.rgb, c.rgb) > 0.02 && h2(vec2(fc.x + vSeed * 37.0, floor(vLT.y))) < 0.4 * uHi) c = up; }
+        float tooth = h2(fc + vSeed * 91.0) - 0.5;
+        float dg = mod(fc.x + fc.y + floor(vSeed * 7.0), 6.0);
+        float stroke = (dg < 0.5 && h2(vec2(floor((fc.x - fc.y) / 5.0), fc.x + fc.y + vSeed * 13.0)) > 0.35) ? 1.0 : 0.0;
+        c.rgb *= 1.0 + uHi * (0.08 * tooth - 0.10 * stroke);
+      }`);
+    return b; }) : null;
+  const gT = gTiles || tiles;
   const props = st.add(new Batch(atlas, 1500), Z.PROP);
   const fx = st.add(new Batch(atlas, 6000), Z.FX);
   // v4 colour script (engine/COLOR_REQUESTS.md H5-H7, tags only, no timing): what Jade's rainbow pencil touches keeps its colour
@@ -120,6 +157,9 @@ export async function setup(ctx) {
   const cHats = st.add(new Batch(atlas, 200), Z.PROP); cHats.userData.cs = 1;           // (v43 hat) Charlie's hats (in flight / seeding chunks) + the boomerang: canon tan, never graded
   const lvlUi = st.addUI(new Batch(atlas, 300), ZUI.DIALOG + 3); lvlUi.userData.cs = 1;   // v45_lvl: the bar's hit sparks (UI px)
   const cBack = st.add(new Batch(atlas, 1200), Z.BACK); cBack.userData.cs = 1;            // v48_chorus: the rainbow wavefront behind the level (never graded)
+  const FIX2 = HI && A2H.ACT2FIX === 'v1';   // act2fix v1 (engine/checkpoints/act2_fix.md): the duck stays + turns yellow on "functions"; Max's switches light up in colour
+  const cProps = FIX2 ? st.add(new Batch(atlas, 60), Z.PROP) : null; if (cProps) cProps.userData.cs = 1;     // act2fix: the lit switches (never graded)
+  const cWire = FIX2 ? st.add(new Batch(atlas, 400), Z.BACK) : null; if (cWire) cWire.userData.cs = 1;      // act2fix: the powered wires (never graded)
   if (HUD48) {   // v48_chorus hatch tiles: graphite paper (residue / sweep front) and rainbow hatch (front / fresh / settled) per hue
     const hatch = (col, a) => pixelCanvas(16, 16, (g, px) => { for (let i = 0; i < 16; i++) { px(i, (i * 1) % 16, col + a, 1, 1); px(i, (i + 8) % 16, col + a, 1, 1); if (a !== '33') px(i, (i + 4) % 16, col + a, 1, 1); } });
     atlas.add('h48g0', hatch('#c8c8d0', 'a8'), [0, 0]); atlas.add('h48g1', hatch('#d8d8e0', 'b8'), [0, 0]);
@@ -133,25 +173,46 @@ export async function setup(ctx) {
 
   // ---------------------------------------------------------------- page sky props (B4 canvases, Jade-approved)
   const pagePlat = Object.fromEntries(Object.entries(LAY.read).map(([h, [x, y]], i) => {
-    const q = st.add(new Quad(canvasTex(B.platformPage(48, i + 1)), 48, 10), Z.PLATFORM); return [h, { q, x, y }]; }));
+    const q = st.add(new Quad(canvasTex(B.platformPage(48, i + 1)), 48, 10), Z.PLATFORM); if (HI) q.material.setMap(hiTex(A2H.platformPageHi(48, i + 1))); return [h, { q, x, y }]; }));
   const readCv = { jade: B.copybookPage(), charlie: B.specPage(), max: B.tabPage() };
   const readQ = Object.fromEntries(Object.entries(readCv).map(([h, cv]) => [h, st.add(new Quad(canvasTex(cv), cv.width, cv.height, { anchor: [0, 0] }), Z.ACTOR_FRONT)]));
+  if (HI) { readQ.jade.material.setMap(hiTex(A2H.copybookPageHi())); readQ.charlie.material.setMap(hiTex(A2H.specPageHi())); readQ.max.material.setMap(hiTex(A2H.tabPageHi())); }
   const PROP_PG = { jade: 'prop_page_zitie', charlie: 'prop_page_spec', max: 'prop_page_tab' };
   const smallQ = Object.fromEntries(Object.entries(PROP_PG).map(([h, n]) => {
-    if (lib.has(n)) { const sp = lib.get(n); return [h, st.add(new Quad(sp.tex, sp.w, sp.h, { anchor: [sp.meta.anchor[0], sp.h - 1 - sp.meta.anchor[1]] }), Z.ACTOR_FRONT)]; }
+    if (lib.has(n)) { const sp = lib.get(n); return [h, st.add(new Quad(propTex(lib, n, 'chorus') || sp.tex, sp.w, sp.h, { anchor: [sp.meta.anchor[0], sp.h - 1 - sp.meta.anchor[1]] }), Z.ACTOR_FRONT)]; }
     const cv = readCv[h]; const q = st.add(new Quad(canvasTex(cv), cv.width, cv.height, { anchor: [Math.floor(cv.width / 2), cv.height - 1] }), Z.ACTOR_FRONT); q.setScale(0.45); return [h, q];
   }));
   const chute = lib.get('charlie_prop_parachute');
-  const canopy = st.add(new Quad(chute.tex, chute.w, chute.h, { anchor: [chute.meta.anchor[0], chute.h - 1 - chute.meta.anchor[1]] }), Z.ACTOR + 3); canopy.userData.cs = 1;   // (v43 hat)
+  const canopy = st.add(new Quad(propTex(lib, 'charlie_prop_parachute', 'chorus') || chute.tex, chute.w, chute.h, { anchor: [chute.meta.anchor[0], chute.h - 1 - chute.meta.anchor[1]] }), Z.ACTOR + 3); canopy.userData.cs = 1;   // (v43 hat)
   const boomSp = lib.get('charlie_prop_boomerang');
-  const lai = await Hanzi2D.create('来', { size: 96, style: 'rainbow', shadowColor: '#0a1030', bold: 2 }); lai.setAll(1); st.add(lai.group, Z.PLATFORM + 1);
+  const lai = await Hanzi2D.create('来', { size: 96, style: 'rainbow', shadowColor: '#0a1030', bold: 2 }); lai.setAll(1); st.add(lai.group, Z.PLATFORM + 1); if (lai.u.uPix && st.dens > 1) lai.u.uPix.value = 1;
   const CARRY = lib.has('charlie_parachute_carry');
 
   // ---------------------------------------------------------------- actors (Jade: canon gate below)
   const jade = st.add(new Actor(lib, 'jade', { name: 'jade', strict: false }), Z.ACTOR + 2);
+  const rb = await rainbowStream(ctx.lib);   // half1_v4: the upgraded rainbow out of Jade's pencil on the functions touch (swaps the hero fx quad's texture only)
   const charlie = st.add(new Actor(lib, 'charlie'), Z.ACTOR + 1);
   const max = st.add(new Actor(lib, 'max'), Z.ACTOR);
   const has = (n) => lib.has(n);
+  // art2d 'pl': void dressing, data-driven from assets/sprites/pixellab/void_objects/manifest.json (schema: core/art2d.js loadVoidObjects).
+  // Story rule (Jade): the void holds only re-used terrain scraps and stray programming objects. Behind everything (Z.BACK); a grounded
+  // piece appears when the ground under it exists; nothing right of x = -150, so the 77.757 seam into the turn (which has none) is clean.
+  const PLC = !!(lib.pl && lib.pl.has('jade_run_hairdown_cycle') && lib.pl.has('jade_jump_hairdown'));   // art2d 'pl': real hair-down run cycle + jump (Actor maps 'run' / 'jump' with the pencil out)
+  const VO = await loadVoidObjects();
+  const voidDress = VO ? quietRandom(() => VO.placements.filter((p) => p.screen || p.x <= -150).map((p) => { const o = VO.objects[p.object];
+    const q = st.add(new Quad(o.tex, o.w, o.h, { anchor: o.anchor }), Z.BACK); q.visible = false; const grounded = !p.screen && p.y == null, ch = grounded ? groundChunk(p.x) : null;
+    const from = p.from != null ? T.snap(p.from) : !grounded ? -1e9 : p.x < LAY.core[1] ? P.FIX[1] : ch ? ch.land : 1e9;
+    const core = !p.screen && (p.y == null || p.y === FLOOR) && p.x >= LAY.core[0] && p.x < LAY.core[1] && from < P.FIX[0] ? P.core.find((c) => c.kind === 'ground' && p.x >= c.x && p.x < c.x + 16) : null;   // standing where the fixtures sweep will draw: gone as the sweep reaches it
+    return { q, o, p, from, to: p.to != null ? T.snap(p.to) : 67.78, X: p.x, Y: grounded ? FLOOR : p.y, ref: null, sweep: core ? core.t : 1e9 }; })) : [];
+  // act2fix v1: the rubber duck no longer leaves at 55.9. It stays on the ground by Max to the end of the chorus' dressing (67.78), hops
+  // when the fixtures sweep draws the ground under it, and goes grey -> yellow when the "functions" flood reaches it (wiped left to right
+  // over 0.1 s, a white pop, a little hop). The yellow copy is its own Quad tagged cs (exempt from the colour script).
+  if (FIX2) for (const d of voidDress) if (d.p.object === 'rubber_duck') { try {
+    const img = await loadImage('/sprites/act2_fix/rubber_duck_yellow.png'); const cv = pixelCanvas(img.width, img.height, (g) => g.drawImage(img, 0, 0));
+    const yq = quietRandom(() => st.add(new Quad(imageTex(cv), d.o.w, d.o.h, { anchor: d.o.anchor }), Z.BACK)); yq.visible = false; yq.userData.cs = 1;
+    d.duck = { yq, hopT: d.sweep < 1e9 ? d.sweep : P.FIX[0] + 0.2, colT: S(P.FUN + Math.hypot(d.X - P.FUNC_C[0], d.Y + 8 - P.FUNC_C[1]) / 800) };
+    d.to = 67.78; d.sweep = 1e9;
+  } catch (e) { console.warn('[act2fix] yellow duck: ' + e.message); } }
   const setJade = (s) => {
     let anim = s.anim; if (anim === 'jade_read' && !has('jade_read')) anim = 'sing'; if (anim === 'jade_dangle' && !has('jade_dangle')) anim = 'drum';
     const strip = jade.stripFor(anim, true);
@@ -159,12 +220,20 @@ export async function setup(ctx) {
     jade.set({ facing: 1, ...s, anim, pencil: true });
   };
   const rawOr = (name, fb) => (has(name) ? name : fb);
+  // jade_trans (--jadetrans v1|v1b; engine/checkpoints/jade_trans.md): 5 PixelLab in-betweens (12 fps) instead of the one-frame sing f0 <-> stand
+  // (drum f0) pop. JT(k0) = the in-between strip and its frame for k = 0..4 frames into a sing -> stand move, or null when off / finished
+  const JTS = JADETRANS && lib.pl && lib.pl.has('jade_sing_to_stand_' + JADETRANS) ? 'jade_sing_to_stand_' + JADETRANS : null;
+  if (JTS) JADE_OK.add(JTS);
+  const JT_N = 5, JT_FPS = 12, jtFrame = (dt) => (JTS && dt >= 0 && dt < JT_N / JT_FPS ? Math.floor(dt * JT_FPS + 1e-6) : -1);
 
   // ---------------------------------------------------------------- the level they build (FIXTURES / FUNCTIONS)
   const fxText = blockText('FIXTURES', { font: 'px', cell: 2, face: PAL.g2, hi: PAL.g3, lo: PAL.g0, edge: PAL.g0 });
   const fixQ = st.add(new Quad(canvasTex(fxText.canvas), fxText.w, fxText.h), Z.PLATFORM + 2); fixQ.place(-834, 45);
+  // half1_v4: solid bevelled letters at 2x (A2H.blockTextSolidHi; v3 = A2H.blockTextHi, every font pixel a bevelled 4 x 4 cell = the 1x look)
+  if (HI) fixQ.material.setMap(hiTex(A2H.blockTextSolidHi('FIXTURES', { face: PAL.g2, hi: PAL.g3, lo: PAL.g0, edge: PAL.g0 }).canvas));
+  const fnHi = HI ? A2H.blockTextSolidHi('FUNCTIONS', {}, { gloss: true }) : null;
   const fnText = blockText('FUNCTIONS', { font: 'px', cell: 2 });
-  const fnQ = fnText.letters.map((L, i) => { const c = PAL.rainbow[(i * 4) % 12]; const q = st.add(new Quad(canvasTex(L.draw({ face: c, hi: '#ffffff', lo: PAL.ink, edge: PAL.ink })), L.w, L.h), Z.PLATFORM + 2); q.userData.cs = 1; /* H6: the FUNCTIONS word is the stroke */ return { q, x: -700 + L.x0 }; });
+  const fnQ = fnText.letters.map((L, i) => { const c = PAL.rainbow[(i * 4) % 12]; const q = st.add(new Quad(canvasTex(L.draw({ face: c, hi: '#ffffff', lo: PAL.ink, edge: PAL.ink })), L.w, L.h), Z.PLATFORM + 2); q.userData.cs = 1; /* H6: the FUNCTIONS word is the stroke */ if (HI) q.material.setMap(hiTex(fnHi.letters[i].draw({ face: c, hi: A2H.mix(c, '#ffffff', 0.45), lo: A2H.sh(c, -0.35), edge: PAL.ink }))); return { q, x: -700 + L.x0 }; });
   const gPencil = st.add(new Pencil({ kind: 'graphite', len: 60 }), Z.FRONT + 2);
   const rPencil = st.add(new Pencil({ kind: 'rainbow', len: 60 }), Z.FRONT + 2);
   if (HUD48) { gPencil.scale.setScalar(2); rPencil.scale.setScalar(2); }   // v48_chorus: hero-size pencils for the sweep and the touch
@@ -186,7 +255,7 @@ export async function setup(ctx) {
   const BOX_GIZMO = B_(107), BOX_EDGES = [B_(107), B_(108)], BOX_SOLID = B_(111);
   // the prompt box, staged like mock B5 but bigger: 290x66 centred over Jade; the command line at 2x
   const PB = { x: 15, y: HUD48 ? 108 : 84, w: 290, h: 66 };   // v48_chorus: raised so the pushed-in huddle fits under it
-  const chipQ = CHIPS.map(([h, lab]) => { const cv = B.chipCanvas(lab); const q = st.addUI(new Quad(canvasTex(cv), cv.width, cv.height), ZUI.DIALOG + 1); return { h, q, w: cv.width }; });
+  const chipQ = CHIPS.map(([h, lab]) => { const cv = B.chipCanvas(lab); const q = st.addUI(new Quad(canvasTex(cv), cv.width, cv.height), ZUI.DIALOG + 1); if (HI) q.material.setMap(hiTex(A2H.chipHi(lab))); return { h, q, w: cv.width }; });   // half1_v4: 2x chip (b_art 1x)
   { let x = PB.x + 7; chipQ.forEach((c) => { c.inBox = [x, PB.y + PB.h - 17]; x += c.w + 4; }); }
   const box = st.addUI(panel(PB.w, PB.h, 'dialog'), ZUI.DIALOG);
   const bpFill = st.addUI(rect(PB.w - 2, PB.h - 2, '#0a1840', 0.55), ZUI.DIALOG); bpFill.place(PB.x + 1, PB.y + 1);
@@ -195,8 +264,8 @@ export async function setup(ctx) {
   const l1 = st.addUI(new TextSprite({ text: '', font: 'fp12', color: '#7aa08a' }, { anchor: 'bl' }), ZUI.DIALOG + 0.5);
   const l2 = st.addUI(new TextSprite({ text: '', font: 'fp12', color: PAL.termGreen }, { anchor: 'bl' }), ZUI.DIALOG + 0.5); l2.setScale(2);
   const cursor = st.addUI(rect(5, 9, PAL.termGreen), ZUI.DIALOG + 0.6);
-  const entQ = [false, true].map((p) => { const q = st.addUI(new Quad(canvasTex(B.enterKey(p)), 15, 13), ZUI.DIALOG + 0.6); q.setScale(2); return q; });
-  const ckQ = st.addUI(new Quad(canvasTex(B.checkGlyph()), 8, 7), ZUI.DIALOG + 1.6);
+  const entQ = [false, true].map((p) => { const q = st.addUI(new Quad(canvasTex(B.enterKey(p)), 15, 13), ZUI.DIALOG + 0.6); q.setScale(2); if (HI) q.material.setMap(hiTex(A2H.enterKeyHi(p))); return q; });   // half1_v4: 4x (drawn at s 2)
+  const ckQ = st.addUI(new Quad(canvasTex(B.checkGlyph()), 8, 7), ZUI.DIALOG + 1.6); if (HI) ckQ.material.setMap(hiTex(A2H.checkHi()));
   const okQ = st.addUI(new TextSprite({ text: 'on it', font: 'fp12', color: PAL.yellow }, { anchor: 'bl' }), ZUI.DIALOG + 1.5);
   // the reply is a solid sticker over the box corner (so the box border never cuts through the glyphs)
   const badgeO = st.addUI(rect(86, 32, PAL.yellow), ZUI.DIALOG + 1.1), badgeI = st.addUI(rect(84, 30, '#14121c'), ZUI.DIALOG + 1.2);
@@ -209,14 +278,19 @@ export async function setup(ctx) {
   const hatN = grp(new TextSprite({ text: '×1', font: 'skb', color: PAL.yellow, shadow: { dx: 1, dy: -1, color: '#000000' } }, { anchor: 'bc' }), ZUI.HUD + 4);
   // chant row (hero type) + translation
   const W17 = T.words(17); const CH = [['一', 0], ['切', 1], ['从', 2], ['这', 3], ['里', 3], ['出', 4], ['发', 5]];
-  const chant = CH.map(([ch, wi], i) => { const q = new TextSprite({ text: ch, font: 'fp12', color: i >= 5 ? PAL.rainbow[i === 5 ? 0 : 8] : PAL.white, outline: PAL.ink, outline8: true, shadow: { dx: 1, dy: -1, color: PAL.ink } }, { anchor: 'c' });
+  // half1_v4: the row is drawn at s 2, so under art2d 'pl' it is rasterised at 4x (fp12@4): one texel = one 640x360 block (was 2x type scaled up)
+  const CHD = HI && hasHiFont('fp12', 4) ? { dens: 4 } : {};
+  const chant = CH.map(([ch, wi], i) => { const q = new TextSprite({ text: ch, font: 'fp12', color: i >= 5 ? PAL.rainbow[i === 5 ? 0 : 8] : PAL.white, outline: PAL.ink, outline8: true, shadow: { dx: 1, dy: -1, color: PAL.ink }, ...CHD }, { anchor: 'c' });
     if (i >= 5) q.userData.cs = 1;   // H7: the 出 发 chant echoes the rainbow 出发 (一切从这里 stays white)
     st.addUI(q, ZUI.BANNER); return { q, on: i === 0 ? SHOUT : S(W17[wi].start) + (ch === '里' ? 0.12 : 0), x: 140 - 3 * 28 + i * 28 }; });
   const words = [12, 13, 14, 16, 17].flatMap((id) => T.words(id));
 
   // ---------------------------------------------------------------- choreography helpers
   const lerp = T.lerp, E = T.ease;
-  const arc = (t, t0, t1, x0, y0, x1, y1, h) => { const q = T.clamp01((t - t0) / (t1 - t0)); return [x0 + (x1 - x0) * q, y0 + (y1 - y0) * q + h * 4 * q * (1 - q), q]; };
+  const arc = (t, t0, t1, x0, y0, x1, y1, h) => { const q = T.clamp01((t - t0) / (t1 - t0));
+    if (MV) { const b = y1 < y0 ? q * q : y1 > y0 ? 1 - (1 - q) * (1 - q) : q;   // gravity-shaped drop / climb + an apex hang (same take-off / landing time and place)
+      return [x0 + (x1 - x0) * q, M.snap(y0 + (y1 - y0) * b + h * (1 - Math.pow(Math.abs(2 * q - 1), 2.6))), q]; }
+    return [x0 + (x1 - x0) * q, y0 + (y1 - y0) * q + h * 4 * q * (1 - q), q]; };
   const bob = (u, k) => Math.round(Math.sin(u * 2 + k * 1.7));
   // parachute (Charlie's boots) path: rise with the updraft, drop Jade, drift right, drop Max, steer back, land
   // 41.028 matches act1/level.js HANDOFF.screen (feet, zoom 1): Charlie (146,122), Jade (124,96), Max (168,94)
@@ -267,16 +341,24 @@ export async function setup(ctx) {
   const DELAY = { jade: 0, charlie: T.beat(162.5) - T.beat(162), max: T.beat(164) - T.beat(162) };   // Max (heaviest) trails two beats
   const PIT = LAY.pit, TOWER_TOP = LAY.tower.rows[0] + 16, PIT_TOP = PIT.rows[0] + 16;
   const CRS = { a: S(68.45), spring: B_(162), tower: B_(163), off: S(69.22), down: B_(164), stop: S(71.75) };
-  const course = (t, LX = LAY.tower.x0 + 16, LH = 46) => {          // Jade's path from the build downbeat; t < BUILD extends it left (followers sprint in)
+  const course = (t, LX = LAY.tower.x0 + 16, LH = 46, SX = STOPS.jade, DX = LAY.tower.x0 + 60) => {          // Jade's path from the build downbeat; t < BUILD extends it left (followers sprint in)
     const X0 = P.jadeX(BUILD);
     if (t < BUILD) return { x: X0 - 240 * (BUILD - t), y: FLOOR, anim: 'run', frame: Math.floor(T.beatAt(t) * 4) % 4 };
     if (t < CRS.a) return { x: lerp(X0, PIT.x0 - 8, T.span(t, BUILD, CRS.a)), y: FLOOR, anim: 'run', frame: Math.floor(T.beatAt(t) * 4) % 4 };
     if (t < CRS.spring) { const [x, y] = arc(t, CRS.a, CRS.spring, PIT.x0 - 8, FLOOR, PIT.spring, PIT_TOP + 12, 8); return { x, y, anim: 'jump', frame: 1, air: true }; }
     if (t < CRS.tower) { const [x, y, q] = arc(t, CRS.spring, CRS.tower, PIT.spring, PIT_TOP + 12, LX, TOWER_TOP, LH); return { x, y, anim: 'jump', frame: q < 0.5 ? 0 : 1, air: true }; }
     if (t < CRS.off) return { x: lerp(LX, LAY.tower.x0 + 42, E.in(T.span(t, CRS.tower, CRS.off))), y: TOWER_TOP, anim: 'run', frame: Math.floor(T.beatAt(t) * 4) % 4 };
-    if (t < CRS.down) { const [x, y, q] = arc(t, CRS.off, CRS.down, LAY.tower.x0 + 42, TOWER_TOP, LAY.tower.x0 + 60, FLOOR, 12); return { x, y, anim: 'jump', frame: q < 0.5 ? 0 : 1, air: true }; }
+    if (t < CRS.down) { const [x, y, q] = arc(t, CRS.off, CRS.down, LAY.tower.x0 + 42, TOWER_TOP, DX, FLOOR, 12); return { x, y, anim: 'jump', frame: q < 0.5 ? 0 : 1, air: true }; }
+    if (MV) { const xa = DX, r = RUNIN(t - CRS.down);   // half1_v4: arrive on CRS.stop again (as flag-off; v3 got there ~1.3 s early): landing momentum -> jog -> brake
+      return { x: xa + (SX - xa) * r.k, y: FLOOR, anim: r.moving ? 'run' : 'idle', frame: 0 }; }
     return { x: lerp(LAY.tower.x0 + 60, STOPS.jade, E.out(T.span(t, CRS.down, CRS.stop))), y: FLOOR, anim: t < CRS.stop ? 'run' : 'idle', frame: Math.floor(T.beatAt(t) * 4) % 4 };
   };
+  // half1_v4 run-in to the start line: speed shape (landing momentum 3x the jog, decaying in 0.5 s; jog; 0.45 s brake) normalised to
+  // the full CRS.down -> CRS.stop window, so every hero (same shape, own distance, own DELAY) arrives when the flag-off cut has them arrive
+  const RUNIN = (() => { const TT = CRS.stop - CRS.down, N = 600, sm = (a, b, x) => { const k = T.clamp01((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+    const v = (s) => (1 + 2.0 * Math.exp(-s / 0.5)) * (1 - sm(TT - 0.45, TT, s)); const F = [0]; for (let i = 1; i <= N; i++) F.push(F[i - 1] + v((i - 0.5) * TT / N));
+    return (s) => { if (s <= 0) return { k: 0, moving: true }; if (s >= TT) return { k: 1, moving: false }; const f = s / TT * N, i = Math.floor(f);
+      return { k: (F[i] + (F[i + 1] - F[i]) * (f - i)) / F[N], moving: v(s) > 0.15 }; }; })();
   const springFire = (u) => Object.values(DELAY).some((d) => u >= CRS.spring + d && u < CRS.spring + d + 0.12);
   // plates: one per chant beat
   const PL = LAUNCH.plates.step;
@@ -314,7 +396,7 @@ export async function setup(ctx) {
       flash(t) { for (const q of steps) { const a = t - q.at; if (a >= 0 && a < (q.big ? 0.2 : 0.1)) return q.big ? 2 : 1; } return 0; },
       max(u) {
         if (u < land) return null;
-        if (u >= wind && u < slam) { const [x, y] = arc(u, wind, slam, X, FLOOR, X, FLOOR, 12); return { x, y, anim: 'max_strum', frame: 3 }; }
+        if (u >= wind && u < slam) { const [x, y] = arc(u, wind, slam, X, FLOOR, X, FLOOR, 12); return { x, y, anim: 'max_strum', frame: 3, ...(MV ? { air: true } : {}) }; }
         if (u >= slam) return { x: X, y: FLOOR, anim: 'max_strum', frame: u < slam + 0.23 ? 4 : 2 };
         if (u < hits[0] - 0.1) return null;                                   // just landed: idle
         let f = 2;
@@ -331,7 +413,27 @@ export async function setup(ctx) {
     };
   })();
 
-  function heroState(u, t) {
+  // ---- half1_v3 motion (MV): heroState = heroRaw + polish. Run frames come from the distance each hero has really travelled
+  // (cycles integrated on a fixed 1/60 step from T0 and memoised: order-independent), a 1-unit crouch before take-off and settle after landing.
+  const HK = ['J', 'C', 'R'], RUN_N = { J: 8, C: 6, R: 6 }, RUN_STRIDE = { J: 50, C: 44, R: 44 }, RUN_CPS = 2.5;   // above RUN_CPS cycles / s the stride stretches (sprints) instead of the legs strobing
+  const gait = (() => { const st = 1 / 60, cyc = [[0, 0.37, 0.71]]; let prev = null;
+    const at = (j) => { const tt = T0 + j * st, H = heroRaw(tt, tt); return HK.map((k) => [H[k].x, H[k].facing ?? 1]); };
+    return (uu) => { const K = Math.max(0, Math.round((uu - T0) / st));
+      for (let j = cyc.length; j <= K; j++) { if (!prev || prev.j !== j - 1) prev = { j: j - 1, v: at(j - 1) }; const cur = at(j);
+        cyc.push(cur.map(([x, f], i) => { let d = (x - prev.v[i][0]) * f; if (Math.abs(d) > 6) d = 0; const sp = Math.abs(d) / st, tt = T0 + j * st, jog = tt >= CRS.down && tt < CRS.stop + 1;   // half1_v4: the slow run-in to the line takes shorter, quicker steps
+        const stride = jog ? Math.min(RUN_STRIDE[HK[i]], Math.max(24, sp * 0.8)) : RUN_STRIDE[HK[i]]; return cyc[j - 1][i] + d / Math.max(stride, sp / RUN_CPS); })); prev = { j, v: cur }; }
+      return cyc[K]; }; })();
+  const airborne = (s) => s.anim === 'jump' || !!s.air;
+  function polish(u, H) {
+    const cy = gait(u), nx = heroRaw(u + 0.067, u + 0.067), pv = heroRaw(u - 0.067, u - 0.067);
+    HK.forEach((k, i) => { const s = H[k];
+      if (s.anim === 'run' && !s.air) { const c = cy[i]; s.frame = Math.floor((c - Math.floor(c)) * RUN_N[k] + 1e-6) % RUN_N[k]; }
+      if (!airborne(s) && !/dangle|carry|hang/.test(s.anim || '')) { if ((airborne(nx[k]) && !/dangle|carry|hang/.test(pv[k].anim || '')) || airborne(pv[k])) s.y -= 1; }   // crouch (2 frames before take-off) / landing give (2 frames after)
+    });
+    return H;
+  }
+  function heroState(u, t) { const H = heroRaw(u, t); return MV ? polish(u, H) : H; }
+  function heroRaw(u, t) {
     const J = {}, C = {}, R = {};
     const [cx, cy] = chuteAt(u);
     // ------------------------------------------------ page sky (41.03-46.05)
@@ -344,7 +446,7 @@ export async function setup(ctx) {
       }
       // Jade
       if (u < JDROP) Object.assign(J, has('jade_dangle') ? { x: cx + GRIP.jade[0], y: cy + GRIP.jade[1], anim: 'jade_dangle', frame: Math.floor(T.beatAt(u)) % 2 } : { x: cx + FEET.jade[0], y: cy + FEET.jade[1], anim: 'drum', frame: 1 });
-      else if (u < JLAND) { const [x, y] = arc(u, JDROP, JLAND, cx + FEET.jade[0], cy + FEET.jade[1], LAY.read.jade[0], LAY.read.jade[1], 8); Object.assign(J, { x, y, anim: 'run_pencil', frame: 1 }); }
+      else if (u < JLAND) { const [x, y] = arc(u, JDROP, JLAND, cx + FEET.jade[0], cy + FEET.jade[1], LAY.read.jade[0], LAY.read.jade[1], 8); Object.assign(J, { x, y, anim: PLC ? 'jump' : 'run_pencil', frame: 1 }); }
       else Object.assign(J, { x: LAY.read.jade[0], y: platTop('jade', u), anim: u >= GRAB.jade && u < FOLD.jade ? 'jade_read' : 'sing', frame: 0 });
       // Max (hangs by his strap, playing the updraft)
       if (u < RDROP) Object.assign(R, has('max_dangle_play') ? { x: cx + GRIP.max[0], y: cy + GRIP.max[1], anim: 'max_dangle_play', frame: Math.floor(T.beatAt(u) * 2) % 2 } : { x: cx + FEET.max[0], y: cy + FEET.max[1], anim: 'sustain', frame: Math.floor(u * 8) % 2, facing: -1 });
@@ -364,7 +466,15 @@ export async function setup(ctx) {
         const k = u < HOUT[0] ? E.inOut(T.span(u, HIN[0], HIN[1])) : 1 - E.inOut(T.span(u, HOUT[0], HOUT[1]));
         C.x = lerp(P0.charlie, HUDDLE.charlie, k); R.x = lerp(P0.max, HUDDLE.max, k);
         const inRun = u >= HIN[0] && u < HIN[1], outRun = u >= HOUT[0];
-        if (inRun || outRun) { const f = Math.floor(T.beatAt(u) * 4) % 6; Object.assign(C, { anim: 'run', frame: f, facing: inRun ? 1 : -1 }); Object.assign(R, { anim: 'run', frame: (f + 3) % 6, facing: inRun ? -1 : 1 }); }
+        if (MV) {   // staggered: Charlie (springy) goes first and arrives first, Max (heavy) starts a beat-fraction late; both still inside the same windows
+          const ee = M.easeInOutCubic, isIn = u < HOUT[0];
+          const kC = isIn ? ee(T.span(u, HIN[0], HIN[1] - 0.12)) : 1 - ee(T.span(u, HOUT[0], HOUT[1] - 0.1)), kR = isIn ? ee(T.span(u, HIN[0] + 0.12, HIN[1])) : 1 - ee(T.span(u, HOUT[0] + 0.1, HOUT[1]));
+          C.x = lerp(P0.charlie, HUDDLE.charlie, kC); R.x = lerp(P0.max, HUDDLE.max, kR);
+          const mvC = isIn ? u >= HIN[0] && kC < 1 : kC > 0, mvR = isIn ? u >= HIN[0] + 0.12 && kR < 1 : u >= HOUT[0] + 0.1 && kR > 0;
+          const bt = T.beatAt(u), q = bt - Math.floor(bt);
+          if (mvC) Object.assign(C, { anim: 'run', frame: 0, facing: isIn ? 1 : -1 }); else if (isIn) Object.assign(C, { anim: 'charlie_jam', frame: q < 0.28 ? 1 : 0, facing: 1 });
+          if (mvR) Object.assign(R, { anim: 'run', frame: 0, facing: isIn ? -1 : 1 }); else if (isIn ? kR >= 1 : u < HOUT[0] + 0.1) Object.assign(R, { anim: 'max_strum', frame: q > 0.86 ? 0 : q < 0.24 ? 1 : 2, facing: -1 });
+        } else if (inRun || outRun) { const f = Math.floor(T.beatAt(u) * 4) % 6; Object.assign(C, { anim: 'run', frame: f, facing: inRun ? 1 : -1 }); Object.assign(R, { anim: 'run', frame: (f + 3) % 6, facing: inRun ? -1 : 1 }); }
         else if (u >= HIN[1]) {
           const bt = T.beatAt(u), q = bt - Math.floor(bt);
           Object.assign(C, { anim: 'charlie_jam', frame: q < 0.28 ? 1 : 0, facing: 1 });                       // nods on every beat
@@ -374,8 +484,10 @@ export async function setup(ctx) {
       // typing: Jade drums the keys with her pencils on the syllables
       const keys = [...CUE.comment, CUE.promptChar, ...CUE.cmd, CUE.enter].map(S);
       if (u >= S(CUE.comment[0]) - 0.05 && u < ENTER + 0.4) { const k = keys.filter((e) => u >= e).length; J.anim = 'drum'; J.frame = (k + (u - keys[Math.max(0, k - 1)] < 0.1 ? 1 : 0)) % 2; }
+      if (JTS && J.anim === 'sing') { const f = jtFrame(u - (ENTER + 0.4)); if (f >= 0) { J.anim = JTS; J.frame = JT_N - 1 - f; } }   // jade_trans: typing done -> back up into the singing pose (the move reversed)
       // ENTER: the others jump for joy
-      if (u >= ENTER + 0.12 && u < ENTER + 0.48) { const q = (u - ENTER - 0.12) / 0.36; const dy = Math.round((HUD48 ? 9 : 14) * 4 * q * (1 - q)); C.y += dy; R.y += dy; C.anim = R.anim = 'jump'; C.frame = R.frame = q < 0.5 ? 0 : 1; }
+      if (MV) { [[C, ENTER + 0.12, 0.34, 11], [R, ENTER + 0.17, 0.3, 7]].forEach(([s, e0, d, h]) => { if (u >= e0 && u < e0 + d) { const q = (u - e0) / d; s.y += M.snap(h * (1 - Math.pow(Math.abs(2 * q - 1), 2.6))); s.anim = 'jump'; s.frame = q < 0.55 ? 0 : 1; } }); }   // Charlie springs first and higher, Max a beat-fraction later and lower
+      else if (u >= ENTER + 0.12 && u < ENTER + 0.48) { const q = (u - ENTER - 0.12) / 0.36; const dy = Math.round((HUD48 ? 9 : 14) * 4 * q * (1 - q)); C.y += dy; R.y += dy; C.anim = R.anim = 'jump'; C.frame = R.frame = q < 0.5 ? 0 : 1; }
       if (ENTER_V45 === 'chord' && u >= ENTER_UP && u < ENTER + 0.12) Object.assign(R, { anim: 'chord', frame: u >= ENTER - ENTER_SHOT ? 1 : 0, ...(HUD48 ? { facing: 1 } : {}) });   // v48: in the huddle he turns to the key
       if (ENTER_V45 === 'hat' && u >= ENTER_UP - 0.14 && u < ENTER_UP + 0.17) Object.assign(C, { anim: 'throw', frame: u >= ENTER_UP ? 1 : 0 });
       // the fixtures sweep / the functions touch
@@ -386,7 +498,7 @@ export async function setup(ctx) {
       if (u >= POST[0]) {
         const k = T.span(u, POST[0], POST[1]);
         const sy = 72;                                                   // compressed spring top
-        if (u < POST[1]) { const [x, y] = arc(u, POST[0], POST[1], P0.jade, FLOOR, LAY.spring, sy, 10); Object.assign(J, { x, y, anim: 'run_pencil', frame: 1 }); }
+        if (u < POST[1]) { const [x, y] = arc(u, POST[0], POST[1], P0.jade, FLOOR, LAY.spring, sy, 10); Object.assign(J, { x, y, anim: PLC ? 'jump' : 'run_pencil', frame: 1 }); }
         else Object.assign(J, { x: LAY.spring, y: sy, anim: 'sing', frame: 0 });
         const lx = LAY.lift.x0 + 16;
         if (u < POST[1]) { const [x, y] = arc(u, POST[0] + 0.1, POST[1], P0.charlie, FLOOR, lx, LAY.lift.top[0], 8); Object.assign(C, { x: u < POST[0] + 0.1 ? P0.charlie : x, y: u < POST[0] + 0.1 ? FLOOR : y, anim: 'jump', frame: 1 }); }
@@ -402,7 +514,7 @@ export async function setup(ctx) {
       // Max clicks the switches (power chord facing left)
       OHS.forEach((e) => { if (u >= e - 0.03 && u < e + 0.22) Object.assign(R, { anim: 'chord', frame: u >= e ? 1 : 0, facing: -1 }); });
       // oh 3: the door opens -> Max walks through to his post
-      if (u >= RWALK[0]) { const k = T.span(u, RWALK[0], RWALK[1]); Object.assign(R, { x: lerp(P0.max, LAY.maxPlay, k), y: FLOOR, anim: k < 1 ? 'run' : 'sustain', frame: k < 1 ? Math.floor(T.beatAt(u) * 4) % 4 : 0, facing: 1 }); }
+      if (u >= RWALK[0]) { const k = T.span(u, RWALK[0], RWALK[1]); Object.assign(R, { x: lerp(P0.max, LAY.maxPlay, MV ? M.easeInOutQuad(k) : k), y: FLOOR, anim: k < 1 ? 'run' : 'sustain', frame: k < 1 ? Math.floor(T.beatAt(u) * 4) % 4 : 0, facing: 1 }); }
       return { J, C, R };
     }
     // ------------------------------------------------ everything goes from there (61.30-67.78)
@@ -421,17 +533,18 @@ export async function setup(ctx) {
       // Max plays the runtime
       Object.assign(R, { x: LAY.maxPlay, y: FLOOR, anim: 'sustain', frame: Math.floor(u * 8) % 2, facing: 1 });
       // the last bar: the others leave their posts and sprint after Jade (seen leaving in the pull-back)
-      const LEAVE = S(67.36);
-      if (u >= LEAVE) { const [x, y, q] = arc(u, LEAVE, LEAVE + 0.3, LAY.charliePerch[0], LAY.charliePerch[1], LAY.charliePerch[0] + 40, FLOOR, 10); Object.assign(C, u < LEAVE + 0.3 ? { x, y, anim: 'jump', frame: q < 0.5 ? 0 : 1, facing: 1 } : { x: LAY.charliePerch[0] + 40 + 240 * (u - LEAVE - 0.3), y: FLOOR, anim: 'run', frame: Math.floor(T.beatAt(u) * 4) % 4, facing: 1 }); }
-      if (u >= LEAVE + 0.1) Object.assign(R, { x: LAY.maxPlay + 220 * (u - LEAVE - 0.1), anim: 'run', frame: Math.floor(T.beatAt(u) * 4) % 4 });
+      const LEAVE = S(67.36), ACC = (d, tau = 0.08) => (MV ? d - tau * (1 - Math.exp(-d / tau)) : d);   // MV: ease up to speed instead of an instant 240 px/s
+      if (u >= LEAVE) { const [x, y, q] = arc(u, LEAVE, LEAVE + 0.3, LAY.charliePerch[0], LAY.charliePerch[1], LAY.charliePerch[0] + 40, FLOOR, 10); Object.assign(C, u < LEAVE + 0.3 ? { x, y, anim: 'jump', frame: q < 0.5 ? 0 : 1, facing: 1 } : { x: LAY.charliePerch[0] + 40 + 240 * ACC(u - LEAVE - 0.3), y: FLOOR, anim: 'run', frame: Math.floor(T.beatAt(u) * 4) % 4, facing: 1 }); }
+      if (u >= LEAVE + 0.1) Object.assign(R, { x: LAY.maxPlay + 220 * ACC(u - LEAVE - 0.1, 0.14), anim: 'run', frame: Math.floor(T.beatAt(u) * 4) % 4 });
       // Jade: spring launch, then runs right painting the chunks as they land
-      if (u < JLAUNCH[1]) { const [x, y, q] = arc(u, JLAUNCH[0], JLAUNCH[1], LAY.spring, 84, LAY.jadeLand[0], FLOOR, 90); Object.assign(J, { x, y, anim: 'run_pencil', frame: q < 0.5 ? 1 : 0 }); }
-      else Object.assign(J, { x: P.jadeX(u), y: FLOOR, anim: 'run_pencil', frame: Math.floor(T.beatAt(u) * 4) % 2 ? 1 : 0 });
+      if (u < JLAUNCH[1]) { const [x, y, q] = arc(u, JLAUNCH[0], JLAUNCH[1], LAY.spring, 84, LAY.jadeLand[0], FLOOR, 90); Object.assign(J, PLC ? { x, y, anim: 'jump', frame: q < 0.5 ? 0 : 1 } : { x, y, anim: 'run_pencil', frame: q < 0.5 ? 1 : 0 }); }
+      else Object.assign(J, PLC ? { x: P.jadeX(u), y: FLOOR, anim: 'run', frame: Math.floor(T.beatAt(u) * 4) } : { x: P.jadeX(u), y: FLOOR, anim: 'run_pencil', frame: Math.floor(T.beatAt(u) * 4) % 2 ? 1 : 0 });
       return { J, C, R };
     }
     // ------------------------------------------------ the build run + the 出发 plates (67.78-77.76)
-    const leg = (h) => { const c = h === 'max' ? course(u - DELAY[h], LAY.tower.x0 + 3, 38) : course(u - DELAY[h]);   /* Max (shortest jump) lands on the very edge */ return !c.air && c.x >= STOPS[h] ? { ...c, x: STOPS[h], anim: 'idle', frame: 0 } : c; };
-    const cj = leg('jade'); Object.assign(J, { ...cj, anim: cj.anim === 'run' || cj.anim === 'jump' ? 'run_pencil' : 'sing', frame: cj.anim === 'idle' ? 0 : cj.anim === 'jump' ? 1 : cj.frame % 2 });
+    const leg = (h) => { const c = MV ? (h === 'max' ? course(u - DELAY[h], LAY.tower.x0 + 3, 38, STOPS.max, LAY.tower.x0 + 52) :   /* v4: Max hops down a little short of the others' spot (Charlie is slower off it now) */ h === 'charlie' ? course(u - DELAY[h], LAY.tower.x0 + 20, 54, STOPS.charlie) : course(u - DELAY[h])) : h === 'max' ? course(u - DELAY[h], LAY.tower.x0 + 3, 38) : course(u - DELAY[h]);   /* Max (shortest jump) lands on the very edge */ return !c.air && c.x >= STOPS[h] ? { ...c, x: STOPS[h], anim: 'idle', frame: 0 } : c; };
+    const cj = leg('jade'); Object.assign(J, PLC && cj.anim !== 'idle' ? { ...cj } : { ...cj, anim: cj.anim === 'run' || cj.anim === 'jump' ? 'run_pencil' : 'sing', frame: cj.anim === 'idle' ? 0 : cj.anim === 'jump' ? 1 : cj.frame % 2 });
+    if (MV && cj.anim === 'idle' && u < SHOUT) { J.anim = 'drum'; J.frame = 0; }   // waiting at the line (she now gets there early): pencils ready, not the singing pose with notes
     Object.assign(C, leg('charlie')); Object.assign(R, leg('max'));
     // staggered formation on the last stretch: never closer than 38 px (Max trails)
     if (u >= CRS.down) { if (!C.air && C.x > J.x - 38 && J.x - 38 > 4) C.x = J.x - 38; if (!R.air && R.x > C.x - 38 && C.x - 38 > 4) R.x = C.x - 38; }
@@ -439,14 +552,17 @@ export async function setup(ctx) {
     const hop = (x0, x1, tl, h) => { const t0 = tl - 0.3; if (u < t0) return null; if (u >= tl) return { x: x1, y: FLOOR, anim: 'idle', frame: 0 }; const [x, y, q] = arc(u, t0, tl, x0, FLOOR, x1, FLOOR, h); return { x, y, anim: 'jump', frame: q < 0.5 ? 0 : 1 }; };
     const rP = hop(STOPS.max, LAUNCH.party.max, S(PL.max), 12); if (rP) Object.assign(R, rP);
     const cP = hop(STOPS.charlie, LAUNCH.party.charlie, S(PL.charlie), 14); if (cP) Object.assign(C, cP);
-    const jP = hop(STOPS.jade, LAUNCH.party.jade, S(PL.jade), 18); if (jP) Object.assign(J, { ...jP, anim: jP.anim === 'idle' ? 'sing' : 'run_pencil', frame: jP.anim === 'idle' ? 0 : 1 });
-    if (t >= LAUNCH.lights.reds[0] && J.anim === 'sing') { J.anim = 'drum'; J.frame = 0; }
+    const jP = hop(STOPS.jade, LAUNCH.party.jade, S(PL.jade), 18); if (jP) Object.assign(J, { ...jP, anim: jP.anim === 'idle' ? 'sing' : PLC ? 'jump' : 'run_pencil', frame: jP.anim === 'idle' ? 0 : 1 });
+    if (t >= LAUNCH.lights.reds[0] && J.anim === 'sing') { const f = jtFrame(t - LAUNCH.lights.reds[0]); J.anim = f >= 0 ? JTS : 'drum'; J.frame = f >= 0 ? f : 0; }   // jade_trans: the first red light -> she lowers the mic and settles into the stand over 5 frames
     if (u >= SHOUT) { R.facing = C.facing = J.facing = 1; }
     if (LVL_V45 && u >= SHOUT) { const r = LVL.max(u); if (r) Object.assign(R, r); const c = LVL.charlie(u); if (c && C.anim === 'idle') Object.assign(C, c); }
     return { J, C, R };
   }
 
   // ---------------------------------------------------------------- camera
+  // MV: damped camera follows (look-ahead = 2 / omega: no steady-state lag at running speed; eases through jumps, starts and stops)
+  const camS3 = MV ? M.makeFollow((tt) => heroRaw(tt, tt).J.x + 34, { t0: SHOTS[2], omega: 12, lookAhead: 2 / 12, maxLead: 40 }) : null;
+  const camRun = MV ? M.makeFollow((tt) => heroRaw(tt, tt).J.x + 30, { t0: BUILD, omega: 11, lookAhead: 2 / 11, maxLead: 44 }) : null;
   function camera(u, t, H) {
     let cx, cy, zoom = 1;
     if (u < DESC[0]) {                                   // page sky
@@ -471,13 +587,13 @@ export async function setup(ctx) {
       if (HUD48) zoom += 0.03 * T.span(u, P.FIX[0], P.FIX[1], E.out) * (1 - T.span(u, P.FIX[1], FUN)) + 0.06 * (u >= FUN ? Math.exp(-(u - FUN) / 0.15) : 0);   // lean into the sweep, punch on the touch
     } else if (u < SHOTS[1]) { zoom = 1.5; cx = -770; cy = 130; }                         // S1 Charlie
     else if (u < SHOTS[2]) { zoom = 1.5; cx = LAY.maxPlay - 6; cy = 73; }               // S2 Max
-    else if (u < SHOTS[3]) { zoom = 1.5; cx = H.J.x + 34; cy = 73; }                      // S3 Jade (tracking)
+    else if (u < SHOTS[3]) { zoom = 1.5; cx = MV ? camS3(u) : H.J.x + 34; cy = 73; }                      // S3 Jade (tracking)
     else if (u < BUILD) {                                                                  // S4 pull back
       // ride Jade's rainbow flood back across everything they built (hats raining in, rings, chunks executing)
       const k = E.inOut(T.span(u, SHOTS[3], BUILD - 0.15)); zoom = lerp(1.5, 0.75, k);
-      cx = lerp(H.J.x + 34, -560, k); cy = lerp(73, 128, k);
+      cx = lerp(MV ? camS3(u) : H.J.x + 34, -560, k); cy = lerp(73, 128, k);
     } else {                                                                               // the build run
-      zoom = 1.25; cx = H.J.x + 30;                                                         // CUT on bar 41 to the run
+      zoom = 1.25; cx = MV ? camRun(u) : H.J.x + 30;                                                         // CUT on bar 41 to the run
       cy = T.keys(u, [[CRS.a, 86], [CRS.tower, 112], [CRS.off, 112], [CRS.down + 0.25, 86]], E.inOut);
       if (t >= SHOUT) { zoom = LAUNCH.camera.zoom; cx = LAUNCH.camera.x; cy = LAUNCH.camera.y; }
     }
@@ -501,6 +617,31 @@ export async function setup(ctx) {
   ACT.sort((a, b) => a[0] - b[0]);
   const FLASHES = { charlie: [THROW, ...P.chunks.map((c) => c.throw)], jade: [P.FIX[0], FUN], max: [...OHS] };
 
+  // ---------------------------------------------------------------- MV: contact effects, spawn settle, shake events (all pure functions of time)
+  const SET = (s, amp = 2) => (MV && s >= 0.066 && s < 0.24 ? M.snap(amp * Math.exp(-14 * (s - 0.066)) * Math.cos(30 * (s - 0.066)), 1) : 0);   // a new block lands a little high, dips once, sits (whole units: Batch snaps)
+  const cfx = MV ? new M.ContactFX(st, { z: Z.FX, cap: 400 }) : null;
+  const FX_CLEAR = 77.69;   // half1_v4: no contact effect on screen from here to the seam (77.757): the last two chorus frames are clean
+  const courseEv = (h) => { const d = DELAY[h], sx = STOPS[h], lx = h === 'max' ? LAY.tower.x0 + 3 : h === 'charlie' ? LAY.tower.x0 + 20 : LAY.tower.x0 + 16, dur = CRS.stop - CRS.down - 0.1;   // half1_v4: the skid sits in the brake of the restored run-in
+    return [[PIT.x0 - 8, FLOOR, CRS.a + d, 'dust', { dir: -1 }], [PIT.spring, PIT_TOP + 12, CRS.spring + d, 'ring'], [lx, TOWER_TOP, CRS.tower + d, 'land', h === 'max' ? { s: 2 } : {}], [LAY.tower.x0 + 42, TOWER_TOP, CRS.off + d, 'dust', { dir: -1 }],
+      [h === 'max' ? LAY.tower.x0 + 52 : LAY.tower.x0 + 60, FLOOR, CRS.down + d, 'land'], [sx + 4, FLOOR, CRS.down + d + dur - 0.22, 'skid', { dir: 1 }]]; };
+  const CONTACTS = !MV ? [] : [
+    [LAY.read.jade[0], LAY.read.jade[1], JLAND, 'land'], [LAY.read.max[0], LAY.read.max[1], RLAND, 'land'], [LAY.read.charlie[0], LAY.read.charlie[1], CLAND, 'land'],
+    ...['jade', 'charlie', 'max'].map((h) => [LAY.party[h], FLOOR, DESC[1], 'dust']),
+    [LAY.party.charlie, FLOOR, HIN[0] + 0.03, 'dust', { dir: -1 }], [LAY.party.max, FLOOR, HIN[0] + 0.15, 'dust', { dir: 1 }], [HUDDLE.charlie - 2, FLOOR, HIN[1] - 0.3, 'skid', { dir: 1 }], [HUDDLE.max + 2, FLOOR, HIN[1] - 0.18, 'skid', { dir: -1 }],
+    [HUDDLE.charlie, FLOOR, ENTER + 0.46, 'land'], [HUDDLE.max, FLOOR, ENTER + 0.47, 'land'],
+    [HUDDLE.charlie, FLOOR, HOUT[0] + 0.03, 'dust', { dir: 1 }], [HUDDLE.max, FLOOR, HOUT[0] + 0.13, 'dust', { dir: -1 }],
+    [LAY.party.jade, FLOOR, B_(137), 'dust'], [LAY.spring, 72, B_(138), 'ring'], [LAY.lift.x0 + 16, LAY.lift.top[0], B_(138), 'land'],
+    ...OHS.map((e, i) => [LAY.switches[i][0], LAY.switches[i][1], e + 0.1, 'star', { s: 2 }]),
+    [LAY.spring, 84, GOES, 'ring'], [LAY.spring + 6, 104, GOES + 0.03, 'streak', { dir: 1, n: 3 }], [LAY.jadeLand[0], FLOOR, S(LAY.jadeLand[1]), 'land'],
+    [LAY.charliePerch[0] + 40, FLOOR, S(67.36) + 0.3, 'land'], [LAY.maxPlay, FLOOR, S(67.36) + 0.12, 'dust', { dir: -1 }],
+    ...['jade', 'charlie', 'max'].flatMap(courseEv),
+    ...['jade', 'charlie', 'max'].flatMap((h) => [[STOPS[h], FLOOR, S(PL[h]) - 0.3, 'dust', { dir: -1 }], [LAUNCH.party[h], FLOOR + 1, S(PL[h]), 'land']]),
+    ...LVL.reds.map((r) => [LAUNCH.party.charlie + 6, FLOOR, r, 'dust']),
+    [LVL.X, FLOOR, LVL.slam, 'land', { s: 2 }], [LVL.X + 10, FLOOR + 22, LVL.slam, 'star', { s: 2 }],
+  ];
+  const SHAKES = !MV ? [] : [{ t: JLAND, a: 0.45 }, { t: RLAND, a: 0.5 }, { t: CLAND, a: 0.5 }, { t: DESC[1], a: 0.7 }, { t: S(STOP[1]), a: 0.5 }, { t: ENTER, a: 0.8 }, { t: FUN, a: 1 }, ...OHS.map((e) => ({ t: e, a: 0.7 })),
+    { t: CRS.tower, a: 0.45 }, { t: CRS.tower + DELAY.charlie, a: 0.45 }, { t: CRS.tower + DELAY.max, a: 0.75 }, { t: CRS.down + DELAY.max, a: 0.5 },
+    { t: SHOUT, a: 0.8 }, { t: LAUNCH.chu.erupt, a: 1 }, { t: LAUNCH.fa.erupt, a: 1 }];
   return {
     stage: st,
     update(t) {
@@ -509,13 +650,34 @@ export async function setup(ctx) {
       const H = heroState(u, t);
       const cam = camera(u, t, H);
       const sh = shake(t, [JLAND, CLAND, S(STOP[1]), ENTER, FUN, ...OHS, SHOUT, LAUNCH.chu.erupt, LAUNCH.fa.erupt], { amp: 1, dur: 0.12 });
-      st.cam.set({ x: cam.cx, y: cam.cy, zoom: cam.zoom, shake: t >= LAUNCH.lights.reds[2] || (t >= GOES && t < BUILD) ? [0, 0] : sh });
-      bgq.cover(st.cam); bgq.u.uTime.value = t;
+      for (const d of voidDress) { const { q, o, p } = d; q.visible = t >= d.from - 1e-6 && t < d.to - 1e-6 && t < 67.78 && u < d.sweep; if (!q.visible) continue;
+        q.material.uniforms.flash.value = p.lift || 0;
+        if (p.screen && !d.ref) { const t0 = Math.max(d.from, ctx.entry.t0), u0 = freeze(t0, STOP[0], STOP[1]), c0 = camera(u0, t0, heroState(u0, t0));   // pinned to the camera at `from` (pure: depends only on the placement)
+          d.ref = c0; d.X = c0.cx - 160 / c0.zoom + p.screen[0] * 0.5 / c0.zoom + o.w / 2; d.Y = c0.cy + 90 / c0.zoom - p.screen[1] * 0.5 / c0.zoom - o.h; }
+        if (o.n > 1) q.setRect((Math.floor(t * o.fps) % o.n) / o.n, 0, 1 / o.n, 1); else q.setRect(0, 0, 1, 1);
+        const dr = p.drift, ph = dr ? (t / (dr[2] || 6)) * 2 * Math.PI + (d.X || 0) * 0.05 : 0, par = p.parallax != null ? p.parallax : o.layer === 'parallax' && !p.screen ? 0.4 : 1;
+        const dt = p.vel ? Math.max(0, t - Math.max(d.from, ctx.entry.t0)) : 0, rx = d.ref ? d.ref.cx : d.X, ry = d.ref ? d.ref.cy : d.Y;
+        q.material.uniforms.dissolve.value = p.fade ? T.span(t, p.fade[0], p.fade[1]) : 0;
+        const h5 = (v) => Math.round(v * 2) / 2;   // the fine (640x360) grid
+        q.place(h5(d.X + (cam.cx - rx) * (1 - par) + (p.vel ? p.vel[0] * dt : 0) + (dr ? dr[0] * Math.sin(ph) : 0)),
+          h5(d.Y + (cam.cy - ry) * (1 - par) + (p.vel ? p.vel[1] * dt : 0) + (dr ? dr[1] * Math.cos(ph) : 0) + (p.bob ? p.bob * Math.round(T.beatPulse(t, 1, 0.2)) : 0)), false);
+        if (d.duck) { const D = d.duck, hop = (t0, dur, hgt) => { const k = (u - t0) / dur; return k > 0 && k < 1 ? 4 * hgt * k * (1 - k) : 0; };
+          const y = q.py + h5(hop(D.hopT - 0.04, 0.36, 9) + hop(D.colT, 0.3, 5)); q.place(q.px, y, false);
+          const k = T.span(u, D.colT, D.colT + 0.1); D.yq.visible = u >= D.colT; q.visible = k < 1;
+          if (D.yq.visible) { D.yq.place(q.px, y, false); const L0 = q.px - d.o.anchor[0]; D.yq.U.clipR.value = k < 1 ? L0 + d.o.w * k : 1e9; D.yq.flash = 0.85 * Math.exp(-(u - D.colT) / 0.08); D.yq.U.dissolve.value = 0; }
+        } }
+      const shM = MV ? (t >= LAUNCH.lights.reds[2] ? (t < 77.66 ? M.traumaShake(t, [{ t: LVL.slam, a: 0.85 }], { amp: 3, decay: 3.4, dens: 1 }) : [0, 0]) : (t >= GOES && t < BUILD) ? [0, 0] : M.traumaShake(t, SHAKES, { amp: 3, decay: 3.2, dens: 1 })) : null;
+      st.cam.set({ x: cam.cx, y: cam.cy, zoom: cam.zoom, shake: MV ? shM : t >= LAUNCH.lights.reds[2] || (t >= GOES && t < BUILD) ? [0, 0] : sh });
+      bgq.cover(st.cam); bgq.u.uTime.value = t; voidUpdate(bgq.material, st.cam, st.dens);
       const L = st.cam.left, Rr = L + st.cam.vw, Bt = st.cam.bottom, Tp = Bt + st.cam.vh;
       const inView = (x, y, m = 40) => x > L - m && x < Rr + m && y > Bt - m && y < Tp + m;
       const launchShot = t >= SHOUT;
 
-      clouds.begin(); back.begin(); tiles.begin(); props.begin(); fx.begin(); cTiles.begin(); cFx.begin(); cHats.begin(); cBack.begin();
+      if (gTiles) { gTiles.begin(); gTiles.material.uniforms.uHi.value = 1 - T.span(t, 76.9, 77.6); }
+      clouds.begin(); back.begin(); tiles.begin(); props.begin(); fx.begin(); cTiles.begin(); cFx.begin(); cHats.begin(); cBack.begin(); if (cProps) { cProps.begin(); cWire.begin(); }
+      if (cfx) { cfx.begin(u); for (const [x, y, e, kind, o] of CONTACTS) {
+        // half1_v4: an effect whose life would cross into the 77.757 seam (the slam's landing dust) plays its frames faster and is gone by FX_CLEAR
+        const life = M.FX_LIFE[kind] || 0.4; if (e < FX_CLEAR && e + life > FX_CLEAR && u >= e) { cfx.t = e + (u - e) * life / (FX_CLEAR - e); cfx.emit(x, y, e, kind, o); cfx.t = u; } else cfx.emit(x, y, e, kind, o); } }
       // the finished rainbow 来 they rode up from: under them on the cut, then it drops away out of frame (we rise)
       lai.group.visible = u < T0 + 0.35;
       if (lai.group.visible) { const k = u - T0; lai.place(CAM0[0] - 160 + LAI0[0], CAM0[1] - 90 + LAI0[1] - Math.round(150 * k + 420 * k * k)); }
@@ -572,11 +734,11 @@ export async function setup(ctx) {
         }
       }
       // boomerang hat
-      { const b = boomPath(u, H.R.x, H.R.y, H.C.x, H.C.y); if (b) cFx.draw('boom' + (Math.floor(u * 16) % boomSp.n), b[0], b[1] - 10); }
+      { const b = boomPath(u, H.R.x, H.R.y, H.C.x, H.C.y); if (b) cFx.draw('boom' + (Math.floor(u * 16) % boomSp.n), b[0], b[1] - 10, BS !== 1 ? { s: BS } : {}); }
       if (u >= GUST && u < GUST + 0.6) { fx.draw('bang', H.R.x, H.R.y + 48 + (u - GUST < 0.067 ? 3 : 0)); for (let k = 0; k < 4; k++) fx.draw('speed' + [14, 10, 6][k % 3], H.R.x - 10 + k * 9, H.R.y + 26 + k * 5); }
       if (u >= READ && u < S(STOP[1])) for (const s of [H.J, H.C, H.R]) for (let k = 0; k < 3; k++) fx.draw('px1', s.x + 8 + k * 2, s.y + 34 - k, { solid: '#ffffff' });
-      STONE_DUST(fx, u);
-      { const e = CRS.tower + DELAY.max; if (u >= e && u < e + 0.45) { fx.draw('bang', H.R.x + 4, H.R.y + 48 + (u - e < 0.07 ? 3 : 0)); dust(fx, u, e, LAY.tower.x0 + 2, TOWER_TOP, { n: 5, seed: 31 }); debris(fx, u, e, LAY.tower.x0 + 1, TOWER_TOP - 2, { n: 4, seed: 32, names: ['crumb0', 'crumb1'], vx: [-40, -10], vy: [10, 60] }); } }
+      if (!MV) STONE_DUST(fx, u);
+      { const e = CRS.tower + DELAY.max; if (u >= e && u < e + 0.45) { fx.draw('bang', H.R.x + 4, H.R.y + 48 + (u - e < 0.07 ? 3 : 0)); if (!MV) dust(fx, u, e, LAY.tower.x0 + 2, TOWER_TOP, { n: 5, seed: 31 }); debris(fx, u, e, LAY.tower.x0 + 1, TOWER_TOP - 2, { n: 4, seed: 32, names: ['crumb0', 'crumb1'], vx: [-40, -10], vy: [10, 60] }); } }
 
       // ================================================================ the editor level (core)
       const showCore = u >= DESC[1] - 0.2;
@@ -595,7 +757,7 @@ export async function setup(ctx) {
           const alive = u >= c.tc, pop = u - c.t < 0.067;
           const dy = alive && t >= GOES ? execBob(u, c.x + 8, c.y + 8) : 0;
           const nm = c.kind === 'under' ? (alive ? 'dirt' + (((c.x / 16) & 1)) : 'fix1') : c.kind === 'ground' ? (alive ? 'grass' + (((c.x / 16) % 3 + 3) % 3) : 'fix') : alive ? 'brick' : 'fix';
-          tiles.draw(pop ? 'spawn' : nm, c.x, c.y + (c.kind === 'brick' ? dy : 0));
+          gT.draw(pop ? 'spawn' : nm, c.x, c.y + (c.kind === 'brick' ? dy : 0) + (c.kind === 'under' ? 0 : SET(u - c.t)));
           if (alive && c.kind === 'brick' && dy) props.draw('arrowUp', c.x + 8, c.y + 18 + dy, { color: '#9ee6ff' });
           if (alive && c.kind === 'ground' && (c.x / 16) % 2 === 0) { const age = u - c.tc; const st_ = Math.min(4, Math.floor(age * 20)) ; const pop2 = execBob(u, c.x + 8, FLOOR) > 1 ? 4 : st_; props.draw(`flower${((c.x / 32) % 7 + 7) % 7}_${Math.max(0, pop2)}`, c.x + 6, FLOOR); }
         }
@@ -604,14 +766,15 @@ export async function setup(ctx) {
         for (const c of sp) {
           if (u < c.t) continue; const pop = u - c.t < 0.067;
           const on = u >= switchT(c.fn), hit = on && u < switchT(c.fn) + 0.15;
-          if (c.kind === 'switch') { props.draw(pop ? 'spawn' : on ? `sw${c.fn + 1}${hit ? 'hit' : 'on'}` : 'swG', c.x + (pop ? -8 : 0), c.y + (pop ? -8 : 0)); continue; }
+          if (c.kind === 'switch' && cProps && on && !pop) { cProps.draw(hit ? `sw${c.fn + 1}hit` : `swC${c.fn + 1}`, c.x, c.y + SET(u - c.t) + SET(u - switchT(c.fn) + 0.067, 1)); continue; }   // act2fix: lit in its hue, stays
+          if (c.kind === 'switch') { props.draw(pop ? 'spawn' : on ? `sw${c.fn + 1}${hit ? 'hit' : 'on'}` : 'swG', c.x + (pop ? -8 : 0), c.y + (pop ? -8 : 0) + SET(u - c.t) + (on ? SET(u - switchT(c.fn) + 0.067, 1) : 0)); continue; }
           if (c.kind === 'spring') {
             let nm = on ? 'spring0a' : 'spring0';
             if (on) { const bt = T.beatAt(u) - T.beatAt(OHS[0]); const q = bt - Math.floor(bt); nm = q < 0.12 || q > 0.92 ? 'spring1a' : 'spring0a'; if (u >= JLAUNCH[0] && u < JLAUNCH[0] + 0.15) nm = 'spring1a'; if (t >= GOES && execBob(u, c.x, 70) > 1) nm = 'spring1a'; }
             props.draw(pop ? 'spawn' : nm, c.x + (pop ? -8 : 0), c.y); continue;
           }
           if (c.kind === 'lift') { if (c.x === LAY.lift.x0) props.draw(pop ? 'spawn' : on ? 'liftA' : 'liftG', c.x, liftTop(u) - 8); continue; }
-          if (c.kind === 'door') { const o = on ? Math.min(2, Math.floor((u - switchT(2)) * 12)) : -1; props.draw(pop ? 'spawn' : o >= 0 ? 'door' + o : 'doorG', c.x + (pop ? -8 : 0), c.y); }
+          if (c.kind === 'door') { const o = on ? Math.min(2, Math.floor((u - switchT(2)) * 12)) : -1; props.draw(pop ? 'spawn' : o >= 0 ? 'door' + o : 'doorG', c.x + (pop ? -8 : 0), c.y + SET(u - c.t)); }
         }
         // wires: switch -> function (gray, then green; yellow on the click)
         if (u >= P.stand.find((c) => c.kind === 'switch').t) {
@@ -620,7 +783,8 @@ export async function setup(ctx) {
             [LAY.switches[2], [[LAY.switches[2][0] + 10, LAY.switches[2][1]], [-566, LAY.switches[2][1]], [-566, 106]]]];
           W.forEach(([, pts], i) => {
             const on = u >= switchT(i), hit = on && u < switchT(i) + 0.2; const nm = hit ? 'wireHit' : on ? 'wireOn' : 'wireG';
-            for (let s = 0; s + 1 < pts.length; s++) { const [a, b] = [pts[s], pts[s + 1]]; const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4)); for (let j = 0; j <= n; j++) back.draw(nm, a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n); }
+            const wb = cWire && on ? cWire : back, wn = cWire && on && !hit ? `wC${i}` : nm;   // act2fix: a powered wire keeps its switch's hue
+            for (let s = 0; s + 1 < pts.length; s++) { const [a, b] = [pts[s], pts[s + 1]]; const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4)); for (let j = 0; j <= n; j++) wb.draw(wn, a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n); }
           });
           ['1 SPRING', '2 LIFT', '3 DOOR'].forEach(() => {});
         }
@@ -643,6 +807,7 @@ export async function setup(ctx) {
         sparkle(fx, u, FUN, P.FUNC_C[0], P.FUNC_C[1], { n: 18, r: 70, dur: 0.7 });
         // v48_chorus: the whole frame takes part. The fixtures sweep front lays graphite hatching over the void behind it; the
         // functions front (800 px/s from FUNC_C, = plan.js tc) runs a rainbow hatch wave over everything, which settles faint until GOES.
+        const h01 = (x, y) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
         if (HUD48 && u >= P.FIX[0] && t < GOES) {
           const xf = LAY.core[0] + (LAY.core[1] + 16 - LAY.core[0]) * T.span(u, P.FIX[0], P.FIX[1]);
           const rr = (u - P.FUN) * 800;
@@ -650,8 +815,10 @@ export async function setup(ctx) {
             const d = Math.hypot(gx + 8 - P.FUNC_C[0], gy + 8 - P.FUNC_C[1]);
             if (rr > d) {
               const age = (u - P.FUN) - d / 800, hue = Math.floor(d / 20) % 12;
-              cBack.draw(`h48r${hue}_${age < 0.08 ? 2 : u < OHS[0] - 0.25 ? 1 : 0}`, gx, gy);   // front, then the whole frame holds and dims together before the ohs
-            } else if (gx + 16 <= xf) cBack.draw('h48g0', gx, gy);
+              const hold = u < OHS[0] - 0.25, fk = HI && hold && age >= 0.08 ? Math.floor((age - 0.08) / 0.035 + 0.5 * h01(gx, gy)) : 9;   // half1_v4b: the front thins out over ~4 cells (jittered per cell) instead of a hard edge
+              cBack.draw(fk < 4 ? `h48r${hue}_f${fk}` : `h48r${hue}_${age < 0.08 ? 2 : hold ? 1 : 0}`, gx, gy);   // front, then the whole frame holds and dims together before the ohs
+            } else if (gx + 16 <= xf) { cBack.draw('h48g0', gx, gy);
+              const pk = HI && u < OHS[0] - 0.25 ? Math.floor((d - rr) / 16 + 0.6 * h01(gx + 7, gy)) : 9; if (pk >= 0 && pk < 4) cBack.draw(`h48r${Math.floor(d / 20) % 12}_p${pk}`, gx, gy); }   // half1_v4b: a few strokes run ahead of the wave
             else if (gx < xf + 8) cBack.draw('h48g1', gx, gy);
           }
         }
@@ -677,7 +844,7 @@ export async function setup(ctx) {
           if (u >= c.throw && u < c.land) {
             const [hx, hy] = P.hand; const q = (u - c.throw) / (c.land - c.throw);
             const x = hx + (c.tx - hx) * q, y = hy + (c.ty - hy) * q + c.apex * 4 * q * (1 - q);
-            if (inView(x, y, 20)) cHats.draw('hat' + (Math.floor(u * 15 + c.i) % 3), x, y - 6);
+            if (inView(x, y, 20)) cHats.draw('hat' + (Math.floor(u * 15 + c.i) % 3), x, y - 6, HS !== 1 ? { s: HS } : {});
             continue;
           }
           if (u < c.land) continue;
@@ -693,17 +860,18 @@ export async function setup(ctx) {
               else if (!alive) nm = r === 0 ? 'fix' : 'fix1';
               else if (c.kind === 'brick') nm = 'brick';
               else if (c.kind === 'rainbow') nm = 'cblk' + (((x / 16) + r * 3) % 12 + 12) % 12;
-              else nm = r === 0 ? 'grass' + (((x / 16) % 3 + 3) % 3) : 'dirt' + (((x / 16) + r) & 1);
-              (nm.startsWith('cblk') ? cTiles : tiles).draw(nm, x, y + (c.kind === 'ground' ? (r === 0 ? Math.min(dy, 2) : 0) : dy));   // H5
+              else nm = r === 0 ? 'grass' + (((x / 16) % 3 + 3) % 3) : dirtNm(x / 16, r);
+              (nm.startsWith('cblk') ? cTiles : gT).draw(nm, x, y + (c.kind === 'ground' ? (r === 0 ? Math.min(dy, 2) : 0) : dy) + SET(u - c.land - Math.abs(x + 8 - c.tx) / 900, 3));   // H5
             });
             if (alive && !pop && c.kind !== 'ground' && i === 0) { if (dy) fx.draw('arrowUp', c.x + c.n * 8, c.y + 22 + dy, { color: '#9ee6ff' }); }
             if (alive && !pop && c.kind === 'grass' && i % 2 === 1) props.draw(`flower${(c.i + i) % 7}_${dy ? 4 : Math.min(4, Math.floor((u - c.tcCol(x)) * 16))}`, x + 6, c.y + 16 + dy);
             if (alive && !pop && c.kind === 'ground' && (x / 16) % 3 === 0 && x < 0) props.draw(`flower${((x / 16) % 7 + 7) % 7}_${dy ? 4 : Math.min(4, Math.floor((u - c.tcCol(x)) * 16))}`, x + 6, top + Math.min(dy, 2));
           }
           if (c.kind === 'spring' && !pop) { const alive = u >= c.tc; const fire = alive && execBob(u, c.tx, c.y + 16) > 1; props.draw(!alive ? 'spring0' : fire ? 'spring1a' : 'spring0a', c.x + 8, c.y + 16); }
-          if (c.kind === 'ground' && !pop && u < c.tc) cHats.draw('hat0', c.tx, top);
+          if (c.kind === 'ground' && !pop && u < c.tc) cHats.draw('hat0', c.tx, top, HS !== 1 ? { s: HS } : {});
           if (c.spring !== null && c.spring !== undefined && !pop) props.draw(u < c.tc ? 'spring0' : springFire(u) ? 'spring1a' : 'spring0a', c.spring, top);
-          if (c.kind !== 'ground' && !pop && c.kind !== 'spring') cHats.draw('hat0', c.tx, c.y + 16 + (u >= c.tc && t < BUILD ? execBob(u, c.tx, c.y + 8) : 0));
+          if (c.kind !== 'ground' && !pop && c.kind !== 'spring') cHats.draw('hat0', c.tx, c.y + 16 + (u >= c.tc && t < BUILD ? execBob(u, c.tx, c.y + 8) : 0), HS !== 1 ? { s: HS } : {});
+          if (cfx) cfx.emit(c.tx, c.ty + 1, c.land, 'poof', { seed: c.i });
           if (pop || u - c.land < 0.3) sparkle(fx, u, c.land, c.tx, c.ty + 2, { n: 6, r: 14, seed: c.i + 3, dur: 0.3 });
           // Jade's paint: rainbow sparks where her pencil colours a column
           if (c.kind === 'ground') for (let i = 0; i < c.n; i++) { const x = c.x + i * 16, e = c.tcCol(x); if (u >= e && u < e + 0.3 && e > c.land + 0.05) sparkle(cFx, u, e, x + 8, top + 2, { n: 5, r: 10, seed: c.i * 7 + i, dur: 0.3 }); }
@@ -733,7 +901,7 @@ export async function setup(ctx) {
       // v45_lvl: Max's strums -> sound rings + notes / bolt into the REALITY bar; Charlie's stomp dust on the reds
       if (LVL_V45 && launchShot) {
         const GX = LVL.X - 4, GY = FLOOR + 16;                        // guitar body (world px, launch camera = screen + 32)
-        LVL.reds.forEach((r, i) => dust(fx, t, r, LAUNCH.party.charlie + 6, FLOOR, { n: 4, seed: 40 + i }));
+        if (!MV) LVL.reds.forEach((r, i) => dust(fx, t, r, LAUNCH.party.charlie + 6, FLOOR, { n: 4, seed: 40 + i }));
         LVL.steps.forEach((q, i) => {
           const a = t - q.h; if (a < 0 || a > 0.5) return;
           for (let k = 0; k < (q.big ? 3 : 2); k++) {                 // sound rings (right half, dotted) off the strings
@@ -760,10 +928,11 @@ export async function setup(ctx) {
       }
 
       // ================================================================ heroes
-      setJade(H.J);
+      setJade(H.J); if (rb) rb([jade], t);
       charlie.set({ facing: 1, ...H.C });
       max.set({ facing: 1, ...H.R });
-      clouds.end(); back.end(); tiles.end(); props.end(); fx.end(); cTiles.end(); cFx.end(); cHats.end(); cBack.end();
+      if (gTiles) gTiles.end();
+      clouds.end(); back.end(); tiles.end(); props.end(); fx.end(); cTiles.end(); cFx.end(); cHats.end(); cBack.end(); if (cProps) { cProps.end(); cWire.end(); } if (cfx) cfx.end();
 
       // ================================================================ UI
       const singing = words.some((w) => t >= w.start && t < w.end) && Math.floor(t * 8) % 2 === 0;
@@ -841,8 +1010,8 @@ export async function setup(ctx) {
             if (t >= ENTER_UP && t < ENTER) {
               const [x0, y0] = toUI(H.C.x + 12, H.C.y + 30), q = (t - ENTER_UP) / (ENTER - ENTER_UP);
               const m = 1 - q, cx1 = kx + 50, cy1 = 40;   // boomerang curve: under the box, hooking up into the key from the right (never over the prompt text)
-              lvlUi.draw('hat' + (Math.floor(t * 15) % 3), m * m * x0 + 2 * m * q * cx1 + q * q * kx, m * m * y0 + 2 * m * q * cy1 + q * q * (ky + 11), { s: 1.5 });
-            } else if (t >= ENTER) lvlUi.draw('hat0', kx, ky + 11 - pressed - (t - ENTER < 0.067 ? -1 : 0), { s: 1.5 });
+              lvlUi.draw('hat' + (Math.floor(t * 15) % 3), m * m * x0 + 2 * m * q * cx1 + q * q * kx, m * m * y0 + 2 * m * q * cy1 + q * q * (ky + 11), { s: 1.5 * HS });
+            } else if (t >= ENTER) lvlUi.draw('hat0', kx, ky + 11 - pressed - (t - ENTER < 0.067 ? -1 : 0), { s: 1.5 * HS });
             sparkle(lvlUi, t, ENTER, kx, ky + 12, { n: 8, r: 18, color: PAL.yellow, seed: 92 });
           }
         }

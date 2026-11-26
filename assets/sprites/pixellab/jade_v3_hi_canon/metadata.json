@@ -1,0 +1,36 @@
+{
+  "group_id": "14231cc4-a8c1-49ac-bb9a-5af5c5ecd367",
+  "states": [
+    {
+      "character": {
+        "id": "4df8e3bb-7b88-4fb2-9404-ae095cec52be",
+        "name": "Idle",
+        "prompt": "young East Asian woman, black hair in one high top-knot bun, ears visible; two YELLOW pencils stuck through the bun like hair sticks crossing in an X, both eraser ends pointing UP above the bun (pink eraser on her right, blue eraser on her left), silver ferrules, no pencil ends sticking out below the bun; black headphones hanging AROUND HER NECK resting on the collar (black band behind the neck, dark ear cups with orange rims at each side of the neck), never on her ears; cropped WHITE racer jacket with a plain WHITE band collar, WHITE ribbed hem and WHITE ribbed cuffs; one horizontal orange stripe across the chest only, one small round pale-blue dot on her left chest, one horizontal orange band around each upper arm; ONE small round black-and-white patch on her LEFT upper arm only, on top of the orange band, nothing on her right arm but the orange band; the BACK of the jacket is plain white with NO orange stripe: one big pale-blue circle and small dark letters RARE EARTH under it; black high-neck crop top, strip of bare midriff, black belt; very baggy full-length navy cargo pants pooling over chunky white sneakers, orange straps hanging from the belt to the knee and on the thigh pockets, no chain; standing straight, relaxed neutral pose, arms hanging slightly away from the body, empty open hands",
+        "size": {
+          "width": 256,
+          "height": 256
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-11-23T21:09:13.630152+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-23T21:23:43.849850"
+}

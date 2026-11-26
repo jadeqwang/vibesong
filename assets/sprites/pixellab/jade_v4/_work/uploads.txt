@@ -1,0 +1,8 @@
+south {"ref":"upload:eb5c85be-53b3-44cf-a454-01eb11f3c807","upload_id":"eb5c85be-53b3-44cf-a454-01eb11f3c807","width":88,"height":88,"n_frames":1,"expires_in_days":3}
+south-east {"ref":"upload:db83ea57-4d39-4dae-a4bc-cafe2b85b6de","upload_id":"db83ea57-4d39-4dae-a4bc-cafe2b85b6de","width":88,"height":88,"n_frames":1,"expires_in_days":3}
+east {"ref":"upload:cc4ba042-84cc-4a4a-ba00-7a1620049f45","upload_id":"cc4ba042-84cc-4a4a-ba00-7a1620049f45","width":88,"height":88,"n_frames":1,"expires_in_days":3}
+north-east {"ref":"upload:215f1c8b-64c7-403d-856f-515ffd654ceb","upload_id":"215f1c8b-64c7-403d-856f-515ffd654ceb","width":88,"height":88,"n_frames":1,"expires_in_days":3}
+north {"ref":"upload:711ab801-b401-4a51-8afa-2f57635559cb","upload_id":"711ab801-b401-4a51-8afa-2f57635559cb","width":88,"height":88,"n_frames":1,"expires_in_days":3}
+north-west {"ref":"upload:9fcbcf70-74d2-4b8a-a0ce-ad477a5c2b80","upload_id":"9fcbcf70-74d2-4b8a-a0ce-ad477a5c2b80","width":88,"height":88,"n_frames":1,"expires_in_days":3}
+west {"ref":"upload:9a8392b9-2e46-4f82-b89f-d5796c8e244c","upload_id":"9a8392b9-2e46-4f82-b89f-d5796c8e244c","width":88,"height":88,"n_frames":1,"expires_in_days":3}
+south-west {"ref":"upload:bba892de-b4e3-41bb-82eb-0572027e694b","upload_id":"bba892de-b4e3-41bb-82eb-0572027e694b","width":88,"height":88,"n_frames":1,"expires_in_days":3}

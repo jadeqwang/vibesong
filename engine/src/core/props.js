@@ -8,6 +8,8 @@
 import * as THREE from 'three';
 import { pixelCanvas, canvasTex, Quad } from './gfx.js';
 import { PAL } from './palette.js';
+import { textDens } from './text.js';
+import { quietRandom } from './art2d.js';
 
 const OUT = '#3a2a10';
 export function pencilCanvas({ kind = 'graphite', len = 60 } = {}) {
@@ -47,6 +49,7 @@ export class Pencil extends THREE.Group {
     this.kinds = {};
     for (const k of ['graphite', 'rainbow']) {
       const cv = pencilCanvas({ kind: k, len }); const q = new Quad(canvasTex(cv), cv.width, cv.height, { anchor: [5, 0] });
+      if (textDens() > 1) quietRandom(() => q.material.setMap(canvasTex(pencilCanvasHi({ kind: k, len }))));   // half1_v3: 2x art under --art2d pl (same footprint: 11 x len units)
       q.place(0, 0, false); q.visible = k === kind; this.add(q); this.kinds[k] = q;
     }
     this.frustumCulled = false;
@@ -130,6 +133,7 @@ export function bubbleCanvas(w, h, tailX = 8) {
   });
 }
 export function bangCanvas() {
+  if (textDens() > 1) return bangCanvasHi();   // half1_v3: 2x art for first-half stages under --art2d pl (callers size their quad 9 x 14 units themselves)
   return pixelCanvas(9, 14, (g, px) => {
     px(1, 0, PAL.ink, 7, 12); px(0, 1, PAL.ink, 9, 10); px(1, 1, PAL.white, 7, 10); px(3, 12, PAL.ink, 3, 2); px(4, 11, PAL.white, 1, 1);
     px(3, 2, PAL.red, 3, 5); px(4, 7, PAL.red, 1, 1); px(3, 8, PAL.red, 3, 2);
@@ -163,3 +167,103 @@ export function iconCanvas(name) {
   });
 }
 export function texOf(cv) { return canvasTex(cv); }
+
+// ------------------------------------------------------------------ half1_v3 (core): 2x-density UI art for `--art2d pl`
+// Same footprints / inner layout as the 1x versions above (w, h are still game px; the canvas is 2w x 2h texels, drawn at
+// 0.5 units per texel), with what the 640x360 grid allows: rounded corners, half-unit bevels, a second tone in every band.
+const ring = (px, i, W, H, tl, br = tl) => { px(i, i, tl, W - 2 * i, 1); px(i, i, tl, 1, H - 2 * i); px(i, H - 1 - i, br, W - 2 * i, 1); px(W - 1 - i, i, br, 1, H - 2 * i); };
+const roundCorners = (g, W, H, r = 1) => { for (let k = 0; k < r; k++) for (let j = 0; j < r - k; j++) { g.clearRect(k, j, 1, 1); g.clearRect(W - 1 - k, j, 1, 1); g.clearRect(k, H - 1 - j, 1, 1); g.clearRect(W - 1 - k, H - 1 - j, 1, 1); } };
+export function panelCanvasHi(w, h, style = 'gold') {
+  const W = w * 2, H = h * 2;
+  return pixelCanvas(W, H, (g, px) => {
+    if (style === 'dialog') {
+      px(0, 0, PAL.white, W, H); ring(px, 1, W, H, PAL.white, '#b9c0da');                    // white frame, shaded lower-right inner edge
+      px(2, 2, '#05060d', W - 4, H - 4); ring(px, 3, W, H, PAL.navy0);                         // dark keyline
+      px(4, 4, PAL.navy2, W - 8, H - 8); ring(px, 4, W, H, PAL.navy3, PAL.navy2); ring(px, 5, W, H, PAL.navy2, '#1b2145');   // bevel: lit top-left
+      px(6, 6, PAL.navy1, W - 12, H - 12);
+      for (let x = 6; x < W - 6; x += 2) px(x + (1 & (x >> 1)), 6, '#1b2145');                 // one stippled row under the bevel
+      roundCorners(g, W, H, 2); px(2, 2, PAL.white); px(W - 3, 2, PAL.white); px(2, H - 3, '#b9c0da'); px(W - 3, H - 3, '#b9c0da');
+      return;
+    }
+    if (style === 'gold') {
+      px(0, 0, '#2a1c08', W, H); px(2, 2, PAL.goldLo, W - 4, H - 4); ring(px, 2, W, H, '#d9a436', '#8f6520'); ring(px, 3, W, H, PAL.goldHi, PAL.goldLo);
+      px(4, 4, PAL.gold, W - 8, H - 8); ring(px, 5, W, H, PAL.gold, '#dba935');
+      px(6, 6, PAL.goldLo, W - 12, H - 12); ring(px, 7, W, H, '#7a5518', '#d9a436');
+      px(8, 8, PAL.navy0, W - 16, H - 16); ring(px, 9, W, H, '#080a16', PAL.navy2);
+      px(10, 10, PAL.navy1, W - 20, H - 20); for (let x = 10; x < W - 10; x += 2) px(x + (1 & (x >> 1)), 10, '#1b2145');
+      for (const [x, y] of [[4, 4], [W - 8, 4], [4, H - 8], [W - 8, H - 8]]) { px(x + 1, y, PAL.goldHi, 2, 1); px(x, y + 1, PAL.goldHi, 4, 2); px(x + 1, y + 3, '#d9a436', 2, 1); px(x + 1, y + 1, '#ffffff'); px(x + 3, y + 2, '#b8862a'); px(x + 2, y + 3, '#8f6520'); }
+      roundCorners(g, W, H, 2);
+      return;
+    }
+    if (style === 'well') {
+      px(0, 0, '#0b0c13', W, H); ring(px, 1, W, H, '#11131d'); px(2, 2, '#1d2030', W - 4, H - 4); ring(px, 2, W, H, '#171925', '#2a2e42');
+      px(2, H - 4, '#2a2e42', W - 4, 1); px(2, H - 3, '#3a3f55', W - 4, 1); px(W - 4, 2, '#2a2e42', 1, H - 4); px(W - 3, 2, '#3a3f55', 1, H - 4);
+      roundCorners(g, W, H, 1);
+      return;
+    }
+    if (style === 'paper') { px(0, 0, PAL.ink, W, H); px(2, 2, PAL.paperHi, W - 4, H - 4); ring(px, 1, W, H, '#3a3a44'); ring(px, 2, W, H, '#fffaf0', PAL.paperLo); roundCorners(g, W, H, 2); return; }
+    g.drawImage(panelCanvas(w, h, style), 0, 0, W, H); if (style !== 'hud') roundCorners(g, W, H, 1);
+  });
+}
+/** the lyric box: PAL.subBox with rounded corners and a one-texel lit top edge (drawn with the Subtitle's translucency) */
+export function subBoxCanvasHi(w, h) {
+  const W = Math.max(8, Math.round(w * 2)), H = Math.max(8, Math.round(h * 2));
+  return pixelCanvas(W, H, (g, px) => { px(0, 0, PAL.subBox, W, H); px(3, 1, '#2a3160', W - 6, 1); px(1, 3, '#1a1f3e', 1, H - 6); px(W - 2, 3, '#05060d', 1, H - 6); px(3, H - 2, '#05060d', W - 6, 1); roundCorners(g, W, H, 3); });
+}
+/** speech bubble at 2x: same footprint as bubbleCanvas(w, h, tailX) (canvas 2w x 2(h + 5)); a one-texel ink line, rounded, shaded underside */
+export function bubbleCanvasHi(w, h, tailX = 8) {
+  const W = w * 2, H = h * 2;
+  return pixelCanvas(W, H + 10, (g, px) => {
+    px(0, 0, PAL.ink, W, H); px(2, 2, PAL.white, W - 4, H - 4); px(2, H - 4, '#d9d6cc', W - 4, 2); px(W - 4, 2, '#e9e6dc', 2, H - 4);
+    for (const [cx, cy, sx, sy] of [[0, 0, 1, 1], [W - 1, 0, -1, 1], [0, H - 1, 1, -1], [W - 1, H - 1, -1, -1]]) {
+      const c = (i, j, col) => { if (col) px(cx + i * sx, cy + j * sy, col); else g.clearRect(cx + i * sx, cy + j * sy, 1, 1); };
+      c(0, 0); c(1, 0); c(0, 1); c(2, 0); c(0, 2); c(1, 1); c(3, 0); c(0, 3); c(2, 1, PAL.ink); c(1, 2, PAL.ink); c(3, 1, PAL.ink); c(1, 3, PAL.ink); c(2, 2, PAL.ink); c(4, 2, PAL.ink); c(2, 4, PAL.ink); c(3, 2, PAL.ink); c(2, 3, PAL.ink); c(3, 3, PAL.ink);
+    }
+    const tx = tailX * 2;
+    for (let i = 0; i < 10; i++) { const wI = Math.max(2, 9 - i); px(tx - 2 + i, H - 2 + i, PAL.ink, wI, 1); if (wI > 4) px(tx + i, H - 2 + i, i < 2 ? '#d9d6cc' : PAL.white, wI - 4, 1); }
+  });
+}
+/** "!" alert bubble at 2x (bangCanvas footprint 9 x 14 game px -> 18 x 28 texels) */
+export function bangCanvasHi() {
+  return pixelCanvas(18, 28, (g, px) => {
+    px(2, 0, PAL.ink, 14, 24); px(0, 2, PAL.ink, 18, 20); px(1, 1, PAL.ink, 16, 22); px(2, 2, PAL.white, 14, 20); px(3, 1 + 1, PAL.white, 12, 1);
+    px(2, 20, '#d9d6cc', 14, 2); px(14, 3, '#e9e6dc', 2, 17);
+    px(6, 24, PAL.ink, 6, 2); px(7, 26, PAL.ink, 4, 1); px(8, 27, PAL.ink, 2, 1); px(8, 22, PAL.white, 2, 3); px(7, 22, PAL.white, 4, 1);
+    px(6, 4, PAL.red, 6, 10); px(7, 14, PAL.red, 4, 1); px(7, 3, PAL.red, 4, 1); px(6, 4, '#ff7a8a', 2, 8); px(10, 6, PAL.redLo, 2, 8);
+    px(7, 16, PAL.red, 4, 4); px(6, 17, PAL.red, 6, 2); px(7, 16, '#ff7a8a', 2, 1); px(10, 18, PAL.redLo, 2, 2);
+  });
+}
+
+/** the pencil cursor at 2x (22 x 2 len texels for the 11 x len footprint of pencilCanvas): hex-barrel facets, a ridged ferrule, a rounded
+ *  cap, scalloped paint over a shaded wood cone. CANON as above: graphite = PINK/ORANGE cap + graphite lead; rainbow = BLUE cap + rainbow lead. */
+export function pencilCanvasHi({ kind = 'graphite', len = 60 } = {}) {
+  const W = 22, L = len * 2;
+  return pixelCanvas(W, L, (g, px) => {
+    const cap = kind === 'rainbow' ? [PAL.capBlue, PAL.capBlueLo, '#9ec2ff', '#c8dcff', '#2247a8'] : [PAL.capPink, PAL.capPinkLo, '#ffc0a0', '#ffdcc8', '#b24a2a'];
+    const capH = 14, ferH = 10, coneH = 20, leadH = 8, bodyEnd = L - coneH - leadH;
+    const row = (y, x0, x1, c) => { if (x1 >= x0) px(x0, y, c, x1 - x0 + 1, 1); };
+    const span = (y) => { if (y < 3) { const i = [4, 2, 1][y]; return [i, W - 1 - i]; } if (y < bodyEnd) return [0, W - 1];
+      const u = (y - bodyEnd + 0.5) / (coneH + leadH), half = Math.max(1, 11 * (1 - u)); return [Math.round(11 - half), Math.round(11 + half) - 1]; };
+    for (let y = 0; y < L; y++) { const [a, b] = span(y); row(y, a, b, OUT); }
+    // eraser cap
+    for (let y = 1; y < capH; y++) { const [a, b] = span(y); row(y, a + 1, b - 1, cap[0]); row(y, a + 1, a + 3, cap[2]); row(y, b - 5, b - 1, cap[1]); px(b - 1, y, cap[4]); if (y > 2) px(a + 2, y, cap[3]); }
+    row(1, 6, 13, cap[3]); row(2, 4, 12, cap[2]); row(capH - 1, 1, 20, cap[4]);
+    // ferrule: ridges every 2 rows
+    for (let y = capH; y < capH + ferH; y++) { const k = (y - capH) % 4; row(y, 1, 20, k < 2 ? PAL.ferrule : PAL.ferruleLo); row(y, 2, 4, k < 2 ? '#f4f5f8' : '#c8c8d0'); row(y, 16, 20, k < 2 ? PAL.ferruleLo : '#6e6e78'); if (k === 3) row(y, 1, 20, '#7c7c86'); }
+    row(capH + ferH - 1, 1, 20, '#5a5a64');
+    // barrel: three facets
+    for (let y = capH + ferH; y < bodyEnd; y++) {
+      row(y, 1, 20, PAL.pencilBody); px(1, y, '#f7d048'); row(y, 2, 5, PAL.pencilBodyHi); px(3, y, '#fff3c0'); px(6, y, '#f7d048'); px(7, y, '#d9a920');
+      px(14, y, '#e0ad22'); px(15, y, PAL.pencilBodyLo); row(y, 16, 20, PAL.pencilBodyLo); px(19, y, '#b3861a'); px(20, y, '#a97c12');
+    }
+    row(capH + ferH, 1, 20, '#b3861a');
+    // wood cone (shaded right), then the paint's scalloped edge over it
+    for (let y = bodyEnd; y < L - leadH; y++) { const [a, b] = span(y); const w = b - a - 1; row(y, a + 1, b - 1, PAL.wood); row(y, a + 1, a + Math.max(1, Math.round(w * 0.18)), '#f6d8a8'); row(y, b - Math.max(1, Math.round(w * 0.3)), b - 1, PAL.woodLo); if ((y - bodyEnd) % 5 === 3 && w > 6) px(a + Math.round(w * 0.45), y, '#d9ac74', 1, 1); }
+    for (const [x0, x1, c, c2] of [[1, 6, PAL.pencilBodyHi, '#f7d048'], [8, 14, PAL.pencilBody, '#e0ad22'], [16, 20, PAL.pencilBodyLo, '#a97c12']])
+      for (let j = 0; j < 4; j++) { const y = bodyEnd + j, [a, b] = span(y), i = [0, 0, 1, 2][j]; row(y, Math.max(a + 1, x0 + i), Math.min(b - 1, x1 - i), j === 3 ? c2 : c); }
+    // lead
+    for (let y = L - leadH; y < L; y++) { const [a, b] = span(y);
+      for (let x = a; x <= b; x++) px(x, y, kind === 'rainbow' ? PAL.rainbow[(((x >> 1) + (y >> 1) * 2) % 12 + 12) % 12] : (x === a ? PAL.g2 : x === a + 1 && b - a > 2 ? PAL.g1 : PAL.g0)); }
+    if (kind === 'rainbow') { const y = L - leadH - 1, [a, b] = span(y); for (let x = a + 1; x < b; x++) px(x, y, PAL.rainbow[((x - a) * 2) % 12]); }
+  });
+}

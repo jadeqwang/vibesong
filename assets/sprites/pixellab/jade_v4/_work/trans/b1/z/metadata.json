@@ -1,0 +1,322 @@
+{
+  "group_id": "d8735e0a-c5c9-4ac2-a37c-d5e12e442761",
+  "states": [
+    {
+      "character": {
+        "id": "a389a7b6-7b2e-483c-adc1-60a71fb6bdb8",
+        "name": "Idle",
+        "prompt": "young East Asian woman, black hair pulled up into one high top-knot bun; two short yellow pencils stuck through the bun like hair sticks, only the two eraser ends sticking UP above the bun in a V: one pink eraser cap, one blue eraser cap; black headphones with orange rims hanging around her neck (not on her ears); cropped white racer jacket, one horizontal orange stripe across the chest and one orange band around each upper arm, small pale-blue chest dot, small round white patch on her left upper arm, big pale-blue dot on the jacket back; black high-neck crop top, bare midriff; baggy wide-leg navy cargo pants with orange straps; chunky white sneakers",
+        "size": {
+          "width": 88,
+          "height": 88
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-11-24T16:03:21.080979+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "victory": {
+            "east": [
+              "Idle/animations/victory/east/frame_000.png",
+              "Idle/animations/victory/east/frame_001.png",
+              "Idle/animations/victory/east/frame_002.png",
+              "Idle/animations/victory/east/frame_003.png"
+            ]
+          },
+          "run": {
+            "north": [
+              "Idle/animations/run/north/frame_000.png",
+              "Idle/animations/run/north/frame_001.png",
+              "Idle/animations/run/north/frame_002.png",
+              "Idle/animations/run/north/frame_003.png",
+              "Idle/animations/run/north/frame_004.png",
+              "Idle/animations/run/north/frame_005.png"
+            ],
+            "west": [
+              "Idle/animations/run/west/frame_000.png",
+              "Idle/animations/run/west/frame_001.png",
+              "Idle/animations/run/west/frame_002.png",
+              "Idle/animations/run/west/frame_003.png",
+              "Idle/animations/run/west/frame_004.png",
+              "Idle/animations/run/west/frame_005.png"
+            ],
+            "east": [
+              "Idle/animations/run/east/frame_000.png",
+              "Idle/animations/run/east/frame_001.png",
+              "Idle/animations/run/east/frame_002.png",
+              "Idle/animations/run/east/frame_003.png",
+              "Idle/animations/run/east/frame_004.png",
+              "Idle/animations/run/east/frame_005.png"
+            ]
+          },
+          "run_ta": {
+            "west": [
+              "Idle/animations/run_ta/west/frame_000.png",
+              "Idle/animations/run_ta/west/frame_001.png",
+              "Idle/animations/run_ta/west/frame_002.png",
+              "Idle/animations/run_ta/west/frame_003.png",
+              "Idle/animations/run_ta/west/frame_004.png",
+              "Idle/animations/run_ta/west/frame_005.png",
+              "Idle/animations/run_ta/west/frame_006.png",
+              "Idle/animations/run_ta/west/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/run_ta/east/frame_000.png",
+              "Idle/animations/run_ta/east/frame_001.png",
+              "Idle/animations/run_ta/east/frame_002.png",
+              "Idle/animations/run_ta/east/frame_003.png",
+              "Idle/animations/run_ta/east/frame_004.png",
+              "Idle/animations/run_ta/east/frame_005.png",
+              "Idle/animations/run_ta/east/frame_006.png",
+              "Idle/animations/run_ta/east/frame_007.png"
+            ]
+          },
+          "run_v3": {
+            "west": [
+              "Idle/animations/run_v3/west/frame_000.png",
+              "Idle/animations/run_v3/west/frame_001.png",
+              "Idle/animations/run_v3/west/frame_002.png",
+              "Idle/animations/run_v3/west/frame_003.png",
+              "Idle/animations/run_v3/west/frame_004.png",
+              "Idle/animations/run_v3/west/frame_005.png"
+            ],
+            "east": [
+              "Idle/animations/run_v3/east/frame_000.png",
+              "Idle/animations/run_v3/east/frame_001.png",
+              "Idle/animations/run_v3/east/frame_002.png",
+              "Idle/animations/run_v3/east/frame_003.png",
+              "Idle/animations/run_v3/east/frame_004.png",
+              "Idle/animations/run_v3/east/frame_005.png"
+            ]
+          },
+          "idle": {
+            "west": [
+              "Idle/animations/idle/west/frame_000.png",
+              "Idle/animations/idle/west/frame_001.png",
+              "Idle/animations/idle/west/frame_002.png",
+              "Idle/animations/idle/west/frame_003.png"
+            ],
+            "north": [
+              "Idle/animations/idle/north/frame_000.png",
+              "Idle/animations/idle/north/frame_001.png",
+              "Idle/animations/idle/north/frame_002.png",
+              "Idle/animations/idle/north/frame_003.png"
+            ],
+            "east": [
+              "Idle/animations/idle/east/frame_000.png",
+              "Idle/animations/idle/east/frame_001.png",
+              "Idle/animations/idle/east/frame_002.png",
+              "Idle/animations/idle/east/frame_003.png"
+            ],
+            "south": [
+              "Idle/animations/idle/south/frame_000.png",
+              "Idle/animations/idle/south/frame_001.png",
+              "Idle/animations/idle/south/frame_002.png",
+              "Idle/animations/idle/south/frame_003.png"
+            ]
+          },
+          "jump": {
+            "east": [
+              "Idle/animations/jump/east/frame_000.png",
+              "Idle/animations/jump/east/frame_001.png",
+              "Idle/animations/jump/east/frame_002.png",
+              "Idle/animations/jump/east/frame_003.png"
+            ]
+          },
+          "idle_v3": {
+            "north": [
+              "Idle/animations/idle_v3/north/frame_000.png",
+              "Idle/animations/idle_v3/north/frame_001.png",
+              "Idle/animations/idle_v3/north/frame_002.png",
+              "Idle/animations/idle_v3/north/frame_003.png"
+            ],
+            "south": [
+              "Idle/animations/idle_v3/south/frame_000.png",
+              "Idle/animations/idle_v3/south/frame_001.png",
+              "Idle/animations/idle_v3/south/frame_002.png",
+              "Idle/animations/idle_v3/south/frame_003.png"
+            ],
+            "east": [
+              "Idle/animations/idle_v3/east/frame_000.png",
+              "Idle/animations/idle_v3/east/frame_001.png",
+              "Idle/animations/idle_v3/east/frame_002.png",
+              "Idle/animations/idle_v3/east/frame_003.png"
+            ],
+            "west": [
+              "Idle/animations/idle_v3/west/frame_000.png",
+              "Idle/animations/idle_v3/west/frame_001.png",
+              "Idle/animations/idle_v3/west/frame_002.png",
+              "Idle/animations/idle_v3/west/frame_003.png"
+            ]
+          },
+          "twin_draw": {
+            "east": [
+              "Idle/animations/twin_draw/east/frame_000.png",
+              "Idle/animations/twin_draw/east/frame_001.png",
+              "Idle/animations/twin_draw/east/frame_002.png",
+              "Idle/animations/twin_draw/east/frame_003.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "270ffe66-f890-463e-8536-f526e0120ec0",
+        "name": "HairDown",
+        "prompt": "young East Asian woman, long loose straight black hair falling down her back to her waist; one short yellow pencil with a blue eraser cap held in her left hand and one short yellow pencil with a pink eraser cap held in her right hand; black headphones with orange rims hanging around her neck (not on her ears); cropped white racer jacket, one horizontal orange stripe across the chest and one orange band around each upper arm, small pale-blue chest dot, small round white patch on her left upper arm, big pale-blue dot on the jacket back; black high-neck crop top, bare midriff; baggy wide-leg navy cargo pants with orange straps; chunky white sneakers",
+        "size": {
+          "width": 88,
+          "height": 88
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-11-24T16:03:53.531938+00:00"
+      },
+      "folder": "HairDown",
+      "frames": {
+        "rotations": {
+          "south": "HairDown/rotations/south.png",
+          "south-east": "HairDown/rotations/south-east.png",
+          "east": "HairDown/rotations/east.png",
+          "north-east": "HairDown/rotations/north-east.png",
+          "north": "HairDown/rotations/north.png",
+          "north-west": "HairDown/rotations/north-west.png",
+          "west": "HairDown/rotations/west.png",
+          "south-west": "HairDown/rotations/south-west.png"
+        },
+        "animations": {
+          "sing_to_stand": {
+            "east": [
+              "HairDown/animations/sing_to_stand/east/frame_000.png",
+              "HairDown/animations/sing_to_stand/east/frame_001.png",
+              "HairDown/animations/sing_to_stand/east/frame_002.png",
+              "HairDown/animations/sing_to_stand/east/frame_003.png",
+              "HairDown/animations/sing_to_stand/east/frame_004.png",
+              "HairDown/animations/sing_to_stand/east/frame_005.png",
+              "HairDown/animations/sing_to_stand/east/frame_006.png"
+            ]
+          },
+          "erase": {
+            "east": [
+              "HairDown/animations/erase/east/frame_000.png",
+              "HairDown/animations/erase/east/frame_001.png",
+              "HairDown/animations/erase/east/frame_002.png",
+              "HairDown/animations/erase/east/frame_003.png"
+            ]
+          },
+          "read": {
+            "east": [
+              "HairDown/animations/read/east/frame_000.png",
+              "HairDown/animations/read/east/frame_001.png",
+              "HairDown/animations/read/east/frame_002.png",
+              "HairDown/animations/read/east/frame_003.png"
+            ]
+          },
+          "dangle_sk": {
+            "east": [
+              "HairDown/animations/dangle_sk/east/frame_000.png",
+              "HairDown/animations/dangle_sk/east/frame_001.png",
+              "HairDown/animations/dangle_sk/east/frame_002.png",
+              "HairDown/animations/dangle_sk/east/frame_003.png"
+            ]
+          },
+          "sing": {
+            "east": [
+              "HairDown/animations/sing/east/frame_000.png",
+              "HairDown/animations/sing/east/frame_001.png",
+              "HairDown/animations/sing/east/frame_002.png",
+              "HairDown/animations/sing/east/frame_003.png"
+            ]
+          },
+          "run_hairdown": {
+            "east": [
+              "HairDown/animations/run_hairdown/east/frame_000.png",
+              "HairDown/animations/run_hairdown/east/frame_001.png",
+              "HairDown/animations/run_hairdown/east/frame_002.png",
+              "HairDown/animations/run_hairdown/east/frame_003.png",
+              "HairDown/animations/run_hairdown/east/frame_004.png",
+              "HairDown/animations/run_hairdown/east/frame_005.png"
+            ]
+          },
+          "draw_graphite": {
+            "east": [
+              "HairDown/animations/draw_graphite/east/frame_000.png",
+              "HairDown/animations/draw_graphite/east/frame_001.png",
+              "HairDown/animations/draw_graphite/east/frame_002.png",
+              "HairDown/animations/draw_graphite/east/frame_003.png"
+            ]
+          },
+          "dangle": {
+            "east": [
+              "HairDown/animations/dangle/east/frame_000.png",
+              "HairDown/animations/dangle/east/frame_001.png",
+              "HairDown/animations/dangle/east/frame_002.png",
+              "HairDown/animations/dangle/east/frame_003.png"
+            ]
+          },
+          "sing2": {
+            "east": [
+              "HairDown/animations/sing2/east/frame_000.png",
+              "HairDown/animations/sing2/east/frame_001.png",
+              "HairDown/animations/sing2/east/frame_002.png",
+              "HairDown/animations/sing2/east/frame_003.png"
+            ]
+          },
+          "run_hairdown_ta": {
+            "east": [
+              "HairDown/animations/run_hairdown_ta/east/frame_000.png",
+              "HairDown/animations/run_hairdown_ta/east/frame_001.png",
+              "HairDown/animations/run_hairdown_ta/east/frame_002.png",
+              "HairDown/animations/run_hairdown_ta/east/frame_003.png",
+              "HairDown/animations/run_hairdown_ta/east/frame_004.png",
+              "HairDown/animations/run_hairdown_ta/east/frame_005.png",
+              "HairDown/animations/run_hairdown_ta/east/frame_006.png",
+              "HairDown/animations/run_hairdown_ta/east/frame_007.png"
+            ]
+          },
+          "jump_hairdown": {
+            "east": [
+              "HairDown/animations/jump_hairdown/east/frame_000.png",
+              "HairDown/animations/jump_hairdown/east/frame_001.png",
+              "HairDown/animations/jump_hairdown/east/frame_002.png",
+              "HairDown/animations/jump_hairdown/east/frame_003.png"
+            ]
+          },
+          "drum": {
+            "east": [
+              "HairDown/animations/drum/east/frame_000.png",
+              "HairDown/animations/drum/east/frame_001.png",
+              "HairDown/animations/drum/east/frame_002.png",
+              "HairDown/animations/drum/east/frame_003.png"
+            ]
+          },
+          "draw": {
+            "east": [
+              "HairDown/animations/draw/east/frame_000.png",
+              "HairDown/animations/draw/east/frame_001.png",
+              "HairDown/animations/draw/east/frame_002.png",
+              "HairDown/animations/draw/east/frame_003.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-25T23:04:25.007939"
+}

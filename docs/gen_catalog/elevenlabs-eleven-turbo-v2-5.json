@@ -14,8 +14,7 @@
  "max_output_tokens": null,
  "schema_version": "1.0.0",
  "pricing": {
-  "Per character": 5e-05,
-  "Default (per second)": 5e-05
+  "Per character": 5e-05
  },
  "examples": [
   {

@@ -12,6 +12,7 @@
 // Non-integer zoom is allowed for moves (pull-backs, dives); blocks are then fractional but still uniform-ish.
 import * as THREE from 'three';
 import { CS, CS_GLSL, csAt, csTintVec } from './colorscript.js';
+import { ART2D_PL, densFor } from './art2d.js';
 
 export const GAME_W = 320, GAME_H = 180;
 /** World z-order (render order). Leave gaps so teams can slot layers in between. */
@@ -29,8 +30,10 @@ export class PixelCamera {
   get vw() { return GAME_W / this.zoom; }
   get vh() { return GAME_H / this.zoom; }
   /** bottom-left of the view in world px (snapped) */
-  get left() { return Math.round(this.x - this.vw / 2 + this.shake[0]); }
-  get bottom() { return Math.round(this.y - this.vh / 2 + this.shake[1]); }
+  // half1_v3 (core): `dens` = pixel-grid cells per world unit (Stage2D sets it from stage.dens; 1 unless --art2d pl). The view snaps to
+  // that grid, so under 'pl' pans, follows and shakes move in half-unit (one fine pixel) steps instead of whole units.
+  get left() { const d = this.dens || 1; return Math.round((this.x - this.vw / 2 + this.shake[0]) * d) / d; }
+  get bottom() { const d = this.dens || 1; return Math.round((this.y - this.vh / 2 + this.shake[1]) * d) / d; }
   /** screen (0..320, 0..180) -> world */
   toWorld(sx, sy) { return [this.left + sx / this.zoom, this.bottom + sy / this.zoom]; }
   toScreen(wx, wy) { return [(wx - this.left) * this.zoom, (wy - this.bottom) * this.zoom]; }
@@ -111,14 +114,16 @@ export class Stage2D {
     this.look = { palette, palMix, dither };
     this.fx = { flash: 0, flashColor: '#ffffff', fade: 0, fadeColor: '#000000' };
     this.kind = '2d';
+    this.dens = densFor(ctx && ctx.entry);   // art2d 'pl': pixel density of this stage (1 = the 320x180 grid; core/art2d.js)
+    if (this.dens > 1) this.cam.dens = this.dens;
     this.scene.userData.cs2d = true; csHook(this.scene, false); csHook(this.ui, true);   // v4 colour script (inert unless enabled)
   }
   setBg(c) { this.scene.background.set(c); }
-  add(obj, z = Z.PROP) { obj.traverse((o) => { o.renderOrder = z + (o.userData.dz || 0); }); this.scene.add(obj); return obj; }
+  add(obj, z = Z.PROP) { obj.traverse((o) => { o.renderOrder = z + (o.userData.dz || 0); if (ART2D_PL && this.dens === 1 && o.lib && o.strips) o.art2d = false; }); this.scene.add(obj); return obj; }
   addUI(obj, z = ZUI.HUD) { obj.traverse((o) => { o.renderOrder = z + (o.userData.dz || 0); }); this.ui.add(obj); return obj; }
   // composite widgets: set child.userData.dz (e.g. 0.5) to draw a child above its siblings within the same layer
   /** block size in output pixels for the current zoom */
-  pix(outH) { return outH / (GAME_H / this.cam.zoom); }
+  pix(outH) { return outH / (GAME_H * this.dens / this.cam.zoom); }
   /** reset per-frame FX (the runner calls this before update) */
   beginFrame() { this.fx.flash = 0; this.fx.fade = 0; }
 }

@@ -1,0 +1,13 @@
+{
+ "model": "klingai/kling-v3",
+ "input": {
+  "prompt": "Same framing and composition as the first frame; the camera is locked off on a tripod and never moves, pans or zooms. Plain grey studio, same light. Realistic human motion, everyone fully visible from head to shoes the whole time, feet clearly touching the floor, sharp focus. The three friends do a playful synchronized K-pop chorus walk-dance, travelling only a few steps toward image-right and keeping the space between them: a bouncy strut on every beat with hips swinging side to side and shoulders rolling, then all three turn a quick full spin together and land on the beat, then a step-together-step with a head nod and a cheeky point to the camera. The cap guy keeps his cap on and his acoustic guitar on its strap, the striped-shirt guy keeps his electric guitar on its strap and strums it; the young woman's arms move naturally. One continuous shot, no cuts, no text, nobody else appears.",
+  "image_input": "file:engine/out/review/walkref_r12/ff/ff_real_trio_169.png",
+  "duration": 5,
+  "aspect_ratio": "16:9",
+  "sound": "off",
+  "negative_prompt": "camera movement, zoom, cut, motion blur, extra people, cropped feet"
+ },
+ "tag": "walkref_r12_C_real_trio_kling",
+ "notes": "walkref_r12 reference clip (not for the cut); photoreal restyle first frame (Codex gpt-image)"
+}

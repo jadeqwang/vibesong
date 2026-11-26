@@ -15,7 +15,8 @@
 // camera at +z sees the right profile (= the 2D side view, as the extruded sprites did).
 import * as THREE from 'three';
 import { meshVoxelGrid } from '../voxel.js';
-import { nativeModel } from './heromodels/heroes.js';
+import { nativeModel, capGeo8 } from './heromodels/heroes.js';
+import { castR10Has, castR10Model, buildR10Figure } from './heromodels/cast_r10.js';   // r10 cast (opt-in ?cast=r10; cast_r10_engine.md)
 
 /** FIGURE SOURCE SWITCH (MODELS team, 2026-10-15). 'carve' = the figures carved from the A-4 turnarounds (shipped, default);
  *  'native' = the 3D-native part models of core/heromodels/ (adult, ~96 voxels, ~5.5 heads). Pending Jade's review gate:
@@ -49,6 +50,7 @@ export const FIGRIG = (() => { try { const q = new URLSearchParams(globalThis.lo
   return globalThis.FIGRIG !== false; })();
 /** model for a hero variant ('jade_up' | 'jade_down' | 'charlie' | 'charlie_nohat' | 'max') from the active source */
 export function figureModel(vname, turn, src = FIGURE_SRC) {
+  if (src === 'native' && castR10Has(vname)) return castR10Model(vname);   // r10 cast (opt-in)
   if (src === 'native') return nativeModel(vname);
   const V = turn.heroes[vname]; return carveFigure(V, { u: turn.unitsPerPx ?? (V.source === 'art' ? 0.64 : 0.6) });
 }
@@ -560,6 +562,7 @@ export function acousticGeo(s = 0.5) {
 }
 /** flat cap (beige newsboy) for hat-in-hand poses */
 export function capGeo(s = 0.52) {
+  const c8 = capGeo8(s); if (c8) return c8;   // r8e cast (GM8): Charlie's new modelled cap; otherwise the r6 grid cap
   return gridMesh(30, 9, 28, (i, j, k) => { const u2 = ((i - 13) / 13.5) ** 2 + ((k - 14) / 13.5) ** 2; if (j < 7 && u2 <= 1 - (j / 8) ** 2 * 0.5 && u2 <= 1) return j < 2 ? '#a88a54' : '#cdae74'; if (j < 2 && i >= 24 && Math.abs(k - 14) < 10) return '#a88a54'; return null; },
     { s, origin: [-13 * s, 0, -14 * s] });
 }
@@ -588,6 +591,7 @@ export function carveItem(front, side, pivot, u = 0.52) {
  * joints: body (bob/lean pivot = hips), head, shoulderR/L, elbowR/L, hipR/L, kneeR/L; items: pencilR/L, guitar, cap, bunPencils.
  */
 export function buildFigure(model, material, { hero = 'jade', down = false, items: ART = null, rig = FIGRIG } = {}) {
+  if (model.r10) return buildR10Figure(model, material, { hero, down });   // r10 cast (opt-in)
   const root = new THREE.Group(); const J = {};
   const mesh = (name) => { const p = model.parts[name]; if (!p) return new THREE.Group(); const m = new THREE.Mesh(p.geo, material); m.castShadow = m.receiveShadow = true; m.userData.noPaint = true; return m; };
   const jointAt = (parent, pivotWorld, parentPivot) => { const g = new THREE.Group(); g.position.copy(pivotWorld).sub(parentPivot); parent.add(g); return g; };
@@ -674,6 +678,7 @@ function splitRig(F, material) {
         if (want[q] === FR.used[q].mat) { col.set(FR.col0.subarray(o, o + 24), o); continue; }
         const L = FR.lin[want[q]]; for (let v = 0; v < 8; v++) { const f = FR.fac[q * 8 + v]; col[o + v * 3] = L[0] * f; col[o + v * 3 + 1] = L[1] * f; col[o + v * 3 + 2] = L[2] * f; } }
       if (dirty) g.attributes.color.needsUpdate = true; this.state = { ...st }; return this; } };
+    if (FR.force) F.face.set({});   // r7 dev override (?faceemote=): the forced emote also shows on figures nothing drives
   }
   for (const sd of ['R', 'L']) {
     const kn = J['knee' + sd], Pk = P[sd === 'R' ? 8 : 10], A = R.piv['ankle' + sd], T = R.piv['toe' + sd];
@@ -685,6 +690,7 @@ function splitRig(F, material) {
     // foot contact points (ankle space): heel / toe at the sole, from the shoe bounds
     const b = model.parts['shin' + sd].geo.boundingBox; const u = model.u;
     F.rig.foot[sd] = { heel: new THREE.Vector3(b.min.x + 1.3 * u, b.min.y, Pk.z - A.z).add(Pk).sub(A), toe: new THREE.Vector3(b.max.x - 1.3 * u, b.min.y, Pk.z - A.z).add(Pk).sub(A), ball: T.clone().sub(A), ankle: new THREE.Vector3() };
+    if (R.footX) { F.rig.foot[sd].heel.x = R.footX[0] * u - A.x; F.rig.foot[sd].toe.x = R.footX[1] * u - A.x; }   // r7: the shoe's own heel / toe (the wide pant hem is part of the shin mesh bounds)
     F.rig.foot[sd].heel.z = F.rig.foot[sd].toe.z = 0;
     // wrist + hand + finger poses
     const el = J['elbow' + sd], Pe = P[sd === 'R' ? 4 : 6], Wr = R.piv['wrist' + sd];
@@ -709,8 +715,10 @@ function splitRig(F, material) {
   F.setHand = (sd, pose) => setHand(F, sd, pose); F.setFace = (st) => setFace(F, st);
 }
 /** r6: finger pose of hand sd ('R' | 'L'): 'fist' (default, the r5 hand) | 'grip' | 'point' | 'open'. No-op without the split rig. */
-export function setHand(F, sd, pose = 'fist') { const H = F.hands && F.hands[sd]; if (!H) return; const p = H[pose] ? pose : 'fist'; for (const [k, m] of Object.entries(H)) m.visible = k === p; F.handPose = { ...(F.handPose || {}), [sd]: p }; }
-/** r6: face state (see heroes.js faceRig): { blink 0..1, look: [x, y] in -1..1, viseme: 'rest' | 'A' | 'E' | 'O' | 'U' | 'M' | 'F' }. No-op without a face rig. */
+export function setHand(F, sd, pose = 'fist') { const H = F.hands && F.hands[sd]; if (!H) return; let p = H[pose] ? pose : 'fist';
+  if (p === 'fist' && H.relax) { const pc = F.items && F.items['pencil' + sd]; if (!(pc && pc.visible)) p = 'relax'; }   // r7 models: an EMPTY hand hangs relaxed (fingers); the closed fist only holds a pencil
+  for (const [k, m] of Object.entries(H)) m.visible = k === p; F.handPose = { ...(F.handPose || {}), [sd]: p }; }
+/** r6: face state (see heroes.js faceRig): { blink 0..1, look: [x, y] in -1..1, viseme: 'rest' | 'A' | 'E' | 'O' | 'U' | 'M' | 'F' }; r7 Jade (heromodels/face32.js) also takes { emote, brows, eyes, mouth }. No-op without a face rig. */
 export function setFace(F, st = {}) { if (F.face) F.face.set(st); }
 /** items of a native model (core/heromodels): the same item names / conventions as the carved figures */
 function nativeItems(model, J, im, hero, down) {
@@ -738,12 +746,14 @@ function nativeItems(model, J, im, hero, down) {
   if (hero === 'max' && N.strat) {
     const holder = new THREE.Group(); holder.add(im(N.strat.geo)); (J.chest || J.body).add(holder); items.guitar = holder;   // r6 rig: on the chest (strap over the shoulder)
     holder.userData = { base: N.strat.base.clone().sub(J.chest ? J.chest.position : new THREE.Vector3()), fret: N.strat.fret.clone(), strum: N.strat.strum.clone() };
+    if (N.strat.gk) holder.userData.gk = N.strat.gk;   // r8 cast (max_r7.js): Strat built at gk x the model unit (its r6 world size)
     holder.position.copy(holder.userData.base); holder.rotation.set(0.5, Math.PI / 2, 0);
   }
   if (hero === 'charlie' && N.acoustic) {   // slung on his back; chord / sustain swing it to the front and play it (pose -> playGuitar)
     const A = N.acoustic; const holder = new THREE.Group(); holder.add(im(A.geo)); (J.chest || J.body).add(holder); items.guitar = holder;
     const co = J.chest ? J.chest.position : new THREE.Vector3();   // r6 rig: guitar on the chest; positions in chest space
     holder.userData = { base: A.base.clone().sub(co), fret: A.fret.clone(), strum: A.strum.clone(), slung: J.chest ? { pos: A.slung.pos.clone().sub(co), quat: A.slung.quat } : A.slung };
+    if (A.gk) holder.userData.gk = A.gk;   // r8 cast (charlie_r7.js): guitar built at gk x the model unit
     holder.position.copy(A.slung.pos); holder.quaternion.copy(A.slung.quat);
     items.cap = im(N.cap); J.handR.add(items.cap); items.cap.visible = false;
     items.capFront = im(N.cap); J.body.add(items.capFront); items.capFront.visible = false;   // shield: held out front by both hands (IK)
@@ -801,7 +811,7 @@ const _m47 = new THREE.Matrix4(), _q47 = new THREE.Quaternion(), _q47b = new THR
  *  sound hole / pickups at a fist's height above the top and moves ACROSS the strings (guitar-local v), its forearm coming over the top of
  *  the lower bout (elbow in front of the body, not behind it). Same signature as playGuitar. */
 function playGuitar47(F, { strum = 0, neck = 0.5, lift = 0, off = null } = {}) {
-  const g = F.items.guitar, U = g.userData, u = F.model.u, G = U.slung ? GTR47.acoustic : GTR47.strat, J = F.J;
+  const g = F.items.guitar, U = g.userData, u = F.model.u * (U.gk || 1), G = U.g47 || (U.slung ? GTR47.acoustic : GTR47.strat), J = F.J;   // U.g47: r10 cast guitars
   g.position.copy(U.base).add(_v[0].set(0, lift * u, 0)); g.rotation.set(neck, Math.PI / 2, 0);
   const mesh = g.children.find((c) => c.isMesh) || g;
   const loc = (x, y, z) => guitarPt(g, _v[0].set(x * u, y * u, z * u).applyMatrix4(mesh.matrix)).clone();   // guitar-mesh px -> J.body space
@@ -826,7 +836,7 @@ function playGuitar47(F, { strum = 0, neck = 0.5, lift = 0, off = null } = {}) {
 /** (v47_hands) the playing pose for scene helpers (slab_insert strumPose): playGuitar with an extra picking-hand offset off = [x, y, z] (J.body px) */
 export function playGuitarRig(F, opts = {}) { if (F.items?.guitar?.userData.base) playGuitar(F, opts); }
 /** (v47_hands) where the picking hand plays (guitar-holder local; for FX origins / world IK): over the strings, not inside the body */
-export function guitarPick47(g, F) { const G = g.userData.slung ? GTR47.acoustic : GTR47.strat, u = F.model.u; return new THREE.Vector3(G.pick[0] * u, G.pick[1] * u, (G.face + G.over) * u); }
+export function guitarPick47(g, F) { const G = g.userData.g47 || (g.userData.slung ? GTR47.acoustic : GTR47.strat), u = F.model.u * (g.userData.gk || 1); return new THREE.Vector3(G.pick[0] * u, G.pick[1] * u, (G.face + G.over) * u); }
 /** zero every joint */
 function rest(F) { for (const k of ['body', 'head', 'shoulderR', 'shoulderL', 'elbowR', 'elbowL', 'hipR', 'hipL', 'kneeR', 'kneeL', 'legs', 'handR', 'handL']) { const j = F.J[k]; j.rotation.set(0, 0, 0); }
   if (F.rig) { for (const k of ['chest', 'ankleR', 'ankleL', 'toeR', 'toeL', 'wristR', 'wristL']) F.J[k].rotation.set(0, 0, 0); setHand(F, 'R', 'fist'); setHand(F, 'L', 'fist'); if (F.face) F.face.set({}); for (const k of F.rig.springs || []) F.J[k].rotation.set(0, 0, 0); }   /* r6 split rig: new joints, springs, fingers, face at rest */ F.J.body.position.y = F.model.piv[2].y; F.J.legs.position.y = F.model.piv[2].y; F.root.position.y = 0; }
@@ -841,7 +851,7 @@ export function pose(F, a, p, { hero = 'jade', pencil = false } = {}) {
   const set = (j, z = 0, x = 0, y = 0) => J[j].rotation.set(S(x), S(y), S(z));
   const bob = (v) => { F.root.position.y = v * F.model.u; };
   const armsA = (ab = 9) => { set('shoulderR', 0, -ab); set('shoulderL', 0, ab); };
-  if (it.pencilR) { it.pencilR.geometry = it.geoBlue; it.pencilL.geometry = it.geoPink; /* blue cap (rainbow) right, pink cap (graphite) left */ it.pencilR.visible = it.pencilL.visible = !!pencil; it.pencilR.position.set(0, 0, 0); it.pencilR.rotation.set(0, 0, Math.PI / 2 - 0.3); it.pencilL.rotation.set(0, 0, Math.PI / 2 - 0.3); }
+  if (it.pencilR) { it.pencilR.geometry = it.geoBlue; it.pencilL.geometry = it.geoPink; /* blue cap (rainbow) right, pink cap (graphite) left */ it.pencilR.visible = it.pencilL.visible = !!pencil; if (F.hands) { setHand(F, 'R', 'fist'); setHand(F, 'L', 'fist'); } /* r7: fist vs relaxed hand follows the pencil (no-op on r6) */ it.pencilR.position.set(0, 0, 0); it.pencilR.rotation.set(0, 0, Math.PI / 2 - 0.3); it.pencilL.rotation.set(0, 0, Math.PI / 2 - 0.3); }
   if (it.bunPencils) it.bunPencils.visible = !pencil;
   if (it.cap) it.cap.visible = false;
   if (it.capFront) it.capFront.visible = false;

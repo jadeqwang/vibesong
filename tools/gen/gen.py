@@ -277,7 +277,7 @@ def prepare(spec_path):
         raise SystemExit(f"{model} not supported: {UNSUPPORTED[model]}")
     inp = normalise(model, spec["input"])
     raw_inp = cf.resolve_files(inp)
-    if model.startswith("google/veo") and str(raw_inp.get("image_input", "")).startswith("data:"):
+    if model.startswith(("google/veo", "klingai/")) and str(raw_inp.get("image_input", "")).startswith("data:"):
         # Veo wants RAW base64; a data: URI fails with "Invalid base64 encoded bytes" (tested 2026-10-14)
         raw_inp["image_input"] = raw_inp["image_input"].split(",", 1)[1]
     cf.validate(model, raw_inp)

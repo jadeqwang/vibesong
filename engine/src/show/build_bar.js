@@ -31,7 +31,8 @@ import * as THREE from 'three';
 import * as T from './timing.js';
 import { rect, Quad, canvasTex, pixelCanvas } from '../core/gfx.js';
 import { panel } from '../core/ui.js';
-import { TextSprite } from '../core/text.js';
+import { TextSprite, textDens } from '../core/text.js';
+import { quietRandom } from '../core/art2d.js';
 import { PAL } from '../core/palette.js';
 import { CUE, act2BarPoints } from '../scenes/act2/plan.js';
 
@@ -79,6 +80,16 @@ export class BuildBar extends THREE.Group {
     this.pct = add(new TextSprite({ text: '0%', font: 'px', color: PAL.white, shadow: { dx: 1, dy: -1, color: '#000000' } }, { anchor: 'br' }), 0.5);
     this.pct.place(x + w - 4, y + 4);
     this.wide = add(new TextSprite({ text: '', font: 'fp10', color: PAL.goldHi, shadow: { dx: 1, dy: -1, color: '#000000' } }, { anchor: 'bc' }), 0.55);
+    // half1_v3 (core): 2x art under --art2d pl (first-half entries only; BuildBar2 lives in the second half and never takes this path).
+    // The fill becomes a tinted, tiled LED segment (4 units = 8 texels per segment: lit top edge, shaded foot, a dark gap), the well an inset tray.
+    this.hiArt = textDens() > 1;
+    if (this.hiArt) quietRandom(() => {
+      const seg = canvasTex(pixelCanvas(8, 10, (g, px) => { px(0, 0, '#f2f2f2', 8, 10); px(0, 0, '#ffffff', 8, 2); px(0, 8, '#c2c2c2', 8, 1); px(0, 9, '#a8a8a8', 8, 1); px(7, 0, '#cfcfcf', 1, 10); px(0, 0, '#6a6a6a', 1, 10); }));
+      seg.wrapS = THREE.RepeatWrapping; this.fill.material.setMap(seg);
+      const WW = (this.bw + 2) * 2, tray = canvasTex(pixelCanvas(WW, 14, (g, px) => { px(0, 0, '#05060d', WW, 14); px(1, 0, '#000000', WW - 2, 2); px(0, 1, '#000000', 1, 12); px(1, 12, '#222a52', WW - 2, 1); px(1, 13, '#323d72', WW - 2, 1); px(WW - 1, 1, '#222a52', 1, 12); g.clearRect(0, 0, 1, 1); g.clearRect(WW - 1, 0, 1, 1); g.clearRect(0, 13, 1, 1); g.clearRect(WW - 1, 13, 1, 1); }));
+      this.well.material.setMap(tray); this.well.material.setColor(0xffffff);
+      for (const q of this.ticks) q.setSize(0.5, 5);
+    });
   }
   update(t) { return this.set(buildAt(t), t); }
   /** s: buildAt(t) result (or { pct (0..100), text, visible, dock, stuck, done, color }) */
@@ -91,6 +102,7 @@ export class BuildBar extends THREE.Group {
     const c = color || (done ? PAL.gold : glitch ? PAL.red : PAL.green);
     this.fill.visible = this.hi.visible = n > 0;
     if (n > 0) { this.fill.setSize(n, 5); this.fill.place(this.bx, this.y0 + 5); this.fill.material.setColor(c); this.hi.setSize(n, 1); this.hi.place(this.bx, this.y0 + 9); }
+    if (this.hiArt && n > 0) { this.fill.setRect(0, 0, n / 4, 1); this.hi.visible = false; }
     const text = glitch ? ['', '9?%', 'ERR', '99.9%', '9_%'][glitch] : (s.text ?? pct + '%');
     const long = text.length > 5;   // '100% · LOADING…' does not fit the % slot: it replaces the label
     this.wide.visible = long; this.title.visible = !long; this.pct.visible = !long;

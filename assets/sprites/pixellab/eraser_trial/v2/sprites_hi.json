@@ -1,0 +1,299 @@
+{
+ "eraser_chase_hi": {
+  "file": "eraser_chase_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 8,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 10,
+  "loop": true,
+  "colors": 23,
+  "bboxes": [
+   [
+    9,
+    37,
+    256,
+    248
+   ],
+   [
+    9,
+    36,
+    264,
+    248
+   ],
+   [
+    9,
+    40,
+    259,
+    248
+   ],
+   [
+    8,
+    32,
+    228,
+    248
+   ],
+   [
+    8,
+    24,
+    215,
+    248
+   ],
+   [
+    8,
+    28,
+    228,
+    248
+   ],
+   [
+    10,
+    37,
+    256,
+    248
+   ],
+   [
+    10,
+    36,
+    264,
+    248
+   ]
+  ]
+ },
+ "eraser_blink_hi": {
+  "file": "eraser_blink_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 2,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 4,
+  "loop": false,
+  "colors": 21,
+  "bboxes": [
+   [
+    9,
+    36,
+    233,
+    248
+   ],
+   [
+    9,
+    36,
+    233,
+    248
+   ]
+  ]
+ },
+ "eraser_skid_hi": {
+  "file": "eraser_skid_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 3,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 8,
+  "loop": false,
+  "colors": 25,
+  "bboxes": [
+   [
+    0,
+    7,
+    228,
+    248
+   ],
+   [
+    0,
+    10,
+    231,
+    248
+   ],
+   [
+    5,
+    23,
+    223,
+    248
+   ]
+  ]
+ },
+ "eraser_peer_hi": {
+  "file": "eraser_peer_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 2,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 3,
+  "loop": true,
+  "colors": 22,
+  "bboxes": [
+   [
+    10,
+    43,
+    254,
+    248
+   ],
+   [
+    11,
+    42,
+    254,
+    248
+   ]
+  ]
+ },
+ "eraser_leap_hi": {
+  "file": "eraser_leap_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 3,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 8,
+  "loop": false,
+  "colors": 22,
+  "bboxes": [
+   [
+    13,
+    30,
+    248,
+    248
+   ],
+   [
+    14,
+    30,
+    248,
+    248
+   ],
+   [
+    13,
+    30,
+    248,
+    248
+   ]
+  ]
+ },
+ "eraser_redeemed_hi": {
+  "file": "eraser_redeemed_hi.png",
+  "frame_w": 248,
+  "frame_h": 248,
+  "frames": 3,
+  "anchor": [
+   124,
+   247
+  ],
+  "fps": 6,
+  "loop": true,
+  "colors": 23,
+  "bboxes": [
+   [
+    3,
+    3,
+    246,
+    248
+   ],
+   [
+    4,
+    3,
+    244,
+    248
+   ],
+   [
+    1,
+    7,
+    247,
+    248
+   ]
+  ]
+ },
+ "eraser_loom_hi": {
+  "file": "eraser_loom_hi.png",
+  "frame_w": 248,
+  "frame_h": 352,
+  "frames": 1,
+  "anchor": [
+   124,
+   351
+  ],
+  "fps": 8,
+  "loop": false,
+  "colors": 19
+ },
+ "eraser_loom_pink_hi": {
+  "file": "eraser_loom_pink_hi.png",
+  "frame_w": 248,
+  "frame_h": 352,
+  "frames": 1,
+  "anchor": [
+   124,
+   351
+  ],
+  "fps": 8,
+  "loop": false,
+  "colors": 20
+ },
+ "eraser_smear_hi": {
+  "file": "eraser_smear_hi.png",
+  "frame_w": 264,
+  "frame_h": 248,
+  "frames": 4,
+  "anchor": [
+   132,
+   247
+  ],
+  "fps": 1,
+  "loop": false,
+  "colors": 7,
+  "skid_offset": [
+   [
+    12,
+    -16
+   ],
+   [
+    14,
+    -14
+   ],
+   [
+    0,
+    -8
+   ]
+  ],
+  "note": "native-res overlay, levels 0-3, registered to eraser_chase_hi/eraser_blink_hi. skid_offset = per skid frame [dx, dy] in HI-FRAME PIXELS, image axes (y down), same sign convention as the old strip (old values were in 132-frame px: halve these if the engine works in old world units)."
+ },
+ "eraser_crumbs_hi": {
+  "file": "eraser_crumbs_hi.png",
+  "frame_w": 28,
+  "frame_h": 28,
+  "frames": 4,
+  "anchor": [
+   14,
+   27
+  ],
+  "fps": 8,
+  "loop": false,
+  "colors": 17,
+  "note": "particle variants (big -> small), not an animation; same order as eraser_crumbs.png"
+ },
+ "eraser_sparkle_hi": {
+  "file": "eraser_sparkle_hi.png",
+  "frame_w": 28,
+  "frame_h": 32,
+  "frames": 2,
+  "anchor": [
+   14,
+   31
+  ],
+  "fps": 8,
+  "loop": true,
+  "colors": 4
+ }
+}

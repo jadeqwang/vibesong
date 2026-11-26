@@ -6,6 +6,11 @@
 // Model space: feet centre at the origin, y up, the hero faces +x, +z = the hero's right side.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { jadeR7 } from './jade_r7.js';
+import { castHead8 } from './cast8.js';
+import { maxR7 } from './max_r7.js';   // r8 cast: Max on an r7-style body + GM head (FIGDESIGN r7 + FACEDESIGN GM8 only)
+import { CASTGM8 } from './facegen.js';
+import { charlieR7, capItem8 } from './charlie_r7.js';   // r8 cast: Charlie on an r7-style body + GM head + modelled flat cap (FIGDESIGN r7 + FACEDESIGN GM8 only)
 import { ellipsoid, superEllipsoid, sphere, roundBox, cone, sprism, cylinder, ring, clip, disp, union, P, hash, textTest, FONT46, FONT36, voxelizeParts, meshItem, splitMesh, plugMesh, faceBlocks, voxelAt } from './sdf.js';
 
 export const PARTS = ['head', 'torso', 'uarmR', 'larmR', 'uarmL', 'larmL', 'thighR', 'shinR', 'thighL', 'shinL'];
@@ -17,6 +22,13 @@ export const BASE_RES = 1.25;
  */
 export const RES = (() => { let q = NaN; try { q = parseFloat(new URLSearchParams(globalThis.location?.search || '').get('figres')); } catch (e) { /* no location */ }
   if (!(q > 0)) q = +globalThis.FIGRES; return q >= 1 && q <= 4 ? q : BASE_RES; })();
+/**
+ * models_r7 DESIGN SWITCH (2026-11-23): 'r6' (default: the approved models, output unchanged) | 'r7' (redesigned heroes, authored
+ * for --figres 2.5; so far Jade: jade_r7.js). ?figdesign=r7 in the page URL (render.js / tools/models_shots.js --figdesign r7) or
+ * globalThis.FIGDESIGN = 'r7'. r7 needs the dense lattice (RES >= 2); below that the r6 models are used.
+ */
+export const FIGDESIGN = (() => { try { const q = new URLSearchParams(globalThis.location?.search || '').get('figdesign'); if (q === 'r6' || q === 'r7') return q; } catch (e) { /* no location */ }
+  return globalThis.FIGDESIGN === 'r7' ? 'r7' : 'r6'; })();
 /** true when RES differs from the approved lattice: features authored in BASE lattice units are re-mapped (else code paths are untouched) */
 const HI = RES !== BASE_RES;
 /** base-lattice index of a voxel-centre design coordinate (== the raw lattice index at BASE_RES) */
@@ -208,6 +220,21 @@ function headphones(M) {
   M.prims.push(P(clip(ring(0.4, 0, 75.9, 77.4, 4.8, 5.8), (x) => x < 1.4), 'torso', 'hpBand', { prio: 6 }));   // the band, behind the neck
 }
 
+/** Jade's approved face mask + profile eye (r4 / r5 data, unchanged; shared by the r6 and r7 heads) */
+function jadeFace(M) {
+  maskFace(M, {
+    111: '...........bb...',
+    110: '..bbbb....b..b..',
+    108: '.kkkk......kkkk.',
+    107: '..iiw......wii..',
+    106: '..iii......iii..',
+    105: '..iii......iii..',
+    104: '...i........i...',
+    101: '.......nn.......',
+    99: '......mdm.......',
+  }, { b: 'brow', k: 'lash', i: 'iris', w: 'white', n: 'skinShade', m: 'mouth', d: 'mouthD' });   // r5: eyes open one row; 3-voxel lips, darker centre
+  profileEye(M, 83.2, 87.2, 5.4, 6.9, 'lash');
+}
 function jade(down) {
   const S = skeleton({ shZ: 12.0, legZ: 6.6 });
   const M = { prims: [], cuts: [], decals: [], palette: JADE_PAL };
@@ -276,18 +303,7 @@ function jade(down) {
   // r4 face (k09): flat plane, almond eyes (lash line + outer flick, iris, one catchlight) set larger + lower for a taller forehead,
   // thin soft-black brows with space above the eyes (image-left straight, image-right a slight arch), a 2-voxel nose shade (no
   // block), small red lips. Lattice rows: iy -> y centre (iy + 0.5) * 0.8.
-  maskFace(M, {
-    111: '...........bb...',
-    110: '..bbbb....b..b..',
-    108: '.kkkk......kkkk.',
-    107: '..iiw......wii..',
-    106: '..iii......iii..',
-    105: '..iii......iii..',
-    104: '...i........i...',
-    101: '.......nn.......',
-    99: '......mdm.......',
-  }, { b: 'brow', k: 'lash', i: 'iris', w: 'white', n: 'skinShade', m: 'mouth', d: 'mouthD' });   // r5: eyes open one row; 3-voxel lips, darker centre
-  profileEye(M, 83.2, 87.2, 5.4, 6.9, 'lash');
+  jadeFace(M);
   const hairline = (z) => 93.8 - 0.2 * z * z;   // high, centre-parted
   const window = (x, y, z) => x > 0.8 && y < hairline(z);
   if (HI) M.decals.push({ kind: 'vol', parts: ['head'], mats: ['skin'], fn: (x, y, z) => !window(x, y, z) && y > (down ? 80 : 82.5) && x < 7.0 ? 'hair' : null });   // r6c: the scalp under the hair is hair-coloured, so a view down a strand groove (bent forward) shows no pale skin line
@@ -434,9 +450,29 @@ export function pencilGeo(cap, s = UNIT, len = 24, flip = false, R = 2.0, capLen
     return cap === 'blue' ? (y >= 0 ? (z >= 0 ? 'r' : 'y') : (z >= 0 ? 'g' : 'b')) : 'lead';
   }, [-L / 2, -R * 1.1, -R * 1.1, L / 2, R * 1.1, R * 1.1], PENCIL_PAL, s, RES, new Set(['cap_blue', 'cap_pink']));
 }
+/**
+ * models r8 (FIGDESIGN 'r7' + a grafted head, M.bunPencil.shape === 'r8'): the canon bun pencil modelled cleanly. Along x, origin
+ * at its middle, rounded eraser cap at -x, sharpened end at +x. HEXAGONAL yellow body (flats top / bottom), a silver ferrule
+ * band with two grooves, a ROUND domed eraser cap; cap 'blue' = rainbow core at the tip, 'pink' = graphite core.
+ */
+export function pencilGeo8(cap, s = UNIT, len = 20, R = 1.6, capLen = 3.6) {
+  const L = len, dome = R * 0.8, c0 = capLen, c1 = capLen + 1.6, c2 = L - 4.4, c3 = L - 1.2;
+  const hex = (a, b, r) => b <= r * 0.866 && b * 0.5 + a * 0.866 <= r * 0.866;   // called hex(|z|, |y|, r): flats at y = +-0.866 r, vertices on the z axis
+  return contItem((x, y, z) => {
+    const u = x + L / 2, a = Math.abs(y), b = Math.abs(z), rr = Math.hypot(y, z);
+    if (u < 0 || u > L) return null;
+    if (u < c0) { const t = u < dome ? Math.sqrt(Math.max(0, 1 - ((dome - u) / dome) ** 2)) : 1; return rr <= R * 0.97 * t + 0.05 ? 'cap_' + cap : null; }
+    if (u < c1) { const groove = Math.abs(u - c0 - 0.5) < 0.2 || Math.abs(u - c1 + 0.5) < 0.2; return rr <= R * (groove ? 0.96 : 1.06) ? 'ferrule' : null; }
+    if (u < c2) return hex(b, a, R * 1.04) ? 'body' : null;
+    const t = (u - c2) / (L - c2), r = R * (1 - t) + 0.25;
+    if (rr > r) return null;
+    if (u < c3) return 'wood';
+    return cap === 'blue' ? (y >= 0 ? (z >= 0 ? 'r' : 'y') : (z >= 0 ? 'g' : 'b')) : 'lead';
+  }, [-L / 2, -R * 1.2, -R * 1.2, L / 2, R * 1.2, R * 1.2], PENCIL_PAL, s, RES, new Set(['cap_blue', 'cap_pink']));
+}
 const STRAT_PAL = { body: '#d99a50', guard: '#f3f1ea', pickup: '#34343a', chrome: '#c7cbd2', fret: '#b9b2a6', maple: '#e3c28c', board: '#4b2e1f' };
 /** Strat: body in the x-y plane, face toward +z (w 0..4, face at w > 3), neck along +x; origin = body centre */
-export function stratGeo(s = UNIT) {
+export function stratGeo(s = UNIT, palX = null) {   // palX: r8e Max colour override (null = r6 colours)
   const inBody = (u, v) => (((u + 3) / 8) ** 2 + (v / 7.2) ** 2 <= 1 || ((u - 4) / 5.5) ** 2 + ((v - 0.6) / 6.2) ** 2 <= 1 || ((u - 8.5) / 4.2) ** 2 + ((v - 4.4) / 1.9) ** 2 <= 1 || ((u - 7) / 3.2) ** 2 + ((v + 4.3) / 1.7) ** 2 <= 1)
     && !(u > 6.2 && Math.abs(v) < 2.6 && !(u < 10.5 && Math.abs(v) < 1.6));
   return contItem((u, v, wz) => {
@@ -454,7 +490,7 @@ export function stratGeo(s = UNIT) {
     if (u >= 34 && u < 40 && v >= -1.5 && v <= 3 && w >= 2 && w < 4) return 'maple';
     if (u >= 34.5 && u < 40 && (u % 2) < 0.8 && v > 3 && v < 4.3 && w >= 3 && w < 4) return 'chrome';
     return null;
-  }, [-12, -8, -2, 40, 8, 2], STRAT_PAL, s);
+  }, [-12, -8, -2, 40, 8, 2], palX ? { ...STRAT_PAL, ...palX } : STRAT_PAL, s);
 }
 const ACOUSTIC_PAL = { top: '#cf8f4c', side: '#7c4a28', hole: '#24160e', neck: '#5a3a22', board: '#2e1e14', head: '#3e2616', chrome: '#c7cbd2' };
 /** acoustic: body figure-8 in the x-y plane, top face +z (w 0..5, top at w > 4), neck along +x; origin = waist centre, back at w = 0 */
@@ -469,6 +505,14 @@ export function acousticGeo(s = UNIT) {
   }, [-14, -9, 0, 37, 9, 5], ACOUSTIC_PAL, s);
 }
 /** flat cap for the hat-in-hand poses: centred, bottom at y = 0, brim toward +x (same shape as the cap on his head) */
+let CAP8G = null;
+/** r8e cast: the scene cap props (voxfig capGeo: trampoline / parachute / thrown cap) as Charlie's new modelled flat cap, sized to
+ *  his r7 head (voxfig s 0.52 = the r6 head's cap); null unless FIGDESIGN r7 + FACEDESIGN GM8 */
+export function capGeo8(sVox = 0.52) {
+  if (!(FIGDESIGN === 'r7' && RES >= 2 && CASTGM8)) return null;
+  const k = UNIT * 96.4 / 139.8 * (sVox / 0.52); if (CAP8G && CAP8G.k === k) return CAP8G.g;
+  CAP8G = { k, g: meshItem(capItem8(), k, RES, LOOK) }; return CAP8G.g;
+}
 export function capGeo(s = UNIT) {
   return meshItem({ prims: [P(clip(superEllipsoid([1.6, 2.8, 0], [11.0, 4.6, 10.2], 2.8), (x, y) => y > 0.8), 'item', 'cap', { prio: 2 }), P(roundBox([0, 0.8, 0], [9.6, 1.0, 9.4], 3.6), 'item', 'capBand'), P(roundBox([10.6, 0.8, 0], [2.8, 0.55, 6.6], 0.5), 'item', 'capBand')],
     palette: { cap: CHARLIE_PAL.cap, capBand: CHARLIE_PAL.capBand } }, s, RES, LOOK);
@@ -509,6 +553,7 @@ function handPose(pose, S, A) {
  * motion: { name, part (source mesh), parent (a spring name, or = part for the part's own joint), pivot (design), test(x, y, z, mat) }
  */
 function springSpecs(vname, M) {
+  if (M.springs) return M.springs(vname);   // r7: the design supplies its own spring pieces (same names)
   const out = [], hairish = (m) => m === 'hair' || m === 'hairHi';
   if (vname === 'jade_up' && M.bunPrim) { const b = M.bun; out.push({ name: 'bun', part: 'head', parent: 'head', pivot: [b[0] + 2.6, b[1] - 2.2, 0], test: (x, y, z, m) => hairish(m) && M.bunPrim.f(x, y, z) <= 0.4 && M.shellPrim.f(x, y, z) > 0 }); }
   if (vname === 'jade_up') for (const sg of [1, -1]) out.push({ name: sg > 0 ? 'wispR' : 'wispL', part: 'head', parent: 'head', pivot: [2.0, 86.2, sg * 7.5], test: (x, y, z, m) => hairish(m) && Math.abs(x - 2.0) < 1.0 && Math.abs(z - sg * 7.5) < 1.0 && y > 79 && y < 86.2 });
@@ -527,7 +572,7 @@ function springSpecs(vname, M) {
   return out;
 }
 function buildRig(hero, M, S, parts, vname) {
-  const R = RIG[hero], fm = new Set(R.footMats), sub = {}, plugs = {}, piv = { waist: [0, R.waist, 0] };
+  const R = M.rig || RIG[hero], fm = new Set(R.footMats), sub = {}, plugs = {}, piv = { waist: [0, R.waist, 0] };
   // spring parts: each source part partitioned into its rest + one class per spring piece
   const springs = []; let headCls = null;
   const specs = springSpecs(vname, M);
@@ -537,7 +582,7 @@ function buildRig(hero, M, S, parts, vname) {
     sub[part + '_rest'] = sp.index[0]; plugs[part + '_rest'] = plugMesh(m, sp.cls, 0); if (part === 'head') headCls = sp.index[0];
     L.forEach((s, i) => { sub['spring_' + s.name] = sp.index[i + 1]; plugs['spring_' + s.name] = plugMesh(m, sp.cls, i + 1); piv[s.name] = s.pivot; springs.push({ name: s.name, part, parent: s.parent }); });
   }
-  const t = parts.torso; const st = splitMesh(t, 2, (x, y) => y >= R.waist ? 1 : 0);
+  const t = parts.torso; const st = splitMesh(t, 2, R.chest ? (x, y, z, m) => R.chest(x, y, z, m) ? 1 : 0 : (x, y) => y >= R.waist ? 1 : 0);   // r7: R.chest classifies by material too (a jacket hem hanging below the waist cut stays on the chest)
   sub.pelvis = st.index[0]; sub.chest = st.index[1]; plugs.pelvis = plugMesh(t, st.cls, 0); plugs.chest = plugMesh(t, st.cls, 1);
   const hands = {};
   for (const A of [S.R, S.L]) {
@@ -550,12 +595,12 @@ function buildRig(hero, M, S, parts, vname) {
     const la = parts['larm' + sd]; const sl = splitMesh(la, 2, (x, y, zz, m) => m === 'skin' && y < S.wrY - 0.4 ? 1 : 0);
     sub['larm' + sd] = sl.index[0]; sub['hand' + sd] = sl.index[1]; plugs['larm' + sd] = plugMesh(la, sl.cls, 0); plugs['hand' + sd] = plugMesh(la, sl.cls, 1);
     hands[sd] = {};
-    for (const pose of ['grip', 'point', 'open']) {
-      const hv = voxelizeParts({ prims: handPose(pose, S, A), cuts: [], decals: [], palette: M.palette }, ['hv'], { hv: piv['wrist' + sd] }, UNIT_S, RES, LOOK);
+    for (const pose of (M.handPoses || ['grip', 'point', 'open'])) {
+      const hv = voxelizeParts({ prims: (M.handPose || handPose)(pose, S, A), cuts: [], decals: [], palette: M.palette, post: M.post }, ['hv'], { hv: piv['wrist' + sd] }, UNIT_S, RES, M.look || LOOK);
       hands[sd][pose] = hv.parts.hv.geo;
     }
   }
-  return { piv, sub, plugs, hands, waist: R.waist, springs, headCls };
+  return { piv, sub, plugs, hands, waist: R.waist, springs, headCls, footX: R.footX || null };
 }
 let UNIT_S = UNIT;   // world units per design unit of the model being built (nativeModel's s)
 
@@ -645,42 +690,50 @@ function faceRig(m, palette) {
  */
 const R6_BUN = { len: 14, a: 27 * Math.PI / 180, back: 0.25, tipIn: 2.6 };   // r6b: ~40% less showing (caps + a short yellow length), exits closer together
 /** bun-local placement { blue, pink: { tip (unit direction cap -> tip, pencil local +x), off (pencil centre, world units) } } */
-function bunPlace(s) {
+function bunPlace(s, B = R6_BUN) {
   const out = {};
   for (const [cap, sg] of [['pink', 1], ['blue', -1]]) {
-    const cd = new THREE.Vector3(-R6_BUN.back, Math.cos(R6_BUN.a), sg * Math.sin(R6_BUN.a)).normalize();   // cap direction (up, out to +z = her right for pink)
-    out[cap] = { tip: cd.clone().negate(), off: cd.clone().multiplyScalar((R6_BUN.len / 2 - R6_BUN.tipIn) * s) };
+    const cd = new THREE.Vector3(-B.back, Math.cos(B.a), sg * Math.sin(B.a)).normalize();   // cap direction (up, out to +z = her right for pink)
+    out[cap] = { tip: cd.clone().negate(), off: cd.clone().multiplyScalar((B.len / 2 - B.tipIn) * s) };
   }
   return out;
 }
 export function nativeModel(vname, s = UNIT) {
   const t0 = performance.now();
-  const { M, S } = vname === 'jade_up' ? jade(false) : vname === 'jade_down' ? jade(true) : vname === 'charlie' ? charlie(true) : vname === 'charlie_nohat' ? charlie(false) : max();
-  const { parts, voxels, top } = voxelizeParts(M, PARTS, S.pivots, s, RES, LOOK);
+  const R7 = FIGDESIGN === 'r7' && RES >= 2 && vname.startsWith('jade');   // models_r7: Jade only so far (Charlie / Max keep their r6 models)
+  const { M, S } = R7 ? jadeR7(vname === 'jade_down', { skeleton, faceShape, jadeFace, JADE_PAL, RES, bi, LOOK }) : vname === 'jade_up' ? jade(false) : vname === 'jade_down' ? jade(true) : vname.startsWith('charlie') && FIGDESIGN === 'r7' && RES >= 2 && CASTGM8 ? charlieR7(vname === 'charlie', { skeleton, LOOK, bi, RES }) : vname === 'charlie' ? charlie(true) : vname === 'charlie_nohat' ? charlie(false) : (FIGDESIGN === 'r7' && RES >= 2 && CASTGM8 ? maxR7({ skeleton, LOOK, bi, RES }) : max());
+  if (FIGDESIGN === 'r7' && RES >= 2 && !vname.startsWith('jade')) castHead8(M, vname);   // r8 cast heads (only with FACEDESIGN G8; else a no-op)
+  if (M.unitScale) s *= M.unitScale;   // r7: a taller design space at a smaller unit, same world height
+  const { parts, voxels, top } = voxelizeParts(M, PARTS, S.pivots, s, RES, M.look || LOOK);
   UNIT_S = s; const hero = vname.startsWith('jade') ? 'jade' : vname.startsWith('charlie') ? 'charlie' : 'max';
   const V3 = (a) => new THREE.Vector3(a[0] * s, a[1] * s, a[2] * s);
   const freeLattices = () => { for (const p of Object.values(parts)) { delete p.G; delete p.look; delete p.palette; } };   // only needed for the rig split
   // r6 split rig data (HI): built LAZILY on the first native.rig read (voxfig buildFigure with rig on), then the lattices are freed
   const makeRig = () => { UNIT_S = s; const t1 = performance.now(); const rig = buildRig(hero, M, S, parts, vname);
-    rig.face = faceRig(parts.head, M.palette); const hc = rig.headCls; rig.sub.head = rig.face.head;
+    rig.face = M.faceRig ? M.faceRig(parts.head, M.palette) : faceRig(parts.head, M.palette);   /* r7: face32.js faceRig32 */ const hc = rig.headCls; rig.sub.head = rig.face.head;
     if (hc) { const fp = rig.face.fp, o = []; for (let t = 0; t < hc.length; t += 3) if (fp[Math.floor(hc[t] / 8)] < 0) o.push(hc[t], hc[t + 1], hc[t + 2]); rig.sub.head = new Uint32Array(o); }   // the head's rest class (incl. the overlap band of the spring pieces) minus the faceplate
     delete rig.headCls; for (const [k, v] of Object.entries(rig.piv)) rig.piv[k] = V3(v); freeLattices(); rig.buildMs = performance.now() - t1; return rig; };
   if (!HI) freeLattices();
   const piv = {}; for (const [n, i] of Object.entries(NAME_IDX)) piv[i] = V3(S.pivots[n]);
-  const fist = V3([0.6, S.wrY - 3.3 - S.elY, 0]);                         // fist centre in elbow space (pencils / guitars attach here)
+  const fist = V3(M.handC || [0.6, S.wrY - 3.3 - S.elY, 0]);                         // fist centre in elbow space (pencils / guitars attach here)
   const native = { hand: { R: fist.clone(), L: fist.clone() }, voxels, res: RES, scale: SCALE };
   if (vname.startsWith('jade')) {
-    native.pencil = { blue: pencilGeo('blue', s, 24, true), pink: pencilGeo('pink', s, 24, true), len: 24 * s };   // in the hands: tip away from the cap end
+    const PH = M.pencil || { len: 24, R: 2.0, capLen: 4.8 };   // in-hand pencils (r7: slimmer for the smaller hands)
+    native.pencil = { blue: pencilGeo('blue', s, PH.len, true, PH.R, PH.capLen), pink: pencilGeo('pink', s, PH.len, true, PH.R, PH.capLen), len: PH.len * s };   // in the hands: tip away from the cap end
     if (M.bun && !HI) { native.bun = V3(M.bun); native.bunPencil = { blue: pencilGeo('blue', s, 20, false, 1.6, 3.5), pink: pencilGeo('pink', s, 20, false, 1.6, 3.5) }; /* bun: caps ~1.1x the original length, thinner (no antennae read) */ }
-    else if (M.bun) { native.bun = V3(M.bun); native.bunPencil = { blue: pencilGeo('blue', s, R6_BUN.len, false, 1.6, 3.5), pink: pencilGeo('pink', s, R6_BUN.len, false, 1.6, 3.5), place: bunPlace(s) }; }
+    else if (M.bun) { const B = M.bunPencil || R6_BUN; const pg = B.shape === 'r8' ? (c) => pencilGeo8(c, s, B.len, B.R || 1.6, B.capLen || 3.6) : (c) => pencilGeo(c, s, B.len, false, B.R || 1.6, B.capLen || 3.5);   /* r8: grafted heads get the modelled hex pencils */ native.bun = V3(M.bun); native.bunPencil = { blue: pg('blue'), pink: pg('pink'), place: bunPlace(s, B) }; }
   }
   if (vname === 'max') native.strat = { geo: stratGeo(s), base: V3([9.4, 7.5, 2.8]), fret: V3([24, 0, 1.5]), strum: V3([-1.5, 0, 2.5]) };
+  if (vname === 'max' && M.strat) { const g = M.strat.gscale; native.strat = { geo: stratGeo(s * g, M.strat.pal), gk: g, base: V3(M.strat.base), fret: V3([24 * g, 0, 1.5 * g]), strum: V3([-1.5 * g, 0, 2.5 * g]) }; }   // r8 cast Max (max_r7.js): the Strat at its r6 world size
   if (vname.startsWith('charlie')) {
     // the acoustic: slung on his back (neck up toward his left shoulder, top facing back) unless he plays it (chord / sustain)
     const X = new THREE.Vector3(0, Math.cos(0.45), -Math.sin(0.45)), Z = new THREE.Vector3(-1, 0, 0), Y = new THREE.Vector3().crossVectors(Z, X);
     native.acoustic = { geo: acousticGeo(s), slung: { pos: V3([-6.6, 13, 0.5]), quat: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)) },
       base: V3([7.0, 9.5, 3.0]), fret: V3([22, 0, 5.4]), strum: V3([1.5, 0, 5.6]) };
+    if (M.acoustic8) { const A8 = M.acoustic8, gs = s * A8.k;   // r8 cast (charlie_r7.js): the r6-size guitar on the r7 body; gk scales the guitar-local play offsets (voxfig GTR47)
+      native.acoustic = { ...native.acoustic, geo: acousticGeo(gs), gk: A8.k, slung: { pos: V3(A8.slung), quat: native.acoustic.slung.quat }, base: V3(A8.base), fret: V3(A8.fret).multiplyScalar(A8.k), strum: V3(A8.strum).multiplyScalar(A8.k) }; }
     native.cap = capGeo(s);
+    if (M.capItem8) { native.cap = meshItem(M.capItem8, s, RES, LOOK); native.capTop8 = M.capTop8 * s; }   // r8 cast (charlie_r7.js): the prop = the new modelled cap; crown top above the head pivot (model units)
   }
   if (HI) { let rig = null; Object.defineProperty(native, 'rig', { get: () => (rig ||= makeRig()), enumerable: false, configurable: true }); }
   return { source: 'native', native, parts, piv, u: s, height: top * s, handY: (S.wrY - 2.9) * s, hands: { R: V3(S.R.wr), L: V3(S.L.wr) },

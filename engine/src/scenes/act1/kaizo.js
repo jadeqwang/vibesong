@@ -55,6 +55,13 @@ import * as A from '../mocks/a_art.js';
 import { L, FLOOR, rubX, eraserAt, flowerTimes, BRIDGE_GLYPHS, bridgeDropX, FLOOR_LYRIC } from './level.js';
 import { buildPoses, PoseQuad, rotCache } from './kaizo_poses.js';
 import { mulberry32 } from '../../util.js';
+import { loadFloorHi, loadProps, colVariant, quietRandom, noteFallback, propTex, propRec } from '../../core/art2d.js';
+import { Atlas } from '../../core/fx.js';
+import { loadHi, makePaperHi, makeLayer, toCanvas, letterTileHi, blossomLetterHi, petalCanvasesHi, extrudedCharHi, cubeCanvasHi, lifeSignHi, axisGizmoHi, rainbowStream } from './art_hi.js';
+import { imageTex } from '../../core/gfx.js';
+import { bangCanvasHi } from '../../core/props.js';
+import * as M2 from '../../core/motion2d.js';
+import { upgradeVoid, voidUpdate } from '../act2/void_bg.js';   // half1_v3: the VOID past the edge of the page is Act II's editor canvas (same shader: no seam at 41.028)
 
 /** piecewise keys [[u, v, ease?], ...] -> fn(u) */
 // (v48_subtract, A7) ONE-LINE SWITCH: gag text kept (true) / cut (false). null = v4.7 (all on).
@@ -68,7 +75,10 @@ const pw = (ks) => (u) => {
   for (let i = 1; i < ks.length; i++) { const [u1, v1, e] = ks[i]; if (u <= u1) { const [u0, v0] = ks[i - 1]; const k = u1 > u0 ? (u - u0) / (u1 - u0) : 1; return v0 + (v1 - v0) * (e ? e(k) : k); } }
   return ks[ks.length - 1][1];
 };
-const arc = (a, b, k, h) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + h * 4 * k * (1 - k)];
+// half1_v3 motion: HANG > 2 floats the apex (rise and fall snap, the top hangs); 2 = the plain parabola (flag off, bit-identical)
+let HANG = 2;
+const hangK = (k) => 1 - Math.pow(Math.abs(2 * k - 1), HANG);
+const arc = (a, b, k, h) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + (HANG === 2 ? h * 4 * k * (1 - k) : h * hangK(k))];
 
 export async function setup(ctx) {
   const lib = ctx.lib, g = L(), X = g.X;
@@ -77,13 +87,31 @@ export async function setup(ctx) {
   const START = C('melisma')[1];
   const st = new Stage2D(ctx, { bg: PAL.paper });
   const paper = st.add(new PaperBG(), Z.BG);
-  const blue = st.add(new BlueprintBG(), Z.BG + 1);
+  const blue = st.add(new BlueprintBG(), Z.BG + 1); upgradeVoid(blue.material);   // (no-op without art2d 'pl')
+  // half1_v3 (art2d 'pl'): Act I art at 2x density (art_hi.js; assets/sprites/pixellab/act1_hi). hi = null without the flag.
+  const hi = st.dens > 1 ? await loadHi(['bg_far', 'bg_mid', 'bg_sky', 'flowers', 'crate', 'pillar', 'spring', 'thought', 'burst', 'wall0', 'wall1', 'wall2', 'wall3', 'caps', 'chk', 'link', 'linkv', 'sweat', 'torn', 'chain_v4', ...[120, 168, 180].flatMap((F) => [0, 1, 2].map((v) => `floor${F}_${v}`))]) : null;
+  const HQ = (fn) => (hi ? quietRandom(fn) : null);   // run flag-only THREE work under the private RNG
+  const MV = !!hi; HANG = MV ? 2.5 : 2;   // half1_v3 motion pass (core/motion2d.js): everything below marked MV is flag-only
+  const paperHi = hi ? st.add(makePaperHi(), Z.BG) : null; if (paperHi) { paper.visible = false; paperHi.u.uMissCell.value = 2; }
+  const pap = paperHi || paper;
   const P = buildPoses(lib); const rot = rotCache();
   const [BL, BR] = P.charlie_parachute_carry.bootOff;                 // Charlie's boots (offset from his anchor, y up)
-  const DROP = P.jade_dangle.h - 1 - P.jade_dangle.anchor[1];          // hand -> feet when dangling
+  const DROP = (P.jade_dangle.h - 1 - P.jade_dangle.anchor[1]) * (P.jade_dangle.k || 1);          // hand -> feet when dangling
 
   // ---------------------------------------------------------------- atlas
-  const atlas = act1Atlas(lib);
+  const atlas = act1Atlas(lib, hi);
+  if (hi) {   // half1_v3: 2x props under the old names (k = 0.5), from assets/sprites/pixellab/act1_hi (tools/sprites/act1_hi/build_props.py)
+    if (hi.flowers) for (let i = 0; i < 7; i++) atlas.add('bf' + i, toCanvas(hi.flowers, 160, i * 32, 32, 32), [16, 0], 0.5);
+    if (hi.caps) for (let i = 0; i < 12; i++) atlas.add('cap' + i, toCanvas(hi.caps, i * 32, 0, 32, 32), [0, 12], 0.5);   // the whole 16-unit cap block is coloured (anchor: its top stays at 60 when drawn at y 50)
+    if (hi.crate) atlas.add('crate', toCanvas(hi.crate), [0, 0], 0.5);
+    if (hi.pillar) atlas.add('pillar', toCanvas(hi.pillar), [0, 0], 0.5);
+    if (hi.chk) atlas.add('hchk', toCanvas(hi.chk), [0, 0], 0.5);
+    for (const [im, sfx] of [[hi.link, ''], [hi.linkv, 'v']]) if (im) { atlas.add('linkH' + sfx, toCanvas(im, 0, 2, 12, 8), [6, 4], 0.5); atlas.add('linkV' + sfx, toCanvas(im, 14, 0, 8, 12), [4, 6], 0.5); }
+    petalCanvasesHi().forEach((cv, i) => atlas.add('pt' + i, cv, [cv.width / 2, cv.height / 2], 0.5));
+    // half1_v4: PixelLab chain links (face-on + edge-on, blue / visited purple), pre-rotated in 15-degree buckets (tools/sprites/act1_hi/build_v4.py)
+    if (hi.chain_v4) ['Fb', 'Eb', 'Fv', 'Ev'].forEach((nm, r) => { for (let c = 0; c < 13; c++) atlas.add('ck' + nm + c, toCanvas(hi.chain_v4, c * 20, r * 20, 20, 20), [10, 10], 0.5); });
+    M2.addContactSprites(atlas);
+  }
   for (const F of [60, 84, 90]) for (let v = 0; v < 3; v++) atlas.add(`fl${F}_${v}`, floorColumn(F, v), [0, 0]);
   atlas.add('chk16', checkerCanvas(4), [0, 0]);
   atlas.add('linkH', ART.linkCanvas(PAL.hyperlink, '#8fb0ff', false), [3, 2]); atlas.add('linkV', ART.linkCanvas(PAL.hyperlink, '#8fb0ff', true), [2, 3]);
@@ -95,6 +123,18 @@ export async function setup(ctx) {
   atlas.add('pillar', ART.pillarCanvas(60), [0, 0]);
   petalCanvases().forEach((cv, i) => atlas.add('pt' + i, cv, [cv.width / 2, cv.height / 2]));   // (M3) the bridge's pixel petals
   const bgBatch = st.add(new Batch(atlas, 900), Z.PLATFORM);
+  // art2d 'pl' (engine/checkpoints/art2d_pl.md): the 32 px candM_mix floor columns in their own atlas (drawn at 0.5 units per texel),
+  // and sparse pencil-on-paper dressing behind the heroes; both rubbed out by the Eraser's clip like the procedural floor
+  const floorHi = await loadFloorHi([60, 84, 90]);
+  if (floorHi && hi) for (const F of [60, 84, 90]) floorHi[F] = floorHi[F].map((img, v) => hi[`floor${F * 2}_${v}`] || img);   // half1_v3: the same caps, shaded brick fill
+  const flHi = floorHi ? quietRandom(() => { const a2 = new Atlas(1024); for (const F of [60, 84, 90]) floorHi[F].forEach((img, v) => a2.add(`fl${F}_${v}`, img, [0, 0])); return st.add(new Batch(a2, 300), Z.PLATFORM); }) : null;
+  const DRESS = floorHi ? [   // [prop, x (centre), ground y]: one or two per screen; clear of the crate, the bridge, the chasm stop, the colour strip, the 一 platforms
+    ['signpost', 262, 60], ['fence', 392, 60], ['cypress', 566, 60],
+    ['column', 905, 84], ['bush', 1010, 84],
+    ['tree', 1785, 60], ['well', 1868, 60],
+  ] : [];
+  const dressTex = await loadProps('props_paper', [...new Set(DRESS.map((d) => d[0]))]);
+  const dress = quietRandom(() => DRESS.filter((d) => dressTex[d[0]]).map(([n, x, y]) => { const p = dressTex[n]; const q = st.add(new Quad(p.tex, p.w, p.h, { anchor: p.anchor }), Z.BACK); q.place(x, y); return { q, x }; }));
   const flBatch = st.add(new Batch(atlas, 400), Z.PROP + 2);       // COLOUR (flowers, colour caps): never clipped by the Eraser
   const fxBatch = st.add(new Batch(atlas, 2000), Z.FX);
   const linkBatch = st.add(new Batch(atlas, 400), Z.PROP + 9);
@@ -109,6 +149,8 @@ export async function setup(ctx) {
   const hillsTex = canvasTex(ART.hillsCanvas()), ruinsTex = canvasTex(ART.ruinsCanvas());
   const hills = [0, 1].map(() => st.add(new Quad(hillsTex, 512, 70), Z.PARALLAX));
   const ruins = [0, 1].map(() => st.add(new Quad(ruinsTex, 640, 96), Z.PARALLAX + 1));
+  // half1_v3: layered pencil backgrounds (sky / far hills / ruins), rubbed out by the Eraser with the paper's ragged edge
+  const bgL = hi && hi.bg_far && hi.bg_mid && hi.bg_sky ? { sky: st.add(makeLayer(hi.bg_sky, { k: 0.08, baseY: 118 }), Z.PARALLAX - 1), far: st.add(makeLayer(hi.bg_far, { k: 0.2, baseY: 70 }), Z.PARALLAX), mid: st.add(makeLayer(hi.bg_mid, { k: 0.5, baseY: 54, x0: 150 }), Z.PARALLAX + 1) } : null;
   const rubTex = canvasTex(A.rubStreaks(170, 110));
   const streaks = st.add(new Quad(rubTex, 170, 110), Z.BG2);
 
@@ -118,7 +160,7 @@ export async function setup(ctx) {
   const ybTop = yiBig.strokeTopAt(0, 128); yiBig.place(ybx, FLOOR - ybTop); st.add(yiBig.group, Z.PLATFORM + 1);
   const yiCore = yiBig.medianAt(0, 0.3);
   const LYRIC = 'Everything I love about life just blossoms', LX0 = 214;
-  const letters = Array.from(FLOOR_LYRIC).map((ch, i) => { const q = st.add(new Quad(canvasTex(ART.letterTile(ch, false)), 9, 10), Z.PLATFORM + 2); q.place(LX0 + i * 9, 50); return { ch, q, x: LX0 + i * 9 }; });
+  const letters = Array.from(FLOOR_LYRIC).map((ch, i) => { const q = st.add(new Quad(canvasTex(ART.letterTile(ch, false)), 9, 10), Z.PLATFORM + 2); q.place(LX0 + i * 9, 50); HQ(() => q.material.setMap(canvasTex(letterTileHi(ch)))); return { ch, q, x: LX0 + i * 9 }; });
   const FT = flowerTimes(); // song times of the flower blooms (even letters of the full line: they still bloom where "blossoms" was tiled)
   const flowers = []; { let k = 0; for (let i = 0; i < LYRIC.length; i += 2) { if (LYRIC[i] === ' ') continue; const x = LX0 + i * 9 + 4; if (k < FT.length) flowers.push({ x, t: FT[k], c: k % 7 }); k++; } }
   // "blossoms": the bridge (v4b color M3/M3b; was "because" in graphite block letters). Each letter is a graphite cherry branch
@@ -129,8 +171,9 @@ export async function setup(ctx) {
   const BX0 = BRG.x0, BX1 = BRG.x1, BYQ = FLOOR - 5 * BC - BM;      // quad y: the outline above the x-height row sits on FLOOR
   const tBloom = S(T.word(5, 6).start);                             // "blossoms" (18.10)
   const bLetters = BRG.letters.map((Lt, i) => {
-    const tex = [false, true].map((open) => canvasTex(blossomLetter(Lt.ch, i, open, BM)));
-    const q = st.add(new Quad(tex[0], Lt.w + 2 * BM, 7 * BC + 2 * BM), Z.PLATFORM + 1); q.userData.cs = BLOSSOM_KEEP;
+    const tex1 = [false, true].map((open) => canvasTex(blossomLetter(Lt.ch, i, open, BM)));
+    const tex = HQ(() => [false, true].map((open) => canvasTex(blossomLetterHi(Lt.ch, i, open, BM)))) || tex1;
+    const q = st.add(new Quad(tex1[0], Lt.w + 2 * BM, 7 * BC + 2 * BM), Z.PLATFORM + 1); q.userData.cs = BLOSSOM_KEEP;
     const gl = BRIDGE_GLYPHS[Lt.ch], tops = [...Array(Lt.wc)].map((_, cx) => { for (let y = 0; y < 7; y++) if (gl[y][cx] === '#') return y; return null; });
     return { ...Lt, i, q, tex, tops, tOpen: S(tBloom + i / T.fps()) };   // a one-frame ripple left to right
   });
@@ -143,17 +186,18 @@ export async function setup(ctx) {
   const tChew = [bLetters[0].tFall - 0.1, bLetters[bLetters.length - 1].tFall + 0.15];   // the rubbing edge is in the bridge: petals, not crumbs
   // the hat-trampoline prop + the solo crate
   const tramp = lib.get('charlie_prop_trampoline');
-  const trampQ = st.add(new Quad(tramp.tex, tramp.w, tramp.h, { anchor: [29, 0] }), Z.ACTOR + 3);
+  const trampQ = st.add(new Quad(propTex(lib, 'charlie_prop_trampoline', 'kaizo') || tramp.tex, tramp.w, tramp.h, { anchor: [29, 0] }), Z.ACTOR + 3);   // art2d 'pl': hi-res prop strips are exactly 2x, so only the texture changes
   trampQ.userData.cs = 1;   // (v43 hat) Charlie's hat as the trampoline keeps its canon tan under the colour script (was graded to graphite)
   // the chasm: near pillar (hyperlink anchor), far column + Jade's post, the life sign + the life platform
   const pillarTop = X.ledgeY + 60;
   const post = await Hanzi2D.create('丨', { size: 70, bold: 3 }); post.place(0, 0); { const pb = post.strokeBox(0); post.place(X.post - (pb.x0 + pb.x1) / 2, X.ledgeY - pb.y0); }
   st.add(post.group, Z.PROP + 8); post.plan(g.post[0], g.post[1]);
   const postTop = post.strokeBox(0).y1 - 3;
-  const signW = 226; const sign = st.add(new Quad(canvasTex(A.lifeSignBacklit(signW, 104)), signW, 60), Z.PROP + 7); sign.place(X.ch0 + 6, 66);
+  const signW = 226; const sign = st.add(new Quad(canvasTex(A.lifeSignBacklit(signW, 104)), signW, 60), Z.PROP + 7); sign.place(X.ch0 + 6, 66); HQ(() => sign.material.setMap(canvasTex(lifeSignHi(signW, 104))));
   const dim = st.add(rect(1, 1, '#14141a', 0.66), Z.PROP + 6);
   const lifeBt = blockText('life', { cell: 3, face: '#fff6d0', hi: '#ffffff', lo: '#d9b24a', edge: '#3a2f10' });
   const lifeQ = st.add(new Quad(canvasTex(lifeBt.canvas), lifeBt.w, lifeBt.h), Z.PLATFORM + 2); lifeQ.place(X.life0, X.lifeTop - lifeBt.h + 1);
+  HQ(() => { const b6 = blockText('life', { cell: 6, face: '#fff6d0', hi: '#ffffff', lo: '#d9b24a', edge: '#3a2f10' }); lifeQ.material.setMap(canvasTex(b6.canvas)); lifeQ.setSize(b6.w / 2, b6.h / 2); });
   const lifeTopAt = (x) => { const h = lifeBt.heightAt(x - X.life0); return h > 0 ? X.lifeTop - lifeBt.h + h : null; };
   const LIFE1 = X.life0 + lifeBt.w;
   const linkedLbl = st.add(new TextSprite({ text: 'linked', font: 'fp12', color: PAL.hyperlink, outline: PAL.paperHi }, { anchor: 'bc' }), Z.TEXT);
@@ -170,18 +214,20 @@ export async function setup(ctx) {
   st.add(dian.group, Z.PLATFORM + 4); dian.plan(g.springDraw[0], g.springDraw[1]);
   const dianTop = dian.strokeBox(0).y1;
   const springQ = st.add(new Quad(canvasTex(A.springCanvas(14)), 13, 14, { anchor: [6, 0] }), Z.PLATFORM + 3);
+  const springHi = hi && hi.spring ? HQ(() => { springQ.material.setMap(imageTex(hi.spring)); springQ.setSize(hi.spring.width / 4, hi.spring.height / 2); springQ.anchor = [hi.spring.width / 8, 0]; springQ.setRect(0, 0, 0.5, 1); return true; }) : false;
   const [WX, WW, WH] = X.wall;
   const wallTex = [0, 0.34, 0.67, 1].map((k) => canvasTex(A.wallCanvas(WW, WH, k > 0 ? [4, WH - Math.round(30 * k), 12, Math.round(30 * k)] : null)));
+  const wallTexU = (hi && hi.wall0 && hi.wall1 && hi.wall2 && hi.wall3 && HQ(() => [0, 1, 2, 3].map((k) => imageTex(hi['wall' + k])))) || wallTex;
   const wall = st.add(new Quad(wallTex[0], WW, WH), Z.PLATFORM + 4); wall.place(WX, X.ledge2[2]);
   const gPencil = st.add(new Pencil({ kind: 'graphite', len: 34 }), Z.FRONT);
   const gRig = new PencilRig(gPencil, [{ h: post, k: 0 }, ...plats.map((h) => ({ h, k: 0 })), { h: dian, k: 0 }], { lift: 12, angle: -35 });
-  const torn = st.add(new Quad(canvasTex(A.tornEdge(180)), 10, 180), Z.BG2); torn.place(X.edge, -60);
+  const torn = st.add(new Quad(canvasTex(A.tornEdge(180)), 10, 180), Z.BG2); torn.place(X.edge, -60); if (hi && hi.torn) HQ(() => { torn.material.setMap(imageTex(hi.torn)); torn.setSize(12, 180); });
 
   // ---------------------------------------------------------------- VOID: words -> platforms, then 未来
   const X_EDGE = X.edge;
   const R1Y = -66, R2Y = -78;
   const ROW1 = { x0: X_EDGE + 60, y0: R1Y, text: '说出来', slam: g.slams[0], born: 35.30 }, ROW2 = { x0: X_EDGE + 60 + 128, y0: R2Y, text: '它就存在', slam: g.slams[1], born: 36.18 };
-  const rows = [ROW1, ROW2].map((R) => ({ ...R, chars: Array.from(R.text).map((ch, i) => { const cv = ART.extrudedChar(ch); const q = st.add(new Quad(canvasTex(cv), cv.width, cv.height), Z.PLATFORM + 4); q.setScale(3); return { ch, q, x: R.x0 + i * 40, w: cv.width * 3, h: cv.height * 3 }; }) }));
+  const rows = [ROW1, ROW2].map((R) => ({ ...R, chars: Array.from(R.text).map((ch, i) => { const cv = ART.extrudedChar(ch); const q = st.add(new Quad(canvasTex(cv), cv.width, cv.height), Z.PLATFORM + 4); q.setScale(3); HQ(() => q.material.setMap(canvasTex(extrudedCharHi(ch)))); return { ch, q, x: R.x0 + i * 40, w: cv.width * 3, h: cv.height * 3 }; }) }));
   const rowTop = (R) => R.y0 + 36;
   const R1T = rowTop(ROW1), R2T = rowTop(ROW2), R2END = ROW2.x0 + 4 * 40 - 2;
   const wei = await Hanzi2D.create('未', { size: 96, style: 'rainbow', shadowColor: '#0a1030', bold: 2 }); wei.place(0, 0);
@@ -199,7 +245,7 @@ export async function setup(ctx) {
   const rPencil = st.add(new Pencil({ kind: 'rainbow', len: 60 }), Z.FRONT + 1);
   const rRig = new PencilRig(rPencil, [{ h: wei, k: 0 }, { h: lai, k: 0 }], { lift: 18, angle: -30, exit: [L3.x1 + 120, L0T + 140, 0.5] });
   const cubes = [[X_EDGE + 30, 150, 22], [X_EDGE + 140, 40, 16], [X_EDGE + 260, 160, 26], [X_EDGE + 380, -20, 18], [X_EDGE + 470, 200, 20], [X_EDGE + 200, -90, 20], [X_EDGE + 420, 90, 14], [X_EDGE + 60, -40, 16]].map(([x, y, s], i) => {
-    const cv = ART.cubeCanvas(s, PAL.gizmoBlue, i % 2 === 1); const q = st.add(new Quad(canvasTex(cv), cv.width, cv.height), Z.PARALLAX + 2); return { q, x, y };
+    const cv = ART.cubeCanvas(s, PAL.gizmoBlue, i % 2 === 1); const q = st.add(new Quad(canvasTex(cv), cv.width, cv.height), Z.PARALLAX + 2); HQ(() => q.material.setMap(canvasTex(cubeCanvasHi(s, PAL.gizmoBlue, i % 2 === 1)))); return { q, x, y };
   });
   const chkSq = [[X_EDGE + 70, 110, 12], [X_EDGE + 210, 190, 16], [X_EDGE + 330, 30, 10], [X_EDGE + 420, 130, 14], [X_EDGE + 300, -60, 12]].map(([x, y, s]) => { const q = st.add(new CheckerRect(3), Z.PARALLAX + 3); q.setRect(x, y, s, s); return q; });
   const lorem = st.add(new TextSprite({ text: 'lorem ipsum dolor sit amet\nTODO: level_1_2.json\nnull', font: 'fp8', color: '#2a4a8a' }, { anchor: 'bl' }), Z.PARALLAX + 2); lorem.place(X_EDGE + 90, 150);
@@ -228,8 +274,10 @@ export async function setup(ctx) {
   const courseAt = (x, apexK = 1) => {
     for (const j of jumps) if (x > j.x0 && x < j.x1) {
       const k = (x - j.x0) / (j.x1 - j.x0); const top = Math.max(j.y0, j.y1) + j.apex; const c = 4 * (top - (j.y0 + j.y1) / 2) * apexK;
+      if (MV) return { y: j.y0 + (j.y1 - j.y0) * k + c / 4 * hangK(k), air: true, rising: (j.y1 - j.y0) + c / 2 * HANG * Math.pow(Math.abs(2 * k - 1), HANG - 1) * (k < 0.5 ? 1 : -1) > 0, jump: j, k };
       return { y: j.y0 + (j.y1 - j.y0) * k + c * k * (1 - k), air: true, rising: (j.y1 - j.y0) + c * (1 - 2 * k) > 0, jump: j, k };
     }
+    if (MV) for (const j of jumps) { if (x > j.x0 - 8 && x <= j.x0) return { y: ground(x) - 1, air: false }; if (x >= j.x1 && x < j.x1 + 9) return { y: ground(x) - (x < j.x1 + 5 ? 1 : 0.5), air: false }; }   // a 2-frame crouch before take-off, a give on landing
     return { y: ground(x), air: false };
   };
   const io = T.ease.inOut, eo = T.ease.out;
@@ -258,6 +306,7 @@ export async function setup(ctx) {
   };
 
   // ---------------------------------------------------------------- set pieces (per-hero overrides, u-time)
+  const EIN = (k) => (MV ? Math.pow(Math.max(0, Math.min(1, k)), 1.5) : k);   // MV: catch-up runs accelerate out of the landing instead of starting at full speed
   const OV = { jade: [], charlie: [], max: [] };
   const ov = (h, u0, u1, fn) => OV[h].push({ u0, u1, fn });
   const dEnd = (i, u) => defaultState(u, i);
@@ -276,12 +325,15 @@ export async function setup(ctx) {
     const a = dEnd(2, u0), e = dEnd(2, uJoin);
     ov('max', u0, uJoin, (u) => {
       if (u < uOn) { const k = (u - u0) / (uOn - u0); const [x, y] = arc([a.x, FLOOR], [xCrate[0] + 4, top], k, 6); return { x, y, anim: 'jump', frame: k < 0.6 ? 0 : 1, air: true }; }
-      if (u < uWalk) return { x: xCrate[0] + 4 + 8 * (u - uOn) / (uWalk - uOn), y: top, anim: 'run', frame: Math.floor((u - uOn) * 16) };
+      if (u < uWalk) return { x: xCrate[0] + 4 + 8 * (u - uOn) / (uWalk - uOn), y: top - (MV && u < uOn + 0.07 ? 1 : 0), anim: 'run', frame: MV ? Math.floor((u - uOn) / (uWalk - uOn) * 2.99) : Math.floor((u - uOn) * 16) };
       if (u < uOff) { const k = (u - uWalk) / (uOff - uWalk); const [x, y] = arc([xCrate[0] + 12, top], [xCrate[1] + 14, FLOOR], k, 4); return { x, y, anim: 'jump', frame: 1, air: true }; }
-      const k = (u - uOff) / (uJoin - uOff); const x = xCrate[1] + 14 + (e.x - xCrate[1] - 14) * k; return { x, y: FLOOR, anim: 'run', frame: Math.floor(x / 7) };
+      const k = EIN((u - uOff) / (uJoin - uOff)); const x = xCrate[1] + 14 + (e.x - xCrate[1] - 14) * k; return { x, y: FLOOR, anim: 'run', frame: Math.floor(x / 7) };
     }); }
   // Jade's martial-arts flip over the crate (rotation drawn from pre-rotated frames)
-  const flipFrames = [...Array(12)].map((_, i) => { const cv = A.frameCanvas(lib, 'jade_jump', 0); const r = A.rotCanvas(cv, -i * 30, [18, 24]); return { tex: canvasTex(r.cv), w: r.cv.width, h: r.cv.height, n: 1, anchor: [r.px, r.py] }; });
+  const flipFramesOld = [...Array(12)].map((_, i) => { const cv = A.frameCanvas(lib, 'jade_jump', 0); const r = A.rotCanvas(cv, -i * 30, [18, 24]); return { tex: canvasTex(r.cv), w: r.cv.width, h: r.cv.height, n: 1, anchor: [r.px, r.py] }; });
+  // art2d 'pl': the same flip from the PixelLab jade_jump (rising frame), pivot 19 units above the feet as in the old strip ([18,24] vs anchor [18,43])
+  const jq = lib.pl && lib.pl.get('jade_jump'); if (lib.pl && !jq) noteFallback('jade_jump', 'flip');
+  const flipFrames = jq ? quietRandom(() => [...Array(12)].map((_, i) => { const cv = lib.pl.frameCanvas(jq, lib.pl.frame(jq, 0)); const r = A.rotCanvas(cv, -i * 30, [jq.east.ax, jq.east.ay - 19 / jq.k]); return { tex: canvasTex(r.cv), w: r.cv.width, h: r.cv.height, n: 1, anchor: [r.px, r.py], k: jq.k }; })) : flipFramesOld;
   // Re-hit: Jade's twin-pencil draw (pose) + stance; Max turns and fires the chord at the Eraser
   const uRH = U(F1b) + 1e-4, uChord = U(17.615);
   ov('jade', uRH, g.uRe, (u) => { const s = defaultState(u, 0); const tt = u - uRH; const n = P.jade_twin_draw.n;
@@ -298,7 +350,7 @@ export async function setup(ctx) {
       if (u < uEdrop) { const x = A0.x + (rEdge - A0.x) * (u - u0) / (uEdrop - u0); return { x, y: bridgeH(x) ?? FLOOR, anim: 'run', frame: Math.floor(x / 7) }; }
       if (u < uBoing) { const k = (u - uEdrop) / (uBoing - uEdrop); const [x, y] = arc([rEdge, FLOOR], [pitHat[0], pitHat[1] + 10], k, 8); return { x, y, anim: 'jump', frame: k < 0.3 ? 0 : 1, air: true }; }
       if (u < uRlede) { const k = (u - uBoing) / (uRlede - uBoing); const [x, y] = arc([pitHat[0], pitHat[1] + 10], [X.ledge0 + 12, X.ledgeY], k, 40); return { x, y, anim: 'jump', frame: k < 0.55 ? 0 : 1, air: true }; }
-      return { x: X.ledge0 + 12 + 30 * (u - uRlede), y: X.ledgeY, anim: 'run', frame: Math.floor(u * 20) };
+      return { x: X.ledge0 + 12 + 30 * (u - uRlede), y: X.ledgeY - (MV && u < uRlede + 0.07 ? 1 : 0), anim: 'run', frame: MV ? Math.floor((u - uRlede) * 30 / 7) : Math.floor(u * 20) };
     });
   }
   const rejoin = (h, i, u0, u1, from) => ov(h, u0, u1, (u) => { const e = dEnd(i, u1); const k = T.ease.inOut((u - u0) / (u1 - u0)); const x = from[0] + (e.x - from[0]) * k; const c = courseAt(x, HERO_JUMP[h].apex); return { x, y: c.air ? c.y : ground(x), anim: c.air ? 'jump' : 'run', frame: c.air ? 1 : Math.floor(x / 7), air: c.air }; });
@@ -363,7 +415,7 @@ export async function setup(ctx) {
   ov('max', uLetGo, uLand, (u) => { const [x, y] = pcAt(u); return { x: x + BR[0], y: y + BR[1], pose: P.max_dangle, pframe: 0, air: true, hang: true }; });
   // after the landing on "life": Charlie and Max fall back into formation behind Jade
   { const u0 = uLand, u1 = U(26.0);
-    for (const [h, i, x0] of [['charlie', 1, pcLand[0]], ['max', 2, pcLand[0] + BR[0]]]) ov(h, h === 'charlie' ? u0 + 0.12 : u0, u1, (u) => { const e = dEnd(i, u1); const k = (u - u0) / (u1 - u0); const x = x0 + (e.x - x0) * k; const c = courseAt(x, HERO_JUMP[h].apex); return { x, y: c.y, anim: c.air ? 'jump' : 'run', frame: c.air ? 1 : Math.floor(x / 7), air: c.air }; }); }
+    for (const [h, i, x0] of [['charlie', 1, pcLand[0]], ['max', 2, pcLand[0] + BR[0]]]) ov(h, h === 'charlie' ? u0 + 0.12 : u0, u1, (u) => { const e = dEnd(i, u1); const k = EIN((u - u0) / (u1 - u0)); const x = x0 + (e.x - x0) * k; const c = courseAt(x, HERO_JUMP[h].apex); return { x, y: c.y, anim: c.air ? 'jump' : 'run', frame: c.air ? 1 : Math.floor(x / 7), air: c.air }; }); }
   // the shield: Charlie's hat held up over the huddle
   ov('charlie', g.uShield, g.uShield1, (u) => ({ ...defaultState(u, 1), anim: 'shield', frame: Math.floor(u * 6) % 3 }));
   // colour: Charlie + Max run past Jade while she spins and paints; they wait and watch, then rejoin
@@ -374,7 +426,7 @@ export async function setup(ctx) {
         if (u < uW) { const k = (u - u0) / (uW - u0); const x = a().x + (wait[h] - a().x) * eo(k); return { x, y: FLOOR, anim: k < 0.95 ? 'run' : 'idle', frame: Math.floor(x / 7) }; }
         const go = g.uRun2 + (i === 1 ? 0.25 : 0.4);
         if (u < go) return { x: wait[h], y: FLOOR, anim: 'idle', facing: -1 };
-        const k = (u - go) / (u1 - go); const x = wait[h] + (e().x - wait[h]) * k; return { x, y: FLOOR, anim: 'run', frame: Math.floor(x / 7) };
+        const k = EIN((u - go) / (u1 - go)); const x = wait[h] + (e().x - wait[h]) * k; return { x, y: FLOOR, anim: 'run', frame: Math.floor(x / 7) };
       });
     }
     ov('jade', U(27.55), g.uSpin, (u) => ({ ...defaultState(u, 0), facing: u < U(27.70) ? -1 : 1 }));
@@ -475,29 +527,63 @@ export async function setup(ctx) {
   function pcRise(u) { const s = Math.max(0, u - uPara); return [L3x + 10 + 30 * s + 3 * Math.sin(s * 5), L3T + 6 + 100 * s + 40 * s * s]; }
   G1.tramp2 = trHat;
 
+  // MV: contact effects (core/motion2d.js emitFx): every landing, take-off, skid and impact. c = 1: scene clock u, 0: song clock t.
+  let FXE = null;
+  const buildFX = () => {
+    const out = [], F = (c, t0, x, y, kind, o = {}) => out.push({ c, t0, x, y, kind, o });
+    const ovOn = (h, u) => OV[h].some((o) => u >= o.u0 && u < o.u1);
+    const cross = (i, xT) => { let lo = U(13.9), hi2 = U(34.2); if (defaultState(hi2, i).x < xT) return null; for (let k = 0; k < 34; k++) { const m = (lo + hi2) / 2; if (defaultState(m, i).x >= xT) hi2 = m; else lo = m; } return hi2; };
+    HEROES.forEach((h, i) => jumps.forEach((j) => { const a = cross(i, j.x0), b = cross(i, j.x1);
+      if (a != null && !ovOn(h, a + 0.01)) F(1, a, j.x0, j.y0, 'dust', { dir: -1 });
+      if (b != null && !ovOn(h, b - 0.01)) F(1, b, j.x1, j.y1, i === 2 ? 'land' : 'dust', {}); }));
+    const ch = G1.charlieHat; F(1, ch.uOn, ch.hatX, FLOOR, 'ring'); F(1, ch.uLand, dEnd(1, ch.uLand).x, FLOOR, 'dust');
+    F(1, tau(S(15.498)), xCrate[0] + 8, FLOOR + 18, 'land'); F(1, UB(36), xCrate[1] + 14, FLOOR, 'dust');
+    F(0, F1a + 0.17, X.freezeJ - 96, FLOOR, 'skid', { dir: 1, s: 2 }); F(0, F1a + 0.17, X.freezeJ - 110, FLOOR, 'dust', { s: 2 }); F(0, F1a + 0.26, X.freezeJ - 84, FLOOR, 'skid', { dir: 1 });
+    F(1, uBoing, pitHat[0], pitHat[1] + 6, 'ring'); F(1, uRlede, X.ledge0 + 12, X.ledgeY, 'land');
+    F(1, g.uStop - 0.16, X.stopJ - 8, X.ledgeY, 'skid', { dir: 1 }); F(1, g.uStop - 0.05, X.stopJ - 2, X.ledgeY, 'skid', { dir: 1 });
+    F(0, S(25.62), X.ch1 + 6, X.ledgeY, 'land', { s: 2 }); F(0, S(25.62), X.post, postTop - 16, 'star', { s: 2 });
+    F(1, uLand, pcLand[0], X.lifeTop, 'land'); F(1, uLand, X.lifeLandJ, lifeTopAt(X.lifeLandJ) ?? X.lifeTop, 'dust'); F(1, uLand, pcLand[0] + BR[0], X.lifeTop, 'dust');
+    F(1, uSpr, X.spring[0], dianTop, 'ring'); F(1, uRk2, X.k[2][0] + 10, X.k[2][2], 'land');
+    F(0, g.eraserLeap[1], X.ledge2[0] + 30, X.ledge2[2], 'land', { s: 2 }); F(0, g.eraserLeap[1], X.ledge2[0] + 62, X.ledge2[2] + 10, 'star', { s: 2 });
+    for (let k = 0; k < 3; k++) F(0, g.eraserLeap[1] + 0.07 + k * 0.07, X.ledge2[0] + 44 + k * 14, X.ledge2[2], 'skid', { dir: 1, s: k ? 1 : 2 });
+    g.slams.forEach((sl, k) => { const Rw = k ? ROW2 : ROW1, n = k ? 4 : 3; F(0, sl, Rw.x0 + n * 20, Rw.y0 + 2, 'ring', { s: 2 }); F(0, sl, Rw.x0 + 6, Rw.y0 + 30, 'star'); F(0, sl, Rw.x0 + n * 40 - 8, Rw.y0 + 26, 'star'); });
+    F(1, U(35.80), pcTouch[0], R1T, 'land'); F(1, uT2, ROW2.x0 + 36, R2T, 'dust'); F(1, UB(86), ROW2.x0 + 30, R2T, 'dust'); F(1, uLand2, ROW2.x0 + 24, R2T, 'land');
+    F(1, uJ1, W0.x0 + 8, W0T, 'dust'); F(1, uL0, L0x - 6, L0T, 'dust'); F(1, uC2, L3x + 14, L3T, 'dust'); F(1, uTr, trHat[0], trHat[1] + 4, 'ring'); F(1, uLai, L3x - 6, L3T, 'land');
+    return out;
+  };
   const stateAt = (u, i) => { const h = HEROES[i]; for (const o of OV[h]) if (u >= o.u0 && u < o.u1) return { ...defaultState(u, i), frame: undefined, ...o.fn(u), hero: h }; return { ...defaultState(u, i), hero: h }; };
 
   // ---------------------------------------------------------------- actors
   const actors = { jade: st.add(new Actor(lib, 'jade', { name: 'jade' }), Z.ACTOR + 2), charlie: st.add(new Actor(lib, 'charlie'), Z.ACTOR + 1), max: st.add(new Actor(lib, 'max'), Z.ACTOR) };
   const poseQ = { jade: st.add(new PoseQuad(), Z.ACTOR + 2), charlie: st.add(new PoseQuad(), Z.ACTOR + 1), max: st.add(new PoseQuad(), Z.ACTOR) };
   for (const q of Object.values(poseQ)) q.userData.cs = 1;   // (v43 hat) posed heroes (hat-parachute carry, dangles, crate flip) are heroes: canon colours like the Actors
+  const rbStream = hi ? await rainbowStream(lib) : null;   // half1_v4: Jade's rainbow = the shaded 8-frame loop (art_hi.js rainbowStream), this scene only
   const bang = canvasTex(bangCanvas());
-  const bangs = HEROES.map(() => st.add(new Quad(bang, 9, 14, { anchor: [4, 0] }), Z.TEXT));
+  const bangU = HQ(() => canvasTex(bangCanvasHi())) || bang;
+  const bangs = HEROES.map(() => st.add(new Quad(bangU, 9, 14, { anchor: [4, 0] }), Z.TEXT));
   const hatSp = lib.get('charlie_hat_boomerang');
-  const hat = st.add(new Quad(hatSp.tex, 16, 16, { anchor: [8, 8] }), Z.ACTOR_FRONT);
+  const hat = st.add(new Quad(propTex(lib, 'charlie_hat_boomerang', 'kaizo') || hatSp.tex, 16, 16, { anchor: [8, 8] }), Z.ACTOR_FRONT);
+  const HATK = lib.pl && lib.pl.has('charlie_hat_boomerang') ? 0.75 : 1;   // art2d 'pl': the thrown cap was sized for the old chibi cast; 0.75 brings it toward the cap on PixelLab Charlie's head
   const strap = st.add(rect(1, 1, '#5a3a1a'), Z.ACTOR - 1);
   hat.userData.cs = strap.userData.cs = 1;   // (v43 hat) the bounce-pad / boomerang hat and Max's strap keep canon colour
   const eraserQ = st.add(new PoseQuad(), Z.PROP + 5); eraserQ.userData.cs = 1;   // H2: the rainbow smudge she rubs onto it (the Eraser is grey anyway)
   const smearQ = st.add(new PoseQuad(), Z.PROP + 5);
+  if (lib.pl) smearQ.userData.cs = 1;   // art2d 'pl': the smear overlay is the COLOUR she rubbed onto it; untagged it is graded grey and vanishes on the v2 Eraser (flag-off keeps the old behaviour)
   const shieldDome = (() => { const dome = A.cropX(A.frameCanvas(lib, 'charlie_prop_parachute', 0), 6, 6); const r = A.rotCanvas(dome, 12, [dome.width / 2, dome.height - 4]); return st.add(new Quad(canvasTex(r.cv), r.cv.width, r.cv.height, { anchor: [r.px, r.cv.height - 1 - r.py] }), Z.ACTOR + 4); })();
+  { const hq = propRec(lib, 'charlie_prop_parachute', 'kaizo dome'); if (hq) quietRandom(() => { const dome = A.cropX(lib.pl.frameCanvas(hq, 0), 12, 12); const r = A.rotCanvas(dome, 12, [dome.width / 2, dome.height - 8]);   // art2d 'pl': the same dome cut from the hi-res canopy
+    shieldDome.material.setMap(canvasTex(r.cv)); shieldDome.w = r.cv.width / 2; shieldDome.h = r.cv.height / 2; shieldDome.anchor = [r.px / 2, (r.cv.height - 1 - r.py) / 2]; }); }
   shieldDome.userData.cs = 1;   // (v43 hat) the hat-shield dome keeps the hat's canon colour
   const thought = st.add(new Quad(canvasTex(thoughtCanvas(false)), 30, 26, { anchor: [6, 0] }), Z.TEXT + 1);
   const thoughtTex = [canvasTex(thoughtCanvas(false)), canvasTex(thoughtCanvas(true))];
+  const thoughtHi = hi && hi.thought ? HQ(() => { thought.material.setMap(imageTex(hi.thought)); thought.setSize(hi.thought.width / 4, hi.thought.height / 2); thought.anchor = [2, 0]; thought.setRect(0, 0, 0.5, 1); return true; }) : false;
   const sqBurst = st.add(new Quad(canvasTex(A.burstCanvas(62, 26)), 62, 26, { anchor: [31, 13] }), Z.TEXT);
+  if (hi && hi.burst) HQ(() => sqBurst.material.setMap(imageTex(hi.burst)));
   const pop = (text, color, font = 'px', outline = PAL.ink) => st.add(new TextSprite({ text, font, color, outline, outline8: !!outline }, { anchor: 'c' }), Z.TEXT + 2);
   const pops = { shing: pop('SHING!', PAL.yellow, 'sk'), blink: pop('*blink*', PAL.g0, 'sk', PAL.white), boing: pop('BOING!', PAL.yellow), squeak: pop('SQUEAK!', PAL.red, 'px', null), q: pop('?', PAL.ink, 'px', PAL.white), boing2: pop('BOING!', PAL.rainbow[9]), boing3: pop('BOING!', PAL.yellow), dots: pop('...', PAL.g4, 'px', null) };
   pops.q.setScale(2);
   const sweatQ = [0, 1, 2].map(() => st.add(new Quad(canvasTex(A.sweatDrop()), 5, 7, { anchor: [2, 0] }), Z.TEXT));
+  if (hi && hi.sweat) HQ(() => { const tx = imageTex(hi.sweat); sweatQ.forEach((q) => q.material.setMap(tx)); });
+  if (hi) [bgBatch, flBatch, fxBatch, linkBatch, hiFx, cxFx, cxHi, ptBatch].forEach((b) => (b.dens = 2));   // batches place on the 640x360 grid
 
   // ---------------------------------------------------------------- UI
   // (v4) no HUD (LINES OF CODE / portraits retired); ONE subtitle slot, bottom centre (core/ui.js SUB_*)
@@ -506,7 +592,7 @@ export async function setup(ctx) {
   const lnf = st.addUI(new Banner({ text: '! LEVEL NOT FOUND !', font: 'px', color: PAL.red }, { style: 'dialog' }), ZUI.BANNER);
   const nve = (() => { const grp = st.addUI(panel(176, 20, 'dialog'), ZUI.BANNER); grp.place(4, 6); const tx = st.addUI(new TextSprite({ text: 'NOT VERY EFFECTIVE...', font: 'px', color: PAL.white }, { anchor: 'bl' }), ZUI.BANNER + 1); tx.place(11, 12); return { bg: grp, tx }; })();   // (M3) y 42 -> 6: below the bridge, so the whole word "blossoms" reads (it hid the b l)
   const tip = st.addUI(new Banner({ text: 'TIP: COLOR IS HARD TO ERASE', font: 'skb', color: PAL.yellow }, { style: 'dialog', padX: 6, padY: 4 }), ZUI.BANNER);
-  const axis = st.addUI(new Quad(canvasTex(ART.axisGizmoCanvas()), 28, 28), ZUI.BANNER); axis.place(288, 148);
+  const axis = st.addUI(new Quad(canvasTex(ART.axisGizmoCanvas()), 28, 28), ZUI.BANNER); axis.place(288, 148); HQ(() => axis.material.setMap(canvasTex(axisGizmoHi())));
   const bubble = st.add(new Bubble(), Z.TEXT + 2);
   const chops = C('pre_chop_gaps'); const BUB = {};
   const words = [5, 6, 7, 8, 9, 10, 11].flatMap((id) => T.words(id));
@@ -521,8 +607,11 @@ export async function setup(ctx) {
   const slotFlashT = [S(15.0), S(17.44), S(17.615), S(19.30), S(21.633), S(22.903), S(23.326), S(24.42), S(26.29), S(27.80), S(31.28), S(32.80), S(33.10), S(34.72), ...g.slams, S(38.25), S(40.20), S(40.536)];
 
   // ---------------------------------------------------------------- camera
+  // MV: a critically damped follow of Jade in SCENE time (it freezes and stutters with the party), look-ahead = 2 / omega so a steady run keeps the old framing
+  const camF = MV ? M2.makeFollow((uu) => stateAt(uu, 0).x - 36, { t0: U(13.6), omega: 7, lookAhead: 2 / 7, maxLead: 44 }) : null;
+  const SHK = [{ t: F1a + 0.17, a: 1 }, { t: F1a + 0.4, a: 0.4 }, { t: F2b, a: 0.55 }, { t: S(25.62), a: 1 }, ...HITS.map((h) => ({ t: h, a: 0.5 })), ...g.slams.map((h) => ({ t: h, a: 0.85 })), { t: T0, a: 0.6 }, { t: g.eraserLeap[1], a: 1 }, { t: S(28.32), a: 0.75 }];
   const camX = (t, u, S0) => {
-    let cx = S0.x - 36 - 54 * T.span(t, 16.45, 16.73, io) * (1 - T.span(t, 17.83, 18.4, io));
+    let cx = (camF ? camF(u) : S0.x - 36) - 54 * T.span(t, 16.45, 16.73, io) * (1 - T.span(t, 17.83, 18.4, io));
     if (t < T0) { /* dive: handled below */ }
     const lk = T.span(t, 21.2, 21.6, io) * (1 - T.span(t, 24.4, 25.2, io));               // frame the chasm
     cx = cx + (X.ch0 + 64 - cx) * lk;
@@ -552,19 +641,24 @@ export async function setup(ctx) {
       if (t < T0) { const k = T.span(t, START, T0, T.ease.inQuad); zoom = Math.exp(Math.log(26) * (1 - k)); cx = yiCore[0] + (cx - yiCore[0]) * k; cy = yiCore[1] + (90 - yiCore[1]) * k; }
       if (t >= F2a - 0.6 && t < 24.6) cy += 18 * T.span(t, F2a - 0.6, F2a) * (1 - T.span(t, 24.22, 24.6));
       if (t >= 24.3 && t < 26.0) cy -= 12 * T.span(t, 24.3, 24.9, io) * (1 - T.span(t, 25.5, 26.0, io));
-      const sh = shake(t, [F1a + 0.4, F2b, S(25.62), ...HITS, ...g.slams, T0, g.eraserLeap[1], S(28.32)], { amp: 1, dur: 0.12 });
+      const sh = MV ? M2.traumaShake(t, SHK, { amp: 3.5, decay: 3.6, freq: 30 }) : shake(t, [F1a + 0.4, F2b, S(25.62), ...HITS, ...g.slams, T0, g.eraserLeap[1], S(28.32)], { amp: 1, dur: 0.12 });
       st.cam.set({ x: cx, y: cy, zoom, shake: sh });
       const Lc = st.cam.left, R = Lc + st.cam.vw, Bc = st.cam.bottom;
       // ---------------------------------------------------------------- the Eraser
       const rx = rubX(t); const eraseX = rx > -1e8 ? rx : -1e9;
-      const E = eraserAt(t);
+      const E = eraserAt(MV ? M2.hitStop(t, [g.eraserLeap[1]], { dur: 0.066, catchup: 0.1 }) : t);   // MV: two held frames when it lands the leap
       const eOff = 52;   // body front = the rubbing edge (it never rubs ahead of itself)
       eraserQ.visible = smearQ.visible = false;
       if (E.mode !== 'off') {
         let ex = E.x, ey = E.y;
         if (t < S(31.0) && E.mode !== 'leap') { ex = rx - eOff; if (t > S(25.20) && t < S(25.62)) { const k = T.span(t, S(25.20), S(25.62)); ex = 1064 + (X.ch1 + 6 - 1064) * io(k); ey = X.ledgeY + 40 * Math.sin(Math.PI * k); } else if (ex >= X.ledge0 - 30 && ex < X.ch0 + 30) ey = X.ledgeY; else if (ex >= X.ch1 - 10 && ex < X.life0 - 10) ey = X.ledgeY; else if (ex >= X.life0 - 10 && ex < X.floor3 - 10) ey = X.lifeTop; else ey = FLOOR; }
+        if (MV && t >= F1a + 0.17 && t < F1a + 0.6) ex -= M2.snap(5 * M2.bounce(t - F1a - 0.17, 1, 0.4, 5));   // it brakes: rocks back and settles
+        if (MV && t >= g.eraserLeap[1] && t < g.eraserLeap[1] + 0.12) ey -= M2.snap(2.5 * (1 - (t - g.eraserLeap[1]) / 0.12));                 // sinks into the landing
+        if (MV && t >= S(25.62) && t < S(25.62) + 0.166) {   // half1_v4: the lunge lands on the post with a 2-frame hit-stop + sink, then settles back onto the rub line (was a 34-unit snap)
+          const s = t - S(25.62), land = X.ch1 + 6;
+          if (s < 0.066) { ex = land; ey = X.ledgeY - M2.snap(2.5); } else { const k = M2.easeOutCubic((s - 0.066) / 0.1); ex = land + (ex - land) * k; ey = X.ledgeY - M2.snap(2.5 * (1 - k)); } }
         if (t >= F1a && t < F1b) ex += Math.round(2 * Math.sin(t * 40)) * (t > F1a + 0.45 ? 1 : 0);
-        else if (E.mode === 'chase') ex += Math.round(8 * T.beatPulse(t, 1, 0.12)) - 4;
+        else if (E.mode === 'chase') ex += Math.round(8 * T.beatPulse(t, 1, 0.12)) - 4 - (P.eraser_chase.pl ? 8 : 0);   // art2d 'pl' (Eraser v2): its punching fist reaches 13 units past the body front; sit 8 back so it rubs the edge instead of hitting the trailing hero
         if (E.mode === 'skid') ex += Math.round(2 * Math.sin(t * 50));
         if (E.mode === 'peer' && !P.eraser_peer.art) ex += 44;
         const base = E.mode === 'blink' ? P.eraser_blink : E.mode === 'skid' ? P.eraser_skid : E.mode === 'peer' ? P.eraser_peer : E.mode === 'leap' ? P.eraser_leap : P.eraser_chase;
@@ -572,6 +666,7 @@ export async function setup(ctx) {
         const lv = E.smear || 0;
         const pose = !P.smearArt && lv > 0 && key ? P[key + '_smear'][lv - 1] : base;
         const fr = E.mode === 'blink' ? (t < S(18.0) ? 0 : 1) : Math.floor(t * (pose.fps || 6));
+        // art2d 'pl' (Eraser v2): the frame is registered with its body front (x = 236) on the rubbing edge; only the punching fist reaches past it
         eraserQ.show(pose, fr, ex, ey, { sil: t >= F2a && t < F2b ? [0, 0, 0, 1] : null });
         if (P.smearArt && lv > 0) { let ox = 0, oy = 0; const so = P.smearArt.skidOffset; if (E.mode === 'skid' && so && base === P.eraser_skid) { const o = so[((fr % so.length) + so.length) % so.length]; ox = o[0]; oy = -o[1]; }
           if (E.mode !== 'peer' || !P.eraser_peer.art) smearQ.show(P.smearArt, Math.min(3, lv - 1), ex + ox, ey + oy); }
@@ -579,20 +674,23 @@ export async function setup(ctx) {
       }
       // ---------------------------------------------------------------- backgrounds
       const inVoid = R > X_EDGE;
-      paper.position.set(Lc - 16, Bc - 16, 0); paper.scale.set(Math.max(0.001, Math.min(R + 16, X_EDGE) - Lc + 16), st.cam.vh + 32, 1);
+      pap.position.set(Lc - 16, Bc - 16, 0); pap.scale.set(Math.max(0.001, Math.min(R + 16, X_EDGE) - Lc + 16), st.cam.vh + 32, 1);
       blue.visible = inVoid; blue.position.set(Math.max(X_EDGE, Lc - 16), Bc - 16, 0); blue.scale.set(Math.max(0.001, R + 16 - Math.max(X_EDGE, Lc - 16)), st.cam.vh + 32, 1);
-      paper.u.uBlankX.value = eraseX; paper.u.uMissing.value = 0.4 * T.span(t, 31.28, 34.3);
-      blue.u.uTime.value = t; blue.u.uGlitch.value = chops.some(([a, b]) => t >= a && t < b) ? 0.12 : 0;
-      streaks.visible = eraseX > -1e8 && t < 31; streaks.place(eraseX - 168, 40);
+      pap.u.uBlankX.value = eraseX; pap.u.uMissing.value = 0.4 * T.span(t, 31.28, 34.3);
+      voidUpdate(blue.material, st.cam, st.dens); blue.u.uTime.value = t; blue.u.uGlitch.value = chops.some(([a, b]) => t >= a && t < b) ? 0.12 : 0;
+      streaks.visible = eraseX > -1e8 && t < 31 && !paperHi; streaks.place(eraseX - 168, 40);
       const par = (q, k, w, y) => { const base = Lc * k; const off = ((Lc - base) % w + w) % w; q[0].place(Lc - off, y); q[1].place(Lc - off + w, y); q.forEach((qq) => { qq.material.uniforms.clipX.value = eraseX; qq.material.uniforms.clipR.value = X_EDGE - 4; qq.visible = Lc < X_EDGE; }); };
       par(hills, 0.25, 512, FLOOR + 10); par(ruins, 0.55, 640, FLOOR - 2);
+      if (bgL) { hills.concat(ruins).forEach((q) => (q.visible = false)); bgL.sky.update(st.cam, eraseX, X_EDGE - 4, -1.4 * (t - 14)); bgL.far.update(st.cam, eraseX, X_EDGE - 4); bgL.mid.update(st.cam, eraseX, X_EDGE - 4); }
       torn.visible = Lc < X_EDGE + 12 && R > X_EDGE - 12;
       // ---------------------------------------------------------------- floors, tiles, flowers, colour
       bgBatch.begin(); bgBatch.material.uniforms.clipX.value = eraseX;
+      if (flHi) { flHi.begin(); flHi.material.uniforms.clipX.value = eraseX; }
+      for (const d of dress) { d.q.material.uniforms.clipX.value = eraseX; d.q.visible = d.x > Lc - 40 && d.x < R + 40; }
       flBatch.begin(); fxBatch.begin(); fxBatch.material.uniforms.clipX.value = -1e9; hiFx.begin(); cxFx.begin(); cxHi.begin(); ptBatch.begin(); ptBatch.material.uniforms.clipX.value = -1e9; linkBatch.begin(); linkBatch.material.uniforms.clipX.value = -1e9;
       const creep = T.span(t, 31.28, 34.3);
       const cols = (a, b, F) => { for (let x = Math.floor(a / 16) * 16; x < b; x += 16) { if (x + 16 < Lc - 16 || x > R + 16) continue; const hsh = ((x * 2654435761) >>> 0) / 4294967296;
-        if (x > X.colorR + 80 && x < X.XF && hsh < creep * 0.55) bgBatch.draw('chk16', x, 0, { sx: 2, sy: F / 8 }); else bgBatch.draw(`fl${F}_${((x / 16) % 3 + 3) % 3}`, x, 0); } };
+        if (x > X.colorR + 80 && x < X.XF && hsh < creep * 0.55) { if (hi && hi.chk) for (let y = F - 16; y > -16; y -= 16) bgBatch.draw('hchk', x, y); else bgBatch.draw('chk16', x, 0, { sx: 2, sy: F / 8 }); } else if (flHi) flHi.draw(`fl${F}_${colVariant(x / 16)}`, x, 0, { sx: 0.5, sy: 0.5 }); else bgBatch.draw(`fl${F}_${((x / 16) % 3 + 3) % 3}`, x, 0); } };
       cols(176, X.pit0, 60); cols(X.ledge0, X.ch0, 84); cols(X.ch1, X.ch1 + X.colW, 84); cols(X.floor3, X.XF, 60); cols(X.ledge2[0], X.ledge2[1], 90);
       if (xCrate[0] > Lc - 20 && xCrate[0] < R) bgBatch.draw('crate', xCrate[0], FLOOR);
       if (X.ch0 - 10 > Lc - 20 && X.ch0 - 10 < R) bgBatch.draw('pillar', X.ch0 - 10, X.ledgeY);
@@ -600,7 +698,7 @@ export async function setup(ctx) {
       const paintT = (x) => { const d = X.spinJ - x; if (d >= -8 && d < 16 * 2) return S(27.80) + d * 0.004; if (d >= 16 * 2 && d <= X.spinJ - X.colorL + 2) return S(28.10) + (d - 32) * 0.003; return null; };
       for (let x = Math.floor(X.colorL / 16) * 16; x < X.colorR + 8; x += 16) { const pt = paintT(x + 8); if (pt !== null && t >= pt && x + 16 > Lc && x < R) flBatch.draw('cap' + ((Math.floor(x / 16) % 12) + 12) % 12, x, 50); }
       for (const st8 of [S(28.755), S(30.038), S(30.289)]) { const ux = SJ.x; const x = Math.floor((leadX(tau(st8)) + 4) / 16) * 16; if (t >= st8 && x + 16 > Lc && x < R && x < X.XF) flBatch.draw('cap' + (((x / 16) % 12) + 12) % 12, x, 50); void ux; }
-      bgBatch.end();
+      bgBatch.end(); if (flHi) flHi.end();
       // lyric tiles + flowers (the flowers are COLOUR: never rubbed out)
       letters.forEach((l) => { l.q.material.uniforms.clipX.value = eraseX; l.q.visible = l.x > Lc - 12 && l.x < R; });
       flowers.forEach((f, i) => { if (t < f.t || f.x < Lc - 10 || f.x > R + 10) return; const age = u - tau(f.t); if (age < 0.12) flBatch.draw(`flower${f.c % 6}_${Math.min(4, Math.floor(age * 30))}`, f.x, FLOOR); else flBatch.draw('bf' + f.c, f.x, FLOOR);
@@ -622,12 +720,12 @@ export async function setup(ctx) {
       post.apply(t); post.eraseLeftOf(eraseX > -1e8 ? eraseX : null);
       plats.forEach((h) => h.apply(u)); dian.apply(u);
       const dianOn = u >= g.springColor; dian.style = dianOn ? 'rainbow' : 'graphite';
-      const sb = u >= uSpr && u < uSpr + 0.12 ? -4 : 0; springQ.visible = dianOn; springQ.place(X.spring[0], X.spring[1]); springQ.setSize(13, 14 + sb);
+      const sb = u >= uSpr && u < uSpr + 0.12 ? -4 : 0; springQ.visible = dianOn; springQ.place(X.spring[0], X.spring[1]); if (springHi) springQ.setRect(sb ? 0.5 : 0, 0, 0.5, 1); else springQ.setSize(13, 14 + sb);
       const gp = u > U(21.60) && u < U(22.40) ? 'post' : u > g.platDraw[0][0] - 0.3 && u < g.springDraw[1] + 0.05 ? 'plat' : null;
       gPencil.visible = !!gp; if (gp === 'post') { const p = post.tipAt(t); if (p.active) gPencil.set({ x: p.x, y: p.y, angle: -35 + Math.sin(t * 40) * 3 }); else gPencil.set({ x: X.post + (t < g.post[0] ? -30 : 0), y: postTop + 14, angle: -35 }); }
       else if (gp === 'plat') gRig.apply(u);
       // the wall + door (Jade's pink cap)
-      const dk = T.span(u, U(33.12), U(33.28)); wall.material.setMap(wallTex[Math.min(3, Math.ceil(dk * 3))]);
+      const dk = T.span(u, U(33.12), U(33.28)); wall.material.setMap(wallTexU[Math.min(3, Math.ceil(dk * 3))]);
       if (u >= U(33.10) && u < U(33.30)) debris(fxBatch, u, U(33.10) + Math.floor((u - U(33.10)) * 10) / 10, WX + 4, X.ledge2[2] + 14, { n: 4, seed: Math.floor(u * 10), names: ['px1', 'px2'], color: PAL.capPink, vx: [-40, -10], vy: [10, 50], dur: 0.3 });
       // ---------------------------------------------------------------- the hyperlink chain (limp -> clicked -> latched -> falls)
       const tClick = S(22.98), tLatch = S(T.word(7, 3).start), visited = t >= tLatch, tChainFall = S(25.62);
@@ -635,13 +733,22 @@ export async function setup(ctx) {
       if (t >= 20.0 && Lc < X.ch1 + 60 && R > X.ch0 - 20) {
         const nL = t < tClick ? 10 : 40; const end = t < tClick ? [X.ch0 + 10, pillarTop - 48] : t < tLatch ? (() => { const k = T.span(t, tClick, tLatch, eo); return [X.ch0 + 10 + (chainB[0] - X.ch0 - 10) * k, pillarTop - 48 + (chainB[1] - pillarTop + 48) * k]; })() : chainB;
         const fall = t >= tChainFall ? T.since(t, tChainFall) : 0;
+        const CK = hi && hi.chain_v4 ? [] : null;
         for (let i = 0; i <= nL; i++) {
           const k = i / nL; let x, y;
           if (t < tLatch) { x = chainA[0] + (end[0] - chainA[0]) * k; y = chainA[1] + (end[1] - chainA[1]) * k - (t < tClick ? 0 : 10 * Math.sin(Math.PI * k)) + (t < tClick ? -6 * Math.sin(Math.PI * k) * 0 : 0); if (t < tClick) { x = chainA[0] + 10 * Math.sin(k * 1.5) + 2 * Math.sin(t * 3 + k * 4); y = chainA[1] - 48 * k; } }
           else { x = chainA[0] + (chainB[0] - chainA[0]) * k; y = chainY(x); }
           if (fall > 0) { y -= 260 * fall * fall * (0.6 + 0.4 * k); x += 20 * fall * (k - 0.5); }
           if (y < Bc - 40) continue;
+          if (CK) { CK.push([x, y, i]); continue; }   // half1_v4: drawn below as rotated PixelLab links
           linkBatch.draw((i % 2 ? 'linkV' : 'linkH') + (visited ? 'v' : ''), x, y);
+        }
+        if (CK) {   // edge-on links first, face-on rings over them (the edge link shows through each ring's hole); each turned to the chain's tangent
+          const tv = visited ? 'v' : 'b';
+          for (const pass of [1, 0]) for (let j = 0; j < CK.length; j++) { const [x, y, i] = CK[j]; if (i % 2 !== pass) continue;
+            const pA = CK[Math.max(0, j - 1)], pB = CK[Math.min(CK.length - 1, j + 1)]; let d = Math.atan2(pB[1] - pA[1], pB[0] - pA[0]) * 180 / Math.PI;
+            if (d > 90) d -= 180; if (d <= -90) d += 180; const c = Math.max(0, Math.min(12, Math.round(d / 15) + 6));
+            linkBatch.draw('ck' + (pass ? 'E' : 'F') + tv + c, x, y); }
         }
         const lp = t < tClick ? [X.ch0 + 18, pillarTop - 58] : [(chainA[0] + chainB[0]) / 2 + 30, chainY((chainA[0] + chainB[0]) / 2 + 30) + 8];
         linkedLbl.visible = underline.visible = t < tChainFall + 0.1; linkedLbl.place(lp[0], lp[1]); linkedLbl.set({ color: visited ? '#7a3cff' : PAL.hyperlink });
@@ -702,7 +809,7 @@ export async function setup(ctx) {
         const h = HEROES[i], a = actors[h], pq = poseQ[h]; const isJ = i === 0;
         const sil = fr2 ? [0, 0, 0, 1] : null;
         // Jade's crate flip (hair up, before the pencils come out)
-        if (isJ && s.jump && s.jump.flip && s.air) { a.visible = false; const f = flipFrames[Math.min(11, Math.floor(s.k * 12))]; pq.show(f, 0, s.x, s.y + 22, {}); }
+        if (isJ && s.jump && s.jump.flip && s.air) { a.visible = false; const fk = MV ? s.k * s.k * (3 - 2 * s.k) : s.k; const f = flipFrames[Math.min(11, Math.floor(fk * 12))]; pq.show(f, 0, s.x, s.y + 22, {}); }
         else if (s.rotPose) { a.visible = false; pq.show(fr2 ? rot.rim(s.rotPose) : s.rotPose, 0, s.x, s.y, { flip: (s.facing ?? 1) < 0 }); }   // the freeze: rim-lit silhouettes vs the lit sign
         else if (s.pose) { a.visible = false; pq.show(s.pose, s.pframe || 0, s.x, s.y, { flip: (s.facing ?? 1) < 0, sil }); }
         else {
@@ -714,52 +821,61 @@ export async function setup(ctx) {
           if (isJ && !pencil && ['draw_graphite', 'draw_rainbow', 'sing', 'drum'].includes(anim)) anim = 'idle';
           a.set({ x: s.x, y: s.y, anim, frame: s.frame, t: s.t ?? u, pencil, facing: s.facing ?? 1, sil });
         }
-        const bq = bangs[i]; bq.visible = fr1 && t >= F1a + 0.06 + i * 0.04; bq.place(s.x, s.y + 46 + (T.exactFrame(t, [F1a + 0.06 + i * 0.04]) ? 3 : 0));
+        const bq = bangs[i]; bq.visible = fr1 && t >= F1a + 0.06 + i * 0.04; bq.place(s.x, s.y + 46 + (MV ? M2.snap(5 * M2.bounce(t - F1a - 0.06 - i * 0.04, 1, 0.35, 6)) : T.exactFrame(t, [F1a + 0.06 + i * 0.04]) ? 3 : 0));
         if (isJ && s.anim === 'run' && !fr1 && !fr2 && t > T0 && t < 34.0) speedLines(fxBatch, t, s.x, s.y, 1);
       });
+      if (rbStream) rbStream([actors.jade, poseQ.jade], t);
       if (SR.pose === P.max_dangle_play && SC.pose) { strap.visible = true; strap.setSize(1, 6); strap.place(SR.x - 1, SR.y - 2); }
       // Charlie's hat: solo bounce pad, boomerang to the chain, the shield dome
-      hat.visible = false; hat.setScale(1); shieldDome.visible = false;
+      hat.visible = false; hat.setScale(HATK); shieldDome.visible = false;
+      // art2d 'pl': the thrown hat leaves from the release frame's hand (manifest attach `cap` / `hand` of charlie_hat_throw frame 1), mirrored with the throw
+      const qT = lib.pl && lib.pl.get('charlie_hat_throw'), hT = qT && (lib.pl.attachWorld(qT, 'cap', 1) || lib.pl.attachWorld(qT, 'hand', 1));
+      const hOff = (dir, ox, oy) => (hT ? [dir * hT[0], hT[1]] : [ox, oy]);
       { const ch = G1.charlieHat; if (u >= ch.uHat && u < ch.uLand + 0.2) { hat.visible = true; if (u < ch.uOn + 0.08) { const sq = u >= ch.uOn && u < ch.uOn + 0.08; hat.place(ch.hatX, FLOOR + 6 - (sq ? 2 : 0)); hat.setRect(0, 0, 1 / 3, 1); } else { const k = T.span(u, ch.uOn + 0.08, ch.uLand + 0.2); hat.place(ch.hatX + (SC.x - ch.hatX) * k, FLOOR + 6 + (SC.y + 40 - FLOOR - 6) * k + 16 * Math.sin(Math.PI * k)); hat.setRect((Math.floor(t * 16) % 3) / 3, 0, 1 / 3, 1); } } }
-      if (u >= uThrowB + 0.04 && u < uHatPit) { hat.visible = true; const k = T.span(u, uThrowB + 0.04, uHatPit); hat.place(SC.x - 8 + (pitHat[0] - SC.x + 8) * k, X.ledgeY + 30 + (pitHat[1] + 6 - X.ledgeY - 30) * k); hat.setRect((Math.floor(t * 16) % 3) / 3, 0, 1 / 3, 1); }
+      if (u >= uThrowB + 0.04 && u < uHatPit) { hat.visible = true; const k = T.span(u, uThrowB + 0.04, uHatPit); const [hx, hy] = hOff(-1, -8, 30); hat.place(SC.x + hx + (pitHat[0] - SC.x - hx) * k, X.ledgeY + hy + (pitHat[1] + 6 - X.ledgeY - hy) * k); hat.setRect((Math.floor(t * 16) % 3) / 3, 0, 1 / 3, 1); }
       if (u >= uBoing + 0.1 && u < uBoing + 0.4) { hat.visible = true; const k = T.span(u, uBoing + 0.1, uBoing + 0.4); hat.place(pitHat[0] + (SC.x - pitHat[0]) * k, pitHat[1] + (SC.y + 40 - pitHat[1]) * k + 20 * Math.sin(Math.PI * k)); hat.setRect((Math.floor(t * 16) % 3) / 3, 0, 1 / 3, 1); }
-      if (u >= uCThrow + 0.04 && u < uLetGo) { hat.visible = true; const hk = hookAt(u); if (u < uHook) { const k = T.span(u, uCThrow + 0.04, uHook); const a0 = [SC.x + 10, X.ledgeY + 30]; hat.place(a0[0] + (hk[0] - a0[0]) * k, a0[1] + (hk[1] - a0[1]) * k + 14 * Math.sin(Math.PI * k)); hat.setRect((Math.floor(t * 16) % 3) / 3, 0, 1 / 3, 1); } else { hat.place(hk[0], hk[1] - 2); hat.setRect(0, 0, 1 / 3, 1); } hat.material.uniforms.sil.value.set(...(fr2 ? [0, 0, 0, 1] : [0, 0, 0, 0])); }
-      if (u >= uRf + 0.04 && u < uRf + 0.12) { hat.visible = true; const k = T.span(u, uRf + 0.04, uRf + 0.12); hat.place(SC.x - 6 + (trHat[0] - SC.x + 6) * k, SC.y + 30 + (trHat[1] - SC.y - 30) * k); }
+      if (u >= uCThrow + 0.04 && u < uLetGo) { hat.visible = true; const hk = hookAt(u); if (u < uHook) { const k = T.span(u, uCThrow + 0.04, uHook); const [hx, hy] = hOff(1, 10, 30); const a0 = [SC.x + hx, X.ledgeY + hy]; hat.place(a0[0] + (hk[0] - a0[0]) * k, a0[1] + (hk[1] - a0[1]) * k + 14 * Math.sin(Math.PI * k)); hat.setRect((Math.floor(t * 16) % 3) / 3, 0, 1 / 3, 1); } else { hat.place(hk[0], hk[1] - 2); hat.setRect(0, 0, 1 / 3, 1); } hat.material.uniforms.sil.value.set(...(fr2 ? [0, 0, 0, 1] : [0, 0, 0, 0])); }
+      if (u >= uRf + 0.04 && u < uRf + 0.12) { hat.visible = true; const k = T.span(u, uRf + 0.04, uRf + 0.12); const [hx, hy] = hOff(-1, -6, 30); hat.place(SC.x + hx + (trHat[0] - SC.x - hx) * k, SC.y + hy + (trHat[1] - SC.y - hy) * k); }
       if (u >= g.uShield && u < g.uShield1) { shieldDome.visible = true; shieldDome.place(SC.x + 2, SC.y + 46); }
       // crumb spray (surge): from the Eraser's mouth over the party, bouncing off the dome
       if (t >= S(26.29) && t < S(27.20) && E.sx !== undefined) for (let k = 0; k < 8; k++) { const t0 = Math.floor(t * 12) / 12 - k / 12; const s = t - t0; if (s < 0 || s > 0.6) continue;
         const r = mulberry32(Math.round(t0 * 120)); const vx = 120 + r() * 60, vy = 90 + r() * 40; const x = E.sx + 46 + vx * s, y = E.sy + 70 + vy * s - 260 * s * s;
-        const domeY = SC.y + 52; const hitX = SC.x - 20; if (x > hitX && y < domeY + 6) { hiFx.draw('ecrumb' + (k % 4), hitX - (x - hitX) * 0.6, domeY + 6 + (x - hitX) * 0.5); continue; }
-        hiFx.draw('ecrumb' + (k % 4), x, y); }
+        const domeY = SC.y + 52; const hitX = SC.x - 20; if (x > hitX && y < domeY + 6) { hiFx.draw('ecrumb' + (k % 4), hitX - (x - hitX) * 0.6, domeY + 6 + (x - hitX) * 0.5, atlas.ecrumbScale ? { s: atlas.ecrumbScale } : {}); continue; }
+        hiFx.draw('ecrumb' + (k % 4), x, y, atlas.ecrumbScale ? { s: atlas.ecrumbScale } : {}); }
       // eraser crumbs while it rubs
       if (eraseX > -1e8 && t < 28.32 && !(t >= F1a + 0.3 && t < S(18.4))) for (let k = 0; k < 5; k++) { const t0 = Math.floor(t * 10) / 10 - k * 0.1;
         if (t0 >= tChew[0] && t0 < tChew[1]) { debris(ptBatch, t, t0, eraseX - 8, FLOOR - 14 + (k * 7) % 18, { n: 2, seed: Math.round(t0 * 10), names: ['pt0', 'pt1', 'pt2', 'pt3'], vx: [-30, 25], vy: [10, 60], g: 110, dur: 0.8 }); continue; }   // (M3) chewing blossoms: petals
-        debris(fxBatch, t, t0, eraseX - 28, 60 + (k * 37) % 60, { n: 2, seed: Math.round(t0 * 10), names: ['ecrumb0', 'ecrumb1', 'ecrumb2', 'ecrumb3'], vx: [-40, 10], vy: [20, 80], dur: 0.6 }); }
+        debris(fxBatch, t, t0, eraseX - 28, 60 + (k * 37) % 60, { n: 2, seed: Math.round(t0 * 10), names: ['ecrumb0', 'ecrumb1', 'ecrumb2', 'ecrumb3'], vx: [-40, 10], vy: [20, 80], dur: 0.6, scale: atlas.ecrumbScale }); }
       // landings / impacts
-      dust(fxBatch, u, tau(S(15.286)), g.J1(15.286), FLOOR, { n: 6, seed: 5 });
-      dust(fxBatch, u, tau(S(15.498)), xCrate[0] + 8, FLOOR + 18, { n: 6, seed: 6 });
-      dust(fxBatch, u, uRlede, X.ledge0 + 12, X.ledgeY, { n: 6, seed: 7 });
-      dust(fxBatch, t, S(25.62), X.ch1 + 6, X.ledgeY, { n: 10, seed: 8, spread: 26 });
-      dust(fxBatch, u, uLand, pcLand[0], X.lifeTop, { n: 8, seed: 9 });
-      g.landK.forEach((lk, k) => dust(fxBatch, u, lk, Lk[k], X.k[k][2], { n: 4, seed: 20 + k }));
-      dust(fxBatch, t, g.eraserLeap[1], X.ledge2[0] + 30, X.ledge2[2], { n: 14, seed: 33, spread: 40, dur: 0.5 });
+      if (MV) { if (!FXE) FXE = buildFX(); for (const e of FXE) M2.emitFx(fxBatch, e.c ? u : t, e.x, e.y, e.t0, e.kind, e.o);
+        if (E.sx !== undefined) { M2.emitFx(fxBatch, t, E.sx + 44, E.sy + 70, S(17.615) + 0.09, 'star', { s: 2 }); for (const sk of [S(28.32), ...HITS.filter((h) => h >= 29)]) M2.emitFx(fxBatch, t, E.sx + 50, FLOOR + 6, sk, 'star', {}); } }
+      else {
+        dust(fxBatch, u, tau(S(15.286)), g.J1(15.286), FLOOR, { n: 6, seed: 5 });
+        dust(fxBatch, u, tau(S(15.498)), xCrate[0] + 8, FLOOR + 18, { n: 6, seed: 6 });
+        dust(fxBatch, u, uRlede, X.ledge0 + 12, X.ledgeY, { n: 6, seed: 7 });
+        dust(fxBatch, t, S(25.62), X.ch1 + 6, X.ledgeY, { n: 10, seed: 8, spread: 26 });
+        dust(fxBatch, u, uLand, pcLand[0], X.lifeTop, { n: 8, seed: 9 });
+        g.landK.forEach((lk, k) => dust(fxBatch, u, lk, Lk[k], X.k[k][2], { n: 4, seed: 20 + k }));
+        dust(fxBatch, t, g.eraserLeap[1], X.ledge2[0] + 30, X.ledge2[2], { n: 14, seed: 33, spread: 40, dur: 0.5 });
+      }
       debris(fxBatch, t, S(25.62), X.post, postTop - 20, { n: 10, seed: 34, vx: [-60, 60], vy: [0, 80], dur: 0.7 });
       for (const sk of [S(28.32), ...HITS.filter((h) => h >= 29)]) if (E.sx !== undefined && t >= sk && t < sk + 0.2) for (let i = 0; i < 6; i++) cxHi.draw('px2', E.sx + 30 + i * 4, FLOOR + 1 + (i % 2), { solid: PAL.rainbow[(i * 2 + Math.floor(sk * 10)) % 12] });
       // pops
       Object.values(pops).forEach((p) => (p.visible = false)); sqBurst.visible = false; sweatQ.forEach((q) => (q.visible = false)); thought.visible = false;
       if (gagOn('shing') && t >= S(17.46) && t < S(17.85)) { pops.shing.visible = true; pops.shing.place(SJ.x, SJ.y + 54); }
       if (E.sx !== undefined && t >= S(17.70) && t < S(18.30)) { pops.blink.visible = true; pops.blink.place(Math.max(Lc + 30, E.sx + 10), E.sy + 132); }
-      if (gagOn('boing') && u >= uBoing && u < uBoing + 0.45) { pops.boing.visible = true; pops.boing.place(pitHat[0] - 22, pitHat[1] + 40); }
-      if (gagOn('boing') && u >= uSpr && u < uSpr + 0.45) { pops.boing2.visible = true; pops.boing2.place(X.spring[0] - 26, X.spring[1] + 50); }
-      if (gagOn('boing') && u >= uTr && u < uTr + 0.4) { pops.boing3.visible = true; pops.boing3.place(trHat[0], trHat[1] - 14); }
+      const pb = (s0) => (MV ? M2.snap(4 * M2.bounce(s0, 1, 0.4, 6)) : 0);   // MV: pops arrive with a small overshoot and settle
+      if (gagOn('boing') && u >= uBoing && u < uBoing + 0.45) { pops.boing.visible = true; pops.boing.place(pitHat[0] - 22, pitHat[1] + 40 + pb(u - uBoing)); }
+      if (gagOn('boing') && u >= uSpr && u < uSpr + 0.45) { pops.boing2.visible = true; pops.boing2.place(X.spring[0] - 26, X.spring[1] + 50 + pb(u - uSpr)); }
+      if (gagOn('boing') && u >= uTr && u < uTr + 0.4) { pops.boing3.visible = true; pops.boing3.place(trHat[0], trHat[1] - 14 + pb(u - uTr)); }
       if (t >= S(21.47) && t < S(21.66)) { pops.q.visible = true; pops.q.place(SJ.x, SJ.y + 56); }
       if (E.sx !== undefined && t >= S(28.32) && t < 31.0) { const hitSq = [S(28.32), ...HITS.filter((h) => h >= 29)].some((h) => t >= h && t < h + 0.22); sqBurst.visible = pops.squeak.visible = hitSq && gagOn('squeak');
         const sx = Math.max(Lc + 34, E.sx + 76), sy = Math.min(Bc + 132, E.sy + 70); sqBurst.place(sx, sy); pops.squeak.place(sx, sy);
         for (let i = 0; i < Math.min(3, E.smear); i++) { sweatQ[i].visible = true; sweatQ[i].place(E.sx + 30 + i * 9, E.sy + 108 + ((Math.floor(t * 6) + i) % 3) * 3); } }
-      if (E.mode === 'peer' && t < 35.3) { pops.q.visible = !P.eraser_peer.art; pops.q.place(E.sx + 70, E.sy + 70); pops.dots.visible = t > S(34.9); pops.dots.place(E.sx + 66, E.sy + 54); }
+      if (E.mode === 'peer' && t < 35.3) { pops.q.visible = !P.eraser_peer.art || !!P.eraser_peer.pl;   /* the 2x peer has no '?' baked in */ pops.q.place(E.sx + 70, E.sy + 70); pops.dots.visible = t > S(34.9); pops.dots.place(E.sx + 66, E.sy + 54); }
       if (t >= S(26.29) && t < S(27.0)) { pops.q.visible = false; bangs[2].visible = true; bangs[2].place(SR.x, SR.y + 46); sweatQ[0].visible = sweatQ[1].visible = true; sweatQ[0].place(SR.x - 10, SR.y + 38); sweatQ[1].place(SR.x + 10, SR.y + 40); }
       if (t >= S(32.70) && t < S(32.86)) { bangs[2].visible = true; bangs[2].place(SR.x, SR.y + 46); }
-      if (t >= S(27.52) && t < S(27.98)) { thought.visible = true; thought.material.setMap(thoughtTex[t >= S(27.74) ? 1 : 0]); thought.place(SJ.x + 6, SJ.y + 44); }
+      if (t >= S(27.52) && t < S(27.98)) { thought.visible = true; if (thoughtHi) thought.setRect(t >= S(27.74) ? 0.5 : 0, 0, 0.5, 1); else thought.material.setMap(thoughtTex[t >= S(27.74) ? 1 : 0]); thought.place(SJ.x + 6, SJ.y + 44 + pb(t - S(27.52))); }
       fxBatch.end(); flBatch.end(); hiFx.end(); cxFx.end(); cxHi.end(); ptBatch.end(); linkBatch.end();
       // ---------------------------------------------------------------- flashes
       // (v4) the pre-chorus slams (35.56 / 36.41) were a one-frame 80 % white over the dark VOID (Y 60 -> 200: read as a dropped

@@ -30,6 +30,7 @@ export default function show() {
     { id: 'dev.motion2_lift', t0: 2520, t1: 2530, scenario: 'lift', rig: true, load: () => import('../scenes/dev/motion2_test.js') },
     { id: 'dev.motion2_quick', t0: 2540, t1: 2546, scenario: 'quick', rig: true, load: () => import('../scenes/dev/motion2_test.js') },
     { id: 'dev.motion2_file', t0: 2560, t1: 2572, scenario: 'file', rig: true, load: () => import('../scenes/dev/motion2_test.js') },
+    { id: 'dev.motion2d', t0: 3700, t1: 3706, load: () => import('../scenes/dev/motion2d_test.js') },   // core/motion2d.js bench (half1_v3)
     // BATTLE UI preview at real song time (src/show/battle_ui.js over the current act3/act4 scenes)
     { id: 'dev.battle_a', t0: 106, t1: 124.6, load: () => import('../scenes/dev/battle_ui_test.js') },
     { id: 'dev.battle_b', t0: 143, t1: 155, load: () => import('../scenes/dev/battle_ui_test.js') },

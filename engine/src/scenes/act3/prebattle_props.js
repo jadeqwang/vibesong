@@ -235,6 +235,7 @@ export { MESA_A };
 import { loadMotionClips, MotionFigure } from '../../core/motion/index.js';
 export { plan, headingTo, springCam, holdClock } from './talos_plan.js';
 import { RES as FIG_RES } from '../../core/heromodels/heroes.js';
+import { loadCastR10 } from '../../core/heromodels/cast_r10.js';
 import { Beam } from './world/props.js';
 import { R5 } from './common.js';
 import { PAL } from '../../core/palette.js';
@@ -417,6 +418,7 @@ export async function ensureR4(W, ctx) {
   const root = new THREE.Group(); root.name = 'talos_r4'; PB.root.add(root);
   const R = { root, PB, hs: PB.hs };
   R.clips = await loadMotionClips();
+  await loadCastR10();   // r10 cast (opt-in ?cast=r10; no-op otherwise)
   // ---- heroes (MotionFigures; full colour, never plaster; hero lighting)
   const heroMat = () => { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75 }); m.userData.noPaint = true; patchPaint(m, { noPaint: true, hero: true }); return m; };
   R.figs = { jade: new MotionFigure(ctx.lib, 'jade', { variant: 'jade_down', material: heroMat() }), charlie: new MotionFigure(ctx.lib, 'charlie', { material: heroMat() }),
@@ -584,7 +586,7 @@ export function ensureR5(R) {
   /** put the rider on a MotionFigure's cap: bbox top of the figure (the cap crown), x / z from the head joint */
   const _hb = new THREE.Box3();
   Q.rideCap = (fig, t) => { const g = fig.group; g.updateWorldMatrix(true, true); const h = fig.F.J.head.getWorldPosition(V3(0, 0, 0));
-    if (fig._capUp == null) { _hb.setFromObject(fig.F.J.head); fig._capUp = Number.isFinite(_hb.max.y) ? _hb.max.y - h.y : 10; }   // the cap crown above the head joint, measured once (the figure bbox would include the guitar neck when he bends)
+    if (fig._capUp == null) { const c8 = fig.F.model?.native?.capTop8; if (c8) { const ws = new THREE.Vector3(); fig.F.J.head.getWorldScale(ws); fig._capUp = c8 * ws.y; } else { _hb.setFromObject(fig.F.J.head); fig._capUp = Number.isFinite(_hb.max.y) ? _hb.max.y - h.y : 10; } }   // r8 cast Charlie: the modelled cap's crown (the head mesh bbox spans the whole lattice)   // the cap crown above the head joint, measured once (the figure bbox would include the guitar neck when he bends)
     const lb = Q.ladybug; lb.visible = true; lb.position.set(h.x - 3, h.y + fig._capUp - 1.5, h.z); lb.rotation.set(0, 0.4, 0); lb.set({ anim: 'idle', t, stance: 'crawl' }); return lb; };
   R.r5 = Q; return Q;
 }

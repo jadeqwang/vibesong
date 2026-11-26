@@ -7,6 +7,7 @@
 //   segments     the causeway as raisable chunks (the old 2D strip + 4 segments sunk in the plaster)
 //   switches     4 far ▶ switches (same face as Act II's "oh oh oh" switches), Charlie's waypoint pings on them
 //   chute        Charlie's hat parachute carrying Jade and Max (art-dept strips when present, else cropped _hang)
+import { quietRandom, ART2D_PL } from '../../core/art2d.js';
 import * as THREE from 'three';
 import { makeDrawnStrip } from './world/props.js';
 import { patchPaint } from './world/paint.js';
@@ -15,6 +16,9 @@ import { pixelCanvas } from '../../core/gfx.js';
 import { cubeCanvas } from '../act1/kaizo_art.js';
 import { PAL } from '../../core/palette.js';
 import { LAUNCH } from '../act2/launch_set.js';
+import { plateHi, wireStripHi, cubeHi, grassHi, dirtHi, lampHi } from '../act2/art_hi.js';
+import { Hanzi2D } from '../../core/hanzi2d.js';
+import { loadHanzi } from '../../hanzi.js';   // half1_v3: Act II's 2x redraws (same canvases as the chorus side of the 77.757 seam)
 
 // ------------------------------------------------------------------ layout (world units, 2D phase: x = gx - 200, y = gy - 60)
 export const STEP = { x0: -26, dx: 12, w: 12, bh: 5, depth: 14 };          // pillar c: centre x0 + c*dx, 3(c+1) blocks of bh
@@ -42,6 +46,21 @@ function graphiteBrick(w, h, seed = 1) {
   });
 }
 
+/** half1_v3 (art2d 'pl'): the same brick at 2x texels with the heroes' level of shading: outline, bevel (light top / left, dark
+ *  bottom / right), broken pencil hatch, paper tooth. Shown only through the 2D phase (buildTurnProps -> swapHi). */
+function graphiteBrickHi(w, h, seed = 1) {
+  const W = w * 2, H = h * 2, hs = (x, y) => { const v = Math.sin((x * 12.9898 + y * 78.233 + seed * 37.719)) * 43758.5453; return v - Math.floor(v); };
+  return pixelCanvas(W, H, (g, px) => {
+    px(0, 0, '#26262b', W, H); px(1, 1, '#6b6b72', W - 2, H - 2);
+    px(1, 1, '#b4b4bc', W - 2, 1); px(1, 2, '#8e8e96', W - 2, 1); px(1, 2, '#8e8e96', 1, H - 4);                 // light top + left
+    px(1, H - 2, '#46464c', W - 2, 1); px(2, H - 3, '#55555c', W - 3, 1); px(W - 2, 2, '#55555c', 1, H - 4);     // core shadow bottom + right
+    for (let y = 3; y < H - 3; y++) for (let x = 2; x < W - 2; x++) {
+      const d = (x + y + seed * 2) % 5, r = hs(x, y);
+      if (d === 0 && hs(Math.floor((x - y) / 6), x + y) > 0.3) px(x, y, r > 0.5 ? '#7e7e86' : '#5c5c63');         // 45 deg hatch, broken
+      else if (r > 0.94) px(x, y, '#787880'); else if (r < 0.05) px(x, y, '#62626a');                             // tooth
+    }
+  });
+}
 /** sound-wave arc "(((" opening to the right (Max's held note) */
 function waveCanvas(r) {
   const W = r + 3, H = 2 * r + 3;
@@ -145,14 +164,16 @@ export async function buildTurnProps(W, lib) {
   // ---- Charlie's hat parachute + the dangling chain (art-dept strips when they exist, else stand-ins)
   const heroMat = () => { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75 }); m.userData.noPaint = true; patchPaint(m, { noPaint: true, hero: true }); return m; };
   const DEPTH = { baseDepth: 3, depthPerPixel: 2.2, maxDepth: 18 };
-  const voxActor = (strip, name, scale = 1) => { const a = new Actor(lib, { pose: strip }, { name }); const g = a.voxel({ scale, material: heroMat(), depth: DEPTH, figure: false }); root.add(g); return g; };
+  const voxActor = (strip, name, scale = 1) => { const a = new Actor(lib, { pose: strip }, { name }); const g = a.voxel({ scale, material: heroMat(), depth: DEPTH, figure: false, pl: true }); root.add(g); return g; };
   const hasCarry = lib.has('charlie_parachute_carry');
+  const plCarry = lib.pl && lib.pl.get('charlie_parachute_carry'), plHands = plCarry && lib.pl.attachPairWorld(plCarry, 'hands', 0);
   const jStrip = lib.has('jade_dangle') ? 'jade_dangle' : cropStrip(lib, 'jade_hang', 'turn_jade_hang', { top: 3, anchor: [18, 0] });
   const rStrip = lib.has('max_dangle') ? 'max_dangle' : cropStrip(lib, 'max_hang', 'turn_max_hang', { top: 3, anchor: [18, 0] });
   const cStrip = hasCarry ? 'charlie_parachute_carry' : cropStrip(lib, 'charlie_hang', 'turn_charlie_hang', { top: 3, anchor: [18, 0] });
   const chute = {
     hasCarry,
-    canopy: hasCarry ? null : voxActor('charlie_prop_parachute', 'canopy', 1.25),
+    canopy: hasCarry ? (plCarry ? quietRandom(() => voxActor('charlie_prop_parachute', 'canopy', 1.25)) : null) : voxActor('charlie_prop_parachute', 'canopy', 1.25),   // art2d 'pl': the PixelLab carry has no canopy baked in
+    canopyH: plCarry ? (plHands ? (plHands[0][1] + plHands[1][1]) / 2 : 42) - 12 : undefined,
     charlie: voxActor(cStrip, 'turn_charlie'),
     jade: voxActor(jStrip, 'turn_jade'),
     max: voxActor(rStrip, 'turn_max'),
@@ -160,7 +181,8 @@ export async function buildTurnProps(W, lib) {
     cH: hasCarry ? 0 : 41,
     boot: (() => { if (!hasCarry) return { jade: [9, 0], max: [-10, 0] };
       const m = lib.meta.charlie_parachute_carry; const [ax, ay] = m.anchor; const [[lx, ly], [rx, ry]] = (m.boots && m.boots[0]) || [[ax - 17, ay - 3], [ax + 14, ay - 3]];
-      return { jade: [rx - ax, ay - ry], max: [lx - ax, ay - ly] }; })(),
+      const q = lib.pl && lib.pl.get('charlie_parachute_carry'), pr = q && lib.pl.attachPairWorld(q, 'boots', 0), bl = q && (lib.pl.attachWorld(q, 'boot_l', 0) || (pr && pr[0])), br = q && (lib.pl.attachWorld(q, 'boot_r', 0) || (pr && pr[1]));   // art2d 'pl': manifest boots (world offsets)
+      return { jade: br || [rx - ax, ay - ry], max: bl || [lx - ax, ay - ly] }; })(),
     pop: (t) => 1,
     strings: [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 1, 4).translate(0, 0.5, 0), std({ color: C('#5a3a18') })); root.add(m); return m; }),
   };
@@ -181,9 +203,44 @@ export async function buildTurnProps(W, lib) {
   // ---- front-only heroes for the side-on 2D phase: the shared world heroes carry a back-view half (voxel back:true)
   //      whose standing silhouette pokes out around crouched / action poses when seen exactly side-on
   const heroes2D = {};
-  for (const n of ['jade', 'charlie', 'max']) { const a = new Actor(lib, n, { name: n }); const g = a.voxel({ scale: 1, material: heroMat(), back: false, depth: DEPTH, figure: false }); g.visible = false; root.add(g); heroes2D[n] = g; }   // extruded sprite = pixel-matches Act II's 2D frame
+  for (const n of ['jade', 'charlie', 'max']) { const a = new Actor(lib, n, { name: n }); const g = a.voxel({ scale: 1, material: heroMat(), back: false, depth: DEPTH, figure: false, pl: true }); g.visible = false; root.add(g); heroes2D[n] = g; }   // extruded sprite = pixel-matches Act II's 2D frame
 
-  return { root, bricks, strokeSegs, segLen, waves, segments, lips, switches, pings, chute, heroes2D, launchSet, cubes2D };
+  // ---- half1_v3 (art2d 'pl'): 2x textures for the flat 2D phase only. Same meshes / materials: turn.js calls swapHi(t < impact), so the
+  //      3D emergence and everything after keep the old maps (bit-identical). Built under quietRandom (texture uuids).
+  const hiList = ART2D_PL ? quietRandom(() => {
+    const L = [[brickMat, tex(graphiteBrickHi(STEP.w, STEP.bh, 1))], [strokeMat, tex(graphiteBrickHi(6, STROKE.th, 2))]];
+    let k = 0; launchSet.children.forEach((m, i) => { if (i % 2 === 0) L.push([m.material, tex(plateHi(true, PW))]);
+      else L.push([m.material, tex(wireStripHi(m.geometry.parameters.width, true))]); k++; });
+    [[40, 118, 20], [300, 112, 16], [340, 140, 24], [-20, 110, 18]].forEach(([, , sz], i) => L.push([cubes2D[i].material, tex(cubeHi(sz, PAL.gizmoBlue, i % 2 === 1))]));
+    return L.map(([m, hi]) => ({ m, hi, old: m.map }));
+  }) : [];
+  // half1_v4 (art2d 'pl', act2 unit): the shared 3D-world props the flat 2D phase shows (ground strip face, lamp, hat trampoline,
+  // 出发) at Act II's 2x density. All flag-only and built under quietRandom; turn.js shows them only while t < impact (80.815)
+  // and hides the world prop they stand in for; the ground face is a map swap through hiList (reset by swapHi(false) / W.reset).
+  const hzData = ART2D_PL ? { 出: await loadHanzi('出'), 发: await loadHanzi('发') } : null;
+  const v4 = ART2D_PL ? quietRandom(() => {
+    // ground: the old 2D strip's front face (6 columns x grass + 3 dirt rows, period 96) redrawn from Act II's 2x tiles (+ v4 deep rows)
+    const gcv = pixelCanvas(192, 128, (g) => { for (let c = 0; c < 6; c++) { g.drawImage(grassHi(((c % 3) + 3) % 3), c * 32, 0); g.drawImage(dirtHi((c + 1) & 1), c * 32, 32);
+      for (const r of [2, 3]) g.drawImage(dirtHi((c + r) & 1), c * 32, r * 32); } });   // (the v4 deep rows map to a red band in the turn's palette: plain soil here)
+    const face = []; segments[0].traverse((m) => { if (m.isMesh && m.material && m.material.map && m.material.map.image && m.material.map.image.width === 96 && m.material.map.image.height === 64) face.push(m.material); });
+    for (const m of face) { const o = m.map, t = new THREE.CanvasTexture(gcv); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.copy(o.repeat); t.offset.copy(o.offset); hiList.push({ m, hi: t, old: o }); }
+    // lamp (green: the gate is open from 77.757): Act II's 2x lamp as a flat card where the voxel lamp stands (anchor = pole foot)
+    const lamp = flat(lampHi(3, true), 16, 34); lamp.position.set(158 - 200, 17, -3); lamp.visible = false; root.add(lamp);
+    // hat trampoline from the PixelLab prop strip (the world's P.tramp voxelises the old 1x strip)
+    const tramp = new Actor(lib, { rest: 'charlie_prop_trampoline' }, { name: 'tramp2d' }).voxel({ material: heroMat(), pl: true }); tramp.visible = false; root.add(tramp);
+    // 出发: the SAME Hanzi2D as Act II's launch set (size 96, bold 2, 2 cells per unit, pixel rainbow uPix) so the gate does not change
+    // look on the 77.757 seam (the world's P.gate2 is a 1-unit voxel build: blocky in the z 2 roll cuts)
+    const gate = new THREE.Group(); const chars = [];
+    for (const [ch, gx] of [['出', 180], ['发', 262]]) { const h = new Hanzi2D(ch, hzData[ch], { size: 96, style: 'rainbow', shadowColor: '#0a1030', bold: 2, dens: 2 });
+      h.setAll(1); if (h.u.uPix) h.u.uPix.value = 1; h.place(gx - 200, 0); h.group.position.z = -4; gate.add(h.group); chars.push(h);
+      h.group.traverse((o) => { if (o.isMesh) { o.material.depthTest = true; o.material.depthWrite = true; o.userData.noAO = true; } }); }   // a 2D-stage material ignores depth: here the bent 一 ramp and the heroes must pass in front of it
+    gate.visible = false; root.add(gate);
+    return { lamp, tramp, gate, chars };
+  }) : null;
+  const swapHi = (on) => { for (const q of hiList) { const want = on ? q.hi : q.old; if (q.m.map !== want) q.m.map = want; } };
+
+  return { root, bricks, strokeSegs, segLen, waves, segments, lips, switches, pings, chute, heroes2D, launchSet, cubes2D, swapHi, v4 };
 }
 
 /** the bent 一: points + tangents along the stroke for bend b (0 flat .. 1 full curl) */

@@ -1,0 +1,13 @@
+{
+ "model": "google/veo-3.1-fast",
+ "input": {
+  "prompt": "Same framing and composition as the first frame; the camera is locked off on a tripod and never moves, pans or zooms. Plain grey studio, same light. Realistic human motion, fully visible from head to shoes the whole time, feet clearly touching the floor, sharp focus. The same three friends in the same clothes do a playful synchronized K-pop chorus walk-dance, travelling a few steps toward image-right in a row, keeping the space between them so they never overlap: on every beat a bouncy walk step with a hip bounce and a knee dip, shoulders popping up and down alternately, relaxed natural arms; then the young woman does a quick full spin on the spot and lands with her feet under her hips, while the cap guy tips his cap; they finish with a step-together-step and a head nod. The cap guy keeps his cap on and his acoustic guitar on its strap; the striped-shirt guy keeps his electric guitar on its strap and strums it. Her hair stays up in the bun with the two pencils. One continuous shot, no cuts, no text, nobody else appears.",
+  "image_input": "file:engine/out/review/walkref_r12/ff/ff_real_trio_169.png",
+  "duration": "6s",
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false
+ },
+ "tag": "walkref_r12_E_real_trio_veo",
+ "notes": "walkref_r12 reference clip (not for the cut); photoreal restyle first frame (Codex gpt-image)"
+}

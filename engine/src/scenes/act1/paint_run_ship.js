@@ -21,8 +21,11 @@ import { Quad, canvasTex } from '../../core/gfx.js';
 import { cartridgeCanvas, consoleCanvas, playSwitchCanvas } from '../../core/props.js';
 import { Hanzi2D } from '../../core/hanzi2d.js';
 import { pixelCanvas } from '../../core/gfx.js';
+import { imageTex } from '../../core/gfx.js';
+import { loadFloorHi, colVariant, quietRandom, propTex } from '../../core/art2d.js';
 import { TITLE, buildTitle, act1Atlas, floorColumn, arcCanvas } from './common.js';
 import { CHANT_ZH_PARTS } from '../../show/subtitles.js';
+import { loadHi, makePaperHi, rainbowStream } from './art_hi.js';
 
 // (v47 intro) Jade 10-19: "0:04 during paint it! run it! ship it! maybe we can find a way to introduce Jade, Max, and Charlie,
 // since we no longer have character intro screens any more". One name tag per hero, landing on that hero's word, bottom-left
@@ -71,6 +74,23 @@ function introPlate(c) {
     g.drawImage(line.canvas, NX + 1, Math.min(H - line.h - 1, 4 + name.h * 2 + 1));
   });
 }
+/** half1_v3: the same plate at 2x (640x360 UI grid): hi-density type (core/text.js baked atlases), a bevelled chip, a keyline */
+function introPlateHi(c) {
+  const R = (spec, D) => { const r = raster({ ...spec, dens: D }); return r.dens === D ? { cv: r.canvas, w: r.w * D, h: r.h * D, k: 1 } : { cv: r.canvas, w: r.w * D, h: r.h * D, k: D }; };
+  const name = R({ text: c.name, font: 'px', ...INTRO_NAME[c.id], shadow: { dx: 1, dy: -1, color: '#000000' } }, 4), line = R({ text: c.line, font: 'fp12', color: '#ece6d6' }, 2), chip = R({ text: c.p, font: 'px', color: PAL.ink }, 2);
+  const put = (g, r, x, y) => g.drawImage(r.cv, 0, 0, r.cv.width, r.cv.height, x, y, r.w, r.h);
+  const NX = 60, W = Math.max(NX + name.w, NX + line.w) + 28, H = 72;
+  const acc = (x) => INTRO_ACCENT[c.id] || PAL.rainbow[Math.floor(x / 12) % 12];
+  return pixelCanvas(W, H, (g, px) => {
+    for (let y = 0; y < H; y++) { const xr = W - 1 - Math.floor((H - 1 - y) / 3); px(0, y, y < 6 ? '#000000' : '#15171f', xr + 1, 1); if (y >= 6) { px(xr, y, '#3b3f52'); px(xr - 1, y, '#1f2230'); } }
+    for (let x = 0; x < W - 24; x++) { px(x, 0, acc(x), 1, 6); px(x, 0, '#ffffff66', 1, 1); px(x, 5, '#00000044', 1, 1); }    // hero-colour stripe, lit top
+    px(0, H - 2, '#3b3f52', W - 2, 1); px(0, H - 1, '#0b0c12', W - 1, 1);
+    px(8, 14, acc(8), 44, 26); px(8, 14, '#ffffff', 44, 1); px(8, 15, '#ffffff88', 44, 1); px(8, 38, '#00000055', 44, 2); px(8, 14, '#ffffff55', 1, 26); px(51, 14, '#00000033', 1, 26);   // P chip, bevelled
+    put(g, chip, 8 + Math.floor((44 - chip.w) / 2), 16 + Math.floor((24 - chip.h) / 2));
+    put(g, name, NX, 8);
+    put(g, line, NX + 2, Math.min(H - line.h - 2, 8 + name.h + 2));
+  });
+}
 function introCard(c, portrait, frame) {
   const name = raster({ text: c.name, font: 'px', color: '#f9f4d8', shadow: { dx: 1, dy: -1, color: '#05091c' } }), line = raster({ text: c.line, font: 'fp12', color: '#8fe3b6' });
   const NX = 41, W = Math.max(NX + name.w * 2, NX + line.w) + 7, H = 38;
@@ -89,9 +109,12 @@ export async function setup(ctx) {
   const tA = W[0], tB = W[2], tC = W[4];
   const st = new Stage2D(ctx, { bg: PAL.paper });
   const paper = st.add(new PaperBG(), Z.BG);
+  // half1_v3 (art2d 'pl'): 2x paper, particles, flowers, shaded floor fill, PixelLab console / cartridge / switch (assets/sprites/pixellab/act1_hi)
+  const hi = st.dens > 1 ? await loadHi(['flowers', 'floor120_0', 'floor120_1', 'floor120_2', 'console', 'cartridge', 'switch']) : null;
+  const paperHi = hi ? st.add(makePaperHi(), Z.BG) : null;
   const burst = st.add(new SunburstBG({ a: PAL.paperHi, b: '#cfe6ff', rays: 16 }), Z.BG2);
-  const atlas = act1Atlas(ctx.lib);
-  const batch = st.add(new Batch(atlas), Z.FX);
+  const atlas = act1Atlas(ctx.lib, hi);
+  const batch = st.add(new Batch(atlas), Z.FX); if (hi) { batch.dens = 2; burst.material.fragmentShader = burst.material.fragmentShader.replace('floor(vW) + 0.5', 'floor(vW * 2.0) * 0.5 + 0.25'); burst.material.needsUpdate = true; }
 
   // ---------------------------------------------------------------- A: the title world, 画 floods with colour
   const y0 = TITLE.y0;
@@ -99,10 +122,14 @@ export async function setup(ctx) {
   const hua = hz[3]; hua.setAll(1); hz.forEach((h) => h.setAll(1));
   const b0 = hua.strokeBox(0), jx = Math.round((b0.x0 + b0.x1) / 2) + 2, jy = hua.strokeTopAt(0, jx);
   const jade = st.add(new Actor(ctx.lib, 'jade', { name: 'jade' }), Z.ACTOR);
+  const rbStream = hi ? await rainbowStream(ctx.lib) : null;
   const gloss = st.addUI(new TextSprite({ spans: [{ text: '"stroke by stroke"', color: PAL.capBlueLo }, { text: ': how every kid learns\nto write Chinese. And how you vibe code.', color: PAL.g0 }], font: 'fp12', align: 'center', lineGap: 3 }, { anchor: 'bc' }), ZUI.SUBS);
   // ---------------------------------------------------------------- B/C: title-card stage (ground strip at the bottom)
   const floorTex = canvasTex(floorColumn(30));
-  const floor = []; for (let i = 0; i < 22; i++) { const q = st.add(new Quad(floorTex, 16, 30), Z.PLATFORM); q.place(i * 16 - 8, 0); floor.push(q); }
+  const floorHi = await loadFloorHi([60]);
+  if (floorHi && hi) floorHi[60] = floorHi[60].map((img, v) => hi['floor120_' + v] || img);   // art2d 'pl': the candM_mix columns (top 30 units of the 60-unit column), hashed variants
+  const floorHiTex = floorHi ? quietRandom(() => floorHi[60].map((img) => imageTex(img))) : null;
+  const floor = []; for (let i = 0; i < 22; i++) { const q = st.add(new Quad(floorHiTex ? floorHiTex[colVariant(i)] : floorTex, 16, 30), Z.PLATFORM); if (floorHiTex) q.setRect(0, 0.5, 1, 0.5); q.place(i * 16 - 8, 0); floor.push(q); }
   const max = st.add(new Actor(ctx.lib, 'max'), Z.ACTOR);
   const charlie = st.add(new Actor(ctx.lib, 'charlie'), Z.ACTOR);
   const swOff = canvasTex(playSwitchCanvas(false)), swOn = canvasTex(playSwitchCanvas(true));
@@ -111,14 +138,24 @@ export async function setup(ctx) {
   const cons = st.add(new Quad(consoleOff, 80, 34, { anchor: [40, 0] }), Z.PROP);
   const cart = st.add(new Quad(canvasTex(cartridgeCanvas()), 34, 38, { anchor: [17, 0] }), Z.PROP - 1);
   const hatSp = ctx.lib.get('charlie_hat_boomerang');
-  const hat = st.add(new Quad(hatSp.tex, 16, 16, { anchor: [8, 8] }), Z.ACTOR_FRONT);
+  const hat = st.add(new Quad(propTex(ctx.lib, 'charlie_hat_boomerang', 'paint_run_ship') || hatSp.tex, 16, 16, { anchor: [8, 8] }), Z.ACTOR_FRONT);
   hat.userData.cs = 1;   // (v44 open) Charlie's hat is hero gear: exempt from the pre-flood graphite grade (Jade 10-19: "0:06 charlie's hat is grey here")
+  // half1_v3: PixelLab switch / console / cartridge (2 frames each: off | on). The cartridge slides INTO the console's top slot:
+  // console (back) < cartridge < console front (the same texture from the slot line down).
+  const HP = hi && hi.switch && hi.console && hi.cartridge ? quietRandom(() => {
+    const ts = imageTex(hi.switch), tc = imageTex(hi.console), tk = imageTex(hi.cartridge), cw = hi.console.width / 2, chh = hi.console.height, slot = 17;
+    sw.material.setMap(ts); sw.setSize(hi.switch.width / 4, hi.switch.height / 2); sw.anchor = [hi.switch.width / 8, 0]; sw.setRect(0, 0, 0.5, 1);
+    cons.material.setMap(tc); cons.setSize(cw / 2, chh / 2); cons.anchor = [cw / 4, 0]; cons.setRect(0, 0, 0.5, 1); cons.renderOrder = Z.PROP - 2;
+    cart.material.setMap(tk); cart.setSize(hi.cartridge.width / 2, hi.cartridge.height / 2); cart.anchor = [hi.cartridge.width / 4, 0];
+    const front = st.add(new Quad(tc, cw / 2, (chh - slot) / 2, { anchor: [cw / 4, 0] }), Z.PROP); front.setRect(0, 0, 0.5, (chh - slot) / chh);
+    return { front, dx: (44.5 - cw / 2) / 2, seat: (chh - slot) / 2 - 5, fh: (chh - slot) / chh };
+  }) : null;
   // the coloured 画 on the stage (B: it runs; C: the hat swallows it)
   const HS = 64, HX = 140, HY = 31;
   const run = await Hanzi2D.create('画', { size: HS, style: 'rainbow', shadowColor: '#c9b48a' }); run.place(HX, HY); run.setAll(1); st.add(run.group, Z.PROP + 1);
   // cartridge with 画 on the label (code-painted label over the stock cartridge)
   const cartCv = cartridgeCanvas(); { const g = cartCv.getContext('2d'); g.fillStyle = PAL.paperHi; g.fillRect(5, 13, 24, 17); }
-  const cartQ = cart; cartQ.material.setMap(canvasTex(cartCv));
+  const cartQ = cart; if (!HP) cartQ.material.setMap(canvasTex(cartCv)); else canvasTex(cartCv);
   const label = st.add(new TextSprite({ text: '画', font: 'fp12', color: PAL.ink }, { anchor: 'c' }), Z.PROP);
   const shipped = st.addUI(new TextSprite({ text: 'SHIPPED', font: 'px', color: PAL.termGreen, outline: PAL.ink, outline8: true }, { anchor: 'c' }), ZUI.TOP);
 
@@ -148,7 +185,8 @@ export async function setup(ctx) {
         const mk = (name) => { const sp = ctx.lib.get(name); return [0, 1].map((f) => canvasTex(introCard(c, sp, Math.min(f, sp.n - 1)))); };
         tex = { up: mk(P[c.id]) }; if (c.id === 'jade') tex.down = mk(ctx.lib.has('portrait_jade_hairdown') ? 'portrait_jade_hairdown' : P.jade);
       } else tex = { up: [canvasTex(introPlate(c))] };
-      const img = tex.up[0].image, q = st.addUI(new Quad(tex.up[0], img.width, img.height), ZUI.BANNER);
+      if (hi && INTRO_V47 === 'plate') tex = { up: [quietRandom(() => canvasTex(introPlateHi(c)))], k: 2 };
+      const img = tex.up[0].image, q = st.addUI(new Quad(tex.up[0], img.width / (tex.k || 1), img.height / (tex.k || 1)), ZUI.BANNER);
       q.userData.cs = 1;   // hero ID card = hero colour (like the heroes and Charlie's hat): exempt from the pre-flood graphite grade
       tags.push({ q, tex });
     }
@@ -162,10 +200,10 @@ export async function setup(ctx) {
       st.fx.flash = flashOn ? 0.9 : 0;
       // visibility per shot
       const A = shot === 'A', B = shot === 'B', Cc = shot === 'C';
-      hz.forEach((h, k) => (h.group.visible = A && k === 3)); py.forEach((p) => (p.visible = false)); gloss.visible = A; paper.visible = A; // room for PAINT IT: only 画 in the close shot
+      hz.forEach((h, k) => (h.group.visible = A && k === 3)); py.forEach((p) => (p.visible = false)); gloss.visible = A; paper.visible = A && !paperHi; if (paperHi) paperHi.visible = A; // room for PAINT IT: only 画 in the close shot
       burst.visible = !A; floor.forEach((q) => (q.visible = !A));
       jade.visible = A; max.visible = B; sw.visible = B; charlie.visible = Cc; cons.visible = Cc; cart.visible = false; hat.visible = false;
-      run.group.visible = B || Cc; label.visible = false; shipped.visible = false;
+      run.group.visible = B || Cc; label.visible = false; shipped.visible = false; if (HP) HP.front.visible = Cc;
       for (let i = 0; i < run.n; i++) run.setHi(i, 0);
       run.group.scale.set(1, 1, 1);
       batch.begin();
@@ -173,9 +211,10 @@ export async function setup(ctx) {
         // push-in on 画 (1 -> 1.5) and the flood
         // hard cut to the close framing on the beat: 画 + Jade on the right, hero type on the left, gloss below
         st.cam.set({ x: 218, y: 111, zoom: 1.4, shake: shake(t, [STABS[0]], { amp: 1, dur: 0.12 }) });
-        paper.cover(st.cam);
+        (paperHi || paper).cover(st.cam);
         const pulled = t >= tA + 0.09;
         jade.set({ x: jx, y: jy, anim: pulled ? 'draw_rainbow' : 'idle', t: t - tA, pencil: pulled, facing: -1 });
+        if (rbStream) rbStream([jade], t);   // half1_v4: the shaded, animated rainbow (art_hi.js)
         if (!pulled) sparkle(batch, t, tA, jx, jy + 40, { n: 4, r: 6 });
         sparkle(batch, t, tA + 0.09, jx + 2, jy + 38, { n: 6, r: 12, color: PAL.capBlue });
         const r = 90 * T.span(t, STABS[0], STABS[0] + 0.35, T.ease.out);
@@ -194,7 +233,7 @@ export async function setup(ctx) {
           const x = 70 + age * 260; if (x > 98 || age > 0.4) continue;
           batch.draw('arc' + [8, 12, 16, 20, 24][Math.min(4, Math.floor(age * 16))], x, 52);
         }
-        const on = t >= hitT; sw.material.setMap(on ? swOn : swOff); sw.place(112, 30);
+        const on = t >= hitT; if (HP) sw.setRect(on ? 0.5 : 0, 0, 0.5, 1); else sw.material.setMap(on ? swOn : swOff); sw.place(112, 30);
         sw.material.uniforms.flash.value = T.exactFrame(t, [hitT]) ? 1 : 0;
         if (on) sparkle(batch, t, hitT, 112, 52, { n: 8, r: 16, color: PAL.white });
         // running: bob on the 8ths, a highlight sweeps the strokes in stroke order, flowers pop out
@@ -230,8 +269,10 @@ export async function setup(ctx) {
         if (T.exactFrame(t, [gulp])) hat.flash = 0.8; else hat.flash = 0;
         sparkle(batch, t, gulp, P[1][0], P[1][1] - 10, { n: 10, r: 20, color: PAL.yellow });
         const drop = T.span(t, drop0, clack, T.ease.inQuad);
-        if (t >= drop0) { cart.visible = true; const cy = t >= clack ? 46 : 92 + (46 - 92) * drop; cart.place(KX, cy); label.visible = true; label.place(KX, cy + 21); }
-        cons.material.setMap(t >= clack ? consoleOn : consoleOff); cons.place(KX, 30);
+        if (t >= drop0 && HP) { cart.visible = true; const seat = 30 + HP.seat, cy = t >= clack ? seat + Math.round(2 * Math.max(0, 1 - (t - clack) * 12)) * 0.5 : 96 + (seat - 96) * drop; cart.place(KX + HP.dx, cy, false); label.visible = true; label.place(KX + HP.dx, cy + 11); }
+        else if (t >= drop0) { cart.visible = true; const cy = t >= clack ? 46 : 92 + (46 - 92) * drop; cart.place(KX, cy); label.visible = true; label.place(KX, cy + 21); }
+        if (HP) { const u0 = t >= clack ? 0.5 : 0; cons.setRect(u0, 0, 0.5, 1); HP.front.setRect(u0, 0, 0.5, HP.fh); HP.front.place(KX, 30); } else cons.material.setMap(t >= clack ? consoleOn : consoleOff);
+        cons.place(KX, 30);
         dust(batch, t, clack, KX, 52, { n: 6, seed: 9, spread: 22 });
         sparkle(batch, t, STABS[3], KX, 90, { n: 12, r: 34, dur: 0.6, color: PAL.yellow });
         sparkle(batch, t, clack, KX - 10, 70, { n: 6, r: 16, color: PAL.white });

@@ -1,0 +1,239 @@
+<title>Jade Face Picks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* layout: one working column; a three-up comparison bench at the top, reference sheets below, the pick form last */
+:root {
+  --bg: #f3f1ee; --panel: #fbfaf8; --ink: #1f1c1e; --muted: #6b6468; --line: #d9d4cf;
+  --accent: #e8742a; --accent-ink: #ffffff; --chip: #e9e5e0; --stage: #dcd0c0;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b191b; --panel: #252225; --ink: #efeae6; --muted: #a39b9f; --line: #3a3539;
+  --accent: #f08a45; --accent-ink: #1b191b; --chip: #322e31; --stage: #dcd0c0; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1b191b; --panel: #252225; --ink: #efeae6; --muted: #a39b9f; --line: #3a3539;
+  --accent: #f08a45; --accent-ink: #1b191b; --chip: #322e31; --stage: #dcd0c0; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 4px; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); margin-top: 8px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.note { color: var(--muted); font-size: 14px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bar button { font: 500 14px var(--body); color: var(--ink); background: var(--chip); border: 1px solid transparent; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.bar button:hover { border-color: var(--line); }
+.bar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.bar button:focus-visible, .pick input:focus-visible, textarea:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.bench { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cand { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cand h3 { font-family: var(--display); font-size: 17px; font-weight: 600; margin: 0; }
+.cand .tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.stage { background: var(--stage); border-radius: 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; padding: 8px; min-height: 180px; }
+.stage img { image-rendering: pixelated; display: block; max-width: 100%; height: auto; }
+.stage .small { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.stage .small span { font-family: var(--mono); font-size: 10px; color: #5b5048; }
+.missing { grid-column: 1 / -1; align-self: center; text-align: center; color: #5b5048; font-size: 14px; padding: 40px 10px; }
+.cand ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+.cand ul li + li { margin-top: 3px; }
+
+.sheet { overflow-x: auto; background: var(--stage); border-radius: 8px; border: 1px solid var(--line); }
+.sheet img { display: block; min-width: 900px; width: 100%; height: auto; }
+
+.pick { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+.pick fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pick legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.pick label { display: flex; gap: 8px; align-items: baseline; }
+.pick .full { grid-column: 1 / -1; }
+textarea { width: 100%; min-height: 96px; box-sizing: border-box; font: 400 14px/1.5 var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; resize: vertical; }
+.copy { font: 600 14px var(--body); background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 10px 18px; cursor: pointer; }
+.copyrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#out { font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 0; user-select: all; }
+@media (max-width: 860px) { .bench { grid-template-columns: 1fr; } .pick { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">models r7 · face · 32 × 44 voxel grid</div>
+    <h1>Jade's new 3D face: pick a direction</h1>
+    <p class="lede">Three candidates for the face on the 3D model, each drawn natively on a 32-voxel-wide grid. The current 3D face was drawn 16 wide and doubled. The first two sections are real engine renders on the new r7 body; the comparison bench below them is the 2D design view, where the hair, bun and collar are stand-ins.</p>
+  </header>
+
+  <section aria-labelledby="h-3d">
+    <div>
+      <h2 id="h-3d">In the engine, in the cut</h2>
+      <p class="note">Rows are 1:41 (the close-up), 2:30 and 2:36. Columns: C as the show drives it, C smile, C singing, then B as driven and B smile. Hair is down in all three shots.</p>
+    </div>
+    <div class="sheet"><img src="img/3d_show_faces.jpg" alt="Engine renders of faces C and B at three moments in the video" loading="lazy"></div>
+    <div class="bar" id="e3bar" role="group" aria-label="Engine expression sheet">
+      <button type="button" data-e3="3d_emotes_C.jpg" aria-pressed="true">Candidate C, all expressions</button>
+      <button type="button" data-e3="3d_emotes_B.jpg" aria-pressed="false">Candidate B, all expressions</button>
+      <button type="button" data-e3="3d_jaw.jpg" aria-pressed="false">Jaw: current vs wider</button>
+    </div>
+    <p class="note">Each cell: 2D design, engine front view, engine three-quarter view.</p>
+    <div class="sheet"><img id="e3img" src="img/3d_emotes_C.jpg" alt="Engine renders of every expression" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-body">
+    <div>
+      <h2 id="h-body">The new body</h2>
+      <p class="note">Top row is the current model, bottom row the new one, still wearing the old face here. About 6.1 heads tall, matching the PixelLab sprite you liked.</p>
+    </div>
+    <div class="bar" id="bodybar" role="group" aria-label="Hair variant">
+      <button type="button" data-body="3d_body_up.jpg" aria-pressed="true">Bun up</button>
+      <button type="button" data-body="3d_body_down.jpg" aria-pressed="false">Hair down</button>
+    </div>
+    <div class="sheet"><img id="bodyimg" src="img/3d_body_up.jpg" alt="Current and new 3D body, front, three-quarter, side and back" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-bench">
+    <div>
+      <h2 id="h-bench">Compare the three, expression by expression</h2>
+      <p class="note">Large image is design size. The two small ones are true screen sizes: a close-up (face 200 px wide) and a mid shot (60 px).</p>
+    </div>
+    <div class="bar" id="emotes" role="group" aria-label="Expression"></div>
+    <div class="bench" id="bench"></div>
+  </section>
+
+  <section aria-labelledby="h-ba">
+    <div>
+      <h2 id="h-ba">Against what exists</h2>
+      <p class="note">Left to right: the current 3D head, candidate C, your approved paper art, and the PixelLab sprite, all at the same face width.</p>
+    </div>
+    <div class="sheet"><img src="img/sheet_before_after.png" alt="Current 3D head, candidate C, approved paper art and PixelLab sprite at three sizes" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-lip">
+    <div>
+      <h2 id="h-lip">Lip-sync mouths</h2>
+      <p class="note">The seven shapes the engine already drives from the vocal: rest, A, E, O, U, M, F, plus the big sung and shouted vowels.</p>
+    </div>
+    <div class="bar" id="lipbar" role="group" aria-label="Lip-sync design">
+      <button type="button" data-lip="sheet_lipsync.png" aria-pressed="true">Candidate C</button>
+      <button type="button" data-lip="sheet_lipsync_B.png" aria-pressed="false">Candidate B</button>
+    </div>
+    <div class="sheet"><img id="lipimg" src="img/sheet_lipsync.png" alt="Lip-sync mouth shapes" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-eyes">
+    <div>
+      <h2 id="h-eyes">Eye direction and blink (candidate C)</h2>
+      <p class="note">The iris moves inside the eye and the catchlight travels with it. Blink has three steps: open, half, closed.</p>
+    </div>
+    <div class="sheet"><img src="img/sheet_look.png" alt="Eyes looking left, right, up, down and diagonally" loading="lazy"></div>
+    <div class="sheet"><img src="img/sheet_blink.png" alt="Blink steps" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-jaw">
+    <div>
+      <h2 id="h-jaw">Jaw shape</h2>
+      <p class="note">The current 3D jaw is about two voxels narrower per side than the paper art at mouth height, so it reads long and V-shaped. The proposal widens and rounds the chin. Everything above uses the current jaw.</p>
+    </div>
+    <div class="sheet"><img src="img/sheet_shape.png" alt="Current jaw next to the proposed wider, rounder chin" loading="lazy"></div>
+  </section>
+
+  <section aria-labelledby="h-pick">
+    <h2 id="h-pick">Your pick</h2>
+    <form class="pick" id="pick">
+      <fieldset>
+        <legend>Face</legend>
+        <label><input type="radio" name="face" id="face-a" value="A"> A, paper-literal</label>
+        <label><input type="radio" name="face" id="face-b" value="B"> B, PixelLab sprite up-res</label>
+        <label><input type="radio" name="face" id="face-c" value="C"> C, hybrid (recommended)</label>
+        <label><input type="radio" name="face" id="face-mix" value="mix"> A mix, described below</label>
+      </fieldset>
+      <fieldset>
+        <legend>Jaw</legend>
+        <label><input type="radio" name="jaw" id="jaw-cur" value="current"> Keep the current jaw</label>
+        <label><input type="radio" name="jaw" id="jaw-new" value="wider"> Wider, rounder chin (proposed)</label>
+      </fieldset>
+      <fieldset class="full">
+        <legend>Hair down</legend>
+        <label><input type="radio" name="hair" id="hair-ok" value="fine"> Fine as it is</label>
+        <label><input type="radio" name="hair" id="hair-fix" value="needs work"> Needs another pass (say what in the notes)</label>
+      </fieldset>
+      <div class="full">
+        <label for="notes" style="font-weight:600;display:block;margin-bottom:6px">Notes</label>
+        <textarea id="notes" placeholder="Eyes, brows, mouth, blush, any expression that looks wrong…"></textarea>
+      </div>
+      <div class="full copyrow">
+        <button type="submit" class="copy" id="copybtn">Copy answers</button>
+        <span class="note" id="copied" aria-live="polite"></span>
+      </div>
+      <pre id="out" class="full" hidden></pre>
+    </form>
+  </section>
+</div>
+
+<script>
+(function () {
+  var EMOTES = [["neutral", "Neutral"], ["smile", "Smile"], ["sing_soft", "Singing, eyes closed"], ["shout", "Shout"], ["laugh", "Laugh"], ["determined", "Determined"], ["surprised", "Surprised"], ["blink", "Blink"]];
+  var CANDS = [
+    { id: "A", name: "A · paper-literal", tag: "closest to the paper art", has: ["neutral", "smile", "sing_soft"],
+      notes: ["Brown iris with pupil, full lips", "Smallest eyes; weakest in mid shots", "Only three expressions built"] },
+    { id: "B", name: "B · sprite up-res", tag: "the jade_v3_hi face, scaled to 32", has: null,
+      notes: ["Reads best in mid shots", "Near-black iris, heaviest lash, strong blush", "Furthest from the paper likeness"] },
+    { id: "C", name: "C · hybrid", tag: "paper layout, sprite eyes · recommended", has: null,
+      notes: ["Brown eyes with a cool catchlight, natural pink mouth", "Smile vs neutral is subtle in mid shots", "Brows may be a touch thin"] }
+  ];
+  var bench = document.getElementById("bench"), bar = document.getElementById("emotes"), cur = "neutral";
+  CANDS.forEach(function (c) {
+    var el = document.createElement("article"); el.className = "cand";
+    el.innerHTML = '<div><h3>' + c.name + '</h3><div class="tag">' + c.tag + '</div></div><div class="stage" id="stage-' + c.id + '"></div><ul>' + c.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul>";
+    bench.appendChild(el);
+  });
+  function show(e) {
+    cur = e;
+    CANDS.forEach(function (c) {
+      var st = document.getElementById("stage-" + c.id);
+      if (c.has && c.has.indexOf(e) < 0) { st.innerHTML = '<div class="missing">Not built for this candidate.</div>'; return; }
+      var b = "img/" + c.id + "_" + e;
+      st.innerHTML = '<img src="' + b + '_big.png" alt="Candidate ' + c.id + ', ' + e + ', design size">' +
+        '<div class="small"><img src="' + b + '_200.png" alt="Close-up size" width="132"><span>close-up</span>' +
+        '<img src="' + b + '_60.png" alt="Mid-shot size" width="40"><span>mid shot</span></div>';
+    });
+    Array.prototype.forEach.call(bar.children, function (b) { b.setAttribute("aria-pressed", b.dataset.e === e ? "true" : "false"); });
+  }
+  EMOTES.forEach(function (p) {
+    var b = document.createElement("button"); b.type = "button"; b.id = "emote-" + p[0]; b.dataset.e = p[0]; b.textContent = p[1];
+    b.addEventListener("click", function () { show(p[0]); }); bar.appendChild(b);
+  });
+  show(cur);
+
+  var lipbar = document.getElementById("lipbar"), lipimg = document.getElementById("lipimg");
+  lipbar.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    lipimg.src = "img/" + b.dataset.lip;
+    Array.prototype.forEach.call(lipbar.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+
+  [["e3bar", "e3img", "e3"], ["bodybar", "bodyimg", "body"]].forEach(function (t) {
+    var barEl = document.getElementById(t[0]), img = document.getElementById(t[1]);
+    barEl.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      img.src = "img/" + b.dataset[t[2]];
+      Array.prototype.forEach.call(barEl.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    });
+  });
+
+  var form = document.getElementById("pick"), out = document.getElementById("out"), copied = document.getElementById("copied");
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = form.querySelector('input[name="face"]:checked'), j = form.querySelector('input[name="jaw"]:checked'), h = form.querySelector('input[name="hair"]:checked');
+    var text = "r7 face review:\nface: " + (f ? f.value : "(no pick)") + "\njaw: " + (j ? j.value : "(no pick)") + "\nhair down: " + (h ? h.value : "(no pick)") + "\nnotes: " + (document.getElementById("notes").value.trim() || "(none)");
+    out.textContent = text; out.hidden = false;
+    var done = function () { copied.textContent = "Copied. Paste it into the chat."; };
+    var fallback = function () { var r = document.createRange(); r.selectNodeContents(out); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); copied.textContent = "Selected below. Copy it and paste it into the chat."; };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>

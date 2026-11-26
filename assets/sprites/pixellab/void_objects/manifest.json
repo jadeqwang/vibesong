@@ -1,0 +1,743 @@
+{
+ "grid": "640x360 (1 sprite px = 0.5 world unit)",
+ "palette": [
+  "#26262b",
+  "#2e2e33",
+  "#3a3a40",
+  "#4a4a50",
+  "#5c5c63",
+  "#6b6b72",
+  "#82828a",
+  "#9a9aa2",
+  "#efe6d2"
+ ],
+ "layers": {
+  "parallax": "far, scroll 0.3-0.5x",
+  "back": "behind heroes and built level, scroll 1x",
+  "prop": "same plane as the level, still behind heroes/hanzi/HUD"
+ },
+ "objects": [
+  {
+   "name": "terrain_tile",
+   "file": "terrain_tile.png",
+   "size": [
+    32,
+    40
+   ],
+   "family": "terrain",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "one loose cap slab, corner rubbed out (composited from tiles_trial/candM_mix; may drift/bob slowly, 1 px steps)"
+  },
+  {
+   "name": "terrain_slab3",
+   "file": "terrain_slab3.png",
+   "size": [
+    96,
+    63
+   ],
+   "family": "terrain",
+   "verdict": "core",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "three cap slabs + hanging brick, right end erased (composited from tiles_trial/candM_mix; may drift/bob slowly, 1 px steps)"
+  },
+  {
+   "name": "terrain_column",
+   "file": "terrain_column.png",
+   "size": [
+    34,
+    95
+   ],
+   "family": "terrain",
+   "verdict": "core",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "broken column, eraser swipe through it (composited from tiles_trial/candM_mix; may drift/bob slowly, 1 px steps)"
+  },
+  {
+   "name": "terrain_brick",
+   "file": "terrain_brick.png",
+   "size": [
+    52,
+    59
+   ],
+   "family": "terrain",
+   "verdict": "reserve",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "brick fragment, no cap (composited from tiles_trial/candM_mix; may drift/bob slowly, 1 px steps)"
+  },
+  {
+   "name": "terrain_step",
+   "file": "terrain_step.png",
+   "size": [
+    64,
+    96
+   ],
+   "family": "terrain",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "two-height corner of the level (composited from tiles_trial/candM_mix; may drift/bob slowly, 1 px steps)"
+  },
+  {
+   "name": "terrain_ghost",
+   "file": "terrain_ghost.png",
+   "size": [
+    96,
+    40
+   ],
+   "family": "terrain",
+   "verdict": "core",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "slab run almost fully erased: pencil trace + one surviving half tile (composited from tiles_trial/candM_mix; may drift/bob slowly, 1 px steps)"
+  },
+  {
+   "name": "terrain_bits_a",
+   "file": "terrain_bits_a.png",
+   "size": [
+    8,
+    8
+   ],
+   "family": "terrain",
+   "verdict": "reserve",
+   "layer": "parallax",
+   "animates": false,
+   "frames": 1,
+   "note": "far debris (composited from tiles_trial/candM_mix; may drift/bob slowly, 1 px steps)"
+  },
+  {
+   "name": "terrain_bits_b",
+   "file": "terrain_bits_b.png",
+   "size": [
+    32,
+    16
+   ],
+   "family": "terrain",
+   "verdict": "core",
+   "layer": "parallax",
+   "animates": false,
+   "frames": 1,
+   "note": "far debris (composited from tiles_trial/candM_mix; may drift/bob slowly, 1 px steps)"
+  },
+  {
+   "name": "terrain_slab_missing",
+   "file": "terrain_slab_missing.png",
+   "size": [
+    96,
+    64
+   ],
+   "family": "terrain",
+   "verdict": "core",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "slab run where the middle tile failed to load: missing-texture tile + spinner goes above it (composited from tiles_trial/candM_mix; may drift/bob slowly, 1 px steps)"
+  },
+  {
+   "name": "brace_open_giant",
+   "file": "brace_open_giant.png",
+   "size": [
+    63,
+    96
+   ],
+   "family": "programming",
+   "verdict": "core",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "unclosed { monument, 96 px: tall enough to stand beside (heroes ~84 px)"
+  },
+  {
+   "name": "brace_close_fallen",
+   "file": "brace_close_fallen.png",
+   "size": [
+    94,
+    32
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "the matching }, toppled and cracked: why the block never closed"
+  },
+  {
+   "name": "tpose_dummy",
+   "file": "tpose_dummy.png",
+   "size": [
+    96,
+    96
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "default untextured character in T-pose, hero scale; keep it dim and far from the heroes"
+  },
+  {
+   "name": "blockout_stairs",
+   "file": "blockout_stairs.png",
+   "size": [
+    96,
+    75
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "greybox stairs with dev-checker texture that stop in mid-air"
+  },
+  {
+   "name": "rubber_duck",
+   "file": "rubber_duck.png",
+   "size": [
+    33,
+    33
+   ],
+   "family": "programming",
+   "verdict": "core",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "rubber-duck debugging; may bob 1 px"
+  },
+  {
+   "name": "axis_gizmo",
+   "file": "axis_gizmo.png",
+   "size": [
+    53,
+    53
+   ],
+   "family": "programming",
+   "verdict": "core",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "world-origin XYZ gizmo"
+  },
+  {
+   "name": "missing_texture_cube",
+   "file": "missing_texture_cube.png",
+   "size": [
+    47,
+    51
+   ],
+   "family": "programming",
+   "verdict": "core",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "missing-texture checkerboard block (grey, not magenta: colour is rationed)"
+  },
+  {
+   "name": "todo_sign",
+   "file": "todo_sign.png",
+   "size": [
+    39,
+    52
+   ],
+   "family": "programming",
+   "verdict": "core",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "blank PixelLab signboard, TODO set in code (PressStart2P 8 px)"
+  },
+  {
+   "name": "brace_statue",
+   "file": "cut/brace_statue.png",
+   "size": [
+    29,
+    56
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "small { on a plinth (alt to brace_open_giant)"
+  },
+  {
+   "name": "bug_top",
+   "file": "cut/bug_top.png",
+   "size": [
+    33,
+    31
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "alt bug, top view"
+  },
+  {
+   "name": "editor_camera",
+   "file": "cut/editor_camera.png",
+   "size": [
+    46,
+    40
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "editor camera object"
+  },
+  {
+   "name": "tpose_small",
+   "file": "cut/tpose_small.png",
+   "size": [
+    54,
+    55
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "parallax",
+   "animates": false,
+   "frames": 1,
+   "note": "small far T-pose (alt to tpose_dummy)"
+  },
+  {
+   "name": "spinner",
+   "file": "spinner.png",
+   "size": [
+    45,
+    45
+   ],
+   "family": "programming",
+   "verdict": "core",
+   "layer": "back",
+   "animates": true,
+   "frames": 8,
+   "note": "loading spinner, 8 frames clockwise; hang it over an unloaded terrain chunk",
+   "strip": "spinner_strip.png",
+   "fps": 8
+  },
+  {
+   "name": "call_stack",
+   "file": "cut/call_stack.png",
+   "size": [
+    45,
+    57
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "a stack of frames (reads as a paper stack without a caption)"
+  },
+  {
+   "name": "capsule_collider",
+   "file": "capsule_collider.png",
+   "size": [
+    30,
+    54
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "wireframe capsule collider, the invisible pill round a character"
+  },
+  {
+   "name": "broken_image",
+   "file": "broken_image.png",
+   "size": [
+    44,
+    44
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "broken-image icon"
+  },
+  {
+   "name": "semicolon_stone",
+   "file": "semicolon_stone.png",
+   "size": [
+    29,
+    55
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "the missing semicolon, carved as a little monument"
+  },
+  {
+   "name": "pointer_sign",
+   "file": "cut/pointer_sign.png",
+   "size": [
+    45,
+    52
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "arrow sign pointing at nothing (reads as an ordinary signpost)"
+  },
+  {
+   "name": "null_crate",
+   "file": "null_crate.png",
+   "size": [
+    46,
+    53
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "placeholder crate, label \"null\" set in code"
+  },
+  {
+   "name": "text_cursor",
+   "file": "text_cursor.png",
+   "size": [
+    20,
+    43
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": true,
+   "frames": 2,
+   "note": "I-beam text cursor, blink on/ghost (2 frames, ~0.5 s each; snap to the beat)",
+   "strip": "text_cursor_strip.png",
+   "fps": 2
+  },
+  {
+   "name": "brace_fallen_small",
+   "file": "cut/brace_fallen_small.png",
+   "size": [
+    52,
+    43
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "small toppled } (alt)"
+  },
+  {
+   "name": "arrow_cursor",
+   "file": "arrow_cursor.png",
+   "size": [
+    34,
+    54
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "the mouse pointer itself, parked"
+  },
+  {
+   "name": "warning_sign",
+   "file": "warning_sign.png",
+   "size": [
+    46,
+    54
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "compiler warning on a post"
+  },
+  {
+   "name": "floppy_disk",
+   "file": "cut/floppy_disk.png",
+   "size": [
+    47,
+    46
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "unsaved work"
+  },
+  {
+   "name": "error_dialog",
+   "file": "cut/error_dialog.png",
+   "size": [
+    52,
+    43
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "empty error dialog"
+  },
+  {
+   "name": "terminal_window",
+   "file": "cut/terminal_window.png",
+   "size": [
+    52,
+    47
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": ">_ terminal window (the scene already has a prompt box: avoid 44.5-54.8 s)"
+  },
+  {
+   "name": "hourglass",
+   "file": "cut/hourglass.png",
+   "size": [
+    30,
+    53
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "wait cursor"
+  },
+  {
+   "name": "spawn_flag",
+   "file": "cut/spawn_flag.png",
+   "size": [
+    26,
+    54
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "spawn-point marker"
+  },
+  {
+   "name": "light_gizmo",
+   "file": "cut/light_gizmo.png",
+   "size": [
+    47,
+    50
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "editor light gizmo"
+  },
+  {
+   "name": "primitives",
+   "file": "primitives.png",
+   "size": [
+    57,
+    39
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "default primitives: sphere, cylinder, cone (complements the wireframe cubes)"
+  },
+  {
+   "name": "magnifier",
+   "file": "cut/magnifier.png",
+   "size": [
+    48,
+    49
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "inspect tool"
+  },
+  {
+   "name": "gear",
+   "file": "cut/gear.png",
+   "size": [
+    46,
+    48
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "settings cog"
+  },
+  {
+   "name": "tombstone_404",
+   "file": "tombstone_404.png",
+   "size": [
+    41,
+    47
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "404: level not found (text is the model's, checked legible)"
+  },
+  {
+   "name": "brackets_pair",
+   "file": "cut/brackets_pair.png",
+   "size": [
+    47,
+    48
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "[ ] an empty array as two stones"
+  },
+  {
+   "name": "loop_arrow",
+   "file": "cut/loop_arrow.png",
+   "size": [
+    47,
+    51
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "infinite loop; may rotate in 90-degree steps"
+  },
+  {
+   "name": "bug_side",
+   "file": "bug_side.png",
+   "size": [
+    41,
+    27
+   ],
+   "family": "programming",
+   "verdict": "core",
+   "layer": "prop",
+   "animates": true,
+   "frames": 2,
+   "note": "ONE bug, scuttling away off-screen (2 frames, legs shift); the only hint of the bug battle",
+   "strip": "bug_side_strip.png",
+   "fps": 12
+  },
+  {
+   "name": "gutter_breakpoint",
+   "file": "gutter_breakpoint.png",
+   "size": [
+    26,
+    92
+   ],
+   "family": "programming",
+   "verdict": "reserve",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "strip of editor line numbers with one breakpoint dot (procedural)"
+  },
+  {
+   "name": "missing_texture_tile",
+   "file": "missing_texture_tile.png",
+   "size": [
+    32,
+    32
+   ],
+   "family": "programming",
+   "verdict": "core",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "32 px checker tile, same grid as the terrain tiles (procedural)"
+  },
+  {
+   "name": "dangling_pointer",
+   "file": "cut/dangling_pointer.png",
+   "size": [
+    84,
+    22
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "ptr -> ... nothing (procedural)"
+  },
+  {
+   "name": "ghost_platform",
+   "file": "cut/ghost_platform.png",
+   "size": [
+    96,
+    20
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "back",
+   "animates": false,
+   "frames": 1,
+   "note": "// commented-out platform (procedural)"
+  },
+  {
+   "name": "nan_block",
+   "file": "cut/nan_block.png",
+   "size": [
+    32,
+    32
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": false,
+   "frames": 1,
+   "note": "NaN placeholder block (procedural)"
+  },
+  {
+   "name": "bug_tiny",
+   "file": "cut/bug_tiny.png",
+   "size": [
+    14,
+    10
+   ],
+   "family": "programming",
+   "verdict": "cut",
+   "layer": "prop",
+   "animates": true,
+   "frames": 2,
+   "note": "smaller procedural bug (alt)",
+   "strip": "cut/bug_tiny_strip.png",
+   "fps": 12
+  }
+ ]
+}

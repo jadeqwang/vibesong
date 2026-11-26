@@ -24,6 +24,13 @@ import { makeTurnUI } from './turn_ui.js';
 import { LAUNCH } from '../act2/launch_set.js';
 import { R4, ensurePB, ensureR4 } from './prebattle_props.js';
 import { MotionTrack, keyedClip } from '../../core/motion/index.js';
+import { WALK_R11, addHymoClips } from '../../core/motion/hymo.js';
+import { PANTS } from '../../core/heromodels/cast_r10.js';
+import { WALK_KEYA, keyAClips, keyAWrap, keyALayers } from '../../core/heromodels/walk_keyA.js';   // (walk_keyA) opt-in ?walk=keyA
+import { WALK_MB, mocapBSetup, mocapBLayers } from '../../core/motion/mocapB.js';   // (walk_mocapB) opt-in ?walk=mocapB
+import { WALK_MIX, mixSetup, mixLayers } from '../../core/motion/walkMix.js';   // (walk_mix) opt-in ?walk=mix | mix0
+import { densFor } from '../../core/art2d.js';
+import { upgradeVoidWall, voidWallUpdate } from '../act2/void_bg.js';
 
 const DEG = Math.PI / 180;
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -123,6 +130,11 @@ const V48 = { dip: { jade: 3.4, charlie: 3.0, max: 3.2 },   // knee-dip depth on
   grooveMask: { jade: { body: 0.3, head: 0.45, shoulderR: 0.35, elbowR: 0.3, shoulderL: 0.4, elbowL: 0.35 },
     charlie: { body: 0.35, head: 0.5, shoulderR: 0.4, elbowR: 0.35, shoulderL: 0.4, elbowL: 0.35 }, max: { body: 0.4, head: 0.55 } },
   twirl: [83.70, 84.10], hop: 7, tip: [83.95, 84.6] };
+// (walk_r11) OPT-IN (?walk= / render.js --walk): the walk-dance gait from HY-Motion text-to-motion clips (core/motion/hymo.js) instead
+// of the UAL walk; same paths, beat-locked footfalls, camera and action layers. gait = per-hero walk clip; groove = keep the UAL 'dance'
+// upper-body layer (Max keeps his: arms on the Strat); spin = Jade's twirl limbs from the HY spin take (replaces the keyed tuck).
+const R11 = { hymo: { gait: { jade: 'hy_skip', charlie: 'hy_strut', max: 'hy_strut' }, groove: { max: true }, spin: [0.12, 0.7] },
+  hymo2: { gait: { jade: 'hy_strut', charlie: 'hy_skip', max: 'hy_skip' }, groove: { max: true, jade: true, charlie: true }, spin: [0.12, 0.7] } }[WALK_R11] || null;
 const V44 = {
   go: { jade: 82.294, max: 82.294, charlie: 82.706 },        // step-off: Jade + Max on the 82.294 accent, Charlie a beat later
   mps: { jade: 1.46, charlie: 1.66, max: 1.68 },             // walking speeds (m/s): Max / Charlie draw level, then ahead (echelon)
@@ -235,7 +247,7 @@ function heroes(t) {
 export function ensureTurnProps(W, lib) {
   if (!W._turnProps) W._turnProps = buildTurnProps(W, lib).then((TP) => {
     const P = W.props; const r0 = W.reset;
-    W.reset = function () { r0.call(this); TP.root.visible = false; if (P.drawnStrip) P.drawnStrip.visible = true; P.boomer.scale.set(1, 1, 1); };
+    W.reset = function () { r0.call(this); TP.root.visible = false; TP.swapHi(false); if (P.drawnStrip) P.drawnStrip.visible = true; P.boomer.scale.set(1, 1, 1); };
     return TP;
   });
   return W._turnProps;
@@ -249,6 +261,7 @@ export async function turnCarry(ctx, W) {
     update(t, party) {
       const s = t - T.snap(te); if (s < -1e-6 || s > 1.0) return;
       TP.root.visible = true; if (P.drawnStrip) P.drawnStrip.visible = false;
+      TP.swapHi(t < IMP() - 1e-6);   // half1_v3: 2x brick / plate / wire / cube textures through the flat 2D phase only (no-op without art2d 'pl')
       TP.root.children.forEach((o) => (o.visible = false));
       roadState(TP, t);
       TP.switches.forEach((g, i) => (g.visible = i === 3)); TP.pings.forEach((g, i) => (g.visible = g.visible && i === 3)); TP.lips.forEach((g) => (g.visible = false));
@@ -334,9 +347,10 @@ const CUTS = [
 
 export async function setup(ctx) {
   const W = await getWorld(ctx);
-  const { width, height } = ctx; const aspect = width / height; const pix2D = height / 180;
+  const { width, height } = ctx; const aspect = width / height; const pix2D = height / (180 * densFor(ctx.entry));   // art2d 'pl': the 2D phase on the double-density grid
   const P = W.props;
   P.voidWall.userData.setBreak(APEX.jade[0], APEX.jade[1], 1500);
+  upgradeVoidWall(P.voidWall.material); const DENS2D = densFor(ctx.entry);   // half1_v3: the 2D phase's void = Act II's editor canvas (act2/void_bg.js; no-op without art2d 'pl')
   const TP = await ensureTurnProps(W, ctx.lib);
   if (P.gate2) csTagObject(P.gate2);   // (v4b H9) the 3D 出发 strokes keep their rainbow under the colour script
   const ui = await makeTurnUI(ctx, { impact: CUE.impact });
@@ -346,11 +360,13 @@ export async function setup(ctx) {
   const treeTip = (k) => tips[k];
 
   // (v43 walk) mocap heroes for the 3D causeway (see W_LAND above); null on the default (carve / 1.25) path = the voxel table
+  const KAI = {};   // (walk_keyA) per-hero info from keyAWrap
   const MO = R4 ? await (async () => {
     const PB = await ensurePB(W), R = await ensureR4(W, ctx), F = R.figs;
+    if (R11) await addHymoClips(R.clips);   // (walk_r11)
     const land = { jade: chuteAt(W_LAND.jade).x + 9, charlie: STAND.charlie, max: chuteAt(W_LAND.max).x - 10 };
     const LANDO = { jade: { v: 300, recover: 0.24, settle: false, tail: 0 }, charlie: { v: 160, recover: 0.28, settle: false, tail: 0 }, max: { v: 320, recover: 0.32, settle: false, tail: 0 } };
-    const mk = (n) => new MotionTrack(R.clips, { t0: W_LAND[n], pos: [land[n], ZOF[n]], heading: (n === 'charlie' ? 30 : 40) * DEG, unit: F[n].unit, ground: () => 0, timing: T, name: 'turn_' + n }).land(LANDO[n]);
+    const mk = (n) => new MotionTrack(R.clips, { t0: W_LAND[n], pos: [land[n], ZOF[n]], heading: (n === 'charlie' ? 30 : 40) * DEG, unit: F[n].unit, ground: () => 0, timing: T, name: 'turn_' + n, ...(R11 ? { gaits: { walk: R11.gait[n] } } : {}) }).land(LANDO[n]);
     const tF = {}; for (const n of ['jade', 'charlie', 'max']) tF[n] = mk(n).build().t1;   // the landing's end = the path's start
     if (WALK_V44) {   // (v44 walk) the walk: own paths, footfalls on the beat
       const M = (R.clips.meta?.designPerMetre || 48.82) * F.jade.unit; const paths = walkPaths44(land, tF, M); const tr = {};
@@ -365,9 +381,18 @@ export async function setup(ctx) {
         const spin = (t) => { if (WALK_V48 !== 'twirl') return null; const [a, b] = V48.twirl; if (t <= a || t >= b) return null; const u = (t - a) / (b - a);
           return { h: 2 * Math.PI * u * u * (3 - 2 * u), y: V48.hop * Math.sin(Math.PI * u) }; };
         const wrap = (n) => { const w = Object.create(tr[n]); w.id = null;
-          w.state = (t) => { const s0 = tr[n].state(t); const sp = n === 'jade' ? spin(t) : null; return { ...s0, y: s0.y - dip(n, t) + (sp ? sp.y : 0), h: s0.h + (sp ? sp.h : 0) }; }; return w; };
+          w.state = (t) => { const s0 = tr[n].state(t); const sp = n === 'jade' ? spin(t) : null; return { ...s0, y: s0.y - dip(n, t) + (sp ? sp.y : 0), h: s0.h + (sp ? sp.h : 0) }; };
+          if (PANTS && n === 'jade' && WALK_V48 === 'twirl') pantsLand(w, tr[n]);   // (pants_r12)
+          if (WALK_KEYA) KAI[n] = keyAWrap(n, w, paths[n].go);   // (walk_keyA)
+          return w; };
+        // (pants_r12) OPT-IN ?pants=v1: a foot contact that starts inside the twirl was locked at a mid-spin heading (up to ~300 deg round),
+        // so after the hop that foot planted crossed under her and far behind (a crossed deep lunge, the pelvis dropping ~13 u). Those
+        // contacts now start when the spin has finished: the landing foot plants where the finished twirl puts it.
+        const pantsLand = (w, base) => { const [a, b] = V48.twirl; const C = {};
+          for (const sd of ['R', 'L']) C[sd] = base.contacts[sd].map((iv) => (iv.t0 > a && iv.t0 < b + 0.02 && iv.t1 > b + 0.06 ? { ...iv, t0: b + 0.02 } : iv));
+          w.contacts = C; console.log(`[engine] [pants r12] twirl landing contacts: ${['R', 'L'].map((sd) => sd + ' ' + base.contacts[sd].filter((iv) => iv.t1 > a - 0.3 && iv.t0 < b + 0.6).map((iv) => iv.t0.toFixed(2) + '-' + iv.t1.toFixed(2)).join(',') + ' -> ' + C[sd].filter((iv) => iv.t1 > a - 0.3 && iv.t0 < b + 0.6).map((iv) => iv.t0.toFixed(2) + '-' + iv.t1.toFixed(2)).join(',')).join('; ')}`); };
         tw = { jade: wrap('jade'), charlie: wrap('charlie'), max: wrap('max') };
-        const C = R.clips.clips;   // synthetic keyed layers (new names only; the shared library is otherwise untouched)
+        const C = R.clips.clips; if (WALK_KEYA) keyAClips(C);   // (walk_keyA)   // synthetic keyed layers (new names only; the shared library is otherwise untouched)
         if (!C.v48_tip) C.v48_tip = keyedClip('v48_tip', [[0, {}], [0.4, { shoulderR: [-15, 0, 100], elbowR: [0, 0, 128] }], [0.62, { shoulderR: [-15, 0, 100], elbowR: [0, 0, 128], head: [0, 0, -14] }], [1, { shoulderR: [-12, 0, 96], elbowR: [0, 0, 124], head: [0, 0, 2] }]]);
         if (!C.v48_tuck) C.v48_tuck = keyedClip('v48_tuck', [[0, { hipR: [0, 0, 34], kneeR: [0, 0, -62], hipL: [0, 0, 12], kneeL: [0, 0, -70] }], [1, { hipR: [0, 0, 34], kneeR: [0, 0, -62], hipL: [0, 0, 12], kneeL: [0, 0, -70] }]]);
         console.log(`[engine] [v48 walk] ${WALK_V48}: dip ${JSON.stringify(V48.dip)}${WALK_V48 === 'twirl' ? ', twirl ' + V48.twirl.join('-') : ''}`);
@@ -383,6 +408,8 @@ export async function setup(ctx) {
       console.log(`[engine] [v43 walk] min x gaps J-C ${g1.toFixed(1)} C-R ${g2.toFixed(1)} (table ${o1.toFixed(1)} / ${o2.toFixed(1)}), party centre vs the camera's table <= ${dev.toFixed(1)}`); }
     return { PB, R, F, tr, paths };
   })() : null;
+  if (MO?.v44 && WALK_MB) await mocapBSetup(MO);   // (walk_mocapB) video-mocap track views from the step-off
+  if (MO?.v44 && WALK_MIX) await mixSetup(MO);   // (walk_mix) combined mocap track views from the step-off
   const hatOff = (t) => HAT.some(([a0, , c0]) => t >= a0 + 0.04 && t < c0);
   // Charlie's hand for the boomerang (the table's, or his mocap root when the heroes are on mocap)
   const charlieAt = (ts) => { if (!MO) return heroes(ts).charlie; const st = MO.tr.charlie.state(ts); return { x: st.x, z: st.z }; };
@@ -421,16 +448,21 @@ export async function setup(ctx) {
     WL.max.push({ anim: 'chord', t0: 83.38, t1: 84.95, fade: 0.12, mask: 'armsHead', p: strum });
     if (WALK_V48) {   // (v48 walk) groove first (the actions above blend over it), then the new beats
       const grooveP = (t) => ((T.beatAt(t) / 2) % 1 + 1) % 1;
-      for (const n of ['jade', 'charlie', 'max']) WL[n].unshift({ clip: 'dance', t0: MO.paths[n].go + 0.25, t1: 86.6, fade: 0.35, mask: V48.grooveMask[n], p: grooveP });
+      for (const n of ['jade', 'charlie', 'max']) if (!R11 || R11.groove[n]) WL[n].unshift({ clip: 'dance', t0: MO.paths[n].go + 0.25, t1: 86.6, fade: 0.35, mask: V48.grooveMask[n], p: grooveP });
       for (const te of ALL_CLICKS.slice(0, 3)) WL.max.push({ anim: 'sustain', t0: te + 0.05, t1: te + 0.5, fade: 0.1, mask: 'upper', p: () => 0 });   // neck up after the chord
       const tl = WL.charlie.find((L) => L.clip === 'talk'); if (tl) tl.t1 = V48.tip[0] + 0.05;   // he talks, then tips his hat to her
       WL.charlie.push({ clip: 'v48_tip', t0: V48.tip[0], t1: V48.tip[1], fade: 0.12, mask: { shoulderR: 1, elbowR: 1, head: 0.8 }, p: (t) => clamp01((t - V48.tip[0]) / (V48.tip[1] - V48.tip[0])) });
       WLOOK.charlie.push({ at: head('jade'), t0: V48.tip[0], t1: V48.tip[1], fade: 0.12 });
       if (WALK_V48 === 'twirl') { const [a, b] = V48.twirl;
         WLOOK.jade[WLOOK.jade.findIndex((L) => L.t0 === 83.2)].t1 = a - 0.05;   // she looks at Charlie, then twirls into the flick
-        WL.jade.push({ clip: 'v48_tuck', t0: a - 0.02, t1: b + 0.02, fade: 0.1, mask: { hipR: 1, kneeR: 1, hipL: 1, kneeL: 1 }, p: () => 0.5 }); }
+        if (R11?.spin) { const [u0, u1] = R11.spin;   // (walk_r11) the HY spin take's limbs (the heading spin stays procedural)
+          WL.jade.push({ clip: 'hy_spin', t0: a - 0.06, t1: b + 0.06, fade: 0.08, mask: { hipR: 1, kneeR: 1, hipL: 1, kneeL: 1, shoulderR: 0.8, elbowR: 0.8, shoulderL: 0.8, elbowL: 0.8, head: 0.5 }, p: (t) => u0 + (u1 - u0) * clamp01((t - a + 0.06) / (b - a + 0.12)) });
+        } else WL.jade.push({ clip: 'v48_tuck', t0: a - 0.02, t1: b + 0.02, fade: 0.1, mask: { hipR: 1, kneeR: 1, hipL: 1, kneeL: 1 }, p: () => 0.5 }); }
+      if (WALK_KEYA && KAI.jade) keyALayers(WL, KAI);   // (walk_keyA)
     }
   }
+  if (MO?.mocapB) mocapBLayers(WL, WLOOK, MO);   // (walk_mocapB)
+  if (MO?.mix) mixLayers(WL, WLOOK, MO);   // (walk_mix)
 
   // fly-over camera keys (anchor = Jade's x); the first key is the turn's end pose
   const endPose = (() => { const r = rig(82.31, aspect, 180, pix2D); return { pos: r.camera.position.clone(), tgt: r.target.clone() }; })();
@@ -468,7 +500,8 @@ export async function setup(ctx) {
         const cx = Math.round(cut.c[0] - hw) + hw, cy = Math.round(cut.c[1] - hh) + hh;
         cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.position.set(cx, cy, 1000); cam.up.set(0, 1, 0); cam.lookAt(cx, cy, 0);
         cam.updateProjectionMatrix(); cam.updateMatrixWorld(); target = V(cx, cy, 0); pix = pix2D * cut.z;
-      }
+        voidWallUpdate(P.voidWall.material, cx - hw, cy - hh, cut.z, DENS2D);
+      } else voidWallUpdate(P.voidWall.material, Math.round(T2.x - 90 * aspect), Math.round(T2.y - 90), 1, DENS2D);   // the wide (and frozen through the whip)
       look = { flat: P2.flat, light: P2.light, shadow: P2.shadow, tone: P2.tone, palette: P2.palette, pix, outline: P2.outline, bloom: P2.bloom, dof: P2.dof * 0.6, grade: P2.grade,
         rays: 0.3 * smooth(0.45, 1, r.u), ao: smooth(0.3, 0.8, r.u), dofAmount: 0.2, ...CRISP, atmos: CRISP.atmos * smooth(0.12, 0.7, r.u), hazeStart: CRISP.hazeStart * r.u, contrast: 1 + (CRISP.contrast - 1) * r.u, accent: 1 + (CRISP.accent - 1) * r.u };
       let flyPos = null;
@@ -488,8 +521,12 @@ export async function setup(ctx) {
 
       // ---- world state
       TP.root.visible = true; if (P.drawnStrip) P.drawnStrip.visible = false;
+      TP.swapHi(t < IMP() - 1e-6);   // half1_v3: 2x brick / plate / wire / cube textures through the flat 2D phase only (no-op without art2d 'pl')
       const ut = t - IMP();
       P.gate2.visible = true; P.lamp.visible = true;
+      const V4 = TP.v4, flat2D = !!V4 && t < IMP() - 1e-6;   // half1_v4 (art2d 'pl'): 2x 出发 / lamp / trampoline stand in for the world props through the flat 2D phase
+      if (V4) { V4.gate.visible = V4.lamp.visible = flat2D; V4.tramp.visible = false;
+        if (flat2D) { P.gate2.visible = P.lamp.visible = false; const hs = (tt - LAUNCH.fa.erupt) * 0.25; V4.chars.forEach((h) => { h.u.uHueShift.value = hs; }); } }
       // Act II's VOID gizmo cubes (2D, parallax 0.6 against the camera's left edge in Stage2D px), tumbling away on the impact
       { const camLeftG = (camera.isOrthographicCamera ? camera.position.x + camera.left : T2.x - 160) + 200;
         TP.cubes2D.forEach((m, i) => { const [x, y] = m.userData.home; const s = Math.max(0, ut); m.visible = s < 2.0;
@@ -517,7 +554,8 @@ export async function setup(ctx) {
       if (tt >= 78.05) {
         P.tramp.visible = true; const takeoffs = [TRIP[1], TRIP[2], TRIP[3], LAST];
         const s = Math.min(...takeoffs.map((e) => { const d = tt - T.snap(e); return d >= -0.05 ? Math.abs(d + 0.0) : 9; }));
-        W.put(P.tramp, { x: TRAMP_X, y: 0, z: 0, anim: 'rest', frame: t < IMP() ? (s < 0.04 ? 1 : s < 0.1 ? 2 : 0) : 0 });
+        if (flat2D) P.tramp.visible = false;
+        W.put(flat2D ? V4.tramp : P.tramp, { x: TRAMP_X, y: 0, z: 0, anim: 'rest', frame: t < IMP() ? (s < 0.04 ? 1 : s < 0.1 ? 2 : 0) : 0 });
       }
 
       // ---- heroes
@@ -540,7 +578,7 @@ export async function setup(ctx) {
         for (const n of ['jade', 'charlie', 'max']) {
           if (t < W_LAND[n] - 1e-6) continue;
           const fig = n === 'charlie' && hatOff(t) ? F.charlieNH : F[n]; fig.group.visible = true;
-          const tw = MO.tw?.[n]; const air = WALK_V48 === 'twirl' && n === 'jade' && t > V48.twirl[0] && t < V48.twirl[1];   // (v48 walk) FK in the hop
+          const tw = MO.tw?.[n]; const air = !MO.mocapB && !MO.mix && WALK_V48 === 'twirl' && n === 'jade' && t > V48.twirl[0] && t < V48.twirl[1];   // (v48 walk) FK in the hop
           fig.apply(tw || MO.tr[n], t, { layers: WL[n], look: WLOOK[n], pencil: n === 'jade', ik: !air }); HP[n] = fig;
         }
       }
@@ -552,7 +590,7 @@ export async function setup(ctx) {
         if (t < LAND_C) {
           W.put(C.charlie, { x: ch.x, y: ch.y + C.cH, z: zc, anim: 'pose', t: t * 1.0 }); C.charlie.rotation.set(0, -30 * DEG * smooth(IMP(), 81.5, t), rz * 0.5);
           if (C.canopy && ch.open > 0.01) {
-            const hy = ch.y + C.cH; W.put(C.canopy, { x: ch.x, y: hy + 10, z: zc, anim: 'pose', t: t }); C.canopy.scale.set(ch.open, ch.open, 1); C.canopy.rotation.set(0, -30 * DEG * smooth(IMP(), 81.5, t), rz * 0.5);
+            const hy = ch.y + (C.canopyH ?? C.cH); W.put(C.canopy, { x: ch.x, y: hy + 10, z: zc, anim: 'pose', t: t }); C.canopy.scale.set(ch.open, ch.open, 1); C.canopy.rotation.set(0, -30 * DEG * smooth(IMP(), 81.5, t), rz * 0.5);
             C.strings.forEach((m, i) => { const ox = [-30, -12, 12, 30][i] * 1.25 * ch.open, a = V(ch.x + ox, hy + 10 + 2, zc), b = V(ch.x + (i < 2 ? -3 : 3), hy - 1, zc);
               const d = b.clone().sub(a); m.visible = true; m.position.copy(a); m.scale.set(1, d.length(), 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); });
           }

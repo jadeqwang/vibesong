@@ -1,0 +1,5 @@
+crate {"ref":"upload:b81a4c3f-ac29-46a3-9423-07618273b3ba","upload_id":"b81a4c3f-ac29-46a3-9423-07618273b3ba","width":64,"height":64,"n_frames":1,"expires_in_days":3}
+signpost {"ref":"upload:253defd0-aa68-4f8a-82ec-048fbfaf90e9","upload_id":"253defd0-aa68-4f8a-82ec-048fbfaf90e9","width":64,"height":64,"n_frames":1,"expires_in_days":3}
+scaffold {"ref":"upload:774e2e6f-00d4-45d8-908f-992e6194d4d5","upload_id":"774e2e6f-00d4-45d8-908f-992e6194d4d5","width":64,"height":64,"n_frames":1,"expires_in_days":3}
+desk_monitor {"ref":"upload:230b0431-f1f2-4327-8c36-dc1c2f73a166","upload_id":"230b0431-f1f2-4327-8c36-dc1c2f73a166","width":64,"height":64,"n_frames":1,"expires_in_days":3}
+{"ref":"upload:eaed86de-f8f2-4aab-a944-9237cfa3f02c","upload_id":"eaed86de-f8f2-4aab-a944-9237cfa3f02c","width":96,"height":96,"n_frames":1,"expires_in_days":3}

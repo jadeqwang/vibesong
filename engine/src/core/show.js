@@ -14,9 +14,15 @@ import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import * as T from '../show/timing.js';
 import { SpriteLib } from './sprites.js';
-import { loadFonts } from './text.js';
+import { loadFonts, loadHiFonts, setTextDens, textDens } from './text.js';
 import { SHOWS } from '../show/index.js';
 import { CS } from './colorscript.js';
+import { ART2D_PL, loadPixelLab, densFor } from './art2d.js';
+
+/** (half1_v3) density of the core 2x art (type, panels, pencil, Hanzi strokes, paper grain) for an entry: the stage density, except the
+ *  paper cold open (0-6.7 s: an illustration, kept exactly as approved) */
+const HI_SKIP = new Set(['act1.cold_open']);
+const hiDens = (e) => (HI_SKIP.has(e.id) ? 1 : densFor(e));
 
 const COMP_FS = /* glsl */`
   uniform sampler2D tA, tB; uniform float uU, uType, uAspect; varying vec2 vUv;
@@ -51,18 +57,22 @@ export class ShowRunner {
     this.lib = await SpriteLib.load();
     await this.lib.preloadAll(); // every strip in sprites.json (small PNGs; read live so art updates drop in)
     await loadFonts();
+    if (ART2D_PL && from < 86.385) await loadHiFonts();   // half1_v3: baked 2x type for the 2D half (core/text.js)
+    if (ART2D_PL && from < 86.385) this.lib.pl = await loadPixelLab(this.lib);   // art2d 'pl' (core/art2d.js): PixelLab heroes for the 2D half
     const ctx = { renderer: this.renderer, post: this.post, width: this.width, height: this.height, fps: this.fps, T, lib: this.lib, show: this };
     for (const e of this.entries) {
       if (e.t1 <= from - 1e-6 || e.t0 >= to) continue;
       const mod = await e.load();
       const t0 = performance.now();
-      e.inst = await mod.setup({ ...ctx, entry: e });
+      setTextDens(hiDens(e));   // TextSprites built by this entry rasterise at its stage density (1 unless --art2d pl and a first-half entry)
+      e.inst = await mod.setup({ ...ctx, entry: e }); setTextDens(1);
       console.log(`[engine] setup ${e.id} [${e.t0.toFixed(3)}, ${e.t1.toFixed(3)}) ${Math.round(performance.now() - t0)}ms`);
     }
     // warm-up: compile every program once
     for (const e of this.entries) if (e.inst) this.renderEntry(e, Math.max(e.t0, Math.min(e.t1 - 1e-3, from)), this.rtA);
   }
-  renderEntry(e, t, target) {
+  renderEntry(e, t, target) { const prev = textDens(); setTextDens(hiDens(e)); try { return this.renderEntry_(e, t, target); } finally { setTextDens(prev); } }   // nested: a type overlay renders the scene beneath itself   // (half1_v3) type density of this entry
+  renderEntry_(e, t, target) {
     const inst = e.inst, st = inst.stage, r = this.renderer;
     if (st?.beginFrame) st.beginFrame();
     inst.update(t);

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pants r12 review</title>
+<style>
+:root{--bg:#15140f;--fg:#ece6d6;--mut:#a59d88;--acc:#f2c230;--card:#211f18}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}p{margin:6px 0;color:var(--mut)}b{color:var(--fg)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.stage video{width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{background:var(--card);color:var(--fg);border:1px solid #444;border-radius:3px;padding:6px 10px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#16130a;border-color:var(--acc)}
+img{width:100%;display:block;margin:6px 0 14px}
+ul{color:var(--mut);padding-left:20px}
+</style></head><body><main>
+<h1>Jade's pants as cloth: current vs --pants v1</h1>
+<p>81.4–86.4 s, 540p with audio, <b>--cast r10</b>. The twirl lands at about 84.1 s (t = 2.7 in the clip).
+Keys: <b>V</b> switches (the playhead stays), <b>space</b> plays or pauses.</p>
+<div class="stage" id="stage">
+<video id="a" src="pants_r12_cur_v1.mp4" controls></video>
+<video id="b" src="pants_r12_p1_v1.mp4" controls></video>
+</div>
+<div class="bar">
+<button id="ba">current (r10)</button><button id="bb">pants v1</button>
+<button id="r25">0.25x</button><button id="r1">1x</button>
+<button id="j1">twirl 83.6</button><button id="j2">landing 84.0</button><button id="j0">start</button>
+</div>
+<ul>
+<li><b>Landing:</b> the foot that lands after the twirl had been planted at a mid-spin heading. It ended up crossed under her and far behind, so she dropped into a crossed deep lunge (her pelvis fell about 13 units) and the rigid shin blocks splayed out. Now that foot plants after the spin has finished.</li>
+<li><b>Cloth:</b> the pants are one skinned mesh. The waist follows the pelvis and the thighs follow the hips. Below the knee the fabric hands over to a hem that follows the ankle but hangs close to upright, so it no longer tips with the shin.</li>
+<li><b>Knees and feet:</b> knees point over the toes, not along the hip's twisted axis, and planted feet are kept out under the hips instead of crossing onto one line.</li>
+</ul>
+<p>Show camera, 83.5–84.4 (top: current, bottom: v1)</p>
+<img src="pants_r12_show_v1.jpg?v=1" alt="show camera stills, current vs pants v1">
+<p>Close-ups on her legs: from the front, and from the show camera's direction (rows: current front, v1 front, current cam, v1 cam)</p>
+<img src="pants_r12_close_v1.jpg?v=1" alt="leg close-ups, current vs pants v1">
+</main>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const T0=81.4, a=document.getElementById('a'), b=document.getElementById('b');
+const ab=ABSwitch.create({stage:document.getElementById('stage'),version:'pants_r12_v1'});
+ab.add(a,'current r10 (v1 file)'); ab.add(b,'pants v1'); ab.start(a);
+const ba=document.getElementById('ba'), bb=document.getElementById('bb');
+ab.onchange=el=>{ba.setAttribute('aria-pressed',el===a);bb.setAttribute('aria-pressed',el===b);}; ab.onchange(a);
+ba.onclick=()=>ab.show(a); bb.onclick=()=>ab.show(b);
+const rate=r=>{[a,b].forEach(v=>v.playbackRate=r);document.getElementById('r25').setAttribute('aria-pressed',r<1);document.getElementById('r1').setAttribute('aria-pressed',r===1);};
+document.getElementById('r25').onclick=()=>rate(0.25); document.getElementById('r1').onclick=()=>rate(1); rate(1);
+document.getElementById('j1').onclick=()=>ab.jump(83.6-T0); document.getElementById('j2').onclick=()=>ab.jump(84.0-T0); document.getElementById('j0').onclick=()=>ab.jump(0);
+ab.bindKeys(()=>ab.show(ab.cur===a?b:a));
+</script>
+</body></html>

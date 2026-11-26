@@ -181,6 +181,7 @@ export class MotionFigure {
     const st = track.state(t); const P = this._pool[18]; this._animW = 0;
     this.evalSources(track, st, P);
     this._gtr = null; const items = layers.length ? this._layered(track, st, P, layers, pencil, t) : false;
+    if (track.post) track.post(P, t, this, st);   // (walk_keyA) additive pose hook; only set by the --walk keyA track views
     if (!items) voxPose(this.F, 'idle', 0, { hero: this.hero, pencil });   // items (pencils, guitar, cap) at their defaults
     if (this.armOut) { // a little abduction so mocap arms clear the chunky torso
       const ao = this.armOut * (1 - Math.min(1, this._gtr ? this._gtr.w : 0));   // (v47_hands) no abduction while a guitar layer plays: it pulled the hands off the neck / strings
@@ -290,6 +291,7 @@ export class MotionFigure {
     const len = this.foot[sd].len * this.scale, heelLow = heel.y <= toe.y; const pv = heelLow ? heel : toe; const fkY = pv.y;
     const tg = iv.lockT ?? iv.t0; const gP = track.ground(pv.x, pv.z, tg), gO = track.ground((heelLow ? toe : heel).x, (heelLow ? toe : heel).z, tg);
     pv.y = gO > gP && gO - gP < 0.3 * this.hip ? gO : gP;   // a foot over a small edge rests on the higher side (never on top of a wall it touches)
+    if (this.F.lockWiden) this.F.lockWiden(sd, pv);   // (pants_r12, --pants v1 only): planted feet under the hips, not crossed
     const tl = iv.lockT ?? iv.t0; const gx = pv.x, gz = pv.z;
     if (heelLow) toe.copy(heel).addScaledVector(dir, len); else heel.copy(toe).addScaledVector(dir, -len);
     L = { heel, toe, dir, fkY, pivotY: pv.y, gx, gz, g0: track.ground(gx, gz, tl) }; this._cache.set(key, L); return L;
@@ -344,7 +346,8 @@ export class MotionFigure {
     return 'heel';
   }
   _setFootQ(sd, qWorld) { const kn = this.F.J['knee' + sd], aj = this.F.J['ankle' + sd]; kn.updateWorldMatrix(true, false); kn.getWorldQuaternion(_q); aj.quaternion.copy(_q.invert().multiply(qWorld)); aj.updateMatrixWorld(true); }
-  _pole(sd) { const h = this.F.J['hip' + sd]; h.getWorldQuaternion(_q); return V().copy(X).applyQuaternion(_q); }
+  _pole(sd) { if (this.F.kneePole) return this.F.kneePole(sd, V());   // (pants_r12, --pants v1 only)
+    const h = this.F.J['hip' + sd]; h.getWorldQuaternion(_q); return V().copy(X).applyQuaternion(_q); }
   /** two-bone IK: put knee-space point e of leg sd at world target, knee toward the world pole direction */
   _solve(sd, target, e, pole) {
     const J = this.F.J, hip = J['hip' + sd], knee = J['knee' + sd], legs = J.legs;

@@ -10112,8 +10112,333 @@
     }
    ],
    "collected": 1792722538.1264634
+  },
+  "vibesong/walkref_r12_A_ours_sd25-daa23e7e80": {
+   "id": "daa23e7e80",
+   "job": "vibesong/walkref_r12_A_ours_sd25-daa23e7e80",
+   "tag": "walkref_r12_A_ours_sd25",
+   "model": "bytedance/seedance-2.5",
+   "notes": "walkref_r12 reference clip (not for the cut); first frame half1_r10 @84.6",
+   "spec_file": "media/gen/specs/walkref_r12_A_ours_sd25.json",
+   "input": {
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": true,
+    "watermark": false,
+    "output_format": "mp4",
+    "use_virtual_avatar": false,
+    "generate_audio": false,
+    "prompt": "Animate the first frame exactly as rendered: same 3D look, same framing and composition, same place and light. The camera is locked off on a tripod and never moves, pans or zooms. All three stay fully visible from head to shoes the whole time, side by side with space between them. They walk-dance a few small steps toward image-right, perfectly in sync, to an upbeat K-pop chorus, like a real K-pop music video: on every beat a bouncy step with a hip bounce and a knee dip, shoulders popping up and down alternately, natural relaxed arms. Counts 1 to 4: four bounce steps with shoulder pops. Counts 5 and 6: the young woman does a quick full spin on the spot and lands facing forward, feet under her hips. Counts 7 and 8: all three hit a pose together, she points up to the sky, the striped-shirt guy strums a big chord. The striped-shirt guy keeps the electric guitar on its strap; the cap guy keeps his cap and his guitar. Her hair stays up in the bun with the two pencils. One continuous shot, no cuts, no text, nobody else appears.",
+    "image": "file:engine/out/review/walkref_r12/ff/ff_ours_84.6.png",
+    "seed": 1201
+   },
+   "est_usd": 0.514,
+   "est_basis": "5s x 0.1028 (@480p non-video input (per second))",
+   "state": "done",
+   "bucket": 29927508,
+   "submitted": 1795650366.6294756,
+   "bytes": 1721185,
+   "started": 1795650506.421,
+   "gen_secs": 152.1,
+   "finished": 1795650658.485,
+   "latency_secs": 291.9,
+   "files": [
+    "media/gen/walkref_r12_A_ours_sd25_daa23e7e80.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 3501943,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 854,
+       "height": 480,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1795650719.4899356
+  },
+  "vibesong/walkref_r12_B_ours_veo-1ebe1b5a4f": {
+   "id": "1ebe1b5a4f",
+   "job": "vibesong/walkref_r12_B_ours_veo-1ebe1b5a4f",
+   "tag": "walkref_r12_B_ours_veo",
+   "model": "google/veo-3.1-fast",
+   "notes": "walkref_r12 reference clip (not for the cut); first frame half1_r10 @84.6",
+   "spec_file": "media/gen/specs/walkref_r12_B_ours_veo.json",
+   "input": {
+    "prompt": "Animate the first frame exactly as rendered: same 3D look, same framing and composition, same place and light. The camera is locked off on a tripod and never moves, pans or zooms. All three stay fully visible from head to shoes the whole time, side by side with space between them. They do a playful synchronized K-pop walk-dance along the green ledge toward image-right, travelling only a little: a step-touch with a hip sway and a chest bounce on every beat, alternating shoulder shimmies, then a cross-step turn. The cap guy tips his cap to the camera, then tosses it up and catches it; the striped-shirt guy strums a last chord with a big arm swing; the young woman finishes with a heel-toe slide and a cute wrist-flick pose. The striped-shirt guy keeps the electric guitar on its strap; the cap guy keeps his cap and his guitar. Her hair stays up in the bun with the two pencils. One continuous shot, no cuts, no text, nobody else appears.",
+    "image_input": "file:engine/out/review/walkref_r12/ff/ff_ours_84.6.png",
+    "duration": "6s",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "generate_audio": false
+   },
+   "est_usd": 0.48,
+   "est_basis": "6s x 0.08 (@720p (per second))",
+   "state": "done",
+   "bucket": 29927508,
+   "submitted": 1795650367.6950562,
+   "bytes": 1720957,
+   "started": 1795650506.392,
+   "gen_secs": 60.2,
+   "finished": 1795650566.642,
+   "latency_secs": 198.9,
+   "files": [
+    "media/gen/walkref_r12_B_ours_veo_1ebe1b5a4f.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 6.0,
+     "bytes": 4455640,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1280,
+       "height": 720,
+       "fps": 24.0,
+       "frames": 144
+      }
+     ]
+    }
+   ],
+   "collected": 1795650590.801673
+  },
+  "vibesong/walkref_r12_C_real_trio_kling-7ab0284784": {
+   "id": "7ab0284784",
+   "job": "vibesong/walkref_r12_C_real_trio_kling-7ab0284784",
+   "tag": "walkref_r12_C_real_trio_kling",
+   "model": "klingai/kling-v3",
+   "notes": "walkref_r12 reference clip (not for the cut); photoreal restyle first frame (Codex gpt-image)",
+   "spec_file": "media/gen/specs/walkref_r12_C_real_trio_kling.json",
+   "input": {
+    "prompt": "Same framing and composition as the first frame; the camera is locked off on a tripod and never moves, pans or zooms. Plain grey studio, same light. Realistic human motion, everyone fully visible from head to shoes the whole time, feet clearly touching the floor, sharp focus. The three friends do a playful synchronized K-pop chorus walk-dance, travelling only a few steps toward image-right and keeping the space between them: a bouncy strut on every beat with hips swinging side to side and shoulders rolling, then all three turn a quick full spin together and land on the beat, then a step-together-step with a head nod and a cheeky point to the camera. The cap guy keeps his cap on and his acoustic guitar on its strap, the striped-shirt guy keeps his electric guitar on its strap and strums it; the young woman's arms move naturally. One continuous shot, no cuts, no text, nobody else appears.",
+    "image_input": "file:engine/out/review/walkref_r12/ff/ff_real_trio_169.png",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "sound": "off",
+    "negative_prompt": "camera movement, zoom, cut, motion blur, extra people, cropped feet"
+   },
+   "est_usd": 0.56,
+   "est_basis": "5s x 0.112 (Default (per second))",
+   "state": "done",
+   "bucket": 29927509,
+   "submitted": 1795650466.3319073,
+   "bytes": 1866077,
+   "started": 1795650566.363,
+   "gen_secs": 121.4,
+   "finished": 1795650687.739,
+   "latency_secs": 221.4,
+   "files": [
+    "media/gen/walkref_r12_C_real_trio_kling_7ab0284784.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 8595577,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1920,
+       "height": 1080,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1795650736.314615
+  },
+  "vibesong/walkref_r12_D_real_jade_sd20-0ffb141f0e": {
+   "id": "0ffb141f0e",
+   "job": "vibesong/walkref_r12_D_real_jade_sd20-0ffb141f0e",
+   "tag": "walkref_r12_D_real_jade_sd20",
+   "model": "bytedance/seedance-2.0",
+   "notes": "walkref_r12 reference clip (not for the cut); photoreal restyle first frame (Codex gpt-image)",
+   "spec_file": "media/gen/specs/walkref_r12_D_real_jade_sd20.json",
+   "input": {
+    "duration": 5,
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": true,
+    "watermark": false,
+    "use_virtual_avatar": false,
+    "generate_audio": false,
+    "prompt": "Same framing and composition as the first frame; the camera is locked off on a tripod and never moves, pans or zooms. Plain grey studio, same light. Realistic human motion, everyone fully visible from head to shoes the whole time, feet clearly touching the floor, sharp focus. She dances alone to an upbeat K-pop chorus like a K-pop idol: two bouncy groove steps toward image-right with a hip bounce and a shoulder groove, then a spin jump: she pushes off both feet, turns one full rotation in the air with her arms pulled in, and lands softly on both feet with her feet directly under her hips, knees bending forward over the toes to absorb the landing (not bowed outward); then she settles into a groove with a shoulder roll and ends in a cute pose. The very wide navy pants swing and flow with her legs. Her hair stays up in the bun with the two pencils. One continuous shot, no cuts, no text, nobody else appears.",
+    "image": "file:engine/out/review/walkref_r12/ff/ff_real_jade_169.png",
+    "seed": 1204
+   },
+   "est_usd": 0.75,
+   "est_basis": "5s x 0.15 (@720p non-video input (per second))",
+   "state": "done",
+   "bucket": 29927509,
+   "submitted": 1795650467.4320052,
+   "bytes": 1609954,
+   "started": 1795650566.264,
+   "gen_secs": 148.5,
+   "finished": 1795650714.766,
+   "latency_secs": 247.3,
+   "files": [
+    "media/gen/walkref_r12_D_real_jade_sd20_0ffb141f0e.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 1757352,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1280,
+       "height": 720,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1795650737.0671027
+  },
+  "vibesong/walkref_r12_E_real_trio_sd20-7e5918bf1e": {
+   "id": "7e5918bf1e",
+   "job": "vibesong/walkref_r12_E_real_trio_sd20-7e5918bf1e",
+   "tag": "walkref_r12_E_real_trio_sd20",
+   "model": "bytedance/seedance-2.0",
+   "notes": "walkref_r12 reference clip (not for the cut); photoreal restyle first frame (Codex gpt-image)",
+   "spec_file": "media/gen/specs/walkref_r12_E_real_trio_sd20.json",
+   "input": {
+    "duration": 5,
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": true,
+    "watermark": false,
+    "use_virtual_avatar": false,
+    "generate_audio": false,
+    "prompt": "Same framing and composition as the first frame; the camera is locked off on a tripod and never moves, pans or zooms. Plain grey studio, same light. Realistic human motion, fully visible from head to shoes the whole time, feet clearly touching the floor, sharp focus. The same three friends in the same clothes do a playful synchronized K-pop chorus walk-dance, travelling a few steps toward image-right in a row, keeping the space between them so they never overlap: on every beat a bouncy walk step with a hip bounce and a knee dip, shoulders popping up and down alternately, relaxed natural arms; then the young woman does a quick full spin on the spot and lands with her feet under her hips, while the cap guy tips his cap; they finish with a step-together-step and a head nod. The cap guy keeps his cap on and his acoustic guitar on its strap; the striped-shirt guy keeps his electric guitar on its strap and strums it. Her hair stays up in the bun with the two pencils. One continuous shot, no cuts, no text, nobody else appears.",
+    "image": "file:engine/out/review/walkref_r12/ff/ff_real_trio_169.png",
+    "seed": 1205
+   },
+   "est_usd": 0.75,
+   "est_basis": "5s x 0.15 (@720p non-video input (per second))",
+   "state": "error",
+   "bucket": 29927515,
+   "submitted": 1795650784.8414476,
+   "bytes": 1866272,
+   "gen_secs": 18.0,
+   "started": 1795650926.409,
+   "finished": 1795650944.431,
+   "latency_secs": 159.6,
+   "error": "7003: User Input Error",
+   "logged": true
+  },
+  "vibesong/walkref_r12_F_real_jade_side_sd20-965856181b": {
+   "id": "965856181b",
+   "job": "vibesong/walkref_r12_F_real_jade_side_sd20-965856181b",
+   "tag": "walkref_r12_F_real_jade_side_sd20",
+   "model": "bytedance/seedance-2.0",
+   "notes": "walkref_r12 reference clip (not for the cut); photoreal restyle first frame (Codex gpt-image)",
+   "spec_file": "media/gen/specs/walkref_r12_F_real_jade_side_sd20.json",
+   "input": {
+    "duration": 5,
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "camera_fixed": true,
+    "watermark": false,
+    "use_virtual_avatar": false,
+    "generate_audio": false,
+    "prompt": "Same framing and composition as the first frame; the camera is locked off on a tripod and never moves, pans or zooms. Plain grey studio, same light. Realistic human motion, fully visible from head to shoes the whole time, feet clearly touching the floor, sharp focus. She turns to face image-right and dances in profile, travelling a few steps toward image-right like a K-pop idol on an upbeat chorus: a bouncy groove walk with a hip bounce and shoulder groove on every beat, then a spin jump: she pushes off both feet, turns one full rotation in the air, and lands softly on both feet facing image-right, feet directly under her hips, knees bent forward over the toes (not bowed outward); then two more groove steps and a cute final pose. The very wide navy pants swing with her legs. Her hair stays up in the bun with the two pencils. One continuous shot, no cuts, no text, nobody else appears.",
+    "image": "file:engine/out/review/walkref_r12/ff/ff_real_jade_169.png",
+    "seed": 1206
+   },
+   "est_usd": 0.75,
+   "est_basis": "5s x 0.15 (@720p non-video input (per second))",
+   "state": "done",
+   "bucket": 29927515,
+   "submitted": 1795650785.8730698,
+   "bytes": 1609933,
+   "started": 1795650926.487,
+   "gen_secs": 193.5,
+   "finished": 1795651119.965,
+   "latency_secs": 334.1,
+   "files": [
+    "media/gen/walkref_r12_F_real_jade_side_sd20_965856181b.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 5.042,
+     "bytes": 1776677,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1280,
+       "height": 720,
+       "fps": 24.0,
+       "frames": 121
+      }
+     ]
+    }
+   ],
+   "collected": 1795651161.5452123
+  },
+  "vibesong/walkref_r12_E_real_trio_veo-36d4a09724": {
+   "id": "36d4a09724",
+   "job": "vibesong/walkref_r12_E_real_trio_veo-36d4a09724",
+   "tag": "walkref_r12_E_real_trio_veo",
+   "model": "google/veo-3.1-fast",
+   "notes": "walkref_r12 reference clip (not for the cut); photoreal restyle first frame (Codex gpt-image)",
+   "spec_file": "media/gen/specs/walkref_r12_E_real_trio_veo.json",
+   "input": {
+    "prompt": "Same framing and composition as the first frame; the camera is locked off on a tripod and never moves, pans or zooms. Plain grey studio, same light. Realistic human motion, fully visible from head to shoes the whole time, feet clearly touching the floor, sharp focus. The same three friends in the same clothes do a playful synchronized K-pop chorus walk-dance, travelling a few steps toward image-right in a row, keeping the space between them so they never overlap: on every beat a bouncy walk step with a hip bounce and a knee dip, shoulders popping up and down alternately, relaxed natural arms; then the young woman does a quick full spin on the spot and lands with her feet under her hips, while the cap guy tips his cap; they finish with a step-together-step and a head nod. The cap guy keeps his cap on and his acoustic guitar on its strap; the striped-shirt guy keeps his electric guitar on its strap and strums it. Her hair stays up in the bun with the two pencils. One continuous shot, no cuts, no text, nobody else appears.",
+    "image_input": "file:engine/out/review/walkref_r12/ff/ff_real_trio_169.png",
+    "duration": "6s",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "generate_audio": false
+   },
+   "est_usd": 0.48,
+   "est_basis": "6s x 0.08 (@720p (per second))",
+   "state": "done",
+   "bucket": 29927522,
+   "submitted": 1795651203.4551995,
+   "bytes": 1866160,
+   "started": 1795651346.381,
+   "gen_secs": 62.5,
+   "finished": 1795651408.879,
+   "latency_secs": 205.4,
+   "files": [
+    "media/gen/walkref_r12_E_real_trio_veo_36d4a09724.mp4"
+   ],
+   "probe": [
+    {
+     "duration": 6.0,
+     "bytes": 1986343,
+     "streams": [
+      {
+       "codec_type": "video",
+       "codec_name": "h264",
+       "width": 1280,
+       "height": 720,
+       "fps": 24.0,
+       "frames": 144
+      }
+     ]
+    }
+   ],
+   "collected": 1795651419.0778003
   }
  },
- "total_est_usd": 143.771,
- "total_est_usd_done": 102.2212
+ "total_est_usd": 148.055,
+ "total_est_usd_done": 105.7552
 }

@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r8d headphones review</title>
+<style>
+:root { --bg:#f4efe7; --ink:#2a2224; --mute:#6d6266; --card:#fffaf3; --line:#ddd2c4; --accent:#d9661f; --newbg:#fff1e3; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:1700px; margin:0 auto; padding:20px 16px 60px; }
+h1 { font-size:24px; margin:0 0 6px; } h2 { font-size:19px; margin:34px 0 10px; border-bottom:2px solid var(--line); padding-bottom:4px; }
+.lede { background:var(--card); border-left:4px solid var(--accent); padding:10px 14px; margin:10px 0 16px; }
+.caps { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; }
+.cap { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font-size:13.5px; }
+.cap.new { background:var(--newbg); border-color:var(--accent); }
+.tag { background:var(--accent); color:#fff; font-size:11px; padding:1px 6px; border-radius:8px; margin-left:4px; }
+.scroll { overflow-x:auto; }
+table { border-collapse:separate; border-spacing:6px; }
+th { font-size:13.5px; text-align:center; padding:2px 4px; white-space:nowrap; }
+thead th { position:sticky; top:0; background:var(--bg); z-index:1; }
+th.new { color:var(--accent); }
+th.rl { text-align:right; color:var(--mute); font-weight:500; white-space:normal; width:90px; }
+td { vertical-align:top; padding:0; } td.new img { outline:3px solid var(--accent); }
+td img, .ref img, .pen img { display:block; width:100%; min-width:150px; max-width:300px; cursor:zoom-in; border-radius:3px; background:#d9cbb8; }
+.ref, .pen { display:flex; flex-wrap:wrap; gap:8px; } .ref img { max-width:260px; } .pen img { max-width:220px; min-width:120px; width:auto; height:200px; }
+.na { color:var(--mute); font-size:12px; }
+.paste { background:var(--card); border:1px dashed var(--accent); padding:12px 14px; font-family:ui-monospace, monospace; font-size:14px; }
+#lb { position:fixed; inset:0; background:rgba(20,16,18,.92); display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; }
+#lb img { max-width:96vw; max-height:92vh; image-rendering:auto; } #lb .t { position:absolute; top:8px; left:12px; color:#eee; font-size:13px; }
+</style></head><body><main>
+<h1>Jade 3D face: r8f anime sheet, r8e fixes, r8d headphones, r8c hair down, r8b face</h1>
+<h2 style="margin-top:14px">r8f: from your anime sheet</h2>
+<div class="lede"><b>r8f:</b> your anime turnaround (jade_anime.png) went through Hunyuan 3.1 three ways (head crop, full body, and a 4-view front + 3/4 + side + back run). <b>GA</b> takes the head shape, profile, jaw, skull and long hair from the head-crop run, puts the approved GM face (white eye whites, same features and states) on its front, and extends the hair to mid-back as in the sheet. The bun-up GA uses the same face with GM's updo and pencils. Note: with anime proportions GA's head comes out slimmer and a little smaller than GM's.</div>
+<div class="scroll"><table><thead><tr><th></th>
+<th class="">your anime sheet</th>
+<th class="">Hunyuan 3.1 raw (voxels 390)</th>
+<th class="">current GMd2</th>
+<th class="new">new GA (anime head)</th>
+</tr></thead><tbody>
+<tr><th class="rl">front (head)</th>
+<td class=""><img loading="lazy" src="img/r8f_sh_h_front.jpg" data-full="img/full_r8f_sh_h_front.jpg" alt="your anime sheet front (head)"></td>
+<td class=""><img loading="lazy" src="img/r8f_hy_h_front.jpg" data-full="img/full_r8f_hy_h_front.jpg" alt="Hunyuan 3.1 raw (voxels 390) front (head)"></td>
+<td class=""><img loading="lazy" src="img/r8f_gm_h_front.jpg" data-full="img/full_r8f_gm_h_front.jpg" alt="current GMd2 front (head)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_ga_h_front.jpg" data-full="img/full_r8f_ga_h_front.jpg" alt="new GA (anime head) front (head)"></td>
+</tr>
+<tr><th class="rl">3/4 (head)</th>
+<td class=""><img loading="lazy" src="img/r8f_sh_h_q34.jpg" data-full="img/full_r8f_sh_h_q34.jpg" alt="your anime sheet 3/4 (head)"></td>
+<td class=""><img loading="lazy" src="img/r8f_hy_h_q34.jpg" data-full="img/full_r8f_hy_h_q34.jpg" alt="Hunyuan 3.1 raw (voxels 390) 3/4 (head)"></td>
+<td class=""><img loading="lazy" src="img/r8f_gm_h_q34.jpg" data-full="img/full_r8f_gm_h_q34.jpg" alt="current GMd2 3/4 (head)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_ga_h_q34.jpg" data-full="img/full_r8f_ga_h_q34.jpg" alt="new GA (anime head) 3/4 (head)"></td>
+</tr>
+<tr><th class="rl">side (head)</th>
+<td class=""><img loading="lazy" src="img/r8f_sh_h_side.jpg" data-full="img/full_r8f_sh_h_side.jpg" alt="your anime sheet side (head)"></td>
+<td class=""><img loading="lazy" src="img/r8f_hy_h_side.jpg" data-full="img/full_r8f_hy_h_side.jpg" alt="Hunyuan 3.1 raw (voxels 390) side (head)"></td>
+<td class=""><img loading="lazy" src="img/r8f_gm_h_side.jpg" data-full="img/full_r8f_gm_h_side.jpg" alt="current GMd2 side (head)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_ga_h_side.jpg" data-full="img/full_r8f_ga_h_side.jpg" alt="new GA (anime head) side (head)"></td>
+</tr>
+<tr><th class="rl">back (head)</th>
+<td class=""><img loading="lazy" src="img/r8f_sh_h_back.jpg" data-full="img/full_r8f_sh_h_back.jpg" alt="your anime sheet back (head)"></td>
+<td class=""><img loading="lazy" src="img/r8f_hy_h_back.jpg" data-full="img/full_r8f_hy_h_back.jpg" alt="Hunyuan 3.1 raw (voxels 390) back (head)"></td>
+<td class=""><img loading="lazy" src="img/r8f_gm_h_back.jpg" data-full="img/full_r8f_gm_h_back.jpg" alt="current GMd2 back (head)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_ga_h_back.jpg" data-full="img/full_r8f_ga_h_back.jpg" alt="new GA (anime head) back (head)"></td>
+</tr>
+<tr><th class="rl">front (body)</th>
+<td class=""><img loading="lazy" src="img/r8f_sh_b_front.jpg" data-full="img/full_r8f_sh_b_front.jpg" alt="your anime sheet front (body)"></td>
+<td class=""><img loading="lazy" src="img/r8f_hy_b_front.jpg" data-full="img/full_r8f_hy_b_front.jpg" alt="Hunyuan 3.1 raw (voxels 390) front (body)"></td>
+<td class=""><img loading="lazy" src="img/r8f_gm_b_front.jpg" data-full="img/full_r8f_gm_b_front.jpg" alt="current GMd2 front (body)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_ga_b_front.jpg" data-full="img/full_r8f_ga_b_front.jpg" alt="new GA (anime head) front (body)"></td>
+</tr>
+<tr><th class="rl">3/4 (body)</th>
+<td class=""><img loading="lazy" src="img/r8f_sh_b_q34.jpg" data-full="img/full_r8f_sh_b_q34.jpg" alt="your anime sheet 3/4 (body)"></td>
+<td class=""><img loading="lazy" src="img/r8f_hy_b_q34.jpg" data-full="img/full_r8f_hy_b_q34.jpg" alt="Hunyuan 3.1 raw (voxels 390) 3/4 (body)"></td>
+<td class=""><img loading="lazy" src="img/r8f_gm_b_q34.jpg" data-full="img/full_r8f_gm_b_q34.jpg" alt="current GMd2 3/4 (body)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_ga_b_q34.jpg" data-full="img/full_r8f_ga_b_q34.jpg" alt="new GA (anime head) 3/4 (body)"></td>
+</tr>
+<tr><th class="rl">side (body)</th>
+<td class=""><img loading="lazy" src="img/r8f_sh_b_side.jpg" data-full="img/full_r8f_sh_b_side.jpg" alt="your anime sheet side (body)"></td>
+<td class=""><img loading="lazy" src="img/r8f_hy_b_side.jpg" data-full="img/full_r8f_hy_b_side.jpg" alt="Hunyuan 3.1 raw (voxels 390) side (body)"></td>
+<td class=""><img loading="lazy" src="img/r8f_gm_b_side.jpg" data-full="img/full_r8f_gm_b_side.jpg" alt="current GMd2 side (body)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_ga_b_side.jpg" data-full="img/full_r8f_ga_b_side.jpg" alt="new GA (anime head) side (body)"></td>
+</tr>
+<tr><th class="rl">back (body)</th>
+<td class=""><img loading="lazy" src="img/r8f_sh_b_back.jpg" data-full="img/full_r8f_sh_b_back.jpg" alt="your anime sheet back (body)"></td>
+<td class=""><img loading="lazy" src="img/r8f_hy_b_back.jpg" data-full="img/full_r8f_hy_b_back.jpg" alt="Hunyuan 3.1 raw (voxels 390) back (body)"></td>
+<td class=""><img loading="lazy" src="img/r8f_gm_b_back.jpg" data-full="img/full_r8f_gm_b_back.jpg" alt="current GMd2 back (body)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_ga_b_back.jpg" data-full="img/full_r8f_ga_b_back.jpg" alt="new GA (anime head) back (body)"></td>
+</tr>
+<tr><th class="rl">close-up</th>
+<td class=""><img loading="lazy" src="img/r8f_sh_cu.jpg" data-full="img/full_r8f_sh_cu.jpg" alt="your anime sheet close-up"></td>
+<td class=""><img loading="lazy" src="img/r8f_hy_cu.jpg" data-full="img/full_r8f_hy_cu.jpg" alt="Hunyuan 3.1 raw (voxels 390) close-up"></td>
+<td class=""><img loading="lazy" src="img/r8f_gm_cu.jpg" data-full="img/full_r8f_gm_cu.jpg" alt="current GMd2 close-up"></td>
+<td class="new"><img loading="lazy" src="img/r8f_ga_cu.jpg" data-full="img/full_r8f_ga_cu.jpg" alt="new GA (anime head) close-up"></td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th></th>
+<th class="">GMd2 / GM (current)</th>
+<th class="new">GA (anime head)</th>
+</tr></thead><tbody>
+<tr><th class="rl">trio front (r8e Max + Charlie)</th>
+<td class=""><img loading="lazy" src="img/r8f_trio_gm_front.jpg" data-full="img/full_r8f_trio_gm_front.jpg" alt="GMd2 / GM (current) trio front (r8e Max + Charlie)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_trio_ga_front.jpg" data-full="img/full_r8f_trio_ga_front.jpg" alt="GA (anime head) trio front (r8e Max + Charlie)"></td>
+</tr>
+<tr><th class="rl">trio 3/4 (r8e Max + Charlie)</th>
+<td class=""><img loading="lazy" src="img/r8f_trio_gm_q34.jpg" data-full="img/full_r8f_trio_gm_q34.jpg" alt="GMd2 / GM (current) trio 3/4 (r8e Max + Charlie)"></td>
+<td class="new"><img loading="lazy" src="img/r8f_trio_ga_q34.jpg" data-full="img/full_r8f_trio_ga_q34.jpg" alt="GA (anime head) trio 3/4 (r8e Max + Charlie)"></td>
+</tr>
+<tr><th class="rl">in the cut 1:41.5 close-up</th>
+<td class=""><img loading="lazy" src="img/r8f_cut_gm_101.5.jpg" data-full="img/full_r8f_cut_gm_101.5.jpg" alt="GMd2 / GM (current) in the cut 1:41.5 close-up"></td>
+<td class="new"><img loading="lazy" src="img/r8f_cut_ga_101.5.jpg" data-full="img/full_r8f_cut_ga_101.5.jpg" alt="GA (anime head) in the cut 1:41.5 close-up"></td>
+</tr>
+<tr><th class="rl">in the cut 2:30.5 jam</th>
+<td class=""><img loading="lazy" src="img/r8f_cut_gm_150.5.jpg" data-full="img/full_r8f_cut_gm_150.5.jpg" alt="GMd2 / GM (current) in the cut 2:30.5 jam"></td>
+<td class="new"><img loading="lazy" src="img/r8f_cut_ga_150.5.jpg" data-full="img/full_r8f_cut_ga_150.5.jpg" alt="GA (anime head) in the cut 2:30.5 jam"></td>
+</tr>
+<tr><th class="rl">in the cut 2:36</th>
+<td class=""><img loading="lazy" src="img/r8f_cut_gm_156.0.jpg" data-full="img/full_r8f_cut_gm_156.0.jpg" alt="GMd2 / GM (current) in the cut 2:36"></td>
+<td class="new"><img loading="lazy" src="img/r8f_cut_ga_156.0.jpg" data-full="img/full_r8f_cut_ga_156.0.jpg" alt="GA (anime head) in the cut 2:36"></td>
+</tr>
+<tr><th class="rl">bun up front</th>
+<td class=""><img loading="lazy" src="img/r8f_up_gm_front.jpg" data-full="img/full_r8f_up_gm_front.jpg" alt="GMd2 / GM (current) bun up front"></td>
+<td class="new"><img loading="lazy" src="img/r8f_up_ga_front.jpg" data-full="img/full_r8f_up_ga_front.jpg" alt="GA (anime head) bun up front"></td>
+</tr>
+<tr><th class="rl">bun up 3/4</th>
+<td class=""><img loading="lazy" src="img/r8f_up_gm_q34.jpg" data-full="img/full_r8f_up_gm_q34.jpg" alt="GMd2 / GM (current) bun up 3/4"></td>
+<td class="new"><img loading="lazy" src="img/r8f_up_ga_q34.jpg" data-full="img/full_r8f_up_ga_q34.jpg" alt="GA (anime head) bun up 3/4"></td>
+</tr>
+<tr><th class="rl">bun up side</th>
+<td class=""><img loading="lazy" src="img/r8f_up_gm_side.jpg" data-full="img/full_r8f_up_gm_side.jpg" alt="GMd2 / GM (current) bun up side"></td>
+<td class="new"><img loading="lazy" src="img/r8f_up_ga_side.jpg" data-full="img/full_r8f_up_ga_side.jpg" alt="GA (anime head) bun up side"></td>
+</tr>
+<tr><th class="rl">state smile</th>
+<td class=""><img loading="lazy" src="img/r8f_st_gm_smile.jpg" data-full="img/full_r8f_st_gm_smile.jpg" alt="GMd2 / GM (current) state smile"></td>
+<td class="new"><img loading="lazy" src="img/r8f_st_ga_smile.jpg" data-full="img/full_r8f_st_ga_smile.jpg" alt="GA (anime head) state smile"></td>
+</tr>
+<tr><th class="rl">state laugh</th>
+<td class=""><img loading="lazy" src="img/r8f_st_gm_laugh.jpg" data-full="img/full_r8f_st_gm_laugh.jpg" alt="GMd2 / GM (current) state laugh"></td>
+<td class="new"><img loading="lazy" src="img/r8f_st_ga_laugh.jpg" data-full="img/full_r8f_st_ga_laugh.jpg" alt="GA (anime head) state laugh"></td>
+</tr>
+<tr><th class="rl">state sing</th>
+<td class=""><img loading="lazy" src="img/r8f_st_gm_sing.jpg" data-full="img/full_r8f_st_gm_sing.jpg" alt="GMd2 / GM (current) state sing"></td>
+<td class="new"><img loading="lazy" src="img/r8f_st_ga_sing.jpg" data-full="img/full_r8f_st_ga_sing.jpg" alt="GA (anime head) state sing"></td>
+</tr>
+<tr><th class="rl">state blink</th>
+<td class=""><img loading="lazy" src="img/r8f_st_gm_blink.jpg" data-full="img/full_r8f_st_gm_blink.jpg" alt="GMd2 / GM (current) state blink"></td>
+<td class="new"><img loading="lazy" src="img/r8f_st_ga_blink.jpg" data-full="img/full_r8f_st_ga_blink.jpg" alt="GA (anime head) state blink"></td>
+</tr>
+</tbody></table></div>
+<h2>r8e fixes</h2>
+<div class="lede"><b>r8e:</b> (1) the light / dark specks left inside closed eyes were a shared face-rig bug (the state colours were scaled by a wrong shading factor wherever a character's hair shading also touched the eye materials); fixed for all three. Jade's closed eye still has the two short lash marks PixelLab drew. (2) The hair-down crown no longer shows concentric step rings in the cut: the top of the head is shaded as one smooth surface. Headphones unchanged (still with you).</div>
+<div class="scroll"><table><thead><tr><th></th>
+<th class="">Jade before</th>
+<th class="new">Jade after (r8e)</th>
+<th class="">Max before</th>
+<th class="new">Max after (r8e)</th>
+<th class="">Charlie before</th>
+<th class="new">Charlie after (r8e)</th>
+</tr></thead><tbody>
+<tr><th class="rl">eyes: blink</th>
+<td class=""><img loading="lazy" src="img/r8e_jb_blink.jpg" data-full="img/full_r8e_jb_blink.jpg" alt="Jade before eyes: blink"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ja_blink.jpg" data-full="img/full_r8e_ja_blink.jpg" alt="Jade after (r8e) eyes: blink"></td>
+<td class=""><img loading="lazy" src="img/r8e_mb_blink.jpg" data-full="img/full_r8e_mb_blink.jpg" alt="Max before eyes: blink"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ma_blink.jpg" data-full="img/full_r8e_ma_blink.jpg" alt="Max after (r8e) eyes: blink"></td>
+<td class=""><img loading="lazy" src="img/r8e_cb_blink.jpg" data-full="img/full_r8e_cb_blink.jpg" alt="Charlie before eyes: blink"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ca_blink.jpg" data-full="img/full_r8e_ca_blink.jpg" alt="Charlie after (r8e) eyes: blink"></td>
+</tr>
+<tr><th class="rl">eyes: half</th>
+<td class=""><img loading="lazy" src="img/r8e_jb_half.jpg" data-full="img/full_r8e_jb_half.jpg" alt="Jade before eyes: half"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ja_half.jpg" data-full="img/full_r8e_ja_half.jpg" alt="Jade after (r8e) eyes: half"></td>
+<td class=""><img loading="lazy" src="img/r8e_mb_half.jpg" data-full="img/full_r8e_mb_half.jpg" alt="Max before eyes: half"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ma_half.jpg" data-full="img/full_r8e_ma_half.jpg" alt="Max after (r8e) eyes: half"></td>
+<td class=""><img loading="lazy" src="img/r8e_cb_half.jpg" data-full="img/full_r8e_cb_half.jpg" alt="Charlie before eyes: half"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ca_half.jpg" data-full="img/full_r8e_ca_half.jpg" alt="Charlie after (r8e) eyes: half"></td>
+</tr>
+<tr><th class="rl">eyes: laugh</th>
+<td class=""><img loading="lazy" src="img/r8e_jb_laugh.jpg" data-full="img/full_r8e_jb_laugh.jpg" alt="Jade before eyes: laugh"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ja_laugh.jpg" data-full="img/full_r8e_ja_laugh.jpg" alt="Jade after (r8e) eyes: laugh"></td>
+<td class=""><img loading="lazy" src="img/r8e_mb_laugh.jpg" data-full="img/full_r8e_mb_laugh.jpg" alt="Max before eyes: laugh"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ma_laugh.jpg" data-full="img/full_r8e_ma_laugh.jpg" alt="Max after (r8e) eyes: laugh"></td>
+<td class=""><img loading="lazy" src="img/r8e_cb_laugh.jpg" data-full="img/full_r8e_cb_laugh.jpg" alt="Charlie before eyes: laugh"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ca_laugh.jpg" data-full="img/full_r8e_ca_laugh.jpg" alt="Charlie after (r8e) eyes: laugh"></td>
+</tr>
+<tr><th class="rl">eyes: neutral</th>
+<td class=""><img loading="lazy" src="img/r8e_jb_neutral.jpg" data-full="img/full_r8e_jb_neutral.jpg" alt="Jade before eyes: neutral"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ja_neutral.jpg" data-full="img/full_r8e_ja_neutral.jpg" alt="Jade after (r8e) eyes: neutral"></td>
+<td class=""><img loading="lazy" src="img/r8e_mb_neutral.jpg" data-full="img/full_r8e_mb_neutral.jpg" alt="Max before eyes: neutral"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ma_neutral.jpg" data-full="img/full_r8e_ma_neutral.jpg" alt="Max after (r8e) eyes: neutral"></td>
+<td class=""><img loading="lazy" src="img/r8e_cb_neutral.jpg" data-full="img/full_r8e_cb_neutral.jpg" alt="Charlie before eyes: neutral"></td>
+<td class="new"><img loading="lazy" src="img/r8e_ca_neutral.jpg" data-full="img/full_r8e_ca_neutral.jpg" alt="Charlie after (r8e) eyes: neutral"></td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th></th>
+<th class="">GMd2 crown before</th>
+<th class="new">GMd2 crown after (r8e)</th>
+</tr></thead><tbody>
+<tr><th class="rl">in the cut 1:41.5 close-up</th>
+<td class=""><img loading="lazy" src="img/r8e_crb_101.5.jpg" data-full="img/full_r8e_crb_101.5.jpg" alt="GMd2 crown before in the cut 1:41.5 close-up"></td>
+<td class="new"><img loading="lazy" src="img/r8e_cra_101.5.jpg" data-full="img/full_r8e_cra_101.5.jpg" alt="GMd2 crown after (r8e) in the cut 1:41.5 close-up"></td>
+</tr>
+<tr><th class="rl">in the cut 2:30.5 jam</th>
+<td class=""><img loading="lazy" src="img/r8e_crb_150.5.jpg" data-full="img/full_r8e_crb_150.5.jpg" alt="GMd2 crown before in the cut 2:30.5 jam"></td>
+<td class="new"><img loading="lazy" src="img/r8e_cra_150.5.jpg" data-full="img/full_r8e_cra_150.5.jpg" alt="GMd2 crown after (r8e) in the cut 2:30.5 jam"></td>
+</tr>
+<tr><th class="rl">in the cut 2:36</th>
+<td class=""><img loading="lazy" src="img/r8e_crb_156.0.jpg" data-full="img/full_r8e_crb_156.0.jpg" alt="GMd2 crown before in the cut 2:36"></td>
+<td class="new"><img loading="lazy" src="img/r8e_cra_156.0.jpg" data-full="img/full_r8e_cra_156.0.jpg" alt="GMd2 crown after (r8e) in the cut 2:36"></td>
+</tr>
+<tr><th class="rl">close-up front</th>
+<td class=""><img loading="lazy" src="img/r8e_crb_front.jpg" data-full="img/full_r8e_crb_front.jpg" alt="GMd2 crown before close-up front"></td>
+<td class="new"><img loading="lazy" src="img/r8e_cra_front.jpg" data-full="img/full_r8e_cra_front.jpg" alt="GMd2 crown after (r8e) close-up front"></td>
+</tr>
+<tr><th class="rl">close-up 3/4</th>
+<td class=""><img loading="lazy" src="img/r8e_crb_q34.jpg" data-full="img/full_r8e_crb_q34.jpg" alt="GMd2 crown before close-up 3/4"></td>
+<td class="new"><img loading="lazy" src="img/r8e_cra_q34.jpg" data-full="img/full_r8e_cra_q34.jpg" alt="GMd2 crown after (r8e) close-up 3/4"></td>
+</tr>
+<tr><th class="rl">3/4 from above</th>
+<td class=""><img loading="lazy" src="img/r8e_crb_q34_high.jpg" data-full="img/full_r8e_crb_q34_high.jpg" alt="GMd2 crown before 3/4 from above"></td>
+<td class="new"><img loading="lazy" src="img/r8e_cra_q34_high.jpg" data-full="img/full_r8e_cra_q34_high.jpg" alt="GMd2 crown after (r8e) 3/4 from above"></td>
+</tr>
+</tbody></table></div>
+<h2>r8d: headphones</h2>
+<div class="lede"><b>r8d (your note on GMd2: "the headphones appear to not be attached to anything"):</b> the band was there but pure black, so it vanished against the black hair and the black high neck. Now silver slider arms rise from each cup beside the neck into a charcoal band that goes round the back of the neck (under the hair when it is down). Face, hair and pencils unchanged.</div>
+<div class="scroll"><table><thead><tr><th></th>
+<th class="">GMd2 before</th>
+<th class="new">GMd2 after (r8d)</th>
+<th class="">GM bun up before</th>
+<th class="new">GM bun up after (r8d)</th>
+</tr></thead><tbody>
+<tr><th class="rl">front</th>
+<td class=""><img loading="lazy" src="img/r8d_d2b_front.jpg" data-full="img/full_r8d_d2b_front.jpg" alt="GMd2 before front"></td>
+<td class="new"><img loading="lazy" src="img/r8d_d2a_front.jpg" data-full="img/full_r8d_d2a_front.jpg" alt="GMd2 after (r8d) front"></td>
+<td class=""><img loading="lazy" src="img/r8d_gmb_front.jpg" data-full="img/full_r8d_gmb_front.jpg" alt="GM bun up before front"></td>
+<td class="new"><img loading="lazy" src="img/r8d_gma_front.jpg" data-full="img/full_r8d_gma_front.jpg" alt="GM bun up after (r8d) front"></td>
+</tr>
+<tr><th class="rl">3/4</th>
+<td class=""><img loading="lazy" src="img/r8d_d2b_q34.jpg" data-full="img/full_r8d_d2b_q34.jpg" alt="GMd2 before 3/4"></td>
+<td class="new"><img loading="lazy" src="img/r8d_d2a_q34.jpg" data-full="img/full_r8d_d2a_q34.jpg" alt="GMd2 after (r8d) 3/4"></td>
+<td class=""><img loading="lazy" src="img/r8d_gmb_q34.jpg" data-full="img/full_r8d_gmb_q34.jpg" alt="GM bun up before 3/4"></td>
+<td class="new"><img loading="lazy" src="img/r8d_gma_q34.jpg" data-full="img/full_r8d_gma_q34.jpg" alt="GM bun up after (r8d) 3/4"></td>
+</tr>
+<tr><th class="rl">side</th>
+<td class=""><img loading="lazy" src="img/r8d_d2b_side.jpg" data-full="img/full_r8d_d2b_side.jpg" alt="GMd2 before side"></td>
+<td class="new"><img loading="lazy" src="img/r8d_d2a_side.jpg" data-full="img/full_r8d_d2a_side.jpg" alt="GMd2 after (r8d) side"></td>
+<td class=""><img loading="lazy" src="img/r8d_gmb_side.jpg" data-full="img/full_r8d_gmb_side.jpg" alt="GM bun up before side"></td>
+<td class="new"><img loading="lazy" src="img/r8d_gma_side.jpg" data-full="img/full_r8d_gma_side.jpg" alt="GM bun up after (r8d) side"></td>
+</tr>
+<tr><th class="rl">back</th>
+<td class=""><img loading="lazy" src="img/r8d_d2b_back.jpg" data-full="img/full_r8d_d2b_back.jpg" alt="GMd2 before back"></td>
+<td class="new"><img loading="lazy" src="img/r8d_d2a_back.jpg" data-full="img/full_r8d_d2a_back.jpg" alt="GMd2 after (r8d) back"></td>
+<td class=""><img loading="lazy" src="img/r8d_gmb_back.jpg" data-full="img/full_r8d_gmb_back.jpg" alt="GM bun up before back"></td>
+<td class="new"><img loading="lazy" src="img/r8d_gma_back.jpg" data-full="img/full_r8d_gma_back.jpg" alt="GM bun up after (r8d) back"></td>
+</tr>
+<tr><th class="rl">in the cut 1:41.5</th>
+<td class=""><img loading="lazy" src="img/r8d_d2b_101.jpg" data-full="img/full_r8d_d2b_101.jpg" alt="GMd2 before in the cut 1:41.5"></td>
+<td class="new"><img loading="lazy" src="img/r8d_d2a_101.jpg" data-full="img/full_r8d_d2a_101.jpg" alt="GMd2 after (r8d) in the cut 1:41.5"></td>
+<td class=""><img loading="lazy" src="img/r8d_gmb_101.jpg" data-full="img/full_r8d_gmb_101.jpg" alt="GM bun up before in the cut 1:41.5"></td>
+<td class="new"><img loading="lazy" src="img/r8d_gma_101.jpg" data-full="img/full_r8d_gma_101.jpg" alt="GM bun up after (r8d) in the cut 1:41.5"></td>
+</tr>
+<tr><th class="rl">in the cut 2:30.5</th>
+<td class=""><img loading="lazy" src="img/r8d_d2b_150.jpg" data-full="img/full_r8d_d2b_150.jpg" alt="GMd2 before in the cut 2:30.5"></td>
+<td class="new"><img loading="lazy" src="img/r8d_d2a_150.jpg" data-full="img/full_r8d_d2a_150.jpg" alt="GMd2 after (r8d) in the cut 2:30.5"></td>
+<td class=""><img loading="lazy" src="img/r8d_gmb_150.jpg" data-full="img/full_r8d_gmb_150.jpg" alt="GM bun up before in the cut 2:30.5"></td>
+<td class="new"><img loading="lazy" src="img/r8d_gma_150.jpg" data-full="img/full_r8d_gma_150.jpg" alt="GM bun up after (r8d) in the cut 2:30.5"></td>
+</tr>
+</tbody></table></div>
+<h2>r8c: hair down</h2>
+<div class="lede"><b>r8c (your note on GM: "for hair down, something about the hair shape is weird"):</b> the face, the bun-up look and the pencils are GM unchanged. Only the hair-down hair is rebuilt: a round skull dome with a centre part instead of the crown block, locks that fall from the part past the shoulders, a tucked nape, front locks draping over the jacket, no ear showing. Two styles: GMd1 straight curtain, GMd2 soft layered fall.</div>
+<div class="caps"><div class="cap"><b>GM hair down (r8b, before)</b><br>The r8b hair-down: crown block, straight box silhouette, ear showing in profile.</div>
+<div class="cap new"><b>GMd1 (new): straight curtain</b> <span class=tag>NEW</span><br>Hair hugs a round skull dome with a centre part; locks fall from the part over the dome and past the shoulders; nape tucks in; front locks drape over the jacket; even, softly rounded ends.</div>
+<div class="cap new"><b>GMd2 (new): soft layered fall</b> <span class=tag>NEW</span><br>Same dome and part; softer layered fall: staggered lengths, shorter face-side layers, ends taper and tuck in (a gentle V at the back).</div></div>
+<div class="scroll"><table><thead><tr><th></th>
+<th class="">GM hair down (r8b, before)</th>
+<th class="new">GMd1 (new): straight curtain</th>
+<th class="new">GMd2 (new): soft layered fall</th>
+</tr></thead><tbody>
+<tr><th class="rl">front</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_down_front.jpg" data-full="img/full_r8c_GM_down_front.jpg" alt="GM hair down (r8b, before) front"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_down_front.jpg" data-full="img/full_r8c_GMD1_down_front.jpg" alt="GMd1 (new): straight curtain front"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_down_front.jpg" data-full="img/full_r8c_GMD2_down_front.jpg" alt="GMd2 (new): soft layered fall front"></td>
+</tr>
+<tr><th class="rl">3/4</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_down_q34.jpg" data-full="img/full_r8c_GM_down_q34.jpg" alt="GM hair down (r8b, before) 3/4"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_down_q34.jpg" data-full="img/full_r8c_GMD1_down_q34.jpg" alt="GMd1 (new): straight curtain 3/4"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_down_q34.jpg" data-full="img/full_r8c_GMD2_down_q34.jpg" alt="GMd2 (new): soft layered fall 3/4"></td>
+</tr>
+<tr><th class="rl">side</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_down_side.jpg" data-full="img/full_r8c_GM_down_side.jpg" alt="GM hair down (r8b, before) side"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_down_side.jpg" data-full="img/full_r8c_GMD1_down_side.jpg" alt="GMd1 (new): straight curtain side"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_down_side.jpg" data-full="img/full_r8c_GMD2_down_side.jpg" alt="GMd2 (new): soft layered fall side"></td>
+</tr>
+<tr><th class="rl">3/4 other side</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_down_q34L.jpg" data-full="img/full_r8c_GM_down_q34L.jpg" alt="GM hair down (r8b, before) 3/4 other side"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_down_q34L.jpg" data-full="img/full_r8c_GMD1_down_q34L.jpg" alt="GMd1 (new): straight curtain 3/4 other side"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_down_q34L.jpg" data-full="img/full_r8c_GMD2_down_q34L.jpg" alt="GMd2 (new): soft layered fall 3/4 other side"></td>
+</tr>
+<tr><th class="rl">back</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_down_back.jpg" data-full="img/full_r8c_GM_down_back.jpg" alt="GM hair down (r8b, before) back"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_down_back.jpg" data-full="img/full_r8c_GMD1_down_back.jpg" alt="GMd1 (new): straight curtain back"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_down_back.jpg" data-full="img/full_r8c_GMD2_down_back.jpg" alt="GMd2 (new): soft layered fall back"></td>
+</tr>
+<tr><th class="rl">back 3/4 from above</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_down_q34B_high.jpg" data-full="img/full_r8c_GM_down_q34B_high.jpg" alt="GM hair down (r8b, before) back 3/4 from above"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_down_q34B_high.jpg" data-full="img/full_r8c_GMD1_down_q34B_high.jpg" alt="GMd1 (new): straight curtain back 3/4 from above"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_down_q34B_high.jpg" data-full="img/full_r8c_GMD2_down_q34B_high.jpg" alt="GMd2 (new): soft layered fall back 3/4 from above"></td>
+</tr>
+<tr><th class="rl">mid shot front</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_mid_front.jpg" data-full="img/full_r8c_GM_mid_front.jpg" alt="GM hair down (r8b, before) mid shot front"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_mid_front.jpg" data-full="img/full_r8c_GMD1_mid_front.jpg" alt="GMd1 (new): straight curtain mid shot front"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_mid_front.jpg" data-full="img/full_r8c_GMD2_mid_front.jpg" alt="GMd2 (new): soft layered fall mid shot front"></td>
+</tr>
+<tr><th class="rl">mid shot 3/4</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_mid_q34.jpg" data-full="img/full_r8c_GM_mid_q34.jpg" alt="GM hair down (r8b, before) mid shot 3/4"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_mid_q34.jpg" data-full="img/full_r8c_GMD1_mid_q34.jpg" alt="GMd1 (new): straight curtain mid shot 3/4"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_mid_q34.jpg" data-full="img/full_r8c_GMD2_mid_q34.jpg" alt="GMd2 (new): soft layered fall mid shot 3/4"></td>
+</tr>
+<tr><th class="rl">mid shot side</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_mid_side.jpg" data-full="img/full_r8c_GM_mid_side.jpg" alt="GM hair down (r8b, before) mid shot side"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_mid_side.jpg" data-full="img/full_r8c_GMD1_mid_side.jpg" alt="GMd1 (new): straight curtain mid shot side"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_mid_side.jpg" data-full="img/full_r8c_GMD2_mid_side.jpg" alt="GMd2 (new): soft layered fall mid shot side"></td>
+</tr>
+<tr><th class="rl">mid shot back</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_mid_back.jpg" data-full="img/full_r8c_GM_mid_back.jpg" alt="GM hair down (r8b, before) mid shot back"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_mid_back.jpg" data-full="img/full_r8c_GMD1_mid_back.jpg" alt="GMd1 (new): straight curtain mid shot back"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_mid_back.jpg" data-full="img/full_r8c_GMD2_mid_back.jpg" alt="GMd2 (new): soft layered fall mid shot back"></td>
+</tr>
+<tr><th class="rl">card (front + 3/4)</th>
+<td class=""><img loading="lazy" src="img/r8c_card_GM.jpg" data-full="img/full_r8c_card_GM.jpg" alt="GM hair down (r8b, before) card (front + 3/4)"></td>
+<td class="new"><img loading="lazy" src="img/r8c_card_GMD1.jpg" data-full="img/full_r8c_card_GMD1.jpg" alt="GMd1 (new): straight curtain card (front + 3/4)"></td>
+<td class="new"><img loading="lazy" src="img/r8c_card_GMD2.jpg" data-full="img/full_r8c_card_GMD2.jpg" alt="GMd2 (new): soft layered fall card (front + 3/4)"></td>
+</tr>
+<tr><th class="rl">state smile (3/4)</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_dst_smile.jpg" data-full="img/full_r8c_GM_dst_smile.jpg" alt="GM hair down (r8b, before) state smile (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_dst_smile.jpg" data-full="img/full_r8c_GMD1_dst_smile.jpg" alt="GMd1 (new): straight curtain state smile (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_dst_smile.jpg" data-full="img/full_r8c_GMD2_dst_smile.jpg" alt="GMd2 (new): soft layered fall state smile (3/4)"></td>
+</tr>
+<tr><th class="rl">state laugh (3/4)</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_dst_laugh.jpg" data-full="img/full_r8c_GM_dst_laugh.jpg" alt="GM hair down (r8b, before) state laugh (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_dst_laugh.jpg" data-full="img/full_r8c_GMD1_dst_laugh.jpg" alt="GMd1 (new): straight curtain state laugh (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_dst_laugh.jpg" data-full="img/full_r8c_GMD2_dst_laugh.jpg" alt="GMd2 (new): soft layered fall state laugh (3/4)"></td>
+</tr>
+<tr><th class="rl">state sing_soft (3/4)</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_dst_sing_soft.jpg" data-full="img/full_r8c_GM_dst_sing_soft.jpg" alt="GM hair down (r8b, before) state sing_soft (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_dst_sing_soft.jpg" data-full="img/full_r8c_GMD1_dst_sing_soft.jpg" alt="GMd1 (new): straight curtain state sing_soft (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_dst_sing_soft.jpg" data-full="img/full_r8c_GMD2_dst_sing_soft.jpg" alt="GMd2 (new): soft layered fall state sing_soft (3/4)"></td>
+</tr>
+<tr><th class="rl">in the cut 1:41.5 close-up</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_show_101.5.jpg" data-full="img/full_r8c_GM_show_101.5.jpg" alt="GM hair down (r8b, before) in the cut 1:41.5 close-up"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_show_101.5.jpg" data-full="img/full_r8c_GMD1_show_101.5.jpg" alt="GMd1 (new): straight curtain in the cut 1:41.5 close-up"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_show_101.5.jpg" data-full="img/full_r8c_GMD2_show_101.5.jpg" alt="GMd2 (new): soft layered fall in the cut 1:41.5 close-up"></td>
+</tr>
+<tr><th class="rl">in the cut 2:30.5 jam</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_show_150.5.jpg" data-full="img/full_r8c_GM_show_150.5.jpg" alt="GM hair down (r8b, before) in the cut 2:30.5 jam"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_show_150.5.jpg" data-full="img/full_r8c_GMD1_show_150.5.jpg" alt="GMd1 (new): straight curtain in the cut 2:30.5 jam"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_show_150.5.jpg" data-full="img/full_r8c_GMD2_show_150.5.jpg" alt="GMd2 (new): soft layered fall in the cut 2:30.5 jam"></td>
+</tr>
+<tr><th class="rl">in the cut 2:36</th>
+<td class=""><img loading="lazy" src="img/r8c_GM_show_156.0.jpg" data-full="img/full_r8c_GM_show_156.0.jpg" alt="GM hair down (r8b, before) in the cut 2:36"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD1_show_156.0.jpg" data-full="img/full_r8c_GMD1_show_156.0.jpg" alt="GMd1 (new): straight curtain in the cut 2:36"></td>
+<td class="new"><img loading="lazy" src="img/r8c_GMD2_show_156.0.jpg" data-full="img/full_r8c_GMD2_show_156.0.jpg" alt="GMd2 (new): soft layered fall in the cut 2:36"></td>
+</tr>
+</tbody></table></div>
+<h2>r8b: the face (as before)</h2>
+<div class="lede"><b>What changed in r8b (from your notes):</b> GM and GM2 start from G's face, force the eye whites to read white in every state, and add
+some dimensionality: GS's chin and cheek shape, smoothed, with a much smaller, lower nose and soft shading (no flat plate, no voxel streaks). Head size, hair down and bun pencils are unchanged from G.</div>
+<div class="caps"><div class="cap new"><b>GM (new mix)</b> <span class=tag>NEW</span><br>G&#x27;s face and colours, eye whites forced white in every state, a gentle sculpt (55% of GS&#x27;s smoothed chin and cheeks over G&#x27;s flat plate), a tiny low nose, smooth face shading (no voxel terraces).</div>
+<div class="cap new"><b>GM2 (new mix, deeper)</b> <span class=tag>NEW</span><br>Same as GM, with the full depth of GS&#x27;s chin and cheek shape (100%). Same tiny nose, white eye whites, smooth shading.</div>
+<div class="cap"><b>G (r8 lead)</b><br>r8: Hunyuan hy31_front raw 390 face on a flat face plate.</div>
+<div class="cap"><b>GC (r8)</b><br>r8: the clean 390 variant on the flat plate (whiter eye whites).</div>
+<div class="cap"><b>GK (r8)</b><br>r8: a new Hunyuan run from the canon sprite, flat plate.</div>
+<div class="cap"><b>GS (r8)</b><br>r8: raw 390 with the generated sculpted face (nose too big).</div></div>
+<h2>Reference</h2>
+<div class="ref"><img src="img/ref_sprite_face.jpg" data-full="img/full_ref_sprite.jpg" alt="PixelLab sprite face"></div>
+<h2>Turntable: bun up</h2><div class="scroll"><table><thead><tr><th></th>
+<th class="new">GM (new mix)</th>
+<th class="new">GM2 (new mix, deeper)</th>
+<th class="">G (r8 lead)</th>
+<th class="">GC (r8)</th>
+<th class="">GK (r8)</th>
+<th class="">GS (r8)</th>
+</tr></thead><tbody>
+<tr><th class="rl">front</th>
+<td class="new"><img loading="lazy" src="img/GM_up_front.jpg" data-full="img/full_GM_up_front.jpg" alt="GM (new mix) front"></td>
+<td class="new"><img loading="lazy" src="img/GM2_up_front.jpg" data-full="img/full_GM2_up_front.jpg" alt="GM2 (new mix, deeper) front"></td>
+<td class=""><img loading="lazy" src="img/G_up_front.jpg" data-full="img/full_G_up_front.jpg" alt="G (r8 lead) front"></td>
+<td class=""><img loading="lazy" src="img/GC_up_front.jpg" data-full="img/full_GC_up_front.jpg" alt="GC (r8) front"></td>
+<td class=""><img loading="lazy" src="img/GK_up_front.jpg" data-full="img/full_GK_up_front.jpg" alt="GK (r8) front"></td>
+<td class=""><img loading="lazy" src="img/GS_up_front.jpg" data-full="img/full_GS_up_front.jpg" alt="GS (r8) front"></td>
+</tr>
+<tr><th class="rl">3/4</th>
+<td class="new"><img loading="lazy" src="img/GM_up_q34.jpg" data-full="img/full_GM_up_q34.jpg" alt="GM (new mix) 3/4"></td>
+<td class="new"><img loading="lazy" src="img/GM2_up_q34.jpg" data-full="img/full_GM2_up_q34.jpg" alt="GM2 (new mix, deeper) 3/4"></td>
+<td class=""><img loading="lazy" src="img/G_up_q34.jpg" data-full="img/full_G_up_q34.jpg" alt="G (r8 lead) 3/4"></td>
+<td class=""><img loading="lazy" src="img/GC_up_q34.jpg" data-full="img/full_GC_up_q34.jpg" alt="GC (r8) 3/4"></td>
+<td class=""><img loading="lazy" src="img/GK_up_q34.jpg" data-full="img/full_GK_up_q34.jpg" alt="GK (r8) 3/4"></td>
+<td class=""><img loading="lazy" src="img/GS_up_q34.jpg" data-full="img/full_GS_up_q34.jpg" alt="GS (r8) 3/4"></td>
+</tr>
+<tr><th class="rl">side</th>
+<td class="new"><img loading="lazy" src="img/GM_up_side.jpg" data-full="img/full_GM_up_side.jpg" alt="GM (new mix) side"></td>
+<td class="new"><img loading="lazy" src="img/GM2_up_side.jpg" data-full="img/full_GM2_up_side.jpg" alt="GM2 (new mix, deeper) side"></td>
+<td class=""><img loading="lazy" src="img/G_up_side.jpg" data-full="img/full_G_up_side.jpg" alt="G (r8 lead) side"></td>
+<td class=""><img loading="lazy" src="img/GC_up_side.jpg" data-full="img/full_GC_up_side.jpg" alt="GC (r8) side"></td>
+<td class=""><img loading="lazy" src="img/GK_up_side.jpg" data-full="img/full_GK_up_side.jpg" alt="GK (r8) side"></td>
+<td class=""><img loading="lazy" src="img/GS_up_side.jpg" data-full="img/full_GS_up_side.jpg" alt="GS (r8) side"></td>
+</tr>
+<tr><th class="rl">3/4 other side</th>
+<td class="new"><img loading="lazy" src="img/GM_up_q34L.jpg" data-full="img/full_GM_up_q34L.jpg" alt="GM (new mix) 3/4 other side"></td>
+<td class="new"><img loading="lazy" src="img/GM2_up_q34L.jpg" data-full="img/full_GM2_up_q34L.jpg" alt="GM2 (new mix, deeper) 3/4 other side"></td>
+<td class=""><img loading="lazy" src="img/G_up_q34L.jpg" data-full="img/full_G_up_q34L.jpg" alt="G (r8 lead) 3/4 other side"></td>
+<td class=""><img loading="lazy" src="img/GC_up_q34L.jpg" data-full="img/full_GC_up_q34L.jpg" alt="GC (r8) 3/4 other side"></td>
+<td class=""><img loading="lazy" src="img/GK_up_q34L.jpg" data-full="img/full_GK_up_q34L.jpg" alt="GK (r8) 3/4 other side"></td>
+<td class=""><img loading="lazy" src="img/GS_up_q34L.jpg" data-full="img/full_GS_up_q34L.jpg" alt="GS (r8) 3/4 other side"></td>
+</tr>
+<tr><th class="rl">back</th>
+<td class="new"><img loading="lazy" src="img/GM_up_back.jpg" data-full="img/full_GM_up_back.jpg" alt="GM (new mix) back"></td>
+<td class="new"><img loading="lazy" src="img/GM2_up_back.jpg" data-full="img/full_GM2_up_back.jpg" alt="GM2 (new mix, deeper) back"></td>
+<td class=""><img loading="lazy" src="img/G_up_back.jpg" data-full="img/full_G_up_back.jpg" alt="G (r8 lead) back"></td>
+<td class=""><img loading="lazy" src="img/GC_up_back.jpg" data-full="img/full_GC_up_back.jpg" alt="GC (r8) back"></td>
+<td class=""><img loading="lazy" src="img/GK_up_back.jpg" data-full="img/full_GK_up_back.jpg" alt="GK (r8) back"></td>
+<td class=""><img loading="lazy" src="img/GS_up_back.jpg" data-full="img/full_GS_up_back.jpg" alt="GS (r8) back"></td>
+</tr>
+<tr><th class="rl">mid shot</th>
+<td class="new"><img loading="lazy" src="img/GM_mid_up.jpg" data-full="img/full_GM_mid_up.jpg" alt="GM (new mix) mid shot"></td>
+<td class="new"><img loading="lazy" src="img/GM2_mid_up.jpg" data-full="img/full_GM2_mid_up.jpg" alt="GM2 (new mix, deeper) mid shot"></td>
+<td class=""><img loading="lazy" src="img/G_mid_up.jpg" data-full="img/full_G_mid_up.jpg" alt="G (r8 lead) mid shot"></td>
+<td class=""><img loading="lazy" src="img/GC_mid_up.jpg" data-full="img/full_GC_mid_up.jpg" alt="GC (r8) mid shot"></td>
+<td class=""><img loading="lazy" src="img/GK_mid_up.jpg" data-full="img/full_GK_mid_up.jpg" alt="GK (r8) mid shot"></td>
+<td class=""><img loading="lazy" src="img/GS_mid_up.jpg" data-full="img/full_GS_mid_up.jpg" alt="GS (r8) mid shot"></td>
+</tr>
+</tbody></table></div>
+<h2>Turntable: hair down</h2><div class="scroll"><table><thead><tr><th></th>
+<th class="new">GM (new mix)</th>
+<th class="new">GM2 (new mix, deeper)</th>
+<th class="">G (r8 lead)</th>
+<th class="">GC (r8)</th>
+<th class="">GK (r8)</th>
+<th class="">GS (r8)</th>
+</tr></thead><tbody>
+<tr><th class="rl">front</th>
+<td class="new"><img loading="lazy" src="img/GM_down_front.jpg" data-full="img/full_GM_down_front.jpg" alt="GM (new mix) front"></td>
+<td class="new"><img loading="lazy" src="img/GM2_down_front.jpg" data-full="img/full_GM2_down_front.jpg" alt="GM2 (new mix, deeper) front"></td>
+<td class=""><img loading="lazy" src="img/G_down_front.jpg" data-full="img/full_G_down_front.jpg" alt="G (r8 lead) front"></td>
+<td class=""><img loading="lazy" src="img/GC_down_front.jpg" data-full="img/full_GC_down_front.jpg" alt="GC (r8) front"></td>
+<td class=""><img loading="lazy" src="img/GK_down_front.jpg" data-full="img/full_GK_down_front.jpg" alt="GK (r8) front"></td>
+<td class=""><img loading="lazy" src="img/GS_down_front.jpg" data-full="img/full_GS_down_front.jpg" alt="GS (r8) front"></td>
+</tr>
+<tr><th class="rl">3/4</th>
+<td class="new"><img loading="lazy" src="img/GM_down_q34.jpg" data-full="img/full_GM_down_q34.jpg" alt="GM (new mix) 3/4"></td>
+<td class="new"><img loading="lazy" src="img/GM2_down_q34.jpg" data-full="img/full_GM2_down_q34.jpg" alt="GM2 (new mix, deeper) 3/4"></td>
+<td class=""><img loading="lazy" src="img/G_down_q34.jpg" data-full="img/full_G_down_q34.jpg" alt="G (r8 lead) 3/4"></td>
+<td class=""><img loading="lazy" src="img/GC_down_q34.jpg" data-full="img/full_GC_down_q34.jpg" alt="GC (r8) 3/4"></td>
+<td class=""><img loading="lazy" src="img/GK_down_q34.jpg" data-full="img/full_GK_down_q34.jpg" alt="GK (r8) 3/4"></td>
+<td class=""><img loading="lazy" src="img/GS_down_q34.jpg" data-full="img/full_GS_down_q34.jpg" alt="GS (r8) 3/4"></td>
+</tr>
+<tr><th class="rl">side</th>
+<td class="new"><img loading="lazy" src="img/GM_down_side.jpg" data-full="img/full_GM_down_side.jpg" alt="GM (new mix) side"></td>
+<td class="new"><img loading="lazy" src="img/GM2_down_side.jpg" data-full="img/full_GM2_down_side.jpg" alt="GM2 (new mix, deeper) side"></td>
+<td class=""><img loading="lazy" src="img/G_down_side.jpg" data-full="img/full_G_down_side.jpg" alt="G (r8 lead) side"></td>
+<td class=""><img loading="lazy" src="img/GC_down_side.jpg" data-full="img/full_GC_down_side.jpg" alt="GC (r8) side"></td>
+<td class=""><img loading="lazy" src="img/GK_down_side.jpg" data-full="img/full_GK_down_side.jpg" alt="GK (r8) side"></td>
+<td class=""><img loading="lazy" src="img/GS_down_side.jpg" data-full="img/full_GS_down_side.jpg" alt="GS (r8) side"></td>
+</tr>
+<tr><th class="rl">3/4 other side</th>
+<td class="new"><img loading="lazy" src="img/GM_down_q34L.jpg" data-full="img/full_GM_down_q34L.jpg" alt="GM (new mix) 3/4 other side"></td>
+<td class="new"><img loading="lazy" src="img/GM2_down_q34L.jpg" data-full="img/full_GM2_down_q34L.jpg" alt="GM2 (new mix, deeper) 3/4 other side"></td>
+<td class=""><img loading="lazy" src="img/G_down_q34L.jpg" data-full="img/full_G_down_q34L.jpg" alt="G (r8 lead) 3/4 other side"></td>
+<td class=""><img loading="lazy" src="img/GC_down_q34L.jpg" data-full="img/full_GC_down_q34L.jpg" alt="GC (r8) 3/4 other side"></td>
+<td class=""><img loading="lazy" src="img/GK_down_q34L.jpg" data-full="img/full_GK_down_q34L.jpg" alt="GK (r8) 3/4 other side"></td>
+<td class=""><img loading="lazy" src="img/GS_down_q34L.jpg" data-full="img/full_GS_down_q34L.jpg" alt="GS (r8) 3/4 other side"></td>
+</tr>
+<tr><th class="rl">back</th>
+<td class="new"><img loading="lazy" src="img/GM_down_back.jpg" data-full="img/full_GM_down_back.jpg" alt="GM (new mix) back"></td>
+<td class="new"><img loading="lazy" src="img/GM2_down_back.jpg" data-full="img/full_GM2_down_back.jpg" alt="GM2 (new mix, deeper) back"></td>
+<td class=""><img loading="lazy" src="img/G_down_back.jpg" data-full="img/full_G_down_back.jpg" alt="G (r8 lead) back"></td>
+<td class=""><img loading="lazy" src="img/GC_down_back.jpg" data-full="img/full_GC_down_back.jpg" alt="GC (r8) back"></td>
+<td class=""><img loading="lazy" src="img/GK_down_back.jpg" data-full="img/full_GK_down_back.jpg" alt="GK (r8) back"></td>
+<td class=""><img loading="lazy" src="img/GS_down_back.jpg" data-full="img/full_GS_down_back.jpg" alt="GS (r8) back"></td>
+</tr>
+<tr><th class="rl">mid shot (pencils in hand)</th>
+<td class="new"><img loading="lazy" src="img/GM_mid_down.jpg" data-full="img/full_GM_mid_down.jpg" alt="GM (new mix) mid shot (pencils in hand)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_mid_down.jpg" data-full="img/full_GM2_mid_down.jpg" alt="GM2 (new mix, deeper) mid shot (pencils in hand)"></td>
+<td class=""><img loading="lazy" src="img/G_mid_down.jpg" data-full="img/full_G_mid_down.jpg" alt="G (r8 lead) mid shot (pencils in hand)"></td>
+<td class=""><img loading="lazy" src="img/GC_mid_down.jpg" data-full="img/full_GC_mid_down.jpg" alt="GC (r8) mid shot (pencils in hand)"></td>
+<td class=""><img loading="lazy" src="img/GK_mid_down.jpg" data-full="img/full_GK_mid_down.jpg" alt="GK (r8) mid shot (pencils in hand)"></td>
+<td class=""><img loading="lazy" src="img/GS_mid_down.jpg" data-full="img/full_GS_mid_down.jpg" alt="GS (r8) mid shot (pencils in hand)"></td>
+</tr>
+</tbody></table></div>
+<h2>Cards: front + 3/4 close-up</h2><div class="scroll"><table><thead><tr><th></th>
+<th class="new">GM (new mix)</th>
+<th class="new">GM2 (new mix, deeper)</th>
+<th class="">G (r8 lead)</th>
+<th class="">GC (r8)</th>
+<th class="">GK (r8)</th>
+<th class="">GS (r8)</th>
+</tr></thead><tbody>
+<tr><th class="rl">bun up</th>
+<td class="new"><img loading="lazy" src="img/card_GM_up.jpg" data-full="img/full_card_GM_up.jpg" alt="GM (new mix) bun up"></td>
+<td class="new"><img loading="lazy" src="img/card_GM2_up.jpg" data-full="img/full_card_GM2_up.jpg" alt="GM2 (new mix, deeper) bun up"></td>
+<td class=""><img loading="lazy" src="img/card_G_up.jpg" data-full="img/full_card_G_up.jpg" alt="G (r8 lead) bun up"></td>
+<td class=""><img loading="lazy" src="img/card_GC_up.jpg" data-full="img/full_card_GC_up.jpg" alt="GC (r8) bun up"></td>
+<td class=""><img loading="lazy" src="img/card_GK_up.jpg" data-full="img/full_card_GK_up.jpg" alt="GK (r8) bun up"></td>
+<td class=""><img loading="lazy" src="img/card_GS_up.jpg" data-full="img/full_card_GS_up.jpg" alt="GS (r8) bun up"></td>
+</tr>
+<tr><th class="rl">hair down</th>
+<td class="new"><img loading="lazy" src="img/card_GM_down.jpg" data-full="img/full_card_GM_down.jpg" alt="GM (new mix) hair down"></td>
+<td class="new"><img loading="lazy" src="img/card_GM2_down.jpg" data-full="img/full_card_GM2_down.jpg" alt="GM2 (new mix, deeper) hair down"></td>
+<td class=""><img loading="lazy" src="img/card_G_down.jpg" data-full="img/full_card_G_down.jpg" alt="G (r8 lead) hair down"></td>
+<td class=""><img loading="lazy" src="img/card_GC_down.jpg" data-full="img/full_card_GC_down.jpg" alt="GC (r8) hair down"></td>
+<td class=""><img loading="lazy" src="img/card_GK_down.jpg" data-full="img/full_card_GK_down.jpg" alt="GK (r8) hair down"></td>
+<td class=""><img loading="lazy" src="img/card_GS_down.jpg" data-full="img/full_card_GS_down.jpg" alt="GS (r8) hair down"></td>
+</tr>
+</tbody></table></div>
+<h2>Face states (PixelLab states on the 3D face)</h2><div class="scroll"><table><thead><tr><th></th>
+<th class="new">GM (new mix)</th>
+<th class="new">GM2 (new mix, deeper)</th>
+<th class="">G (r8 lead)</th>
+<th class="">GC (r8)</th>
+<th class="">GK (r8)</th>
+<th class="">GS (r8)</th>
+</tr></thead><tbody>
+<tr><th class="rl">neutral (front)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_neutral_front.jpg" data-full="img/full_GM_st_neutral_front.jpg" alt="GM (new mix) neutral (front)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_neutral_front.jpg" data-full="img/full_GM2_st_neutral_front.jpg" alt="GM2 (new mix, deeper) neutral (front)"></td>
+<td class=""><img loading="lazy" src="img/G_st_neutral_front.jpg" data-full="img/full_G_st_neutral_front.jpg" alt="G (r8 lead) neutral (front)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_neutral_front.jpg" data-full="img/full_GC_st_neutral_front.jpg" alt="GC (r8) neutral (front)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_neutral_front.jpg" data-full="img/full_GK_st_neutral_front.jpg" alt="GK (r8) neutral (front)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_neutral_front.jpg" data-full="img/full_GS_st_neutral_front.jpg" alt="GS (r8) neutral (front)"></td>
+</tr>
+<tr><th class="rl">neutral (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_neutral_q34.jpg" data-full="img/full_GM_st_neutral_q34.jpg" alt="GM (new mix) neutral (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_neutral_q34.jpg" data-full="img/full_GM2_st_neutral_q34.jpg" alt="GM2 (new mix, deeper) neutral (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_st_neutral_q34.jpg" data-full="img/full_G_st_neutral_q34.jpg" alt="G (r8 lead) neutral (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_neutral_q34.jpg" data-full="img/full_GC_st_neutral_q34.jpg" alt="GC (r8) neutral (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_neutral_q34.jpg" data-full="img/full_GK_st_neutral_q34.jpg" alt="GK (r8) neutral (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_neutral_q34.jpg" data-full="img/full_GS_st_neutral_q34.jpg" alt="GS (r8) neutral (3/4)"></td>
+</tr>
+<tr><th class="rl">smile (front)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_smile_front.jpg" data-full="img/full_GM_st_smile_front.jpg" alt="GM (new mix) smile (front)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_smile_front.jpg" data-full="img/full_GM2_st_smile_front.jpg" alt="GM2 (new mix, deeper) smile (front)"></td>
+<td class=""><img loading="lazy" src="img/G_st_smile_front.jpg" data-full="img/full_G_st_smile_front.jpg" alt="G (r8 lead) smile (front)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_smile_front.jpg" data-full="img/full_GC_st_smile_front.jpg" alt="GC (r8) smile (front)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_smile_front.jpg" data-full="img/full_GK_st_smile_front.jpg" alt="GK (r8) smile (front)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_smile_front.jpg" data-full="img/full_GS_st_smile_front.jpg" alt="GS (r8) smile (front)"></td>
+</tr>
+<tr><th class="rl">smile (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_smile_q34.jpg" data-full="img/full_GM_st_smile_q34.jpg" alt="GM (new mix) smile (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_smile_q34.jpg" data-full="img/full_GM2_st_smile_q34.jpg" alt="GM2 (new mix, deeper) smile (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_st_smile_q34.jpg" data-full="img/full_G_st_smile_q34.jpg" alt="G (r8 lead) smile (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_smile_q34.jpg" data-full="img/full_GC_st_smile_q34.jpg" alt="GC (r8) smile (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_smile_q34.jpg" data-full="img/full_GK_st_smile_q34.jpg" alt="GK (r8) smile (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_smile_q34.jpg" data-full="img/full_GS_st_smile_q34.jpg" alt="GS (r8) smile (3/4)"></td>
+</tr>
+<tr><th class="rl">laugh (front)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_laugh_front.jpg" data-full="img/full_GM_st_laugh_front.jpg" alt="GM (new mix) laugh (front)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_laugh_front.jpg" data-full="img/full_GM2_st_laugh_front.jpg" alt="GM2 (new mix, deeper) laugh (front)"></td>
+<td class=""><img loading="lazy" src="img/G_st_laugh_front.jpg" data-full="img/full_G_st_laugh_front.jpg" alt="G (r8 lead) laugh (front)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_laugh_front.jpg" data-full="img/full_GC_st_laugh_front.jpg" alt="GC (r8) laugh (front)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_laugh_front.jpg" data-full="img/full_GK_st_laugh_front.jpg" alt="GK (r8) laugh (front)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_laugh_front.jpg" data-full="img/full_GS_st_laugh_front.jpg" alt="GS (r8) laugh (front)"></td>
+</tr>
+<tr><th class="rl">laugh (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_laugh_q34.jpg" data-full="img/full_GM_st_laugh_q34.jpg" alt="GM (new mix) laugh (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_laugh_q34.jpg" data-full="img/full_GM2_st_laugh_q34.jpg" alt="GM2 (new mix, deeper) laugh (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_st_laugh_q34.jpg" data-full="img/full_G_st_laugh_q34.jpg" alt="G (r8 lead) laugh (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_laugh_q34.jpg" data-full="img/full_GC_st_laugh_q34.jpg" alt="GC (r8) laugh (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_laugh_q34.jpg" data-full="img/full_GK_st_laugh_q34.jpg" alt="GK (r8) laugh (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_laugh_q34.jpg" data-full="img/full_GS_st_laugh_q34.jpg" alt="GS (r8) laugh (3/4)"></td>
+</tr>
+<tr><th class="rl">sing (front)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_sing_front.jpg" data-full="img/full_GM_st_sing_front.jpg" alt="GM (new mix) sing (front)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_sing_front.jpg" data-full="img/full_GM2_st_sing_front.jpg" alt="GM2 (new mix, deeper) sing (front)"></td>
+<td class=""><img loading="lazy" src="img/G_st_sing_front.jpg" data-full="img/full_G_st_sing_front.jpg" alt="G (r8 lead) sing (front)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_sing_front.jpg" data-full="img/full_GC_st_sing_front.jpg" alt="GC (r8) sing (front)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_sing_front.jpg" data-full="img/full_GK_st_sing_front.jpg" alt="GK (r8) sing (front)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_sing_front.jpg" data-full="img/full_GS_st_sing_front.jpg" alt="GS (r8) sing (front)"></td>
+</tr>
+<tr><th class="rl">sing (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_sing_q34.jpg" data-full="img/full_GM_st_sing_q34.jpg" alt="GM (new mix) sing (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_sing_q34.jpg" data-full="img/full_GM2_st_sing_q34.jpg" alt="GM2 (new mix, deeper) sing (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_st_sing_q34.jpg" data-full="img/full_G_st_sing_q34.jpg" alt="G (r8 lead) sing (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_sing_q34.jpg" data-full="img/full_GC_st_sing_q34.jpg" alt="GC (r8) sing (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_sing_q34.jpg" data-full="img/full_GK_st_sing_q34.jpg" alt="GK (r8) sing (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_sing_q34.jpg" data-full="img/full_GS_st_sing_q34.jpg" alt="GS (r8) sing (3/4)"></td>
+</tr>
+<tr><th class="rl">sing_soft (front)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_sing_soft_front.jpg" data-full="img/full_GM_st_sing_soft_front.jpg" alt="GM (new mix) sing_soft (front)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_sing_soft_front.jpg" data-full="img/full_GM2_st_sing_soft_front.jpg" alt="GM2 (new mix, deeper) sing_soft (front)"></td>
+<td class=""><img loading="lazy" src="img/G_st_sing_soft_front.jpg" data-full="img/full_G_st_sing_soft_front.jpg" alt="G (r8 lead) sing_soft (front)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_sing_soft_front.jpg" data-full="img/full_GC_st_sing_soft_front.jpg" alt="GC (r8) sing_soft (front)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_sing_soft_front.jpg" data-full="img/full_GK_st_sing_soft_front.jpg" alt="GK (r8) sing_soft (front)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_sing_soft_front.jpg" data-full="img/full_GS_st_sing_soft_front.jpg" alt="GS (r8) sing_soft (front)"></td>
+</tr>
+<tr><th class="rl">sing_soft (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_sing_soft_q34.jpg" data-full="img/full_GM_st_sing_soft_q34.jpg" alt="GM (new mix) sing_soft (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_sing_soft_q34.jpg" data-full="img/full_GM2_st_sing_soft_q34.jpg" alt="GM2 (new mix, deeper) sing_soft (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_st_sing_soft_q34.jpg" data-full="img/full_G_st_sing_soft_q34.jpg" alt="G (r8 lead) sing_soft (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_sing_soft_q34.jpg" data-full="img/full_GC_st_sing_soft_q34.jpg" alt="GC (r8) sing_soft (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_sing_soft_q34.jpg" data-full="img/full_GK_st_sing_soft_q34.jpg" alt="GK (r8) sing_soft (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_sing_soft_q34.jpg" data-full="img/full_GS_st_sing_soft_q34.jpg" alt="GS (r8) sing_soft (3/4)"></td>
+</tr>
+<tr><th class="rl">shout (front)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_shout_front.jpg" data-full="img/full_GM_st_shout_front.jpg" alt="GM (new mix) shout (front)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_shout_front.jpg" data-full="img/full_GM2_st_shout_front.jpg" alt="GM2 (new mix, deeper) shout (front)"></td>
+<td class=""><img loading="lazy" src="img/G_st_shout_front.jpg" data-full="img/full_G_st_shout_front.jpg" alt="G (r8 lead) shout (front)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_shout_front.jpg" data-full="img/full_GC_st_shout_front.jpg" alt="GC (r8) shout (front)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_shout_front.jpg" data-full="img/full_GK_st_shout_front.jpg" alt="GK (r8) shout (front)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_shout_front.jpg" data-full="img/full_GS_st_shout_front.jpg" alt="GS (r8) shout (front)"></td>
+</tr>
+<tr><th class="rl">shout (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_shout_q34.jpg" data-full="img/full_GM_st_shout_q34.jpg" alt="GM (new mix) shout (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_shout_q34.jpg" data-full="img/full_GM2_st_shout_q34.jpg" alt="GM2 (new mix, deeper) shout (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_st_shout_q34.jpg" data-full="img/full_G_st_shout_q34.jpg" alt="G (r8 lead) shout (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_shout_q34.jpg" data-full="img/full_GC_st_shout_q34.jpg" alt="GC (r8) shout (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_shout_q34.jpg" data-full="img/full_GK_st_shout_q34.jpg" alt="GK (r8) shout (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_shout_q34.jpg" data-full="img/full_GS_st_shout_q34.jpg" alt="GS (r8) shout (3/4)"></td>
+</tr>
+<tr><th class="rl">surprised (front)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_surprised_front.jpg" data-full="img/full_GM_st_surprised_front.jpg" alt="GM (new mix) surprised (front)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_surprised_front.jpg" data-full="img/full_GM2_st_surprised_front.jpg" alt="GM2 (new mix, deeper) surprised (front)"></td>
+<td class=""><img loading="lazy" src="img/G_st_surprised_front.jpg" data-full="img/full_G_st_surprised_front.jpg" alt="G (r8 lead) surprised (front)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_surprised_front.jpg" data-full="img/full_GC_st_surprised_front.jpg" alt="GC (r8) surprised (front)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_surprised_front.jpg" data-full="img/full_GK_st_surprised_front.jpg" alt="GK (r8) surprised (front)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_surprised_front.jpg" data-full="img/full_GS_st_surprised_front.jpg" alt="GS (r8) surprised (front)"></td>
+</tr>
+<tr><th class="rl">surprised (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_surprised_q34.jpg" data-full="img/full_GM_st_surprised_q34.jpg" alt="GM (new mix) surprised (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_surprised_q34.jpg" data-full="img/full_GM2_st_surprised_q34.jpg" alt="GM2 (new mix, deeper) surprised (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_st_surprised_q34.jpg" data-full="img/full_G_st_surprised_q34.jpg" alt="G (r8 lead) surprised (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_surprised_q34.jpg" data-full="img/full_GC_st_surprised_q34.jpg" alt="GC (r8) surprised (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_surprised_q34.jpg" data-full="img/full_GK_st_surprised_q34.jpg" alt="GK (r8) surprised (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_surprised_q34.jpg" data-full="img/full_GS_st_surprised_q34.jpg" alt="GS (r8) surprised (3/4)"></td>
+</tr>
+<tr><th class="rl">blink (front)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_blink_front.jpg" data-full="img/full_GM_st_blink_front.jpg" alt="GM (new mix) blink (front)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_blink_front.jpg" data-full="img/full_GM2_st_blink_front.jpg" alt="GM2 (new mix, deeper) blink (front)"></td>
+<td class=""><img loading="lazy" src="img/G_st_blink_front.jpg" data-full="img/full_G_st_blink_front.jpg" alt="G (r8 lead) blink (front)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_blink_front.jpg" data-full="img/full_GC_st_blink_front.jpg" alt="GC (r8) blink (front)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_blink_front.jpg" data-full="img/full_GK_st_blink_front.jpg" alt="GK (r8) blink (front)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_blink_front.jpg" data-full="img/full_GS_st_blink_front.jpg" alt="GS (r8) blink (front)"></td>
+</tr>
+<tr><th class="rl">blink (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_st_blink_q34.jpg" data-full="img/full_GM_st_blink_q34.jpg" alt="GM (new mix) blink (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_st_blink_q34.jpg" data-full="img/full_GM2_st_blink_q34.jpg" alt="GM2 (new mix, deeper) blink (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_st_blink_q34.jpg" data-full="img/full_G_st_blink_q34.jpg" alt="G (r8 lead) blink (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_st_blink_q34.jpg" data-full="img/full_GC_st_blink_q34.jpg" alt="GC (r8) blink (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_st_blink_q34.jpg" data-full="img/full_GK_st_blink_q34.jpg" alt="GK (r8) blink (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_st_blink_q34.jpg" data-full="img/full_GS_st_blink_q34.jpg" alt="GS (r8) blink (3/4)"></td>
+</tr>
+<tr><th class="rl">lip-sync rest</th>
+<td class="new"><img loading="lazy" src="img/GM_vis_rest.jpg" data-full="img/full_GM_vis_rest.jpg" alt="GM (new mix) lip-sync rest"></td>
+<td class="new"><img loading="lazy" src="img/GM2_vis_rest.jpg" data-full="img/full_GM2_vis_rest.jpg" alt="GM2 (new mix, deeper) lip-sync rest"></td>
+<td class=""><img loading="lazy" src="img/G_vis_rest.jpg" data-full="img/full_G_vis_rest.jpg" alt="G (r8 lead) lip-sync rest"></td>
+<td class=""><img loading="lazy" src="img/GC_vis_rest.jpg" data-full="img/full_GC_vis_rest.jpg" alt="GC (r8) lip-sync rest"></td>
+<td class=""><img loading="lazy" src="img/GK_vis_rest.jpg" data-full="img/full_GK_vis_rest.jpg" alt="GK (r8) lip-sync rest"></td>
+<td class=""><img loading="lazy" src="img/GS_vis_rest.jpg" data-full="img/full_GS_vis_rest.jpg" alt="GS (r8) lip-sync rest"></td>
+</tr>
+<tr><th class="rl">lip-sync A</th>
+<td class="new"><img loading="lazy" src="img/GM_vis_A.jpg" data-full="img/full_GM_vis_A.jpg" alt="GM (new mix) lip-sync A"></td>
+<td class="new"><img loading="lazy" src="img/GM2_vis_A.jpg" data-full="img/full_GM2_vis_A.jpg" alt="GM2 (new mix, deeper) lip-sync A"></td>
+<td class=""><img loading="lazy" src="img/G_vis_A.jpg" data-full="img/full_G_vis_A.jpg" alt="G (r8 lead) lip-sync A"></td>
+<td class=""><img loading="lazy" src="img/GC_vis_A.jpg" data-full="img/full_GC_vis_A.jpg" alt="GC (r8) lip-sync A"></td>
+<td class=""><img loading="lazy" src="img/GK_vis_A.jpg" data-full="img/full_GK_vis_A.jpg" alt="GK (r8) lip-sync A"></td>
+<td class=""><img loading="lazy" src="img/GS_vis_A.jpg" data-full="img/full_GS_vis_A.jpg" alt="GS (r8) lip-sync A"></td>
+</tr>
+<tr><th class="rl">lip-sync E</th>
+<td class="new"><img loading="lazy" src="img/GM_vis_E.jpg" data-full="img/full_GM_vis_E.jpg" alt="GM (new mix) lip-sync E"></td>
+<td class="new"><img loading="lazy" src="img/GM2_vis_E.jpg" data-full="img/full_GM2_vis_E.jpg" alt="GM2 (new mix, deeper) lip-sync E"></td>
+<td class=""><img loading="lazy" src="img/G_vis_E.jpg" data-full="img/full_G_vis_E.jpg" alt="G (r8 lead) lip-sync E"></td>
+<td class=""><img loading="lazy" src="img/GC_vis_E.jpg" data-full="img/full_GC_vis_E.jpg" alt="GC (r8) lip-sync E"></td>
+<td class=""><img loading="lazy" src="img/GK_vis_E.jpg" data-full="img/full_GK_vis_E.jpg" alt="GK (r8) lip-sync E"></td>
+<td class=""><img loading="lazy" src="img/GS_vis_E.jpg" data-full="img/full_GS_vis_E.jpg" alt="GS (r8) lip-sync E"></td>
+</tr>
+<tr><th class="rl">lip-sync O</th>
+<td class="new"><img loading="lazy" src="img/GM_vis_O.jpg" data-full="img/full_GM_vis_O.jpg" alt="GM (new mix) lip-sync O"></td>
+<td class="new"><img loading="lazy" src="img/GM2_vis_O.jpg" data-full="img/full_GM2_vis_O.jpg" alt="GM2 (new mix, deeper) lip-sync O"></td>
+<td class=""><img loading="lazy" src="img/G_vis_O.jpg" data-full="img/full_G_vis_O.jpg" alt="G (r8 lead) lip-sync O"></td>
+<td class=""><img loading="lazy" src="img/GC_vis_O.jpg" data-full="img/full_GC_vis_O.jpg" alt="GC (r8) lip-sync O"></td>
+<td class=""><img loading="lazy" src="img/GK_vis_O.jpg" data-full="img/full_GK_vis_O.jpg" alt="GK (r8) lip-sync O"></td>
+<td class=""><img loading="lazy" src="img/GS_vis_O.jpg" data-full="img/full_GS_vis_O.jpg" alt="GS (r8) lip-sync O"></td>
+</tr>
+<tr><th class="rl">lip-sync U</th>
+<td class="new"><img loading="lazy" src="img/GM_vis_U.jpg" data-full="img/full_GM_vis_U.jpg" alt="GM (new mix) lip-sync U"></td>
+<td class="new"><img loading="lazy" src="img/GM2_vis_U.jpg" data-full="img/full_GM2_vis_U.jpg" alt="GM2 (new mix, deeper) lip-sync U"></td>
+<td class=""><img loading="lazy" src="img/G_vis_U.jpg" data-full="img/full_G_vis_U.jpg" alt="G (r8 lead) lip-sync U"></td>
+<td class=""><img loading="lazy" src="img/GC_vis_U.jpg" data-full="img/full_GC_vis_U.jpg" alt="GC (r8) lip-sync U"></td>
+<td class=""><img loading="lazy" src="img/GK_vis_U.jpg" data-full="img/full_GK_vis_U.jpg" alt="GK (r8) lip-sync U"></td>
+<td class=""><img loading="lazy" src="img/GS_vis_U.jpg" data-full="img/full_GS_vis_U.jpg" alt="GS (r8) lip-sync U"></td>
+</tr>
+<tr><th class="rl">lip-sync M</th>
+<td class="new"><img loading="lazy" src="img/GM_vis_M.jpg" data-full="img/full_GM_vis_M.jpg" alt="GM (new mix) lip-sync M"></td>
+<td class="new"><img loading="lazy" src="img/GM2_vis_M.jpg" data-full="img/full_GM2_vis_M.jpg" alt="GM2 (new mix, deeper) lip-sync M"></td>
+<td class=""><img loading="lazy" src="img/G_vis_M.jpg" data-full="img/full_G_vis_M.jpg" alt="G (r8 lead) lip-sync M"></td>
+<td class=""><img loading="lazy" src="img/GC_vis_M.jpg" data-full="img/full_GC_vis_M.jpg" alt="GC (r8) lip-sync M"></td>
+<td class=""><img loading="lazy" src="img/GK_vis_M.jpg" data-full="img/full_GK_vis_M.jpg" alt="GK (r8) lip-sync M"></td>
+<td class=""><img loading="lazy" src="img/GS_vis_M.jpg" data-full="img/full_GS_vis_M.jpg" alt="GS (r8) lip-sync M"></td>
+</tr>
+<tr><th class="rl">lip-sync F</th>
+<td class="new"><img loading="lazy" src="img/GM_vis_F.jpg" data-full="img/full_GM_vis_F.jpg" alt="GM (new mix) lip-sync F"></td>
+<td class="new"><img loading="lazy" src="img/GM2_vis_F.jpg" data-full="img/full_GM2_vis_F.jpg" alt="GM2 (new mix, deeper) lip-sync F"></td>
+<td class=""><img loading="lazy" src="img/G_vis_F.jpg" data-full="img/full_G_vis_F.jpg" alt="G (r8 lead) lip-sync F"></td>
+<td class=""><img loading="lazy" src="img/GC_vis_F.jpg" data-full="img/full_GC_vis_F.jpg" alt="GC (r8) lip-sync F"></td>
+<td class=""><img loading="lazy" src="img/GK_vis_F.jpg" data-full="img/full_GK_vis_F.jpg" alt="GK (r8) lip-sync F"></td>
+<td class=""><img loading="lazy" src="img/GS_vis_F.jpg" data-full="img/full_GS_vis_F.jpg" alt="GS (r8) lip-sync F"></td>
+</tr>
+<tr><th class="rl">blink half</th>
+<td class="new"><img loading="lazy" src="img/GM_blink05.jpg" data-full="img/full_GM_blink05.jpg" alt="GM (new mix) blink half"></td>
+<td class="new"><img loading="lazy" src="img/GM2_blink05.jpg" data-full="img/full_GM2_blink05.jpg" alt="GM2 (new mix, deeper) blink half"></td>
+<td class=""><img loading="lazy" src="img/G_blink05.jpg" data-full="img/full_G_blink05.jpg" alt="G (r8 lead) blink half"></td>
+<td class=""><img loading="lazy" src="img/GC_blink05.jpg" data-full="img/full_GC_blink05.jpg" alt="GC (r8) blink half"></td>
+<td class=""><img loading="lazy" src="img/GK_blink05.jpg" data-full="img/full_GK_blink05.jpg" alt="GK (r8) blink half"></td>
+<td class=""><img loading="lazy" src="img/GS_blink05.jpg" data-full="img/full_GS_blink05.jpg" alt="GS (r8) blink half"></td>
+</tr>
+<tr><th class="rl">hair down smile (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_dst_smile.jpg" data-full="img/full_GM_dst_smile.jpg" alt="GM (new mix) hair down smile (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_dst_smile.jpg" data-full="img/full_GM2_dst_smile.jpg" alt="GM2 (new mix, deeper) hair down smile (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_dst_smile.jpg" data-full="img/full_G_dst_smile.jpg" alt="G (r8 lead) hair down smile (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_dst_smile.jpg" data-full="img/full_GC_dst_smile.jpg" alt="GC (r8) hair down smile (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_dst_smile.jpg" data-full="img/full_GK_dst_smile.jpg" alt="GK (r8) hair down smile (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_dst_smile.jpg" data-full="img/full_GS_dst_smile.jpg" alt="GS (r8) hair down smile (3/4)"></td>
+</tr>
+<tr><th class="rl">hair down laugh (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_dst_laugh.jpg" data-full="img/full_GM_dst_laugh.jpg" alt="GM (new mix) hair down laugh (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_dst_laugh.jpg" data-full="img/full_GM2_dst_laugh.jpg" alt="GM2 (new mix, deeper) hair down laugh (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_dst_laugh.jpg" data-full="img/full_G_dst_laugh.jpg" alt="G (r8 lead) hair down laugh (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_dst_laugh.jpg" data-full="img/full_GC_dst_laugh.jpg" alt="GC (r8) hair down laugh (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_dst_laugh.jpg" data-full="img/full_GK_dst_laugh.jpg" alt="GK (r8) hair down laugh (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_dst_laugh.jpg" data-full="img/full_GS_dst_laugh.jpg" alt="GS (r8) hair down laugh (3/4)"></td>
+</tr>
+<tr><th class="rl">hair down sing_soft (3/4)</th>
+<td class="new"><img loading="lazy" src="img/GM_dst_sing_soft.jpg" data-full="img/full_GM_dst_sing_soft.jpg" alt="GM (new mix) hair down sing_soft (3/4)"></td>
+<td class="new"><img loading="lazy" src="img/GM2_dst_sing_soft.jpg" data-full="img/full_GM2_dst_sing_soft.jpg" alt="GM2 (new mix, deeper) hair down sing_soft (3/4)"></td>
+<td class=""><img loading="lazy" src="img/G_dst_sing_soft.jpg" data-full="img/full_G_dst_sing_soft.jpg" alt="G (r8 lead) hair down sing_soft (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GC_dst_sing_soft.jpg" data-full="img/full_GC_dst_sing_soft.jpg" alt="GC (r8) hair down sing_soft (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GK_dst_sing_soft.jpg" data-full="img/full_GK_dst_sing_soft.jpg" alt="GK (r8) hair down sing_soft (3/4)"></td>
+<td class=""><img loading="lazy" src="img/GS_dst_sing_soft.jpg" data-full="img/full_GS_dst_sing_soft.jpg" alt="GS (r8) hair down sing_soft (3/4)"></td>
+</tr>
+</tbody></table></div>
+<h2>In the cut</h2><div class="scroll"><table><thead><tr><th></th>
+<th class="new">GM (new mix)</th>
+<th class="new">GM2 (new mix, deeper)</th>
+<th class="">G (r8 lead)</th>
+<th class="">GC (r8)</th>
+<th class="">GK (r8)</th>
+<th class="">GS (r8)</th>
+</tr></thead><tbody>
+<tr><th class="rl">1:41.5 close-up</th>
+<td class="new"><img loading="lazy" src="img/GM_show_101.5.jpg" data-full="img/full_GM_show_101.5.jpg" alt="GM (new mix) 1:41.5 close-up"></td>
+<td class="new"><img loading="lazy" src="img/GM2_show_101.5.jpg" data-full="img/full_GM2_show_101.5.jpg" alt="GM2 (new mix, deeper) 1:41.5 close-up"></td>
+<td class=""><img loading="lazy" src="img/G_show_101.5.jpg" data-full="img/full_G_show_101.5.jpg" alt="G (r8 lead) 1:41.5 close-up"></td>
+<td class=""><img loading="lazy" src="img/GC_show_101.5.jpg" data-full="img/full_GC_show_101.5.jpg" alt="GC (r8) 1:41.5 close-up"></td>
+<td class=""><img loading="lazy" src="img/GK_show_101.5.jpg" data-full="img/full_GK_show_101.5.jpg" alt="GK (r8) 1:41.5 close-up"></td>
+<td class=""><img loading="lazy" src="img/GS_show_101.5.jpg" data-full="img/full_GS_show_101.5.jpg" alt="GS (r8) 1:41.5 close-up"></td>
+</tr>
+<tr><th class="rl">2:30.5 jam</th>
+<td class="new"><img loading="lazy" src="img/GM_show_150.5.jpg" data-full="img/full_GM_show_150.5.jpg" alt="GM (new mix) 2:30.5 jam"></td>
+<td class="new"><img loading="lazy" src="img/GM2_show_150.5.jpg" data-full="img/full_GM2_show_150.5.jpg" alt="GM2 (new mix, deeper) 2:30.5 jam"></td>
+<td class=""><img loading="lazy" src="img/G_show_150.5.jpg" data-full="img/full_G_show_150.5.jpg" alt="G (r8 lead) 2:30.5 jam"></td>
+<td class=""><img loading="lazy" src="img/GC_show_150.5.jpg" data-full="img/full_GC_show_150.5.jpg" alt="GC (r8) 2:30.5 jam"></td>
+<td class=""><img loading="lazy" src="img/GK_show_150.5.jpg" data-full="img/full_GK_show_150.5.jpg" alt="GK (r8) 2:30.5 jam"></td>
+<td class=""><img loading="lazy" src="img/GS_show_150.5.jpg" data-full="img/full_GS_show_150.5.jpg" alt="GS (r8) 2:30.5 jam"></td>
+</tr>
+<tr><th class="rl">2:36</th>
+<td class="new"><img loading="lazy" src="img/GM_show_156.0.jpg" data-full="img/full_GM_show_156.0.jpg" alt="GM (new mix) 2:36"></td>
+<td class="new"><img loading="lazy" src="img/GM2_show_156.0.jpg" data-full="img/full_GM2_show_156.0.jpg" alt="GM2 (new mix, deeper) 2:36"></td>
+<td class=""><img loading="lazy" src="img/G_show_156.0.jpg" data-full="img/full_G_show_156.0.jpg" alt="G (r8 lead) 2:36"></td>
+<td class=""><img loading="lazy" src="img/GC_show_156.0.jpg" data-full="img/full_GC_show_156.0.jpg" alt="GC (r8) 2:36"></td>
+<td class=""><img loading="lazy" src="img/GK_show_156.0.jpg" data-full="img/full_GK_show_156.0.jpg" alt="GK (r8) 2:36"></td>
+<td class=""><img loading="lazy" src="img/GS_show_156.0.jpg" data-full="img/full_GS_show_156.0.jpg" alt="GS (r8) 2:36"></td>
+</tr>
+</tbody></table></div>
+<h2>Bun pencils (GM)</h2><div class="pen"><img loading="lazy" src="img/pencils_front.jpg" data-full="img/full_pencils_front.jpg" alt="pencils"><img loading="lazy" src="img/pencils_q34.jpg" data-full="img/full_pencils_q34.jpg" alt="pencils"><img loading="lazy" src="img/pencils_side.jpg" data-full="img/full_pencils_side.jpg" alt="pencils"><img loading="lazy" src="img/pencils_back.jpg" data-full="img/full_pencils_back.jpg" alt="pencils"><img loading="lazy" src="img/pencils_q34B.jpg" data-full="img/full_pencils_q34B.jpg" alt="pencils"><img loading="lazy" src="img/pencils_q34_high.jpg" data-full="img/full_pencils_q34_high.jpg" alt="pencils"><img loading="lazy" src="img/pencils_q34B_high.jpg" data-full="img/full_pencils_q34B_high.jpg" alt="pencils"></div>
+<h2>Paste back</h2>
+<div class="paste">r8f jade review: GA vs GMd2 [GA / GMd2 / mix] / notes [...]</div>
+<p style="color:var(--mute);font-size:13px">Click any image to see it full size (the whole render); click again or press Esc to close.</p>
+</main>
+<div id="lb"><span class="t"></span><img alt=""></div>
+<script>
+const lb = document.getElementById('lb'), li = lb.querySelector('img'), lt = lb.querySelector('.t');
+document.addEventListener('click', (e) => { const t = e.target;
+  if (t.tagName === 'IMG' && t.dataset.full) { li.src = t.dataset.full; lt.textContent = t.alt; lb.style.display = 'flex'; return; }
+  if (lb.contains(t)) lb.style.display = 'none'; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.style.display = 'none'; });
+</script></body></html>

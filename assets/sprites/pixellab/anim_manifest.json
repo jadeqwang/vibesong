@@ -1,0 +1,1121 @@
+{
+ "version": 1,
+ "generated_by": "tools/sprites/pl_anims/build_manifest.py (+spec.py)",
+ "west": "no west entries: engine mirrors east (Max/Charlie west rotations show the guitar edge-on/from behind)",
+ "entries": [
+  {
+   "hero": "jade",
+   "old_strip": "jade_idle",
+   "dir": "east",
+   "pixellab_anim": "idle_v3/east",
+   "src": "jade_v4/strips/jade_idle/east",
+   "frames": 2,
+   "fps": 3,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": ""
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_idle",
+   "dir": "west",
+   "pixellab_anim": "idle_v3/west",
+   "src": "jade_v4/strips/jade_idle/west",
+   "frames": 2,
+   "fps": 3,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": ""
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_run",
+   "dir": "east",
+   "pixellab_anim": "run_ta/east",
+   "src": "jade_v4/strips/jade_run/east",
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    102
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": "8f template_action run, frames 3 and 7 dropped to keep 6"
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_run",
+   "dir": "west",
+   "pixellab_anim": "run_ta/west",
+   "src": "jade_v4/strips/jade_run/west",
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    102
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": ""
+  },
+  {
+   "hero": "max",
+   "old_strip": "max_idle",
+   "dir": "east",
+   "pixellab_anim": "idle_v3/east",
+   "src": "max_v2/strips/max_idle/east",
+   "frames": 2,
+   "fps": 3,
+   "loop": true,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": ""
+  },
+  {
+   "hero": "max",
+   "old_strip": "max_run",
+   "dir": "east",
+   "pixellab_anim": "run_hold/east",
+   "src": "max_v2/strips/max_run/east",
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    105
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": "skeleton-v3 run with both hands pinned on the guitar: same small natural-wood guitar and figure size as idle"
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_idle",
+   "dir": "east",
+   "pixellab_anim": "idle_v3/east",
+   "src": "charlie_v3/strips/charlie_idle/east",
+   "frames": 2,
+   "fps": 3,
+   "loop": true,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": ""
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_run",
+   "dir": "east",
+   "pixellab_anim": "run_ta/east",
+   "src": "charlie_v3/strips/charlie_run/east",
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "jog; guitar stays visible"
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_run_hairdown",
+   "dir": "east",
+   "pixellab_anim": "run_hairdown_ta/east",
+   "src": "jade_v4/strips/jade_run_hairdown/east",
+   "frames": 2,
+   "fps": 10,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    105
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "OLD SEMANTICS: 2 frames used both as run cycle and as rise(0)/fall(1) of hair-down jumps. Better: wire jade_run_hairdown_cycle + jade_jump_hairdown",
+   "attach": {
+    "pencil_tip": [
+     [
+      86,
+      57
+     ],
+     [
+      87,
+      52
+     ]
+    ]
+   }
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_run_hairdown_cycle",
+   "dir": "east",
+   "pixellab_anim": "run_hairdown_ta/east",
+   "src": "jade_v4/strips/jade_run_hairdown_cycle/east",
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    105
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": "full 8f hair-down run cycle",
+   "extra": true,
+   "attach": {
+    "pencil_tip": [
+     [
+      86,
+      57
+     ],
+     [
+      83,
+      58
+     ],
+     [
+      79,
+      62
+     ],
+     [
+      85,
+      58
+     ],
+     [
+      87,
+      52
+     ],
+     [
+      85,
+      59
+     ],
+     [
+      78,
+      63
+     ],
+     [
+      82,
+      54
+     ]
+    ]
+   }
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_jump_hairdown",
+   "dir": "east",
+   "pixellab_anim": "jump_hairdown/east",
+   "src": "jade_v4/strips/jade_jump_hairdown/east",
+   "frames": 2,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "0 rise / 1 fall, hair down",
+   "extra": true
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_sing",
+   "dir": "east",
+   "pixellab_anim": "sing2/east",
+   "src": "jade_v4/strips/jade_sing/east",
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": "pencil as mic at her lips"
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_drum",
+   "dir": "east",
+   "pixellab_anim": "drum/east",
+   "src": "jade_v4/strips/jade_drum/east",
+   "frames": 2,
+   "fps": 8,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "0 sticks down / 1 sticks up; stance narrower than old"
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_draw_rainbow",
+   "dir": "east",
+   "pixellab_anim": "draw/east",
+   "src": "jade_v4/strips/jade_draw_rainbow/east",
+   "frames": 1,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "leaping lunge, pencil arm extended; no rainbow baked (engine fx)",
+   "attach": {
+    "pencil_tip": [
+     [
+      100,
+      41
+     ]
+    ]
+   }
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_draw_graphite",
+   "dir": "east",
+   "pixellab_anim": "draw_graphite/east",
+   "src": "jade_v4/strips/jade_draw_graphite/east",
+   "frames": 1,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": "arm straight out, pencil forward (also the save-screen press pose)",
+   "attach": {
+    "pencil_tip": [
+     [
+      106,
+      46
+     ]
+    ]
+   }
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_read",
+   "dir": "east",
+   "pixellab_anim": "read/east",
+   "src": "jade_v4/strips/jade_read/east",
+   "frames": 2,
+   "fps": 2,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": ""
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_dangle",
+   "dir": "east",
+   "pixellab_anim": "dangle_sk/east",
+   "src": "jade_v4/strips/jade_dangle/east",
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    62,
+    10
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "anchor = gripping fist; face partly hidden by the raised arm",
+   "attach": {
+    "grip": [
+     [
+      62,
+      10
+     ],
+     [
+      62,
+      10
+     ]
+    ],
+    "free": [
+     [
+      68,
+      52
+     ],
+     [
+      68,
+      52
+     ]
+    ],
+    "feet": [
+     [
+      60,
+      96
+     ],
+     [
+      60,
+      96
+     ]
+    ],
+    "_note": "free hand is hidden behind the body: free = hip on the open side (approx); feet = lowest shoe"
+   }
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_erase",
+   "dir": "east",
+   "pixellab_anim": "erase/east",
+   "src": "jade_v4/strips/jade_erase/east",
+   "frames": 3,
+   "fps": 8,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "pencil held up in front; small motion",
+   "attach": {
+    "pencil_tip": [
+     [
+      90,
+      42
+     ],
+     [
+      92,
+      45
+     ],
+     [
+      90,
+      42
+     ]
+    ]
+   }
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_twin_draw",
+   "dir": "east",
+   "pixellab_anim": "twin_draw/east",
+   "src": "jade_v4/strips/jade_twin_draw/east",
+   "frames": 4,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    88,
+    124
+   ],
+   "anchor": [
+    44,
+    104
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "0 bun / 1 hand at bun / 2 hair swinging out, pencils in hand / 3 hair down. Faces right like every strip"
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_jump",
+   "dir": "east",
+   "pixellab_anim": "jump/east",
+   "src": "jade_v4/strips/jade_jump/east",
+   "frames": 2,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": ""
+  },
+  {
+   "hero": "jade",
+   "old_strip": "jade_victory",
+   "dir": "east",
+   "pixellab_anim": "victory/east",
+   "src": "jade_v4/strips/jade_victory/east",
+   "frames": 1,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    104
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": ""
+  },
+  {
+   "hero": "max",
+   "old_strip": "max_power_chord",
+   "dir": "east",
+   "pixellab_anim": "power_chord/east",
+   "src": "max_v2/strips/max_power_chord/east",
+   "frames": 2,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": "0 wind-up, 1 lunge; guitar body recoloured cream -> natural wood to match idle; 3/4 view so the body shows larger than the edge-on idle; no muzzle flash baked",
+   "attach": {
+    "muzzle": [
+     [
+      90,
+      52
+     ],
+     [
+      95,
+      64
+     ]
+    ]
+   }
+  },
+  {
+   "hero": "max",
+   "old_strip": "max_jump",
+   "dir": "east",
+   "pixellab_anim": "jump/east",
+   "src": "max_v2/strips/max_jump/east",
+   "frames": 2,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": "guitar seen 3/4 (face visible)"
+  },
+  {
+   "hero": "max",
+   "old_strip": "max_sustain",
+   "dir": "east",
+   "pixellab_anim": "sustain/east",
+   "src": "max_v2/strips/max_sustain/east",
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": "no sound arcs baked"
+  },
+  {
+   "hero": "max",
+   "old_strip": "max_read",
+   "dir": "east",
+   "pixellab_anim": "read/east",
+   "src": "max_v2/strips/max_read/east",
+   "frames": 2,
+   "fps": 2,
+   "loop": true,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": ""
+  },
+  {
+   "hero": "max",
+   "old_strip": "max_strum",
+   "dir": "east",
+   "pixellab_anim": "strum/east",
+   "src": "max_v2/strips/max_strum/east",
+   "frames": 5,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "0 up / 1 hit / 2 ring / 3 windmill: arm straight up overhead / 4 slam crouch. Guitar is 3/4 in 0-2, edge-on in 3-4"
+  },
+  {
+   "hero": "max",
+   "old_strip": "max_dangle",
+   "dir": "east",
+   "pixellab_anim": "dangle_sk/east",
+   "src": "max_v2/strips/max_dangle/east",
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    60,
+    10
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "anchor = gripping fist; head partly behind the arm",
+   "attach": {
+    "grip": [
+     [
+      60,
+      10
+     ],
+     [
+      60,
+      10
+     ]
+    ],
+    "free": [
+     [
+      72,
+      62
+     ],
+     [
+      72,
+      62
+     ]
+    ],
+    "feet": [
+     [
+      62,
+      96
+     ],
+     [
+      62,
+      96
+     ]
+    ],
+    "_note": "free = hand on the guitar body (approx)"
+   }
+  },
+  {
+   "hero": "max",
+   "old_strip": "max_dangle_play",
+   "dir": "east",
+   "pixellab_anim": "dangle_play_sk/east",
+   "src": "max_v2/strips/max_dangle_play/east",
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    60,
+    10
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "hangs by his far hand (anchor = that fist) while the near hand strums; legs dangling",
+   "attach": {
+    "grip": [
+     [
+      60,
+      10
+     ],
+     [
+      60,
+      10
+     ]
+    ],
+    "feet": [
+     [
+      60,
+      98
+     ],
+     [
+      60,
+      98
+     ]
+    ],
+    "_note": "grip = far-hand fist above his head (the strap/hook point)"
+   }
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_jam",
+   "dir": "east",
+   "pixellab_anim": "jam/east",
+   "src": "charlie_v3/strips/charlie_jam/east",
+   "frames": 3,
+   "fps": 4,
+   "loop": false,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": ""
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_jump",
+   "dir": "east",
+   "pixellab_anim": "jump/east",
+   "src": "charlie_v3/strips/charlie_jump/east",
+   "frames": 2,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": ""
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_hat_throw",
+   "dir": "east",
+   "pixellab_anim": "hat_throw/east",
+   "src": "charlie_v3/strips/charlie_hat_throw/east",
+   "frames": 2,
+   "fps": 8,
+   "loop": false,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "0 wind-up: cap taken off, in his raised hand; 1 release lunge, bare head, empty hand",
+   "attach": {
+    "hand": [
+     [
+      55,
+      25
+     ],
+     [
+      92,
+      47
+     ]
+    ],
+    "cap": [
+     [
+      55,
+      21
+     ],
+     [
+      92,
+      47
+     ]
+    ]
+   }
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_read",
+   "dir": "east",
+   "pixellab_anim": "read/east",
+   "src": "charlie_v3/strips/charlie_read/east",
+   "frames": 2,
+   "fps": 2,
+   "loop": true,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "paper small"
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_hat_pull",
+   "dir": "east",
+   "pixellab_anim": "hat_pull/east",
+   "src": "charlie_v3/strips/charlie_hat_pull/east",
+   "frames": 3,
+   "fps": 4,
+   "loop": false,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "kneel / reach / cap held up; no cap on the ground"
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_hat_trampoline",
+   "dir": "east",
+   "pixellab_anim": "hat_trampoline/east",
+   "src": "charlie_v3/strips/charlie_hat_trampoline/east",
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "canvas": [
+    124,
+    124
+   ],
+   "anchor": [
+    62,
+    103
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "own pose: bare-headed, on one knee, hands on the ground in front (cap = engine prop charlie_prop_trampoline at his hands)"
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_hat_shield",
+   "dir": "east",
+   "pixellab_anim": "hat_shield2/east",
+   "src": "charlie_v3/strips/charlie_hat_shield/east",
+   "frames": 3,
+   "fps": 6,
+   "loop": true,
+   "canvas": [
+    120,
+    120
+   ],
+   "anchor": [
+    60,
+    101
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "ducking, cap held up in his raised hand, bare head (engine draws the dome prop)"
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_parachute_carry",
+   "dir": "east",
+   "pixellab_anim": "parachute_carry/south",
+   "src": "charlie_v3/strips/charlie_parachute_carry/east",
+   "frames": 3,
+   "fps": 6,
+   "loop": true,
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    97
+   ],
+   "frame_map": null,
+   "qa": "good",
+   "note": "FRONT view, CAP OFF, fists up, boots out; no canopy baked: composite the canopy above the fists (attach.hands)",
+   "attach": {
+    "boots": [
+     [
+      [
+       42,
+       97
+      ],
+      [
+       85,
+       97
+      ]
+     ],
+     [
+      [
+       38,
+       95
+      ],
+      [
+       88,
+       95
+      ]
+     ],
+     [
+      [
+       40,
+       96
+      ],
+      [
+       86,
+       96
+      ]
+     ]
+    ],
+    "hands": [
+     [
+      [
+       46,
+       14
+      ],
+      [
+       79,
+       14
+      ]
+     ],
+     [
+      [
+       47,
+       14
+      ],
+      [
+       80,
+       14
+      ]
+     ],
+     [
+      [
+       46,
+       14
+      ],
+      [
+       79,
+       14
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_hang",
+   "dir": "east",
+   "pixellab_anim": "dangle_sk/east",
+   "src": "charlie_v3/strips/charlie_hang/east",
+   "frames": 2,
+   "fps": 4,
+   "loop": true,
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    60,
+    10
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "stand-in for charlie_dangle: hangs by both hands; anchor = fists",
+   "attach": {
+    "grip": [
+     [
+      60,
+      10
+     ],
+     [
+      60,
+      10
+     ]
+    ],
+    "feet": [
+     [
+      60,
+      100
+     ],
+     [
+      60,
+      100
+     ]
+    ]
+   }
+  },
+  {
+   "hero": "charlie",
+   "old_strip": "charlie_dangle",
+   "dir": "east",
+   "pixellab_anim": "dangle_sk/east",
+   "src": "charlie_v3/strips/charlie_dangle/east",
+   "frames": 2,
+   "fps": 8,
+   "loop": true,
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    60,
+    10
+   ],
+   "frame_map": null,
+   "qa": "usable",
+   "note": "",
+   "extra": true,
+   "attach": {
+    "grip": [
+     [
+      60,
+      10
+     ],
+     [
+      60,
+      10
+     ]
+    ],
+    "feet": [
+     [
+      60,
+      100
+     ],
+     [
+      60,
+      100
+     ]
+    ]
+   }
+  }
+ ]
+}

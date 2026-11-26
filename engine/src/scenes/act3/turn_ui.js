@@ -11,6 +11,7 @@ import { rect, pixelCanvas, canvasTex, Quad } from '../../core/gfx.js';
 import { PAL } from '../../core/palette.js';
 import { locAt } from '../../show/loc.js';
 import { ZUI } from '../../core/stage2d.js';
+import { ART2D_PL } from '../../core/art2d.js';
 
 const GW = 320, GH = 180;
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -101,7 +102,7 @@ export async function makeTurnUI(ctx, { impact }) {
       // ---- build bar: 99% stuck through the roll, 100% on the last hit, then only its text moves (silence)
       // (after the impact the bar keeps its last state: the shards sample it while they fall)
       const tb = Math.min(t, T.snap(IMP) - 0.5 / T.fps());
-      const loading = tb >= T.snap(79.87) - 1e-6; const dots = ['.', '..', '...'][Math.floor((tb - 79.87) / 0.2 + 1e-6) % 3];
+      const loading = tb >= T.snap(79.87) - 1e-6; const dots = ['.', '..', '...'][Math.max(ART2D_PL ? 0 : -1, Math.floor((tb - 79.87) / 0.2 + 1e-6)) % 3];   // half1_v4 (flag-only fix): frame 79.867 (snapped 79.87) printed 'LOADINGundefined'
       if (usingStub) { const pct = buildAt(tb); bar.set({ pct }); bar.title.set({ text: loading ? 'LOADING' + dots : 'REALITY LV1 → LV2' }); }
       else {
         const b = buildAt(tb); bar.set({ ...b, visible: true, dock: 1, text: loading ? '100% · LOADING' + dots : b.text }, tb);

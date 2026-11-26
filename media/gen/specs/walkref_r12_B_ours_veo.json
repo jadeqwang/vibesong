@@ -1,0 +1,13 @@
+{
+ "model": "google/veo-3.1-fast",
+ "input": {
+  "prompt": "Animate the first frame exactly as rendered: same 3D look, same framing and composition, same place and light. The camera is locked off on a tripod and never moves, pans or zooms. All three stay fully visible from head to shoes the whole time, side by side with space between them. They do a playful synchronized K-pop walk-dance along the green ledge toward image-right, travelling only a little: a step-touch with a hip sway and a chest bounce on every beat, alternating shoulder shimmies, then a cross-step turn. The cap guy tips his cap to the camera, then tosses it up and catches it; the striped-shirt guy strums a last chord with a big arm swing; the young woman finishes with a heel-toe slide and a cute wrist-flick pose. The striped-shirt guy keeps the electric guitar on its strap; the cap guy keeps his cap and his guitar. Her hair stays up in the bun with the two pencils. One continuous shot, no cuts, no text, nobody else appears.",
+  "image_input": "file:engine/out/review/walkref_r12/ff/ff_ours_84.6.png",
+  "duration": "6s",
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false
+ },
+ "tag": "walkref_r12_B_ours_veo",
+ "notes": "walkref_r12 reference clip (not for the cut); first frame half1_r10 @84.6"
+}

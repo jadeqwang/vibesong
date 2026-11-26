@@ -1,5 +1,23 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
+## 2026-11-26 HANDOFF: READ docs/handoff_2026-11-26_r13.md FIRST
+r10d-r13 committed. NEXT: Jade wants to know why all walk-dance versions look uncanny / unphysical, and whether a physics/game engine can restore the mocap's gravity (hypotheses + plan in the handoff). Awaiting her verdicts on --pants v1 and --walk mix.
+
+## 2026-11-25 (evening) HANDOFF: READ docs/handoff_2026-11-25_r10.md FIRST
+--walk mix DONE (+ mix0 no-spread; Charlie acoustic in front under mix only). Page docs/pages/walk_mix_local/. Weak: wide spin arms, twirl+spin long 83.7-85.3, bunch ~83.0, stride landing. Awaiting Jade.
+JADE walk picks 11-25: combo --walk mix -> Max/Charlie = mocap c_real_trio_kling walk+strum; Jade = f_real_jade_side_sd20 walk (loopable) + d_real_jade_sd20 jump spin; spread like ref B. Agent running, engine/checkpoints/walk_mix.md, page docs/pages/walk_mix_local/. SAVE FOR LATER: e_real_trio_veo motions useful in SECOND HALF (engine/out/review/walkref_r12/).
+walk keyA + mocapB DONE (both partial: trio overlap hides moves; mocapB = GVHMR local on 3090, $0; Jade body groove good, Max/Charlie stroll, T-arms on jump). Waiting on Jade: pick/hybrid + spread paths like ref B. Pages walk_keyA_local, walk_mocapB_local, pants_r12_local, half1_r11_local.
+walkref_r12 DONE (6 clips, $3.53 CF; ledger $23.07; docs/pages/walkref_r12_local/). Running in parallel on --pants v1: (a) --walk keyA hand-key from refs B/F/D (engine/checkpoints/walk_keyA.md, page walk_keyA_local); (b) --walk mocapB GVHMR/WHAM or fal sam-3 fallback cap $3 from refs F/E/C (engine/checkpoints/walk_mocapB.md, page walk_mocapB_local).
+11-25 later: r11 half1 DONE (docs/pages/half1_r11_local/). Review pages now use docs/pages/_lib/abswitch.js (toggle fix). --pants v1 DONE (cloth pants + twirl-landing foot fix; docs/pages/pants_r12_local/; awaiting Jade). walkref_r12 still running; (a)/(b) agents to build on --pants v1.
+HALF1 r11 DONE 11-25: out/review/half1_r11.mp4 = r10 build + --act2fix v1 --jadetrans v1 (+r10d eyes; walk = hand-keyed). LOCAL page docs/pages/half1_r11_local/ (r11 | current v4, abswitch.js). Diff vs r10 only 53.03-53.43, 55.9-67.73, 75.30-75.67 + Jade eye px. Nothing committed.
+JADE 11-25 late: approved r10d eyes, act2fix v1, jadetrans (v1) -> r11 half1 render agent running. Walk still funny. Running: (1) video-model walk-dance REFERENCES, cap $5, engine/checkpoints/walkref_r12.md, page docs/pages/walkref_r12_local/; THEN two parallel agents: (a) hand-key moves from refs, (b) GVHMR/WHAM mocap from refs -> retarget. (2) bowleg pants fix (her diagnosis: rig treats whole leg as pants volume; worst at spin-jump landing) --pants v1, engine/checkpoints/pants_r12.md.
+ALL 4 DONE 11-25 (waiting on her picks, nothing committed): r10d Jade eyes (engine now exports r10d; models_r7.md "## r10d eyes") · act2fix v1 (duck stays + yellows on "functions", ▶ switches colour on hits; docs/pages/act2_fix_local/) · jadetrans v1/v1b (1:15 + 0:53 pixel sing<->stand in-betweens; docs/pages/jade_trans_local/) · walk hymo/hymo2 + skin jade (HY-Motion + hyper3d rig; fal +$0.52, ledger $19.54; docs/pages/walk_r11_local/).
+JADE NOTES IN: half1 r10 "pretty good"; Jade eye whites too dark vs Max/Charlie -> r10d paint-only agent (models_r7.md "## r10d eyes"). Page video renamed half1_r10c_540_v2.mp4 (cache bust; she saw old video for both). Asked: better motion tools now we have fal? -> survey agent -> engine/checkpoints/motion_tools_survey_2026-11-25.md.
+JADE OK 11-25: try survey options 1 (HY-Motion text-to-motion) + 2 (auto-rig) on the 82-86 walk-dance -> agent, cap fal $3, checkpoint engine/checkpoints/walk_r11.md, page docs/pages/walk_r11_local/. Also pixel Jade sing<->stand sprite transition (pops) -> agent, checkpoint engine/checkpoints/jade_trans.md, page docs/pages/jade_trans_local/. r10d eye agent still running.
+JADE 11-25: 0:56 rubber duck should not disappear; 1:00 tiles Max's guitar hits turn colorful -> agent, flag --act2fix, checkpoint engine/checkpoints/act2_fix.md, page docs/pages/act2_fix_local/.
+r10c cast (Jade brows/pencils/strand fixed) + first half rendered with it behind --cast r10. Idle; waiting on her notes on
+docs/pages/half1_r10_local/index.html. r10 work uncommitted.
+
 ## 2026-11-25 (morning) HANDOFF: READ docs/handoff_2026-11-25_r9d.md FIRST
 r9 -> r9d 3D cast (whole-body Hunyuan voxels, Meshy paper retexture for natural eyes). Her r9d notes IN (see handoff): Max/Charlie lead = r9c; Jade lead = unpainted r9 eyes + fix pencils; keep native r9 face shape.
 Review page LOCAL only: docs/pages/r9_cast_local/index.html. r9 work committed.

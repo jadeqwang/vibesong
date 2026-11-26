@@ -833,3 +833,101 @@ framing, bg #cececa, soft cube edge 0.95 (rawvox_r9.render_vox_soft, the men's s
 - r9d Jade shared-renderer re-render: sheetface_520_sm / sheetface_390_sm (r9d/jade/, 6 views + back_text + patch) via tools/sprites/render_r9d.py
   (smooth normals, no terrace rings; forehead ring gone). Adapter work/adapt_sm.py (height 2.0, feet 0, head centre), runner work/render_sm.py, closeups work/closeups_sm.py.
 - Manifest: both added at top of r9d/jade/manifest.json. Shared renderer untouched; no commits, no fal.
+
+## r10
+Jade r9d verdict: Max + Charlie = r9c exp2 meshyrt_520_cleanface unchanged; Jade = r9c P1_520canon_jk (r9 unpainted native face +
+r9b pencils/sleeves/patch + r9c back), "needs pencils fixed". RULE: face/head geometry locked; paint/prop voxels only.
+Out: engine/out/review/chars3d_r7/r10/{jade,max,charlie}/ (+ work/), shared renderer tools/sprites/render_r9d.py (r9d lead framing, bg #cececa).
+- (start) base Jade = r9c/exp1/jade/vox/P1_520canon_jk.npz; compare pencils vs r9b P1_520canon_fp; audit canon.
+- audit of P1_520canon_jk: pencils = r9b approved pencils voxel-for-voxel (rgb diff vs r9b P1_520canon_fp above y470 only on the
+  face paint; occupancy identical to the r9b jadefix body). Canon check: pink cap x56-63 (her right, -x) / blue x119-126 (her left),
+  caps at the top (y517-523), yellow shafts slope +-1 meeting at x~90 y~486 inside the bun (crossing hidden, tips buried) -> OK.
+  Profile shows only the blue cap (X lies in the x-y plane; same as r9b). Sleeve bands + 1420 patch on her LEFT band: OK.
+  Off: ghost pale-blue print on her RIGHT chest; white squiggle inside her left chest dot; jacket back ghost halo/beige half-disc
+  above the big dot + ghost letters behind it (left from the r9b/r9c moves).
+- fix: r10/jade/work/canon_r10.py (paint only; asserts occupancy same, changes only y 335-425 = torso): right-chest ghost -> cream,
+  left chest dot -> clean flat disc r 6.5 #b0d5ef, back between the bands -> flat cream (dot, RARE EARTH, seams/folds kept). 19982 voxels.
+- r10 outputs: r10/{jade,max,charlie}/r10_520_<view>.png via tools/sprites/render_r9d.py (r9d lead framing, #cececa). Jade also
+  _patch, _back_text (r9d/jade/work/closeups_sm.py), _pencils (r10/jade/work/pencil_closeup.py, 2x2 bun close-up) + before_r9c_jk_pencils.png
+  (pixel-identical: pencils unchanged). Max/Charlie renders = r9d ref_r9c_smooth pixel for pixel (max diff 0).
+- FINAL NPZ (engine wiring loads these; shared-renderer format occ/rgb/voxel_size/origin/height/head, height 2.0, feet y=0,
+  +x = character left, +z = facing):
+  - Jade:    engine/out/review/chars3d_r7/r10/jade/vox/r10_520.npz  (raw P1 grid/world: r10/jade/vox/r10_520_rawgrid.npz)
+  - Max:     engine/out/review/chars3d_r7/r10/max/vox/r10_520.npz      (= copy of r9c/exp2/max/vox/meshyrt_520_cleanface.npz)
+  - Charlie: engine/out/review/chars3d_r7/r10/charlie/vox/r10_520.npz  (= copy of r9c/exp2/charlie/vox/meshyrt_520_cleanface.npz)
+- manifests: r10/make_manifest_r10.py -> r10/{jade,max,charlie}/manifest.json + r10/manifest.json (final_npz map). Jade rows: r10_520
+  (lead) + ref_r9c_jk (before, same renderer; adds back_text, patch, pencils). Page: r9/make_page_r9.py has an r10 section at the TOP
+  (lineup, rows, r10 paste-back) -> docs/pages/r9_cast_local/index.html (local only, not published). Title now "r10 cast review".
+- Verified: Jade head_front/head_side renders differ from the base only in the bottom chest rows (805-959) -> face untouched.
+- Spend r10: fal $0, Codex 0. No engine source touched; no commits.
+- Still off (not fixed, would need geometry or Jade's call): pencils in the left profile show only the blue cap (both lie in the
+  x-y plane); the pencils emerge from the top of the bun rather than showing the X with tips under the bun as the paper back view
+  does (canon allows tips hidden); face is the realistic r9 sculpt (by request). Max/Charlie open items from r9c remain (no r9d fixes).
+- r10 Unit A DONE.
+- Note for wiring: all three r10 npz are each normalised to height 2.0 (the renders frame each figure the same), so relative cast heights must be set in the engine.
+
+## r10b
+Jade on r10: face looks doubled (two sets of brows); pencils should sit at the BASE of the bun (bun/head junction). Paint-only face fix; pencils = prop voxels may move; bun/head shape fixed. Out r10/jade/r10b_520_*.
+- brows: r10/jade/work/r10b/brows_r10b.py (paint only, asserts changes only y 469-476): the native bake has brow (y 473-476) + a brown
+  upper-lid crease band (y 469-471) between brow and lash line = the "second brow". Crease voxels (front shell 2 deep, eye x 74-87 /
+  91-105, mean rgb 75-200, warm) blended 75% to cheek skin #ecd1c2; lash/iris/hair (<75) untouched; brow (45-150) 30% toward soft
+  black #262120. 113 crease + 40 brow voxels.
+- pencils: r10/jade/work/r10b/pencils_r10b.py: re-runs jadefix_r9b.fix_pencils (patched via source: crossing param, removal-only
+  mode, extents override, tip half only inside existing voxels). Check: full r9b pass on r9/jade/work/vox_jp_mv4j_s7_520_canon.npz
+  reproduces the r10 pencil box exactly (occ diff 0, rgb diff 0). Pencil box pasted from the removal-only state (old pencils out,
+  r9 hair back), new pencils with the crossing at 390-grid (69, 369.5, 32.5) = 520 idx (91, 492, 42.5) = the bun/skull junction
+  notch (was (69, 371, 22) = bun centre): 10.5 U forward, 1.5 U down. Same size/angle/lean/colours, pink -x / blue +x, caps up
+  (top row 521-523). Occupancy changes only at y>=482, z<=43 (pencils, behind the face); face/head untouched.
+- outputs: r10/jade/r10b_520_<6 views>, _back_text, _patch, _pencils, _eyes (eye close-up x3 of head_front); before =
+  r10_520_eyes.png / r10_520_pencils.png / r10_520_head_*.png. Manifest: make_manifest_r10.py (Jade rows r10b lead, r10, ref_r9c_jk);
+  page r10 section shows r10b at top (local only).
+- FINAL NPZ (supersedes r10 for Jade): engine/out/review/chars3d_r7/r10/jade/vox/r10b_520.npz  (raw grid: r10b_520_rawgrid.npz).
+  Max/Charlie unchanged: r10/{max,charlie}/vox/r10_520.npz. r10/manifest.json final_npz updated.
+- Spend r10b: $0. No engine source touched. Open: from straight back the pencils still show above the bun top (the bun hides the
+  junction from behind); profile still shows mostly the blue cap.
+- r10b DONE.
+
+## r10c
+Jade likes r10b. Note: a hair strand partly skin-toned (fringe strand over the forehead). Paint only: skin-coloured hair-strand voxels -> hair colour.
+- found: the fringe strand over the image-right forehead (520 idx x 94-110, y 464-484) hangs in front of the forehead (front z ~103
+  vs forehead ~96, air gap behind) and was baked skin/brown partway down (also across the outer corner of that eye). Image-left light
+  patches (x 78-85, y 476-484) are at forehead depth = real skin between strands -> left as is. Side view: ear skin only, no strand.
+- tool: r10/jade/work/r10c/strands_r10c.py (paint only, asserts nothing; occupancy checked equal): face baseline = normalised-gaussian
+  fill of solid skin columns' front depth; voxels > baseline + 2.5 that are warm/non-hair -> nearest NEUTRAL hair colour (r-b < 8;
+  brown-cast sources gave a brown patch). Keep-outs: nose/lip strip x 84-98 y < 470, everything y < 448 (chin/neck/headphones
+  were caught in the first try). 118 voxels changed, x 94-110, y 464-484, z 87-103.
+- outputs: r10/jade/r10c_520_<6 views>, _back_text, _patch, _pencils, _eyes, _strand_front (head_front crop x3), _strand_q34 (q34 head
+  crop x4); before = r10b_520_strand_front.png / r10b_520_strand_q34.png. Manifest Jade rows: r10c (lead), r10b, r10, ref_r9c_jk.
+  Page: r10c note + row on top (local only).
+- FINAL NPZ (supersedes r10b for Jade): engine/out/review/chars3d_r7/r10/jade/vox/r10c_520.npz (raw grid: r10c_520_rawgrid.npz).
+  Max/Charlie unchanged: r10/{max,charlie}/vox/r10_520.npz. r10/manifest.json final_npz updated. Spend $0; no engine source touched.
+- r10c DONE.
+
+## r10d eyes
+Jade on the r10c half-1 cut: her eyes read too dark (whites not as white as Max's/Charlie's). Paint only on r10c_520 (face geometry locked).
+Work: r10/jade/work/r10d/ (facemap.py = front-voxel map tool, map_*_eyes.png).
+- measured (front voxels, eye boxes): Max sclera (lum>=170, r-b<=35) 11 vox mean rgb (225,212,202) lum 213 r-b +24, brightest (248,241,234);
+  Charlie (r-b<=42) 12 vox mean (230,212,197) lum 213 r-b +33. Their skin ~ (250,215,189)/(249,211,182). Jade skin (221,194,178).
+  Jade r10c "whites": light spots in the eye recess rows y465-466 = (130..192, 103..172, 94..159), lum 101-174 (mean ~125), r-b +24..+36,
+  i.e. grey-brown, darker than her skin. No voxel in her eyes is lighter than skin.
+- geometry: Jade's eye opening is a recess (front z 88-90 vs lids 92-95; Max/Charlie eyes are flat), 2 rows tall (465-466), upper lash
+  2 rows (467-468, lum <60), lower lid y464 brown (lum ~110-130). Iris dark core 5 wide (x75-79 / x97-100) in a ~10-11 wide opening
+  vs Max 3-4 of ~9: iris somewhat large + recess AO + thick lash contribute; paint-only fix targets the sclera colour.
+- tool: r10/jade/work/r10d/eyes_r10d.py (paint only; asserts occupancy equal and exactly 11 voxels changed). Sclera = front voxel of
+  11 listed columns in the eye openings (y 465-466): image-left eye x73-74 (outer, 2x2) + x80-81 y465 (inner); image-right eye
+  x101-102 (2x2) + x96 y465 (inner). Each asserted: in the recess (front z <= 90), lum >= 95 (not iris/lash), r-b <= 36 (not lid skin).
+  Left out: lower-lid row 464 (brown, also recessed), outer-corner x105-106 (lid beyond the lash corner), iris-rim greys (lum 75-95).
+  Colour = Max+Charlie mean (228,212,199) x per-voxel 0.93-1.06 (follows old lightness) x gain.
+- gain 1.0 (d1): voxel mean (223,208,195) but render_r9d head_front sclera pixels mean lum 150 (Max 165 / Charlie 165; p90 156 vs
+  189/178) -> the recess shading dims them. gain 1.12 (d2): voxel mean (248,232,218), lum 233, r-b +29; render sclera px mean
+  (175,166,156) p90 190 = Max (174,165,157) p90 189. d2 chosen.
+- FINAL NPZ: r10/jade/vox/r10d_520.npz (+ r10d_520_rawgrid.npz); r10c untouched. Close-ups: r10/jade/work/r10d/eyes_heroes_d2.png
+  (Max | Charlie / Jade r10c | r10d), eyes_q34_d2.png, eyes_front_d1z.png, q34_full.png, rend/.
+- next: engine re-seg/export for jade (views.py src() r10d first), in-cut frames 82-85 s.
+- engine: assets/cast_r10/jade.{json,bin} backed up as *.r10c.bak; re-running seg+export on r10c reproduced them bit for bit; views.py
+  src() now r10d > r10c > r10b (old copy views.r10c.py.bak); r10d export: json identical, bin differs in exactly 33 bytes (= 11 voxel
+  colours). r10/manifest.json final_npz jade -> r10d (round r10d; old copy manifest.r10c.bak.json). Page/manifest rows not rebuilt.
+- in-cut (--cast r10, stills only): out/dev/cast_r10/r10d/{r10c,r10d}/t{82.5,83.5,84.5,85.5}.png; zoom cut84.5_r10c_top_r10d_bottom.png,
+  cut_faces_r10c_vs_r10d.png. Faces are ~15 px in these shots; at 84.5 r10d shows a small white beside each iris like Max's, r10c none.
+  Pixel diff r10c vs r10d: 0/1/13/6 px at 82.5/83.5/84.5/85.5 (only the eyes).
+- r10d DONE (uncommitted, nothing published, $0).

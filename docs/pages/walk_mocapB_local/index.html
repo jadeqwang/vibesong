@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk mocapB review</title>
+<style>
+:root{--bg:#15140f;--fg:#ece6d6;--mut:#a59d88;--acc:#f2c230;--card:#211f18}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:18px 0 4px}p{margin:6px 0;color:var(--mut)}b{color:var(--fg)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.stage video{width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{background:var(--card);color:var(--fg);border:1px solid #444;border-radius:3px;padding:6px 10px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#16130a;border-color:var(--acc)}
+img{width:100%;display:block;margin:6px 0 14px}
+ul{color:var(--mut);padding-left:20px}
+</style></head><body><main>
+<h1>Walk-dance from video mocap (--walk mocapB)</h1>
+<p>81.4–86.4 s, 540p with audio, <b>--cast r10</b>. The video clips show current r10, pants v1, and mocapB (which includes pants v1). The skeleton clip is the extracted GVHMR skeleton drawn over the reference clips F, C and E, one after the other, and runs 16 s.
+Keys: <b>V</b> switches between current and mocapB and keeps the playhead. <b>Space</b> plays or pauses.</p>
+<div class="stage" id="stage">
+<video id="a" src="mocapB_cur_v1.mp4" controls></video>
+<video id="b" src="mocapB_p1_v1.mp4" controls></video>
+<video id="c" src="mocapB_mb_v1.mp4" controls></video>
+<video id="d" src="mocapB_skel_v1.mp4" controls></video>
+</div>
+<div class="bar">
+<button id="ba">current r10</button><button id="bb">pants v1</button><button id="bc">mocapB (+pants)</button><button id="bd">skeleton overlay</button>
+<button id="r25">0.25x</button><button id="r1">1x</button>
+<button id="j0">start</button><button id="j1">step-off 82.3</button><button id="j2">jump 84.6</button><button id="j3">85.5</button>
+</div>
+<h2>What it is</h2>
+<ul>
+<li><b>Extraction:</b> GVHMR, run locally on the 3090. No SMPL body-model files were downloaded; the network gets a fixed neutral skeleton instead. Jade comes from <b>F</b>. Charlie (the cap guy) and Max (the striped-shirt guy) come from <b>C</b>, so both do C's group spin. <b>E</b> was extracted too but isn't used, because they mostly step in place.</li>
+<li><b>Retiming:</b> every footfall in the takes is snapped to a beat (146 bpm). Jade's steps play about 1.3x faster than in the reference. Her jump lifts off at about 84.6 and lands at about 85.0.</li>
+<li><b>Kept from the current cut:</b> the landing, the step-off, the camera, Jade's pencil flicks, Charlie's hat throws and hat tip, and Max's chords. Max keeps a chord hold on the Strat for the whole walk, so his arms are ours and only his body and legs are mocap.</li>
+<li><b>Removed:</b> the UAL upper-body groove and the procedural twirl. The takes carry their own groove and jump.</li>
+<li><b>Travel:</b> the takes move much less than the current walk (Jade about 2.4 m in 5 s). The group therefore follows the v44 paths on a slowed clock (40%), keeping each hero's lane and stagger. Max and Charlie's takes are slower still, so they glide a little.</li>
+</ul>
+<h2>Honest verdict</h2>
+<ul>
+<li><b>Better:</b> the bodies move like people. There is real weight shift and hip and shoulder groove, and Jade's knee-lift walk and tuck jump read clearly. Feet are planted by the take's contacts, and pants v1 keeps them under the hips.</li>
+<li><b>Worse or open:</b>
+<ul>
+<li>The trio bunches up. Max is often hidden behind Charlie because the slower travel compresses the formation.</li>
+<li>Jade's jump uses the reference's stiff "airplane" T-arms.</li>
+<li>Charlie and Max's takes are real people at a slow strut, not a dance, and the group spin mostly reads as turning away.</li>
+<li>The arm swing sometimes clips the bodies (the voxel heroes are chunkier than the people in the takes).</li>
+<li>It was judged from frame grids, not from real-time playback.</li>
+</ul></li>
+</ul>
+<h2>mocapB frames (82.0–84.2, then 84.4–86.4; every 4th frame)</h2>
+<img src="mocapB_grid1_v1.jpg?v=1" alt="mocapB frame grid, first half">
+<img src="mocapB_grid2_v1.jpg?v=1" alt="mocapB frame grid, second half">
+<h2>Extracted skeletons on the references (F = Jade, C = trio)</h2>
+<img src="mocapB_skelF_v1.jpg?v=1" alt="GVHMR skeleton over reference F">
+<img src="mocapB_skelC_v1.jpg?v=1" alt="GVHMR skeleton over reference C">
+</main>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const T0=81.4, a=document.getElementById('a'), b=document.getElementById('b'), c=document.getElementById('c'), d=document.getElementById('d');
+const ab=ABSwitch.create({stage:document.getElementById('stage'),version:'walk_mocapB_v1'});
+ab.add(a,'current r10'); ab.add(b,'pants v1'); ab.add(c,'mocapB (+pants v1)'); ab.add(d,'skeleton overlay (F, C, E)'); ab.start(c);
+const btn={a:document.getElementById('ba'),b:document.getElementById('bb'),c:document.getElementById('bc'),d:document.getElementById('bd')}, el={a,b,c,d};
+ab.onchange=v=>{for(const k in btn)btn[k].setAttribute('aria-pressed',el[k]===v);}; ab.onchange(c);
+for(const k in btn) btn[k].onclick=()=>ab.show(el[k]);
+const rate=r=>{[a,b,c,d].forEach(v=>v.playbackRate=r);document.getElementById('r25').setAttribute('aria-pressed',r<1);document.getElementById('r1').setAttribute('aria-pressed',r===1);};
+document.getElementById('r25').onclick=()=>rate(0.25); document.getElementById('r1').onclick=()=>rate(1); rate(1);
+document.getElementById('j0').onclick=()=>ab.jump(0); document.getElementById('j1').onclick=()=>ab.jump(82.3-T0);
+document.getElementById('j2').onclick=()=>ab.jump(84.6-T0); document.getElementById('j3').onclick=()=>ab.jump(85.5-T0);
+ab.bindKeys(()=>ab.show(ab.cur===c?a:c));
+</script>
+</body></html>

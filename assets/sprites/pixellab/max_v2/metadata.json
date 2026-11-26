@@ -28,6 +28,20 @@
           "south-west": "Idle/rotations/south-west.png"
         },
         "animations": {
+          "jump": {
+            "east": [
+              "Idle/animations/jump/east/frame_000.png",
+              "Idle/animations/jump/east/frame_001.png",
+              "Idle/animations/jump/east/frame_002.png",
+              "Idle/animations/jump/east/frame_003.png"
+            ],
+            "west": [
+              "Idle/animations/jump/west/frame_000.png",
+              "Idle/animations/jump/west/frame_001.png",
+              "Idle/animations/jump/west/frame_002.png",
+              "Idle/animations/jump/west/frame_003.png"
+            ]
+          },
           "run": {
             "east": [
               "Idle/animations/run/east/frame_000.png",
@@ -52,6 +66,68 @@
               "Idle/animations/run/north/frame_003.png",
               "Idle/animations/run/north/frame_004.png",
               "Idle/animations/run/north/frame_005.png"
+            ]
+          },
+          "run_ta": {
+            "east": [
+              "Idle/animations/run_ta/east/frame_000.png",
+              "Idle/animations/run_ta/east/frame_001.png",
+              "Idle/animations/run_ta/east/frame_002.png",
+              "Idle/animations/run_ta/east/frame_003.png",
+              "Idle/animations/run_ta/east/frame_004.png",
+              "Idle/animations/run_ta/east/frame_005.png",
+              "Idle/animations/run_ta/east/frame_006.png",
+              "Idle/animations/run_ta/east/frame_007.png"
+            ]
+          },
+          "dangle": {
+            "east": [
+              "Idle/animations/dangle/east/frame_000.png",
+              "Idle/animations/dangle/east/frame_001.png",
+              "Idle/animations/dangle/east/frame_002.png",
+              "Idle/animations/dangle/east/frame_003.png"
+            ]
+          },
+          "sustain": {
+            "east": [
+              "Idle/animations/sustain/east/frame_000.png",
+              "Idle/animations/sustain/east/frame_001.png",
+              "Idle/animations/sustain/east/frame_002.png",
+              "Idle/animations/sustain/east/frame_003.png"
+            ]
+          },
+          "power_chord": {
+            "east": [
+              "Idle/animations/power_chord/east/frame_000.png",
+              "Idle/animations/power_chord/east/frame_001.png",
+              "Idle/animations/power_chord/east/frame_002.png",
+              "Idle/animations/power_chord/east/frame_003.png"
+            ]
+          },
+          "windmill": {
+            "east": [
+              "Idle/animations/windmill/east/frame_000.png",
+              "Idle/animations/windmill/east/frame_001.png",
+              "Idle/animations/windmill/east/frame_002.png",
+              "Idle/animations/windmill/east/frame_003.png"
+            ]
+          },
+          "idle_v3": {
+            "east": [
+              "Idle/animations/idle_v3/east/frame_000.png",
+              "Idle/animations/idle_v3/east/frame_001.png",
+              "Idle/animations/idle_v3/east/frame_002.png",
+              "Idle/animations/idle_v3/east/frame_003.png"
+            ]
+          },
+          "strum": {
+            "east": [
+              "Idle/animations/strum/east/frame_000.png",
+              "Idle/animations/strum/east/frame_001.png",
+              "Idle/animations/strum/east/frame_002.png",
+              "Idle/animations/strum/east/frame_003.png",
+              "Idle/animations/strum/east/frame_004.png",
+              "Idle/animations/strum/east/frame_005.png"
             ]
           },
           "idle": {
@@ -79,11 +155,91 @@
               "Idle/animations/idle/north/frame_002.png",
               "Idle/animations/idle/north/frame_003.png"
             ]
+          },
+          "dangle_play": {
+            "east": [
+              "Idle/animations/dangle_play/east/frame_000.png",
+              "Idle/animations/dangle_play/east/frame_001.png",
+              "Idle/animations/dangle_play/east/frame_002.png",
+              "Idle/animations/dangle_play/east/frame_003.png"
+            ]
+          },
+          "dangle_play_sk": {
+            "east": [
+              "Idle/animations/dangle_play_sk/east/frame_000.png",
+              "Idle/animations/dangle_play_sk/east/frame_001.png",
+              "Idle/animations/dangle_play_sk/east/frame_002.png",
+              "Idle/animations/dangle_play_sk/east/frame_003.png"
+            ]
+          },
+          "read": {
+            "east": [
+              "Idle/animations/read/east/frame_000.png",
+              "Idle/animations/read/east/frame_001.png",
+              "Idle/animations/read/east/frame_002.png",
+              "Idle/animations/read/east/frame_003.png"
+            ]
+          },
+          "windmill_sk": {
+            "east": [
+              "Idle/animations/windmill_sk/east/frame_000.png",
+              "Idle/animations/windmill_sk/east/frame_001.png",
+              "Idle/animations/windmill_sk/east/frame_002.png",
+              "Idle/animations/windmill_sk/east/frame_003.png"
+            ]
+          },
+          "run_sk": {
+            "east": [
+              "Idle/animations/run_sk/east/frame_000.png",
+              "Idle/animations/run_sk/east/frame_001.png",
+              "Idle/animations/run_sk/east/frame_002.png",
+              "Idle/animations/run_sk/east/frame_003.png",
+              "Idle/animations/run_sk/east/frame_004.png",
+              "Idle/animations/run_sk/east/frame_005.png"
+            ]
+          },
+          "run_hold": {
+            "east": [
+              "Idle/animations/run_hold/east/frame_000.png",
+              "Idle/animations/run_hold/east/frame_001.png",
+              "Idle/animations/run_hold/east/frame_002.png",
+              "Idle/animations/run_hold/east/frame_003.png",
+              "Idle/animations/run_hold/east/frame_004.png",
+              "Idle/animations/run_hold/east/frame_005.png"
+            ]
+          },
+          "dangle_sk": {
+            "east": [
+              "Idle/animations/dangle_sk/east/frame_000.png",
+              "Idle/animations/dangle_sk/east/frame_001.png",
+              "Idle/animations/dangle_sk/east/frame_002.png",
+              "Idle/animations/dangle_sk/east/frame_003.png"
+            ]
+          },
+          "run_v3": {
+            "east": [
+              "Idle/animations/run_v3/east/frame_000.png",
+              "Idle/animations/run_v3/east/frame_001.png",
+              "Idle/animations/run_v3/east/frame_002.png",
+              "Idle/animations/run_v3/east/frame_003.png",
+              "Idle/animations/run_v3/east/frame_004.png",
+              "Idle/animations/run_v3/east/frame_005.png",
+              "Idle/animations/run_v3/east/frame_006.png",
+              "Idle/animations/run_v3/east/frame_007.png"
+            ]
+          },
+          "dangle2": {
+            "east": [
+              "Idle/animations/dangle2/east/frame_000.png",
+              "Idle/animations/dangle2/east/frame_001.png",
+              "Idle/animations/dangle2/east/frame_002.png",
+              "Idle/animations/dangle2/east/frame_003.png"
+            ]
           }
         }
       }
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-11-23T19:18:46.088989"
+  "export_date": "2026-11-24T16:31:07.281179"
 }

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk mix review</title>
+<style>
+:root{--bg:#15140f;--fg:#ece6d6;--mut:#a59d88;--acc:#f2c230;--card:#211f18}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:18px 0 4px}p{margin:6px 0;color:var(--mut)}b{color:var(--fg)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.stage video{width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{background:var(--card);color:var(--fg);border:1px solid #444;border-radius:3px;padding:6px 10px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#16130a;border-color:var(--acc)}
+img,video.solo{width:100%;display:block;margin:6px 0 14px}
+ul{color:var(--mut);padding-left:20px}
+</style></head><body><main>
+<h1>Combined walk-dance (--walk mix)</h1>
+<p>81.4–86.4 s, 540p with audio, <b>--cast r10 --pants v1</b> for every version except "current r10" (which has no pants flag).
+<b>V</b> switches between current and mix and keeps the playhead. <b>Space</b> plays or pauses.</p>
+<div class="stage" id="stage">
+<video id="a" src="walk_mix_cur_v1.mp4" controls></video>
+<video id="b" src="walk_mix_keyA_v1.mp4" controls></video>
+<video id="c" src="walk_mix_mocapB_v1.mp4" controls></video>
+<video id="d" src="walk_mix_mix_v1.mp4" controls></video>
+<video id="e" src="walk_mix_mix0_v1.mp4" controls></video>
+</div>
+<div class="bar">
+<button id="ba">current r10</button><button id="bb">keyA</button><button id="bc">mocapB</button><button id="bd">mix</button><button id="be">mix, no spread</button>
+<button id="r25">0.25x</button><button id="r1">1x</button>
+<button id="j0">start</button><button id="j1">step-off 82.3</button><button id="j2">jump 83.7</button><button id="j3">spin 84.4</button><button id="j4">last chord 85.5</button>
+</div>
+<h2>What is combined</h2>
+<ul>
+<li><b>Jade:</b> the walk comes from <b>F</b> (four steps). It blends into the twirl through F's own pre-jump crouch, which matches D's crouch: both feet are down, and the pelvis and facing are aligned. The twirl is <b>D</b>'s tuck jump: she lifts off about 83.75 and lands on the 84.35 bar on her right foot. D's arms are kept through the jump. After landing she does D's double spin, sped up 1.35x and rounded to exactly two turns, so she walks on in the same direction. Through the spin, D's wide arms are eased halfway to a lower, bent position. She then blends from a two-foot stand back into F's walk, the same F footage used again. Footfalls are snapped to beats.</li>
+<li><b>Max and Charlie:</b> both come from <b>C</b> (Kling trio). Track 3 (striped shirt, electric) is Max and track 2 (cap, acoustic) is Charlie. Their straight walk is looped four times at a matching foot phase. Their legs and body are mocap. Their hands play the guitar using the guitar-grip hand positions, and the picking hand follows the clip's own strum rhythm. Max's chords still hit on the cues, and Max flings his arm up after the last chord (keyA). Charlie's acoustic is in front under --walk mix only; the default keeps it on his back. For the hat throws, catches and hat tip only his right arm leaves the strings, and his fretting hand stays on the neck.</li>
+<li><b>Spread:</b> wider lanes and an echelon, with Max about 36 units ahead in the far lane and Charlie about 4 ahead. The path and the camera keys are unchanged. "mix, no spread" uses the original v44 lanes.</li>
+</ul>
+<h2>Honest verdict</h2>
+<ul>
+<li><b>Works:</b> the spread clearly frees Max: all three read separately at the show camera from about 83.5 to 85.6 (compare "no spread", where Max hides behind Charlie). Both guitars are played the whole walk. The walk, crouch, jump, land and spin flow without pops in the close-up. The jump arms are tucked, not T-arms.</li>
+<li><b>Weak or open:</b>
+<ul>
+<li>The spin still has fairly wide arms, because they come from D, only softened.</li>
+<li>The twirl plus spin is long (about 83.7–85.3), so Jade walks only about 2 steps after it.</li>
+<li>Around 83.0 they are still bunched: the spread ramps in after the step-off, and the camera is side-on there.</li>
+<li>In the final wide shot (86.0+) Charlie and Max overlap a little.</li>
+<li>Max and Charlie's strut is a plain walk with small strums, not much dance.</li>
+<li>The landing is D's stride landing (one foot trails), not feet together.</li>
+<li>Judged from grids and the close-up, not from real-time playback.</li>
+</ul></li>
+</ul>
+<h2>Close-up: Jade walk, jump, land, spin, walk (83.4–85.9, fixed camera from her side, 24 fps)</h2>
+<video class="solo" src="walk_mix_close_v1.mp4" controls loop></video>
+<img src="walk_mix_close_grid_v1.jpg?v=1" alt="close-up grid, every 2nd frame from 83.4">
+<h2>mix frames (12 fps: 81.4–83.9, then 83.9–86.4)</h2>
+<img src="walk_mix_grid1_v1.jpg?v=1" alt="mix grid 1"><img src="walk_mix_grid2_v1.jpg?v=1" alt="mix grid 2">
+</main>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const T0=81.4, ids=['a','b','c','d','e'], el=Object.fromEntries(ids.map(k=>[k,document.getElementById(k)]));
+const ab=ABSwitch.create({stage:document.getElementById('stage'),version:'walk_mix_v1'});
+ab.add(el.a,'current r10'); ab.add(el.b,'keyA (+pants)'); ab.add(el.c,'mocapB (+pants)'); ab.add(el.d,'mix (+pants, spread)'); ab.add(el.e,'mix, no spread (+pants)'); ab.start(el.d);
+const btn=Object.fromEntries(ids.map(k=>[k,document.getElementById('b'+k)]));
+ab.onchange=v=>{for(const k of ids)btn[k].setAttribute('aria-pressed',el[k]===v);}; ab.onchange(el.d);
+for(const k of ids) btn[k].onclick=()=>ab.show(el[k]);
+const rate=r=>{ids.forEach(k=>el[k].playbackRate=r);document.getElementById('r25').setAttribute('aria-pressed',r<1);document.getElementById('r1').setAttribute('aria-pressed',r===1);};
+document.getElementById('r25').onclick=()=>rate(0.25); document.getElementById('r1').onclick=()=>rate(1); rate(1);
+[[0,81.4],[1,82.3],[2,83.7],[3,84.4],[4,85.5]].forEach(([i,t])=>document.getElementById('j'+i).onclick=()=>ab.jump(t-T0));
+ab.bindKeys(()=>ab.show(ab.cur===el.d?el.a:el.d));
+</script>
+</body></html>

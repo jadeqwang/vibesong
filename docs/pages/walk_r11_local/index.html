@@ -1,0 +1,91 @@
+<title>Walk-Dance r11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one editor-canvas column; the player is the page, notes sit under it like a level log. */
+:root{
+  --void:#0d0d0f; --panel:#17171b; --grid:#26262c; --paper:#ece6d8; --dim:#9a968c; --pencil:#f2c230; --rule:#34343b;
+  --display:"DotGothic16","IBM Plex Sans",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--void);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+main{max-width:1080px;margin-inline:auto;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:.02em;text-wrap:balance}
+h1 span{color:var(--pencil)}
+p{margin:0;max-width:68ch}
+.sub{color:var(--dim)}
+.stage{background:#000;border:1px solid var(--rule);aspect-ratio:16/9;max-width:100%;position:relative}
+.stage video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font-family:var(--display);font-size:15px;background:var(--panel);color:var(--paper);border:1px solid var(--rule);
+  padding:8px 14px;cursor:pointer;border-radius:2px}
+button:hover{border-color:var(--dim)}
+button:focus-visible{outline:2px solid var(--pencil);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--pencil);color:#16130a;border-color:var(--pencil)}
+.jumps{display:flex;flex-wrap:wrap;gap:8px}
+.jumps button{font-family:var(--body);font-size:13px;padding:5px 10px}
+.hint{color:var(--dim);font-size:13px}
+section{background:var(--panel);border:1px solid var(--rule);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+h2{font-family:var(--display);font-weight:400;font-size:18px;margin:0;color:var(--pencil)}
+ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.cols>*{min-width:0}
+.stills img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+</style>
+<main>
+  <header>
+    <h1>一笔一画 · walk-dance <span>r11 tests</span></h1>
+    <p class="sub">1:21.4 to 1:26.4 at 540p with sound, r10 cast (Jade r10d). Five versions of the same five seconds: same paths, beat-locked steps, camera and props. Switch with the buttons or V; the playhead and sound carry over.</p>
+  </header>
+  <div class="stage" id="stage"></div>
+  <div class="bar" id="bar"><span class="hint">Key: <b>V</b> = next version, space = play or pause.</span></div>
+  <div class="jumps" id="jumps"></div>
+  <div class="cols">
+    <section>
+      <h2>The versions</h2>
+      <ul>
+        <li><b>current</b>: the r10 cut as it is now (hand-keyed dance-walk on the free mocap walk).</li>
+        <li><b>HY-Motion A</b>: the walk itself comes from text-to-motion clips. Jade does a skipping walk with her arms swung out; Max and Charlie strut. Max keeps his Strat chords.</li>
+        <li><b>HY-Motion B</b>: Jade struts, Max and Charlie skip, plus the old upper-body groove on top. In both HY versions the twirl uses a generated spin for her arms and legs.</li>
+        <li><b>smooth Jade</b>: current motion, but Jade is one smoothly bending body instead of cut parts (auto-rigged from her source model). Look at the pants on the twirl tuck and the high steps.</li>
+        <li><b>smooth Jade + HY B</b>: both together.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Honest read</h2>
+      <ul>
+        <li><b>HY-Motion</b> is livelier but not better choreography. A reads goofy: arms out like a plane. B is the more natural of the two. Neither is a real K-pop move: the generator makes generic walks. Steps stay on the beat because our system times them, not the clips.</li>
+        <li><b>Smooth Jade</b> fixes the flat pants seam: on the tuck the pant legs fold in one piece. New problems: when a leg swings far back, the gap between her legs opens with a ragged edge. Hands that rested on the pockets now leave closed patches on the pants. In wide shots it looks almost the same as current.</li>
+        <li>Face and paint are unchanged: the head above the jaw, the hands and the feet stay rigid.</li>
+      </ul>
+    </section>
+  </div>
+  <section class="stills">
+    <h2>Pants seam, close up (1920 stills)</h2>
+    <p class="sub">Left pair 1:24.5: current, then smooth. Right pair, the 1:23.85 twirl tuck: current (cut at the thigh), then smooth (one piece).</p>
+    <img src="walk_r11_seam_v1.png" alt="Rigid versus smooth-skinned Jade at 1:24.5 and at the twirl tuck" loading="lazy">
+  </section>
+</main>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const V=[['walk_r11_cur_v1.mp4','current'],['walk_r11_hymo_v1.mp4','HY-Motion A'],['walk_r11_hymo2_v1.mp4','HY-Motion B'],['walk_r11_skin_v1.mp4','smooth Jade'],['walk_r11_skinhymo2_v1.mp4','smooth Jade + HY B']];
+const stage=document.getElementById('stage'),bar=document.getElementById('bar');
+const ab=ABSwitch.create({stage,version:'walk11-'+Date.now()});
+const vids=[],btns=[];let cur=0;
+V.forEach(([src,label],i)=>{
+  const v=document.createElement('video');v.src=src;v.controls=true;stage.appendChild(v);ab.add(v,label);vids.push(v);
+  const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>show(i));bar.insertBefore(b,bar.lastElementChild);btns.push(b);
+});
+ab.start(vids[0]);
+function show(n){cur=n;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===cur)));ab.show(vids[n]);}
+ab.bindKeys(()=>show((cur+1)%vids.length));
+const T0=81.4,marks=[[81.4,'Landing'],[82.2,'Step-off'],[83.2,'Walk-dance'],[83.7,'Twirl'],[83.95,'Hat tip'],[84.9,'Hat throw'],[85.5,'Last chord']];
+const j=document.getElementById('jumps');
+for(const [t,label] of marks){
+  const b=document.createElement('button');const m=Math.floor(t/60),s=(t%60).toFixed(1).padStart(4,'0');
+  b.textContent=m+':'+s+' '+label;b.addEventListener('click',()=>ab.jump(Math.max(0,t-T0)));j.appendChild(b);
+}
+</script>
