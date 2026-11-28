@@ -83,3 +83,11 @@ OPEN: how the turn bridges engine -> Godot (full turn in Godot vs a cut/crossfad
 Coordinator rec: engine 80.815–~81.4, crossfade ~4–6 frames into Godot ~81.40–81.57 (mid-whip, pixel ~3 px, heavy blur; Godot already
 at parity from 81.4). Agent renders 81.30–81.75 in both, picks the join frame by per-frame metrics, joined clips ~79.8–83.0.
 Checkpoint engine/checkpoints/turn_join.md; page docs/pages/turn_join_local/. Risk: hero parity during the parachute descent.
+
+## PHASE 1 DONE (2026-11-28)
+~/Documents/playthru built, NOT committed and NOT pushed (auto mode blocked the local commit; Jade to commit or allow). Smoke tests pass
+(qa parity: 123 verdicts + 1824 numbers identical to bakeoff/qa godot_v7; review page builds; Look + Godot addon load headless).
+scan.py: 0 secrets/assets/names; 1.7 MB, no media. Details + resume: ~/Documents/playthru/CHECKPOINT.md (gitignored, private).
+Before first public push Jade decides: licence (MIT placeholder) + copyright line; keep fal_call.py (paid helper, dry-run default)
+public or not. Coordinator defaults: commit .uid files, CHECKPOINT stays private. Proposed vibesong-side configs listed in CHECKPOINT,
+not written. Known: Look GTAO speckles on curved surfaces (Phase 2).
