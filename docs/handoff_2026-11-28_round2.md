@@ -101,3 +101,7 @@ bakeoff/turn_join/look/ behind --transpfix 1 (SCISSOR for alpha-tested; post qua
 playthru godot/addons/playthru/look/ (and bakeoff/godot_look/look/). Log engine/checkpoints/turn_join.md. Cypress colour mismatch 81.833.
 JADE 2026-11-28: watched all fade variants, can't tell them apart -> DECIDED: use the metric pick (Godot from 81.367, 4-frame crossfade,
 100% Godot from 81.500). The seam is invisible; join question closed.
+JADE 2026-11-28: MIT, copyright "Jade Wang"; keep fal_call.py (key stays in ~/.config, never printed - verified); allowed git in playthru.
+playthru committed locally f6ec57c (scan.py: LICENSE copyright line exempt from the name scan). Push REJECTED: gh token lacks `workflow`
+scope (.github/workflows/scan.yml). Jade: `! gh auth refresh -h github.com -s workflow`, then push.
+NEXT: port --transpfix (bakeoff/turn_join/look/) into playthru look addon + bakeoff/godot_look/look/ (Jade OK pending).
