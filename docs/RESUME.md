@@ -1,5 +1,8 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
+## 2026-11-28 ROUND 2: READ docs/handoff_2026-11-28_round2.md FIRST
+v7 default (engine + Godot) and Phase 0 look test (outcome b) done and committed. Waiting for Jade's round-2 answers from media/decisions.html; the handoff says how to take them in and what each answer leads to.
+
 ## 2026-11-28 HANDOFF: READ docs/handoff_2026-11-28.md FIRST
 v6 done in engine (eg10) + Godot (bk7); carriage vB2 (c2) awaiting Jade; fret-hold agent in flight (engine/checkpoints/fret_hold.md, uncommitted). Open decisions listed in the handoff.
 
