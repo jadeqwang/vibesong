@@ -1,0 +1,4 @@
+# regenerable, heavy (see engine/checkpoints/godot_look_test.md "HOW TO RESUME")
+world/
+out/
+.godot/
