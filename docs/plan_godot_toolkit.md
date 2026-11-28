@@ -90,7 +90,14 @@ Existing pieces to lift (vibesong paths):
   holes/strands, strap gap/jitter, prop support (nothing floats: physics-at-rest check), hair/cap clipping.
 - Each new Jade note -> new check + threshold calibrated on real reference (as done with 8 real guitarists / CMU walks).
 
-## Phase 4: Rebuild vibesong FIRST half in Godot (after Phase 0 go, before any second-half work)
+
+**SCOPE CHANGE (Jade 2026-11-28): everything BEFORE THE TURN (drop 1, 1:20.81 = 80.81 s: the 2D pixel-platformer acts) is
+NOT ported. It stays the current engine render. Only the 3D world from the turn onwards moves to Godot.** So Phase 4 below
+shrinks to the 3D part of half 1 (the turn itself + 81.4–86.38, already in Godot). The pixel/2D look is not needed in Godot
+for vibesong. OPEN: how the turn (80.81–81.4 camera whip, ortho -> perspective, 6 px -> 1 px melt) bridges the two
+pipelines: render it in Godot from the turn's first frame, or cut/crossfade engine -> Godot at a matched frame.
+
+## Phase 4: Rebuild vibesong FIRST half in Godot (SEE SCOPE CHANGE ABOVE: 3D part only) (after Phase 0 go, before any second-half work)
 - Acts I-II (+ act III up to the half seam) from engine/src/scenes/act1, act2, act3; the approved first-half render
   (latest half1 review cut, docs/pages/half1_r11_local/) is the reference to match shot by shot: staging, timing,
   camera, look, sprites/pixel passes, PixelLab art.

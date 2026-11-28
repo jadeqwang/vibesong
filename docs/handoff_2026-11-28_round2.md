@@ -72,3 +72,9 @@ One agent builds ~/Documents/playthru locally per plan_godot_toolkit.md Phase 1 
 Checkpoint: ~/Documents/playthru/CHECKPOINT.md. No pushes by the agent; coordinator scans (secrets, no cast/photos/audio/renders,
 no hero names in code) before the first push to the public repo. Licence still OPEN (agent uses MIT placeholder; confirm with Jade).
 If interrupted: relaunch with "resume Phase 1 from ~/Documents/playthru/CHECKPOINT.md".
+
+## SCOPE CHANGE (Jade, 2026-11-28, after round 2)
+"The part before the transition to the 3D world doesn't need to port to Godot." -> Everything before THE TURN (1:20.81 = 80.81 s,
+the 2D pixel acts) stays the current engine render. Godot (and the full world port) covers only the 3D world from the turn on.
+Phase 4 therefore = the turn + the rest of the first-half 3D (81.4–86.38 already in Godot); the pixel look need not exist in Godot.
+OPEN: how the turn bridges engine -> Godot (full turn in Godot vs a cut/crossfade at a matched frame). Recorded in plan_godot_toolkit.md.
