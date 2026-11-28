@@ -146,7 +146,6 @@ export function strap2(H, T) {
     hel.push({ d, s, u }); }
   const helPts = hel.map((h) => h.s);
   const pts = [A, ...(front ? [front, ...arc.slice(i0 + 1).map((a) => a.s)] : arc.slice(i0).map((a) => a.s)), ...helPts, Bp];
-  H.strapDbg = { psiB, psiE, psi0, y0, yE, Tm: Array.from(T.elements), R0: null, zc, fz, bz, shT: shT.toArray(), C: toT(C).toArray(), i0, arc: arc.map((a) => toT(a.s).toArray().map((v) => +v.toFixed(3))), hel: hel.map((h) => toT(h.s).toArray().map((v) => +v.toFixed(3))), A: toT(A).toArray(), Bp: BpT.toArray() };
   let R = resample(pts, NS);
   // (mc_wings strap C) only the body-contact part (front tangent point .. back exit point) is pushed out of the skin; the free spans to
   // the button and the end pin stay straight (taut). Pushing the free span out of the loose shirt hem (signed distance flips sign there)
@@ -162,9 +161,7 @@ export function strap2(H, T) {
     R[ish].addScaledVector(plane.n, plane.c - plane.n.dot(R[ish]));
     for (let i = 1; i < NS - 1; i++) { if (!onBody(i)) continue; sdf(S, R[i], q); if (q.d < OFF && q.dist < NEAR) R[i].addScaledVector(q.n, OFF - q.d); }
   }
-  H.strapDbg.R0 = R.map((p) => toT(p).toArray().map((v) => +v.toFixed(4)));
   R = resample(R, NS); for (let it = 0; it < 4; it++) { for (let i = 1; i < NS - 1; i++) { if (!onBody(i)) continue; sdf(S, R[i], q); if (q.d < OFF && q.dist < NEAR) R[i].addScaledVector(q.n, OFF - q.d); } }
-  H.strapDbg.R1 = R.map((p) => toT(p).toArray().map((v) => +v.toFixed(4)));
   // normals: surface normal near the skin, radial from the spine axis in free air; smoothed along the strap
   const ax0 = V3().setFromMatrixPosition(T); const Nn = [];
   for (let i = 0; i < NS; i++) { sdf(S, R[i], q); const rad = R[i].clone().sub(ax0); rad.addScaledVector(Y, -rad.dot(Y)).normalize();

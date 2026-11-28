@@ -67,3 +67,12 @@ filled (fill_cuts), stray arm/torso verts fixed by neighbour majority, unweighte
 30 extra smoothing passes over the shoulder band (not across the slit). Head/face weights + texture unchanged. Skinned strand
 edges 250 -> 4. Old file: jade.glb.pre_wings.bak (+ anim/_bak_pre_wings/, _work/jade/*.pre_wings.*, tools/rig.py.pre_wings.bak).
 2026-11-27 charlie_hair_p13: extra node hair_hatless_P13 (2013 interview-photo cut: nano-banana-pro views -> hy31 4-view graft, uncompressed; natural texel-painted brows, rebuilt forehead). Godot --hair P13, engine --hairlen P13. Other nodes byte-identical; old file charlie.glb.pre_p13.bak.
+2026-11-27 v6 (P13c + mc_wings): charlie.glb: P13c is the default hatless hair (hair_hatless_P13 with edge_clean: ear/quiff/forehead
+fleck/cheek fixes, darker tone, matte skin: shell_matte, shell faces get a 2nd material <node>_skin); old file charlie.glb.pre_p13c.bak. max.glb / charlie.glb rebuilt
+with cfg "wings" (rig.py; same fix as jade_wings plus med_x = no arm weights medial of the shoulder, upleg_zmax = no leg weights high
+on the back). Max {apex_dz 0.03, smooth_extra 40, med_x 0.04, upleg_zmax 1.0}: apex 0.07 left a blue fill flap in the back armpit
+when the arm is forward, 0.03 has none (a plain unstriped light-blue armpit patch is still visible very close up). Charlie
+{apex_dz 0.09, smooth_extra 50, plane_in 0.035, med_x 0.045, upleg_zmax 1.0}. Clip strands max 99 -> 19 (2 jacket, 17 pre-existing
+crotch) / charlie 34 -> 1. Old files *.glb.pre_wings_mc.bak (+ cfg/*.pre_wings_mc.bak, tools/rig.py.pre_wings_mc.bak); anims rebaked.
+Engine copies: engine/assets/cast_gltf/max_w.glb / charlie_w.glb, used by ?gltf=v6 (render.js --gltf v6); strap code
+engine/src/core/heromodels/cast_gltf_strap.js (--strap v2). Review: docs/pages/bakeoff_engine_local (page 2026-11-27eg10).
