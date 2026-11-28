@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Godot bake-off render: show + trio cams 81.4-86.4 at 30 fps via Movie Maker (windowed on $DISPLAY), muxed with the song.
+# (godot_v6) HEADLESS= (empty) runs the 120 Hz dump windowed: needed for strap QA rows / --strap v2 (skin bake needs a renderer)
 # usage: render.sh [tag]   -> out/<tag>/{show,trio}.mp4 ; plus headless 120 Hz pose dump out/<tag>/godot.pose.json
 set -e
 cd "$(dirname "$0")"; TAG=${1:-v1}; G=~/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
@@ -13,5 +14,5 @@ for CAM in ${CAMS:-show trio}; do
     -frames:v 150 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -shortest $O/$CAM.mp4
   echo "$CAM done"
 done
-$G --headless --path . --fixed-fps 120 -- --fps 120 --cam show --from 81.4 --to 86.38 --preroll 0.2 --dump out/$TAG/godot.pose.json --surf_every 4 ${GARGS:-} > $O/dump.log 2>&1
+$G ${HEADLESS---headless} --path . --fixed-fps 120 -- --fps 120 --cam show --from 81.4 --to 86.38 --preroll 0.2 --dump out/$TAG/godot.pose.json --surf_every 4 ${GARGS:-} > $O/dump.log 2>&1
 echo "dump done"

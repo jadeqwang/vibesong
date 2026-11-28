@@ -18,36 +18,59 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--acc)}
 </style></head><body><main>
 <h1>Godot 4 bake-off: trio walk-dance 81.4–86.4 s</h1>
 <p>Same section and the same two cameras (camera tracks exported from the engine). Engine clips have motion blur (--mblur 8 --shutter 0.33); Godot clips have none.
-<b>V</b> cycles the versions, <b>Space</b> plays or pauses, and switching keeps the playhead. Page version <b>2026-11-27bk6</b>.</p>
+<b>V</b> cycles the versions, <b>Space</b> plays or pauses, and switching keeps the playhead. Page version <b>2026-11-27bk7</b>.</p>
 <div class="bar"><span>view</span><button data-view="show">show camera</button><button data-view="trio">trio close-up</button></div>
-<div class="bar"><span>version</span><button data-ver="cur">current (--walk mix)</button><button data-ver="r15v2">r15_v2 (--phys r15)</button><button data-ver="godot">Godot v2</button><button data-ver="godot3">Godot v3 (guitar hands)</button><button data-ver="godot4">Godot v4 (Charlie hatless hair)</button><button data-ver="godot5">Godot v5 (natural guitar)</button><button data-ver="godotpix">Godot v2 + pixel pass</button></div>
+<div class="bar"><span>version</span><button data-ver="godot6">Godot v6 (real walk + strap v2)</button><button data-ver="eng6">engine v6 (--gltf v6 --strap v2)</button><button data-ver="cur">current (--walk mix)</button><button data-ver="r15v2">r15_v2 (--phys r15)</button><button data-ver="godot">Godot v2</button><button data-ver="godot3">Godot v3 (guitar hands)</button><button data-ver="godot4">Godot v4 (Charlie hatless hair)</button><button data-ver="godot5">Godot v5 (natural guitar)</button><button data-ver="godotpix">Godot v2 + pixel pass</button></div>
+<div class="bar"><span>A/B</span><button id="abEG">engine v6 &#8644; Godot v6</button><span style="min-width:0">or press <b>E</b>; same camera, same playhead</span></div>
 <div class="stage" id="stage"></div>
 <script src="../_lib/abswitch.js"></script>
 <script>
-const VER='2026-11-27bk6', stage=document.getElementById('stage');
-const LAB={cur:'current --walk mix',r15v2:'r15_v2',godot:'Godot v2',godot3:'Godot v3',godot4:'Godot v4',godot5:'Godot v5',godotpix:'Godot v2 + pixel pass',show:'show camera',trio:'trio close-up'};
-const SUF={godot3:'v3',godot4:'v4',godot5:'v5'};
+const VER='2026-11-27bk7', stage=document.getElementById('stage');
+const LAB={godot6:'Godot v6',eng6:'engine v6 (our three.js engine)',cur:'current --walk mix',r15v2:'r15_v2',godot:'Godot v2',godot3:'Godot v3',godot4:'Godot v4',godot5:'Godot v5',godotpix:'Godot v2 + pixel pass',show:'show camera',trio:'trio close-up'};
+const SUF={godot6:'v6',eng6:'v6',godot3:'v3',godot4:'v4',godot5:'v5'};
 const V={};
-for(const v of ['show','trio'])for(const r of ['cur','r15v2','godot','godot3','godot4','godot5','godotpix']){const el=document.createElement('video');el.src=`${v}_${r}_${SUF[r]||'v1'}.mp4?v=${VER}`;el.controls=true;el.loop=true;el.preload='auto';stage.appendChild(el);V[v+'|'+r]=el;}
+for(const v of ['show','trio'])for(const r of ['godot6','eng6','cur','r15v2','godot','godot3','godot4','godot5','godotpix']){const el=document.createElement('video');el.src=`${v}_${r}_${SUF[r]||'v1'}.mp4?v=${VER}`;el.controls=true;el.loop=true;el.preload='auto';stage.appendChild(el);V[v+'|'+r]=el;}
 const ab=ABSwitch.create({stage,version:VER});
 for(const k in V){const [v,r]=k.split('|');ab.add(V[k],LAB[v]+' · '+LAB[r]);}
-let view='trio',ver='godot5';ab.start(V[view+'|'+ver]);
+let view='trio',ver='godot6';ab.start(V[view+'|'+ver]);
 const sync=()=>{document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));document.querySelectorAll('[data-ver]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ver===ver));};sync();
 const go=(nv,nr)=>{view=nv;ver=nr;sync();ab.show(V[nv+'|'+nr]);};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view,ver));
 document.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>go(view,b.dataset.ver));
-ab.bindKeys(()=>go(view,{cur:'r15v2',r15v2:'godot',godot:'godot3',godot3:'godot4',godot4:'godot5',godot5:'godotpix',godotpix:'cur'}[ver]));
+ab.bindKeys(()=>go(view,{godot6:'eng6',eng6:'cur',cur:'r15v2',r15v2:'godot',godot:'godot3',godot3:'godot4',godot4:'godot5',godot5:'godotpix',godotpix:'godot6'}[ver]));
+document.getElementById('abEG').onclick=()=>go(view,ver==='godot6'?'eng6':'godot6');
+document.addEventListener('keydown',e=>{if((e.key==='e'||e.key==='E')&&!e.target.closest('input,textarea'))go(view,ver==='godot6'?'eng6':'godot6');});
 </script>
-<img src="cmp_r15v2_godot_v1.png?v=2026-11-27bk6" alt="trio close-up at 83.0 s (top) and 85.0 s (bottom): r15_v2 left, Godot right">
+<img src="cmp_r15v2_godot_v1.png?v=2026-11-27bk7" alt="trio close-up at 83.0 s (top) and 85.0 s (bottom): r15_v2 left, Godot right">
 <p>Trio close-up at 83.0 s (top) and 85.0 s (bottom): r15_v2 on the left, Godot on the right.</p>
 
-<h2>v5: natural guitar playing (new, 2026-11-27)</h2>
+<h2>v6: real-mocap walk + strap on the body, Godot port of engine v6 (new, 2026-11-27)</h2>
+<p>Jade asked to see engine v6 in Godot. <b>Godot v6</b> is now the default above; <b>engine v6</b> is the clip from the engine page (eg10). The <b>A/B</b> button (or <b>E</b>) flips between the two with the same camera and playhead.
+Godot flags: <code>--guitar natural --walk real --strap v2 --spread engine</code>. Without them Godot renders v5 as before.</p>
+<ul>
+<li><b>Same assets as engine v6:</b> the v6 characters (Max/Charlie jacket and shirt "wings" fix, Charlie's P13c hair, Jade's jacket fix) and the same baked clips. Max and Charlie walk on the real 100STYLE "Monk" mocap (<code>*_walkreal</code> clips and timemaps). As in the engine, each clip is placed in the world with no root fit, and the formation spread applies to Jade only.</li>
+<li><b>Strap v2, done the Godot way:</b> each pose, the torso is skinned with <code>MeshInstance3D.bake_mesh_from_current_skeleton_pose()</code>. "Outermost skin along a ray" is answered by a <code>TriangleMesh</code> ray bundle, both in C++. The strap's path matches the engine's: over the shoulder, a helix across the back, then a straight, taut span to each strap button. It is pushed out of the skin only where it touches the body, and its edges follow the body across its width. Tan colour, 4.5 cm wide.</li>
+<li><b>Two Godot-side fixes</b> for Max's strap fluttering at the right-back flank: (1) the push-out fades in and out at the ends of the contact stretch instead of switching on and off; (2) below the chest, the strap is pushed only off skin that faces away from the body's axis. The underside of Max's untucked shirt hem had been pulling the strap 2 cm down from one frame to the next.</li>
+<li><b>Credit:</b> walk mocap from the 100STYLE dataset by Ian Mason (CC BY 4.0).</li>
+</ul>
+<img src="v6_ab.jpg?v=2026-11-27bk7" alt="Trio close-up frames: engine v6 (top row) vs Godot v6 (bottom row)">
+<p>Trio close-up at 82.6, 83.6 and 85.15 s: engine v6 on top, Godot v6 below.</p>
+<img src="crop_85.jpg?v=2026-11-27bk7" alt="85.15 s trio close-up, Charlie and Jade: Godot v6 left, engine v6 right">
+<p>85.15 s, Charlie with his cap off: Godot v6 on the left, engine v6 on the right. The P13c hair is the same model in both. In Godot it reads as brown hair; in the engine it renders as a dark, helmet-like cap.</p>
+<img src="v6_strap.jpg?v=2026-11-27bk7" alt="Godot v6 strap from behind: Max and Charlie">
+<p>Godot v6 from behind at 84.4 and 85.1 s (Max top, Charlie bottom): the tan strap lies on the shoulder and back. The camera follows each hero from behind, so the other guitarist is in the frame too.</p>
+<img src="v6_sheet.jpg?v=2026-11-27bk7" alt="Godot v6 frames, show camera and trio close-up">
+<p>Godot v6 frames from the show and trio cameras.</p>
+<h3>QA: Godot v6 vs engine v6 (mw1) vs Godot v5</h3>
+<div class="tw"><table><tr><th>check</th><th>hero</th><th>Godot v6</th><th>engine v6 (mw1)</th><th>Godot v5 (n1s, old strap)</th></tr><tr><td>feet: worst slide cm, med cm/s, hover m</td><td>max</td><td><b class="w">WARN</b> 4.82, 0.0, 0.0</td><td><b class="w">WARN</b> 4.7, 0.0, 0.0</td><td><span class="p">PASS</span> 0.95, 0.0, 0.0</td></tr><tr><td>feet: worst slide cm, med cm/s, hover m</td><td>charlie</td><td><b class="f">FAIL</b> 6.59, 0.0, 0.0</td><td><b class="f">FAIL</b> 6.93, 0.0, 0.0</td><td><span class="p">PASS</span> 1.53, 0.0, 0.0</td></tr><tr><td>feet: worst slide cm, med cm/s, hover m</td><td>jade</td><td><b class="w">WARN</b> 1.64, 0.0, 0.0</td><td><b class="w">WARN</b> 2.28, 0.0, 0.0</td><td><b class="w">WARN</b> 2.07, 0.0, 0.0</td></tr><tr><td>pops: events (hips), worst hips cm, acc30</td><td>max</td><td><span class="p">PASS</span> 0 (0), 0.0, 2.8</td><td><span class="p">PASS</span> 0 (0), 0.0, 2.8</td><td><b class="f">FAIL</b> 6 (0), 0.0, 10.2</td></tr><tr><td>pops: events (hips), worst hips cm, acc30</td><td>charlie</td><td><span class="p">PASS</span> 0 (0), 0.0, 2.4</td><td><span class="p">PASS</span> 0 (0), 0.0, 2.4</td><td><b class="f">FAIL</b> 3 (0), 0.0, 7.9</td></tr><tr><td>pops: events (hips), worst hips cm, acc30</td><td>jade</td><td><b class="f">FAIL</b> 7 (0), 0.0, 34.0</td><td><span class="p">PASS</span> 0 (0), 0.0, 19.9</td><td><b class="f">FAIL</b> 7 (0), 0.0, 34.0</td></tr><tr><td>angles</td><td>max</td><td><span class="p">PASS</span></td><td><span class="p">PASS</span></td><td><span class="p">PASS</span></td></tr><tr><td>angles</td><td>charlie</td><td><b class="w">WARN</b> RightWrist 95.7</td><td><b class="w">WARN</b> RightWrist 95.7</td><td><b class="w">WARN</b> RightWrist 99.6</td></tr><tr><td>angles</td><td>jade</td><td><span class="p">PASS</span></td><td><span class="p">PASS</span></td><td><span class="p">PASS</span></td></tr><tr><td>self: arm-torso / leg-leg m</td><td>max</td><td><span class="p">PASS</span> 0.0 / 0.0</td><td><span class="p">PASS</span> 0.0 / 0.0</td><td><span class="p">PASS</span> 0.0 / 0.0</td></tr><tr><td>self: arm-torso / leg-leg m</td><td>charlie</td><td><span class="p">PASS</span> 0.0 / 0.0</td><td><span class="p">PASS</span> 0.0 / 0.0</td><td><span class="p">PASS</span> 0.0 / 0.0</td></tr><tr><td>self: arm-torso / leg-leg m</td><td>jade</td><td><span class="p">PASS</span> 0.007 / 0.0</td><td><span class="p">PASS</span> 0.0 / 0.0</td><td><span class="p">PASS</span> 0.007 / 0.0</td></tr><tr><td>strap_shoulder_gap_m (status, p95)</td><td>max</td><td><span class="p">PASS</span> 0.004</td><td><span class="p">PASS</span> 0.004</td><td><span class="p">PASS</span> -0.002</td></tr><tr><td>strap_rest_gap_m (status, p95)</td><td>max</td><td><span class="p">PASS</span> 0.004</td><td><span class="p">PASS</span> 0.004</td><td><b class="f">FAIL</b> 0.039</td></tr><tr><td>strap_pen_m (status, p95)</td><td>max</td><td><b class="w">WARN</b> 0.009</td><td><b class="w">WARN</b> 0.009</td><td><b class="f">FAIL</b> 0.029</td></tr><tr><td>strap_jitter_ms2 (status, p95)</td><td>max</td><td><span class="p">PASS</span> 5.967</td><td><span class="p">PASS</span> 2.755</td><td><span class="p">PASS</span> 1.063</td></tr><tr><td>strap_vel_ms (status, p95)</td><td>max</td><td><span class="p">PASS</span> 0.118</td><td><span class="p">PASS</span> 0.104</td><td><span class="p">PASS</span> 0.076</td></tr><tr><td>torso_gap_m (status, p95)</td><td>max</td><td><span class="p">PASS</span> 0.036</td><td><b class="w">WARN</b> 0.044</td><td><b class="w">WARN</b> 0.049</td></tr><tr><td>strum_gap_m (status, p95)</td><td>max</td><td><b class="w">WARN</b> 0.061</td><td><b class="w">WARN</b> 0.053</td><td><b class="w">WARN</b> 0.064</td></tr><tr><td>strap_shoulder_gap_m (status, p95)</td><td>charlie</td><td><span class="p">PASS</span> 0.004</td><td><span class="p">PASS</span> 0.004</td><td><b class="f">FAIL</b> 0.046</td></tr><tr><td>strap_rest_gap_m (status, p95)</td><td>charlie</td><td><span class="p">PASS</span> 0.004</td><td><span class="p">PASS</span> 0.004</td><td><b class="f">FAIL</b> 0.044</td></tr><tr><td>strap_pen_m (status, p95)</td><td>charlie</td><td><span class="p">PASS</span> 0.0</td><td><span class="p">PASS</span> 0.0</td><td><b class="f">FAIL</b> 0.027</td></tr><tr><td>strap_jitter_ms2 (status, p95)</td><td>charlie</td><td><span class="p">PASS</span> 1.41</td><td><span class="p">PASS</span> 1.591</td><td><span class="p">PASS</span> 1.989</td></tr><tr><td>strap_vel_ms (status, p95)</td><td>charlie</td><td><span class="p">PASS</span> 0.059</td><td><span class="p">PASS</span> 0.057</td><td><span class="p">PASS</span> 0.14</td></tr><tr><td>torso_gap_m (status, p95)</td><td>charlie</td><td><span class="p">PASS</span> 0.044</td><td><span class="p">PASS</span> 0.043</td><td><b class="w">WARN</b> 0.038</td></tr><tr><td>strum_gap_m (status, p95)</td><td>charlie</td><td><b class="w">WARN</b> 0.041</td><td><b class="w">WARN</b> 0.046</td><td><b class="w">WARN</b> 0.049</td></tr></table></div>
+<p>Strap rows: gap in metres to the skinned body (+ outside), jitter = strap acceleration normal to the strap relative to the torso (m/s²). The Godot v5 strap rows come from a fresh windowed dump of v5 (tag n1s) with the same measuring code. Feet-slide WARN/FAIL for the real-mocap walkers is the known calibration issue (heel-toe roll counted as slide; real mocap scores the same, see walk_weight). Jade's 7 pops (0 at the hips) are unchanged from Godot v5.</p>
+<h2>v5: natural guitar playing (2026-11-27)</h2>
 <p>Port of the engine's <code>?gltf=v3</code> guitar layer (Jade: "the strumming arm looks like they'd be in pain after half a song"). Godot flag <code>--guitar natural</code>; without it Godot renders v4 exactly (the pose dump is byte-identical). Only the guitars, arms and hands change.</p>
 <div class="bar"><span>close-up</span><button data-cu5="max">Max</button><button data-cu5="charlie">Charlie (hat throw 84.68–85.66)</button></div>
 <div class="stage" id="cu5"></div>
-<img src="natural_v5_sheet.png?v=2026-11-27bk6" alt="83.5 s close-ups. Top: Max v4 front, v5 front, v5 right side. Bottom: Charlie v4 right, v5 right, and a front camera blocked by Jade">
+<img src="natural_v5_sheet.png?v=2026-11-27bk7" alt="83.5 s close-ups. Top: Max v4 front, v5 front, v5 right side. Bottom: Charlie v4 right, v5 right, and a front camera blocked by Jade">
 <p>83.5 s. Top: Max v4, then v5 front and v5 side. Bottom: Charlie v4, then v5 (the third camera is blocked by Jade).</p>
-<img src="natural_v5_times.png?v=2026-11-27bk6" alt="v5 at 82.6, 84.4 and 85.9 s: Max front close-up (top) and Charlie side close-up (bottom)">
+<img src="natural_v5_times.png?v=2026-11-27bk7" alt="v5 at 82.6, 84.4 and 85.9 s: Max front close-up (top) and Charlie side close-up (bottom)">
 <p>v5 at 82.6, 84.4 and 85.9 s: Max (top), Charlie (bottom).</p>
 <ul>
 <li><b>Relaxed strumming arm first:</b> the upper arm hangs near the side (forward flex about 30°, not 55°), the elbow rests on the guitar's upper edge, and the guitar is raised to meet it (Max +6 cm, Charlie +9 cm). The guitar's top leans back onto the belly (tilt 20° Max, 12° Charlie), and the neck points 24° up.</li>
@@ -91,7 +114,7 @@ document.querySelectorAll('[data-cu5]').forEach(b=>b.onclick=()=>{document.query
 <div class="stage" id="trc"></div>
 <p>Godot head close-up from 84.4 to 86.0 s, with sound. The cap leaves his head at 84.68 s.</p>
 <div class="bar"><span>stills</span><button data-trs="T1">T1</button><button data-trs="T2">T2</button><button data-trs="T3">T3</button><button data-trs="P13">P13 (2013 photo)</button></div>
-<img id="trs" src="trim_sheet_P13.png?v=2026-11-27bk6" alt="Charlie hair trim stills in Godot at 85.1 s: the approved sheet's head for reference, then front, 3/4, side, back and the show camera">
+<img id="trs" src="trim_sheet_P13.png?v=2026-11-27bk7" alt="Charlie hair trim stills in Godot at 85.1 s: the approved sheet's head for reference, then front, 3/4, side, back and the show camera">
 <ul>
 <li><b>T1, close crop (matches the photos):</b> a slight wave on top about 1 cm off the scalp, short tapered sides and nape, ears fully free, short sideburns.</li>
 <li><b>T2, a little longer:</b> short curls on top about 1.5 cm off the scalp, sides above the ears, a short curly fringe.</li>
@@ -115,7 +138,7 @@ pr('[data-trc]',document.querySelector('[data-trc=P13]'));pr('[data-trs]',docume
 
 <h2>v4: Charlie without the cap (2026-11-27)</h2>
 <p>Jade asked for Charlie to look reasonable when he throws his cap (84.68–85.66 s). The source mesh had no hair under the cap, so v3 showed a dark smooth dome (it read like a beanie) with a thin ring of leftover cap edge. Only the hatless moments change; everything else is the same as v3.</p>
-<img src="charlie_hatless_v4.png?v=2026-11-27bk6" alt="Charlie hatless, Godot v4: the approved sheet's head for reference, then front, 3/4, side and back close-ups at 85.1-85.4 s, and the trio camera at 85.1 s">
+<img src="charlie_hatless_v4.png?v=2026-11-27bk7" alt="Charlie hatless, Godot v4: the approved sheet's head for reference, then front, 3/4, side and back close-ups at 85.1-85.4 s, and the trio camera at 85.1 s">
 <p>Top row: the approved character sheet (reference), front, 3/4. Bottom row: side, back, trio camera. All at 85.1–85.4 s while the cap is in the air.</p>
 <ul>
 <li><b>Hair:</b> a full head of loose dark curls with volume on top and a curly fringe, taken from a hatless image-to-3D head. The steps: a nano-banana edit of Charlie's A-pose render without the cap (front and back views), then Hunyuan3D v3.1, then the hair is fitted to his face and grafted on (<code>bakeoff/common/tools/hair_hatless.py</code>, a <code>hatless_hair</code> step in the rig pipeline). It is a second skinned mesh in charlie.glb (Head plus the back-hair springs) and is hidden while the cap is on. Cost: fal $0.91.</li>
@@ -128,7 +151,7 @@ pr('[data-trc]',document.querySelector('[data-trc=P13]'));pr('[data-trs]',docume
 <p>Fixes for "Max's arms clip through the guitar" and "Charlie's hands stick out straight". Close-up cameras follow each guitarist; same Godot v3 build.</p>
 <div class="bar"><span>close-up</span><button data-cu="max">Max</button><button data-cu="charlie">Charlie (hat throw 84.68–85.66)</button></div>
 <div class="stage" id="cu"></div>
-<img src="hands_v3_sheet.png?v=2026-11-27bk6" alt="v3 stills: Max and Charlie guitar hands at the close-up cameras">
+<img src="hands_v3_sheet.png?v=2026-11-27bk7" alt="v3 stills: Max and Charlie guitar hands at the close-up cameras">
 <ul>
 <li><b>Guitar on a strap:</b> it hangs from a visible strap over the left shoulder to the end pin, rests on the belly and right hip (clearance solved against the skinned torso over the whole clip), neck up about 15°, top facing out. It follows the torso with a small lag.</li>
 <li><b>Arms:</b> a new two-bone IK aims the PALM, not the wrist, and sets the hand rotation every frame. The fretting palm sits under the neck with the thumb behind it. The strumming forearm rests over the upper edge of the body and the hand hangs over the strings. The elbow is pushed (never the hand) until the forearm clears the guitar, and the wrist stays under 55°.</li>

@@ -30,6 +30,9 @@ if (V4) { for (const h of ['max', 'charlie']) { CLIP[h] = h + '_walkreal'; LOOPW
 const CHARF = { jade: V5 ? 'jade_w' : 'jade', max: V6 ? 'max_w' : 'max', charlie: V6 ? 'charlie_w' : 'charlie' };
 if (V5) CLIP.jade = 'jade_walkjump_w';
 const GUITAR = { max: 'strat', charlie: 'acoustic' };
+// (carriage) ?carriage=<tag> (with v4+): Max/Charlie walk clips with an upper-body player-carriage layer, from /assets/carriage/<hero>_walkreal_<tag>{,_song}.glb
+// (same timemap as v4; arms still from the guitar layer). Opt-in only. checkpoints/carriage.md
+const CARR = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('carriage'); } catch (e) { return null; } })();
 const G = 9.81, SONG_T0 = 81.4, RATE = 120, SIM0 = 81.4, SIM1 = 86.7, FADE = 0.3, RELEASE = 0.1, REACH_MIN = 0.55;
 const V3 = () => new THREE.Vector3(), Q4 = () => new THREE.Quaternion();
 // (?gltf=v2) formation spread while the trio starts bunched (81.6-82.9: Max's Strat neck went 11 cm into Charlie, Jade 6 cm into Charlie):
@@ -48,7 +51,8 @@ export function loadCastGltf(base = '/assets/cast_gltf/') {
     const js = async (f) => (await fetch(base + f, { cache: 'no-store' })).json();
     const D = { SJ: await js('scene_82_86.json'), heroes: {}, props: {} };
     await Promise.all(['jade', 'max', 'charlie'].map(async (h) => {
-      const [ch, song, take, tm] = await Promise.all([glb(CHARF[h] + '.glb'), glb(CLIP[h] + '_song.glb'), glb(CLIP[h] + '.glb'), js('timemap_' + h + (REAL(h) ? '_walkreal' : '') + '.json')]);
+      const cg = (f) => (CARR && REAL(h)) ? L.loadAsync('/assets/carriage/' + f.replace('_walkreal', '_walkreal_' + CARR) + '?v=' + Date.now()) : glb(f);
+      const [ch, song, take, tm] = await Promise.all([glb(CHARF[h] + '.glb'), cg(CLIP[h] + '_song.glb'), cg(CLIP[h] + '.glb'), js('timemap_' + h + (REAL(h) ? '_walkreal' : '') + '.json')]);
       D.heroes[h] = { scene: ch.scene, song: song.animations[0], take: take.animations[0], tm };
     }));
     await Promise.all(Object.values(GUITAR).map(async (g) => { D.props[g] = (await glb(g + '.glb')).scene; }));

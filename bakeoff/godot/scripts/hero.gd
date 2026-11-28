@@ -40,15 +40,39 @@ var phys_ticks = 0
 var jump_dy = 0.0
 var jump_landed_t = -1.0
 var last_t = -1.0
+# (godot_v6) options
+var real = false                # real-mocap walk clip in use (placed, no root fit)
+var spread = Vector3.ZERO       # engine formation spread (world m), full until SPREAD_T.x, eased out by SPREAD_T.y
+const SPREAD = {"max": Vector3(0, 0, 0.22), "charlie": Vector3(0, 0, -0.10), "jade": Vector3(0.06, 0, 0.12)}
+const SPREAD_T = Vector2(84.3, 84.9)
+var strap2 = null               # scripts/strap_v2.gd (`--strap v2`)
+var strap_qa_on = false         # dumper wants strap rows + gaps (old strap too, measured with strap_v2's surface)
+var strap_rows = 0              # last strap ribbon: rows across, world positions, signed gaps
+var strap_pos = PackedVector3Array()
+var strap_gap = PackedFloat32Array()
+
+static func _uarg(k: String, dflt: String) -> String:
+	var ua = OS.get_cmdline_user_args(); var i = ua.find(k)
+	return ua[i + 1] if i >= 0 and i + 1 < ua.size() else dflt
 
 func setup(hero: String, common_dir: String, scene_json: Dictionary) -> void:
 	id = hero; common = common_dir; SJ = scene_json
 	ground = float(SJ.get("ground_y_m", 0.0))
 	present_from = float(SJ["heroes"][id]["present_from_s"])
 	var clip: String = {"jade": "jade_walkjump", "max": "max_walkstrum", "charlie": "charlie_walkstrum"}[id]
-	tm = JSON.parse_string(FileAccess.get_file_as_string(common + "/anim/timemap_%s.json" % id))
-	tA = float(tm["tA"])
+	var tmname = "timemap_%s.json" % id
 	loopw = {"jade": Vector2(0.1667, 1.2917), "max": Vector2(1.25, 2.7917), "charlie": Vector2(1.25, 2.75)}[id]
+	# (godot_v6) `--walk real`: engine ?gltf=v4+ real-mocap walk (walk_weight; 100STYLE Monk_FW, CC BY 4.0) for every hero that has
+	# anim/<hero>_walkreal{,_song}.glb + timemap_<hero>_walkreal.json (Max, Charlie): clip placed in world (timemap walk_weight.place),
+	# no root fit, no formation spread. Heroes without real clips keep their clip (+ the engine's spread with `--spread engine`).
+	real = _uarg("--walk", "") == "real" and FileAccess.file_exists(common + "/anim/%s_walkreal_song.glb" % id) \
+		and FileAccess.file_exists(common + "/anim/timemap_%s_walkreal.json" % id)
+	if real:
+		clip = id + "_walkreal"; tmname = "timemap_%s_walkreal.json" % id; loopw = Vector2(0.5, 2.1)
+	if _uarg("--spread", "") == "engine" and not real and SPREAD.has(id): spread = SPREAD[id]
+	tm = JSON.parse_string(FileAccess.get_file_as_string(common + "/anim/" + tmname))
+	tA = float(tm["tA"])
+	print("[hero %s] clip %s, timemap %s, tA %.3f%s" % [id, clip, tmname, tA, (", spread %s" % spread) if spread != Vector3.ZERO else ""])
 	model = _load_glb(common + "/characters/%s.glb" % id)
 	add_child(model)
 	skel = model.find_children("*", "Skeleton3D", true, false)[0]
@@ -130,6 +154,12 @@ func _song_hips(t: float) -> Vector3:
 	return song.position_track_interpolate(_hips_track(song), clamp(t - song_t0, 0.0, song.length))
 
 func _fit_root() -> void:
+	# (godot_v6) real walk: the clip already follows the engine's world track -> place it (engine _fitRoot `walk_weight.place`)
+	if real and tm.has("walk_weight") and tm["walk_weight"].has("place"):
+		var pl: Array = tm["walk_weight"]["place"]
+		model.transform = Transform3D(Basis(), Vector3(float(pl[0]), 0.0, float(pl[1])))
+		print("[hero %s] real walk placed at %.3f, %.3f (no root fit)" % [id, float(pl[0]), float(pl[1])])
+		return
 	# rigid 2D (yaw + translation) least-squares fit of the clip's own hips travel onto the engine hero's hips path
 	var path: Array = SJ["heroes"][id]["hips_xz_30fps"]
 	var A = []; var B = []
@@ -274,6 +304,12 @@ func _setup_guitar() -> void:
 	var sm = StandardMaterial3D.new(); sm.albedo_color = Color("3a2a20"); sm.roughness = 0.75; sm.cull_mode = BaseMaterial3D.CULL_DISABLED
 	strap_mi.material_override = sm
 	add_child(strap_mi)
+	# (godot_v6) `--strap v2`: strap on the skinned surface (scripts/strap_v2.gd); a dump also measures the old strap with its surface
+	strap_qa_on = _uarg("--dump", "") != "" and DisplayServer.get_name() != "headless"   # strap_v2 needs a renderer (skin bake)
+	if _uarg("--strap", "") == "v2" or strap_qa_on:
+		strap2 = preload("res://scripts/strap_v2.gd").new(); strap2.setup(self)
+		strap2.enabled = _uarg("--strap", "") == "v2"
+		strap_mi.visible = not strap2.enabled
 	var ua = OS.get_cmdline_user_args(); var gi = ua.find("--guitar")
 	if gi >= 0 and gi + 1 < ua.size() and ua[gi + 1] == "natural":
 		gnat = preload("res://scripts/guitar_natural.gd").new(); gnat.setup(self)
@@ -775,6 +811,8 @@ func _cap(t: float, T: Transform3D) -> void:
 # ---------------------------------------------------------------- strap ribbon: strap_top -> over the left shoulder -> back -> end pin
 func _strap(gx: Transform3D, T: Transform3D) -> void:
 	if strap_mi == null or not gpts.has("strap_top") or not gpts.has("strap_bottom"): return
+	if strap2 != null and strap2.enabled:
+		strap2.build(cur_t, T); return
 	var up = T.basis.y; var fwd = T.basis.z; var left = T.basis.x
 	var fr: float = torso_dims["front"]; var bk: float = torso_dims["back"]; var hw: float = torso_dims["halfw"]
 	var ls = _gp(bidx["LeftShoulder"]).origin.lerp(_gp(bidx["LeftArm"]).origin, 0.55)
@@ -802,6 +840,7 @@ func _strap(gx: Transform3D, T: Transform3D) -> void:
 	var im = ImmediateMesh.new()
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 	var axis0 = T.origin
+	var QP = PackedVector3Array()
 	for i in P.size():
 		var p: Vector3 = P[i]
 		var tg = ((P[min(i + 1, P.size() - 1)] as Vector3) - (P[max(i - 1, 0)] as Vector3)).normalized()
@@ -812,7 +851,10 @@ func _strap(gx: Transform3D, T: Transform3D) -> void:
 		im.surface_add_vertex(gx * (p - side))
 		im.surface_set_normal(gx.basis * outv)
 		im.surface_add_vertex(gx * (p + side))
+		QP.append(gx * (p - side)); QP.append(gx * (p + side))
 	im.surface_end()
+	if strap_qa_on and strap2 != null:
+		strap_rows = 2; strap_pos = QP; strap_gap = strap2.gaps(cur_t, QP)
 	strap_mi.mesh = im
 	strap_mi.global_transform = Transform3D()
 
@@ -860,12 +902,15 @@ func _eval_anim(t: float) -> void:
 	tree.set("parameters/mix/blend_amount", w)
 	tree.advance(0.0)
 
+var cur_t = 0.0
 func pose_at(t: float) -> void:
+	cur_t = t
 	visible = t >= present_from
 	_eval_anim(t)
 	# before tA the in-place loop walks; the hero node carries the loop's travel up to the hand-over point
 	var pre: float = min(t - tA, 0.0)
 	position = model.transform.basis * (loop_v * pre)
+	if spread != Vector3.ZERO: position += spread * (1.0 - _smooth01((t - SPREAD_T.x) / (SPREAD_T.y - SPREAD_T.x)))
 	# Jade's flight: hips height from the physics body instead of the clip (clip and physics should agree: printed)
 	if body and jump.has("launched"):
 		var hi: int = bidx["Hips"]

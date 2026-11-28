@@ -232,6 +232,15 @@ func _record_prop(pid: String, t: float, do_surf: bool) -> void:
 			var row2 = []
 			for p in S["pts"]: row2.append(_r(p[0].global_transform * p[1]))
 			S["pos"].append(row2)
+			# (godot_v6) strap ribbon vertices (world, rows across, row-major along the strap) + signed gap (hero strap_v2.gd) for guitar_qa.py
+			if H.visible and H.strap_rows > 0 and H.strap_pos.size() > 0:
+				if not pr.has("strap"): pr["strap"] = {"t": [], "rows": H.strap_rows, "pos": [], "gap": []}
+				var st: Dictionary = pr["strap"]
+				st["t"].append(snappedf(t, 0.00001))
+				var sp = []; var sg = []
+				for q in H.strap_pos: sp.append(_r(q))
+				for g in H.strap_gap: sg.append(snappedf(g, 0.0001))
+				st["pos"].append(sp); st["gap"].append(sg)
 
 func finish() -> void:
 	for H in heroes: _flush(H)
@@ -257,6 +266,7 @@ func finish() -> void:
 			"guitar_shape": GSHAPE.get(_gkind(pr["owner"]), {}), "fretting_hand": "LeftHand", "strumming_hand": "RightHand",
 			"free_windows": _free_windows(pr["owner"]),
 			"surface": {"labels": S["labels"], "colors": S["colors"], "t": S["t"], "pos": S["pos"]}}
+		if pr.has("strap"): doc["props"][pid]["strap"] = pr["strap"]
 	var f = FileAccess.open(out_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(doc))
 	f.close()

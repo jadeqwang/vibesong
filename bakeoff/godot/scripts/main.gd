@@ -100,6 +100,7 @@ func _close_cam() -> void:
 		var gx: Transform3D = H.skel.global_transform
 		var c = gx * H.skel.get_bone_global_pose(H.skel.find_bone("Spine")).origin
 		var f = (gx.basis * Vector3(0, 0, 1)); f.y = 0; f = f.normalized()
+		if H.real: f = gx.basis * H._torso_frame().basis.z; f.y = 0; f = f.normalized()   # (godot_v6) placed real-walk clips: skeleton +Z is not the facing
 		var l = Vector3.UP.cross(f).normalized()
 		var dirs = {"front": f * 1.0 - l * 0.35, "right": -l * 1.0 + f * 0.35, "left": l * 1.0 + f * 0.45, "top": f * 0.6 + Vector3.UP * 0.8 - l * 0.2}
 		var dist = float(parts[3]) if parts.size() > 3 else 1.25

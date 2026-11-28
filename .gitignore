@@ -64,3 +64,5 @@ __pycache__/
 /docs/pages/r8b_face_local/img/
 /docs/pages/r8_cast_local/img/
 /bakeoff/common/anim/_bak_*/
+/bakeoff/common/anim/carriage/*.glb
+/engine/assets/carriage/*.glb
