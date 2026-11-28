@@ -73,6 +73,9 @@ def main():
     ap.add_argument('--sync', default='steps', choices=['steps', 'uniform']); ap.add_argument('--src-mirror', action='store_true')
     ap.add_argument('--lean', type=float, default=0.0); ap.add_argument('--head-down', dest='head_down', type=float, default=0.0)
     ap.add_argument('--smooth', type=float, default=0.03, help='Gaussian sigma (s) on the resampled source deviation')
+    ap.add_argument('--pitch-hp', dest='pitch_hp', type=float, default=0.0, help='high-pass (s) on the PITCH (local x, + = forward) part of the deviation only: drops slow look-down drifts, keeps step bob')
+    ap.add_argument('--pitch-clamp', dest='pitch_clamp', type=float, default=None, help='soft cap (deg) on the forward pitch deviation per joint')
+    ap.add_argument('--level', type=float, default=0.0, help='low-pass (s): cancel the base pelvis slow forward/back pitch drift at Spine1 (trunk stays level)')
     ap.add_argument('--tag', default='')
     a = ap.parse_args()
     bd, BP, BQ = load(a.base); sd, SP, SQ = load(a.src); bf, sf = float(bd['fps']), float(sd['fps'])
@@ -132,10 +135,19 @@ def main():
         if a.smooth > 0: dev = gaussian_filter1d(dev, a.smooth * bf, axis=0, mode='nearest')
         if a.hp > 0: dev = dev - gaussian_filter1d(dev, a.hp * bf, axis=0, mode='nearest')
         dev = dev * a.gain * jg.get(n, 1.0)
+        if a.pitch_hp > 0: dev[:, 0] = dev[:, 0] - gaussian_filter1d(dev[:, 0], a.pitch_hp * bf, axis=0, mode='nearest')
+        if a.pitch_clamp is not None:
+            c = np.radians(a.pitch_clamp); x = dev[:, 0]; dev[:, 0] = np.where(x > 0, c * np.tanh(x / c), x)
         mean = mb if a.mode == 'osc' else (Rot.from_matrix(mb) * Rot.from_rotvec(a.post * Rot.from_matrix(mb.T @ ms[n]).as_rotvec())).as_matrix()
         OL[:, j] = mean[None] @ Rot.from_rotvec(dev).as_matrix()
         stats[n] = {'dev_p95_deg': float(np.degrees(np.percentile(np.linalg.norm(dev, axis=1), 95))),
                     'base_dev_p95_deg': float(np.degrees(np.percentile(Rot.from_matrix(np.swapaxes(mb, -1, -2)[None] @ BL[:, j]).magnitude(), 95)))}
+    # ---- level: base pelvis slow pitch drift (world, about the body left axis, + = forward) cancelled at Spine1
+    if a.level > 0:
+        lat = BP[:, J['L_Hip']] - BP[:, J['R_Hip']]; lat[:, 1] = 0; lat /= np.linalg.norm(lat, axis=1)[:, None]; fw = np.cross(lat, [0, 1, 0])
+        up = BG[:, 0][:, :, 1]; pp = np.arctan2(np.sum(up * fw, 1), up[:, 1]); drift = gaussian_filter1d(pp, a.level * bf, mode='nearest'); drift -= drift.mean()
+        info['level_drift_deg_p5_p95'] = np.degrees(np.percentile(drift, [5, 95])).round(2).tolist()
+        OL[:, J['Spine1']] = Rot.from_rotvec(np.stack([-drift, 0 * drift, 0 * drift], 1)).as_matrix() @ OL[:, J['Spine1']]
     # ---- extra posture about the body left axis (pelvis frame x = left in T-pose convention)
     for n, d in (('Spine2', a.lean / 2), ('Spine3', a.lean / 2), ('Neck', a.head_down / 2), ('Head', a.head_down / 2)):
         if d: OL[:, J[n]] = OL[:, J[n]] @ Rot.from_rotvec([np.radians(d), 0, 0]).as_matrix()
@@ -150,7 +162,7 @@ def main():
     out['source'] = dict(bd.get('source', {})); out['source']['carriage'] = {
         'tag': a.tag, 'src': a.src, 'src_licence': sd.get('source', {}).get('licence') if isinstance(sd.get('source'), dict) else None,
         'mode': a.mode, 'gain': a.gain, 'jgain': jg, 'joints': a.joints, 'hp': a.hp, 'post': a.post, 'lean': a.lean, 'head_down': a.head_down,
-        'win': [w0, w1], 'mirror': a.src_mirror, **info, 'stats': stats}
+        'win': [w0, w1], 'mirror': a.src_mirror, 'pitch_hp': a.pitch_hp, 'pitch_clamp': a.pitch_clamp, 'level': a.level, **info, 'stats': stats}
     json.dump(out, open(a.out, 'w'))
     print(f'{a.out}: {info}'); print('  dev p95 deg (src -> layer | base):', {k: (round(v['dev_p95_deg'], 1), round(v['base_dev_p95_deg'], 1)) for k, v in stats.items()})
 

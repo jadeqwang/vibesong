@@ -71,3 +71,21 @@ bakeoff/common/anim/carriage/ (baked clips), docs/pages/carriage_local/ (page). 
 ## STATUS DONE (22:45). Nothing committed. Engine edits uncommitted: cast_gltf.js (+4 lines CARR), render.js ('carriage' key).
 Open: vC Max strap jitter spikes (84.33 etc., maybe step-join crossfade) + Max strum flex 38 (>36): try --post 0.5 or exclude
 Spine3 from posture if Jade likes vC; Godot port not done; credits if shipped: Veo 3.1 (reference only, motion extracted), HY-Motion.
+## vB2 round (Jade likes vB; "Charlie looks a little hunched")  $0
+- diagnosis (work/diag_pitch.py, diag_sh.py; dumps 81.9-86.3, pitch + = forward): Charlie MEAN posture is NOT changed by vB (osc layer
+  keeps base means): hip->neck pitch base -0.3 / vB -0.4 (Veo refs V3t2 -3.1, V3t1 -0.9, V2 -0.4, V1 -1.8), shoulder protraction
+  identical. What changes: vB head pitch range 15-19 -> 6-23 and a SUSTAINED head/neck droop in the middle of the shot:
+  83.6-85.6 s head pitch 21.2 vs 12.2 at the ends (base 17.4/16.5), neck 22.3 vs 18.1. Source: V3 track2's slow look-down
+  (GVHMR from the toward-camera duo: pitch amplitude is not inflated vs side-on V2 (neck range 15 vs 15), but its slow component is).
+  Plus base trunk 84.4-86.4 tilts +1..+2.6 forward (v6 pelvis). Max: same base bias (hip->neck +2.3 vs refs ~-1), vB adds range only.
+- carriage_layer.py NEW options: --pitch-hp S (high-pass pitch part of the deviation only), --pitch-clamp DEG (soft cap forward
+  pitch dev), --level S (cancel base pelvis slow pitch drift at Spine1; tried, caused Charlie guitar-vs-torso WARN 4.1 cm -> unused).
+  backup engine/out/dev/carriage/carriage_layer.py.pre_vB2.bak.
+- vB2 = vB + --pitch-hp 0.5 --pitch-clamp 3 + lean back (Max -4, Charlie -1.5; Charlie -2..-4 put his belly 4.1 cm into the guitar).
+  Charlie: hip->neck -1.0, mid-shot head 17.5 (= base 17.4; vB 21.2), head max 21.1 (vB 23.6); roll/yaw/twist unchanged.
+  Max: hip->neck 0.4 (vB 2.4). Max WARNs do NOT clear (fret elbow 136, neck-forearm pen 1.8 cm = from the vB layer, not the bias);
+  new marginal Max strum flex 36.1 (limit 36). Charlie: no new WARN vs base (pen_body_RightForeArm WARN = base status).
+- rendering vB2 (sequential), then page c2.
+- 23:3x vB2 renders done (renders/{show,trio}_vB2.mp4, hands_{max,charlie}_vB2.mp4). PAGE c2: docs/pages/carriage_local/index.html
+  (vB2 button next to vB in all 4 stages, c2 diagnosis notes on top, measures + QA tables incl. vB2; all files *_c2.mp4).
+  Headless check: 35 videos ready, no errors. Spend this round $0. DONE (vB2 round). Nothing committed.
