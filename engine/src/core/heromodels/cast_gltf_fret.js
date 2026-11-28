@@ -9,14 +9,15 @@
 import * as THREE from 'three';
 import { V2 } from './cast_gltf_guitar.js';
 
-export const FRET = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('fret'); } catch (e) { return null; } })();
+import { castParam } from './cast_gltf_preset.js';
+export const FRET = castParam('fret');   // (v7) implied 'hold' by ?gltf=v7; ?fret=none = off
 
 /** fetch cast.json + the pose files it names (null if missing: the layer is simply off) */
-export async function loadFret(base = '/assets/fret/') {
+export async function loadFret(base = '/assets/fret/', carriage = null) {   // (v7) carriage: active upper-body layer tag -> cast pose_by_carriage[tag]
   try {
     const js = async (f) => { const r = await fetch(base + f, { cache: 'no-store' }); if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); };
     const cast = await js('cast.json'); const poses = {};
-    await Promise.all(Object.entries(cast).filter(([k]) => !k.startsWith('_')).map(async ([id, c]) => { try { poses[id] = await js(c.pose); } catch (e) { console.log('[engine] [fret] no pose for', id, e.message); } }));
+    await Promise.all(Object.entries(cast).filter(([k]) => !k.startsWith('_')).map(async ([id, c]) => { try { poses[id] = await js((carriage && c.pose_by_carriage?.[carriage]) || c.pose); } catch (e) { console.log('[engine] [fret] no pose for', id, e.message); } }));
     return { cast, poses };
   } catch (e) { console.log('[engine] [fret] no fret data:', e.message); return null; }
 }

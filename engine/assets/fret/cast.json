@@ -1,5 +1,5 @@
 {
- "_doc": "fret_hold cast: character (hands.json key / glb) -> guitar (guitars.json), chord (chords.json), fretting hand side; optional elbow_pole_offset (m, guitar frame, added to the reference elbow), solve options. Runtimes read pose_<character>_<guitar>_<chord>.json via `pose`.",
+ "_doc": "fret_hold cast: character (hands.json key / glb) -> guitar (guitars.json), chord (chords.json), fretting hand side; optional elbow_pole_offset (m, guitar frame, added to the reference elbow), solve options. Runtimes read pose_<character>_<guitar>_<chord>.json via `pose`. Optional pose_by_carriage {carriage tag: pose file}: used instead of `pose` when that upper-body carriage layer is active (the pose is solved against that layer's shoulder track, fret_solve.py --dump <carriage dump>).",
  "max": {
   "guitar": "strat",
   "chord": "A5",
@@ -11,6 +11,9 @@
     -10.0,
     30.0
    ]
+  },
+  "pose_by_carriage": {
+   "vB2": "pose_max_strat_A5_vB2.json"
   }
  },
  "charlie": {

@@ -11,7 +11,11 @@ table{border-collapse:collapse;font-size:13px;margin:8px 0}td,th{border:1px soli
 th{background:#eee}.good{background:#e3f4e1}.bad{background:#f9e0dc}.small{font-size:12px;color:#555}
 </style></head><body>
 <h1>Max and Charlie: upper-body "player carriage" candidates</h1>
-<div><span class="ver" id="verlabel"></span> <span class="small">LOCAL page, not published. Every candidate keeps the v6 legs (real mocap), the arms and hands on the guitar (same guitar layer), and the guitars. Only the trunk, neck, head and shoulder blades change. It is opt-in (<code>?carriage=&lt;tag&gt;</code> / <code>--carriage &lt;tag&gt;</code>), so v6 stays the default.</span></div>
+<div><span class="ver" id="verlabel"></span> <span class="small">LOCAL page, not published. Every candidate keeps the v6 legs (real mocap), the arms and hands on the guitar (same guitar layer), and the guitars. Only the trunk, neck, head and shoulder blades change. Opt-in flag <code>?carriage=&lt;tag&gt;</code> / <code>--carriage &lt;tag&gt;</code>; since 2026-11-28 vB2 is on by default in v7.</span></div>
+<div style="border:1px solid #f2c230;padding:8px 12px;margin:10px 0"><b>Update 2026-11-28 (c2b): vB2 is now the DEFAULT.</b> Jade picked vB2, so it is part of <b>v7</b> = v6 + carriage vB2 + the held A5 fretting chord
+(engine <code>--gltf v7</code>, Godot preset <code>v7</code>). The opt-in flags still work (<code>--carriage none</code> turns it off in v7).
+With the fret hold, Max's two vB2 warnings clear (fretting elbow 136&deg; &rarr; 118&deg;, forearm into the neck 1.8 cm &rarr; 0); his strumming upper arm stays at the 36&deg; limit.
+Watch v6 vs v7 on <a href="../bakeoff_engine_local/index.html#v7">engine page eg12</a> and <a href="../bakeoff_local/index.html#v7">Godot page bk9</a>.</div>
 <h2>c2: vB2 = vB with Charlie's "hunch" fixed (Jade's pick vB)</h2>
 <ul>
 <li><b>Why vB looked hunched:</b> vB did not change Charlie's average posture. Hip-to-neck pitch is -0.4° in vB and -0.3° now, and the Veo players measure -0.4 to -3.1° (leaning slightly back). What vB did add was a slow look-down copied from the duo clip's acoustic player: <b>83.6-85.6 s, Charlie's head is tipped about 9° further forward than at the start and end of the shot</b> (21° vs 12°; v6 now: 17° vs 16.5°). In the same stretch, v6's own walk already tips his trunk 1-3° forward. Together, the middle of the shot reads as a hunch.</li>
@@ -52,7 +56,7 @@ th{background:#eee}.good{background:#e3f4e1}.bad{background:#f9e0dc}.small{font-
 <p class="small">The value is p95 (guitar rows) or worst. Rows that do not appear are identical across all versions, including feet, pops, angles, pairs and mesh. Full reports: <code>engine/out/dev/carriage/qa/&lt;tag&gt;.md</code>. Checkpoint: <code>engine/checkpoints/carriage.md</code>.</p>
 <script src="../_lib/abswitch.js"></script>
 <script>
-const VER='c2'; document.getElementById('verlabel').textContent='carriage '+VER+' (2026-11-27)';
+const VER='c2'; document.getElementById('verlabel').textContent='carriage '+VER+' (2026-11-27; c2b note 2026-11-28: vB2 = default in v7)';
 const LBL={'base':'v6 now (no carriage)','vA':'vA Veo solo players','vB':'vB Veo duo','vB2':'vB2 duo, Charlie less hunched','vC':'vC Veo + guitarist posture','hyC':'hyC HY-Motion, gentle','hyA':'hyA HY-Motion','hyB':'hyB HY-Motion, swaying','V1_el':'V1 Veo solo electric (overlay)','V2_ac':'V2 Veo solo acoustic (overlay)','V3_duo':'V3 Veo duo (overlay)'};
 document.querySelectorAll('.bar[data-cam]').forEach(bar=>{
   const cam=bar.dataset.cam, st=document.getElementById('st_'+cam); if(!st) return;

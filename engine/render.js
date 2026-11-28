@@ -21,6 +21,8 @@
 //   --hairlen T1|T2|T3|P13         (charlie_hair_trim; P13 = 2013 photo cut, charlie_hair_p13) with --gltf v2/v3: Charlie's trimmed hatless hair node hair_hatless_<T> (default: hair_hatless)
 //   --carriage <tag>               (carriage) with --gltf v4+: Max/Charlie upper-body player-carriage clips (assets/carriage/)
 //   --fret hold                    (fret_hold) with --gltf v2+: one static chord hand on the neck (assets/fret/, cast_gltf_fret.js)
+//   --gltf v7                      (v7) DEFAULT for the 81.4-86.38 trio walk: preset = v6 + --strap v2 + --carriage vB2 + --fret hold (cast_gltf_preset.js);
+//                                  override any implied flag, 'none' = off (e.g. --gltf v7 --carriage none)
 //   --strap v2                     (strap_fix) with --gltf v2/v3/v4: guitar strap lies on the skinned body surface (cast_gltf_strap.js)
 //   --art2d pl                     2D half (0-86.4 s) with the PixelLab heroes on a double-density pixel grid (src/core/art2d.js; default = old art)
 //   --jadetrans v1|v1b             with --art2d pl: pixel Jade's sing -> stand in-betweens (engine/checkpoints/jade_trans.md; default off)

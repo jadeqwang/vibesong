@@ -12,7 +12,8 @@
 // strapQA(H): signed gap of every ribbon vertex (old or new strap) -> H.strapQA for the dumper (tools/gltf_cast/dump_gltf.mjs) / guitar_qa.py
 import * as THREE from 'three';
 
-export const STRAP_V = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('strap'); } catch (e) { return null; } })();
+import { castParam } from './cast_gltf_preset.js';
+export const STRAP_V = castParam('strap');   // (v7) implied 'v2' by ?gltf=v7
 const STRAP_COL = 0x9a7a52;
 const SH_LERP = 0.4;   // shoulder crossing between the clavicle joint (0) and the shoulder joint (1): mid trapezius, clear of the deltoid
 const PHI_B = 165;

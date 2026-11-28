@@ -42,6 +42,7 @@ var jump_landed_t = -1.0
 var last_t = -1.0
 # (godot_v6) options
 var real = false                # real-mocap walk clip in use (placed, no root fit)
+var carriage = ""               # (v7) active upper-body carriage tag (`--carriage <tag>`), "" = none
 var spread = Vector3.ZERO       # engine formation spread (world m), full until SPREAD_T.x, eased out by SPREAD_T.y
 const SPREAD = {"max": Vector3(0, 0, 0.22), "charlie": Vector3(0, 0, -0.10), "jade": Vector3(0.06, 0, 0.12)}
 const SPREAD_T = Vector2(84.3, 84.9)
@@ -69,6 +70,12 @@ func setup(hero: String, common_dir: String, scene_json: Dictionary) -> void:
 		and FileAccess.file_exists(common + "/anim/timemap_%s_walkreal.json" % id)
 	if real:
 		clip = id + "_walkreal"; tmname = "timemap_%s_walkreal.json" % id; loopw = Vector2(0.5, 2.1)
+	# (v7) `--carriage <tag>`: upper-body player-carriage layer over the real walk (engine ?carriage=<tag>, checkpoints/carriage.md):
+	# anim/carriage/<hero>_walkreal_<tag>{,_song}.glb for every real-walk hero that has both files; same timemap as the real walk.
+	var carr = _uarg("--carriage", "")
+	if real and carr != "" and carr != "none" and FileAccess.file_exists(common + "/anim/carriage/%s_walkreal_%s_song.glb" % [id, carr]) \
+			and FileAccess.file_exists(common + "/anim/carriage/%s_walkreal_%s.glb" % [id, carr]):
+		clip = "carriage/%s_walkreal_%s" % [id, carr]; carriage = carr
 	if _uarg("--spread", "") == "engine" and not real and SPREAD.has(id): spread = SPREAD[id]
 	tm = JSON.parse_string(FileAccess.get_file_as_string(common + "/anim/" + tmname))
 	tA = float(tm["tA"])

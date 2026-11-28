@@ -6,6 +6,9 @@ set -e
 cd "$(dirname "$0")"; TAG=${1:-v1}; G=~/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
 SONG="/home/jade/Documents/vibesong/inputs/The Vibe Coding song (一笔一画).mp3"
 O=out/$TAG; mkdir -p $O
+# (v7) GARGS unset -> preset ${PRESET:-v7} from presets.json (GARGS="" = bare flags); --strap v2 needs a windowed dump -> HEADLESS= implied
+if [ -z "${GARGS+x}" ]; then GARGS=$(python3 -c "import json,sys; print(json.load(open('presets.json'))[sys.argv[1]]['gargs'])" "${PRESET:-v7}"); echo "preset ${PRESET:-v7}: $GARGS"; fi
+if [ -z "${HEADLESS+x}" ] && [[ " $GARGS " == *" --strap v2 "* ]]; then HEADLESS=; fi
 for CAM in ${CAMS:-show trio}; do
   rm -rf $O/fr_$CAM; mkdir -p $O/fr_$CAM
   $G --path . --write-movie $O/fr_$CAM/f.png --fixed-fps 30 -- --cam $CAM --from 81.4 --to 86.4 --preroll 0.2 --look ${LOOK:-plain} ${GARGS:-} > $O/render_$CAM.log 2>&1

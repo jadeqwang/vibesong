@@ -19,12 +19,13 @@ import { setupGuitar2, guitarWant2, guitarAndHands2 } from './cast_gltf_guitar.j
 import { setupGuitar3, guitarAndHands3 } from './cast_gltf_guitar3.js';   // (guitar_natural) ?gltf=v3 = v2 + natural playing
 import { loadFret, setupFret, poseFret } from './cast_gltf_fret.js';   // (fret_hold) ?fret=hold: static chord hand (assets/fret/; QA-only without the flag)
 
-export const GLTF_CAST = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('gltf'); } catch (e) { return null; } })();
+import { GLTF_RAW, GLTF_BASE, castParam } from './cast_gltf_preset.js';   // (v7) ?gltf=v7 = preset: v6 + strap v2 + carriage vB2 + fret hold
+export const GLTF_CAST = GLTF_RAW;
 const CLIP = { jade: 'jade_walkjump', max: 'max_walkstrum', charlie: 'charlie_walkstrum' };
 const LOOPW = { jade: [0.1667, 1.2917], max: [1.25, 2.7917], charlie: [1.25, 2.75] };
 // (walk_weight) ?gltf=v4 = v3 + Max/Charlie walk from real mocap (100STYLE Monk_FW, CC BY 4.0; engine/checkpoints/walk_weight.md):
 // clips <hero>_walkreal{,_song}.glb + timemap_<hero>_walkreal.json (take in song time, steps every 2nd beat, tA before 81.4 = no pre-tA loop)
-const V6 = GLTF_CAST === 'v6';   // (mc_wings_p13) ?gltf=v6 = v5 + Max/Charlie jacket/shirt wings fix (max_w.glb, charlie_w.glb: also Charlie's cleaned P13 hair, default) (checkpoints/mc_wings_p13.md)
+const V6 = GLTF_BASE === 'v6';   // (mc_wings_p13) ?gltf=v6 = v5 + Max/Charlie jacket/shirt wings fix (max_w.glb, charlie_w.glb: also Charlie's cleaned P13 hair, default) (checkpoints/mc_wings_p13.md)
 const V5 = GLTF_CAST === 'v5' || V6;   // (jade_wings) ?gltf=v5 = v4 + Jade's armpit/"bat wing" jacket fix: jade_w.glb + jade_walkjump_w clips (checkpoints/jade_wings.md)
 const V4 = GLTF_CAST === 'v4' || V5, REAL = (h) => V4 && h !== 'jade';
 if (V4) { for (const h of ['max', 'charlie']) { CLIP[h] = h + '_walkreal'; LOOPW[h] = [0.5, 2.1]; } }
@@ -33,7 +34,7 @@ if (V5) CLIP.jade = 'jade_walkjump_w';
 const GUITAR = { max: 'strat', charlie: 'acoustic' };
 // (carriage) ?carriage=<tag> (with v4+): Max/Charlie walk clips with an upper-body player-carriage layer, from /assets/carriage/<hero>_walkreal_<tag>{,_song}.glb
 // (same timemap as v4; arms still from the guitar layer). Opt-in only. checkpoints/carriage.md
-const CARR = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('carriage'); } catch (e) { return null; } })();
+const CARR = castParam('carriage');   // (v7) implied vB2 by ?gltf=v7; ?carriage=none = off
 const G = 9.81, SONG_T0 = 81.4, RATE = 120, SIM0 = 81.4, SIM1 = 86.7, FADE = 0.3, RELEASE = 0.1, REACH_MIN = 0.55;
 const V3 = () => new THREE.Vector3(), Q4 = () => new THREE.Quaternion();
 // (?gltf=v2) formation spread while the trio starts bunched (81.6-82.9: Max's Strat neck went 11 cm into Charlie, Jade 6 cm into Charlie):
@@ -57,7 +58,7 @@ export function loadCastGltf(base = '/assets/cast_gltf/') {
       D.heroes[h] = { scene: ch.scene, song: song.animations[0], take: take.animations[0], tm };
     }));
     await Promise.all(Object.values(GUITAR).map(async (g) => { D.props[g] = (await glb(g + '.glb')).scene; }));
-    D.fret = await loadFret();   // (fret_hold)
+    D.fret = await loadFret(undefined, V4 ? CARR : null);   // (v7) pose solved against the carriage layer's shoulders if cast.json has one   // (fret_hold)
     console.log(`[engine] [gltf cast] loaded ${Object.keys(D.heroes).join(', ')} + ${Object.keys(D.props).join(', ')} in ${(performance.now() - t0).toFixed(0)} ms`);
     return D;
   })());

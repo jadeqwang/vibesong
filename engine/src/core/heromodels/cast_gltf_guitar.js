@@ -7,7 +7,8 @@
 // grab until the engine's boomerang hat takes over; hidden while that one flies) + hair dome under it.
 // All maths in the hero's metre frame (node detached while posing, as in cast_gltf.js). Functions take the GltfHero `H`.
 import * as THREE from 'three';
-import { STRAP_V, strap2, strapQA } from './cast_gltf_strap.js';   // (strap_fix) ?strap=v2: strap on the skinned surface + QA gaps
+import { STRAP_V, strap2, strapQA } from './cast_gltf_strap.js';
+import { GLTF_BASE } from './cast_gltf_preset.js';   // (v7) ?gltf=v7 has base v6   // (strap_fix) ?strap=v2: strap on the skinned surface + QA gaps
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const smooth01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -116,7 +117,7 @@ function splitCap(H) {
   // the hair node's extras.hide_body_verts (quantised glTF positions * 5000: cap-edge ring, cap-coloured shards, old hair it covers)
   // (charlie_hair_trim) ?hairlen=T1|T2|T3|P13 (render.js --hairlen; P13 charlie_hair_p13): the trimmed variant node hair_hatless_<T> instead of the default
   // (mc_wings_p13) ?gltf=v6: P13 is the default (Jade approved; cleaned P13c in charlie_w.glb); ?hairlen=curls = the old curly node
-  const hl = (() => { try { const q = new URLSearchParams(globalThis.location?.search || ''); const v = q.get('hairlen') ?? (q.get('gltf') === 'v6' ? 'P13' : null); return v === 'curls' ? null : v; } catch (e) { return null; } })();
+  const hl = (() => { try { const q = new URLSearchParams(globalThis.location?.search || ''); const v = q.get('hairlen') ?? (GLTF_BASE === 'v6' ? 'P13' : null); return v === 'curls' ? null : v; } catch (e) { return null; } })();
   const hairName = 'hair_hatless' + (hl ? '_' + hl : '');
   let hair = null; H.model.traverse((o) => { if (o.isMesh && String(o.name).startsWith('hair_hatless')) { o.visible = false; if (o.name === hairName) hair = o; } });
   const hk = hair ? (hair.userData.hide_body_verts || hair.parent?.userData?.hide_body_verts || []) : []; const hideKeys = new Set();

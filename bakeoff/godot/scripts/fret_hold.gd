@@ -22,7 +22,10 @@ static func load_for(hero, apply: bool):
 	if not FileAccess.file_exists(path): return null
 	var cast = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not cast.has(hero.id): return null
-	var pf = hero.common + "/fret/" + String(cast[hero.id]["pose"])
+	# (v7) cast pose_by_carriage {tag: file}: pose solved against that carriage layer's shoulder track (hero.carriage = active tag)
+	var pname = String(cast[hero.id]["pose"]); var pbc = cast[hero.id].get("pose_by_carriage", {})
+	if hero.carriage != "" and pbc.has(hero.carriage): pname = String(pbc[hero.carriage])
+	var pf = hero.common + "/fret/" + pname
 	if not FileAccess.file_exists(pf):
 		print("[hero %s] fret hold: no pose file %s" % [hero.id, pf]); return null
 	var f = load("res://scripts/fret_hold.gd").new()
