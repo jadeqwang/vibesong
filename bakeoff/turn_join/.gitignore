@@ -1,0 +1,4 @@
+# regenerable, heavy (see engine/checkpoints/turn_join.md)
+world/
+out/
+.godot/

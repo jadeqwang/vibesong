@@ -91,3 +91,11 @@ scan.py: 0 secrets/assets/names; 1.7 MB, no media. Details + resume: ~/Documents
 Before first public push Jade decides: licence (MIT placeholder) + copyright line; keep fal_call.py (paid helper, dry-run default)
 public or not. Coordinator defaults: commit .uid files, CHECKPOINT stays private. Proposed vibesong-side configs listed in CHECKPOINT,
 not written. Known: Look GTAO speckles on curved surfaces (Phase 2).
+
+## TURN JOIN DONE (2026-11-28) — awaiting Jade
+Page docs/pages/turn_join_local/ (tj1; 5 variants in context 79.8–83.0 + quarter-speed 81.2–81.9 + frame strips). Suggested: Godot from
+81.367 s, 4-frame crossfade, 100% Godot from 81.500 (mean dE 1.92 vs 2.15 for 81.40+5f; noise floor 0.96; whip moves 10–15 dE/frame).
+End the fade by 81.50: sea glitter/railings/sky glow raise the gap from ~81.53. Heroes fine at the join (only Charlie's parachute = same mesh).
+BUG FOUND (also in the l3 look test): transparent props invisible in Godot (post quad reads opaque-only screen texture) -> fixed only in
+bakeoff/turn_join/look/ behind --transpfix 1 (SCISSOR for alpha-tested; post quad render_priority -128). MUST port to
+playthru godot/addons/playthru/look/ (and bakeoff/godot_look/look/). Log engine/checkpoints/turn_join.md. Cypress colour mismatch 81.833.
