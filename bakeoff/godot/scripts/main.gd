@@ -82,7 +82,7 @@ func _process(_dt: float) -> void:
 		else: get_tree().quit()
 
 func _apply(tt: float) -> void:
-	var close = A.get("cam", "show").begins_with("close") or A.get("cam", "show").begins_with("head")
+	var close = A.get("cam", "show").begins_with("close") or A.get("cam", "show").begins_with("head") or A.get("cam", "show").begins_with("fret")
 	if not close: _cam_at(tt)
 	for s in segs:
 		var k: float = clamp((tt - s[1]) / 0.35, 0.0, 1.0) if s[1] > 0 else 1.0
@@ -110,6 +110,19 @@ func _close_cam() -> void:
 			var hd = {"front": f, "q34": (f - l).normalized(), "side": -l, "back": -f, "lside": l}
 			var hp = hc + (hd.get(view, f) + Vector3.UP * 0.12).normalized() * dist
 			cam.global_transform = Transform3D(Basis.looking_at(hc - hp, Vector3.UP), hp)
+			cam.fov = 30.0; cam.near = 0.02; cam.far = 400.0
+			return
+		if parts[0] == "fret" and H.guitar != null:
+			# (fret_hold) --cam fret:<hero>:<face|player|top|below|side>:<dist>  fretting-hand close-up in the guitar frame
+			var gb: Basis = H.guitar.global_transform.basis.orthonormalized()
+			var hcen = gx * H.skel.get_bone_global_pose(H.skel.find_bone("LeftHand")).origin
+			hcen = hcen.lerp(H.guitar.global_transform * Vector3(H.fret_cam_x(), 0.0, 0.03), 0.6)
+			var X = gb.x; var Y = gb.y; var Z = gb.z
+			var fd = {"face": Z * 1.0 - X * 0.15 + Y * 0.1, "player": Y * 0.9 + Z * 0.45 - X * 0.25, "top": Y * 1.0 + Z * 0.2,
+				"below": -Y * 0.9 + Z * 0.5 - X * 0.15, "side": X * 1.0 + Z * 0.5 + Y * 0.15}
+			var hp = hcen + (fd.get(view, fd["face"]) as Vector3).normalized() * dist
+			var upv = Vector3.UP if view != "top" else X
+			cam.global_transform = Transform3D(Basis.looking_at(hcen - hp, upv), hp)
 			cam.fov = 30.0; cam.near = 0.02; cam.far = 400.0
 			return
 		var d: Vector3 = dirs.get(view, dirs["front"])

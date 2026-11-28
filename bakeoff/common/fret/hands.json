@@ -1,0 +1,5 @@
+{
+ "_doc": "fret_hold per-character hand notes for fret_solve.py: tip_hints {finger: [a, d]} = palm-plane coords (m; a across the palm toward the index, d wrist->middle knuckle) of mesh fingertips the automatic detector misses (check: fret_solve.py --plot-tips).",
+ "max": {"glb": "bakeoff/common/characters/max.glb", "tip_hints": {"Pinky": [-0.06, 0.10]}},
+ "charlie": {"glb": "bakeoff/common/characters/charlie.glb", "tip_hints": {}}
+}

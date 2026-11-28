@@ -37,7 +37,7 @@ func setup(hs: Array, path: String, f: float, se: int) -> void:
 		for s in ["Left", "Right"]:
 			for k in HAND_PTS:
 				if sk.find_bone(s + k) >= 0: hn.append(s + k); hi.append(sk.find_bone(s + k))
-		C[H.id] = {"joints": names, "idx": idx, "parents": par, "t": [], "pos": [], "surf": _surf_setup(H), "hand_names": hn, "hand_idx": hi, "hand_pos": []}
+		C[H.id] = {"joints": names, "idx": idx, "parents": par, "t": [], "pos": [], "surf": _surf_setup(H), "hand_names": hn, "hand_idx": hi, "hand_pos": [], "fret_pos": []}
 		if H.guitar:
 			PR["guitar_" + H.id] = {"owner": H.id, "t": [], "pos": [], "names": GUITAR_PTS.filter(func(x): return H.gpts.has(x)) + GFRAME_PTS, "surf": _prop_surf_setup(H.guitar)}
 
@@ -187,6 +187,12 @@ func _record_hero(H, t: float, do_surf: bool) -> void:
 		var hrow = []
 		for i in c["hand_idx"]: hrow.append(_r(sk.global_transform * sk.get_bone_global_pose(i).origin) if H.visible else [null, null, null])
 		c["hand_pos"].append(hrow)
+		# (fret_hold) fretting-hand skin sample points (fret_hold.gd), for bakeoff/qa/fret_qa.py
+		if H.fret != null:
+			var frow = []
+			if H.visible:
+				for q in H.fret.sample_world(): frow.append(_r(q))
+			c["fret_pos"].append(frow)
 		if do_surf:
 			var S: Dictionary = c["surf"]
 			S["t"].append(snappedf(t, 0.00001))
@@ -253,6 +259,9 @@ func finish() -> void:
 		var ch = {"joints": c["joints"], "parents": c["parents"], "t": c["t"], "pos": c["pos"], "height_m": float(H.SJ["heroes"][H.id]["height_m"])}
 		if S["pts"].size() > 0: ch["surface"] = {"labels": S["labels"], "colors": S["colors"], "t": S["t"], "pos": S["pos"]}
 		ch["extra"] = {"hand": {"names": c["hand_names"], "pos": c["hand_pos"]}}
+		if H.fret != null:
+			ch["extra"]["fret"] = {"on": H.fret.on, "labels": H.fret.labels, "pos": c["fret_pos"], "chord": H.fret.P["chord"], "guitar": H.fret.P["guitar"],
+				"targets": H.fret.P["targets"], "thumb_style": H.fret.P["thumb_style"], "side": H.fret.side}
 		doc["characters"][H.id] = ch
 	for pid in PR.keys():
 		var pr: Dictionary = PR[pid]

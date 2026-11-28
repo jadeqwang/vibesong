@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { setupGuitar2, guitarWant2, guitarAndHands2 } from './cast_gltf_guitar.js';   // ?gltf=v2: godot_fix_guitar hero.gd port
 import { setupGuitar3, guitarAndHands3 } from './cast_gltf_guitar3.js';   // (guitar_natural) ?gltf=v3 = v2 + natural playing
+import { loadFret, setupFret, poseFret } from './cast_gltf_fret.js';   // (fret_hold) ?fret=hold: static chord hand (assets/fret/; QA-only without the flag)
 
 export const GLTF_CAST = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('gltf'); } catch (e) { return null; } })();
 const CLIP = { jade: 'jade_walkjump', max: 'max_walkstrum', charlie: 'charlie_walkstrum' };
@@ -56,6 +57,7 @@ export function loadCastGltf(base = '/assets/cast_gltf/') {
       D.heroes[h] = { scene: ch.scene, song: song.animations[0], take: take.animations[0], tm };
     }));
     await Promise.all(Object.values(GUITAR).map(async (g) => { D.props[g] = (await glb(g + '.glb')).scene; }));
+    D.fret = await loadFret();   // (fret_hold)
     console.log(`[engine] [gltf cast] loaded ${Object.keys(D.heroes).join(', ')} + ${Object.keys(D.props).join(', ')} in ${(performance.now() - t0).toFixed(0)} ms`);
     return D;
   })());
@@ -110,6 +112,7 @@ export class GltfHero {
     this.springRoots = Object.keys(this.B).filter((n) => n.startsWith('Spring_') && !this.B[n].parent.name.startsWith('Spring_'));
     this._fitRoot(); this._ankleRef();
     if (GUITAR[id] && D.props[GUITAR[id]]) { if (this.v2) { setupGuitar2(this, D.props[GUITAR[id]]); if (this.v3) setupGuitar3(this); } else this._setupGuitar(D.props[GUITAR[id]]); }
+    if (this.guitar) this.fret = setupFret(this, D.fret);   // (fret_hold)
     if (id === 'jade' && this.tm.marks?.takeoff != null) this._setupJump();
     this._simulate();
     this.outer.add(this.node);
@@ -313,6 +316,7 @@ export class GltfHero {
     if (this.guitar && this.v3 && this.P3) guitarAndHands3(this, t, lag, hatless);
     else if (this.guitar && this.v2) guitarAndHands2(this, t, lag, hatless);
     else if (this.guitar) { this._placeGuitar(this._guitarWant(), lag); this._solveArms(t); }
+    if (this.fret) poseFret(this);   // (fret_hold) after the guitar layer: static chord hand (?fret=hold only)
     const m = this.springNames.length;
     for (let k = 0; k < m; k++) { const o = this.B[this.springNames[k]]; _q.fromArray(this.springQ, (i * m + k) * 4); _q2.fromArray(this.springQ, ((i + 1) * m + k) * 4); o.quaternion.slerpQuaternions(_q, _q2, w); }
     const cap = this.B.Spring_Cap1; if (cap && !this.v2) cap.scale.setScalar(hatless ? 1e-4 : 1);

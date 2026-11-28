@@ -1,0 +1,102 @@
+{
+ "_doc": "fret_hold: derive fretboard geometry from guitar prop GLBs -> bakeoff/common/fret/guitars.json (engine-neutral, reusable).",
+ "frame": "+X headstock, +Y bass side, +Z top; metres; strings 6 (low E) .. 1",
+ "acoustic": {
+  "source": "acoustic.glb",
+  "nut_x": 0.53299,
+  "bridge_x": -0.112,
+  "scale": 0.64499,
+  "strings": {
+   "6": {
+    "y": 0.0252,
+    "z_top": 0.0595,
+    "r": 0.00323
+   },
+   "5": {
+    "y": 0.0153,
+    "z_top": 0.0595,
+    "r": 0.00213
+   },
+   "4": {
+    "y": 0.0054,
+    "z_top": 0.0595,
+    "r": 0.00103
+   },
+   "3": {
+    "y": -0.0045,
+    "z_top": 0.0595,
+    "r": 0.00093
+   },
+   "2": {
+    "y": -0.0144,
+    "z_top": 0.0595,
+    "r": 0.00203
+   },
+   "1": {
+    "y": -0.0243,
+    "z_top": 0.0595,
+    "r": 0.00313
+   }
+  },
+  "board": {
+   "z_top": 0.058,
+   "x_body": 0.16,
+   "half_w_body": 0.028,
+   "half_w_nut": 0.022
+  },
+  "neck": {
+   "z_back": 0.026,
+   "round": 0.004,
+   "note": "neck = tapered box (board width) from z_back to board.z_top; back edges rounded by `round` in the sdf"
+  }
+ },
+ "strat": {
+  "source": "strat.glb",
+  "nut_x": 0.512,
+  "bridge_x": -0.136,
+  "scale": 0.648,
+  "strings": {
+   "6": {
+    "y": 0.0185,
+    "z_top": 0.033,
+    "r": 0.00193
+   },
+   "5": {
+    "y": 0.0111,
+    "z_top": 0.033,
+    "r": 0.00133
+   },
+   "4": {
+    "y": 0.0037,
+    "z_top": 0.033,
+    "r": 0.00073
+   },
+   "3": {
+    "y": -0.0037,
+    "z_top": 0.033,
+    "r": 0.00073
+   },
+   "2": {
+    "y": -0.0111,
+    "z_top": 0.033,
+    "r": 0.00133
+   },
+   "1": {
+    "y": -0.0185,
+    "z_top": 0.033,
+    "r": 0.00193
+   }
+  },
+  "board": {
+   "z_top": 0.0315,
+   "x_body": 0.11,
+   "half_w_body": 0.028,
+   "half_w_nut": 0.021
+  },
+  "neck": {
+   "z_back": 0.0005,
+   "round": 0.004,
+   "note": "neck = tapered box (board width) from z_back to board.z_top; back edges rounded by `round` in the sdf"
+  }
+ }
+}

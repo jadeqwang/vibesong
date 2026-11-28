@@ -1,6 +1,7 @@
 // engine_gltf: close-up stills of a glTF hero (?gltf=v1) — camera replaced by one aimed at a bone of that hero from a fixed direction.
 // node closeup.mjs --out DIR --t 83.0,84.3 --hero jade --bone Head [--dist 40 (engine u) --dir 0.42,0.08,0.9 --fov 30 --res 960x540 --q "..."]
 // --dir is in the hero's own frame when --local 1 (x = her left, z = her forward), else world. Writes DIR/<hero>_<bone>_<t>.png
+// (fret_hold) --gdir x,y,z: direction in the hero's GUITAR frame (+X headstock, +Y bass, +Z top), aimed at the fretting hand on the neck; --gup 1: up = neck axis
 import puppeteer from 'puppeteer-core'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';
 const A = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => { if (v.startsWith('--')) a.push([v.slice(2), arr[i + 1]]); return a; }, []));
 const ENG = '/home/jade/Documents/vibesong/engine'; const out = path.resolve(A.out); fs.mkdirSync(out, { recursive: true });
@@ -21,8 +22,14 @@ await page.evaluate((o) => { const P = window.ENGINE.post, orig = P.render.bind(
       const j = { Head: 'head', Hips: 'body', Spine2: 'chest', RightHand: 'handR', LeftHand: 'handL', LeftUpLeg: 'hipL', RightUpLeg: 'hipR' }[o.bone] || 'body'; F.J[j].getWorldPosition(tg); }
     const d = camera.position.clone().set(...o.dir).normalize();
     if (o.local && GH) { const q = GH.model.getWorldQuaternion(camera.quaternion.clone()); d.applyQuaternion(q); }
-    c.fov = o.fov; c.near = 0.5; c.position.copy(tg).addScaledVector(d, o.dist); c.lookAt(tg); c.updateProjectionMatrix(); c.updateMatrixWorld(true);
-    return orig(scene, c, target); }; }, { hero: A.hero || 'jade', bone: A.bone || 'Head', dist: +(A.dist || 40), dir: (A.dir || '0.42,0.08,0.9').split(',').map(Number), fov: +(A.fov || 30), local: A.local === '1' });
+    let upv = null;
+    if (o.gdir && GH && GH.guitar) {   // (fret_hold) --gdir x,y,z: direction in the GUITAR frame, aim = 0.4 hand + 0.6 neck point at the fret-hold x (= Godot fret cam)
+      const G = GH.guitar.matrixWorld; const gq = GH.guitar.getWorldQuaternion(camera.quaternion.clone());
+      const nx = GH.fret ? GH.fret.P.cam_x : (GH.gpts.grip_neck ? GH.gpts.grip_neck.position.x : 0.4);
+      const np = camera.position.clone().set(nx, 0, 0.03).applyMatrix4(G); tg.lerp(np, 0.6);
+      d.set(...o.gdir).applyQuaternion(gq).normalize(); if (o.gup) upv = camera.up.clone().set(1, 0, 0).applyQuaternion(gq); }
+    c.fov = o.fov; c.near = 0.5; c.position.copy(tg).addScaledVector(d, o.dist); if (upv) c.up.copy(upv); c.lookAt(tg); c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+    return orig(scene, c, target); }; }, { hero: A.hero || 'jade', bone: A.bone || 'Head', dist: +(A.dist || 40), dir: (A.dir || '0.42,0.08,0.9').split(',').map(Number), fov: +(A.fov || 30), local: A.local === '1', gdir: A.gdir ? A.gdir.split(',').map(Number) : null, gup: A.gup === '1' });
 for (const t of ts) { await page.evaluate((tt) => window.ENGINE.render(tt), t); const png = await page.evaluate(() => window.ENGINE.capture());
   fs.writeFileSync(`${out}/${A.tag ? A.tag + '_' : ''}${A.hero || 'jade'}_${A.bone || 'Head'}_${t.toFixed(3)}.png`, Buffer.from(png, 'base64')); }
 await browser.close(); srv.kill(); console.log('closeups', ts.length, '->', out);

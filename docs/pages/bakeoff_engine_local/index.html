@@ -16,13 +16,13 @@ td.f{color:#ff6b5b}td.w{color:#f2c230}td.p{color:#9fd69a}ul{color:var(--mut);pad
 <h1>Engine + glTF cast: trio walk-dance 81.4–86.4 s</h1>
 <p>The bake-off's rigged glTF heroes and Blender retarget clips, played inside our own three.js engine (flag <b>--gltf v1</b>), against the
 current engine and Godot. Same section, same two cameras. Engine clips have motion blur (--mblur 8 --shutter 0.33); Godot clips have none.
-<b>V</b> cycles the versions, <b>Space</b> plays or pauses, switching keeps the playhead. Page version <b>2026-11-27eg10</b>.</p>
+<b>V</b> cycles the versions, <b>Space</b> plays or pauses, switching keeps the playhead. Page version <b>2026-11-28eg11</b>.</p>
 <div class="bar"><span>view</span><button data-view="show">show camera</button><button data-view="trio">trio close-up</button></div>
 <div class="bar"><span>version</span><button data-ver="cur">current (--walk mix)</button><button data-ver="r15v2">r15_v2 (--phys r15)</button><button data-ver="godot">Godot v2</button><button data-ver="godot3">Godot v3 (guitar fix)</button><button data-ver="godot4">Godot v4 (Charlie hatless hair)</button><button data-ver="egltf1">engine + glTF v1 (Godot v2 logic)</button><button data-ver="egltf2">engine + glTF v2 (guitar port)</button><button data-ver="egltf3">engine + glTF v3 (Charlie hatless hair)</button><button data-ver="egltf">engine + glTF v3 + natural guitar (--gltf v3)</button><button data-ver="egltf4">engine + glTF v4 (real-walk mocap, --gltf v4)</button><button data-ver="egltf5">engine + glTF v5 (Jade jacket wings fixed, --gltf v5)</button><button data-ver="egltf6">engine + glTF v5 + strap fix (--gltf v5 --strap v2)</button><button data-ver="egltf7">engine + glTF v6 (P13 hair, Max/Charlie wings, steady strap; --gltf v6 --strap v2)</button></div>
 <div class="stage" id="stage"></div>
 <script src="../_lib/abswitch.js"></script>
 <script>
-const VER='2026-11-27eg10', stage=document.getElementById('stage');
+const VER='2026-11-28eg11', stage=document.getElementById('stage');
 const LAB={"egltf7": "engine + glTF v6 (P13 hair, Max/Charlie wings, steady strap; --gltf v6 --strap v2)", "egltf6": "engine + glTF v5 + strap fix (--gltf v5 --strap v2)", "egltf5": "engine + glTF v5 (Jade jacket wings fixed, --gltf v5)", "cur": "current (--walk mix)", "r15v2": "r15_v2 (--phys r15)", "godot": "Godot v2", "godot3": "Godot v3 (guitar fix)", "godot4": "Godot v4 (Charlie hatless hair)", "egltf1": "engine + glTF v1 (Godot v2 logic)", "egltf2": "engine + glTF v2 (guitar port)", "egltf3": "engine + glTF v3 (Charlie hatless hair)", "egltf": "engine + glTF v3 + natural guitar (--gltf v3)", "egltf4": "engine + glTF v4 (real-walk mocap, --gltf v4)", "show": "show camera", "trio": "trio close-up"};
 const ORDER=["cur", "r15v2", "godot", "godot3", "godot4", "egltf1", "egltf2", "egltf3", "egltf", "egltf4", "egltf5", "egltf6", "egltf7"];
 const VID={};
@@ -36,21 +36,67 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.v
 document.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>go(view,b.dataset.ver));
 ab.bindKeys(()=>go(view,ORDER[(ORDER.indexOf(ver)+1)%ORDER.length]));
 </script>
+<h2 id="fret">Fretting hand: one static chord held on the neck (engine, <code>?fret=hold</code> / <code>render.js --fret hold</code> (with <code>--gltf v6 --strap v2</code>), new 2026-11-28)</h2>
+<p>Jade: "the strumming hand is fine, the other one is funny", and it is fine to hold one fret position for the whole shot.
+Now each guitarist holds <b>one chord shape</b>, fixed to the guitar neck for the whole shot: no chord changes and no timing.
+Both play the same <b>A5 two-finger power chord</b>: index on the low E string behind the 5th fret, ring finger on the A string behind the 7th fret.
+The thumb is behind the neck, and the middle and little fingers stay loosely curled. Without the flag, the page and runtime look as before.</p>
+<div class="bar"><span>clip</span><button data-fk="max_face">Max hand, front</button><button data-fk="charlie_face">Charlie hand, front</button><button data-fk="trio">trio camera</button><button data-fk="show">show camera</button></div>
+<div class="bar"><span>A/B</span><button data-fba="before">before (old moving fretting hand)</button><button data-fba="after">after (static A5)</button><span style="min-width:0">or press <b>F</b>; same playhead</span></div>
+<div class="stage" id="stage_fret"></div>
+<script>
+(function(){const st=document.getElementById('stage_fret');const abF=ABSwitch.create({stage:st,version:VER});const S={"max_face": {"before": "fret_max_face_before_2026-11-28eg11.mp4", "after": "fret_max_face_after_2026-11-28eg11.mp4"}, "charlie_face": {"before": "fret_charlie_face_before_2026-11-28eg11.mp4", "after": "fret_charlie_face_after_2026-11-28eg11.mp4"}, "trio": {"before": "fret_trio_before_2026-11-28eg11.mp4", "after": "fret_trio_after_2026-11-28eg11.mp4"}, "show": {"before": "fret_show_before_2026-11-28eg11.mp4", "after": "fret_show_after_2026-11-28eg11.mp4"}};const L={"trio": "trio camera", "show": "show camera", "max_face": "Max hand, front", "charlie_face": "Charlie hand, front", "max_player": "Max hand, player's view", "charlie_player": "Charlie hand, player's view"};const VF={};
+for(const k in S)for(const ba of ['before','after']){const el=document.createElement('video');el.src=S[k][ba]+'?v='+VER;el.controls=true;el.loop=true;el.preload='auto';st.appendChild(el);VF[k+'|'+ba]=el;abF.add(el,L[k]+' · '+ba);}
+let fk='max_face',fba='after';abF.start(VF[fk+'|'+fba]);
+const sy=()=>{document.querySelectorAll('[data-fk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fk===fk));document.querySelectorAll('[data-fba]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fba===fba));};sy();
+const g=(k,ba)=>{fk=k;fba=ba;sy();abF.show(VF[k+'|'+ba]);};
+document.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>g(b.dataset.fk,fba));document.querySelectorAll('[data-fba]').forEach(b=>b.onclick=()=>g(fk,b.dataset.fba));
+document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.target.closest('input,textarea'))g(fk,fba==='after'?'before':'after');});})();
+</script>
+<img src="fret_sheet_ba_2026-11-28eg11.jpg?v=2026-11-28eg11" alt="Fretting-hand stills, before and after, Max and Charlie, several camera angles">
+<p>Stills at 83.0 s: each pair is before, then after. Rows are Max and Charlie, seen from the front, from the player's eyes, from under the neck and from above.</p>
+<h3>How it is built (reusable, not hero-specific)</h3>
+<ul>
+<li><b>The guitar is measured from its own model.</b> <code>bakeoff/common/tools/fret_geom.py</code> reads the Strat and acoustic GLBs and writes <code>bakeoff/common/fret/guitars.json</code>: the string positions, the nut and the bridge (scale length 64.8 and 64.5 cm), and the fretboard and neck size. The models have no fret wires, so frets are placed by equal temperament.</li>
+<li><b>Chords are data.</b> <code>chords.json</code> maps each finger to a string and a fret (A5, A5_3, D5, E5, G, Em, C, D, A). <code>cast.json</code> picks the guitar and chord for each character.</li>
+<li><b>The pose is solved on the skinned mesh.</b> <code>fret_solve.py</code> skins the hand from the character GLB and solves the hand pose, finger joints, thumb and elbow swivel together, using scipy least squares. Its targets:
+  <ul><li>the pad of each pressing finger sits on its string, just behind the fret, with the last finger joint pointing steeply down onto the board</li>
+  <li>no hand vertex is inside the neck, and the palm stays at least 5 mm clear</li>
+  <li>the other skin stays above the strings</li>
+  <li>the thumb pad rests on the back of the neck</li>
+  <li>the knuckles sit at or below the fretboard, just under its treble edge</li>
+  <li>the wrist bend against the forearm stays in the relaxed band, checked over all shoulder positions in the shot</li></ul>
+  The result goes to <code>pose_&lt;char&gt;_&lt;guitar&gt;_&lt;chord&gt;.json</code>. Godot (<code>scripts/fret_hold.gd</code>) and the engine (<code>cast_gltf_fret.js</code>) both read that file. Each frame, the wrist goes to the same point on the guitar through arm IK, the hand gets the same rotation relative to the guitar, and the fingers get the same joint angles.</li>
+<li><b>QA</b> (<code>bakeoff/qa/fret_qa.py</code>, from the dump's hand-skin sample points) measures, every frame: fingertip to string, hand inside the neck, palm gap, thumb behind the neck, wrist bend, and how still the hand stays on the neck. "Before" is scored against the same A5 targets.</li>
+</ul>
+<h3>The fused fingers limit how good this can look</h3>
+<p>The auto-rig's finger bones are short and sit <b>between</b> the mesh fingers, and their skin weights blend neighbouring bones. Charlie's ring finger mostly follows the pinky bones; the tip of Max's thumb follows the index bone; Max's index finger owns no middle or tip bone at all. Bending a finger therefore stretches the skin a lot: a gentle curl of every finger stretches the mesh edges by up to 40 % (95th percentile). The fingers are also thick (about 15 mm across).
+So the solver works on the mesh, not the bones, and some things are not possible on these hands. Two fingers cannot sit on neighbouring strings at the same fret, so the three-finger A5 and the open G failed. Open chords (C, D) came out as flat, straight fingers fanned across the board. That is why Charlie also plays the two-finger power chord. Up close, the fingers still bend like mittens. Fixing that needs a rig or weight pass on the hands, which was not in scope this round.</p>
+<details><summary>Solver views (mesh hand on the neck model; red = targets, blue = solved contact points)</summary>
+<img src="fret_solve_max_A5_2026-11-28eg11.png?v=2026-11-28eg11" alt="solver views, Max A5"><img src="fret_solve_charlie_A5_2026-11-28eg11.png?v=2026-11-28eg11" alt="solver views, Charlie A5"></details>
+<h3>QA: fretting hand, before and after (engine)</h3>
+<div class="tw"><table>
+<tr><th>hero</th><th>run</th><th>chord</th><th>tips on strings p95 mm (median per finger)</th><th>neck pen. mm med/p95/max (thumb p95)</th><th>palm gap p5 mm</th><th>thumb behind/over %</th><th>wrist flex med/p95 deg (</th><th>dev</th><th>p95)</th><th>rigid p95 mm</th></tr>
+<tr><td>charlie</td><td>before</td><td>A5</td><td>92.6 <b class="f">FAIL</b> (I 54.0, R 34.0)</td><td>14.41/15.39/15.86 <b class="f">FAIL</b> (0.0)</td><td>-3.1 <b class="f">FAIL</b></td><td>0.0 <b class="f">FAIL</b></td><td>18.8/20.8 <span class="p">PASS</span> (11.4 <span class="p">PASS</span>)</td><td>81.79 <b class="f">FAIL</b></td></tr>
+<tr><td>charlie</td><td>after</td><td>A5</td><td>8.7 <b class="w">WARN</b> (I 2.7, R 8.4)</td><td>0.5/0.76/0.93 <span class="p">PASS</span> (0.0)</td><td>20.6 <span class="p">PASS</span></td><td>100.0 <span class="p">PASS</span></td><td>27.5/30.3 <b class="w">WARN</b> (13.5 PASS)</td><td>0.55 <span class="p">PASS</span></td></tr>
+<tr><td>max</td><td>before</td><td>A5</td><td>85.5 <b class="f">FAIL</b> (I 46.9, R 37.4)</td><td>13.06/14.34/14.95 <b class="f">FAIL</b> (0.0)</td><td>3.3 <span class="p">PASS</span></td><td>0.0 <b class="f">FAIL</b></td><td>18.8/20.2 <span class="p">PASS</span> (12.2 <span class="p">PASS</span>)</td><td>60.26 <b class="f">FAIL</b></td></tr>
+<tr><td>max</td><td>after</td><td>A5</td><td>3.5 <span class="p">PASS</span> (I 3.3, R 0.5)</td><td>0.0/0.0/0.0 <span class="p">PASS</span> (0.0)</td><td>15.3 <span class="p">PASS</span></td><td>100.0 <span class="p">PASS</span></td><td>27.5/31.5 <b class="w">WARN</b> (14.0 PASS)</td><td>0.52 <span class="p">PASS</span></td></tr>
+</table></div>
 <h2>v6: Charlie's P13 hair is the default, Max's and Charlie's shirt "wings" fixed, the strap no longer flutters (--gltf v6 --strap v2, new 2026-11-27)</h2>
 <p><b>Hair.</b> Charlie now wears the P13 cut (the 2013 interview photo) whenever his cap is off, in the engine and in Godot. The ear,
 quiff and forehead-fleck problems listed in the trim section were fixed, the skin tone is a little darker, and the skin is matte.</p>
 <p><b>Wings.</b> The same fix as Jade's jacket in v5. When the arm came forward to play, skin-coloured strands stretched from the side of
 the shirt to the arm in the armpit. Strands in the baked clip: Max 82 to 2, Charlie 34 to 1. Max's back view at 83.9, 84.3, 84.75 and
 85.15 s, before above and after below:</p>
-<img src="wings_ba_max_2026-11-27eg10.jpg" alt="Max's back and left armpit at four times, v5 above with skin-coloured strands, v6 below without them" style="width:100%;display:block;margin:6px 0">
+<img src="wings_ba_max_2026-11-28eg11.jpg" alt="Max's back and left armpit at four times, v5 above with skin-coloured strands, v6 below without them" style="width:100%;display:block;margin:6px 0">
 <p>Weak spot: in the after row, the armpit is a plain light-blue patch without stripes, slightly crumpled. It is much less visible than
 the old strands, but you can still see it this close. A first try (patch apex 7 cm) left a blue fin sticking out of the armpit; the
 final version (3 cm) has none. Charlie's black T-shirt hides the armpit, so his before and after look the same (right side):</p>
-<img src="wings_ba_charlie_2026-11-27eg10.jpg" alt="Charlie's right side at four times, v5 above and v6 below, no visible difference" style="width:100%;display:block;margin:6px 0">
+<img src="wings_ba_charlie_2026-11-28eg11.jpg" alt="Charlie's right side at four times, v5 above and v6 below, no visible difference" style="width:100%;display:block;margin:6px 0">
 <p><b>Strap.</b> The v5 strap fix left Max's strap flickering where it leaves his back toward the guitar: the end twisted from frame to
 frame (shaking at about 60 m/s² median). It is now built from one continuous body envelope with a fixed exit angle, and its edges hug the
 shirt instead of the whole strap lifting. Every frame from 82.73 to 82.97 s, behind Max:</p>
-<img src="strap_flutter_max_2026-11-27eg10.jpg" alt="Eight consecutive frames of Max's strap from behind: before, the end twists; after, it is steady" style="width:100%;display:block;margin:6px 0">
+<img src="strap_flutter_max_2026-11-28eg11.jpg" alt="Eight consecutive frames of Max's strap from behind: before, the end twists; after, it is steady" style="width:100%;display:block;margin:6px 0">
 <p>Back-view clips from behind, 81.4–86.4 s (muted; unmute for the song). The first half second is the previous camera cut, before the heroes arrive. <b>B</b> switches between before and after; the clip keeps playing.</p>
 <div class="bar"><span>hero</span><button data-bh="max">Max</button><button data-bh="charlie">Charlie</button><span style="min-width:12px"></span><button data-bba="before">before (v5 + strap fix)</button><button data-bba="after">after (v6)</button></div>
 <div class="stage" id="stage_strapback" style="aspect-ratio:4/3;max-width:720px"></div>
@@ -74,7 +120,7 @@ document.addEventListener('keydown',e=>{if((e.key==='b'||e.key==='B')&&!e.target
 </table>
 <p>Max's strap still sinks up to 1 cm into the shirt in about a quarter of the frames (WARN; before: fewer frames, but up to 2.8 cm). The guitar-to-belly gap has one WARN frame for Max at 86.03 s (5.1 cm). Elsewhere v6 QA matches v5: the guitar's worst overlap with Charlie's torso drops from 4.3 cm (WARN) to 2.7 cm (PASS); the known Charlie foot-slide FAIL and wrist WARN are unchanged.</p>
 <p>Godot, same moment (85.1 s), from behind Charlie and Max. Godot still has the old dark strap; only the engine has the new one.</p>
-<img src="godot_back_v6_2026-11-27eg10.png" alt="Godot back view of Charlie and Max at 85.1 s" style="width:100%;display:block;margin:6px 0">
+<img src="godot_back_v6_2026-11-28eg11.png" alt="Godot back view of Charlie and Max at 85.1 s" style="width:100%;display:block;margin:6px 0">
 <h2>v5 + strap fix: Max's and Charlie's guitar straps lie on the body (strap_fix, --strap v2, new 2026-11-27)</h2>
 <p>Why they floated: the old strap was a curve through points built from the skeleton's joints, not from the body surface. Its shoulder point
 was the shoulder joint plus a fixed 7 cm upward, so it hovered about 4 cm over the shoulder. Its points on the chest and back came from one
@@ -106,9 +152,9 @@ document.addEventListener('keydown',e=>{if((e.key==='b'||e.key==='B')&&!e.target
 </script>
 <p>Stills at 82.5 s and 83.6 s (walking), 84.9 s (Charlie's hat throw) and 85.8 s. Each row has three pairs, before then after: his left
 side, his back, and his front. Max:</p>
-<img src="strap_ba_max_2026-11-27eg10.jpg" alt="Max's strap before and after the fix: left side, back and front at four times" style="width:100%;display:block;margin:6px 0">
+<img src="strap_ba_max_2026-11-28eg11.jpg" alt="Max's strap before and after the fix: left side, back and front at four times" style="width:100%;display:block;margin:6px 0">
 <p>Charlie:</p>
-<img src="strap_ba_charlie_2026-11-27eg10.jpg" alt="Charlie's strap before and after the fix: left side, back and front at four times" style="width:100%;display:block;margin:6px 0">
+<img src="strap_ba_charlie_2026-11-28eg11.jpg" alt="Charlie's strap before and after the fix: left side, back and front at four times" style="width:100%;display:block;margin:6px 0">
 <h2>v5: Jade's jacket "bat wings" fixed (jade_wings, --gltf v5, new 2026-11-27)</h2>
 <p>The "wings" were not shadows: in Jade's 3D model the arms hang against the body and the jacket was one fused surface from the
 armpit down. Faces joined the inside of each sleeve to the side of the torso, so whenever an arm lifted or swung (worst in the spin,
@@ -118,22 +164,22 @@ and the skin weights round the shoulder are smoothed. The jacket design, the fac
 Mesh QA, stretched "strand" edges in Jade's clip: <b>209 &rarr; 2</b> (largest stretch 41 cm &rarr; 5 cm). No other QA check got worse.
 The video button <b>engine + glTF v5 (Jade jacket wings fixed, --gltf v5)</b> plays the new renders; the v4 button plays the old ones.</p>
 <p>Close-ups from the engine at 83.0, 83.3, 84.0, 84.2, 84.3, 84.4, 84.8 and 85.4 s. In each pair, the left image is <b>before (v4)</b> and the right image is <b>after (v5)</b>.
-Back view:</p><img src="wings_ba_B_2026-11-27eg10.png" style="max-width:100%">
-<p>Her right side:</p><img src="wings_ba_R_2026-11-27eg10.png" style="max-width:100%">
-<p>Her left side:</p><img src="wings_ba_L_2026-11-27eg10.png" style="max-width:100%">
-<p>Larger, her right side at 84.3 s and the back at 84.4 s (before | after):</p><img src="wings_ba_R843_2026-11-27eg10.png" style="max-width:100%"><img src="wings_ba_B844_2026-11-27eg10.png" style="max-width:100%">
+Back view:</p><img src="wings_ba_B_2026-11-28eg11.png" style="max-width:100%">
+<p>Her right side:</p><img src="wings_ba_R_2026-11-28eg11.png" style="max-width:100%">
+<p>Her left side:</p><img src="wings_ba_L_2026-11-28eg11.png" style="max-width:100%">
+<p>Larger, her right side at 84.3 s and the back at 84.4 s (before | after):</p><img src="wings_ba_R843_2026-11-28eg11.png" style="max-width:100%"><img src="wings_ba_B844_2026-11-28eg11.png" style="max-width:100%">
 <h2>v4: Max and Charlie walk on real mocap (walk_weight, --gltf v4)</h2>
 <p>Jade said the walk weight felt uncanny. Measured against real mocap (CMU, 100STYLE), the v3 walk steps far too fast for how slowly it travels: 113-118 steps/min at 0.35-0.39 m/s, against 69-91 steps/min in real walks. Its step timing is also uneven (CV 0.21 against 0.01-0.08 real). It lands on a bent knee (46-63°, real 2-16°) with the toes down instead of heel first, and lifts the knee to 100° in swing (real 55-71°). The pelvis bobs 5 cm, lowest at mid-stance, so the body dips onto each step instead of rising over the standing leg (real: 1-2 cm, lowest just after heel strike).
 v4 keeps the v3 guitar layer and replaces the lower body, pelvis and spine of Max and Charlie with a real slow walk: 100STYLE "Monk" (CC BY 4.0). Its natural pace is 72.7 steps/min, so heel strikes land on every second beat almost for free. The bowed head is corrected, a little torso counter-twist is added, and the walk is bent onto the v3 path, with planted feet kept fixed. Jade is unchanged. Full analysis and real-vs-ours skeletons: <code>docs/pages/walk_weight_local/</code>.</p>
-<img src="walk_cycle_max_2026-11-27eg10.png" alt="Pelvis height and knee curves over one step: real walks, v3 and v4 (Max)" style="width:100%;display:block;margin:6px 0 4px">
-<video src="skel_v4_max_2026-11-27eg10.mp4" controls loop preload="auto" style="width:100%"></video>
+<img src="walk_cycle_max_2026-11-28eg11.png" alt="Pelvis height and knee curves over one step: real walks, v3 and v4 (Max)" style="width:100%;display:block;margin:6px 0 4px">
+<video src="skel_v4_max_2026-11-28eg11.mp4" controls loop preload="auto" style="width:100%"></video>
 <p>Hands close-up, v4 (the camera faces along the walking direction):</p>
-<video src="hands_v4_max_2026-11-27eg10.mp4" controls loop preload="auto" style="width:49%"></video> <video src="hands_v4_charlie_2026-11-27eg10.mp4" controls loop preload="auto" style="width:49%"></video>
+<video src="hands_v4_max_2026-11-28eg11.mp4" controls loop preload="auto" style="width:49%"></video> <video src="hands_v4_charlie_2026-11-28eg11.mp4" controls loop preload="auto" style="width:49%"></video>
 <p class="small">QA v4: guitar rows the same as v3. Collisions between characters: jade-charlie WARN 0.9 cm, others PASS. The feet check (c) gives WARN/FAIL 4.7/6.9 cm, but that metric counts heel-to-toe rolling as sliding: real mocap scores 4.6-5.0 cm median by the same logic, and v4 scores 3.6-3.9.</p>
 <h2>v3 natural guitar (--gltf v3, new 2026-11-27): Max and Charlie strum like real players</h2>
 <p>Jade: "the guitar motion is directionally correct, but still feels weird", and "the strumming arm looks like they'd be in pain after half a song".
 We measured why against 8 real buskers (Creative Commons YouTube clips; GVHMR body + MediaPipe hands), with the same code that measures our characters.</p>
-<img src="strum_posture_2026-11-27eg10.png" alt="Strumming posture: two real players, then our v2 and v3, for Charlie (top row) and Max (bottom row)" style="width:100%;display:block;margin:6px 0 4px">
+<img src="strum_posture_2026-11-28eg11.png" alt="Strumming posture: two real players, then our v2 and v3, for Charlie (top row) and Max (bottom row)" style="width:100%;display:block;margin:6px 0 4px">
 <p>Each row: two real players (CC BY), our v2, our v3. Top: Charlie (acoustic). Bottom: Max (electric). Our stills are at 83.5 s, front.</p>
 <ul>
 <li><b>Why it looked painful (v2).</b> The strumming arm was posed for the guitar instead of the other way round.
@@ -159,17 +205,17 @@ The fretting wrists were bent −48 to −50° (real players: about 0°).</li>
 <table><tr><th>measure</th><th>real players</th><th>Max v2</th><th>Max v3</th><th>Charlie v2</th><th>Charlie v3</th></tr><tr><td>strumming upper arm, elevation (°)</td><td>41 (30–61)</td><td class="w">56.2 WARN</td><td class="p">45.9 PASS</td><td class="p">40.7 PASS</td><td class="p">41.7 PASS</td></tr><tr><td>strumming upper arm, out to the side (°)</td><td>33 (28–61)</td><td class="p">34.2 PASS</td><td class="p">39.6 PASS</td><td class="w">9.9 WARN</td><td class="p">32.2 PASS</td></tr><tr><td>strumming upper arm, forward (°)</td><td>8 (weak; 3/4 views 8–36)</td><td class="f">53.3 FAIL</td><td class="p">33.7 PASS</td><td class="w">39.8 WARN</td><td class="p">33.5 PASS</td></tr><tr><td>strumming elbow angle (°, 180 = straight)</td><td>79–98 (69–134)</td><td class="w">125.3 WARN</td><td class="p">98.5 PASS</td><td class="w">130.8 WARN</td><td class="p">96.5 PASS</td></tr><tr><td>strumming wrist (° , − = bent toward the palm)</td><td>+5 to +12</td><td class="f">-39.2 FAIL</td><td class="p">0.3 PASS</td><td class="w">-31.6 WARN</td><td class="p">-0.5 PASS</td></tr><tr><td>fretting elbow angle (°)</td><td>95 (80–121)</td><td class="w">131.8 WARN</td><td class="p">120.4 PASS</td><td class="p">124.2 PASS</td><td class="p">100.0 PASS</td></tr><tr><td>fretting wrist (°, − = bent toward the palm)</td><td>−1 (−26 to 25)</td><td class="f">-49.6 FAIL</td><td class="p">-19.2 PASS</td><td class="f">-48.0 FAIL</td><td class="p">-19.2 PASS</td></tr><tr><td>strumming wrist height swing (cm)</td><td>5–14</td><td class="p">4.6 PASS</td><td class="p">5.2 PASS</td><td class="w">3.3 WARN</td><td class="p">4.6 PASS</td></tr><tr><td>upper-arm swing while strumming (°)</td><td>3–7</td><td class="p">7.3 PASS</td><td class="p">6.3 PASS</td><td class="p">7.6 PASS</td><td class="p">6.4 PASS</td></tr><tr><td>stroke rhythm irregularity (CV)</td><td>–</td><td class="w">0.8 WARN</td><td class="w">0.8 WARN</td><td class="w">1.2 WARN</td><td class="w">0.8 WARN</td></tr></table>
 <p>These come from the new automatic rows in the guitar QA (<code>bakeoff/qa/arm_posture.py</code>: <code>ergo_*</code> = relaxed or strained joint angles, <code>mech_*</code> = mechanical-motion checks). The relaxed ranges are set from the real players.</p>
 <h2>Hands and arms close up: v2 against v3, with sound</h2>
-<video src="hands_max_2026-11-27eg10.mp4" controls loop preload="auto" style="width:100%"></video>
-<video src="hands_charlie_2026-11-27eg10.mp4" controls loop preload="auto" style="width:100%"></video>
+<video src="hands_max_2026-11-28eg11.mp4" controls loop preload="auto" style="width:100%"></video>
+<video src="hands_charlie_2026-11-28eg11.mp4" controls loop preload="auto" style="width:100%"></video>
 <h2>Real players against ours (v3)</h2>
 <p>The real clips are buskers and a strolling band (CC BY, sources in <code>engine/out/dev/guitar_nat/ref/sources.json</code>), not in sync with our song. Compare the arm posture and how the strum moves, not the timing.</p>
-<video src="real_vs_ours_2026-11-27eg10.mp4" controls loop preload="auto" style="width:100%"></video>
+<video src="real_vs_ours_2026-11-28eg11.mp4" controls loop preload="auto" style="width:100%"></video>
 <h2>Charlie hair trims (new, 2026-11-27): pick T1, T2, T3 or P13</h2>
-<p><b>Update (v6, 2026-11-27): P13 is now the default.</b> Charlie wears it whenever his cap is off, in Godot (hero.gd) and in the engine (<code>--gltf v6</code>), with the ear, quiff and forehead-fleck fixes, a slightly darker skin tone and matte skin. T1 to T3 and the curls stay in charlie.glb for reference. Final Godot head close-ups at 85.1 s (front, 3/4, side, back):</p><img src="trim_sheet_P13c_2026-11-27eg10.png" alt="Charlie with the final P13 hair in Godot at 85.1 s: front, three-quarter, side and back" style="width:100%;display:block;margin:6px 0">
+<p><b>Update (v6, 2026-11-27): P13 is now the default.</b> Charlie wears it whenever his cap is off, in Godot (hero.gd) and in the engine (<code>--gltf v6</code>), with the ear, quiff and forehead-fleck fixes, a slightly darker skin tone and matte skin. T1 to T3 and the curls stay in charlie.glb for reference. Final Godot head close-ups at 85.1 s (front, 3/4, side, back):</p><img src="trim_sheet_P13c_2026-11-28eg11.png" alt="Charlie with the final P13 hair in Godot at 85.1 s: front, three-quarter, side and back" style="width:100%;display:block;margin:6px 0">
 <p>Jade: "Charlie's hair is not that poofy in real life, can trim him down to just a little longer than Ricky's." The two band photos show him with short dark-brown hair close to the head, ears and short sideburns showing, and a short nape. So <b>T1 is cut to match the photos</b>, and T2 and T3 are two slightly longer options. The default is still the curly version until Jade picks. Select a trim with <code>render.js --gltf v3 --hairlen T1</code> (or T2, T3). The Godot page has head close-up clips of all of them, next to the current curls.</p>
 <p><b>New: P13</b> follows the 2013 interview photo (used only as a hair reference; it never appears in a render): dark brown, straight to slightly wavy, about 6 cm on top, pushed up and back into a loose side-swept quiff, sides swept back over the tops of the ears, and a fuller back tapered to the nape. It also has new natural brows. Select it with <code>render.js --gltf v4 --hairlen P13</code>. The P13 sheet is rendered with <code>--gltf v4</code>; the photo crop comes first for comparison.</p>
 <div class="bar"><span>stills</span><button data-trs="T1">T1 (photo match)</button><button data-trs="T2">T2</button><button data-trs="T3">T3</button><button data-trs="P13">P13 (2013 photo)</button></div>
-<img id="trs" src="trim_sheet_P13_2026-11-27eg10.png" alt="Charlie hair trim stills in the engine (--gltf v3) at 85.1 s: the approved sheet's head for reference, four close-up angles and the show camera" style="width:100%;display:block;margin:6px 0 4px">
+<img id="trs" src="trim_sheet_P13_2026-11-28eg11.png" alt="Charlie hair trim stills in the engine (--gltf v3) at 85.1 s: the approved sheet's head for reference, four close-up angles and the show camera" style="width:100%;display:block;margin:6px 0 4px">
 <ul>
 <li><b>T1, close crop (matches the photos):</b> a slight wave on top about 1 cm off the scalp, short tapered sides and nape, ears fully free, short sideburns.</li>
 <li><b>T2, a little longer:</b> short curls on top about 1.5 cm off the scalp, sides above the ears, a short curly fringe.</li>
@@ -185,7 +231,7 @@ document.querySelector('[data-trs=P13]').setAttribute('aria-pressed','true');
 
 <h2>v3: Charlie without the cap (new, 2026-11-27)</h2>
 <p>Jade asked for Charlie to look reasonable when he throws his cap (84.68–85.66 s) and while the boomerang hat flies. The source mesh had no hair under the cap, so v2 showed a dark smooth dome (it read like a beanie) with a thin ring of leftover cap edge. Only the hatless moments change.</p>
-<img src="charlie_hatless_engine_2026-11-27eg10.png" alt="Charlie hatless in the engine (v3): the approved sheet's head for reference, then front, 3/4, side and back close-ups at 85.1 s, and the trio camera" style="width:100%;display:block;margin:6px 0 4px">
+<img src="charlie_hatless_engine_2026-11-28eg11.png" alt="Charlie hatless in the engine (v3): the approved sheet's head for reference, then front, 3/4, side and back close-ups at 85.1 s, and the trio camera" style="width:100%;display:block;margin:6px 0 4px">
 <p>Top row: the approved character sheet (reference), front, 3/4. Bottom row: side, back, trio camera. The cap is in the air, at 85.1 s.</p>
 <ul>
 <li><b>Hair:</b> a full head of loose dark curls with volume on top and a curly fringe, from a hatless image-to-3D head. The steps: a nano-banana edit of Charlie's A-pose render without the cap (front and back views), then Hunyuan3D v3.1, then the hair is fitted to his face and grafted on (bakeoff <code>tools/hair_hatless.py</code>). It is a second skinned mesh (<code>hair_hatless</code>) in charlie.glb, pulled in by <code>sync.sh</code>, and is shown only while the cap is off (<code>cast_gltf_guitar.js</code> cap()). Godot v4 uses the same asset. Cost: fal $0.91.</li>

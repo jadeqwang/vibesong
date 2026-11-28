@@ -1,0 +1,29 @@
+{
+ "_doc": "fret_hold cast: character (hands.json key / glb) -> guitar (guitars.json), chord (chords.json), fretting hand side; optional elbow_pole_offset (m, guitar frame, added to the reference elbow), solve options. Runtimes read pose_<character>_<guitar>_<chord>.json via `pose`.",
+ "max": {
+  "guitar": "strat",
+  "chord": "A5",
+  "hand": "Left",
+  "pose": "pose_max_strat_A5.json",
+  "solve": {
+   "wrist_w": 2.5,
+   "flex_band": [
+    -10.0,
+    30.0
+   ]
+  }
+ },
+ "charlie": {
+  "guitar": "acoustic",
+  "chord": "A5",
+  "hand": "Left",
+  "pose": "pose_charlie_acoustic_A5.json",
+  "solve": {
+   "wrist_w": 2.5,
+   "flex_band": [
+    -10.0,
+    30.0
+   ]
+  }
+ }
+}

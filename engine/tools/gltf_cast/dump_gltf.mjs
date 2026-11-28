@@ -54,6 +54,7 @@ const meta = await page.evaluate(() => {
       window.__D[id].g = { names: gp, gpts };
       o.guitar = { kind: { max: 'strat', charlie: 'acoustic' }[id], names: [...gp, 'g_origin', 'g_xtip', 'g_ytip', 'g_ztip'], surface: { labels: gl, colors: gc },
         hat: H.tm.marks?.hat_main?.window || null }; }
+    if (H.fret) o.fret = { on: H.fret.on, labels: H.fret.labels, chord: H.fret.P.chord, guitar: H.fret.P.guitar, targets: H.fret.P.targets, thumb_style: H.fret.P.thumb_style, side: H.fret.side };   // (fret_hold)
     out[id] = o;
   }
   return { heroes: out, U: Object.values(GHs)[0].U, ground: Object.values(GHs)[0].ground };
@@ -74,14 +75,15 @@ const grab = (t, surf) => page.evaluate((t, surf) => {
         for (let i = 0; i < P.count; i++) { tv.fromBufferAttribute(P, i).applyMatrix4(M); sp.push([r(tv.x / U), r(tv.y / U), r(tv.z / U)]); }
         o.strap = { rows: d.H.strapQA.rows, pos: sp, gap: Array.from(d.H.strapQA.gap, (x) => Math.round(x * 1e4) / 1e4) }; }
       if (surf) o.gs = d.g.gpts.map(([m, i]) => { if (!on) return [null, null, null]; tv.fromBufferAttribute(m.geometry.attributes.position, i).applyMatrix4(m.matrixWorld); return [r(tv.x / U), r(tv.y / U), r(tv.z / U)]; }); }
+    if (d.H.fret) o.fret = on ? d.H.fret.samples().map((v) => [r(v.x / U), r(v.y / U), r(v.z / U)]) : [];   // (fret_hold) fretting-hand skin samples
     out[id] = o; }
   return out; }, t, surf);
 
-const C = {}; for (const [id, h] of Object.entries(meta.heroes)) C[id] = { t: [], pos: [], hand: [], st: [], sp: [], gt: [], gp: [], gst: [], gsp: [] };
+const C = {}; for (const [id, h] of Object.entries(meta.heroes)) C[id] = { t: [], pos: [], hand: [], st: [], sp: [], gt: [], gp: [], gst: [], gsp: [], fret: [] };
 const n0 = Math.round(from * rate), n1 = Math.round(to * rate); const t0w = Date.now();
 for (let k = n0; k <= n1; k++) { const t = k / rate, surf = (k - n0) % SE === 0;
   await page.evaluate((tt) => window.ENGINE.render(tt), t); const g = await grab(t, surf);
-  for (const [id, o] of Object.entries(g)) { const c = C[id]; c.t.push(+t.toFixed(5)); c.pos.push(o.pos); c.hand.push(o.hand); if (surf) { c.st.push(+t.toFixed(5)); c.sp.push(o.surf); }
+  for (const [id, o] of Object.entries(g)) { const c = C[id]; c.t.push(+t.toFixed(5)); c.pos.push(o.pos); c.hand.push(o.hand); if (o.fret) c.fret.push(o.fret); if (surf) { c.st.push(+t.toFixed(5)); c.sp.push(o.surf); }
     if (o.g) { c.gt.push(+t.toFixed(5)); c.gp.push(o.g); if (surf) { c.gst.push(+t.toFixed(5)); c.gsp.push(o.gs); } }
     if (o.strap) { (c.str ||= { t: [], rows: o.strap.rows, pos: [], gap: [] }); c.str.t.push(+t.toFixed(5)); c.str.pos.push(o.strap.pos); c.str.gap.push(o.strap.gap); } }
   if ((k - n0) % 120 === 0) console.log('t', t.toFixed(3), ((Date.now() - t0w) / 1000).toFixed(0) + 's');
@@ -94,6 +96,7 @@ const doc = { format: 'bakeoff-pose-v1', source: 'vibesong three.js engine ?gltf
 for (const id of ['jade', 'max', 'charlie']) { const h = meta.heroes[id], c = C[id]; if (!h) continue;
   doc.characters[id] = { joints: h.joints, parents: h.parents, t: c.t, pos: c.pos, height_m: h.height_m, surface: { labels: h.surface.labels, colors: h.surface.colors, t: c.st, pos: c.sp },
     extra: { hand: { names: h.hand_names, pos: c.hand } } };
+  if (h.fret) doc.characters[id].extra.fret = { ...h.fret, pos: c.fret };   // (fret_hold) bakeoff/qa/fret_qa.py
   if (h.guitar) { const nm = h.guitar.names; const caps = [];
     if (nm.includes('body_top') && nm.includes('headstock_end')) caps.push({ name: 'neck', a: 'body_top', b: 'headstock_end', radius: 0.03 });
     if (nm.includes('body_bottom') && nm.includes('body_top')) caps.push({ name: 'body_core', a: 'body_bottom', b: 'body_top', radius: 0.06 });

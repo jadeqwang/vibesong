@@ -282,6 +282,7 @@ var cap_bone = -1
 var hat_dbg = {}
 var cap_split = {}               # Charlie: {mi, orig, nocap, cap (rigid MeshInstance3D), dome, dome_xf}
 var ik_report = {"clamped": 0, "pushes": 0}
+var fret = null                  # (fret_hold) `--fret hold`: scripts/fret_hold.gd static chord hand (one chord, rigid on the neck)
 var gnat = null                  # (guitar_natural_godot) `--guitar natural`: scripts/guitar_natural.gd layer (engine ?gltf=v3 port)
 
 func _setup_guitar() -> void:
@@ -313,6 +314,14 @@ func _setup_guitar() -> void:
 	var ua = OS.get_cmdline_user_args(); var gi = ua.find("--guitar")
 	if gi >= 0 and gi + 1 < ua.size() and ua[gi + 1] == "natural":
 		gnat = preload("res://scripts/guitar_natural.gd").new(); gnat.setup(self)
+	# (fret_hold) `--fret hold`: static chord hand (scripts/fret_hold.gd, data bakeoff/common/fret/); without the flag it is loaded
+	# QA-only (dump sample points, fret close-up cam centre) and never touches the pose
+	fret = preload("res://scripts/fret_hold.gd").load_for(self, _uarg("--fret", "") == "hold")
+
+func fret_cam_x() -> float:
+	# (fret_hold) neck x (guitar frame) the fret close-up cam centres on
+	if fret != null: return fret.cam_x()
+	return gpts["grip_neck"].position.x if gpts.has("grip_neck") else 0.4
 
 func _hand_rest(s: String) -> void:
 	# palm frame (columns d, n, a) in hand-bone-local coordinates + palm centre / pick offsets in that frame + finger curl axes
@@ -930,6 +939,7 @@ func pose_at(t: float) -> void:
 	if guitar:
 		if gnat != null: gnat.pose(t)
 		else: _guitar_and_hands(t)
+		if fret != null: fret.pose(t)
 	last_t = t
 
 func _in_contact(side: String, t: float) -> bool:

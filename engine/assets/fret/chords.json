@@ -1,0 +1,149 @@
+{
+ "_doc": "fret_hold chord library: finger -> [string, fret] (strings 6 = low E .. 1 = high e; fret 1.. counted from the nut). Fingers not listed are relaxed (curled loosely, clear of the strings). thumb: 'behind' = pad on the back of the neck (bass half), 'over' = tip just over the bass edge. Used by bakeoff/common/tools/fret_solve.py.",
+ "A5": {
+  "name": "A5 power chord, two-finger (root 6th string 5th fret, ring on the 5th string 7th fret)",
+  "fingers": {
+   "Index": [
+    6,
+    5
+   ],
+   "Ring": [
+    5,
+    7
+   ]
+  },
+  "thumb": "behind"
+ },
+ "E5": {
+  "name": "E5 power chord (open low E)",
+  "fingers": {
+   "Index": [
+    5,
+    2
+   ],
+   "Ring": [
+    4,
+    2
+   ]
+  },
+  "thumb": "behind"
+ },
+ "G": {
+  "name": "G major (open, 320003)",
+  "fingers": {
+   "Middle": [
+    6,
+    3
+   ],
+   "Index": [
+    5,
+    2
+   ],
+   "Ring": [
+    1,
+    3
+   ]
+  },
+  "thumb": "over"
+ },
+ "Em": {
+  "name": "E minor (open, 022000)",
+  "fingers": {
+   "Middle": [
+    5,
+    2
+   ],
+   "Ring": [
+    4,
+    2
+   ]
+  },
+  "thumb": "behind"
+ },
+ "C": {
+  "name": "C major (open, x32010)",
+  "fingers": {
+   "Ring": [
+    5,
+    3
+   ],
+   "Middle": [
+    4,
+    2
+   ],
+   "Index": [
+    2,
+    1
+   ]
+  },
+  "thumb": "behind"
+ },
+ "D": {
+  "name": "D major (open, xx0232)",
+  "fingers": {
+   "Index": [
+    3,
+    2
+   ],
+   "Ring": [
+    2,
+    3
+   ],
+   "Middle": [
+    1,
+    2
+   ]
+  },
+  "thumb": "over"
+ },
+ "A": {
+  "name": "A major (open, x02220)",
+  "fingers": {
+   "Index": [
+    4,
+    2
+   ],
+   "Middle": [
+    3,
+    2
+   ],
+   "Ring": [
+    2,
+    2
+   ]
+  },
+  "thumb": "behind"
+ },
+ "A5_3": {
+  "name": "A5 power chord, three-finger (index 6/5, ring 5/7, pinky 4/7 stacked)",
+  "fingers": {
+   "Index": [
+    6,
+    5
+   ],
+   "Ring": [
+    5,
+    7
+   ],
+   "Pinky": [
+    4,
+    7
+   ]
+  },
+  "thumb": "behind"
+ },
+ "D5": {
+  "name": "D5 power chord, two-finger (root 5th string 5th fret, ring on the 4th string 7th fret)",
+  "fingers": {
+   "Index": [
+    5,
+    5
+   ],
+   "Ring": [
+    4,
+    7
+   ]
+  },
+  "thumb": "behind"
+ }
+}
