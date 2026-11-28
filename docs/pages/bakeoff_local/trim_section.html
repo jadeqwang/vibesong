@@ -1,0 +1,29 @@
+<h2>Charlie hair trims (new, 2026-11-27): pick T1, T2, T3 or P13</h2>
+<p>Jade: "Charlie's hair is not that poofy in real life, can trim him down to just a little longer than Ricky's." The two band photos show him with short dark-brown hair close to the head, ears and short sideburns showing, and a short nape. So <b>T1 is cut to match the photos</b>, and T2 and T3 are two slightly longer options. The default is still the curly version until Jade picks.</p>
+<p><b>New: P13</b> follows the 2013 interview photo (used only as a hair reference; it never appears in a render): dark brown, straight to slightly wavy, about 6 cm on top, pushed up and back into a loose side-swept quiff with a few strands on the forehead, sides swept back over the tops of the ears, and a fuller back tapered to the nape. P13 also has new natural brows. The stills sheet shows a crop of the photo first for comparison.</p>
+<div class="bar"><span>clip</span><button data-trc="def">current curls</button><button data-trc="T1">T1 (photo match)</button><button data-trc="T2">T2</button><button data-trc="T3">T3</button><button data-trc="P13">P13 (2013 photo)</button></div>
+<div class="stage" id="trc"></div>
+<p>Godot head close-up from 84.4 to 86.0 s, with sound. The cap leaves his head at 84.68 s.</p>
+<div class="bar"><span>stills</span><button data-trs="T1">T1</button><button data-trs="T2">T2</button><button data-trs="T3">T3</button><button data-trs="P13">P13 (2013 photo)</button></div>
+<img id="trs" src="trim_sheet_P13.png?v=@@VER@@" alt="Charlie hair trim stills in Godot at 85.1 s: the approved sheet's head for reference, then front, 3/4, side, back and the show camera">
+<ul>
+<li><b>T1, close crop (matches the photos):</b> a slight wave on top about 1 cm off the scalp, short tapered sides and nape, ears fully free, short sideburns.</li>
+<li><b>T2, a little longer:</b> short curls on top about 1.5 cm off the scalp, sides above the ears, a short curly fringe.</li>
+<li><b>T3, short to medium:</b> curls about 2.5 cm off the scalp, the sides just touch the tops of the ears, the fringe reaches mid-forehead. Still much flatter than the current curls.</li>
+<li><b>P13, the 2013 photo cut:</b> made fresh rather than pressed from the curls. Nano Banana Pro redrew his hatless renders (front, back and both sides) with the photo's haircut, Hunyuan3D v3.1 built a head from those four views, and its hair was grafted onto his head without shortening. The scalp is painted dark only under the hair. The scan's black brow bars are replaced by thinner, lighter brown brows with a slight arch. The forehead under the quiff was rebuilt smooth: the old fringe ridge and crease lines are gone. The dark shards at the temples and ear rims are repainted skin. fal spend $1.50.</li>
+<li><b>Fixed in all three:</b> no dark band of old fringe above the brows (the forehead is repainted skin with drawn brows), no flat black sideburn blocks, a clean nape down to the collar, and the hair is warm dark brown rather than grey. There are no holes where the cap was.</li>
+<li><b>How it works:</b> no new generation, so no spend. The current curls are pressed toward a skull shape, cut at each length's hairline, and laid over a painted scalp. The scalp is a copy of the hidden head faces, so its edge meets the face exactly. Each trim is its own node in charlie.glb (<code>hair_hatless_T1</code>, <code>_T2</code> and <code>_T3</code>). Pick one with <code>--hair T1</code> in Godot or <code>--hairlen T1</code> in the engine.</li>
+<li><b>Weak spots:</b> the short sides and back are painted, so very close up they look flat. You can see a faint line where the curls end over the painted sides. The scan's own brows are blocky. Small dark marks remain around the ear rims, and the collar edge at the back of the neck is jagged (that is the shirt in the scan). At the show and trio cameras none of this shows.</li>
+<li><b>P13 weak spots:</b> the hair edge around the ears is ragged, and the tops of the ears poke through it in places. There is a small dark fleck on the forehead where a fringe strand ends. The quiff has a few sharp spikes. The pale, speckled patch on the cheek in front of the ear is in the original scan (T1 has it too).</li>
+</ul>
+<script>
+(function(){const st=document.getElementById('trc'),C={};
+for(const k of ['def','T1','T2','T3','P13']){const el=document.createElement('video');el.src=`trim_head_${k}.mp4?v=${VER}`;el.controls=true;el.loop=true;el.preload='auto';st.appendChild(el);C[k]=el;}
+const L={def:'current curls',T1:'T1 photo match',T2:'T2',T3:'T3',P13:'P13 2013 photo'};
+const ab=ABSwitch.create({stage:st,version:VER});for(const k in C)ab.add(C[k],L[k]);ab.start(C.P13);
+const pr=(sel,b)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('[data-trc]').forEach(b=>b.onclick=()=>{pr('[data-trc]',b);ab.show(C[b.dataset.trc]);});
+document.querySelectorAll('[data-trs]').forEach(b=>b.onclick=()=>{pr('[data-trs]',b);document.getElementById('trs').src=`trim_sheet_${b.dataset.trs}.png?v=${VER}`;});
+pr('[data-trc]',document.querySelector('[data-trc=P13]'));pr('[data-trs]',document.querySelector('[data-trs=P13]'));})();
+</script>
+

@@ -30,6 +30,7 @@ import { WALK_KEYA, keyAClips, keyAWrap, keyALayers } from '../../core/heromodel
 import { WALK_MB, mocapBSetup, mocapBLayers } from '../../core/motion/mocapB.js';   // (walk_mocapB) opt-in ?walk=mocapB
 import { WALK_MIX, mixSetup, mixLayers, PH as MIXPH } from '../../core/motion/walkMix.js';   // (walk_mix) opt-in ?walk=mix | mix0
 import { densFor } from '../../core/art2d.js';
+import { GLTF_CAST, gltfSetup, gltfApply } from './turn_gltf.js';   // (engine_gltf) opt-in ?gltf=v1
 import { upgradeVoidWall, voidWallUpdate } from '../act2/void_bg.js';
 
 const DEG = Math.PI / 180;
@@ -410,6 +411,7 @@ export async function setup(ctx) {
   })() : null;
   if (MO?.v44 && WALK_MB) await mocapBSetup(MO);   // (walk_mocapB) video-mocap track views from the step-off
   if (MO?.v44 && WALK_MIX) await mixSetup(MO);   // (walk_mix) combined mocap track views from the step-off
+  if (MO?.v44 && WALK_MIX && GLTF_CAST) MO.gltf = await gltfSetup(MO);   // (engine_gltf) glTF cast over the hidden r10 figures
   const hatOff = (t) => HAT.some(([a0, , c0]) => t >= a0 + 0.04 && t < c0);
   // Charlie's hand for the boomerang (the table's, or his mocap root when the heroes are on mocap)
   const charlieAt = (ts) => { if (!MO) return heroes(ts).charlie; const st = MO.tr.charlie.state(ts); return { x: st.x, z: st.z }; };
@@ -584,6 +586,7 @@ export async function setup(ctx) {
           const tw = MO.tw?.[n]; const air = !MO.mocapB && !MO.mix && WALK_V48 === 'twirl' && n === 'jade' && t > V48.twirl[0] && t < V48.twirl[1];   // (v48 walk) FK in the hop
           fig.apply(tw || MO.tr[n], t, { layers: WL[n], look: WLOOK[n], pencil: n === 'jade', ik: !air }); HP[n] = fig;
         }
+        if (MO.gltf) gltfApply(MO, HP, t);   // (engine_gltf)
       }
       // ---- the hat parachute: Charlie under the canopy, Jade (front boot) + Max (back boot) dangling
       const C = TP.chute; [C.charlie, C.jade, C.max, ...(C.canopy ? [C.canopy] : []), ...C.strings].forEach((o) => (o.visible = false));

@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>walk weight: real walk vs ours (LOCAL)</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:1180px;margin:20px auto;padding:0 16px;color:#1d1d1d;background:#fafaf7}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
+.ver{display:inline-block;background:#f2c230;color:#16130a;font-weight:600;padding:2px 8px;border-radius:2px;font-size:13px}
+.stage{position:relative;width:960px;max-width:100%;aspect-ratio:16/9;background:#000}
+.stage video{width:100%;height:100%}
+.bar{margin:8px 0;display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 13px system-ui;padding:6px 10px;border:1px solid #888;background:#fff;border-radius:3px;cursor:pointer}
+button[aria-pressed=true]{background:#1d1d1d;color:#fff}
+table{border-collapse:collapse;font-size:13px;margin:8px 0}td,th{border:1px solid #ccc;padding:3px 7px;text-align:left;vertical-align:top}
+th{background:#eee}.good{background:#e3f4e1}.bad{background:#f9e0dc}
+img.full{max-width:100%;border:1px solid #ccc}.small{font-size:12px;color:#555}
+.skel{position:relative;width:1280px;max-width:100%;aspect-ratio:1280/420;background:#fff}
+</style></head><body>
+<h1>Why the trio walk feels weightless, and a real-mocap fix (v4)</h1>
+<div><span class="ver" id="verlabel"></span> <span class="small">LOCAL page. Not published. Ours = engine <code>--gltf v3</code> (n3), and <code>--gltf v4</code> = v3 + Max and Charlie walking on real mocap (100STYLE "Monk", CC BY 4.0).</span></div>
+
+<h2>1. Renders: v3 (now) vs v4 (real walk under the same guitar playing)</h2>
+<div class="bar"><button id="b_trio_v3">trio v3 (now)</button><button id="b_trio_v4">trio v4 (real walk)</button><button id="b_show_v3">show v3</button><button id="b_show_v4">show v4</button>
+<span class="small">V toggles v3/v4 · space plays or pauses · the playhead is kept when you switch</span></div>
+<div class="stage" id="stage">
+<video id="trio_v3" src="trio_v3_ww1.mp4" controls></video><video id="trio_v4" src="trio_v4_ww1.mp4" controls></video>
+<video id="show_v3" src="show_v3_ww1.mp4" controls></video><video id="show_v4" src="show_v4_ww1.mp4" controls></video></div>
+<p class="small">Jade's motion is unchanged in v4. Max and Charlie: lower body, pelvis and spine come from a real slow walk. It runs at 73 steps per minute, so heel strikes land on every second beat, and the warp needed for that is only 0.95-1.09x. Their arms, hands and guitars use the same natural-guitar layer as v3.</p>
+
+<h2>2. Skeletons side by side (side view, scaled to leg length, pelvis-centred; the ground ticks scroll with travel)</h2>
+<div class="bar"><button id="b_sk_max">Max</button><button id="b_sk_ch">Charlie</button></div>
+<div class="skel" id="stage2"><video id="sk_max" src="skel_max_ww1.mp4" controls loop></video><video id="sk_ch" src="skel_charlie_ww1.mp4" controls loop></video></div>
+
+<h2>3. Gait-cycle curves (median over steps)</h2>
+<div class="bar"><button id="b_cy_max">Max</button><button id="b_cy_ch">Charlie</button></div>
+<img class="full" id="cy" src="cycle_max_ww1.png?v=ww1">
+
+<h2>4. What was wrong, measured (ranked)</h2>
+<table><tr><th>#</th><th>cause</th><th>real walks</th><th>v3 Max / Charlie</th><th>v4 Max / Charlie</th></tr>
+<tr><td>1</td><td><b>Steps too fast for the travel speed</b>, and uneven. A 1.5 s AI-video loop is beat-warped onto every beat.</td><td>69-91 steps/min at 0.24-0.63 m/s (100STYLE Old/Monk/Strut). Step-time CV 0.01-0.08</td><td class="bad">113 / 118 steps/min at 0.39 / 0.35 m/s. CV 0.21 / 0.23. Step-length CV 0.49 / 0.22</td><td class="good">73 / 73. CV 0.015 / 0.035. Step-length CV 0.06 / 0.13</td></tr>
+<tr><td>2</td><td><b>Crouched, flat-footed landing</b> and high knee lift: no straight-leg "vault"</td><td>knee 2-16° at heel strike. Heel-first foot +10..+33°. Swing knee 55-71°</td><td class="bad">46° / 63°. Foot -2° / -14° (toes down). Swing knee 100° / 106°</td><td class="good">21° / 18°. Foot +15° / +17°. Swing knee 53° / 54°</td></tr>
+<tr><td>3</td><td><b>Pelvis bobs 2-4x too much, in the wrong phase.</b> The body dips onto each step instead of rising over the standing leg.</td><td>0.8-2.2 cm at these speeds. Lowest point just after heel strike (10-22% of the step)</td><td class="bad">4.9 / 5.2 cm. Lowest at mid-stance (43% / 40%). The head bobs 5 cm too</td><td class="good">2.1 / 2.2 cm. Lowest at 15%, highest at 61%. Head 2.1 cm</td></tr>
+<tr><td>4</td><td>Charlie walks crabwise: his pelvis is turned away from where he is going</td><td>2-7°</td><td class="bad">4.6° / 16.6°</td><td>6.5° / 9.4°</td></tr>
+<tr><td>-</td><td>Not causes: guitar mass, sideways sway, step width, torso counter-rotation. Feet were already planted. Godot n1 measures the same as the engine, because the problem is in the clips.</td><td>the guitar moves the centre of mass only 0.4-0.7 cm. Players' trunks are already 1-2° back</td><td>in range</td><td>counter-rotation correlation -0.68 / -0.71</td></tr>
+</table>
+<p class="small">Measured with <code>engine/out/dev/walk_weight/scripts/gait.py</code>. Heel strike and toe-off are found by the Zeni method, and everything is measured in the body-facing frame. Reference data: CMU subjects 07/08/35 (free for all uses) and 100STYLE Neutral/HandsInPockets/Monk/Strutting/Old (CC BY 4.0). Full table: <code>engine/out/dev/walk_weight/work/gait_final.txt</code>. Checkpoint: <code>engine/checkpoints/walk_weight.md</code>.</p>
+
+<h2>5. QA notes for v4</h2>
+<ul class="small">
+<li>Guitar, ergonomics and mechanics are unchanged from v3. Strumming arm: elbow 98 / 94°, wrist about 0°. No new guitar FAILs.</li>
+<li>Collisions between characters: jade-max PASS, max-charlie PASS, jade-charlie WARN at 0.9 cm (v3 was WARN at 1.9 cm).</li>
+<li>check.py's feet test reports WARN / FAIL at 4.7 / 6.9 cm. That test treats heel-to-toe rolling as sliding. Real mocap run through the same logic scores a median of 4.6-5.0 cm (worst 5.5-6.6). v4 scores a median of 3.6-3.9 cm, which is real-like. v3 scored about 0 because its feet were planted flat. The threshold needs a heel/toe-phase pivot.</li>
+<li>Still open: the knee at heel strike is 18-21°, against 2-16° in real walks. The retarget flattens the foot as soon as the heel is down.</li>
+</ul>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const VER='ww1'; document.getElementById('verlabel').textContent='walk_weight '+VER+' (2026-11-27)';
+const $=id=>document.getElementById(id);
+const ab=ABSwitch.create({stage:$('stage'),version:VER});
+const L={trio_v3:'trio v3 (now)',trio_v4:'trio v4 (real walk)',show_v3:'show v3 (now)',show_v4:'show v4 (real walk)'};
+for(const k in L) ab.add($(k),L[k]);
+ab.start($('trio_v4'));
+const btn={trio_v3:'b_trio_v3',trio_v4:'b_trio_v4',show_v3:'b_show_v3',show_v4:'b_show_v4'};
+ab.onchange=el=>{for(const k in btn)$(btn[k]).setAttribute('aria-pressed',String(el.id===k));};
+for(const k in btn) $(btn[k]).onclick=()=>ab.show($(k));
+ab.bindKeys(()=>{const id=ab.cur.id;const o=id.endsWith('v3')?id.replace('v3','v4'):id.replace('v4','v3');ab.show($(o));});
+for(const k in btn)$(btn[k]).setAttribute('aria-pressed',String(k==='trio_v4'));
+const ab2=ABSwitch.create({stage:$('stage2'),version:VER});
+ab2.add($('sk_max'),'skeletons: Max'); ab2.add($('sk_ch'),'skeletons: Charlie'); ab2.start($('sk_max'));
+$('b_sk_max').onclick=()=>ab2.show($('sk_max'));$('b_sk_ch').onclick=()=>ab2.show($('sk_ch'));
+$('b_cy_max').onclick=()=>{$('cy').src='cycle_max_ww1.png?v='+VER};$('b_cy_ch').onclick=()=>{$('cy').src='cycle_charlie_ww1.png?v='+VER};
+</script></body></html>

@@ -1,0 +1,48 @@
+{
+ "clip": "jade_walkjump",
+ "out": "bakeoff/common/anim/jade_walkjump.glb",
+ "char": "bakeoff/common/characters/jade.glb",
+ "take": "engine/out/dev/walk_mix/takes/jade.json",
+ "fps": 24.0,
+ "frames": 143,
+ "duration": 5.916666666666667,
+ "scale": 0.9474988358736068,
+ "a_c": 0.1000574572080681,
+ "a_s": 0.1149,
+ "ground": -5.745805174228735e-05,
+ "Lchar": 0.7385229038595288,
+ "Lsmpl": 0.7794446556534295,
+ "align_yaw_deg": 94.9445950175294,
+ "x0": [
+  0.11286225508135868,
+  -0.017492966528017163
+ ],
+ "hips_drop_max_cm": 6.041995730880825,
+ "hips_drop_frames": 106,
+ "ik": true,
+ "qa": {
+  "L": {
+   "stretch_max_pct": 0.0006962615248018444,
+   "knee_back_frames_bent>15deg": 0,
+   "knee_bend_deg_max": 127.24429315089117,
+   "ankle_y_contact_mean_cm": 10.028054502754008,
+   "toe_min_y_cm": 3.000191227010322,
+   "contact_slide_med_cms": 0.00021851150335715393,
+   "contact_slide_p90_cms": 3.6192029681611295,
+   "elbow_bend_err_deg_p95": 0.417892278547646
+  },
+  "R": {
+   "stretch_max_pct": 0.0018293455680939985,
+   "knee_back_frames_bent>15deg": 0,
+   "knee_bend_deg_max": 135.32211670251127,
+   "ankle_y_contact_mean_cm": 10.061956228227817,
+   "toe_min_y_cm": 3.005693055566154,
+   "contact_slide_med_cms": 0.00036893082888032224,
+   "contact_slide_p90_cms": 6.424923049656822,
+   "elbow_bend_err_deg_p95": 0.3193756813365087
+  }
+ },
+ "time_base": "take",
+ "song_offset": null,
+ "root_motion": "Hips local translation (in its parent node frame) carries the travel: take pelvis track scaled by s, yaw-aligned so the overall travel heads +Z, frame-0 hip midpoint at x=z=0; y = absolute height above the character ground"
+}

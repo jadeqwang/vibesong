@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine + glTF cast 82-86 (local)</title>
+<style>
+:root{--bg:#15140f;--fg:#ece6d6;--mut:#a59d88;--acc:#f2c230;--card:#211f18}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:17px;margin:22px 0 4px}p{margin:6px 0;color:var(--mut)}b{color:var(--fg)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:#000}.stage video{width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}.bar span{color:var(--mut);min-width:64px}
+button{background:var(--card);color:var(--fg);border:1px solid #444;border-radius:3px;padding:6px 10px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#16130a;border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:12px}td,th{border-bottom:1px solid #333;padding:3px 6px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500}
+td.f{color:#ff6b5b}td.w{color:#f2c230}td.p{color:#9fd69a}ul{color:var(--mut);padding-left:22px}li{margin:4px 0}li b{color:var(--fg)}
+</style></head><body><main>
+<h1>Engine + glTF cast: trio walk-dance 81.4–86.4 s</h1>
+<p>The bake-off's rigged glTF heroes and Blender retarget clips, played inside our own three.js engine (flag <b>--gltf v1</b>), against the
+current engine and Godot. Same section, same two cameras. Engine clips have motion blur (--mblur 8 --shutter 0.33); Godot clips have none.
+<b>V</b> cycles the versions, <b>Space</b> plays or pauses, switching keeps the playhead. Page version <b>2026-11-27eg9</b>.</p>
+<div class="bar"><span>view</span><button data-view="show">show camera</button><button data-view="trio">trio close-up</button></div>
+<div class="bar"><span>version</span><button data-ver="cur">current (--walk mix)</button><button data-ver="r15v2">r15_v2 (--phys r15)</button><button data-ver="godot">Godot v2</button><button data-ver="godot3">Godot v3 (guitar fix)</button><button data-ver="godot4">Godot v4 (Charlie hatless hair)</button><button data-ver="egltf1">engine + glTF v1 (Godot v2 logic)</button><button data-ver="egltf2">engine + glTF v2 (guitar port)</button><button data-ver="egltf3">engine + glTF v3 (Charlie hatless hair)</button><button data-ver="egltf">engine + glTF v3 + natural guitar (--gltf v3)</button><button data-ver="egltf4">engine + glTF v4 (real-walk mocap, --gltf v4)</button><button data-ver="egltf5">engine + glTF v5 (Jade jacket wings fixed, --gltf v5)</button><button data-ver="egltf6">engine + glTF v5 + strap fix (--gltf v5 --strap v2)</button></div>
+<div class="stage" id="stage"></div>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const VER='2026-11-27eg9', stage=document.getElementById('stage');
+const LAB={"egltf6": "engine + glTF v5 + strap fix (--gltf v5 --strap v2)", "egltf5": "engine + glTF v5 (Jade jacket wings fixed, --gltf v5)", "cur": "current (--walk mix)", "r15v2": "r15_v2 (--phys r15)", "godot": "Godot v2", "godot3": "Godot v3 (guitar fix)", "godot4": "Godot v4 (Charlie hatless hair)", "egltf1": "engine + glTF v1 (Godot v2 logic)", "egltf2": "engine + glTF v2 (guitar port)", "egltf3": "engine + glTF v3 (Charlie hatless hair)", "egltf": "engine + glTF v3 + natural guitar (--gltf v3)", "egltf4": "engine + glTF v4 (real-walk mocap, --gltf v4)", "show": "show camera", "trio": "trio close-up"};
+const ORDER=["cur", "r15v2", "godot", "godot3", "godot4", "egltf1", "egltf2", "egltf3", "egltf", "egltf4", "egltf5", "egltf6"];
+const VID={};
+for(const v of ['show','trio'])for(const r of ORDER){const el=document.createElement('video');el.src=`${v}_${r}_${VER}.mp4`;el.controls=true;el.loop=true;el.preload='auto';stage.appendChild(el);VID[v+'|'+r]=el;}
+const ab=ABSwitch.create({stage,version:VER});
+for(const k in VID){const [v,r]=k.split('|');ab.add(VID[k],LAB[v]+' · '+LAB[r]);}
+let view='trio',ver='egltf6';ab.start(VID[view+'|'+ver]);
+const sync=()=>{document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));document.querySelectorAll('[data-ver]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ver===ver));};sync();
+const go=(nv,nr)=>{view=nv;ver=nr;sync();ab.show(VID[nv+'|'+nr]);};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view,ver));
+document.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>go(view,b.dataset.ver));
+ab.bindKeys(()=>go(view,ORDER[(ORDER.indexOf(ver)+1)%ORDER.length]));
+</script>
+<h2>v5 + strap fix: Max's and Charlie's guitar straps lie on the body (strap_fix, --strap v2, new 2026-11-27)</h2>
+<p>Why they floated: the old strap was a curve through points built from the skeleton's joints, not from the body surface. Its shoulder point
+was the shoulder joint plus a fixed 7 cm upward, so it hovered about 4 cm over the shoulder. Its points on the chest and back came from one
+average torso depth for the whole clip, so they missed the real body. On the back the strap ran inside the body, which is why it could
+not be seen from behind.</p>
+<p>The fix (engine/src/core/heromodels/cast_gltf_strap.js): every frame, the body mesh is skinned on the CPU, and the strap is built on
+that surface, 4 mm above the cloth. It goes over the top of the left shoulder (mid trapezius), diagonally across the back like a real strap,
+and round the right side. Where it spans open air, from the chest to the upper strap button and from the hip to the end pin, it runs straight.
+It follows the walk and the hat throw. The colour is now tan, as in the reference photos; the dark brown strap disappeared on Charlie's black
+T-shirt. The fretting arm is allowed to cover the strap, as on a real player. QA <code>strap_*</code> rows in bakeoff/qa/guitar_qa.py
+measure the gap and the penetration on every frame.</p>
+<table><tr><th>check (median per frame, p95; WARN / FAIL at 1 / 2 cm, penetration 0.4 / 1 cm)</th><th>Max before</th><th>Max after</th><th>Charlie before</th><th>Charlie after</th></tr>
+<tr><td>lowest strap point over the shoulder top, above the skin</td><td class="f">4.1 cm, p95 4.2 cm, FAIL</td><td class="p">0.6 cm, p95 0.7 cm, PASS</td><td class="f">3.8 cm, p95 3.9 cm, FAIL</td><td class="p">0.4 cm, p95 0.5 cm, PASS</td></tr>
+<tr><td>median gap over the shoulder and upper back</td><td class="f">4.4 cm, p95 4.6 cm, FAIL</td><td class="w">0.9 cm, p95 1.0 cm, WARN</td><td class="f">3.5 cm, p95 3.6 cm, FAIL</td><td class="p">0.4 cm, p95 0.5 cm, PASS</td></tr>
+<tr><td>deepest strap point inside the body (centre and edges)</td><td class="f">2.5 cm, p95 2.9 cm, FAIL</td><td class="w">0.0 cm, p95 0.9 cm, WARN</td><td class="f">2.3 cm, p95 2.9 cm, FAIL</td><td class="p">0.0 cm, p95 0.0 cm, PASS</td></tr>
+</table>
+<p>Measured against the full skinned body mesh on every QA frame (30 Hz, 81.4&ndash;86.4 s). "Before" penetration is under-counted: deeper than 3 cm the measurement stops trusting the sign. A first, uncapped measurement put the old strap 6.7&ndash;11.7 cm inside the back. The remaining Max penetration warning comes from single strap points near his loose shirt hem on the right side, on 7% of frames.</p>
+<p>Shoulder close-ups, from behind his left shoulder. <b>B</b> switches between before and after; the clip keeps playing.</p>
+<div class="bar"><span>hero</span><button data-sh="max">Max</button><button data-sh="charlie">Charlie</button><span style="min-width:12px"></span><button data-sba="before">before (v5)</button><button data-sba="after">after (strap fix)</button></div>
+<div class="stage" id="stage_strap" style="aspect-ratio:4/3;max-width:720px"></div>
+<script>
+(function(){const st=document.getElementById('stage_strap');const ab2=ABSwitch.create({stage:st,version:VER});const V2={};
+for(const hh of ['max','charlie'])for(const ba of ['before','after']){const el=document.createElement('video');el.src=`strap_${hh}_${ba}_${VER}.mp4`;el.controls=true;el.loop=true;el.muted=true;st.appendChild(el);V2[hh+'|'+ba]=el;ab2.add(el,hh+' · '+(ba==='before'?'before (v5)':'after (strap fix)'));}
+let hh='max',ba='after';ab2.start(V2[hh+'|'+ba]);
+const sy=()=>{document.querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===hh));document.querySelectorAll('[data-sba]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sba===ba));};sy();
+const g=(a,b)=>{hh=a;ba=b;sy();ab2.show(V2[hh+'|'+ba]);};
+document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>g(b.dataset.sh,ba));document.querySelectorAll('[data-sba]').forEach(b=>b.onclick=()=>g(hh,b.dataset.sba));
+document.addEventListener('keydown',e=>{if((e.key==='b'||e.key==='B')&&!e.target.closest('input,textarea'))g(hh,ba==='before'?'after':'before');});})();
+</script>
+<p>Stills at 82.5 s and 83.6 s (walking), 84.9 s (Charlie's hat throw) and 85.8 s. Each row has three pairs, before then after: his left
+side, his back, and his front. Max:</p>
+<img src="strap_ba_max_2026-11-27eg9.jpg" alt="Max's strap before and after the fix: left side, back and front at four times" style="width:100%;display:block;margin:6px 0">
+<p>Charlie:</p>
+<img src="strap_ba_charlie_2026-11-27eg9.jpg" alt="Charlie's strap before and after the fix: left side, back and front at four times" style="width:100%;display:block;margin:6px 0">
+<h2>v5: Jade's jacket "bat wings" fixed (jade_wings, --gltf v5, new 2026-11-27)</h2>
+<p>The "wings" were not shadows: in Jade's 3D model the arms hang against the body and the jacket was one fused surface from the
+armpit down. Faces joined the inside of each sleeve to the side of the torso, so whenever an arm lifted or swung (worst in the spin,
+84.2&ndash;84.8 s) they stretched into a dark membrane from the upper arm to the waist. Fix, in the rig step (bakeoff/common/tools/rig.py,
+cfg <code>"wings"</code>): the sleeve is now cut from the torso up to the armpit, each side is closed with its own surface,
+and the skin weights round the shoulder are smoothed. The jacket design, the face and the eye paint are unchanged.
+Mesh QA, stretched "strand" edges in Jade's clip: <b>209 &rarr; 2</b> (largest stretch 41 cm &rarr; 5 cm). No other QA check got worse.
+The video button <b>engine + glTF v5 (Jade jacket wings fixed, --gltf v5)</b> plays the new renders; the v4 button plays the old ones.</p>
+<p>Close-ups from the engine at 83.0, 83.3, 84.0, 84.2, 84.3, 84.4, 84.8 and 85.4 s. In each pair, the left image is <b>before (v4)</b> and the right image is <b>after (v5)</b>.
+Back view:</p><img src="wings_ba_B_2026-11-27eg9.png" style="max-width:100%">
+<p>Her right side:</p><img src="wings_ba_R_2026-11-27eg9.png" style="max-width:100%">
+<p>Her left side:</p><img src="wings_ba_L_2026-11-27eg9.png" style="max-width:100%">
+<p>Larger, her right side at 84.3 s and the back at 84.4 s (before | after):</p><img src="wings_ba_R843_2026-11-27eg9.png" style="max-width:100%"><img src="wings_ba_B844_2026-11-27eg9.png" style="max-width:100%">
+<h2>v4: Max and Charlie walk on real mocap (walk_weight, --gltf v4)</h2>
+<p>Jade said the walk weight felt uncanny. Measured against real mocap (CMU, 100STYLE), the v3 walk steps far too fast for how slowly it travels: 113-118 steps/min at 0.35-0.39 m/s, against 69-91 steps/min in real walks. Its step timing is also uneven (CV 0.21 against 0.01-0.08 real). It lands on a bent knee (46-63°, real 2-16°) with the toes down instead of heel first, and lifts the knee to 100° in swing (real 55-71°). The pelvis bobs 5 cm, lowest at mid-stance, so the body dips onto each step instead of rising over the standing leg (real: 1-2 cm, lowest just after heel strike).
+v4 keeps the v3 guitar layer and replaces the lower body, pelvis and spine of Max and Charlie with a real slow walk: 100STYLE "Monk" (CC BY 4.0). Its natural pace is 72.7 steps/min, so heel strikes land on every second beat almost for free. The bowed head is corrected, a little torso counter-twist is added, and the walk is bent onto the v3 path, with planted feet kept fixed. Jade is unchanged. Full analysis and real-vs-ours skeletons: <code>docs/pages/walk_weight_local/</code>.</p>
+<img src="walk_cycle_max_2026-11-27eg9.png" alt="Pelvis height and knee curves over one step: real walks, v3 and v4 (Max)" style="width:100%;display:block;margin:6px 0 4px">
+<video src="skel_v4_max_2026-11-27eg9.mp4" controls loop preload="auto" style="width:100%"></video>
+<p>Hands close-up, v4 (the camera faces along the walking direction):</p>
+<video src="hands_v4_max_2026-11-27eg9.mp4" controls loop preload="auto" style="width:49%"></video> <video src="hands_v4_charlie_2026-11-27eg9.mp4" controls loop preload="auto" style="width:49%"></video>
+<p class="small">QA v4: guitar rows the same as v3. Collisions between characters: jade-charlie WARN 0.9 cm, others PASS. The feet check (c) gives WARN/FAIL 4.7/6.9 cm, but that metric counts heel-to-toe rolling as sliding: real mocap scores 4.6-5.0 cm median by the same logic, and v4 scores 3.6-3.9.</p>
+<h2>v3 natural guitar (--gltf v3, new 2026-11-27): Max and Charlie strum like real players</h2>
+<p>Jade: "the guitar motion is directionally correct, but still feels weird", and "the strumming arm looks like they'd be in pain after half a song".
+We measured why against 8 real buskers (Creative Commons YouTube clips; GVHMR body + MediaPipe hands), with the same code that measures our characters.</p>
+<img src="strum_posture_2026-11-27eg9.png" alt="Strumming posture: two real players, then our v2 and v3, for Charlie (top row) and Max (bottom row)" style="width:100%;display:block;margin:6px 0 4px">
+<p>Each row: two real players (CC BY), our v2, our v3. Top: Charlie (acoustic). Bottom: Max (electric). Our stills are at 83.5 s, front.</p>
+<ul>
+<li><b>Why it looked painful (v2).</b> The strumming arm was posed for the guitar instead of the other way round.
+The upper arm was held up and forward (Max 53°, Charlie 40°), with the elbow nearly straight (125–131°) and the wrist bent hard toward the palm (−32 to −39°).
+Real players let the upper arm hang at the side, with the elbow out over the guitar's edge, bent to about 90°, and the wrist straight.
+The fretting wrists were bent −48 to −50° (real players: about 0°).</li>
+<li><b>Root cause for Max.</b> The Strat was placed clear of his stepping right thigh, which pushed it 9–12 cm off his chest. So his arm had to reach forward for it.</li>
+<li><b>What changed: posture.</b> The guitar is re-hung to suit a relaxed arm:
+<ul>
+<li>It rests against the belly. The stepping thigh now bumps it out, and the strap swings it back.</li>
+<li>The neck is higher (24°), the top is tilted back for Max, and the guitar is raised or lowered so its edge sits under the relaxed elbow.</li>
+<li>The strum point is where the forearm naturally lands.</li>
+<li>The hands follow the forearm (straight wrists).</li>
+</ul></li>
+<li><b>What changed: motion.</b>
+<ul>
+<li>The strum is a continuous 8th-note down/up on the song's beat grid. It has accents, missed "ghost" strokes (the hand passes over the strings) and smaller up-strokes, with small timing and size variation.</li>
+<li>It comes from the forearm swinging about a still elbow, with the wrist ahead and the pick lagging. The upper arm stays quiet.</li>
+<li>Chord changes come once per bar (one half-bar change), early: fingers lift and land one after another, and the hand drifts a little.</li>
+<li>The guitar is on a sprung strap, and the right shoulder is slightly dropped.</li>
+</ul></li>
+</ul>
+<table><tr><th>measure</th><th>real players</th><th>Max v2</th><th>Max v3</th><th>Charlie v2</th><th>Charlie v3</th></tr><tr><td>strumming upper arm, elevation (°)</td><td>41 (30–61)</td><td class="w">56.2 WARN</td><td class="p">45.9 PASS</td><td class="p">40.7 PASS</td><td class="p">41.7 PASS</td></tr><tr><td>strumming upper arm, out to the side (°)</td><td>33 (28–61)</td><td class="p">34.2 PASS</td><td class="p">39.6 PASS</td><td class="w">9.9 WARN</td><td class="p">32.2 PASS</td></tr><tr><td>strumming upper arm, forward (°)</td><td>8 (weak; 3/4 views 8–36)</td><td class="f">53.3 FAIL</td><td class="p">33.7 PASS</td><td class="w">39.8 WARN</td><td class="p">33.5 PASS</td></tr><tr><td>strumming elbow angle (°, 180 = straight)</td><td>79–98 (69–134)</td><td class="w">125.3 WARN</td><td class="p">98.5 PASS</td><td class="w">130.8 WARN</td><td class="p">96.5 PASS</td></tr><tr><td>strumming wrist (° , − = bent toward the palm)</td><td>+5 to +12</td><td class="f">-39.2 FAIL</td><td class="p">0.3 PASS</td><td class="w">-31.6 WARN</td><td class="p">-0.5 PASS</td></tr><tr><td>fretting elbow angle (°)</td><td>95 (80–121)</td><td class="w">131.8 WARN</td><td class="p">120.4 PASS</td><td class="p">124.2 PASS</td><td class="p">100.0 PASS</td></tr><tr><td>fretting wrist (°, − = bent toward the palm)</td><td>−1 (−26 to 25)</td><td class="f">-49.6 FAIL</td><td class="p">-19.2 PASS</td><td class="f">-48.0 FAIL</td><td class="p">-19.2 PASS</td></tr><tr><td>strumming wrist height swing (cm)</td><td>5–14</td><td class="p">4.6 PASS</td><td class="p">5.2 PASS</td><td class="w">3.3 WARN</td><td class="p">4.6 PASS</td></tr><tr><td>upper-arm swing while strumming (°)</td><td>3–7</td><td class="p">7.3 PASS</td><td class="p">6.3 PASS</td><td class="p">7.6 PASS</td><td class="p">6.4 PASS</td></tr><tr><td>stroke rhythm irregularity (CV)</td><td>–</td><td class="w">0.8 WARN</td><td class="w">0.8 WARN</td><td class="w">1.2 WARN</td><td class="w">0.8 WARN</td></tr></table>
+<p>These come from the new automatic rows in the guitar QA (<code>bakeoff/qa/arm_posture.py</code>: <code>ergo_*</code> = relaxed or strained joint angles, <code>mech_*</code> = mechanical-motion checks). The relaxed ranges are set from the real players.</p>
+<h2>Hands and arms close up: v2 against v3, with sound</h2>
+<video src="hands_max_2026-11-27eg9.mp4" controls loop preload="auto" style="width:100%"></video>
+<video src="hands_charlie_2026-11-27eg9.mp4" controls loop preload="auto" style="width:100%"></video>
+<h2>Real players against ours (v3)</h2>
+<p>The real clips are buskers and a strolling band (CC BY, sources in <code>engine/out/dev/guitar_nat/ref/sources.json</code>), not in sync with our song. Compare the arm posture and how the strum moves, not the timing.</p>
+<video src="real_vs_ours_2026-11-27eg9.mp4" controls loop preload="auto" style="width:100%"></video>
+<h2>Charlie hair trims (new, 2026-11-27): pick T1, T2, T3 or P13</h2>
+<p>Jade: "Charlie's hair is not that poofy in real life, can trim him down to just a little longer than Ricky's." The two band photos show him with short dark-brown hair close to the head, ears and short sideburns showing, and a short nape. So <b>T1 is cut to match the photos</b>, and T2 and T3 are two slightly longer options. The default is still the curly version until Jade picks. Select a trim with <code>render.js --gltf v3 --hairlen T1</code> (or T2, T3). The Godot page has head close-up clips of all of them, next to the current curls.</p>
+<p><b>New: P13</b> follows the 2013 interview photo (used only as a hair reference; it never appears in a render): dark brown, straight to slightly wavy, about 6 cm on top, pushed up and back into a loose side-swept quiff, sides swept back over the tops of the ears, and a fuller back tapered to the nape. It also has new natural brows. Select it with <code>render.js --gltf v4 --hairlen P13</code>. The P13 sheet is rendered with <code>--gltf v4</code>; the photo crop comes first for comparison.</p>
+<div class="bar"><span>stills</span><button data-trs="T1">T1 (photo match)</button><button data-trs="T2">T2</button><button data-trs="T3">T3</button><button data-trs="P13">P13 (2013 photo)</button></div>
+<img id="trs" src="trim_sheet_P13_2026-11-27eg9.png" alt="Charlie hair trim stills in the engine (--gltf v3) at 85.1 s: the approved sheet's head for reference, four close-up angles and the show camera" style="width:100%;display:block;margin:6px 0 4px">
+<ul>
+<li><b>T1, close crop (matches the photos):</b> a slight wave on top about 1 cm off the scalp, short tapered sides and nape, ears fully free, short sideburns.</li>
+<li><b>T2, a little longer:</b> short curls on top about 1.5 cm off the scalp, sides above the ears, a short curly fringe.</li>
+<li><b>T3, short to medium:</b> curls about 2.5 cm off the scalp, the sides just touch the tops of the ears, the fringe reaches mid-forehead.</li>
+<li><b>P13, the 2013 photo cut:</b> a new graft, not pressed from the curls. Nano Banana Pro redrew his hatless renders (front, back and both sides) with the photo's haircut, Hunyuan3D v3.1 built a head from the four views, and its hair was grafted on at full length over a scalp painted dark only under the hair. It has thinner, lighter, slightly arched brows instead of the scan's black bars, and a smooth rebuilt forehead with no old fringe ridge or crease lines. The temple and ear-rim shards are repainted skin. fal spend $1.50.</li>
+<li><b>Fixed in all three:</b> no old-fringe band above the brows, no flat black sideburn blocks, a clean nape, warm dark brown instead of grey, and no holes where the cap was. No new generation was needed, so there was no spend (<code>bakeoff/common/tools/hair_hatless.py</code>, trim section).</li>
+<li><b>Weak spots:</b> the short sides and back are painted, so very close up they look flat. You can see a faint line where the curls end. The scan's brows are blocky, and the ear rims have small dark marks. <b>P13:</b> the hair edge around the ears is ragged and the ear tops poke through it, a fringe strand leaves a small dark fleck on the forehead, and the quiff has a few sharp spikes.</li>
+</ul>
+<script>
+document.querySelectorAll('[data-trs]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-trs]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('trs').src=`trim_sheet_${b.dataset.trs}_${VER}.png`;});
+document.querySelector('[data-trs=P13]').setAttribute('aria-pressed','true');
+</script>
+
+<h2>v3: Charlie without the cap (new, 2026-11-27)</h2>
+<p>Jade asked for Charlie to look reasonable when he throws his cap (84.68–85.66 s) and while the boomerang hat flies. The source mesh had no hair under the cap, so v2 showed a dark smooth dome (it read like a beanie) with a thin ring of leftover cap edge. Only the hatless moments change.</p>
+<img src="charlie_hatless_engine_2026-11-27eg9.png" alt="Charlie hatless in the engine (v3): the approved sheet's head for reference, then front, 3/4, side and back close-ups at 85.1 s, and the trio camera" style="width:100%;display:block;margin:6px 0 4px">
+<p>Top row: the approved character sheet (reference), front, 3/4. Bottom row: side, back, trio camera. The cap is in the air, at 85.1 s.</p>
+<ul>
+<li><b>Hair:</b> a full head of loose dark curls with volume on top and a curly fringe, from a hatless image-to-3D head. The steps: a nano-banana edit of Charlie's A-pose render without the cap (front and back views), then Hunyuan3D v3.1, then the hair is fitted to his face and grafted on (bakeoff <code>tools/hair_hatless.py</code>). It is a second skinned mesh (<code>hair_hatless</code>) in charlie.glb, pulled in by <code>sync.sh</code>, and is shown only while the cap is off (<code>cast_gltf_guitar.js</code> cap()). Godot v4 uses the same asset. Cost: fal $0.91.</li>
+<li><b>Cap ring gone:</b> while the cap is off, the body also hides the cap-edge ring, the cap-coloured shards and the old flat black hair that the curls cover. The glb lists these vertices in the hair node's extras.</li>
+<li><b>Unchanged:</b> the body mesh, skeleton and clips are byte-identical, and the hair is excluded from the QA surface samples. QA v3 vs v2 is in the table below.</li>
+<li><b>Weak spots:</b> close up, the back of the neck under the curls shows a jagged seam. The old black sideburn in front of the ears stays as a flat block. A thin dark band of the old under-cap fringe sits above the brows. The curls are a little greyer than the sheet. None of this shows at the show and trio cameras.</li>
+</ul>
+<h2>Notes (v2)</h2>
+<ul>
+<li><b>What this is:</b> the bake-off's glTF heroes and Blender retarget clips, played inside our own three.js engine and drawn in our voxel world with the engine's hero material, lights, colour script and motion blur. Cameras, beams and the boomerang hat are the engine's (r15_v2). Flag: <b>--gltf v2</b> (with --cast r10 --pants v1 --walk mix --phys r15). The engine without the flag renders byte-identical stills.</li>
+<li><b>engine + glTF v2</b>: the fixed assets (Jade's thigh holes closed; Max and Charlie welded, 0 holes) and the Godot guitar-fix logic ported from hero.gd. That logic covers the guitar strapped against the torso, palm-aimed arm IK with hand rotation, elbow push and wrist limit, chord finger poses, strum flick, Charlie's hat throw (hand grabs the cap, holds it, then hands over to the engine's flying hat), the strap ribbon, and a hair dome while the cap is off.</li>
+<li><b>Engine-only fixes on top of Godot:</b>
+  <ul>
+  <li>The foot lock no longer snaps the ankle down. It does not lock during the walk-loop cross-fade, and it eases off over 0.1 s. This leaves no leg pops; Godot v3 still has 4–7 per hero.</li>
+  <li>The trio is spread 10–22 cm sideways until 84.3 s, then eases back by 84.9 s. Before, Max's Strat neck went 11 cm into Charlie and Jade went 6 cm into Charlie; now every character pair passes.</li>
+  </ul></li>
+<li><b>engine + glTF v1</b>: the first port of the Godot v2 logic on the first assets, kept for comparison.</li>
+<li><b>Still weak:</b>
+  <ul>
+  <li>Charlie's right elbow jumps 10 cm in one sample at 84.75 s, at the start of the hat throw. This comes from hero.gd's step-wise elbow push, and Godot v3 has the same jump.</li>
+  <li>The fingers are fused mittens (an asset limit) (the v2 hair dome is replaced in v3).</li>
+  <li>The engine's boomerang hat starts from the r10 Charlie's hand, up to 0.2 m from the glTF hand.</li>
+  <li>Max's root is up to 0.5 m off the engine path, as in Godot (natural stride).</li>
+  </ul></li>
+<li><b>Look:</b> the r10 statues are voxels about 3 mm across (520 tall), which read almost smooth. The textured glTF bodies on the same material and lighting sit in the world without a pixel pass.</li>
+</ul>
+
+<h2>QA numbers (bakeoff/qa/check.py, 81.4–86.38 s)</h2>
+<p>Same checks for every column. The Godot column is the corrected dump that reads the pose after IK (the guitar agent found the first Godot dumps read it before IK).</p>
+<div style="overflow-x:auto"><table><tr><th>check</th><th>hero</th><th>current</th><th>r15_v2</th><th>Godot v2 (post-IK dump)</th><th>Godot v3</th><th>Godot v4</th><th>engine + glTF v1</th><th>engine + glTF v2</th><th>engine + glTF v3 (Charlie hatless hair)</th><th>engine + glTF v3 + natural guitar (--gltf v3)</th><th>engine + glTF v4 (real-walk mocap, --gltf v4)</th></tr><tr><td>a integrity (joints, NaN, bone length)</td><td>jade</td><td class="p">PASS nan 0, bone len 0.0%</td><td class="p">PASS nan 0, bone len 0.0%</td><td class="p">PASS nan 0, bone len 0.4%</td><td class="p">PASS nan 0, bone len 0.4%</td><td class="p">PASS nan 0, bone len 0.4%</td><td class="p">PASS nan 0, bone len 0.4%</td><td class="p">PASS nan 0, bone len 0.4%</td><td class="p">PASS nan 0, bone len 0.4%</td><td class="p">PASS nan 0, bone len 0.4%</td><td class="p">PASS nan 0, bone len 0.4%</td></tr>
+<tr><td>a integrity (joints, NaN, bone length)</td><td>max</td><td class="p">PASS nan 0, bone len 0.0%</td><td class="p">PASS nan 0, bone len 0.0%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td></tr>
+<tr><td>a integrity (joints, NaN, bone length)</td><td>charlie</td><td class="p">PASS nan 0, bone len 0.0%</td><td class="p">PASS nan 0, bone len 0.0%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td><td class="p">PASS nan 0, bone len 0.3%</td></tr>
+<tr><td>a geometry: detached pts / stray skin clusters</td><td>jade</td><td class="f">FAIL det 0, stray 1 (max 0.066 m)</td><td class="f">FAIL det 1, stray 0 (max 0.0 m)</td><td class="f">FAIL det 7, stray 0 (max 0.0 m)</td><td class="f">FAIL det 5, stray 0 (max 0.0 m)</td><td class="f">FAIL det 5, stray 0 (max 0.0 m)</td><td class="f">FAIL det 46, stray 0 (max 0.0 m)</td><td class="f">FAIL det 46, stray 0 (max 0.0 m)</td><td class="f">FAIL det 46, stray 0 (max 0.0 m)</td><td class="f">FAIL det 46, stray 0 (max 0.0 m)</td><td class="f">FAIL det 46, stray 0 (max 0.0 m)</td></tr>
+<tr><td>a geometry: detached pts / stray skin clusters</td><td>max</td><td class="f">FAIL det 18, stray 1 (max 0.325 m)</td><td class="f">FAIL det 20, stray 1 (max 0.384 m)</td><td class="f">FAIL det 3, stray 1 (max 0.173 m)</td><td class="f">FAIL det 4, stray 1 (max 0.157 m)</td><td class="f">FAIL det 4, stray 1 (max 0.157 m)</td><td class="f">FAIL det 2, stray 1 (max 0.169 m)</td><td class="f">FAIL det 4, stray 1 (max 0.152 m)</td><td class="f">FAIL det 4, stray 1 (max 0.152 m)</td><td class="f">FAIL det 4, stray 1 (max 0.175 m)</td><td class="f">FAIL det 3, stray 1 (max 0.187 m)</td></tr>
+<tr><td>a geometry: detached pts / stray skin clusters</td><td>charlie</td><td class="f">FAIL det 58, stray 4 (max 0.203 m)</td><td class="f">FAIL det 58, stray 4 (max 0.197 m)</td><td class="f">FAIL det 14, stray 1 (max 0.112 m)</td><td class="f">FAIL det 94, stray 1 (max 0.112 m)</td><td class="f">FAIL det 94, stray 1 (max 0.112 m)</td><td class="f">FAIL det 14, stray 0 (max 0.0 m)</td><td class="f">FAIL det 19, stray 0 (max 0.0 m)</td><td class="f">FAIL det 19, stray 0 (max 0.0 m)</td><td class="f">FAIL det 19, stray 0 (max 0.0 m)</td><td class="f">FAIL det 22, stray 0 (max 0.0 m)</td></tr>
+<tr><td>b self: arm-torso / leg-leg (m)</td><td>jade</td><td class="f">FAIL 0.0 / 0.083</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.006 / 0.0</td><td class="p">PASS 0.006 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td></tr>
+<tr><td>b self: arm-torso / leg-leg (m)</td><td>max</td><td class="f">FAIL 0.0 / 0.086</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.019 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.02 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td></tr>
+<tr><td>b self: arm-torso / leg-leg (m)</td><td>charlie</td><td class="f">FAIL 0.069 / 0.076</td><td class="f">FAIL 0.071 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.017 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td><td class="p">PASS 0.0 / 0.0</td></tr>
+<tr><td>c feet: worst slide cm, med cm/s, hover m</td><td>jade</td><td class="w">WARN 4.05, 4.17, 0.022</td><td class="w">WARN 3.88, 3.43, 0.0</td><td class="w">WARN 2.08, 0.0, 0.0</td><td class="w">WARN 2.07, 0.0, 0.0</td><td class="w">WARN 2.07, 0.0, 0.0</td><td class="p">PASS 1.86, 0.0, 0.0</td><td class="w">WARN 2.28, 0.0, 0.0</td><td class="w">WARN 2.28, 0.0, 0.0</td><td class="w">WARN 2.28, 0.0, 0.0</td><td class="w">WARN 2.28, 0.0, 0.0</td></tr>
+<tr><td>c feet: worst slide cm, med cm/s, hover m</td><td>max</td><td class="p">PASS 1.74, 1.49, 0.0</td><td class="w">WARN 2.37, 0.94, 0.0</td><td class="p">PASS 0.96, 0.0, 0.0</td><td class="p">PASS 0.95, 0.0, 0.0</td><td class="p">PASS 0.95, 0.0, 0.0</td><td class="w">WARN 2.0, 0.0, 0.0</td><td class="p">PASS 1.99, 0.0, 0.0</td><td class="p">PASS 1.99, 0.0, 0.0</td><td class="p">PASS 1.99, 0.0, 0.0</td><td class="w">WARN 4.7, 0.0, 0.0</td></tr>
+<tr><td>c feet: worst slide cm, med cm/s, hover m</td><td>charlie</td><td class="w">WARN 2.6, 2.11, 0.0</td><td class="w">WARN 2.77, 1.7, 0.0</td><td class="p">PASS 1.52, 0.0, 0.0</td><td class="p">PASS 1.53, 0.0, 0.0</td><td class="p">PASS 1.53, 0.0, 0.0</td><td class="w">WARN 2.14, 0.0, 0.0</td><td class="w">WARN 2.14, 0.0, 0.0</td><td class="w">WARN 2.14, 0.0, 0.0</td><td class="w">WARN 2.14, 0.0, 0.0</td><td class="f">FAIL 6.93, 0.0, 0.0</td></tr>
+<tr><td>d pops: events (hips), worst hips cm, acc30</td><td>jade</td><td class="f">FAIL 4 (1), 16.9, 165.8</td><td class="f">FAIL 1 (0), 0.0, 125.0</td><td class="f">FAIL 7 (0), 0.0, 34.2</td><td class="f">FAIL 7 (0), 0.0, 34.0</td><td class="f">FAIL 7 (0), 0.0, 34.0</td><td class="p">PASS 0 (0), 0.0, 20.0</td><td class="p">PASS 0 (0), 0.0, 19.9</td><td class="p">PASS 0 (0), 0.0, 19.9</td><td class="p">PASS 0 (0), 0.0, 19.9</td><td class="p">PASS 0 (0), 0.0, 19.9</td></tr>
+<tr><td>d pops: events (hips), worst hips cm, acc30</td><td>max</td><td class="f">FAIL 5 (5), 15.2, 142.3</td><td class="w">WARN 1 (0), 0.0, 68.6</td><td class="f">FAIL 6 (0), 0.0, 10.2</td><td class="f">FAIL 6 (0), 0.0, 10.2</td><td class="f">FAIL 6 (0), 0.0, 10.2</td><td class="p">PASS 0 (0), 0.0, 11.0</td><td class="p">PASS 0 (0), 0.0, 11.1</td><td class="p">PASS 0 (0), 0.0, 11.1</td><td class="p">PASS 0 (0), 0.0, 11.1</td><td class="p">PASS 0 (0), 0.0, 2.8</td></tr>
+<tr><td>d pops: events (hips), worst hips cm, acc30</td><td>charlie</td><td class="f">FAIL 6 (4), 14.5, 130.6</td><td class="w">WARN 2 (0), 0.0, 53.3</td><td class="f">FAIL 5 (0), 0.0, 7.9</td><td class="f">FAIL 4 (0), 0.0, 7.9</td><td class="f">FAIL 4 (0), 0.0, 7.9</td><td class="f">FAIL 2 (0), 0.0, 8.1</td><td class="f">FAIL 1 (0), 0.0, 8.0</td><td class="f">FAIL 1 (0), 0.0, 8.0</td><td class="p">PASS 0 (0), 0.0, 8.0</td><td class="p">PASS 0 (0), 0.0, 2.4</td></tr>
+<tr><td>e gravity: g_com per airborne phase</td><td>jade</td><td class="f">FAIL 4.61@83.833, -@84.608</td><td class="p">PASS 9.75@83.975</td><td class="p">PASS 11.26@83.983</td><td class="w">WARN 11.41@83.983</td><td class="w">WARN 11.41@83.983</td><td class="p">PASS 11.02@83.992</td><td class="p">PASS 11.02@83.992</td><td class="p">PASS 11.02@83.992</td><td class="p">PASS 11.02@83.992</td><td class="p">PASS 11.02@83.992</td></tr>
+<tr><td>e gravity: g_com per airborne phase</td><td>max</td><td class="p">INFO -@84.175</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td></tr>
+<tr><td>e gravity: g_com per airborne phase</td><td>charlie</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td><td class="p">PASS none</td></tr>
+<tr><td>f angles (worst)</td><td>jade</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td></tr>
+<tr><td>f angles (worst)</td><td>max</td><td class="f">FAIL LeftWrist 112.7, RightElbow_backward 145.1</td><td class="f">FAIL LeftWrist 112.7, RightElbow_backward 149.5</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td></tr>
+<tr><td>f angles (worst)</td><td>charlie</td><td class="f">FAIL LeftWrist 144.3, RightElbow_backward 172.8</td><td class="f">FAIL LeftWrist 144.3, RightElbow_backward 173.0</td><td class="f">FAIL RightElbow_flex 179.5</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="p">PASS</td><td class="w">WARN RightWrist 99.5</td><td class="w">WARN RightWrist 95.7</td></tr></table><table><tr><th>guitar playing (g)</th><th>current</th><th>r15_v2</th><th>Godot v2 (post-IK dump)</th><th>Godot v3</th><th>Godot v4</th><th>engine + glTF v1</th><th>engine + glTF v2</th><th>engine + glTF v3 (Charlie hatless hair)</th><th>engine + glTF v3 + natural guitar (--gltf v3)</th><th>engine + glTF v4 (real-walk mocap, --gltf v4)</th></tr><tr><td>guitar_max</td><td class="p">-</td><td class="p">-</td><td class="f">FAIL</td><td class="p">PASS</td><td class="f">FAIL</td><td class="f">FAIL</td><td class="p">PASS</td><td class="f">FAIL</td><td class="w">WARN</td><td class="w">WARN</td></tr><tr><td>guitar_charlie</td><td class="p">-</td><td class="p">-</td><td class="f">FAIL</td><td class="w">WARN</td><td class="f">FAIL</td><td class="f">FAIL</td><td class="w">WARN</td><td class="f">FAIL</td><td class="w">WARN</td><td class="w">WARN</td></tr></table></div>
+</main></body></html>

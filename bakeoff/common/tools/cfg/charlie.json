@@ -1,0 +1,137 @@
+{
+ "prep": "/home/jade/Documents/vibesong/bakeoff/common/_work/charlie/prep.blend",
+ "out_blend": "/home/jade/Documents/vibesong/bakeoff/common/_work/charlie/rig.blend",
+ "out": "/home/jade/Documents/vibesong/bakeoff/common/characters/charlie.glb",
+ "height": 1.5936,
+ "lm": {
+  "arm": [
+   0.165,
+   0,
+   1.27
+  ],
+  "elbow": [
+   0.248,
+   0,
+   1.01
+  ],
+  "wrist": [
+   0.305,
+   0,
+   0.785
+  ],
+  "handtip": [
+   0.33,
+   0,
+   0.63
+  ],
+  "upleg": [
+   0.085,
+   0,
+   0.77
+  ],
+  "knee": [
+   0.12,
+   0,
+   0.44
+  ],
+  "ankle": [
+   0.165,
+   0,
+   0.09
+  ],
+  "clav_x": 0.03,
+  "clav_z": 1.32,
+  "armpit_z": 1.15,
+  "spine": {
+   "Hips": 0.8,
+   "Spine": 0.9,
+   "Spine1": 1.01,
+   "Spine2": 1.12,
+   "Neck": 1.31,
+   "Head": 1.4,
+   "HeadTop_End": 1.555
+  }
+ },
+ "cut_d": 0.13,
+ "comp_vox": 0.004,
+ "arm_r_max": 0.08,
+ "arm_r_up": 0.065,
+ "springs": [
+  {
+   "names": [
+    "Spring_Cap1"
+   ],
+   "pts": [
+    [
+     0,
+     0.0,
+     1.5
+    ],
+    [
+     0,
+     -0.01,
+     1.6
+    ]
+   ],
+   "parent": "Head"
+  },
+  {
+   "names": [
+    "Spring_HairBack1",
+    "Spring_HairBack2"
+   ],
+   "pts": [
+    [
+     0,
+     0.06,
+     1.5
+    ],
+    [
+     0,
+     0.085,
+     1.45
+    ],
+    [
+     0,
+     0.09,
+     1.4
+    ]
+   ],
+   "parent": "Head"
+  }
+ ],
+ "regions": [
+  {
+   "bone": "Spring_HairBack1",
+   "mask": "(y>0.035)&(z>1.38)&(z<1.51)&(lum<90)",
+   "w": "np.clip((y-0.035)/0.03,0,1)*0.6"
+  },
+  {
+   "bone": "Spring_HairBack2",
+   "mask": "(y>0.035)&(z>1.37)&(z<1.45)&(lum<90)",
+   "w": "np.clip((y-0.035)/0.03,0,1)*np.clip((1.46-z)/0.04,0,1)*0.8"
+  },
+  {
+   "bone": "Spring_Cap1",
+   "mask": "(z>1.515)|((z>1.47)&(r>140)&(r-b>20))",
+   "w": "1.0+0*x",
+   "rigid": true
+  }
+ ],
+ "fill_cuts": true,
+ "hatless_hair": {
+  "trims": [
+   "T1",
+   "T2",
+   "T3",
+   "P13"
+  ]
+ },
+ "wings": {
+  "apex_dz": 0.09,
+  "smooth_extra": 50,
+  "plane_in": 0.035,
+  "med_x": 0.045,
+  "upleg_zmax": 1.0
+ }
+}

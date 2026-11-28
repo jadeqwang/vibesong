@@ -1,0 +1,201 @@
+{
+ "prep": "/home/jade/Documents/vibesong/bakeoff/common/_work/jade/prep.blend",
+ "out_blend": "/home/jade/Documents/vibesong/bakeoff/common/_work/jade/rig.blend",
+ "out": "/home/jade/Documents/vibesong/bakeoff/common/characters/jade.glb",
+ "texture": "/home/jade/Documents/vibesong/bakeoff/common/_work/jade/tex_fixed.png",
+ "height": 1.6,
+ "delete": "(z>1.50)&(y>0.02)&((lum>85)|((r-b)>45))",
+ "lm": {
+  "arm": [
+   0.148,
+   0,
+   1.25
+  ],
+  "elbow": [
+   0.198,
+   0,
+   1.03
+  ],
+  "wrist": [
+   0.195,
+   0,
+   0.835
+  ],
+  "handtip": [
+   0.187,
+   0,
+   0.725
+  ],
+  "upleg": [
+   0.085,
+   0,
+   0.82
+  ],
+  "knee": [
+   0.135,
+   0,
+   0.46
+  ],
+  "ankle": [
+   0.19,
+   0,
+   0.1
+  ],
+  "clav_x": 0.03,
+  "clav_z": 1.29,
+  "armpit_z": 1.17,
+  "spine": {
+   "Hips": 0.86,
+   "Spine": 0.96,
+   "Spine1": 1.06,
+   "Spine2": 1.16,
+   "Neck": 1.31,
+   "Head": 1.39,
+   "HeadTop_End": 1.574
+  }
+ },
+ "cut_d": 0.12,
+ "comp_vox": 0.004,
+ "arm_r_max": 0.09,
+ "arm_r_up": 0.045,
+ "r_wrist": 0.045,
+ "hand_perp": 0.045,
+ "not_arm": "(z<1.0)&((((b-r)>12)&(lum<110))|((r>150)&((r-b)>70)))",
+ "springs": [
+  {
+   "names": [
+    "Spring_Bun1",
+    "Spring_Bun2"
+   ],
+   "pts": [
+    [
+     0,
+     0.1,
+     1.49
+    ],
+    [
+     0,
+     0.155,
+     1.525
+    ],
+    [
+     0,
+     0.13,
+     1.62
+    ]
+   ],
+   "parent": "Head"
+  },
+  {
+   "names": [
+    "Spring_HairL1",
+    "Spring_HairL2"
+   ],
+   "pts": [
+    [
+     0.07,
+     -0.01,
+     1.47
+    ],
+    [
+     0.076,
+     -0.015,
+     1.415
+    ],
+    [
+     0.078,
+     -0.02,
+     1.36
+    ]
+   ],
+   "parent": "Head"
+  },
+  {
+   "names": [
+    "Spring_HairR1",
+    "Spring_HairR2"
+   ],
+   "pts": [
+    [
+     -0.07,
+     -0.01,
+     1.47
+    ],
+    [
+     -0.076,
+     -0.015,
+     1.415
+    ],
+    [
+     -0.078,
+     -0.02,
+     1.36
+    ]
+   ],
+   "parent": "Head"
+  }
+ ],
+ "regions": [
+  {
+   "bone": "Spring_Bun1",
+   "mask": "(y>0.085)&(z>1.44)",
+   "w": "np.clip((y-0.085)/0.035,0,1)*np.clip((z-1.44)/0.03,0,1)"
+  },
+  {
+   "bone": "Spring_HairL1",
+   "mask": "(x>0.055)&(z>1.37)&(z<1.47)&(y<0.03)&(lum<70)",
+   "w": "np.clip((1.47-z)/0.04,0,1)*np.clip((x-0.055)/0.012,0,1)"
+  },
+  {
+   "bone": "Spring_HairL2",
+   "mask": "(x>0.055)&(z>1.36)&(z<1.41)&(y<0.03)&(lum<70)",
+   "w": "np.clip((1.41-z)/0.03,0,1)*np.clip((x-0.055)/0.012,0,1)"
+  },
+  {
+   "bone": "Spring_HairR1",
+   "mask": "(x<-0.055)&(z>1.37)&(z<1.47)&(y<0.03)&(lum<70)",
+   "w": "np.clip((1.47-z)/0.04,0,1)*np.clip((-x-0.055)/0.012,0,1)"
+  },
+  {
+   "bone": "Spring_HairR2",
+   "mask": "(x<-0.055)&(z>1.36)&(z<1.41)&(y<0.03)&(lum<70)",
+   "w": "np.clip((1.41-z)/0.03,0,1)*np.clip((-x-0.055)/0.012,0,1)"
+  }
+ ],
+ "props": [
+  {
+   "a": [
+    0.028,
+    0.115,
+    1.45
+   ],
+   "b": [
+    -0.072,
+    0.125,
+    1.597
+   ],
+   "cap": "f08aa0",
+   "bone": "Spring_Bun2"
+  },
+  {
+   "a": [
+    -0.028,
+    0.115,
+    1.45
+   ],
+   "b": [
+    0.072,
+    0.125,
+    1.597
+   ],
+   "cap": "4f8fe0",
+   "bone": "Spring_Bun2"
+  }
+ ],
+ "voxel": 0.007,
+ "fill_cuts": true,
+ "wings": {
+  "apex_dz": 0.05,
+  "smooth_extra": 30
+ }
+}

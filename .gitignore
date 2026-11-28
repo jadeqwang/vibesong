@@ -44,3 +44,23 @@ __pycache__/
 **/_work/**/*.jpeg
 **/_work/**/*.webp
 **/_work/**/*.mp3
+
+# Bakeoff / glTF cast: heavy regenerable outputs and binaries stay local (no LFS)
+*.bak
+*.v2bak
+*.pose.json
+/bakeoff/godot/out/
+/bakeoff/qa/out/
+/bakeoff/common/_work/
+/bakeoff/common/_raw/
+/bakeoff/common/anim/*.glb
+/bakeoff/common/characters/*.glb
+/bakeoff/common/characters/check/
+/engine/assets/cast_gltf/*.glb
+*.blend
+*.blend1
+/docs/pages/bakeoff_engine_local/**/*.png
+/docs/pages/bakeoff_engine_local/**/*.jpg
+/docs/pages/r8b_face_local/img/
+/docs/pages/r8_cast_local/img/
+/bakeoff/common/anim/_bak_*/

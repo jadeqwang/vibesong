@@ -1,0 +1,18 @@
+<h2>Charlie hair trims (new, 2026-11-27): pick T1, T2, T3 or P13</h2>
+<p>Jade: "Charlie's hair is not that poofy in real life, can trim him down to just a little longer than Ricky's." The two band photos show him with short dark-brown hair close to the head, ears and short sideburns showing, and a short nape. So <b>T1 is cut to match the photos</b>, and T2 and T3 are two slightly longer options. The default is still the curly version until Jade picks. Select a trim with <code>render.js --gltf v3 --hairlen T1</code> (or T2, T3). The Godot page has head close-up clips of all of them, next to the current curls.</p>
+<p><b>New: P13</b> follows the 2013 interview photo (used only as a hair reference; it never appears in a render): dark brown, straight to slightly wavy, about 6 cm on top, pushed up and back into a loose side-swept quiff, sides swept back over the tops of the ears, and a fuller back tapered to the nape. It also has new natural brows. Select it with <code>render.js --gltf v4 --hairlen P13</code>. The P13 sheet is rendered with <code>--gltf v4</code>; the photo crop comes first for comparison.</p>
+<div class="bar"><span>stills</span><button data-trs="T1">T1 (photo match)</button><button data-trs="T2">T2</button><button data-trs="T3">T3</button><button data-trs="P13">P13 (2013 photo)</button></div>
+<img id="trs" src="trim_sheet_P13_@@VER@@.png" alt="Charlie hair trim stills in the engine (--gltf v3) at 85.1 s: the approved sheet's head for reference, four close-up angles and the show camera" style="width:100%;display:block;margin:6px 0 4px">
+<ul>
+<li><b>T1, close crop (matches the photos):</b> a slight wave on top about 1 cm off the scalp, short tapered sides and nape, ears fully free, short sideburns.</li>
+<li><b>T2, a little longer:</b> short curls on top about 1.5 cm off the scalp, sides above the ears, a short curly fringe.</li>
+<li><b>T3, short to medium:</b> curls about 2.5 cm off the scalp, the sides just touch the tops of the ears, the fringe reaches mid-forehead.</li>
+<li><b>P13, the 2013 photo cut:</b> a new graft, not pressed from the curls. Nano Banana Pro redrew his hatless renders (front, back and both sides) with the photo's haircut, Hunyuan3D v3.1 built a head from the four views, and its hair was grafted on at full length over a scalp painted dark only under the hair. It has thinner, lighter, slightly arched brows instead of the scan's black bars, and a smooth rebuilt forehead with no old fringe ridge or crease lines. The temple and ear-rim shards are repainted skin. fal spend $1.50.</li>
+<li><b>Fixed in all three:</b> no old-fringe band above the brows, no flat black sideburn blocks, a clean nape, warm dark brown instead of grey, and no holes where the cap was. No new generation was needed, so there was no spend (<code>bakeoff/common/tools/hair_hatless.py</code>, trim section).</li>
+<li><b>Weak spots:</b> the short sides and back are painted, so very close up they look flat. You can see a faint line where the curls end. The scan's brows are blocky, and the ear rims have small dark marks. <b>P13:</b> the hair edge around the ears is ragged and the ear tops poke through it, a fringe strand leaves a small dark fleck on the forehead, and the quiff has a few sharp spikes.</li>
+</ul>
+<script>
+document.querySelectorAll('[data-trs]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-trs]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('trs').src=`trim_sheet_${b.dataset.trs}_${VER}.png`;});
+document.querySelector('[data-trs=P13]').setAttribute('aria-pressed','true');
+</script>
+

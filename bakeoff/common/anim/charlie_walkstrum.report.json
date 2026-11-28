@@ -1,0 +1,48 @@
+{
+ "clip": "charlie_walkstrum",
+ "out": "bakeoff/common/anim/charlie_walkstrum.glb",
+ "char": "bakeoff/common/characters/charlie.glb",
+ "take": "engine/out/dev/walk_mix/takes/charlie.json",
+ "fps": 24.0,
+ "frames": 195,
+ "duration": 8.083333333333334,
+ "scale": 0.8781449009477666,
+ "a_c": 0.0900157150733224,
+ "a_s": 0.1215,
+ "ground": -1.5672560039092787e-05,
+ "Lchar": 0.6844653499330469,
+ "Lsmpl": 0.7794446556534295,
+ "align_yaw_deg": 170.6188573848846,
+ "x0": [
+  0.010307823973077744,
+  -0.04061297532735128
+ ],
+ "hips_drop_max_cm": 5.059437721580343,
+ "hips_drop_frames": 178,
+ "ik": true,
+ "qa": {
+  "L": {
+   "stretch_max_pct": 0.0004289738793517017,
+   "knee_back_frames_bent>15deg": 0,
+   "knee_bend_deg_max": 94.49314362413305,
+   "ankle_y_contact_mean_cm": 9.032064366279812,
+   "toe_min_y_cm": 2.7015164806238197,
+   "contact_slide_med_cms": 0.00020934891391301763,
+   "contact_slide_p90_cms": 0.0011284399224241175,
+   "elbow_bend_err_deg_p95": 0.035789452004212664
+  },
+  "R": {
+   "stretch_max_pct": 0.0005868902909988982,
+   "knee_back_frames_bent>15deg": 0,
+   "knee_bend_deg_max": 113.86075633449293,
+   "ankle_y_contact_mean_cm": 9.058171875935567,
+   "toe_min_y_cm": 2.527155429714355,
+   "contact_slide_med_cms": 0.0003653465101161338,
+   "contact_slide_p90_cms": 1.7461916853572252,
+   "elbow_bend_err_deg_p95": 0.028501708812923694
+  }
+ },
+ "time_base": "take",
+ "song_offset": null,
+ "root_motion": "Hips local translation (in its parent node frame) carries the travel: take pelvis track scaled by s, yaw-aligned so the overall travel heads +Z, frame-0 hip midpoint at x=z=0; y = absolute height above the character ground"
+}
