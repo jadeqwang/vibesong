@@ -53,7 +53,7 @@
   <button class="primary" onclick="exportAnswers()">Copy my answers</button>
 </header>
 <main>
-  <p class="note">Open decisions, 2026-11-28 (from docs/handoff_2026-11-28.md). Choose an option or write a note on each card, then press "Copy my answers" and paste the result into the chat.</p>
+  <p class="note">No open questions right now (round 1 answers taken in, 2026-11-28). Choose an option or write a note on each card, then press "Copy my answers" and paste the result into the chat.</p>
   <div id="cards"></div>
   <details class="done" id="done"></details>
 </main>
@@ -65,41 +65,22 @@
 // No song-follow player here (proof's tools/pages/songfollow.* is not in this repo); cards are grouped by sec.
 const R = (p) => '../' + p;
 let D = [
-{ sec:'Trio walk 81.4–86.4', id:'carriage', title:'Upper-body carriage: make vB2 (Veo duo, de-hunched) the default?',
-  ctx:'You liked vB (Veo duo) but Charlie looked hunched. Cause: a slow look-down copied from the duo\'s acoustic player (83.6–85.6 s) plus v6\'s own trunk tip. vB2 keeps the duo sway/tilt/twist/bob, removes the slow look-down, caps forward dips at 3°, leans the trunks back slightly (Charlie 1.5°, Max 4°). Charlie: no new QA warnings. Max keeps two vB warnings on his fretting arm (elbow 136°, forearm 1.8 cm into the neck) and his strumming arm is borderline; the held-chord pose moves that arm, so these get re-checked.',
-  vids:[[R('docs/pages/carriage_local/show_base_c2.mp4'),'v6 now (no carriage)'],[R('docs/pages/carriage_local/show_vB_c2.mp4'),'vB Veo duo'],[R('docs/pages/carriage_local/show_vB2_c2.mp4'),'vB2 (de-hunched)'],[R('docs/pages/carriage_local/trio_vB2_c2.mp4'),'vB2, trio camera']],
-  links:[[R('docs/pages/carriage_local/index.html'),'full carriage page (c2, all candidates + hands close-ups)']],
-  opts:['Yes: vB2 becomes the default (folded into v7)','Keep vB2 optional for now; review again with the held chord','Tweak first (say what in the note)','No carriage: keep v6 as is'], rec:0 },
-{ sec:'Trio walk 81.4–86.4', id:'fret', title:'Fretting hand: one held power chord for both guitarists',
-  ctx:'Per your note (one fixed fret position is fine in a game world). Charlie\'s open chord read as a fan of straight fingers, so the agent gave him the same two-finger power chord as Max. Godot QA: Max fingertips on strings (3.5 mm, PASS), no neck penetration; Charlie 8.6 mm (WARN); wrists ~30° (WARN) on both. Engine version still rendering; review pages will be Godot bk8 / engine eg11.',
-  imgs:[[R('bakeoff/godot/out/fret/sheet_godot_final.jpg'),'Godot before / after (held chord)']],
-  links:[[R('docs/pages/bakeoff_local/index.html'),'Godot page'],[R('docs/pages/bakeoff_engine_local/index.html'),'engine page']],
-  opts:['Power chord for both is fine; make it default once the pages land','Fine for Max, try another open chord for Charlie','Wait: decide after the review pages are up'], rec:2 },
-{ sec:'Trio walk 81.4–86.4', id:'hair', title:'Charlie\'s hair reads as a dark helmet in the engine (fine in Godot)',
-  ctx:'Trio camera at 85.15 s: engine renders P13c as a smooth dark cap with a brim-like quiff; Godot shows the same mesh as brown hair. Likely engine lighting/material, not the model.',
-  imgs:[[R('docs/pages/bakeoff_local/crop_85.jpg'),'engine vs Godot at 85.15 s'],[R('bakeoff/godot/out/trim/P13c/final/sheet_head.png'),'Godot head close-ups, final P13c']],
-  opts:['Fix it in the engine (material/lighting)','Let it go: we are moving to Godot','Fix the mesh/texture so both engines read as hair'], rec:1 },
-{ sec:'Trio walk 81.4–86.4', id:'leftovers', title:'Small v6 leftovers: fix or accept?',
-  ctx:'Max\'s armpit: the flap is gone but a plain light-blue, unstriped patch shows close up 84.3–85.15 s. Charlie (Godot close-ups): small pale patch at temple/ear edge, jagged T-shirt collar at the nape. Jade: 7 small pops that only happen in Godot (pre-existing).',
-  imgs:[[R('engine/out/dev/mc_wings/stills/v5_max/B_max_Spine1_84.750.png'),'Max back, v5 at 84.75'],[R('engine/out/dev/mc_wings/stills/v6_max/B_max_Spine1_84.750.png'),'Max back, v6 at 84.75'],[R('bakeoff/godot/out/trim/P13c/final/sheet_back.png'),'Godot back views 85.1']],
-  opts:['Accept all (too small at the final framing)','Fix the Max armpit patch only','Fix all of them','Fix during the Godot rebuild'], rec:3 },
-{ sec:'Godot move', id:'phase0', title:'Start the Phase 0 look test now?',
-  ctx:'Go/no-go for porting: can Godot reproduce our voxel world look closely enough that you can\'t pick the engine in a blind A/B? ~1–2 agent-days, $0. Shares the GPU with the proof session, so it runs slower alongside other renders. Plan: docs/plan_godot_toolkit.md.',
-  vids:[[R('bakeoff/godot/out/v6/trio.mp4'),'Godot v6 today (plain block set, no motion blur)']],
-  links:[[R('docs/plan_godot_toolkit.md'),'Godot toolkit plan']],
-  opts:['Start now','Start after fret hold + v7 are settled','Not yet'], rec:1 },
-{ sec:'Housekeeping', id:'refmp4', title:'Delete 867 MB of guitarist reference MP4s',
-  ctx:'engine/out/dev/guitar_nat/ref/raw/*.mp4 (16 YouTube clips). Measurements are already extracted; URLs kept in sources.json. Auto mode blocked the delete, so paste in the chat: ! rm /home/jade/Documents/vibesong/engine/out/dev/guitar_nat/ref/raw/*.mp4',
-  opts:['Done (I ran it)','Keep them'], rec:0 },
+
 ];
 D = D.filter(Boolean);   // tolerate stray empty slots (a ,, in the list once broke Copy my answers)
 
 // What was taken in from earlier rounds (shown collapsed at the bottom; not part of the copy-out).
-const DONE_DATE = "";
+const DONE_DATE = "2026-11-28 (round 1)";
 const DONE = [
+  ['Trio walk 81.4–86.4', ['Carriage: vB2 (Veo duo, de-hunched) becomes the default, folded into v7.',
+    'Fretting hand: one held power chord for both guitarists; default once the review pages land.',
+    'Charlie hair helmet look in the engine: let it go (moving to Godot).',
+    'Small v6 leftovers (Max armpit patch, Charlie temple patch + nape collar, Jade Godot pops): fix during the Godot rebuild.']],
+  ['Godot move', ['Phase 0 look test: start 2026-11-28 4:41 AM, after the 5-hour usage window resets.']],
+  ['Housekeeping', ['Reference MP4s deleted by Jade (867 MB).']],
 ];
 
-const KEY = 'vibesong-decisions-v1';
+const KEY = 'vibesong-decisions-v2';
 const state = JSON.parse(localStorage.getItem(KEY) || '{}');
 const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); count(); };
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
