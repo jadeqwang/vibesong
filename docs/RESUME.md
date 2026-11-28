@@ -1,5 +1,8 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
+## 2026-11-28 ROUND 3: READ docs/handoff_2026-11-28_round3.md FIRST
+Godot move under way: playthru Phase 1 pushed (public), turn join decided (81.367 + 4-frame fade), pre-turn 2D stays engine. Nothing running; next-session options in the handoff.
+
 ## 2026-11-28 ROUND 2: READ docs/handoff_2026-11-28_round2.md FIRST (bottom: answers taken in; Phase 1 running)
 v7 default (engine + Godot) and Phase 0 look test (outcome b) done and committed. Waiting for Jade's round-2 answers from media/decisions.html; the handoff says how to take them in and what each answer leads to.
 

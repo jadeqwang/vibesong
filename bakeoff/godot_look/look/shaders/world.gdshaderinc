@@ -119,6 +119,9 @@ void fragment(){
 #ifdef TRANSP
   ALPHA = alpha;
 #endif
+#ifdef SCISSOR
+  ALPHA = alpha; ALPHA_SCISSOR_THRESHOLD = 0.5;   // (turn_join --transpfix 1)
+#endif
 #else
   if (u_paint) dc = applyPaint(dc);
   vec3 em = u_emissive + u_glowc * u_glow;

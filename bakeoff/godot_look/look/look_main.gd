@@ -1,5 +1,5 @@
 extends Node
-# Phase 0 look test (docs/plan_godot_toolkit.md): the engine's voxel world for the 81.4-86.38 trio shot, rebuilt in Godot.
+# (+ transparency fix from the turn-join test, ON by default; --transpfix 0 = old l3 behaviour) Phase 0 look test (docs/plan_godot_toolkit.md): the engine's voxel world for the 81.4-86.38 trio shot, rebuilt in Godot.
 #   world   = the engine's own geometry/materials/timelines exported by tools/export_world.mjs (world/gd/*.bin, tracks.json, bursts.json)
 #   heroes  = the bake-off cast (scripts/hero.gd etc., snapshot copies of bakeoff/godot/scripts, preset v7 flags on the command line)
 #   look    = shaders/world.gdshaderinc (materials), sky/sea/voidwall, post3d (DOF + atmos + god rays), Godot SSAO + glow,
@@ -114,6 +114,7 @@ func _build_viewports() -> void:
 	cam.cull_mask = 1
 	var q = MeshInstance3D.new(); var qm = QuadMesh.new(); qm.size = Vector2(1, 1); q.mesh = qm
 	post_mat = ShaderMaterial.new(); post_mat.shader = load("res://look/shaders/post3d.gdshader"); q.material_override = post_mat
+	if A.get("transpfix", "1") == "1": post_mat.render_priority = -128   # (turn_join) blended objects draw after the post3d quad (it overwrote them: screen texture = opaque pass only)
 	q.extra_cull_margin = 16384.0; q.position = Vector3(0, 0, -1); q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; q.layers = 1
 	cam.add_child(q)
 	accum_mat = _rect(svacc, "accum"); accum_mat.set_shader_parameter("u_src", sv3d.get_texture()); accum_mat.set_shader_parameter("u_bloom", comp.get_texture())
@@ -203,7 +204,8 @@ func _make_mat(mi: int, rec: Dictionary) -> Array:
 	var hero = key.find("|hero") >= 0
 	if typ == "MeshBasicMaterial":
 		defs.append("UNLIT")
-		if M.get("transparent", false): defs.append("TRANSP"); extra = "depth_draw_never"
+		if M.get("transparent", false) and A.get("transpfix", "1") == "1" and float(M.get("alphaTest", 0)) > 0.0 and int(M.get("blending", 1)) != 2: defs.append("SCISSOR")   # (turn_join --transpfix 1) alpha-tested: opaque pass + alpha scissor
+		elif M.get("transparent", false): defs.append("TRANSP"); extra = "depth_draw_never"
 		if int(M.get("blending", 1)) == 2: extra = "blend_add, depth_draw_never"
 	elif hero: defs.append("HERO")
 	mat.shader = _shader("world", defs, cull, extra)
