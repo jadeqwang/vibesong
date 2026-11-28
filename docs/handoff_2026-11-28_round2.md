@@ -78,3 +78,8 @@ If interrupted: relaunch with "resume Phase 1 from ~/Documents/playthru/CHECKPOI
 the 2D pixel acts) stays the current engine render. Godot (and the full world port) covers only the 3D world from the turn on.
 Phase 4 therefore = the turn + the rest of the first-half 3D (81.4–86.38 already in Godot); the pixel look need not exist in Godot.
 OPEN: how the turn bridges engine -> Godot (full turn in Godot vs a cut/crossfade at a matched frame). Recorded in plan_godot_toolkit.md.
+
+## TURN JOIN TEST (running, Jade OK 2026-11-28)
+Coordinator rec: engine 80.815–~81.4, crossfade ~4–6 frames into Godot ~81.40–81.57 (mid-whip, pixel ~3 px, heavy blur; Godot already
+at parity from 81.4). Agent renders 81.30–81.75 in both, picks the join frame by per-frame metrics, joined clips ~79.8–83.0.
+Checkpoint engine/checkpoints/turn_join.md; page docs/pages/turn_join_local/. Risk: hero parity during the parachute descent.
