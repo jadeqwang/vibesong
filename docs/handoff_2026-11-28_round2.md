@@ -103,5 +103,5 @@ JADE 2026-11-28: watched all fade variants, can't tell them apart -> DECIDED: us
 100% Godot from 81.500). The seam is invisible; join question closed.
 JADE 2026-11-28: MIT, copyright "Jade Wang"; keep fal_call.py (key stays in ~/.config, never printed - verified); allowed git in playthru.
 playthru committed locally f6ec57c (scan.py: LICENSE copyright line exempt from the name scan). Push REJECTED: gh token lacks `workflow`
-scope (.github/workflows/scan.yml). Jade: `! gh auth refresh -h github.com -s workflow`, then push.
+scope -> Jade refreshed the token; PUSHED to github.com/jadeqwang/playthru (public) 2026-11-28.
 NEXT: port --transpfix (bakeoff/turn_join/look/) into playthru look addon + bakeoff/godot_look/look/ (Jade OK pending).
