@@ -1,0 +1,241 @@
+{
+ "format": "playthru-review-v1",
+ "title": "Eyeball check: A cast rebuild, B Charlie cheekfix, C Jade toe pop",
+ "note": "<b>Three yes/no questions.</b> Pick a group (A / B / C), press <b>V</b> or <b>1-3</b> to switch variants while it plays; the clip keeps its playhead. Details and my numbers are under each item below.<br>\n<b>A</b> Can you see any difference between the shipped cast and the cast rebuilt by playthru? <i>(measured: Max, Jade, all 6 motion clips: zero difference. Charlie: only his hatless hair differs; in this shot 18–50 pixels per frame on his head, only after the cap comes off)</i><br>\n<b>B</b> Can you see a difference on Charlie's cheek in front of the ear, with vs without the cheek fix? <i>(measured: 0.2–1.4 % of head pixels in a full-frame face close-up; a thin pale sliver line in front of the ear)</i><br>\n<b>C</b> Do you see Jade's right foot jump at about 82.31 s? <i>(measured: in the SHIPPED v7 render too: foot and toe move 39–41 cm in one 1/120 s step, normally 1–3 cm)</i>",
+ "blind": false,
+ "version": "2026-11-28i",
+ "groups": [
+  {
+   "id": "A",
+   "title": "A shipped vs rebuilt (trio 84.6-86.4)",
+   "variants": [
+    {
+     "id": "shipped",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/a_full_shipped.mp4",
+     "label": "shipped",
+     "default": true,
+     "file": "media/A_shipped_2026-11-28i.mp4"
+    },
+    {
+     "id": "rebuilt",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/a_full_rebuilt.mp4",
+     "label": "rebuilt (playthru)",
+     "file": "media/A_rebuilt_2026-11-28i.mp4"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "A zoom Charlie head",
+   "variants": [
+    {
+     "id": "shipped",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/a_head_shipped.mp4",
+     "label": "shipped",
+     "note": "A: 3.3x crop of the same renders",
+     "default": false,
+     "file": "media/A2_shipped_2026-11-28i.mp4"
+    },
+    {
+     "id": "rebuilt",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/a_head_rebuilt.mp4",
+     "label": "rebuilt (playthru)",
+     "note": "A: 3.3x crop of the same renders",
+     "default": true,
+     "file": "media/A2_rebuilt_2026-11-28i.mp4"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": "B Charlie turntable",
+   "variants": [
+    {
+     "id": "shipped",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/b_tt_shipped.mp4",
+     "label": "WITH cheekfix (shipped)",
+     "note": "B: Blender face turntable",
+     "default": false,
+     "file": "media/B_shipped_2026-11-28i.mp4"
+    },
+    {
+     "id": "nocheek",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/b_tt_nocheek.mp4",
+     "label": "WITHOUT cheekfix",
+     "note": "B: Blender face turntable",
+     "default": false,
+     "file": "media/B_nocheek_2026-11-28i.mp4"
+    },
+    {
+     "id": "playthru",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/b_tt_playthru.mp4",
+     "label": "playthru rebuild",
+     "note": "B: Blender face turntable",
+     "default": true,
+     "file": "media/B_playthru_2026-11-28i.mp4"
+    }
+   ]
+  },
+  {
+   "id": "Bshot",
+   "title": "B shot (Godot trio, zoom)",
+   "variants": [
+    {
+     "id": "shipped",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/b_head_shipped.mp4",
+     "label": "WITH cheekfix (shipped)",
+     "note": "B: Godot v7 trio shot, cheekfix on/off",
+     "default": false,
+     "file": "media/Bshot_shipped_2026-11-28i.mp4"
+    },
+    {
+     "id": "nocheek",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/b_head_nocheek.mp4",
+     "label": "WITHOUT cheekfix",
+     "note": "B: Godot v7 trio shot, cheekfix on/off",
+     "default": false,
+     "file": "media/Bshot_nocheek_2026-11-28i.mp4"
+    },
+    {
+     "id": "full_shipped",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/a_full_shipped.mp4",
+     "label": "full frame WITH",
+     "note": "B: Godot v7 trio shot, cheekfix on/off",
+     "default": false,
+     "file": "media/Bshot_full_shipped_2026-11-28i.mp4"
+    },
+    {
+     "id": "full_nocheek",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/b_full_nocheek.mp4",
+     "label": "full frame WITHOUT",
+     "note": "B: Godot v7 trio shot, cheekfix on/off",
+     "default": true,
+     "file": "media/Bshot_full_nocheek_2026-11-28i.mp4"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "C Jade feet 10x slow",
+   "variants": [
+    {
+     "id": "shipped30",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/c_shipped30.mp4",
+     "label": "SHIPPED v7 render 30fps",
+     "note": "C: feet crop 82.15-82.45",
+     "default": false,
+     "file": "media/C_shipped30_2026-11-28i.mp4"
+    },
+    {
+     "id": "v7old120",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/c_v7old120.mp4",
+     "label": "v7 project 120fps",
+     "note": "C: feet crop 82.15-82.45",
+     "default": false,
+     "file": "media/C_v7old120_2026-11-28i.mp4"
+    },
+    {
+     "id": "godot2",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/c_godot2.mp4",
+     "label": "godot2 playthru 120fps",
+     "note": "C: feet crop 82.15-82.45",
+     "default": true,
+     "file": "media/C_godot2_2026-11-28i.mp4"
+    }
+   ]
+  },
+  {
+   "id": "Creal",
+   "title": "C real speed",
+   "variants": [
+    {
+     "id": "shipped",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/c_shipped_realspeed.mp4",
+     "label": "SHIPPED v7 trio 81.7-83.1",
+     "note": "C: real speed",
+     "default": true,
+     "file": "media/Creal_shipped_2026-11-28i.mp4"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "a_rebuilt_cast_motion_vs_shipped",
+   "title": "A. Rebuilt cast + motion vs shipped",
+   "md": null,
+   "html": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/sec_a.html",
+   "imgs": []
+  },
+  {
+   "id": "b_charlie_cheekfix_cheek_relax",
+   "title": "B. Charlie cheekfix / cheek_relax",
+   "md": null,
+   "html": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/sec_b.html",
+   "imgs": [
+    {
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/b_stills.jpg",
+     "file": "media/sec_b_charlie_cheekfix_cheek_relax_0_2026-11-28i.jpg"
+    },
+    {
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/b_diff.png",
+     "file": "media/sec_b_charlie_cheekfix_cheek_relax_1_2026-11-28i.png"
+    }
+   ]
+  },
+  {
+   "id": "c_jade_s_right_toe_at_82_31_s",
+   "title": "C. Jade's right toe at 82.31 s",
+   "md": null,
+   "html": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/sec_c.html",
+   "imgs": [
+    {
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/c_strip.png",
+     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_0_2026-11-28i.png"
+    },
+    {
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/eyeball/media/c_strip30.png",
+     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_1_2026-11-28i.png"
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "version": "2026-11-28a",
+   "what": "page created: shipped, rebuilt (playthru)"
+  },
+  {
+   "version": "2026-11-28b",
+   "what": "A zoom Charlie head: + shipped, rebuilt (playthru) (A: 3.3x crop of the same renders)"
+  },
+  {
+   "version": "2026-11-28c",
+   "what": "B Charlie turntable: + WITH cheekfix (shipped), WITHOUT cheekfix, playthru rebuild (B: Blender face turntable)"
+  },
+  {
+   "version": "2026-11-28d",
+   "what": "C Jade feet 10x slow: + SHIPPED v7 render 30fps, v7 project 120fps, godot2 playthru 120fps (C: feet crop 82.15-82.45)"
+  },
+  {
+   "version": "2026-11-28e",
+   "what": "C real speed: + SHIPPED v7 trio 81.7-83.1 (C: real speed)"
+  },
+  {
+   "version": "2026-11-28f",
+   "what": "section: A. Rebuilt cast + motion vs shipped"
+  },
+  {
+   "version": "2026-11-28g",
+   "what": "section: B. Charlie cheekfix / cheek_relax"
+  },
+  {
+   "version": "2026-11-28h",
+   "what": "section: C. Jade's right toe at 82.31 s"
+  },
+  {
+   "version": "2026-11-28i",
+   "what": "B shot (Godot trio, zoom): + WITH cheekfix (shipped), WITHOUT cheekfix, full frame WITH, full frame WITHOUT (B: Godot v7 trio shot, cheekfix on/off)"
+  }
+ ]
+}

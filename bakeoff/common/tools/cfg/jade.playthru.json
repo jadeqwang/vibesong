@@ -1,7 +1,7 @@
 {
  "id": "jade",
  "notes": "playthru-schema translation of jade.json (old config kept beside it). Written 2026-11-28 by the playthru wiring pass; NOT yet run through cast/build.py (the shipped jade.glb was built by the old tools; run build.py into a scratch out dir and diff before trusting).",
- "source": "../../_raw/bakeoff_3d/jade_hy31/model_glb.glb",
+ "source": "../../../../engine/out/review/chars3d_r7/gen3d/raw/jp_mv/hy31_mv4j_s7/model_glb.glb",
  "work_dir": "../../_work/jade",
  "prep_blend": "../../_work/jade/prep.blend",
  "out_blend": "../../_work/jade/rig.blend",
