@@ -99,3 +99,5 @@ End the fade by 81.50: sea glitter/railings/sky glow raise the gap from ~81.53. 
 BUG FOUND (also in the l3 look test): transparent props invisible in Godot (post quad reads opaque-only screen texture) -> fixed only in
 bakeoff/turn_join/look/ behind --transpfix 1 (SCISSOR for alpha-tested; post quad render_priority -128). MUST port to
 playthru godot/addons/playthru/look/ (and bakeoff/godot_look/look/). Log engine/checkpoints/turn_join.md. Cypress colour mismatch 81.833.
+JADE 2026-11-28: watched all fade variants, can't tell them apart -> DECIDED: use the metric pick (Godot from 81.367, 4-frame crossfade,
+100% Godot from 81.500). The seam is invisible; join question closed.
