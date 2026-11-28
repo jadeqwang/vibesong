@@ -1,5 +1,8 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
+## 2026-11-28 ROUND 5 DONE: gw2 (all 256 world objects native, chute figures ported), playthru world/ pushed, eyeball page
+Pages: docs/pages/godot_world_port_local/ (gw2), docs/pages/eyeball_check_local/ (2026-11-28i). Awaiting Jade: fix Jade toe pop at 82.31 (hero.gd _feet() unblended lock release; likely one of her 7 Godot-only pops)? cheekfix into schema? add walkreal/carriage vB2 to motion_bakes? Disk ~2 GB free (shared): scratch bakeoff/common/_work/eyeball (465 MB) deletable.
+
 ## 2026-11-28 ROUND 4: items 1+2 of round-3 handoff DONE
 (1) playthru wiring committed 48a7dee (QA parity 0 diffs; log engine/checkpoints/playthru_wire.md). (2) Native Godot act-3 world 81.367-86.385 at oracle parity (world dE 2.218 vs 2.224 oracle), project bakeoff/godot_native/, page docs/pages/godot_world_port_local/ (gw1), log engine/checkpoints/godot_world_port.md. playthru world/ helpers UNCOMMITTED in ~/Documents/playthru (needs Jade review + scan before push). Open questions for Jade in both checkpoints. Machine shared with another Claude: GPU via `flock /tmp/vibesong-gpu.lock` + nvidia-smi check.
 

@@ -11,6 +11,13 @@ for i, s in enumerate(sa):
     k = j
     while k < len(sb) and sb[k] != s: k += 1
     if k < len(sb): mp[i] = k; j = k + 1
+# second pass (gw2): an A object the in-order alignment skipped takes a still-unmatched B object with the same signature
+# (lazily built sprite-voxel frames, e.g. the chute figures, are created in a different order in each export)
+used = set(mp.values())
+for i, s in enumerate(sa):
+    if i in mp: continue
+    k = next((k for k in range(len(sb)) if k not in used and sb[k] == s), None)
+    if k is not None: mp[i] = k; used.add(k)
 inv = set(mp.values())
 print('matched', len(mp), '| B objects without a match:', [(k, B['objs'][k]['path'], B['objs'][k]['nv']) for k, o in enumerate(B['objs']) if o.get('use', True) and k not in inv])
 json.dump({str(k): v for k, v in mp.items()}, open(sys.argv[3], 'w'))

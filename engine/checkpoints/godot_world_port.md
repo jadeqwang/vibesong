@@ -116,3 +116,40 @@ run/shots json / docs/playthru_usage.md (parallel agent).
      with the same oracle-diff method: export the later ranges with bakeoff/godot_look/tools/export_world.mjs --from/--to.
   5. Render cost: native clip 1531 s vs oracle 968 s (world load only 4 s from cache): the native meshes are whole (the export was
      triangle-culled to the shot) and the GPU was shared; options: per-chunk meshes + Godot visibility ranges / occlusion culling.
+
+## Round 2: sprite voxeliser (chute canopy + Charlie/Jade/Max chute figures, oracle 2224-2232). Agent started 2026-11-28 (session 2).
+- [t+0:25] PORTED + GEODIFF EXACT. New generic addon file ~/Documents/playthru/godot/addons/playthru/world/sprite_voxel.gd
+  (PlaythruSpriteVoxel: load_strip = art2d stripOf (strip image or per-frame files, hard alpha, manifest/bottom-centre anchor,
+  bbox), strip_frame (PixelLab texel-res path), upscaled_frame (deOutline + Scale2x path), dist_to_edge8, scale2x, de_outline,
+  pillow/half_n, frame_mesh(F, back, {scale, den, depth, ao}) = Actor.voxel frameMesh incl. the mirrored back-strip half;
+  meshes through PlaythruVoxelMesher). Only ADDED (no existing playthru file edited).
+  Vibesong side: builders/act3/chute_w.gd (group turn_chute; art2d manifest resolution props_hi < anim_manifest, heroMat,
+  DEPTH {3, 2.2, 18}, frame order of the export matched once by vertex count: canopy 1,0 / charlie 2,0,1 / jade 0,1 / max 1,0;
+  dyn = turn.js moves the groups) + act3_world.gd MODULES += chute_w.
+  props_geodiff out/geo/chute: ALL OK, 9/9: positions/normals 0.0, colours <= 1 LSB (0.002 linear, same as cypresses),
+  ntri identical, materials match. Build 1.6 s.
+  NOTE: adding an addon file changes every group's cache hash -> the next --native all run rebuilds everything (~3 min).
+- [t+0:55] full build all groups (29 groups, 256 objects, 182 s fresh: the new addon file invalidated every cache):
+  out/geo/all2_geodiff.txt = 161 ok + 95 scene-moved (86 as before + the 9 chute frames, exact in local space above).
+  STILLS (GPU, flock) nat2s = --native all (256) vs nat1s = the 28 gw1 groups (chute from the export), k 2,6,9,30,54,78
+  (chute visible k 0-11): PIXEL-IDENTICAL (dE max 0.000 in every frame).
+  tools/oracle_map.py: second pass maps A objects the in-order alignment skipped onto unmatched B objects of the same signature
+  -> 2228 (charlie carry frame 1) now -> turn_join 223 (was None; old map kept in scratchpad). 242 matched.
+- [t+1:05] clip render nat2 (--native all, 256 objects) + join still nat2tj (turn_join world, new oracle map) launched in the
+  background (flock queue; other agents' short eyeball jobs share the lock). Log out/clip_nat2.log (ends with DONE).
+  Page tooling for gw2: tools/make_page_v2.py + tools/page_tmpl_v2.html (keeps gw1's engine/oracle/native clips, adds
+  native_gw2.mp4, 4-way switch, PNG-level gw2-vs-gw1 numbers). Run after the render:
+  ../../.venv/bin/python tools/clip_metrics.py nat2; ... nat2 o1; ... nat2 nat1; ../../.venv/bin/python tools/make_page_v2.py nat2 nat2tj gw2 gw1 nat1 o1
+- [t+1:50] DONE. Clip nat2 (--native all = 256 native objects, nothing from the export but the sky sphere -> Godot sky;
+  1036 s GPU) + join still nat2tj (turn_join world, 241 objects mapped).
+  METRICS (clip_metrics.py, mp4 vs mp4, 150 frames): nat2 vs engine world dE 2.218 (p95 3.13) / SSIM .922 / full 2.80 / .892
+  = identical to nat1; nat2 vs nat1 = 0.000 / SSIM 1.000 (frame-identical). PNG level nat2 vs nat1: dE 0.000 in all 150
+  frames (incl. chute frames 0-11). Join frame nat2tj vs nat1tj: 0.079 mean, frame-wide noise (single-still temporal noise),
+  not localised on the chute.
+  PAGE gw2: docs/pages/godot_world_port_local/index.html (4-way switch: engine | oracle | native gw1 | native gw2, gw1 media
+  kept; media/native_gw2.mp4, stills_gw2.jpg, metrics_gw2.json). Re-make: ../../.venv/bin/python tools/make_page_v2.py nat2 nat2tj gw2 gw1 nat1 o1
+  Disk (coordinator: root nearly full): deleted my out/geo/all2.{bin,json} dump (619 MB, geodiff txt kept), chute_dynsub,
+  out/nat2/show_mp4 decode. out/nat2/show PNGs (~200 MB) kept for re-metrics; delete if space is needed.
+  REMAINING from this item: none. Suggestions (not done, existing files): props_w.gd actor_frame/de_outline/scale2x/
+  dist_to_edge8 duplicate PlaythruSpriteVoxel -> switch props_w to the addon (re-verify props_geodiff); addon README/usage
+  note for sprite_voxel.gd for the parallel playthru agent's scan.

@@ -7,7 +7,7 @@ extends RefCounted
 ## Groups are built independently and cached by native_world.gd (hash = shared files + the module file).
 ## Modules missing on disk are skipped (parallel porting).
 
-const MODULES := ["base_w", "turn_w", "detail_w", "compose_w", "props_w"]
+const MODULES := ["base_w", "turn_w", "detail_w", "compose_w", "props_w", "chute_w"]
 const SHARED := ["res://builders/act3/proto.gd", "res://builders/act3/mat.gd", "res://builders/act3/tex.gd"]
 
 static func _mod(m: String):

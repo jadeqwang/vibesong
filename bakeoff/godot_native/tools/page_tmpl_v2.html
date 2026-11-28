@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Native Godot world (act 3): @VER@</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;background:#16151a;color:#e8e4d8;max-width:1000px;margin:20px auto;padding:0 12px}
+h1{font-size:21px;margin:0 0 4px} h2{font-size:17px;margin:26px 0 6px;border-top:1px solid #333;padding-top:12px}
+.ver{color:#f2c230;font-weight:600} .stage{width:960px;height:540px;background:#000;position:relative} .stage video{width:960px;height:540px}
+.bar{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 13px system-ui;padding:5px 10px;border:1px solid #666;background:#2a2830;color:#eee;border-radius:3px;cursor:pointer}
+button[aria-pressed=true]{background:#f2c230;color:#16130a;border-color:#f2c230}
+.note{color:#b8b2a2;font-size:13px} table{border-collapse:collapse;font-size:13px} td,th{border:1px solid #444;padding:3px 7px;text-align:right}
+th{background:#24222a} td:first-child,th:first-child{text-align:left} img.sheet{width:960px;display:block;margin:6px 0}
+</style></head><body>
+<h1>Act 3 in Godot, world built natively</h1>
+<p class="ver">Version @VER@ (2026-11-28), next to @PV@. Local page, nothing published.</p>
+<p><b>New in @VER@:</b> the last 9 meshes still taken from the engine export (Charlie's hat parachute canopy and the voxel sprite figures of Charlie, Jade and Max hanging under it, visible 81.40–81.77 s) are now built natively too, by a GDScript port of the engine's sprite voxeliser. So in @VER@ every world mesh is built by Godot (only the sky sphere is Godot's own sky). Expected: @VER@ looks exactly like @PV@.</p>
+<p>Four versions of 79.8–86.37 s with the song. Each one is the engine render up to the decided join (81.367 s, 4-frame crossfade, 100% Godot from 81.500).
+<b>engine</b> = the engine render throughout. <b>Godot, oracle world</b> = Godot drawing the world exported from the engine (the look test / tj1 pipeline).
+<b>Godot, native world</b> = Godot building the same world itself from GDScript ports of the engine's world builders (no engine export for the geometry, materials or textures): @PV@ = 247 native objects (chute from the export), @VER@ = all 256.
+Keys: <b>V</b> = next version, <b>space</b> = play/pause.</p>
+<div class="bar"><button id="n0">engine</button><button id="n1">Godot, oracle world</button><button id="n2">Godot, NATIVE world @PV@</button><button id="n3">Godot, NATIVE world @VER@</button><button id="j">jump to 81.2 s</button></div>
+<div class="stage" id="stage"></div>
+<p class="note">Expected: the two Godot versions look the same (the native world is vertex-for-vertex the engine's). One known visible difference: the 4th far ▶ switch
+shows its "off" face in the native world, as in the engine; the export froze it at "hit".</p>
+<h2>@VER@ vs @PV@ on the rendered PNGs (no video encoding)</h2>
+<p>Full frame, all 150 frames 81.40–86.37: mean dE2000 @dE_mean@ (largest pixel dE @dE_max_px@, share of pixels above dE 2: @px_dE_gt2@); chute frames 81.40–81.77: @chute_frames_0_11_dE_mean@; join frame 81.367: @join_frame_dE_mean@ (fine-grained noise spread over the whole frame, i.e. render-to-render temporal noise of the single still, not the chute). Still frames 81.47 / 81.60 / 81.70 / 82.40 / 83.20 / 84.00 s rendered separately: pixel-identical (dE 0.000).</p>
+<h2>Numbers (150 frames, 81.40–86.37 s, both decoded from mp4)</h2>
+<table><tr><th>comparison</th><th>dE2000 world only</th><th>p95 of frames</th><th>SSIM world</th><th>dE full frame</th><th>SSIM full</th><th>world pixels dE&gt;2</th></tr>@ROWS@</table>
+<p class="note">The "native vs oracle" row compares two separately encoded mp4s, so it mostly measures encoder noise: on the rendered PNGs the native and oracle worlds differ by world dE 0.018 on average (max 0.064, 0.14% of world pixels above dE 2: void-wall shards in a few frames and the 4th switch face). At the join frame 81.367 (rendered from the turn-join export) native vs oracle = 0.12.<br>For scale: the look test l3 (no transparency fix) measured world dE 2.28 / SSIM .920 vs the engine; engine v6 vs engine v7 = 0.96.</p>
+<h2>Stills (engine | Godot oracle world | Godot native world @VER@)</h2>
+<img class="sheet" src="media/stills_@VER@.jpg?v=@VER@" alt="stills">
+<p class="note">Files: bakeoff/godot_native (Godot project + builders), checkpoint engine/checkpoints/godot_world_port.md.</p>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const V='@VER@'; const ab=ABSwitch.create({stage:document.getElementById('stage'),version:V});
+const PV='@PV@'; const L=['engine','Godot, oracle world','Godot, NATIVE world '+PV,'Godot, NATIVE world '+V];
+const vs=[['engine',PV],['oracle',PV],['native',PV],['native',V]].map(([k,ver],i)=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+k+'_'+ver+'.mp4'); ab.add(v,L[i]); return v;});
+ab.start(vs[0]); let ia=0;
+const go=i=>{ia=i; ab.show(vs[i]); for(let k=0;k<4;k++)document.getElementById('n'+k).setAttribute('aria-pressed',k===i);};
+for(let i=0;i<4;i++)document.getElementById('n'+i).onclick=()=>go(i); go(0);
+document.getElementById('j').onclick=()=>ab.jump(81.2-79.8);
+document.addEventListener('keydown',e=>{ if(e.repeat)return; if(e.key==='v'||e.key==='V')go((ia+1)%4); else if(e.key===' '){e.preventDefault(); ab.toggle();} });
+</script></body></html>
