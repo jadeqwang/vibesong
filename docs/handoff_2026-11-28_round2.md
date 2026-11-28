@@ -57,3 +57,18 @@ Open `media/decisions.html`, answer the 4 round-2 cards, press "Copy my answers"
   checkpoint; schedule the resume with a one-shot CronCreate — session-only, so also note it in the handoff).
 - Reviews by watching: switchable 540p variants on one page (docs/pages/_lib/abswitch.js), version label + cache-bust.
 - Deletes outside the scratchpad may be blocked by auto mode: give Jade a pasteable `! rm ...` line.
+
+## ROUND 2 ANSWERS TAKEN IN (2026-11-28)
+- p0blind: "Couldn't tell / close enough: go ahead with the move."
+- p0world: **Full port to Godot** (not the suggested baker): GDScript world builders + native scene behaviour. Estimate ~5–10
+  agent-days for act 3's builders + ~1–3 per act behaviour. Because half 1 is rebuilt first, acts 1–2 builders come first (Phase 4).
+  bakeoff/godot_look's exporter stays only as the reference/oracle to diff ported builders against (metrics_run.py), not a pipeline.
+- p0next: **Start Phase 1** (toolkit extraction into ~/Documents/playthru -> github.com/jadeqwang/playthru, public, empty).
+- v7review: keep v7. Charlie's Godot fret wrist 34.3° joins the Godot-rebuild list.
+- decisions.html: D empty, DONE round 2 added, KEY v4.
+
+## PHASE 1 (running)
+One agent builds ~/Documents/playthru locally per plan_godot_toolkit.md Phase 1 table + the Look addon from bakeoff/godot_look/look/.
+Checkpoint: ~/Documents/playthru/CHECKPOINT.md. No pushes by the agent; coordinator scans (secrets, no cast/photos/audio/renders,
+no hero names in code) before the first push to the public repo. Licence still OPEN (agent uses MIT placeholder; confirm with Jade).
+If interrupted: relaunch with "resume Phase 1 from ~/Documents/playthru/CHECKPOINT.md".

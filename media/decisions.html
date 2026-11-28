@@ -53,7 +53,7 @@
   <button class="primary" onclick="exportAnswers()">Copy my answers</button>
 </header>
 <main>
-  <p class="note">Round 2 open decisions, 2026-11-28: Phase 0 result + v7. Choose an option or write a note on each card, then press "Copy my answers" and paste the result into the chat.</p>
+  <p class="note">No open questions right now (round 2 answers taken in, 2026-11-28)</p>
   <div id="cards"></div>
   <details class="done" id="done"></details>
 </main>
@@ -65,29 +65,17 @@
 // No song-follow player here (proof's tools/pages/songfollow.* is not in this repo); cards are grouped by sec.
 const R = (p) => '../' + p;
 let D = [
-{ sec:'Godot move', id:'p0blind', title:'Phase 0: take the blind A/B — can you tell which world is Godot?',
-  ctx:'Outcome (b): close, with gaps. World-only colour difference vs the engine is dE 2.3 (show) / 2.6 (trio); two engine renders differ by ~1.0–1.3, so Godot is ~1.3 above the noise floor (visible side by side, not obvious). The old Godot block set was dE ~35. Ignore the heroes when guessing (Godot cast motion and Charlie\'s beige cap give it away; that\'s bake-off work, not the world look).',
-  imgs:[[R('docs/pages/godot_look_local/media/stills_show_2026-11-28gl1.jpg'),'show cam: engine | Godot | difference map, 6 times'],[R('docs/pages/godot_look_local/media/stills_trio_2026-11-28gl1.jpg'),'trio cam']],
-  links:[[R('docs/pages/godot_look_local/index.html'),'blind A/B page (gl1): V swaps X/Y, then "my guess" and reveal']],
-  opts:['Couldn\'t tell / close enough: go ahead with the move','Could tell, but the gaps are acceptable: go ahead','Could tell and it matters: tune the residuals first (AO noise, far shadow edges, shatter frames; each under half a day)','Not close enough: discuss options (new art direction for half 2, or Godot characters over engine-rendered world)'], rec:1 },
-{ sec:'Godot move', id:'p0world', title:'How should the world get into Godot?',
-  ctx:'Phase 0 exported this shot\'s world from the engine and replays its scripted behaviour (switches, shatter, sparks, HUD) from engine dumps. Options: keep the engine as a world "baker" and generalise the exporter to any scene/time range (~1–2 agent-days, then minutes per shot), or port the procedural world builders to Godot (~5–10 agent-days for act 3 alone) plus native scene behaviour (~1–3 agent-days per act). The baker keeps two pipelines alive; the full port is cleaner for future projects.',
-  opts:['Engine as baker now; port builders later if a future project needs them','Full port to Godot','Decide later, per act'], rec:0 },
-{ sec:'Godot move', id:'p0next', title:'Next step for the Godot move',
-  ctx:'Plan order: Phase 1 = move the reusable pieces (the Look shaders in bakeoff/godot_look/look/, cast/motion/QA/review tools) into the playthru toolkit (github.com/jadeqwang/playthru); packaging the Look addon alone is ~0.5–1 agent-day. Then Phase 4 = rebuild half 1 in Godot. Render cost: 5 s at 540p took 16 min (show) / 3.5 min (trio) on the shared GPU.',
-  opts:['Start Phase 1 (toolkit extraction)','Tune the look residuals first, then Phase 1','Pause the Godot move; keep polishing the engine cut'], rec:0 },
-{ sec:'Trio walk 81.4–86.4', id:'v7review', title:'v7 (carriage vB2 + held chord) is now the default: OK?',
-  ctx:'Engine eg12 / Godot bk9, A key switches v6/v7. Max\'s fretting arm warnings are gone. Still just over the limit: engine Max strum upper arm 36.1° (limit 36) and fret wrist 31.2° (limit 30); Godot Charlie fret wrist 34.3° (the engine and Godot place his shoulder ~1 cm differently). Suggestion: accept and fix Charlie\'s Godot wrist during the Godot rebuild.',
-  links:[[R('docs/pages/bakeoff_engine_local/index.html'),'engine page (eg12)'],[R('docs/pages/bakeoff_local/index.html'),'Godot page (bk9)']],
-  opts:['Looks good: keep v7','Keep v7, but fix the near-limit arms now','Something looks off (say what in the note)'], rec:0 },
-
 
 ];
 D = D.filter(Boolean);   // tolerate stray empty slots (a ,, in the list once broke Copy my answers)
 
 // What was taken in from earlier rounds (shown collapsed at the bottom; not part of the copy-out).
-const DONE_DATE = "2026-11-28 (round 1)";
+const DONE_DATE = "2026-11-28 (round 2)";
 const DONE = [
+  ['Godot move (round 2)', ['Phase 0 blind A/B: couldn\'t tell / close enough: go ahead with the move.',
+    'World into Godot: full port (GDScript world builders + native scene behaviour), not the engine-as-baker route.',
+    'Next step: start Phase 1 (toolkit extraction into playthru).']],
+  ['Trio walk 81.4–86.4 (round 2)', ['v7 stays the default; Charlie\'s Godot fret wrist (34.3°) goes on the Godot-rebuild list.']],
   ['Trio walk 81.4–86.4', ['Carriage: vB2 (Veo duo, de-hunched) becomes the default, folded into v7.',
     'Fretting hand: one held power chord for both guitarists; default once the review pages land.',
     'Charlie hair helmet look in the engine: let it go (moving to Godot).',
@@ -96,7 +84,7 @@ const DONE = [
   ['Housekeeping', ['Reference MP4s deleted by Jade (867 MB).']],
 ];
 
-const KEY = 'vibesong-decisions-v3';
+const KEY = 'vibesong-decisions-v4';
 const state = JSON.parse(localStorage.getItem(KEY) || '{}');
 const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); count(); };
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
