@@ -1,5 +1,8 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
+## 2026-11-28 HANDOFF: READ docs/handoff_2026-11-28.md FIRST
+v6 done in engine (eg10) + Godot (bk7); carriage vB2 (c2) awaiting Jade; fret-hold agent in flight (engine/checkpoints/fret_hold.md, uncommitted). Open decisions listed in the handoff.
+
 ## 2026-11-27 HANDOFF: READ docs/handoff_2026-11-27_engine_v6.md FIRST
 Engine glTF v5 + strap v2 is the current best (page docs/pages/bakeoff_engine_local/). DECIDED: move to Godot + reusable toolkit, plan docs/plan_godot_toolkit.md (start with Phase 0 look test). v6 agent in flight (STOPPED for restart: fixes done, renders/QA/page left; see handoff 'STATUS') (P13 default, Max/Charlie wings, strap flapping) -> checkpoint engine/checkpoints/mc_wings_p13.md. Nothing committed.
 
