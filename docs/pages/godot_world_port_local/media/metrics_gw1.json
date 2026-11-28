@@ -1,0 +1,38 @@
+{
+ "oracle_vs_engine": {
+  "vs": "engine",
+  "full_ssim": 0.8917,
+  "full_ssim_min": 0.8489,
+  "full_dE": 2.8078,
+  "full_dE_p95": 3.3837,
+  "world_ssim": 0.9222,
+  "world_ssim_min": 0.8598,
+  "world_dE": 2.2239,
+  "world_dE_p95": 3.1288,
+  "world_px_dE_gt2": 0.4178
+ },
+ "native_vs_engine": {
+  "vs": "engine",
+  "full_ssim": 0.8918,
+  "full_ssim_min": 0.8487,
+  "full_dE": 2.8012,
+  "full_dE_p95": 3.3884,
+  "world_ssim": 0.9223,
+  "world_ssim_min": 0.8595,
+  "world_dE": 2.2177,
+  "world_dE_p95": 3.1323,
+  "world_px_dE_gt2": 0.4163
+ },
+ "native_vs_oracle": {
+  "vs": "o1",
+  "full_ssim": 0.9689,
+  "full_ssim_min": 0.9509,
+  "full_dE": 1.314,
+  "full_dE_p95": 1.4367,
+  "world_ssim": 0.9711,
+  "world_ssim_min": 0.9534,
+  "world_dE": 1.1481,
+  "world_dE_p95": 1.2992,
+  "world_px_dE_gt2": 0.1598
+ }
+}

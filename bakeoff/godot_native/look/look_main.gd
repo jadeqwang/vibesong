@@ -1,0 +1,598 @@
+extends Node
+# (+ transparency fix from the turn-join test, ON by default; --transpfix 0 = old l3 behaviour) Phase 0 look test (docs/plan_godot_toolkit.md): the engine's voxel world for the 81.4-86.38 trio shot, rebuilt in Godot.
+#   world   = the engine's own geometry/materials/timelines exported by tools/export_world.mjs (world/gd/*.bin, tracks.json, bursts.json)
+#   heroes  = the bake-off cast (scripts/hero.gd etc., snapshot copies of bakeoff/godot/scripts, preset v7 flags on the command line)
+#   look    = shaders/world.gdshaderinc (materials), sky/sea/voidwall, post3d (DOF + atmos + god rays), Godot SSAO + glow,
+#             accum (sub-frame motion blur, 8 x 0.33 shutter exactly like the engine's --mblur 8) and final (ACES + grade + colour script).
+# Run (windowed; time is driven by frame count): godot --path bakeoff/godot_look --fixed-fps 240 -- --cam show|trio --out out/<tag> \
+#   [--frames a:b] [--nsub 8] <hero preset flags>
+const U = 44.375
+const COMMON = "../common"
+var A = {}
+var WD = ""
+var idx = {}
+var tracks = {}
+var fcam = {}
+var bursts = {}
+var sv3d: SubViewport
+var svmask: SubViewport
+var svacc: SubViewport
+var svfinal: SubViewport
+var cam: Camera3D
+var camm: Camera3D
+var root3d: Node3D
+var env: Environment
+var skymat: ShaderMaterial
+var sun: DirectionalLight3D
+var fill: DirectionalLight3D
+var post_mat: ShaderMaterial
+var accum_mat: ShaderMaterial
+var final_mat: ShaderMaterial
+var heroes = []
+var hero_parent: Node3D
+var objs = {}            # uuid -> {nodes: [main, mask], rec, mats: [[mat, maskmat]]}
+var matpairs = {}        # material index -> [mat, maskmat]
+var burst_nodes = {}     # uuid -> {mm, node, mask}
+var shader_cache = {}
+var tex_cache = {}
+var plan = []            # [{k, i, n, t, cam}]
+var step = -1
+var pending = ""
+var out_dir = ""
+var T0 = 81.2            # hero.gd reads get_parent().T0 for Jade's physics clock (set on hero_parent too)
+var light_uuid = {}
+var t_frames = []
+var maps = {}            # texture-swap timelines (tools/dump_maps.mjs)
+const SEGS = [[-408, 240, -1.0], [240, 352, 82.265], [352, 552, 83.09], [552, 664, 85.56], [664, 1400, 86.385]]   # turn_props.js causeway chunks
+
+func P(rel: String) -> String:
+	return ProjectSettings.globalize_path("res://").path_join(rel).simplify_path()
+
+func _ready() -> void:
+	var a = OS.get_cmdline_user_args(); var i = 0
+	while i < a.size():
+		if a[i].begins_with("--"): A[a[i].substr(2)] = a[i + 1] if i + 1 < a.size() and not a[i + 1].begins_with("--") else "1"
+		i += 1
+	WD = P(A.get("world", "world"))
+	out_dir = P(A.get("out", "out/test")).path_join(A.get("cam", "show"))
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var t0 = Time.get_ticks_msec()
+	idx = JSON.parse_string(FileAccess.get_file_as_string(WD + "/gd/index.json"))
+	tracks = JSON.parse_string(FileAccess.get_file_as_string(WD + "/tracks.json"))
+	t_frames = tracks["t"]
+	var cf = P(A.get("camfile", "world/frames.json" if A.get("cam", "show") == "show" else "out/frames_trio.json"))
+	fcam = JSON.parse_string(FileAccess.get_file_as_string(cf))
+	if FileAccess.file_exists(WD + "/maps.json"): maps = JSON.parse_string(FileAccess.get_file_as_string(WD + "/maps.json"))
+	if FileAccess.file_exists(WD + "/bursts.json"): bursts = JSON.parse_string(FileAccess.get_file_as_string(WD + "/bursts.json"))
+	_build_viewports()
+	_build_env()
+	_build_world()
+	_build_heroes()
+	_build_plan()
+	print("[look] ready in %d ms: %d objects, %d godot frames planned" % [Time.get_ticks_msec() - t0, objs.size(), plan.size()])
+
+# ------------------------------------------------------------------ viewports: 3D (HDR) -> accumulate (HDR) -> final (8-bit); mask pass
+func _sv(hdr: bool, parent: Node, sz: Vector2i = Vector2i(960, 540)) -> SubViewport:
+	var v = SubViewport.new(); v.size = sz; v.use_hdr_2d = hdr; v.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	parent.add_child(v); return v
+
+func _rect(vp: SubViewport, shader: String) -> ShaderMaterial:
+	var cr = ColorRect.new(); cr.size = Vector2(vp.size); var m = ShaderMaterial.new(); m.shader = load("res://look/shaders/%s.gdshader" % shader); cr.material = m; vp.add_child(cr); return m
+
+var bloom_hp: ShaderMaterial
+var bloom_comp: ShaderMaterial
+
+func _build_viewports() -> void:
+	# Nested so that every consumer viewport is an ANCESTOR of what it reads (Godot draws child viewports first: no 1-frame lag):
+	#   SVFINAL { final ; SVMASK ; SVACC { accum ; COMP { comp ; V4 { H4 { V3 { ... H0 { HP { SV3D } } } } } } } }
+	svfinal = _sv(false, self); svfinal.name = "SVFINAL"
+	svmask = _sv(false, svfinal); svmask.name = "SVMASK"; svmask.transparent_bg = false
+	svacc = _sv(true, svfinal); svacc.name = "SVACC"; svacc.transparent_bg = true; svacc.render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER
+	var comp = _sv(true, svacc, Vector2i(480, 270)); comp.name = "BLOOMCOMP"
+	var parent: Node = comp; var vs = []; var hs = []
+	for i in range(4, -1, -1):
+		var sz = Vector2i(960 >> (i + 1), 540 >> (i + 1))
+		var v = _sv(true, parent, sz); v.name = "BV%d" % i
+		var h = _sv(true, v, sz); h.name = "BH%d" % i
+		vs.push_front(v); hs.push_front(h); parent = h
+	var hp = _sv(true, parent); hp.name = "BHP"
+	sv3d = _sv(true, hp); sv3d.msaa_3d = Viewport.MSAA_4X; sv3d.name = "SV3D"
+	bloom_hp = _rect(hp, "bloom_hp"); bloom_hp.set_shader_parameter("u_src", sv3d.get_texture())
+	for i in 5:
+		var mh = _rect(hs[i], "bloom_blur"); mh.set_shader_parameter("u_src", hp.get_texture() if i == 0 else vs[i - 1].get_texture())
+		mh.set_shader_parameter("u_dir", Vector2(1, 0)); mh.set_shader_parameter("u_inv", Vector2(1.0 / hs[i].size.x, 1.0 / hs[i].size.y)); mh.set_shader_parameter("u_kr", [3, 5, 7, 9, 11][i])
+		var mv = _rect(vs[i], "bloom_blur"); mv.set_shader_parameter("u_src", hs[i].get_texture())
+		mv.set_shader_parameter("u_dir", Vector2(0, 1)); mv.set_shader_parameter("u_inv", Vector2(1.0 / vs[i].size.x, 1.0 / vs[i].size.y)); mv.set_shader_parameter("u_kr", [3, 5, 7, 9, 11][i])
+	bloom_comp = _rect(comp, "bloom_comp")
+	for i in 5: bloom_comp.set_shader_parameter("b%d" % i, vs[i].get_texture())
+	root3d = Node3D.new(); root3d.name = "World"; root3d.scale = Vector3.ONE / U; sv3d.add_child(root3d)
+	cam = Camera3D.new(); cam.name = "Cam"; sv3d.add_child(cam); cam.current = true; cam.keep_aspect = Camera3D.KEEP_HEIGHT
+	camm = Camera3D.new(); camm.name = "CamMask"; svmask.add_child(camm); camm.current = true; camm.cull_mask = 2
+	var menv = Environment.new(); menv.background_mode = Environment.BG_COLOR; menv.background_color = Color(0, 0, 0); menv.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	menv.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED; menv.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	camm.environment = menv
+	cam.cull_mask = 1
+	var q = MeshInstance3D.new(); var qm = QuadMesh.new(); qm.size = Vector2(1, 1); q.mesh = qm
+	post_mat = ShaderMaterial.new(); post_mat.shader = load("res://look/shaders/post3d.gdshader"); q.material_override = post_mat
+	if A.get("transpfix", "1") == "1": post_mat.render_priority = -128   # (turn_join) blended objects draw after the post3d quad (it overwrote them: screen texture = opaque pass only)
+	q.extra_cull_margin = 16384.0; q.position = Vector3(0, 0, -1); q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; q.layers = 1
+	cam.add_child(q)
+	accum_mat = _rect(svacc, "accum"); accum_mat.set_shader_parameter("u_src", sv3d.get_texture()); accum_mat.set_shader_parameter("u_bloom", comp.get_texture())
+	final_mat = _rect(svfinal, "final"); final_mat.set_shader_parameter("u_hdr", svacc.get_texture()); final_mat.set_shader_parameter("u_mask", svmask.get_texture())
+	var show = TextureRect.new(); show.texture = svfinal.get_texture(); show.size = Vector2(960, 540); add_child(show)
+
+func _build_env() -> void:
+	env = Environment.new()
+	var sky = Sky.new(); skymat = ShaderMaterial.new(); skymat.shader = load("res://look/shaders/sky.gdshader"); sky.sky_material = skymat
+	sky.process_mode = Sky.PROCESS_MODE_REALTIME; sky.radiance_size = Sky.RADIANCE_SIZE_256
+	env.background_mode = Environment.BG_SKY; env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY; env.ambient_light_energy = 0.55; env.ambient_light_sky_contribution = 1.0
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR; env.tonemap_exposure = 1.0
+	env.ssao_enabled = true; env.ssao_radius = float(A.get("ssao_radius", "0.16")); env.ssao_intensity = float(A.get("ssao_int", "2.0"))
+	env.ssao_power = 1.5; env.ssao_detail = 0.5; env.ssao_light_affect = float(A.get("ssao_light", "1.0")); env.ssao_ao_channel_affect = 0.0
+	env.glow_enabled = false; env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE; env.glow_hdr_threshold = 1.2; env.glow_hdr_scale = 2.0
+	env.glow_hdr_luminance_cap = 64.0; env.glow_bloom = 0.0; env.glow_strength = 1.0; env.glow_normalized = false
+	var lv = [0.0, 0.52, 0.56, 0.6, 0.64, 0.68, 0.0]   # UnrealBloomPass factors lerped with radius 0.6 (5 mips)
+	for k in 7: env.set_glow_level(k, lv[k])
+	env.glow_intensity = 0.35
+	var we = WorldEnvironment.new(); we.environment = env; sv3d.add_child(we)
+	sun = DirectionalLight3D.new(); sun.name = "Sun"; sun.shadow_enabled = true; sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_max_distance = float(A.get("shadow_dist", "60")); sun.shadow_blur = float(A.get("shadow_blur", "1.0")); sun.shadow_bias = 0.03; sun.shadow_normal_bias = 1.0
+	sun.directional_shadow_blend_splits = true; sun.light_specular = 1.0
+	sv3d.add_child(sun)
+	fill = DirectionalLight3D.new(); fill.name = "Fill"; fill.shadow_enabled = false; sv3d.add_child(fill)
+
+# ------------------------------------------------------------------ world
+func _shader(kind: String, defs: Array, cull: int, extra_mode: String = "") -> Shader:
+	var key = kind + "|" + ",".join(defs) + "|" + str(cull) + "|" + extra_mode
+	if shader_cache.has(key): return shader_cache[key]
+	var sh = Shader.new()
+	var culls = ["cull_back", "cull_front", "cull_disabled"]
+	var code = ""
+	if kind == "world":
+		var mode = "diffuse_lambert, specular_schlick_ggx, " + culls[cull]
+		if defs.has("UNLIT") or defs.has("MASK"): mode = "unshaded, " + culls[cull]
+		if extra_mode != "": mode += ", " + extra_mode
+		code = "shader_type spatial;\nrender_mode %s;\n" % mode
+		for d in defs: code += "#define %s\n" % d
+		code += "#include \"res://look/shaders/world.gdshaderinc\"\n"
+	else:
+		code = FileAccess.get_file_as_string("res://look/shaders/%s.gdshader" % kind)
+		if defs.has("MASK"): code = code.replace("shader_type spatial;", "shader_type spatial;\n#define MASK")
+	sh.code = code; shader_cache[key] = sh; return sh
+
+func _tex(id: String) -> Texture2D:
+	if tex_cache.has(id): return tex_cache[id]
+	var rec = null
+	for t in idx["textures"]:
+		if t["id"] == id: rec = t
+	var im = Image.load_from_file(WD + "/png/%s.png" % id)
+	if rec and rec.get("mip", true): im.generate_mipmaps()
+	var tx = ImageTexture.create_from_image(im); tex_cache[id] = tx; return tx
+
+func _tex2(key: String) -> Texture2D:
+	if tex_cache.has("tex2_" + key): return tex_cache["tex2_" + key]
+	var im = Image.load_from_file(WD + "/png/tex2_%s.png" % key); im.generate_mipmaps()
+	var tx = ImageTexture.create_from_image(im); tex_cache["tex2_" + key] = tx; return tx
+
+func _texrec(id: String) -> Dictionary:
+	for t in idx["textures"]:
+		if t["id"] == id: return t
+	return {}
+
+func _v3(a) -> Vector3: return Vector3(float(a[0]), float(a[1]), float(a[2]))
+
+func _make_mat(mi: int, rec: Dictionary) -> Array:
+	var M: Dictionary = idx["mats"][mi]
+	var key: String = str(M.get("key", ""))
+	var typ: String = M["type"]
+	var cull = int(M.get("side", 0))
+	var mat = ShaderMaterial.new(); var mmat = ShaderMaterial.new()
+	if typ == "ShaderMaterial":
+		var sid = str(M.get("shader", ""))
+		var kind = {"sh1": "sea", "sh2": "voidwall"}.get(sid, "")
+		if kind == "": return []
+		mat.shader = _shader(kind, [], 2); mmat.shader = _shader(kind, ["MASK"], 2)
+		for p in [mat, mmat]:
+			for k in M.get("uniforms", {}).keys():
+				var v = M["uniforms"][k]
+				if v is Array and v.size() == 3: p.set_shader_parameter(k, _v3(v))
+				elif v is float or v is int: p.set_shader_parameter(k, float(v))
+		return [mat, mmat]
+	var defs = []; var extra = ""
+	var hero = key.find("|hero") >= 0
+	if typ == "MeshBasicMaterial":
+		defs.append("UNLIT")
+		if M.get("transparent", false) and A.get("transpfix", "1") == "1" and float(M.get("alphaTest", 0)) > 0.0 and int(M.get("blending", 1)) != 2: defs.append("SCISSOR")   # (turn_join --transpfix 1) alpha-tested: opaque pass + alpha scissor
+		elif M.get("transparent", false): defs.append("TRANSP"); extra = "depth_draw_never"
+		if int(M.get("blending", 1)) == 2: extra = "blend_add, depth_draw_never"
+	elif hero: defs.append("HERO")
+	mat.shader = _shader("world", defs, cull, extra)
+	mmat.shader = _shader("world", ["MASK"], cull, "")
+	var masked = hero or key.find("csTag") >= 0
+	for p in [mat, mmat]:
+		p.set_shader_parameter("u_mask_val", 1.0 if masked else 0.0)
+		p.set_shader_parameter("u_color", _v3(M.get("color", [1, 1, 1])))
+		p.set_shader_parameter("u_opacity", float(M.get("opacity", 1.0)))
+		p.set_shader_parameter("u_rough", float(M.get("roughness", 1.0)))
+		p.set_shader_parameter("u_metal", float(M.get("metalness", 0.0)))
+		p.set_shader_parameter("u_emissive", _v3(M.get("emissive", [0, 0, 0])) * float(M.get("emissiveIntensity", 1.0)))
+		p.set_shader_parameter("u_vc", bool(M.get("vertexColors", false)))
+		p.set_shader_parameter("u_inst", rec["kind"] == "inst")
+		if M.has("map") and M["map"] != null:
+			var tid = str(M["map"]); var tr = _texrec(tid)
+			p.set_shader_parameter("u_use_map", true)
+			if tr.get("mag", "linear") == "nearest": p.set_shader_parameter("u_map_nearest", true); p.set_shader_parameter("u_map_n", _tex(tid))
+			else: p.set_shader_parameter("u_map", _tex(tid))
+			var e = tr.get("matrix", [1, 0, 0, 0, 1, 0, 0, 0, 1])
+			p.set_shader_parameter("u_uvx", Basis(Vector3(e[0], e[1], e[2]), Vector3(e[3], e[4], e[5]), Vector3(e[6], e[7], e[8])))
+		if M.has("tri"):
+			p.set_shader_parameter("u_tri", true); p.set_shader_parameter("u_tri_tex", _tex(str(M["tri"]["tex"])))
+			p.set_shader_parameter("u_tri_scale", float(M["tri"]["scale"])); p.set_shader_parameter("u_bump", float(M["tri"]["bump"])); p.set_shader_parameter("u_rough_var", float(M["tri"]["roughVar"]))
+		p.set_shader_parameter("u_paint", key.find("act3paint") >= 0)
+		p.set_shader_parameter("u_strip", key.find("drawnstrip") >= 0)
+		p.set_shader_parameter("u_hanzi", key.find("blockhanzi") >= 0)
+		p.set_shader_parameter("u_r5cull", key.find("r5cull") >= 0)
+		if M.has("paint"): _apply_paint(p, M["paint"])
+	return [mat, mmat]
+
+func _apply_paint(p: ShaderMaterial, U_: Dictionary) -> void:
+	if U_.has("uPlaster"): p.set_shader_parameter("u_plaster", _v3(U_["uPlaster"]))
+	if U_.has("uNoPaint"): p.set_shader_parameter("u_nopaint", float(U_["uNoPaint"]) > 0.5)
+	if U_.has("uLS"):
+		var arr = []
+		for v in U_["uLS"]: arr.append(Vector4(v[0], v[1], v[2], v[3]))
+		p.set_shader_parameter("u_ls", arr)
+	if U_.has("uLSW"): p.set_shader_parameter("u_lsw", float(U_["uLSW"]))
+	if U_.has("uLY"): p.set_shader_parameter("u_ly", Vector2(U_["uLY"][0], U_["uLY"][1]))
+	if U_.has("uLAll"): p.set_shader_parameter("u_lall", float(U_["uLAll"]))
+	if U_.has("uCapA"): p.set_shader_parameter("u_capa", Vector4(U_["uCapA"][0], U_["uCapA"][1], U_["uCapA"][2], U_["uCapA"][3]))
+	if U_.has("uCapB"): p.set_shader_parameter("u_capb", _v3(U_["uCapB"]))
+	if U_.has("uGlow"): p.set_shader_parameter("u_glow", float(U_["uGlow"]))
+	if U_.has("uGlowC"): p.set_shader_parameter("u_glowc", _v3(U_["uGlowC"]))
+
+func _apply_matvals(pair: Array, vals: Dictionary) -> void:
+	for p in pair:
+		_apply_paint(p, vals)
+		if vals.has("color"): p.set_shader_parameter("u_color", _v3(vals["color"]))
+		if vals.has("emissive"): p.set_shader_parameter("u_emissive", _v3(vals["emissive"]))
+		if vals.has("opacity"): p.set_shader_parameter("u_opacity", float(vals["opacity"]))
+		for k in ["uT", "uCrack"]:
+			if vals.has(k): p.set_shader_parameter(k, float(vals[k]))
+		for k in ["uBg", "uMinor", "uMajor"]:
+			if vals.has(k): p.set_shader_parameter(k, _v3(vals[k]))
+
+func _xf(m: Array) -> Transform3D:
+	return Transform3D(Basis(Vector3(m[0], m[1], m[2]), Vector3(m[4], m[5], m[6]), Vector3(m[8], m[9], m[10])), Vector3(m[12], m[13], m[14]))
+
+func _build_world() -> void:
+	var t0 = Time.get_ticks_msec()
+	for rec in idx["objs"]:
+		var mi = int(rec["mat"])
+		if not matpairs.has(mi): matpairs[mi] = _make_mat(mi, rec)
+		var pair: Array = matpairs[mi]
+		if pair.is_empty(): continue   # sky sphere: Godot's sky
+		var bytes = FileAccess.get_file_as_bytes(WD + "/" + rec["bin"])
+		var sec: Dictionary = rec["sec"]
+		var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = bytes.slice(sec["pos"][0], sec["pos"][0] + sec["pos"][1]).to_vector3_array()
+		arrays[Mesh.ARRAY_NORMAL] = bytes.slice(sec["nrm"][0], sec["nrm"][0] + sec["nrm"][1]).to_vector3_array()
+		if sec.has("col"): arrays[Mesh.ARRAY_COLOR] = bytes.slice(sec["col"][0], sec["col"][0] + sec["col"][1]).to_color_array()
+		if sec.has("uv"): arrays[Mesh.ARRAY_TEX_UV] = bytes.slice(sec["uv"][0], sec["uv"][0] + sec["uv"][1]).to_vector2_array()
+		var flags = 0
+		for c in [["c0", Mesh.ARRAY_CUSTOM0, Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT], ["c1", Mesh.ARRAY_CUSTOM1, Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT], ["c2", Mesh.ARRAY_CUSTOM2, Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT]]:
+			if sec.has(c[0]):
+				arrays[c[1]] = bytes.slice(sec[c[0]][0], sec[c[0]][0] + sec[c[0]][1]).to_float32_array()
+				flags |= Mesh.ARRAY_CUSTOM_RGBA_FLOAT << c[2]
+		arrays[Mesh.ARRAY_INDEX] = bytes.slice(sec["idx"][0], sec["idx"][0] + sec["idx"][1]).to_int32_array()
+		var am = ArrayMesh.new(); am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
+		var node: GeometryInstance3D; var mnode: GeometryInstance3D
+		var is_burst = bursts.has("s") and _burst_index(rec["uuid"]) >= 0
+		if rec["kind"] == "inst":
+			var mm = MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_custom_data = true; mm.mesh = am
+			if sec.has("mm"):
+				mm.instance_count = int(rec["ninst"]); mm.buffer = bytes.slice(sec["mm"][0], sec["mm"][0] + sec["mm"][1]).to_float32_array()
+			else: mm.instance_count = 0
+			var n1 = MultiMeshInstance3D.new(); n1.multimesh = mm; node = n1
+			var n2 = MultiMeshInstance3D.new(); n2.multimesh = mm; mnode = n2
+			if is_burst: burst_nodes[rec["uuid"]] = {"mm": mm, "node": n1, "mask": n2, "k": _burst_index(rec["uuid"])}
+		else:
+			var n1 = MeshInstance3D.new(); n1.mesh = am; node = n1
+			var n2 = MeshInstance3D.new(); n2.mesh = am; mnode = n2
+		node.material_override = pair[0]; mnode.material_override = pair[1]
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if rec.get("cast", false) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if str(idx["mats"][int(rec["mat"])]["type"]) == "MeshBasicMaterial": node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mnode.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.layers = 1; mnode.layers = 2
+		node.extra_cull_margin = 64.0 if not rec.has("voidwall") else 16384.0; mnode.extra_cull_margin = node.extra_cull_margin
+		var xf = _xf(rec["matrix"])
+		node.transform = xf; mnode.transform = xf
+		root3d.add_child(node); root3d.add_child(mnode)
+		var tr = tracks["objs"].get(rec["uuid"], {})
+		if tr.has("m0"): node.transform = _xf(tr["m0"]); mnode.transform = node.transform
+		if tr.has("mat0"): _apply_matvals(pair, tr["mat0"][0])
+		objs[rec["uuid"]] = {"nodes": [node, mnode], "rec": rec, "pair": pair, "tr": tr}
+		if str(idx["mats"][mi].get("key", "")).find("drawnstrip") >= 0:
+			# the strip's saturation is a closure uniform in the engine (turn.js roadState): sat 0.05 until the chunk's click, then up
+			var x = float(rec["matrix"][12]); var seg = 0
+			for j in SEGS.size():
+				if x >= SEGS[j][0] - 0.01 and x < SEGS[j][1] - 0.01: seg = j
+			objs[rec["uuid"]]["seg"] = seg
+			# one material per strip mesh (shared materials would mix chunks)
+			var own = [pair[0].duplicate(), pair[1].duplicate()]; node.material_override = own[0]; mnode.material_override = own[1]; objs[rec["uuid"]]["pair"] = own
+		if maps.has("objs") and maps["objs"].has(rec["uuid"]):
+			var own2 = [pair[0].duplicate(), pair[1].duplicate()]; node.material_override = own2[0]; mnode.material_override = own2[1]; objs[rec["uuid"]]["pair"] = own2
+			objs[rec["uuid"]]["maps"] = maps["objs"][rec["uuid"]]
+	print("[look] world built in %d ms" % (Time.get_ticks_msec() - t0))
+
+func _burst_index(uuid: String) -> int:
+	if not bursts.has("s") or bursts["s"].is_empty(): return -1
+	var s0: Array = bursts["s"][0]
+	for k in s0.size():
+		if s0[k]["uuid"] == uuid: return k
+	return -1
+
+# ------------------------------------------------------------------ heroes (bake-off cast, v7 flags passed on the command line)
+func _build_heroes() -> void:
+	hero_parent = Node3D.new(); hero_parent.name = "Heroes"; hero_parent.set_script(load("res://look/hero_parent.gd")); sv3d.add_child(hero_parent)
+	var sj = JSON.parse_string(FileAccess.get_file_as_string(P(COMMON + "/scene_82_86.json")))
+	for h in ["max", "charlie", "jade"]:
+		var H = load("res://scripts/hero.gd").new(); H.name = h
+		hero_parent.add_child(H); H.setup(h, P(COMMON), sj); heroes.append(H)
+	# look: engine hero material (MeshStandard roughness 0.75 + hero fill/rim, colour-script exempt) on bodies, straps, hair;
+	# guitars keep a plain lit material (the engine does not hero-patch them, so the colour script grades them).
+	for H in heroes:
+		var gnodes = []
+		if H.guitar != null: gnodes = H.guitar.find_children("*", "MeshInstance3D", true, false)
+		for mi in H.find_children("*", "MeshInstance3D", true, false):
+			var is_g = gnodes.has(mi)
+			_hero_look(mi, not is_g)
+
+func _hero_look(mi: MeshInstance3D, hero: bool) -> void:
+	if mi.mesh == null or mi.has_meta("look_done"): return
+	mi.set_meta("look_done", true)
+	var dupe = MeshInstance3D.new(); dupe.mesh = mi.mesh; dupe.skin = mi.skin; dupe.transform = mi.transform; dupe.set_meta("look_done", true)
+	for k in mi.mesh.get_surface_count():
+		var src: Material = mi.get_active_material(k)
+		var dbl = src is BaseMaterial3D and src.cull_mode == BaseMaterial3D.CULL_DISABLED
+		var m = ShaderMaterial.new(); m.shader = _shader("world", ["HERO"] if hero else [], 2 if dbl else 0)
+		var mm = ShaderMaterial.new(); mm.shader = _shader("world", ["MASK"], 2 if dbl else 0)
+		mm.set_shader_parameter("u_mask_val", 1.0 if hero else 0.0)
+		if src is BaseMaterial3D:
+			var c: Color = src.albedo_color.srgb_to_linear()
+			m.set_shader_parameter("u_color", Vector3(c.r, c.g, c.b))
+			if src.albedo_texture != null: m.set_shader_parameter("u_use_map", true); m.set_shader_parameter("u_map", src.albedo_texture)
+			m.set_shader_parameter("u_rough", 0.75 if hero else src.roughness)
+			m.set_shader_parameter("u_metal", 0.0 if hero else src.metallic)
+		mi.set_surface_override_material(k, m)
+		dupe.set_surface_override_material(k, mm)
+	mi.layers = 1
+	dupe.layers = 2; dupe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.add_sibling(dupe)
+	if mi.skeleton != NodePath(""): dupe.skeleton = mi.skeleton
+
+# ------------------------------------------------------------------ plan: one Godot frame per motion-blur sub-frame of the reference
+func _build_plan() -> void:
+	var nsub = int(A.get("nsub", "8"))
+	var fr = A.get("frames", "0:150").split(":"); var a = int(fr[0]); var b = int(fr[1])
+	var calls: Array = fcam["calls"]
+	# pre-roll (springs / IK / physics warm-up): plain frames at 30 fps before the first planned frame
+	var pre = int(A.get("preroll", "6"))
+	var c0 = _subs(calls[a], 1)[0]
+	for j in range(pre, 0, -1):
+		for i in nsub: plan.append({"k": a, "i": -1, "n": nsub, "t": float(calls[a]["t"]) - j / 30.0 + i * 0.33 / 30.0 / nsub, "cam": c0["cam"], "warm": true})
+	for k in range(a, b):
+		var subs = _subs(calls[k], nsub)
+		for i in subs.size(): plan.append({"k": k, "i": i, "n": subs.size(), "t": float(subs[i]["t"]), "cam": subs[i]["cam"]})
+	T0 = float(plan[0]["t"]); hero_parent.T0 = T0
+
+func _subs(call: Dictionary, nsub: int) -> Array:
+	var s = []
+	for x in call["log"]:
+		if x["k"] == "sub" and x["mode"] == "sub": s.append(x)
+	if s.is_empty():
+		for x in call["log"]:
+			if x["k"] == "final": s.append(x); break
+	if nsub == 1: return [s[0]]
+	return s
+
+# ------------------------------------------------------------------ per frame
+func _process(_dt: float) -> void:
+	if pending != "":
+		svfinal.get_texture().get_image().save_png(pending)
+		if not A.has("mode"): svmask.get_texture().get_image().save_png(pending.get_base_dir().path_join("m" + pending.get_file().substr(1)))
+		pending = ""
+	step += 1
+	if step >= plan.size():
+		print("[look] done"); get_tree().quit(); return
+	var p: Dictionary = plan[step]
+	var t: float = p["t"]
+	_set_camera(p["cam"])
+	_set_world(t, int(p["k"]), int(p["i"]))
+	for H in heroes: H.pose_at(t)
+	# accumulation: clear on the first sub-frame of every output frame
+	var i = int(p["i"])
+	if i <= 0: svacc.render_target_clear_mode = SubViewport.CLEAR_MODE_ONCE
+	accum_mat.set_shader_parameter("u_inv_n", 1.0 / float(p["n"]) if i >= 0 else 1.0)
+	if i == int(p["n"]) - 1:
+		_set_ui(int(p["k"]))
+		pending = out_dir.path_join(("f%04d.png" % int(p["k"])) if not A.has("mode") else ("f%04d_%s.png" % [int(p["k"]), A["mode"]]))
+
+func _set_ui(k: int) -> void:
+	var f = WD + "/ui/u%04d.png" % k
+	if A.get("ui", "1") == "1" and FileAccess.file_exists(f):
+		final_mat.set_shader_parameter("u_ui", ImageTexture.create_from_image(Image.load_from_file(f))); final_mat.set_shader_parameter("u_ui_on", true)
+	else: final_mat.set_shader_parameter("u_ui_on", false)
+
+func _set_camera(c: Dictionary) -> void:
+	var q = c["q"]; var pp = c["p"]
+	var xf = Transform3D(Basis(Quaternion(q[0], q[1], q[2], q[3])), Vector3(pp[0], pp[1], pp[2]) / U)
+	for cm in [cam, camm]:
+		cm.global_transform = xf; cm.fov = float(c["fov"]); cm.near = float(c["near"]) / U; cm.far = float(c["far"]) / U
+		cm.keep_aspect = Camera3D.KEEP_HEIGHT
+
+func _fidx(t: float) -> Array:
+	var f = (t - float(t_frames[0])) * 30.0
+	var n = t_frames.size()
+	f = clamp(f, 0.0, n - 1.0)
+	var i0 = int(floor(f + 1e-6)); var i1 = min(i0 + 1, n - 1)
+	return [i0, i1, f - i0]
+
+func _lerpv(a, b, w: float):
+	if a is Dictionary and b is Dictionary:
+		var o = {}
+		for k in a: o[k] = _lerpv(a[k], b[k], w) if b.has(k) else a[k]
+		return o
+	if a is Array:
+		var o = []
+		for j in a.size(): o.append(_lerpv(a[j], b[j], w))
+		return o
+	if (a is float or a is int) and (b is float or b is int): return lerp(float(a), float(b), w)
+	return a
+
+func _set_world(t: float, k: int, i: int) -> void:
+	var fi = _fidx(t); var i0: int = fi[0]; var i1: int = fi[1]; var w: float = fi[2]
+	var g0: Dictionary = tracks["glob"][i0]; var g1: Dictionary = tracks["glob"][i1]
+	var G = func(path: Array):
+		var a = g0; var b = g1
+		for key in path: a = a[key]; b = b[key]
+		return _lerpv(a, b, w)
+	var RS = RenderingServer
+	RS.global_shader_parameter_set("g_flat", G.call(["G", "uFlat"]))
+	RS.global_shader_parameter_set("g_value_keep", G.call(["G", "uValueKeep"]))
+	RS.global_shader_parameter_set("g_paint_r", G.call(["G", "uPaintR"]))
+	RS.global_shader_parameter_set("g_paint_w", G.call(["G", "uPaintW"]))
+	RS.global_shader_parameter_set("g_paint_c", _v3(G.call(["G", "uPaintC"])))
+	RS.global_shader_parameter_set("g_accent", G.call(["PAINT_U", "uAccent"]))
+	RS.global_shader_parameter_set("g_hero_fill", G.call(["HERO_U", "uHeroFill"]))
+	RS.global_shader_parameter_set("g_hero_rim", G.call(["HERO_U", "uHeroRim"]))
+	RS.global_shader_parameter_set("g_rim_col", _v3(G.call(["HERO_U", "uRimCol"])))
+	RS.global_shader_parameter_set("g_time", t)
+	if A.has("dbg"): print("[dbg] t %.4f flat %s vk %s accent %s envInt %s amb %s" % [t, G.call(["G", "uFlat"]), G.call(["G", "uValueKeep"]), G.call(["PAINT_U", "uAccent"]), G.call(["envInt"]), env.ambient_light_energy])
+	var sd = _v3(G.call(["env", "uSunDir"])).normalized()
+	RS.global_shader_parameter_set("g_sun_dir", sd)
+	# post params
+	var par = func(k2): return G.call(["params", k2])
+	post_mat.set_shader_parameter("u_atmos", par.call("atmos")); post_mat.set_shader_parameter("u_dist_offset", par.call("distOffset"))
+	post_mat.set_shader_parameter("u_rays", par.call("rays")); post_mat.set_shader_parameter("u_dof", par.call("dof")); post_mat.set_shader_parameter("u_focus", par.call("focus"))
+	for k2 in ["uDensity", "uHeightFall", "uSeaY"]:
+		post_mat.set_shader_parameter({"uDensity": "u_density", "uHeightFall": "u_height_fall", "uSeaY": "u_sea_y"}[k2], G.call(["atmos", k2]))
+	env.ssao_enabled = false
+	post_mat.set_shader_parameter("u_ao", float(par.call("ao")) * float(A.get("ao_k", "0.8")))
+	post_mat.set_shader_parameter("u_ao_scale", float(A.get("ao_scale", "1.25")))
+	post_mat.set_shader_parameter("u_noise_seed", float(step % 64))
+	bloom_comp.set_shader_parameter("u_strength", float(par.call("bloom")) * float(A.get("glow_k", "1.0")))
+	bloom_comp.set_shader_parameter("u_radius", float(G.call(["bloom", "r"])))
+	bloom_hp.set_shader_parameter("u_th", float(G.call(["bloom", "th"])))
+	env.ambient_light_energy = 1.0
+	var mode = A.get("mode", "full")
+	if mode == "noatmos" or mode == "nopost": post_mat.set_shader_parameter("u_atmos", 0.0); post_mat.set_shader_parameter("u_rays", 0.0)
+	if mode == "noao" or mode == "nopost": post_mat.set_shader_parameter("u_ao", 0.0)
+	if mode == "nopost" or mode.find("0") >= 0: post_mat.set_shader_parameter("u_dof", 0.0); bloom_comp.set_shader_parameter("u_strength", 0.0); post_mat.set_shader_parameter("u_atmos", 0.0); post_mat.set_shader_parameter("u_rays", 0.0); post_mat.set_shader_parameter("u_ao", 0.0)
+	skymat.set_shader_parameter("u_env_int", float(G.call(["envInt"])))
+	if A.get("mode", "").find("amb0") >= 0: skymat.set_shader_parameter("u_env_int", 0.0); skymat.set_shader_parameter("u_hemi_i", 0.0)
+	# final pass
+	for k2 in ["uTone", "uExposure", "uFlatGain", "uVignette", "uGrain", "uGrade", "uSat", "uContrast", "uCsOn", "uCsSat", "uCsTintAmt", "uCsKeepAmt", "uCsProtL", "uCsProtSat", "uK8Lift"]:
+		if g0["fin"].has(k2): final_mat.set_shader_parameter(k2, float(G.call(["fin", k2])))
+	final_mat.set_shader_parameter("uCsTint", _v3(G.call(["fin", "uCsTint"])))
+	final_mat.set_shader_parameter("uTime", float(g0["fin"]["uTime"]))   # the engine's final pass runs at the frame time (grain seed)
+	# r5 column cull (constant over the shot)
+	if not has_meta("r5set"):
+		set_meta("r5set", true)
+		var r5 = g0["r5"]; var aa = []; var hh = PackedFloat32Array()
+		for j in 64:
+			aa.append(Vector4(r5["a"][j][0], r5["a"][j][1], r5["a"][j][2], r5["a"][j][3]) if j < int(r5["n"]) else Vector4())
+			hh.append(float(r5["h"][j]) if j < int(r5["n"]) else 0.0)
+		for mi in matpairs:
+			for p in matpairs[mi]:
+				p.set_shader_parameter("u_r5n", int(r5["n"])); p.set_shader_parameter("u_r5a", aa); p.set_shader_parameter("u_r5h", hh)
+	# lights
+	for u in tracks["lights"]:
+		var L = tracks["lights"][u]; var l0 = L["l"][i0]; var l1 = L["l"][i1]
+		var inten = lerp(float(l0["i"]), float(l1["i"]), w)
+		if l0["g"] != null:   # hemisphere
+			skymat.set_shader_parameter("u_hemi_sky", _v3(l0["c"])); skymat.set_shader_parameter("u_hemi_ground", _v3(l0["g"])); skymat.set_shader_parameter("u_hemi_i", 0.0 if A.get("mode", "").find("amb0") >= 0 else inten)
+			continue
+		if inten <= 0.0 or l0["tg"] == null: continue
+		var m0 = L["m"][i0]; var m1 = L["m"][i1]
+		var pos = _v3([m0[12], m0[13], m0[14]]).lerp(_v3([m1[12], m1[13], m1[14]]), w)
+		var tg = _v3(l0["tg"]).lerp(_v3(l1["tg"]), w)
+		var lt: DirectionalLight3D = sun if bool(light_uuid.get(u, _is_sun(u))) else fill
+		lt.light_color = Color(l0["c"][0], l0["c"][1], l0["c"][2]).linear_to_srgb(); lt.light_energy = inten / PI   # Godot light colours are sRGB
+		var md = A.get("mode", "")
+		if A.has("dbg"): print("[dbg] light %s sun=%s pos %s tg %s energy %.3f -Z %s" % [u.substr(0, 8), lt == sun, pos, tg, lt.light_energy, -lt.global_transform.basis.z])
+		if (md.find("sun0") >= 0 and lt == sun) or (md.find("fill0") >= 0 and lt == fill): lt.light_energy = 0.0
+		if lt == sun:
+			# the engine's sun shadow is an ortho box +-700 u around the light target (the heroes): beyond it nothing is shadowed.
+			# Godot's PSSM covers camera distance instead: end the shadow where the engine's box ends along the view.
+			var camp = cam.global_position * U
+			sun.directional_shadow_max_distance = (camp.distance_to(tg) + float(A.get("shadow_box", "700"))) / U
+			sun.directional_shadow_fade_start = 0.97
+		lt.global_transform = Transform3D(Basis.looking_at((tg - pos).normalized(), Vector3.UP if abs((tg - pos).normalized().y) < 0.99 else Vector3.RIGHT), Vector3.ZERO)
+	# objects
+	for u in objs:
+		var O = objs[u]; var tr: Dictionary = O["tr"]
+		if tr.is_empty(): continue
+		var v = tr.get("v", 1)
+		var vis = (int(v[i0]) if v is Array else int(v)) == 1
+		for n in O["nodes"]: n.visible = vis
+		if tr.has("m") and vis:
+			var a = tr["m"][i0]; var b = tr["m"][i1]
+			if a != null and b != null:
+				var xf = _xf(_lerpv(a, b, w)); xf.basis = xf.basis.orthonormalized() * Basis.from_scale(_xf(a).basis.get_scale().lerp(_xf(b).basis.get_scale(), w))
+				for n in O["nodes"]: n.transform = xf
+		if tr.has("mat") and vis:
+			var ma = tr["mat"][i0]; var mb = tr["mat"][i1]
+			if ma != null and mb != null: _apply_matvals(O["pair"], _lerpv(ma[0], mb[0], w) if ma[0].keys() == mb[0].keys() else ma[0])
+	# causeway chunk saturation (turn.js roadState) + texture swaps
+	for u in objs:
+		var O = objs[u]
+		if O.has("seg"):
+			var te: float = SEGS[O["seg"]][2]; var sat = 1.0
+			if te > 0.0:
+				var sn = round(te * 30.0) / 30.0; var ss = t - sn
+				sat = 0.05 if ss < 0.0 else 0.05 + 0.95 * smoothstep(0.0, 0.35, ss)
+			for p in O["pair"]: p.set_shader_parameter("u_strip_sat", sat)
+		if O.has("maps"):
+			var key = O["maps"][i0]
+			if key != null and O.get("mapkey", "") != key:
+				O["mapkey"] = key
+				var tx = _tex2(key)
+				for p in O["pair"]: p.set_shader_parameter("u_map_n", tx); p.set_shader_parameter("u_map", tx)
+	# bursts (exact sub-frame states)
+	if not burst_nodes.is_empty():
+		var bi = clamp(k * 8 + max(i, 0) - int(t_frames[0] * 30.0 - round(t_frames[0] * 30.0)), 0, bursts["s"].size() - 1)
+		bi = _burst_step(t)
+		var st: Array = bursts["s"][bi]
+		for u in burst_nodes:
+			var B = burst_nodes[u]; var s: Dictionary = st[B["k"]]
+			var n = int(s["n"]); var buf = PackedFloat32Array(); buf.resize(n * 16)
+			var m: Array = s["m"]; var c = s["c"]
+			for j in n:
+				for r in 3:
+					for cc in 4: buf[j * 16 + r * 4 + cc] = m[j * 16 + cc * 4 + r]
+				buf[j * 16 + 12] = c[j * 3] if c != null else 1.0; buf[j * 16 + 13] = c[j * 3 + 1] if c != null else 1.0; buf[j * 16 + 14] = c[j * 3 + 2] if c != null else 1.0; buf[j * 16 + 15] = 0.0
+			B["mm"].instance_count = n
+			if n > 0: B["mm"].buffer = buf
+			B["node"].visible = int(s["v"]) == 1 and n > 0; B["mask"].visible = B["node"].visible
+			var pr = objs[u]["pair"]
+			for p in pr:
+				p.set_shader_parameter("u_emissive", _v3(s["em"]) * float(s["ei"])); p.set_shader_parameter("u_color", _v3(s["col"]))
+				p.set_shader_parameter("u_inst", true)
+
+func _burst_step(t: float) -> int:
+	var ts: Array = bursts["t"]; var best = 0; var bd = 1e9
+	var guess = int(clamp((t - float(ts[0])) * 240.0, 0, ts.size() - 1))
+	for j in range(max(0, guess - 24), min(ts.size(), guess + 24)):
+		var d = abs(float(ts[j]) - t)
+		if d < bd: bd = d; best = j
+	return best
+
+func _is_sun(u: String) -> bool:
+	var L = tracks["lights"][u]
+	var sunish = false
+	for x in L["l"]:
+		if float(x["i"]) > 2.0: sunish = true
+	light_uuid[u] = sunish
+	return sunish

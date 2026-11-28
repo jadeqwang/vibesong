@@ -1,5 +1,8 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
+## 2026-11-28 ROUND 4: items 1+2 of round-3 handoff DONE
+(1) playthru wiring committed 48a7dee (QA parity 0 diffs; log engine/checkpoints/playthru_wire.md). (2) Native Godot act-3 world 81.367-86.385 at oracle parity (world dE 2.218 vs 2.224 oracle), project bakeoff/godot_native/, page docs/pages/godot_world_port_local/ (gw1), log engine/checkpoints/godot_world_port.md. playthru world/ helpers UNCOMMITTED in ~/Documents/playthru (needs Jade review + scan before push). Open questions for Jade in both checkpoints. Machine shared with another Claude: GPU via `flock /tmp/vibesong-gpu.lock` + nvidia-smi check.
+
 ## 2026-11-28 ROUND 3: READ docs/handoff_2026-11-28_round3.md FIRST
 Godot move under way: playthru Phase 1 pushed (public), turn join decided (81.367 + 4-frame fade), pre-turn 2D stays engine. Nothing running; next-session options in the handoff.
 

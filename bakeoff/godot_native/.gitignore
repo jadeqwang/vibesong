@@ -1,0 +1,4 @@
+# regenerable, heavy (engine/checkpoints/godot_world_port.md)
+out/
+.godot/
+cache/

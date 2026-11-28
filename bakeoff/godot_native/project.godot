@@ -1,0 +1,32 @@
+config_version=5
+
+[application]
+config/name="godot_native"
+run/main_scene="res://look/main.tscn"
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/vsync/vsync_mode=0
+
+[physics]
+common/physics_ticks_per_second=120
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+lights_and_shadows/directional_shadow/size=8192
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+anti_aliasing/quality/msaa_3d=2
+
+[shader_globals]
+g_flat={"type":"float","value":0.0}
+g_value_keep={"type":"float","value":0.35}
+g_accent={"type":"float","value":1.0}
+g_paint_r={"type":"float","value":-1.0}
+g_paint_w={"type":"float","value":160.0}
+g_paint_c={"type":"vec3","value":Vector3(0, 0, 0)}
+g_time={"type":"float","value":81.4}
+g_sun_dir={"type":"vec3","value":Vector3(0.971, 0.130, -0.200)}
+g_hero_fill={"type":"float","value":0.42}
+g_hero_rim={"type":"float","value":0.55}
+g_rim_col={"type":"vec3","value":Vector3(1, 0.72, 0.42)}
