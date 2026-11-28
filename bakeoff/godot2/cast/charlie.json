@@ -1,0 +1,200 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "charlie: translation of bakeoff/godot/scripts/hero.gd + main.gd constants (2026-11-28 wiring). Paths relative to this file. NOT yet run in Godot: first run = compare its dump to bakeoff/godot/out/v7 with qa/tools/verdict_diff.py.",
+ "id": "charlie",
+ "model": "../../common/characters/charlie.glb",
+ "height_m": 1.582,
+ "timemap": "../../common/anim/timemap_charlie.json",
+ "clips": {
+  "song": "../../common/anim/charlie_walkstrum_song.glb",
+  "song_t0": 81.4,
+  "take": "../../common/anim/charlie_walkstrum.glb",
+  "loop_window": [
+   1.25,
+   2.75
+  ],
+  "fade_s": 0.3
+ },
+ "start_t": "timemap:tA",
+ "present_from": 81.8,
+ "active_range": [
+  81.8,
+  86.38
+ ],
+ "placement": {
+  "mode": "fit_path",
+  "path_file": "../../common/scene_82_86.json",
+  "path_key": "heroes/charlie/hips_xz_30fps",
+  "fit_to": 86.38
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "instrument": {
+  "config": "../instruments/acoustic.json",
+  "placement": {
+   "cx": -0.09,
+   "cy": 0.11,
+   "up": 14.0,
+   "fw": 10.0,
+   "tilt": 10.0,
+   "strum_x": 0.07
+  },
+  "fret_hold": {
+   "pose": "../../common/fret/pose_charlie_acoustic_A5.json",
+   "apply": false
+  },
+  "natural": {
+   "params": {
+    "flex": 14.0,
+    "abd": 33.0,
+    "elbowA": 95.0,
+    "gap": 0.03,
+    "wflex": -6.0,
+    "amp": 0.085,
+    "wshare": 1.0,
+    "hingeMix": 0.5,
+    "clav": 3.0,
+    "up": 24.0,
+    "fw": 26.0,
+    "tiltMax": 14.0,
+    "seed": 7
+   }
+  },
+  "solve_range": [
+   82.056,
+   86.38
+  ]
+ },
+ "legacy_prop_throw": {
+  "bone": "Spring_Cap1",
+  "hand": "Right",
+  "window": "timemap:marks/hat_main/window",
+  "release": "timemap:marks/hat_main/release",
+  "tag": "timemap:marks/hat_main/tag",
+  "catch": "timemap:marks/hat_main/catch",
+  "grab_offset_s": 0.14,
+  "path_offsets_s": [
+   0,
+   0.14,
+   0.22,
+   0.3,
+   0.4,
+   0.64
+  ],
+  "reach_until_offset_s": 0.18,
+  "follow_after_offset_s": 0.27,
+  "target": [
+   12.44,
+   1.0,
+   0.0
+  ],
+  "hair_prefix": "hair_hatless",
+  "hair_node": "hair_hatless_P13"
+ },
+ "options": {
+  "spread": {
+   "engine": {
+    "offset": {
+     "vector": [
+      0,
+      0,
+      -0.1
+     ],
+     "ease": [
+      84.3,
+      84.9
+     ]
+    }
+   }
+  },
+  "walk": {
+   "real": {
+    "clips": {
+     "song": "../../common/anim/charlie_walkreal_song.glb",
+     "take": "../../common/anim/charlie_walkreal.glb",
+     "loop_window": [
+      0.5,
+      2.1
+     ]
+    },
+    "timemap": "../../common/anim/timemap_charlie_walkreal.json",
+    "placement": {
+     "mode": "fixed",
+     "position": "timemap:walk_weight/place"
+    },
+    "offset": {
+     "vector": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "carriage": {
+   "vB2": {
+    "clips": {
+     "song": "../../common/anim/carriage/charlie_walkreal_vB2_song.glb",
+     "take": "../../common/anim/carriage/charlie_walkreal_vB2.glb"
+    }
+   }
+  },
+  "guitar": {
+   "natural": {
+    "instrument": {
+     "legacy_layer": "natural"
+    }
+   }
+  },
+  "strap": {
+   "v2": {
+    "instrument": {
+     "strap": {
+      "mode": "surface",
+      "qa_gaps": true
+     }
+    }
+   }
+  },
+  "fret": {
+   "hold": {
+    "instrument": {
+     "fret_hold": {
+      "apply": true
+     }
+    }
+   }
+  },
+  "hair": {
+   "curls": {
+    "legacy_prop_throw": {
+     "hair_node": "hair_hatless"
+    }
+   },
+   "T1": {
+    "legacy_prop_throw": {
+     "hair_node": "hair_hatless_T1"
+    }
+   },
+   "T2": {
+    "legacy_prop_throw": {
+     "hair_node": "hair_hatless_T2"
+    }
+   },
+   "T3": {
+    "legacy_prop_throw": {
+     "hair_node": "hair_hatless_T3"
+    }
+   }
+  }
+ }
+}

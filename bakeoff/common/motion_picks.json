@@ -1,0 +1,47 @@
+{
+ "format": "playthru-motion-picks-v1",
+ "notes": "Mocap clips this production uses. 100STYLE clips are CC BY 4.0, CMU is free-use with acknowledgement; ids per the toolkit's motion/catalog.example.json. 'for' text and segment_s are to be confirmed against bakeoff/common/anim and engine/out/dev/walk_mix (not re-derived in the wiring pass).",
+ "picks": [
+  {
+   "clip": "100style.monk_fw",
+   "use": "picture",
+   "for": "Max + Charlie real walk (walkreal clips, trio walk v7)"
+  },
+  {
+   "clip": "100style.neutral_fw",
+   "use": "picture",
+   "for": "pitch reference for the walk takes"
+  },
+  {
+   "clip": "cmu.07_01",
+   "use": "analysis",
+   "for": "gait QA calibration"
+  },
+  {
+   "clip": "cmu.07_02",
+   "use": "analysis",
+   "for": "gait QA calibration"
+  },
+  {
+   "clip": "cmu.08_01",
+   "use": "analysis",
+   "for": "gait QA calibration"
+  },
+  {
+   "clip": "cmu.08_02",
+   "use": "analysis",
+   "for": "gait QA calibration"
+  },
+  {
+   "clip": "cmu.35_01",
+   "use": "analysis",
+   "for": "gait QA calibration"
+  },
+  {
+   "clip": "cmu.35_02",
+   "use": "analysis",
+   "for": "gait QA calibration"
+  }
+ ],
+ "extra_credits": []
+}

@@ -1,0 +1,96 @@
+{
+ "id": "max",
+ "notes": "playthru-schema translation of max.json (old config kept beside it). Written 2026-11-28 by the playthru wiring pass; NOT yet run through cast/build.py (the shipped max.glb was built by the old tools; run build.py into a scratch out dir and diff before trusting).",
+ "source": "../../_raw/bakeoff_3d/max_hy31/model_glb.glb",
+ "work_dir": "../../_work/max",
+ "prep_blend": "../../_work/max/prep.blend",
+ "out_blend": "../../_work/max/rig.blend",
+ "out": "../../characters/max.glb",
+ "height": 1.6257,
+ "lm": {
+  "arm": [
+   0.165,
+   0,
+   1.3
+  ],
+  "elbow": [
+   0.258,
+   0,
+   1.03
+  ],
+  "wrist": [
+   0.318,
+   0,
+   0.775
+  ],
+  "handtip": [
+   0.352,
+   0,
+   0.625
+  ],
+  "upleg": [
+   0.09,
+   0,
+   0.84
+  ],
+  "knee": [
+   0.105,
+   0,
+   0.46
+  ],
+  "ankle": [
+   0.14,
+   0,
+   0.09
+  ],
+  "clav_x": 0.03,
+  "clav_z": 1.35,
+  "spine": {
+   "Hips": 0.87,
+   "Spine": 0.96,
+   "Spine1": 1.07,
+   "Spine2": 1.19,
+   "Neck": 1.37,
+   "Head": 1.45,
+   "HeadTop_End": 1.6
+  },
+  "armpit_z": 1.19
+ },
+ "springs": [
+  {
+   "names": [
+    "Spring_HairTop1"
+   ],
+   "pts": [
+    [
+     0,
+     0.0,
+     1.555
+    ],
+    [
+     0,
+     -0.005,
+     1.625
+    ]
+   ],
+   "parent": "Head"
+  }
+ ],
+ "regions": [
+  {
+   "bone": "Spring_HairTop1",
+   "mask": "(z>1.545)&(lum<80)",
+   "w": "np.clip((z-1.545)/0.04,0,1)"
+  }
+ ],
+ "arm_r_max": 0.09,
+ "cut_d": 0.13,
+ "comp_vox": 0.004,
+ "fill_cuts": true,
+ "armpit_split": {
+  "apex_dz": 0.03,
+  "smooth_extra": 40,
+  "med_x": 0.04,
+  "upleg_zmax": 1.0
+ }
+}

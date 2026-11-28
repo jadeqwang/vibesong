@@ -1,0 +1,18 @@
+{
+ "format": "playthru-shots-v1",
+ "camera_fps": 30,
+ "shots": {
+  "show": {
+   "mode": "track",
+   "file": "../common/scene_82_86.json",
+   "key": "cameras/show",
+   "fps_key": "camera_fps"
+  },
+  "trio": {
+   "mode": "track",
+   "file": "../common/scene_82_86.json",
+   "key": "cameras/trio",
+   "fps_key": "camera_fps"
+  }
+ }
+}

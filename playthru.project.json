@@ -1,0 +1,29 @@
+{
+ "format": "playthru-project-v1",
+ "name": "vibesong (first production)",
+ "_doc": "Project data on top of the playthru toolkit (~/Documents/playthru). Paths relative to this folder. Wired 2026-11-28; how-to: docs/playthru_usage.md. Cast cfgs: bakeoff/common/tools/cfg/<id>.playthru.json. Godot project proposal: bakeoff/godot2 (see bakeoff/godot2/README.md).",
+ "song": {"audio": "inputs/The Vibe Coding song (一笔一画).mp3", "beats": "analysis/timing.json"},
+ "paths": {
+  "characters": "bakeoff/common/characters",
+  "props": "bakeoff/common/props",
+  "anim": "bakeoff/common/anim",
+  "out": "bakeoff/godot/out"
+ },
+ "cast": {
+  "max": "bakeoff/common/tools/cfg/max.playthru.json",
+  "charlie": "bakeoff/common/tools/cfg/charlie.playthru.json",
+  "jade": "bakeoff/common/tools/cfg/jade.playthru.json"
+ },
+ "shots": "bakeoff/godot2/shots.json",
+ "motion": {"catalog": null, "picks": "bakeoff/common/motion_picks.json", "bakes": "bakeoff/common/motion_bakes.json", "library_dir": "~/.cache/playthru/mocap"},
+ "godot": {"project": "bakeoff/godot2", "presets": "bakeoff/godot2/presets.json"},
+ "qa": {
+  "mesh": {"glb": "bakeoff/common/characters/{id}.glb", "anim_glob": "bakeoff/common/anim/{id}_*_song.glb"},
+  "guitar": {"arm_checks_from_s": 82.4},
+  "fret": {"guitars": "bakeoff/common/fret/guitars.json", "chords": "bakeoff/common/fret/chords.json", "cast": "bakeoff/common/fret/cast.json", "from_s": 81.6},
+  "gait": {"characters": ["max", "charlie"]},
+  "thresholds": {}
+ },
+ "review": {"pages": "docs/pages"},
+ "credits": {"extra": ["Godot Engine (MIT)"]}
+}

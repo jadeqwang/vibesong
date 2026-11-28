@@ -1,0 +1,157 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "max: translation of bakeoff/godot/scripts/hero.gd + main.gd constants (2026-11-28 wiring). Paths relative to this file. NOT yet run in Godot: first run = compare its dump to bakeoff/godot/out/v7 with qa/tools/verdict_diff.py.",
+ "id": "max",
+ "model": "../../common/characters/max.glb",
+ "height_m": 1.5891,
+ "timemap": "../../common/anim/timemap_max.json",
+ "clips": {
+  "song": "../../common/anim/max_walkstrum_song.glb",
+  "song_t0": 81.4,
+  "take": "../../common/anim/max_walkstrum.glb",
+  "loop_window": [
+   1.25,
+   2.7917
+  ],
+  "fade_s": 0.3
+ },
+ "start_t": "timemap:tA",
+ "present_from": 81.625,
+ "active_range": [
+  81.625,
+  86.38
+ ],
+ "placement": {
+  "mode": "fit_path",
+  "path_file": "../../common/scene_82_86.json",
+  "path_key": "heroes/max/hips_xz_30fps",
+  "fit_to": 86.38
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "instrument": {
+  "config": "../instruments/strat.json",
+  "placement": {
+   "cx": -0.1,
+   "cy": 0.12,
+   "up": 18.0,
+   "fw": 18.0,
+   "tilt": 10.0,
+   "strum_x": 0.0
+  },
+  "fret_hold": {
+   "pose": "../../common/fret/pose_max_strat_A5.json",
+   "apply": false
+  },
+  "natural": {
+   "params": {
+    "flex": 14.0,
+    "abd": 33.0,
+    "elbowA": 95.0,
+    "gap": 0.08,
+    "wflex": -6.0,
+    "amp": 0.09,
+    "wshare": 1.0,
+    "hingeMix": 0.5,
+    "clav": 4.0,
+    "up": 24.0,
+    "fw": 30.0,
+    "tiltMax": 20.0,
+    "seed": 3
+   }
+  },
+  "solve_range": [
+   81.644,
+   86.38
+  ]
+ },
+ "options": {
+  "spread": {
+   "engine": {
+    "offset": {
+     "vector": [
+      0,
+      0,
+      0.22
+     ],
+     "ease": [
+      84.3,
+      84.9
+     ]
+    }
+   }
+  },
+  "walk": {
+   "real": {
+    "clips": {
+     "song": "../../common/anim/max_walkreal_song.glb",
+     "take": "../../common/anim/max_walkreal.glb",
+     "loop_window": [
+      0.5,
+      2.1
+     ]
+    },
+    "timemap": "../../common/anim/timemap_max_walkreal.json",
+    "placement": {
+     "mode": "fixed",
+     "position": "timemap:walk_weight/place"
+    },
+    "offset": {
+     "vector": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "carriage": {
+   "vB2": {
+    "clips": {
+     "song": "../../common/anim/carriage/max_walkreal_vB2_song.glb",
+     "take": "../../common/anim/carriage/max_walkreal_vB2.glb"
+    },
+    "instrument": {
+     "fret_hold": {
+      "pose": "../../common/fret/pose_max_strat_A5_vB2.json"
+     }
+    }
+   }
+  },
+  "guitar": {
+   "natural": {
+    "instrument": {
+     "legacy_layer": "natural"
+    }
+   }
+  },
+  "strap": {
+   "v2": {
+    "instrument": {
+     "strap": {
+      "mode": "surface",
+      "qa_gaps": true
+     }
+    }
+   }
+  },
+  "fret": {
+   "hold": {
+    "instrument": {
+     "fret_hold": {
+      "apply": true
+     }
+    }
+   }
+  }
+ }
+}

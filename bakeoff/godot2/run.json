@@ -1,0 +1,30 @@
+{
+ "format": "playthru-run-v1",
+ "_doc": "First-production 3D act (81.4-86.4), Godot, via playthru. The set scene (causeway, cypresses, temple, glyph) is the world port and is NOT here yet: set_scene points at the file the world-port work will provide (bakeoff/godot/scripts/main.gd _build_set/_build_env is the current source).",
+ "clock": {
+  "from": 81.4,
+  "to": 86.4,
+  "fps": 30,
+  "preroll": 0.2,
+  "beats": {
+   "period_s": 0.411355,
+   "offset_s": 2.08026
+  }
+ },
+ "characters": [
+  "cast/max.json",
+  "cast/charlie.json",
+  "cast/jade.json"
+ ],
+ "shots": "shots.json",
+ "default_shot": "show",
+ "set_scene": "res://set_82_86.tscn",
+ "ground_y": 0.0,
+ "cuts": [
+  86.385
+ ],
+ "dump": {
+  "config": "godot",
+  "surf_every": 4
+ }
+}

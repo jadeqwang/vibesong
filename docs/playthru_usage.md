@@ -1,0 +1,60 @@
+# Using playthru from vibesong (wired 2026-11-28)
+
+Toolkit: `~/Documents/playthru` (public repo jadeqwang/playthru). Project data lives here; nothing project-specific goes into the toolkit.
+Python with numpy+scipy: `.venv/bin/python`. Below `PT=~/Documents/playthru`, `V=~/Documents/vibesong`, `PY=$V/.venv/bin/python`.
+
+## What is wired (all new files, nothing old changed)
+| file | purpose |
+|---|---|
+| `playthru.project.json` | project index: song, paths, cast, qa (mesh globs, arm checks from 82.4, fret data from 81.6, gait for max+charlie) |
+| `bakeoff/common/tools/cfg/{max,charlie,jade}.playthru.json` | cast build configs in the toolkit schema (old `<id>.json` kept). NOT yet run through `cast/build.py`; build into a scratch out dir and diff before trusting. Charlie P13 `cheekfix` / `cheek_relax` are not in the schema (dropped) |
+| `bakeoff/common/motion_bakes.json`, `motion_picks.json` | `motion/bake.py` input (replaces `tools/bake_anims.sh`; not re-run, needs Blender) and the clips credited at picture lock |
+| `bakeoff/godot2/` | run / shots / cast / instruments / presets (v6, v7) for the toolkit Godot runner; see its README (set scene still missing) |
+
+## QA (parity with the old tools: confirmed)
+```
+cd $PT/qa
+$PY run.py <dump.pose.json> --project $V --to 86.38 --out <prefix>      # -> <prefix>.md/.json (replaces bakeoff/qa/check.py)
+$PY tools/verdict_diff.py <old.json> <new.json> --values                  # verdict + numeric diff
+$PY tools/fret_report.py --project $V label=dump.json ... --out <prefix>  # replaces bakeoff/qa/fret_qa.py
+$PY tools/arm_report.py <dump> --from 82.4 --to 86.38 --characters max,charlie --skip charlie:84.6,85.45   # old defaults are now args
+```
+Results 2026-11-28 (new vs the saved old-tool outputs): godot v7 123 verdicts + 1824 numbers identical; engine v7 (`engine/out/dev/v7/v7.pose.json`)
+123 + 1707 identical; engine `current` 26 + 1561 and `r15_v2` 26 + 1152 identical; fret tables (godot v7 and engine v7) all 224 / 280 numeric leaves
+identical (only the column header says "character" instead of "hero"); arm_report text byte-identical for godot v7 and engine v7.
+"Only in new" sections are the new plugins (gait advisory, mesh, fret `j_fret` when the project has fret data), not mismatches.
+For a Godot dump the whole chain is `$PT/godot/tools/dump_qa.sh` (headless dump + qa); strap v2 needs a windowed run (GPU: wrap in `flock /tmp/vibesong-gpu.lock`).
+
+## Review pages: `review.py` instead of page_patch scripts
+```
+R=$PT/review/review.py
+python3 $R new docs/pages/<name>_local --title "..." --group show:"show cam" v6=bakeoff/godot/out/v6/show.mp4:"v6" v7=bakeoff/godot/out/v7/show.mp4:"v7"
+python3 $R add-version docs/pages/<name>_local --group show v8=bakeoff/godot/out/v8/show.mp4:"v8" --default \
+        --qa-json bakeoff/qa/out/godot_v8.json --qa bakeoff/qa/out/godot_v8.md --note "what changed"
+python3 $R add-section ... ; python3 $R build PAGE ; python3 $R check PAGE [--browser]   # --browser: PLAYTHRU_PUPPETEER=$V/engine
+```
+Each add-version bumps the version label (`2026-11-28b`...), re-links media with version suffix, records history, rebuilds `index.html`
+(never hand-edit it; edit via the commands). Verified on a scratch page: new (2 variants) -> add-version to an existing group (+ QA badge/markdown)
+-> add-version creating a second group with `--default`; `check` 0 problems, `check --browser` all videos ready, switching OK, cache-busted.
+Caveat: only pages created with `review.py new` have a `review.json` spec. The existing hand-built pages in `docs/pages/*` do not, and
+`add-version` on them stops with a FileNotFoundError traceback (tried on a scratch copy of `turn_join_local`). Re-create such a page with `new` to continue it.
+Media are hard-linked when on the same filesystem, else copied.
+
+## Run the configs headless (scratch project, no world yet)
+```
+S=<scratch>; mkdir -p $S; ln -sfn $PT/godot/addons $S/addons; cp $PT/godot/addons/playthru/examples/project.godot.example $S/project.godot
+printf '[gd_scene format=3]\n\n[node name="Set" type="Node3D"]\n' > $S/set_82_86.tscn
+G=~/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64; $G --headless --path $S --import
+$G --headless --path $S --fixed-fps 120 -- --run $V/bakeoff/godot2/run.json --fps 120 --cam show --from 81.4 --to 86.38 --preroll 0.2 \
+   --dump $S/out.pose.json --surf_every 4 --guitar natural --walk real --spread engine --fret hold --carriage vB2    # ~14 s
+```
+(`--strap v2` additionally needs a windowed run, ~6 min, GPU: `flock /tmp/vibesong-gpu.lock`.) Result of a full v7 run (windowed, preset v7 flags) vs
+`bakeoff/godot/out/v7/godot.pose.json`: playthru qa 129 verdicts, 0 differ (2072 common numeric leaves, 320 differ at noise level, e.g. feet slide
+2.69 -> 2.76 cm; the last dump sample is 86.35 instead of 86.375); joint positions at identical times: mean 0.41 mm max, 0.36 mm charlie, 2.8 mm jade
+(max 21 / 20 mm; jade has ONE frame at 82.308 with RightToeBase off by 407 mm, p99 54 mm: probably the flight/foot-lock path, worth a look).
+Without `--strap v2` (headless) 8 strap rows differ, as expected.
+
+## Not done / open
+- `cast/build.py`, `motion/bake.py` runs on the real assets (Blender) to confirm the new configs rebuild the shipped glbs/clips.
+- Charlie hair `variants` P13 extra keys (cheekfix) have no schema slot.
+- godot2 needs the set scene from the world port; then the first real Godot-vs-old-project parity run.

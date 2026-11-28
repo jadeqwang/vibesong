@@ -1,0 +1,83 @@
+{
+ "_doc": "Replaces tools/bake_anims.sh for playthru motion/bake.py (python3 ~/Documents/playthru/motion/bake.py bakeoff/common/motion_bakes.json [--only CLIP] [--render]). Paths relative to this file. NOT re-run on 2026-11-28 (needs Blender; writes anim/*.glb): before using, bake into a scratch out_dir and diff against the shipped clips. The old script ran timemap.py first and called retarget.py without --reach/--jump flags; jump is now explicit for jade (old: the timemap's jump plan). Reference timemaps stay as the committed anim/timemap_<id>.json; the walkreal clips (max/charlie *_walkreal*) are not covered here.",
+ "out_dir": "anim",
+ "fps": 60,
+ "bakes": [
+  {
+   "clip": "jade_walkjump",
+   "char": "characters/jade.glb",
+   "take": "../../engine/out/dev/walk_mix/takes/jade.json",
+   "timemap": "anim/timemap_jade.json",
+   "align": "travel",
+   "render_song_times": [
+    82.0,
+    82.4,
+    82.8,
+    83.2,
+    83.6,
+    83.8,
+    83.95,
+    84.15,
+    84.35,
+    84.5,
+    84.8,
+    85.1,
+    85.4,
+    85.8,
+    86.2,
+    86.6
+   ],
+   "jump": true
+  },
+  {
+   "clip": "max_walkstrum",
+   "char": "characters/max.glb",
+   "take": "../../engine/out/dev/walk_mix/takes/max.json",
+   "timemap": "anim/timemap_max.json",
+   "align": "travel",
+   "render_song_times": [
+    82.0,
+    82.4,
+    82.8,
+    83.2,
+    83.6,
+    83.8,
+    83.95,
+    84.15,
+    84.35,
+    84.5,
+    84.8,
+    85.1,
+    85.4,
+    85.8,
+    86.2,
+    86.6
+   ]
+  },
+  {
+   "clip": "charlie_walkstrum",
+   "char": "characters/charlie.glb",
+   "take": "../../engine/out/dev/walk_mix/takes/charlie.json",
+   "timemap": "anim/timemap_charlie.json",
+   "align": "travel",
+   "render_song_times": [
+    82.0,
+    82.4,
+    82.8,
+    83.2,
+    83.6,
+    83.8,
+    83.95,
+    84.15,
+    84.35,
+    84.5,
+    84.8,
+    85.1,
+    85.4,
+    85.8,
+    86.2,
+    86.6
+   ]
+  }
+ ]
+}

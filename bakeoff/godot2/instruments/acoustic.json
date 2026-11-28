@@ -1,0 +1,169 @@
+{
+ "format": "playthru-instrument-v1",
+ "_doc": "acoustic: shape = hero.gd GSHAPE, chords = hero.gd CHORDS (the 4 rotating chord shapes of the natural layer). Frame +X headstock, +Y bass side, +Z top; model has the named empties (grip_neck, strum, ...).",
+ "id": "acoustic",
+ "kind": "guitar",
+ "model": "../../common/props/acoustic.glb",
+ "shape": {
+  "body": {
+   "cx": 0.0,
+   "a": 0.25,
+   "b": 0.195,
+   "z0": -0.05,
+   "z1": 0.05
+  },
+  "neck": {
+   "x0": 0.24,
+   "x1": 0.713,
+   "zc": 0.042,
+   "r": 0.024
+  },
+  "strum_zone": {
+   "x0": -0.04,
+   "x1": 0.16,
+   "y": 0.04
+  },
+  "strings_z": 0.062,
+  "nut_x": 0.62
+ },
+ "grips": {
+  "LeftHand": [
+   "grip_neck"
+  ],
+  "RightHand": [
+   "strum",
+   "grip_body"
+  ]
+ },
+ "chords": [
+  {
+   "dx": 0.0,
+   "curl": [
+    [
+     38,
+     62,
+     30
+    ],
+    [
+     48,
+     66,
+     32
+    ],
+    [
+     44,
+     64,
+     30
+    ],
+    [
+     40,
+     58,
+     28
+    ]
+   ],
+   "thumb": [
+    12,
+    8
+   ]
+  },
+  {
+   "dx": -0.045,
+   "curl": [
+    [
+     46,
+     66,
+     34
+    ],
+    [
+     40,
+     60,
+     28
+    ],
+    [
+     50,
+     68,
+     34
+    ],
+    [
+     36,
+     54,
+     26
+    ]
+   ],
+   "thumb": [
+    16,
+    10
+   ]
+  },
+  {
+   "dx": 0.035,
+   "curl": [
+    [
+     42,
+     70,
+     36
+    ],
+    [
+     50,
+     62,
+     30
+    ],
+    [
+     40,
+     60,
+     28
+    ],
+    [
+     46,
+     64,
+     32
+    ]
+   ],
+   "thumb": [
+    10,
+    6
+   ]
+  },
+  {
+   "dx": -0.02,
+   "curl": [
+    [
+     50,
+     64,
+     30
+    ],
+    [
+     44,
+     68,
+     34
+    ],
+    [
+     46,
+     62,
+     30
+    ],
+    [
+     38,
+     56,
+     26
+    ]
+   ],
+   "thumb": [
+    14,
+    8
+   ]
+  }
+ ],
+ "chord_change_every_beats": 2,
+ "chord_slide_s": 0.1,
+ "strap": {
+  "mode": "ribbon"
+ },
+ "natural": {
+  "beat_period_s": 0.411355,
+  "beat_offset_s": 2.08026,
+  "sim_range": [
+   81.4,
+   86.7
+  ]
+ }
+}

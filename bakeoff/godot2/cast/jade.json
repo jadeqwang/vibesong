@@ -1,0 +1,64 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "jade: translation of bakeoff/godot/scripts/hero.gd + main.gd constants (2026-11-28 wiring). Paths relative to this file. NOT yet run in Godot: first run = compare its dump to bakeoff/godot/out/v7 with qa/tools/verdict_diff.py.",
+ "id": "jade",
+ "model": "../../common/characters/jade.glb",
+ "height_m": 1.6088,
+ "timemap": "../../common/anim/timemap_jade.json",
+ "clips": {
+  "song": "../../common/anim/jade_walkjump_song.glb",
+  "song_t0": 81.4,
+  "take": "../../common/anim/jade_walkjump.glb",
+  "loop_window": [
+   0.1667,
+   1.2917
+  ],
+  "fade_s": 0.3
+ },
+ "start_t": "timemap:tA",
+ "present_from": 81.625,
+ "active_range": [
+  81.625,
+  86.38
+ ],
+ "placement": {
+  "mode": "fit_path",
+  "path_file": "../../common/scene_82_86.json",
+  "path_key": "heroes/jade/hips_xz_30fps",
+  "fit_to": 86.38
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "flights": [
+  {
+   "takeoff": "timemap:marks/takeoff",
+   "landing": "timemap:marks/landing"
+  }
+ ],
+ "options": {
+  "spread": {
+   "engine": {
+    "offset": {
+     "vector": [
+      0.06,
+      0,
+      0.12
+     ],
+     "ease": [
+      84.3,
+      84.9
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "_doc": "v6/v7 as in bakeoff/godot/presets.json, in playthru runner flag form. (v7 2026-11-28 default; v6 = engine v6 parity.)",
+ "default": "v7",
+ "presets": {
+  "v6": {
+   "args": "--guitar natural --walk real --strap v2 --spread engine",
+   "needs_renderer": true,
+   "note": "engine v6 parity"
+  },
+  "v7": {
+   "args": "--guitar natural --walk real --strap v2 --spread engine --fret hold --carriage vB2",
+   "needs_renderer": true,
+   "note": "DEFAULT: v6 + held A5 fret chord + carriage vB2"
+  }
+ }
+}
