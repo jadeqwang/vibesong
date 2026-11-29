@@ -625,7 +625,16 @@ VAR = {
                 front_notuck=1.515, gain=[0.40, 0.29, 0.26], shell_matte=[0.25, 0.8],   # darker, less olive: the photo's dark brown (Godot read light/warm)
                 cheekfix=[0.060, -0.060, 0.006, 1.385, 1.455], cheek_relax=0, shell_cuts=3, skin_seed_min=80, skin_gain=0.94,
                 side_hl=[(0.0, 1.50), (0.8, 1.478), (1.05, 1.462), (1.25, 1.452), (1.5, 1.450), (1.75, 1.440), (2.0, 1.412), (2.3, 1.392),
-                         (math.pi, 1.386)]),
+                         (math.pi, 1.386)],
+                # (charlie_hair_color 2026-11-28) Jade: some hair beige -> the scalp shell's temple / sideburn / above+behind-ear / nape
+                # band painted hair (texel pass after the bake; geometry + face untouched). (y, z) side-view polygons, both sides.
+                hairzone=dict(rgb=[38, 29, 24], streak=0.10, soft=0.0012, wobble=0.0004, ax=[0.040, 0.055], dy_l=0.0, dy_r=0.0,
+                              sb_y=-0.022, sb_z=1.418, soft_sb=0.003,
+                              poly=[(-0.090, 1.60), (-0.090, 1.515), (-0.078, 1.506), (-0.064, 1.482), (-0.052, 1.462), (-0.044, 1.446),
+                                    (-0.040, 1.430), (-0.034, 1.405), (-0.021, 1.405), (-0.021, 1.420), (0.018, 1.412), (0.035, 1.398),
+                                    (0.070, 1.392), (0.140, 1.388), (0.140, 1.60)],
+                              ear=[(-0.022, 1.398), (-0.022, 1.441), (-0.013, 1.448), (0.004, 1.450), (0.016, 1.444), (0.019, 1.430),
+                                   (0.018, 1.410), (0.007, 1.397), (-0.012, 1.395)])),
 }
 
 
@@ -1078,6 +1087,7 @@ def bake_joined(sh, G, hc, name):
     sc = bpy.context.scene; eng = sc.render.engine; sc.render.engine = 'CYCLES'; sc.cycles.samples = 1; sc.cycles.device = 'CPU'; sc.render.bake.margin = 8
     bpy.ops.object.bake(type='EMIT')
     if hc.get('brow_tex'): _brow_tex(nt, tx, img, em, tc, fl, mx, hc)
+    if hc.get('hairzone'): _hairzone_tex(nt, tx, img, em, tc, fl, mx, hc)
     sc.render.engine = eng
     for nd in (uvn, stx, gain, vc, fl, mx, em, tc, mp, nz, mr, one, vm): nt.nodes.remove(nd)
     L(tx.outputs['Color'], bsdf.inputs['Base Color']); L(bsdf.outputs[0], out.inputs['Surface'])
@@ -1123,6 +1133,69 @@ def _brow_tex(nt, tx, img, em, tc, fl, mx, hc):
     px = np.zeros(W * W * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(W, W, 4)
     px[:, :, :3] = px[:, :, :3] * (1 - a) + (np.array(bt['rgb']) / 255.0)[None, None, :] * a
     img.pixels.foreach_set(px.ravel()); print('BROW texels', int((m > 0.5).sum()), flush=True)
+
+
+def _poly_sd(Y, Z, poly):
+    """signed distance (m, + inside) of points (Y, Z) to a closed polygon [(y, z), ...]"""
+    Pq = np.array(poly, float); A = Pq; B = np.roll(Pq, -1, 0)
+    d = np.full(Y.shape, np.inf); inside = np.zeros(Y.shape, bool)
+    for (ay, az_), (by, bz) in zip(A, B):
+        ey, ez = by - ay, bz - az_; L2 = ey * ey + ez * ez
+        t = np.clip(((Y - ay) * ey + (Z - az_) * ez) / max(L2, 1e-12), 0, 1)
+        d = np.minimum(d, np.hypot(Y - ay - t * ey, Z - az_ - t * ez))
+        c = ((az_ > Z) != (bz > Z)) & (Y < (by - ay) * (Z - az_) / np.where(bz - az_ == 0, 1e-12, bz - az_) + ay)
+        inside ^= c
+    return np.where(inside, d, -d)
+
+
+def hairzone_mask(pos, shf, hc):
+    """(charlie_hair_color 2026-11-28) per-texel 0..1: shell scalp that is hair on the real head (inputs/charlie_youtube_interview.png,
+    rna_band*.png) but was painted skin: temple, short sideburn in front of the ear, above + behind the ear, nape under the graft edge.
+    The scan's old sideburn/temple hair relief (kept by earfix/cheekfix, TRIM_FIX) lies in this zone -> read as beige hair."""
+    z_ = hc['hairzone']; x, y, z = pos[..., 0], pos[..., 1], pos[..., 2]; ax = np.abs(x)
+    yy = y + np.where(x > 0, z_.get('dy_l', 0.0), z_.get('dy_r', 0.0))      # per-side ear offset (asymmetric scan)
+    wob = z_['wobble'] * (0.6 * np.sin(z * 2300 + 1.1) + 0.4 * np.sin(yy * 3100 + 0.3))   # fine irregular hairline, not a ruled edge
+    sd = _poly_sd(yy, z, z_['poly']) + wob
+    m = _ss(-z_['soft'], z_['soft'], sd)
+    # sideburn (in front of the ear, yy < sb_y): its bottom fades out over soft_sb (the polygon reaches a little lower)
+    m = m * np.where(yy < z_['sb_y'], _ss(z_['sb_z'] - z_['soft_sb'], z_['sb_z'] + z_['soft_sb'], z + wob), 1.0)
+    ear = _poly_sd(yy, z, z_['ear'])
+    m = m * (1 - _ss(-0.0008, 0.0008, ear))                                # never on the ear
+    side = np.maximum(_ss(z_['ax'][0], z_['ax'][1], ax), _ss(0.045, 0.06, yy))    # sides only (+ the back of the head)
+    return m * side * (shf > 0.5)
+
+
+def _hairzone_tex(nt, tx, img, em, tc, fl, mx, hc):
+    """(charlie_hair_color) paint the hair zone (hairzone_mask) on the baked shell texels: measured shell-hair colour + strand streaks"""
+    W = img.size[0]; L = nt.links.new
+    def bake_to(sock):
+        im = bpy.data.images.new('tmp_bake', W, W, alpha=False, float_buffer=True); tx.image = im
+        for l in list(em.inputs['Color'].links): nt.links.remove(l)
+        L(sock, em.inputs['Color']); bpy.ops.object.bake(type='EMIT')
+        a = np.zeros(W * W * 4, np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im); return a.reshape(W, W, 4)
+    off = nt.nodes.new('ShaderNodeVectorMath'); off.operation = 'ADD'; off.inputs[1].default_value = (1.0, 1.0, 0.0)
+    L(tc.outputs['Object'], off.inputs[0])
+    pos = bake_to(off.outputs['Vector'])[:, :, :3] - np.array([1.0, 1.0, 0.0])
+    shf = bake_to(fl.outputs['Fac'])[:, :, 0]
+    nt.nodes.remove(off); tx.image = img
+    for l in list(em.inputs['Color'].links): nt.links.remove(l)
+    L(mx.outputs[2], em.inputs['Color'])
+    px = np.zeros(W * W * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(W, W, 4)
+    px[:, :, :3], n = hairzone_paint(px[:, :, :3], pos, shf, hc)
+    img.pixels.foreach_set(px.ravel()); print('HAIRZONE texels', n, flush=True)
+
+
+def hairzone_paint(rgb, pos, shf, hc):
+    """rgb: (H, W, 3) stored sRGB 0..1 texels; returns (painted rgb, #texels > .5). Hair = hc['hairzone']['rgb'] (the shell's own painted
+    short hair / graft median) with fine strands running back-and-down (sideburn flow)"""
+    z_ = hc['hairzone']; m = hairzone_mask(pos, shf, hc)
+    x, y, z = pos[..., 0], pos[..., 1], pos[..., 2]
+    u = z * 0.85 - y * 0.5                                                 # across the strands
+    st = 1 + z_['streak'] * (0.55 * np.sin(u * 2300 + 3 * np.sin(y * 260)) + 0.45 * np.sin(u * 5100 + 1.7 + 2 * np.sin(z * 410))) \
+        * (0.55 + 0.45 * np.sin(y * 310 + z * 170 + 0.8))      # strand contrast varies (no regular corduroy)
+    hair = (np.array(z_['rgb']) / 255.0)[None, None, :] * st[..., None]
+    a = m[..., None]
+    return rgb * (1 - a) + hair * a, int((m > 0.5).sum())
 
 
 def build_trim(body, arm, G0, var, hc=None, log=None):
