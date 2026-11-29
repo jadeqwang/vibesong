@@ -4,7 +4,7 @@
 # GPU: waits for the shared lock /tmp/vibesong-gpu.lock (the 3090 is shared); check nvidia-smi before calling.
 set -e; cd "$(dirname "$0")"; TAG=$1; FR=$2; shift 2
 G=~/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
-GARGS=$(python3 -c "import json;print(json.load(open('look/presets_v7_snapshot.json'))['v7']['gargs'])")
+GARGS=$(python3 -c "import json,sys;print(json.load(open('look/presets_v7_snapshot.json'))[sys.argv[1]]['gargs'])" "${PRESET:-v7}")   # (v8) PRESET=v8 -> v7 + --feet blend
 mkdir -p out/$TAG; T0=$(date +%s)
 flock /tmp/vibesong-gpu.lock timeout 3000 $G --path . --fixed-fps 240 -- --cam ${CAM:-show} --out out/$TAG --frames $FR --preroll ${PRE:-2} "$@" $GARGS > out/$TAG/render_${CAM:-show}.log 2>&1
 echo "stills $TAG $(( $(date +%s) - T0 )) s"; grep -E "^\[(look|native)\]" out/$TAG/render_${CAM:-show}.log | head -20

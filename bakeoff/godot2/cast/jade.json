@@ -59,6 +59,13 @@
      ]
     }
    }
+  },
+  "feet": {
+   "blend": {
+    "feet_ik": {
+     "blend": true
+    }
+   }
   }
  }
 }

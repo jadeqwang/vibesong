@@ -51,6 +51,20 @@ var strap_qa_on = false         # dumper wants strap rows + gaps (old strap too,
 var strap_rows = 0              # last strap ribbon: rows across, world positions, signed gaps
 var strap_pos = PackedVector3Array()
 var strap_gap = PackedFloat32Array()
+# (v8) `--feet blend`: foot lock engages / releases without a step (checkpoints/feet_pops_v8.md). v7 (no flag): engage snaps the
+# ankle down to the ground (up to lock height 3 cm) and release jumps from the lock to the clip's foot in one frame (82.31: 40 cm).
+var feet_blend = false
+var contact_ankle_y = 0.0        # (v8) lock height above ground for --feet blend (v7 locks at rest_ankle_y, the clip-wide minimum)
+const FEET_ENGAGE_S = 0.08       # engage: lock xz = the foot's current target, height eases to the ground over this
+const FEET_RELEASE_S = Vector2(0.12, 0.35)   # release: lock - clip offset eases out over offset / FEET_RELEASE_V, clamped to
+const FEET_RELEASE_V = 1.2                    #   [0.12 s, min(0.35 s, time to this foot's next contact)]
+const FEET_REACH_SOFT = 0.95    # soft reach knee (fraction of thigh + shin) (v8)
+const FEET_REACH_MAX = 0.995    # never asked to go straighter than this (unless the clip itself does) (v8)
+const FEET_LIFT = 0.01          # (v8) lock releases when the ankle rises this far above the planted height (and above v7's rest + 3 cm)
+const FEET_DRIFT = Vector2(0.06, 0.12)   # (v8) planted foot: horizontal lock - clip offset passes up to 6 cm, then soft-caps at 12 cm
+                                        # (Jade 82.04-82.31: her clip carried the right foot ~40 cm while "in contact"; the held lock crossed it behind the left)
+const FEET_POLE_BIAS = 0.03     # m of pelvis-forward added to the knee pole offset (v8)
+var feet_log = OS.get_environment("VS_FEET_LOG") != ""
 
 static func _uarg(k: String, dflt: String) -> String:
 	var ua = OS.get_cmdline_user_args(); var i = ua.find(k)
@@ -76,6 +90,7 @@ func setup(hero: String, common_dir: String, scene_json: Dictionary) -> void:
 	if real and carr != "" and carr != "none" and FileAccess.file_exists(common + "/anim/carriage/%s_walkreal_%s_song.glb" % [id, carr]) \
 			and FileAccess.file_exists(common + "/anim/carriage/%s_walkreal_%s.glb" % [id, carr]):
 		clip = "carriage/%s_walkreal_%s" % [id, carr]; carriage = carr
+	feet_blend = _uarg("--feet", "") == "blend"
 	if _uarg("--spread", "") == "engine" and not real and SPREAD.has(id): spread = SPREAD[id]
 	tm = JSON.parse_string(FileAccess.get_file_as_string(common + "/anim/" + tmname))
 	tA = float(tm["tA"])
@@ -203,6 +218,23 @@ func _ankle_ref() -> void:
 		for s in ["Left", "Right"]:
 			miny = min(miny, skel.get_bone_global_pose(bidx[s + "Foot"]).origin.y)
 	rest_ankle_y = miny
+	contact_ankle_y = miny
+	if feet_blend:
+		# (v8) planted ankle height = median over the clip's contact windows of each window's lowest ankle (the clip's own
+		# flat-foot height); the clip-wide minimum above can be a crouch / landing frame (Jade: 2-3 cm lower -> soles sank, legs
+		# went straight into the IK reach limit and every lock engage dropped the foot ~3 cm in one frame)
+		var lows = []
+		for s in ["Left", "Right"]:
+			for c in tm["contacts"]["left" if s == "Left" else "right"]:
+				var c0 = max(float(c[0]), tA + 0.3); var c1 = min(float(c[1]), song_t0 + song.length)
+				if c1 - c0 < 0.05: continue
+				var lo = 1e9
+				for k in 13:
+					_eval_anim(lerp(c0, c1, k / 12.0)); lo = min(lo, skel.get_bone_global_pose(bidx[s + "Foot"]).origin.y)
+				lows.append(lo)
+		if lows.size() > 0:
+			lows.sort(); contact_ankle_y = max(miny, lows[lows.size() / 2])
+		print("[hero %s] feet blend: ankle min %.4f, planted (contact median) %.4f, from %d contacts" % [id, miny, contact_ankle_y, lows.size()])
 
 # ------------------------------------------------------------------ IK + springs
 func _marker(n: String) -> Node3D:
@@ -216,7 +248,8 @@ func _setup_leg_ik() -> void:
 		ik.set_root_bone_name(0, s + "UpLeg"); ik.set_middle_bone_name(0, s + "Leg"); ik.set_end_bone_name(0, s + "Foot")
 		var tg = _marker("foot_target_" + s); var pl = _marker("knee_pole_" + s)
 		ik.set_target_node(0, ik.get_path_to(tg)); ik.set_pole_node(0, ik.get_path_to(pl))
-		leg_ik[s] = {"ik": ik, "target": tg, "pole": pl, "lock": Vector3.ZERO, "locked": false}
+		leg_ik[s] = {"ik": ik, "target": tg, "pole": pl, "lock": Vector3.ZERO, "locked": false,
+			"out": Vector3.ZERO, "has_out": false, "t_eng": -1e9, "eng_y": 0.0, "rel_off": Vector3.ZERO, "t_rel": -1e9, "rel_s": 0.2}
 
 func _setup_arm_ik(s: String) -> Dictionary:
 	var ik = TwoBoneIK3D.new(); ik.name = "ArmIK_" + s
@@ -965,19 +998,87 @@ func _feet(t: float) -> void:
 		var tgt = ank
 		tgt.y = max(tgt.y, ground + rest_ankle_y)
 		var planted = t >= tA and _in_contact(s, t) and (ank.y - ground - rest_ankle_y) < 0.03
-		if planted:
+		if feet_blend:
+			tgt.y = max(ank.y, ground + contact_ankle_y)
+			planted = t >= tA and _in_contact(s, t) and (ank.y - ground) < max(rest_ankle_y + 0.03, contact_ankle_y + FEET_LIFT)
+			tgt = _foot_blend(s, L, t, tgt, planted)
+			tgt = _soft_reach(hip, kn, ank, tgt)
+			L["out"] = tgt
+		elif planted:
 			if not L["locked"]:
 				L["locked"] = true; L["lock"] = Vector3(tgt.x, ground + rest_ankle_y, tgt.z)
+				if feet_log: print("[feet %s] %s engage t %.4f dy %.3f" % [id, s, t, tgt.y - L["lock"].y])
 			tgt = L["lock"]
 		else:
+			if feet_log and L["locked"]: print("[feet %s] %s release t %.4f off %.3f" % [id, s, t, (L["lock"] - tgt).length()])
 			L["locked"] = false
 		L["target"].global_position = tgt
 		# pole: push the animated knee away from the hip-ankle line (keeps the clip's own knee direction)
 		var d = (ank - hip); var u = d.normalized()
 		var foot_pt = hip + u * (kn - hip).dot(u)
 		var out = kn - foot_pt
+		if feet_blend:
+			# (v8) a near-straight clip knee gives a tiny, noisy `out` whose direction can swing between frames (knee-only pops
+			# when the IK leg is bent more than the clip's): bias it toward the pelvis forward, fading as the clip knee bends
+			var hb: Basis = (gx * skel.get_bone_global_pose(bidx["Hips"])).basis.orthonormalized()
+			var fwd: Vector3 = hb.z; fwd -= u * fwd.dot(u)
+			if fwd.length() > 1e-4: out += fwd.normalized() * FEET_POLE_BIAS
 		if out.length() < 0.01: out = model.global_transform.basis.z * 0.05
 		L["pole"].global_position = kn + out.normalized() * 0.5
+
+# (v8) soft reach: a lock left behind by the moving hips (or a release offset) must not ask for more than the leg can give.
+# A target beyond reach straightens the leg, and leaving that limit snaps the knee (82.717: 9 cm in one 1/120 s step). Distances
+# up to max(FEET_REACH_SOFT x leg length, the clip's own hip-ankle distance) pass unchanged; beyond, they approach the limit
+# FEET_REACH_MAX x leg length smoothly (tanh), so the foot trails slightly instead of the leg locking straight.
+func _soft_reach(hip: Vector3, kn: Vector3, ank: Vector3, tgt: Vector3) -> Vector3:
+	var lmax = hip.distance_to(kn) + kn.distance_to(ank)
+	var hard = FEET_REACH_MAX * lmax
+	var d0 = min(max(FEET_REACH_SOFT * lmax, hip.distance_to(ank)), hard - 0.002)
+	var v = tgt - hip; var d = v.length()
+	if d <= d0 or d < 1e-6: return tgt
+	var w = hard - d0
+	return hip + v / d * (d0 + w * tanh((d - d0) / w))
+
+func _next_contact(side: String, t: float) -> float:
+	var nx = 1e9
+	for c in tm["contacts"]["left" if side == "Left" else "right"]:
+		if float(c[0]) > t: nx = min(nx, float(c[0]))
+	return nx
+
+# (v8 `--feet blend`) foot target = the clip's ankle target plus a lock offset that never steps (and, while planted, never more
+#  than FEET_DRIFT from the clip horizontally: the lock tracks a clip that carries the foot away):
+#  engage -> lock xz = the target the foot had last frame (so a re-lock during a release blend is continuous), height eases from
+#            there to the ground over FEET_ENGAGE_S; release -> offset (last target - clip target) eases out (smoothstep) at about
+#            FEET_RELEASE_V m/s average, within [0.12 s, min(0.35 s, time to this foot's next contact)] (cf. the engine's swing blend,
+#            motion/figure.js _liftOff); small offsets go fast so the swing / Jade's takeoff keep the clip's own foot path.
+func _foot_blend(s: String, L: Dictionary, t: float, clip_tgt: Vector3, planted: bool) -> Vector3:
+	var o: Vector3
+	var prev: Vector3 = L["out"] if L["has_out"] else clip_tgt
+	if planted:
+		if not L["locked"]:
+			L["locked"] = true; L["t_eng"] = t; L["eng_y"] = prev.y
+			L["lock"] = Vector3(prev.x, ground + contact_ankle_y, prev.z)
+			if feet_log: print("[feet %s] %s engage t %.4f dy %.3f dxz %.3f" % [id, s, t, prev.y - L["lock"].y, Vector2(prev.x - clip_tgt.x, prev.z - clip_tgt.z).length()])
+		o = L["lock"]
+		o.y = lerp(float(L["eng_y"]), o.y, _smooth01((t - float(L["t_eng"])) / FEET_ENGAGE_S))
+		if FEET_DRIFT.y > 0.0:
+			# the lock tracks the clip when the clip carries the foot away (horizontal lock - clip offset soft-capped)
+			var e = Vector2(o.x - clip_tgt.x, o.z - clip_tgt.z); var el = e.length()
+			if el > FEET_DRIFT.x:
+				var w = FEET_DRIFT.y - FEET_DRIFT.x
+				var e2 = e / el * (FEET_DRIFT.x + w * tanh((el - FEET_DRIFT.x) / w))
+				o.x = clip_tgt.x + e2.x; o.z = clip_tgt.z + e2.y
+	else:
+		if L["locked"]:
+			L["locked"] = false; L["t_rel"] = t; L["rel_off"] = prev - clip_tgt
+			var cap = max(FEET_RELEASE_S.x, min(FEET_RELEASE_S.y, _next_contact(s, t) - t - 0.02))
+			L["rel_s"] = clamp(float(L["rel_off"].length()) / FEET_RELEASE_V, FEET_RELEASE_S.x, cap)
+			if feet_log: print("[feet %s] %s release t %.4f off %.3f over %.3f" % [id, s, t, (prev - clip_tgt).length(), L["rel_s"]])
+		var k = 1.0 - _smooth01((t - float(L["t_rel"])) / float(L["rel_s"]))
+		o = clip_tgt + L["rel_off"] * k
+		o.y = max(o.y, ground + contact_ankle_y)
+	L["out"] = o; L["has_out"] = true
+	return o
 
 func _smooth01(x: float) -> float:
 	x = clamp(x, 0.0, 1.0); return x * x * (3.0 - 2.0 * x)

@@ -11,6 +11,11 @@
    "args": "--guitar natural --walk real --strap v2 --spread engine --fret hold --carriage vB2",
    "needs_renderer": true,
    "note": "DEFAULT: v6 + held A5 fret chord + carriage vB2"
+  },
+  "v8": {
+   "args": "--guitar natural --walk real --strap v2 --spread engine --fret hold --carriage vB2 --feet blend",
+   "needs_renderer": true,
+   "note": "v7 + feet fix (feet_ik release blend; engine/checkpoints/feet_pops_v8.md)"
   }
  }
 }

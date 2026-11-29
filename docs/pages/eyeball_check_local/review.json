@@ -3,7 +3,7 @@
  "title": "Eyeball check: A cast rebuild, B Charlie cheekfix, C Jade toe pop",
  "note": "<b>Three yes/no questions.</b> Pick a group (A / B / C), press <b>V</b> or <b>1-3</b> to switch variants while it plays; the clip keeps its playhead. Details and my numbers are under each item below.<br>\n<b>A</b> Can you see any difference between the shipped cast and the cast rebuilt by playthru? <i>(measured: Max, Jade, all 6 motion clips: zero difference. Charlie: only his hatless hair differs; in this shot 18–50 pixels per frame on his head, only after the cap comes off)</i><br>\n<b>B</b> Can you see a difference on Charlie's cheek in front of the ear, with vs without the cheek fix? <i>(measured: 0.2–1.4 % of head pixels in a full-frame face close-up; a thin pale sliver line in front of the ear)</i><br>\n<b>C</b> Do you see Jade's right foot jump at about 82.31 s? <i>(measured: in the SHIPPED v7 render too: foot and toe move 39–41 cm in one 1/120 s step, normally 1–3 cm)</i><br><i>A/B/C clips were lost in a scratch cleanup (A and B already decided; C is re-rendered by the feet agent). Their notes and section images stay below.</i>",
  "blind": false,
- "version": "2026-11-28m",
+ "version": "2026-11-28v",
  "groups": [
   {
    "id": "HC",
@@ -15,7 +15,7 @@
      "label": "before (shipped)",
      "note": "Charlie's temple, sideburn, above/behind-ear and nape scalp were painted skin (beige) under the P13 hair; now hair-coloured. Face and hair shape unchanged (only the P13 hair texture differs).",
      "default": false,
-     "file": "media/HC_before_2026-11-28m.mp4"
+     "file": "media/HC_before_2026-11-28v.mp4"
     },
     {
      "id": "after",
@@ -23,7 +23,7 @@
      "label": "after (hair colour fix)",
      "note": "Charlie's temple, sideburn, above/behind-ear and nape scalp were painted skin (beige) under the P13 hair; now hair-coloured. Face and hair shape unchanged (only the P13 hair texture differs).",
      "default": true,
-     "file": "media/HC_after_2026-11-28m.mp4"
+     "file": "media/HC_after_2026-11-28v.mp4"
     }
    ]
   },
@@ -37,7 +37,7 @@
      "label": "before (shipped)",
      "note": "Godot trio 84.6-86.4, cap off 84.98-85.66",
      "default": false,
-     "file": "media/HCshot_before_2026-11-28m.mp4"
+     "file": "media/HCshot_before_2026-11-28v.mp4"
     },
     {
      "id": "after",
@@ -45,7 +45,7 @@
      "label": "after (hair colour fix)",
      "note": "Godot trio 84.6-86.4, cap off 84.98-85.66",
      "default": true,
-     "file": "media/HCshot_after_2026-11-28m.mp4"
+     "file": "media/HCshot_after_2026-11-28v.mp4"
     }
    ]
   },
@@ -58,14 +58,180 @@
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/media/gf_before.mp4",
      "label": "before (shipped)",
      "default": false,
-     "file": "media/HCfull_before_2026-11-28m.mp4"
+     "file": "media/HCfull_before_2026-11-28v.mp4"
     },
     {
      "id": "after",
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/media/gf_after.mp4",
      "label": "after",
      "default": true,
-     "file": "media/HCfull_after_2026-11-28m.mp4"
+     "file": "media/HCfull_after_2026-11-28v.mp4"
+    }
+   ]
+  },
+  {
+   "id": "F8",
+   "title": "Jade feet fix v7 | v8, right foot 82.2-82.45 (3x crop, 10x slow)",
+   "variants": [
+    {
+     "id": "v7",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/c_v7.mp4",
+     "label": "v7 (shipped), 40 cm snap",
+     "qa_md": "/home/jade/Documents/vibesong/bakeoff/qa/out/pt_godot_v8.md",
+     "qa_json": "/home/jade/Documents/vibesong/bakeoff/qa/out/pt_godot_v8.json",
+     "note": "v8 = v7 + --feet blend (blended lock engage/release, Jade's lock at her flat-foot height, soft leg reach, lock follows the clip past 6 cm)",
+     "default": false,
+     "file": "media/F8_v7_2026-11-28v.mp4"
+    },
+    {
+     "id": "v8",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/c_v8.mp4",
+     "label": "v8 feet fix",
+     "qa_md": "/home/jade/Documents/vibesong/bakeoff/qa/out/pt_godot_v8.md",
+     "qa_json": "/home/jade/Documents/vibesong/bakeoff/qa/out/pt_godot_v8.json",
+     "note": "v8 = v7 + --feet blend (blended lock engage/release, Jade's lock at her flat-foot height, soft leg reach, lock follows the clip past 6 cm)",
+     "default": true,
+     "file": "media/F8_v8_2026-11-28v.mp4"
+    }
+   ]
+  },
+  {
+   "id": "F8trio",
+   "title": "Jade feet fix v7 | v8, trio cam real speed 81.4-86.4",
+   "variants": [
+    {
+     "id": "v7",
+     "src": "/home/jade/Documents/vibesong/bakeoff/godot/out/v7/trio.mp4",
+     "label": "v7 (shipped)",
+     "default": false,
+     "file": "media/F8trio_v7_2026-11-28v.mp4"
+    },
+    {
+     "id": "v8",
+     "src": "/home/jade/Documents/vibesong/bakeoff/godot/out/v8/trio.mp4",
+     "label": "v8 feet fix",
+     "default": true,
+     "file": "media/F8trio_v8_2026-11-28v.mp4"
+    }
+   ]
+  },
+  {
+   "id": "F8p83133",
+   "title": "Jade pop 83.13 left knee (v7 10.5 cm), 3x crop, 10x slow",
+   "variants": [
+    {
+     "id": "v7",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p83133_v7.mp4",
+     "label": "v7 (shipped)",
+     "default": false,
+     "file": "media/F8p83133_v7_2026-11-28v.mp4"
+    },
+    {
+     "id": "v8",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p83133_v8.mp4",
+     "label": "v8 feet fix",
+     "default": true,
+     "file": "media/F8p83133_v8_2026-11-28v.mp4"
+    }
+   ]
+  },
+  {
+   "id": "F8p84575",
+   "title": "Jade pop 84.58 right knee (v7 7.0 cm), 3x crop, 10x slow",
+   "variants": [
+    {
+     "id": "v7",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p84575_v7.mp4",
+     "label": "v7 (shipped)",
+     "default": false,
+     "file": "media/F8p84575_v7_2026-11-28v.mp4"
+    },
+    {
+     "id": "v8",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p84575_v8.mp4",
+     "label": "v8 feet fix",
+     "default": true,
+     "file": "media/F8p84575_v8_2026-11-28v.mp4"
+    }
+   ]
+  },
+  {
+   "id": "F8p84792",
+   "title": "Jade pop 84.79 left knee (v7 7.8 cm), 3x crop, 10x slow",
+   "variants": [
+    {
+     "id": "v7",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p84792_v7.mp4",
+     "label": "v7 (shipped)",
+     "default": false,
+     "file": "media/F8p84792_v7_2026-11-28v.mp4"
+    },
+    {
+     "id": "v8",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p84792_v8.mp4",
+     "label": "v8 feet fix",
+     "default": true,
+     "file": "media/F8p84792_v8_2026-11-28v.mp4"
+    }
+   ]
+  },
+  {
+   "id": "F8p85200",
+   "title": "Jade pop 85.20 right knee (v7 6.8 cm), 3x crop, 10x slow",
+   "variants": [
+    {
+     "id": "v7",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p85200_v7.mp4",
+     "label": "v7 (shipped)",
+     "default": false,
+     "file": "media/F8p85200_v7_2026-11-28v.mp4"
+    },
+    {
+     "id": "v8",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p85200_v8.mp4",
+     "label": "v8 feet fix",
+     "default": true,
+     "file": "media/F8p85200_v8_2026-11-28v.mp4"
+    }
+   ]
+  },
+  {
+   "id": "F8p85408",
+   "title": "Jade pop 85.41 left knee (v7 8.6 cm), 3x crop, 10x slow",
+   "variants": [
+    {
+     "id": "v7",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p85408_v7.mp4",
+     "label": "v7 (shipped)",
+     "default": false,
+     "file": "media/F8p85408_v7_2026-11-28v.mp4"
+    },
+    {
+     "id": "v8",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p85408_v8.mp4",
+     "label": "v8 feet fix",
+     "default": true,
+     "file": "media/F8p85408_v8_2026-11-28v.mp4"
+    }
+   ]
+  },
+  {
+   "id": "F8p86008",
+   "title": "Jade pop 86.01 right knee (v7 8.1 cm), 3x crop, 10x slow",
+   "variants": [
+    {
+     "id": "v7",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p86008_v7.mp4",
+     "label": "v7 (shipped)",
+     "default": false,
+     "file": "media/F8p86008_v7_2026-11-28v.mp4"
+    },
+    {
+     "id": "v8",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p86008_v8.mp4",
+     "label": "v8 feet fix",
+     "default": true,
+     "file": "media/F8p86008_v8_2026-11-28v.mp4"
     }
    ]
   }
@@ -86,11 +252,11 @@
    "imgs": [
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/restore/sec_b_charlie_cheekfix_cheek_relax_0_2026-11-28i.jpg",
-     "file": "media/sec_b_charlie_cheekfix_cheek_relax_0_2026-11-28m.jpg"
+     "file": "media/sec_b_charlie_cheekfix_cheek_relax_0_2026-11-28v.jpg"
     },
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/restore/sec_b_charlie_cheekfix_cheek_relax_1_2026-11-28i.png",
-     "file": "media/sec_b_charlie_cheekfix_cheek_relax_1_2026-11-28m.png"
+     "file": "media/sec_b_charlie_cheekfix_cheek_relax_1_2026-11-28v.png"
     }
    ]
   },
@@ -102,11 +268,11 @@
    "imgs": [
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/restore/sec_c_jade_s_right_toe_at_82_31_s_0_2026-11-28i.png",
-     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_0_2026-11-28m.png"
+     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_0_2026-11-28v.png"
     },
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/restore/sec_c_jade_s_right_toe_at_82_31_s_1_2026-11-28i.png",
-     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_1_2026-11-28m.png"
+     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_1_2026-11-28v.png"
     }
    ]
   },
@@ -118,9 +284,16 @@
    "imgs": [
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/media/heatmap.jpg",
-     "file": "media/sec_charlie_hair_colour_before_after_0_2026-11-28m.jpg"
+     "file": "media/sec_charlie_hair_colour_before_after_0_2026-11-28v.jpg"
     }
    ]
+  },
+  {
+   "id": "feet_fix_v8_jade_s_7_godot_only_pops",
+   "title": "Feet fix v8: Jade's 7 Godot-only pops",
+   "md": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/section.md",
+   "html": null,
+   "imgs": []
   }
  ],
  "history": [
@@ -175,6 +348,42 @@
   {
    "version": "2026-11-28m",
    "what": "section: Charlie hair colour (before | after)"
+  },
+  {
+   "version": "2026-11-28n",
+   "what": "Jade feet fix v7 | v8, right foot 82.2-82.45 (3x crop, 10x slow): + v7 (shipped), 40 cm snap, v8 feet fix (v8 = v7 + --feet blend (blended lock engage/release, Jade's lock at her flat-foot height, soft leg reach, lock follows the clip past 6 cm)) [default]"
+  },
+  {
+   "version": "2026-11-28o",
+   "what": "Jade feet fix v7 | v8, trio cam real speed 81.4-86.4: + v7 (shipped), v8 feet fix [default]"
+  },
+  {
+   "version": "2026-11-28p",
+   "what": "Jade pop 83.13 left knee (v7 10.5 cm), 3x crop, 10x slow: + v7 (shipped), v8 feet fix [default]"
+  },
+  {
+   "version": "2026-11-28q",
+   "what": "Jade pop 84.58 right knee (v7 7.0 cm), 3x crop, 10x slow: + v7 (shipped), v8 feet fix [default]"
+  },
+  {
+   "version": "2026-11-28r",
+   "what": "Jade pop 84.79 left knee (v7 7.8 cm), 3x crop, 10x slow: + v7 (shipped), v8 feet fix [default]"
+  },
+  {
+   "version": "2026-11-28s",
+   "what": "Jade pop 85.20 right knee (v7 6.8 cm), 3x crop, 10x slow: + v7 (shipped), v8 feet fix [default]"
+  },
+  {
+   "version": "2026-11-28t",
+   "what": "Jade pop 85.41 left knee (v7 8.6 cm), 3x crop, 10x slow: + v7 (shipped), v8 feet fix [default]"
+  },
+  {
+   "version": "2026-11-28u",
+   "what": "Jade pop 86.01 right knee (v7 8.1 cm), 3x crop, 10x slow: + v7 (shipped), v8 feet fix [default]"
+  },
+  {
+   "version": "2026-11-28v",
+   "what": "section: Feet fix v8: Jade's 7 Godot-only pops"
   }
  ]
 }

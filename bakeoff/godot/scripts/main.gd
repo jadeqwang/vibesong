@@ -144,6 +144,14 @@ func _cam_at(tt: float) -> void:
 	cam.fov = lerp(float(C["fov_y_deg"][i0]), float(C["fov_y_deg"][i0 + 1]), w)
 	cam.keep_aspect = Camera3D.KEEP_HEIGHT
 	cam.near = 0.05; cam.far = 400.0
+	if A.has("crop"):
+		# (v8) `--crop px,py,zoom`: exact Z x crop of this camera's 960x540 frame centred at pixel (px, py), as an off-axis frustum
+		# (Movie Maker always records the project's 960x540, so eyeball crops are rendered sharp instead of upscaled)
+		var cr = A["crop"].split(","); var zm = float(cr[2])
+		var h = cam.near * tan(deg_to_rad(cam.fov) * 0.5); var asp = 960.0 / 540.0
+		var nx = 2.0 * float(cr[0]) / 960.0 - 1.0; var ny = 1.0 - 2.0 * float(cr[1]) / 540.0
+		cam.projection = Camera3D.PROJECTION_FRUSTUM
+		cam.size = 2.0 * h / zm; cam.frustum_offset = Vector2(nx * h * asp, ny * h)
 
 # ---------------------------------------------------------------- look
 func _build_env() -> void:
