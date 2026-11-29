@@ -16,3 +16,4 @@ charlie.glb 2026-11-27 15:58:27.057473931 -0600 54556844 c155b56569c9
 max_w.glb 2026-11-27 19:20:52.107768096 -0600 21698488 ef1020bb7f9d  (mc_wings_p13: wings fix apex .03; --gltf v6)
 charlie_w.glb 2026-11-27 19:06:30.161420750 -0600 62386008 1380044e73f7  (mc_wings_p13: wings fix + P13c hair; --gltf v6)
 charlie_w.glb 2026-11-28 18:46:18.286137471 -0600 62230724 38787445744d  (charlie_hair_color: P13 hair texture repaint, temple/sideburn/ear/nape hair; geometry identical; backup charlie_w.pre_haircolor.glb)
+charlie_w.glb 2026-11-28 21:53:55.513346164 -0600 62200180 a3d3a8bc8a46  (charlie_hair_color round 2: P13 hair texture, FRONT hairline (forehead corners, under the fringe) + skin-painted shell slivers + light fringe-lock texels; strand-edged side hairline; geometry identical; backup charlie_w.pre_haircolor2.glb)

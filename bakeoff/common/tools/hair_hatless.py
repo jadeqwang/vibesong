@@ -628,13 +628,17 @@ VAR = {
                          (math.pi, 1.386)],
                 # (charlie_hair_color 2026-11-28) Jade: some hair beige -> the scalp shell's temple / sideburn / above+behind-ear / nape
                 # band painted hair (texel pass after the bake; geometry + face untouched). (y, z) side-view polygons, both sides.
-                hairzone=dict(rgb=[38, 29, 24], streak=0.10, soft=0.0012, wobble=0.0004, ax=[0.040, 0.055], dy_l=0.0, dy_r=0.0,
+                hairzone=dict(rgb=[38, 29, 24], streak=0.10, soft=0.0012, wobble=0.0006, strand=[0.0006, 0.0015], ax=[0.040, 0.055], dy_l=0.0, dy_r=0.0,
                               sb_y=-0.022, sb_z=1.418, soft_sb=0.003,
                               poly=[(-0.090, 1.60), (-0.090, 1.515), (-0.078, 1.506), (-0.064, 1.482), (-0.052, 1.462), (-0.044, 1.446),
                                     (-0.040, 1.430), (-0.034, 1.405), (-0.021, 1.405), (-0.021, 1.420), (0.018, 1.412), (0.035, 1.398),
                                     (0.070, 1.392), (0.140, 1.388), (0.140, 1.60)],
                               ear=[(-0.022, 1.398), (-0.022, 1.441), (-0.013, 1.448), (0.004, 1.450), (0.016, 1.444), (0.019, 1.430),
-                                   (0.018, 1.410), (0.007, 1.397), (-0.012, 1.395)])),
+                                   (0.018, 1.410), (0.007, 1.397), (-0.012, 1.395)],
+                              # (round 2, 2026-11-28) Jade: 'still a little beige, straight on': front hairline + fringe-lock texels
+                              front=dict(hl=[(0.0, 1.5185), (0.02, 1.5185), (0.035, 1.5165), (0.05, 1.5115), (0.06, 1.5065), (0.07, 1.4995),
+                                             (0.08, 1.490), (0.095, 1.478)], soft=0.0010, wobble=0.0008, strand=[0.0006, 0.0018], y=[-0.045, -0.030], zmin=1.476),
+                              graft_fix=dict(lmax=55, warm=6, ymax=-0.04))),
 }
 
 
@@ -1155,6 +1159,10 @@ def hairzone_mask(pos, shf, hc):
     z_ = hc['hairzone']; x, y, z = pos[..., 0], pos[..., 1], pos[..., 2]; ax = np.abs(x)
     yy = y + np.where(x > 0, z_.get('dy_l', 0.0), z_.get('dy_r', 0.0))      # per-side ear offset (asymmetric scan)
     wob = z_['wobble'] * (0.6 * np.sin(z * 2300 + 1.1) + 0.4 * np.sin(yy * 3100 + 0.3))   # fine irregular hairline, not a ruled edge
+    if z_.get('strand'):    # (round 2) instead of the fine sine sawtooth: slow wander + pseudo-random hair strokes along the edge
+        wob = z_['wobble'] * (0.6 * np.sin(z * 330 + 1.1) + 0.4 * np.sin(yy * 790 + 0.3))
+        k = np.floor((z - 0.5 * yy + 0.2) / z_['strand'][0]); r = np.modf(np.abs(np.sin(k * 78.233 + 1.7) * 43758.5453))[0]
+        wob = wob - z_['strand'][1] * r ** 2
     sd = _poly_sd(yy, z, z_['poly']) + wob
     m = _ss(-z_['soft'], z_['soft'], sd)
     # sideburn (in front of the ear, yy < sb_y): its bottom fades out over soft_sb (the polygon reaches a little lower)
@@ -1162,7 +1170,24 @@ def hairzone_mask(pos, shf, hc):
     ear = _poly_sd(yy, z, z_['ear'])
     m = m * (1 - _ss(-0.0008, 0.0008, ear))                                # never on the ear
     side = np.maximum(_ss(z_['ax'][0], z_['ax'][1], ax), _ss(0.045, 0.06, yy))    # sides only (+ the back of the head)
-    return m * side * (shf > 0.5)
+    m = m * side
+    if z_.get('front'):     # (charlie_hair_color round 2) FRONT hairline: forehead + forehead corners above a photo hairline z(|x|)
+        m = np.maximum(m, front_mask(pos, z_['front']))
+    return m * (shf > 0.5)
+
+
+def front_mask(pos, fr):
+    """(charlie_hair_color round 2, 2026-11-28) per-texel 0..1 above the front hairline fr['hl'] = [(|x|, z), ...] (photo:
+    brow->hairline ~0.8x brow->nose base = the graft's fringe edge at the centre, rounded down at the forehead corners into the side
+    hairzone poly). Replaces the ray-cast cover edge there (a soft beige L 60-120 gradient, and skin-painted shell slivers poking out
+    under the fringe). Only on the front of the head (y < fr['y'] ...), never below fr['zmin'] (brows / real forehead)."""
+    x, y, z = pos[..., 0], pos[..., 1], pos[..., 2]; ax = np.abs(x)
+    hl = np.array(fr['hl'], float); zf = np.interp(ax, hl[:, 0], hl[:, 1])
+    # irregular, not ruled: slow wander (~1-2 cm) + fine hair strokes (pseudo-random length per ~0.6 mm strand) reaching down
+    wob = fr['wobble'] * (0.6 * np.sin(x * 330 + 0.4) + 0.4 * np.sin(x * 790 + 2.2))
+    k = np.floor((x + 0.2) / fr['strand'][0]); r = np.modf(np.abs(np.sin(k * 12.9898 + 4.1) * 43758.5453))[0]
+    m = _ss(-fr['soft'], fr['soft'], z - zf + wob + fr['strand'][1] * r ** 2)
+    return m * (1 - _ss(fr['y'][0], fr['y'][1], y)) * (z > fr['zmin'])
 
 
 def _hairzone_tex(nt, tx, img, em, tc, fl, mx, hc):
@@ -1195,7 +1220,14 @@ def hairzone_paint(rgb, pos, shf, hc):
         * (0.55 + 0.45 * np.sin(y * 310 + z * 170 + 0.8))      # strand contrast varies (no regular corduroy)
     hair = (np.array(z_['rgb']) / 255.0)[None, None, :] * st[..., None]
     a = m[..., None]
-    return rgb * (1 - a) + hair * a, int((m > 0.5).sum())
+    out = rgb * (1 - a) + hair * a
+    if z_.get('graft_fix'):  # (round 2) the few light/warm graft texels on the fringe lock edges (L > lmax, R > B): graft median
+        gf = z_['graft_fix']; L = rgb.mean(-1) * 255; warm = (rgb[..., 0] - rgb[..., 2]) * 255 > gf['warm']
+        g = (shf < 0.5) & np.isfinite(pos).all(-1) & (pos[..., 2] > 1.3)
+        bad = g & (L > gf['lmax']) & warm & (y < gf['ymax'])
+        med = np.median(rgb[g & (L < gf['lmax'])], 0) if (g & (L < gf['lmax'])).any() else np.array(z_['rgb']) / 255.0
+        out[bad] = med; print('HAIRZONE graft_fix texels', int(bad.sum()), 'median', (med * 255).round(1).tolist(), flush=True)
+    return out, int((m > 0.5).sum())
 
 
 def build_trim(body, arm, G0, var, hc=None, log=None):
