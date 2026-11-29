@@ -1,5 +1,8 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
 
+## 2026-11-28 ROUND 5 HANDOFF: READ docs/handoff_2026-11-28_round5.md FIRST
+NEXT SESSION = ONLY Charlie's remaining beige hair (visible straight-on: forehead band under the fringe). v8 is now the Godot default. playthru pushed. Nothing running.
+
 ## 2026-11-28 ROUND 6 DONE: Godot preset v8 (feet blend; Jade's snap + 7 pops fixed), Charlie hair colour fixed (charlie.glb)
 Eyeball page docs/pages/eyeball_check_local/ 2026-11-28v (F8* groups v7|v8, hair colour before|after). Logs engine/checkpoints/feet_pops_v8.md, charlie_hair_color.md. Awaiting Jade: make v8 default? hair sideburn/temple OK? Page clips are gitignored hard links from bakeoff/godot/out/v8 + bakeoff/common/_work/{feet_v8,haircolor} (review.py now keeps page copies if those go). playthru local commits not pushed: review.py fix, feet_ik.blend.
 

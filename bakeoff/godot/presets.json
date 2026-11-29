@@ -1,6 +1,6 @@
 {
-  "_doc": "(v7, 2026-11-28) named GARGS presets for render.sh / qa.sh: GARGS unset -> PRESET (default v7). GARGS=\"\" (set, empty) = bare flags as before. checkpoints engine/checkpoints/v7.md",
+  "_doc": "(v7, 2026-11-28) named GARGS presets for render.sh / qa.sh: GARGS unset -> PRESET (default v8). GARGS=\"\" (set, empty) = bare flags as before. checkpoints engine/checkpoints/v7.md",
   "v6": {"gargs": "--guitar natural --walk real --strap v2 --spread engine", "note": "engine v6 parity (godot_v6.md)"},
-  "v7": {"gargs": "--guitar natural --walk real --strap v2 --spread engine --fret hold --carriage vB2", "note": "DEFAULT: v6 + held A5 fret chord + carriage vB2 (Jade 2026-11-28)"},
-  "v8": {"gargs": "--guitar natural --walk real --strap v2 --spread engine --fret hold --carriage vB2 --feet blend", "note": "v7 + feet fix: blended foot-lock engage/release, contact-height lock, soft leg reach (engine/checkpoints/feet_pops_v8.md; awaiting Jade, not default)"}
+  "v7": {"gargs": "--guitar natural --walk real --strap v2 --spread engine --fret hold --carriage vB2", "note": "v6 + held A5 fret chord + carriage vB2 (Jade 2026-11-28)"},
+  "v8": {"gargs": "--guitar natural --walk real --strap v2 --spread engine --fret hold --carriage vB2 --feet blend", "note": "v7 + feet fix: blended foot-lock engage/release, contact-height lock, soft leg reach (engine/checkpoints/feet_pops_v8.md; DEFAULT (Jade 2026-11-28))"}
 }

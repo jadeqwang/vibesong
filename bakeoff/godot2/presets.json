@@ -1,6 +1,6 @@
 {
  "_doc": "v6/v7 as in bakeoff/godot/presets.json, in playthru runner flag form. (v7 2026-11-28 default; v6 = engine v6 parity.)",
- "default": "v7",
+ "default": "v8",
  "presets": {
   "v6": {
    "args": "--guitar natural --walk real --strap v2 --spread engine",
