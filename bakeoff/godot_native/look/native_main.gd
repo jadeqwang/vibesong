@@ -67,6 +67,10 @@ var plates = null        # (bhv) native HUD-shatter plates 81.40-81.90 (builders
 const DROP_T0 := 86.385
 var drop_cull := {}      # export uuid -> true
 var drop_heroes := "oracle"
+# (smooth) --drop_heroes smooth (engine/checkpoints/smooth_cast_act3.md): from 86.385 the band = the SMOOTH glTF cast (playthru
+# PlaythruCharacter, configs --smooth_cast DIR, default ../act3_cast/cast: clips retargeted from the engine's evaluated voxel skeletons,
+# already in world metres), the bake-off cast and the r10 replay hidden. Before 86.385 nothing changes.
+var smooth_heroes := []
 const SEGS = [[-408, 240, -1.0], [240, 352, 82.265], [352, 552, 83.09], [552, 664, 85.56], [664, 1400, 86.385]]   # turn_props.js causeway chunks
 
 func P(rel: String) -> String:
@@ -502,6 +506,26 @@ func _build_heroes() -> void:
 		for mi in H.find_children("*", "MeshInstance3D", true, false):
 			var is_g = gnodes.has(mi)
 			_hero_look(mi, not is_g)
+	if drop_heroes == "smooth": _build_smooth_heroes()   # (smooth)
+
+# (smooth) the act-3 smooth cast: same hero look as the bake-off cast (bodies hero-lit + hero mask incl. the k8 pair-grade bit; the
+# instrument props keep a plain lit material); posed in _process from DROP_T0 only.
+func _build_smooth_heroes() -> void:
+	var dir = P(A.get("smooth_cast", "../act3_cast/cast"))
+	for h in ["max", "charlie", "jade"]:
+		var S = load("res://addons/playthru/character/character.gd").new(); S.name = "smooth_" + h
+		hero_parent.add_child(S); S.load_config(dir.path_join(h + ".json")); S.visible = false; smooth_heroes.append(S)
+		var props = []
+		if S.instrument != null: props = S.instrument.find_children("*", "MeshInstance3D", true, false)
+		for mi in S.find_children("*", "MeshInstance3D", true, false):
+			if mi.top_level and mi.name == "strap": continue   # rebuilt every frame (ImmediateMesh): keeps its own material
+			_hero_look(mi, not props.has(mi))
+		for mi2 in S.find_children("*", "MeshInstance3D", true, false):
+			if mi2.layers != 2 or mi2.mesh == null: continue
+			for sidx in mi2.mesh.get_surface_count():
+				var mm = mi2.get_surface_override_material(sidx)
+				if mm is ShaderMaterial and float(mm.get_shader_parameter("u_mask_val")) > 0.5: mm.set_shader_parameter("u_mask_hero", 1.0)
+	print("[smooth] act-3 smooth cast from %s: %d heroes" % [dir, smooth_heroes.size()])
 
 func _hero_look(mi: MeshInstance3D, hero: bool) -> void:
 	if mi.mesh == null or mi.has_meta("look_done"): return
@@ -583,6 +607,9 @@ func _process(_dt: float) -> void:
 		for H in heroes: H.pose_at(t)
 	if t >= DROP_T0 - 1e-6 and drop_heroes != "godot":   # (drop) the Godot cast has no act3.drop motion yet
 		for H in heroes: H.visible = false
+	for S in smooth_heroes:   # (smooth) the act-3 smooth cast takes over at the drop
+		S.visible = t >= DROP_T0 - 1e-6
+		if S.visible: S.pose_at(t)
 	# accumulation: clear on the first sub-frame of every output frame
 	var i = int(p["i"])
 	if i <= 0: svacc.render_target_clear_mode = SubViewport.CLEAR_MODE_ONCE

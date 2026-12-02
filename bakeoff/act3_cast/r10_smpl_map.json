@@ -1,0 +1,18 @@
+{"format": "playthru-skelmap-v1",
+ "_doc": "engine r10 voxel figure (heromodels/cast_r10.js buildR10Figure: x fwd, y up, z right; body/legs = two roots at the hip pivot) -> SMPL-22, for playthru motion/skel2take.py. Made-up joints: Spine1-3 / Neck between body, chest and head; collars between the neck base and the shoulders; Head 7 design units above the neck pivot.",
+ "map": {
+  "Pelvis": {"pos": "legs", "rot": "legs"},
+  "L_Hip": {"pos": "hipL", "rot": "hipL"}, "R_Hip": {"pos": "hipR", "rot": "hipR"},
+  "Spine1": {"pos": {"lerp": ["body", "chest", 0.5]}, "rot": "body"},
+  "L_Knee": {"pos": "kneeL", "rot": "kneeL"}, "R_Knee": {"pos": "kneeR", "rot": "kneeR"},
+  "Spine2": {"pos": "chest", "rot": {"slerp": ["body", "chest", 0.5]}},
+  "L_Ankle": {"pos": "ankleL", "rot": "ankleL"}, "R_Ankle": {"pos": "ankleR", "rot": "ankleR"},
+  "Spine3": {"pos": {"lerp": ["chest", "head", 0.5]}, "rot": "chest"},
+  "L_Foot": {"pos": "toeL", "rot": "toeL"}, "R_Foot": {"pos": "toeR", "rot": "toeR"},
+  "Neck": {"pos": "head", "rot": {"slerp": ["chest", "head", 0.5]}},
+  "L_Collar": {"pos": {"lerp": ["head", "shoulderL", 0.45]}, "rot": "chest"}, "R_Collar": {"pos": {"lerp": ["head", "shoulderR", 0.45]}, "rot": "chest"},
+  "Head": {"pos": {"point": ["head", [0, 7, 0]]}, "rot": "head"},
+  "L_Shoulder": {"pos": "shoulderL", "rot": "shoulderL"}, "R_Shoulder": {"pos": "shoulderR", "rot": "shoulderR"},
+  "L_Elbow": {"pos": "elbowL", "rot": "elbowL"}, "R_Elbow": {"pos": "elbowR", "rot": "elbowR"},
+  "L_Wrist": {"pos": "wristL", "rot": "wristL"}, "R_Wrist": {"pos": "wristR", "rot": "wristR"}
+ }}

@@ -1,0 +1,38 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "jade, act 3 smooth cast segment drop_a1 (tools/make_cast.py). Paths relative to this file.",
+ "id": "jade",
+ "model": "../../common/characters/jade.glb",
+ "height_m": 1.6088,
+ "timemap": "tm_drop_a1_jade.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song": "../anim/drop_a1_jade.glb",
+  "song_t0": 86.39166666666667
+ },
+ "start_t": 86.39166666666667,
+ "present_from": -1000000000.0,
+ "active_range": [
+  86.39166666666667,
+  88.05
+ ],
+ "placement": {
+  "mode": "none"
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "hidden_meshes": []
+}

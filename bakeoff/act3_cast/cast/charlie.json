@@ -1,0 +1,101 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "charlie, act 3 smooth cast segment drop_a1 (tools/make_cast.py). Paths relative to this file.",
+ "id": "charlie",
+ "model": "../../common/characters/charlie.glb",
+ "height_m": 1.582,
+ "timemap": "tm_drop_a1_charlie.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song": "../anim/drop_a1_charlie.glb",
+  "song_t0": 86.39166666666667
+ },
+ "start_t": 86.39166666666667,
+ "present_from": -1000000000.0,
+ "active_range": [
+  86.39166666666667,
+  88.05
+ ],
+ "placement": {
+  "mode": "none"
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "hidden_meshes": [
+  "hair_hatless"
+ ],
+ "instrument": {
+  "config": "../../godot2/instruments/acoustic.json",
+  "placement": {
+   "cx": -0.09,
+   "cy": 0.11,
+   "up": 14.0,
+   "fw": 10.0,
+   "tilt": 10.0,
+   "strum_x": 0.07
+  },
+  "strap": {
+   "mode": "ribbon"
+  },
+  "solve_range": [
+   86.39166666666667,
+   88.05
+  ],
+  "free_hands": [
+   {
+    "hand": "Left",
+    "window": [
+     85.39166666666667,
+     999
+    ],
+    "blend_s": 0.001
+   },
+   {
+    "hand": "Right",
+    "window": [
+     85.39166666666667,
+     999
+    ],
+    "blend_s": 0.001
+   }
+  ],
+  "carry": [
+   {
+    "mode": "slung",
+    "window": [
+     85.39166666666667,
+     999
+    ],
+    "blend_s": 0.001,
+    "x_dir": [
+     0.55,
+     0.83,
+     0.0
+    ],
+    "z_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pos": [
+     -0.05,
+     0.16
+    ],
+    "clearance_m": 0.03
+   }
+  ]
+ }
+}
