@@ -1,4 +1,7 @@
-# Resume runbook (V4 2026-10-18 is current; ROUND 5 and older blocks below are history)
+# Resume runbook (V4 2026-10-18 is current; ROUND 6 handoff is current; older blocks below are history)
+
+## 2026-12-02 ROUND 6 HANDOFF: READ docs/handoff_2026-12-02_round6.md FIRST
+Charlie front-view beige hair fixed (round 2; page 2026-11-28z awaits Jade). Both repos pushed. Nothing running. Next: Jade picks from parked list.
 
 ## 2026-11-28 ROUND 5 HANDOFF: READ docs/handoff_2026-11-28_round5.md FIRST
 NEXT SESSION = ONLY Charlie's remaining beige hair (visible straight-on: forehead band under the fringe). v8 is now the Godot default. playthru pushed. Nothing running.
