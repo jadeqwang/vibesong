@@ -124,3 +124,8 @@ to Godot under --bhv native, so nothing in 81.367-86.385 comes from engine pixel
   Side-by-side: scratchpad plates_side_by_side.jpg (not kept).
 - Re-render: optional. Pixels equal to bhv2's engine plates, so bhv2 already shows what a re-render would; re-render only to have a clip
   that literally runs the native plate path (next routine render picks it up automatically under --bhv native).
+
+## 2026-12-02 14:30 DEFAULT: native world + native behaviour (Jade: Yes)
+- Jade on page bhv2-2026-12-02: "Yes: make --bhv native the default — ... hard for me to spot the difference. let's default to whatever godot does."
+- render_clip.sh and stills.sh now pass `--native all --bhv native` by default (before "$@", so explicit args still override; old oracle path: `NATIVE= ./render_clip.sh <tag>`). native_main.gd defaults unchanged (other callers, e.g. turn_join, rely on them). Native HUD plates come with --bhv native.
+- Page bumped to bhv2-2026-12-02b by hand: "No open decisions", card folded into Decided (make_page_v4.py not updated for this).

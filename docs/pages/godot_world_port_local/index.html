@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Act 3 in Godot: decisions for Jade (bhv2-2026-12-02)</title>
+<html lang="en"><head><meta charset="utf-8"><title>Act 3 in Godot: decisions for Jade (bhv2-2026-12-02b)</title>
 <style>
   :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
   * { box-sizing:border-box; }
@@ -45,7 +45,7 @@
 </style></head><body>
 <header>
   <h1>Act 3 in Godot: decisions for Jade</h1>
-  <span class="ver">page bhv2-2026-12-02</span>
+  <span class="ver">page bhv2-2026-12-02b</span>
   <span class="count" id="count"></span>
   <button class="primary" onclick="exportAnswers()">Copy my answers</button>
 </header>
@@ -53,6 +53,8 @@
   <p class="note">2026-12-02, after round 7. Open questions only; what is already decided is at the bottom, folded away. Pick an option or write a note,
   then press "Copy my answers" and paste the result into the chat. Local page, nothing published.</p>
 
+  <p class="note"><b>No open decisions right now.</b> Last answer (2026-12-02): native Godot behaviour is the default ("let's default to whatever godot does").</p>
+  <details class="done"><summary>Decided: the bhv2 videos (engine | gw3 v8 | bhv2)</summary>
   <div class="card" id="bhv_default">
     <h3><span class="t">81.367-86.385</span> Make native Godot behaviour (--bhv native) the default for act 3?</h3>
     <p class="ctx">Everything that moves in the world from the turn to 86.385 (the causeway segments and switches, the parachute, the 2D cubes,
@@ -76,7 +78,7 @@
     </div>
     <textarea placeholder="Notes or corrections (optional)" data-id="bhv_default"></textarea>
     <details class="more"><summary>Stills and numbers</summary>
-      <img class="sheet" src="media/crops_bhv2.jpg?v=bhv2-2026-12-02" alt="stills at 82.3, 84.35, 86.0">
+      <img class="sheet" src="media/crops_bhv2.jpg?v=bhv2-2026-12-02b" alt="stills at 82.3, 84.35, 86.0">
       <table><tr><th>comparison (150 frames, 81.40-86.37 s, from mp4)</th><th>dE world</th><th>p95</th><th>SSIM world</th><th>min</th><th>dE full</th><th>SSIM full</th></tr><tr><td>gw3 (nat3) vs engine</td><td>2.220</td><td>3.13</td><td>0.922</td><td>0.860</td><td>2.801</td><td>0.891</td></tr><tr><td>bhv1 vs engine</td><td>2.561</td><td>4.42</td><td>0.914</td><td>0.838</td><td>3.116</td><td>0.884</td></tr><tr><td>bhv2 vs engine</td><td>2.563</td><td>4.43</td><td>0.915</td><td>0.838</td><td>3.119</td><td>0.884</td></tr><tr><td>bhv1 vs gw3 (nat3)</td><td>1.575</td><td>3.74</td><td>0.962</td><td>0.864</td><td>1.736</td><td>0.959</td></tr><tr><td>bhv2 vs gw3 (nat3)</td><td>1.554</td><td>3.73</td><td>0.963</td><td>0.866</td><td>1.712</td><td>0.961</td></tr><tr><td>bhv2 vs bhv1</td><td>1.192</td><td>1.43</td><td>0.970</td><td>0.950</td><td>1.357</td><td>0.967</td></tr></table>
       <p class="note">"World" leaves out the characters (hero mask grown by 24 px); dE = CIEDE2000, lower is closer. bhv1 was the first
       native-behaviour render (before the grain fix). Files: bakeoff/godot_native (render_clip.sh bhv2 --native all --bhv native, preset v8),
@@ -84,11 +86,14 @@
     </details>
   </div>
 
+  </details>
+
   <details class="done" id="done"><summary>Decided, and older versions of this page</summary>
     <h4>Decided 2026-12-02</h4>
     <ul>
+      <li>Native Godot world + behaviour (--native all --bhv native) is the default for 81.367-86.385: yes. render_clip.sh / stills.sh now pass it by default.</li>
       <li>Beams start at the Godot cast's guitar / hand, not at the engine cast's positions. You picked Godot.</li>
-      <li>HUD-shatter plates 81.40-81.90: port them to Godot (in progress; bhv2 still uses the engine plates).</li>
+      <li>HUD-shatter plates 81.40-81.90: ported to Godot, pixel-identical to the engine plates (bhv2 itself still shows the engine plates, which look the same).</li>
       <li>Charlie hair round 3 (temple ledge becomes hair): approved.</li>
       <li>Hero foot preset v8 (blended foot lock) is the default (2026-11-28). bhv2 and gw3 both use it.</li>
     </ul>
@@ -104,7 +109,7 @@
 <div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
 <script src="../_lib/abswitch.js"></script>
 <script>
-const V='bhv2-2026-12-02'; const OFF=79.8;
+const V='bhv2-2026-12-02b'; const OFF=79.8;
 const ab=ABSwitch.create({stage:document.getElementById('stage'),version:V});
 const L=['engine','gw3 v8 (nat3)','bhv2 (native behaviour)'];
 const vs=[['engine','gw1'],['native','gw3'],['native','bhv2']].map(([k,ver],i)=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+k+'_'+ver+'.mp4'); ab.add(v,L[i]); return v;});
