@@ -1,48 +1,138 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Native Godot world (act 3): gw3-v8</title>
+<html lang="en"><head><meta charset="utf-8"><title>Act 3 in Godot: decisions for Jade (bhv2-2026-12-02)</title>
 <style>
-body{font:15px/1.45 system-ui,sans-serif;background:#16151a;color:#e8e4d8;max-width:1000px;margin:20px auto;padding:0 12px}
-h1{font-size:21px;margin:0 0 4px} h2{font-size:17px;margin:26px 0 6px;border-top:1px solid #333;padding-top:12px}
-.ver{color:#f2c230;font-weight:600} .stage{width:960px;height:540px;background:#000;position:relative} .stage video{width:960px;height:540px}
-.bar{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:6px}
-button{font:600 13px system-ui;padding:5px 10px;border:1px solid #666;background:#2a2830;color:#eee;border-radius:3px;cursor:pointer}
-button[aria-pressed=true]{background:#f2c230;color:#16130a;border-color:#f2c230}
-.note{color:#b8b2a2;font-size:13px} table{border-collapse:collapse;font-size:13px} td,th{border:1px solid #444;padding:3px 7px;text-align:right}
-th{background:#24222a} td:first-child,th:first-child{text-align:left} img.sheet{width:968px;display:block;margin:6px 0}
+  :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+  header { position:sticky; top:0; z-index:60; background:rgba(246,241,230,.96); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:normal; letter-spacing:.02em; }
+  header .count { color:var(--mute); font-size:14px; }
+  header .ver { color:var(--gold); font:13px ui-monospace, Menlo, monospace; }
+  header button.primary { margin-left:auto; }
+  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--ink); background:#fffaf0; cursor:pointer; border-radius:3px; }
+  button.primary { background:var(--ink); color:var(--paper); }
+  button[aria-pressed=true] { background:var(--gold); border-color:var(--gold); color:#fff; }
+  main { max-width:1180px; margin:0 auto; padding:10px 28px 80px; }
+  h2 { font-weight:normal; font-size:24px; margin:40px 0 6px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .card { background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--gold); margin:16px 0; padding:16px 20px; border-radius:3px; }
+  .card.answered { border-left-color:var(--done); }
+  .card h3 { margin:0 0 6px; font-size:18px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .card h3 .t { color:var(--gold); font-size:15px; font-family:ui-monospace, Menlo, monospace; }
+  .card .ctx { color:var(--mute); font-size:15px; margin:0 0 10px; }
+  .stage { width:960px; max-width:100%; aspect-ratio:16/9; background:#000; position:relative; margin:8px 0 4px; }
+  .stage video { width:100%; height:100%; }
+  .bar { margin:6px 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .bar .lbl { color:var(--mute); font-size:13px; margin-right:2px; }
+  .bar button { font-size:13px; padding:4px 10px; }
+  .opts label { display:block; padding:3px 0; cursor:pointer; }
+  .opts .rec { color:var(--gold); font-size:13px; margin-left:6px; }
+  .opts .sub { margin-top:8px; padding-top:6px; border-top:1px dotted var(--line); }
+  textarea { width:100%; min-height:44px; font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); background:#fff; margin-top:6px; }
+  .note { color:var(--mute); font-size:14px; }
+  table { border-collapse:collapse; font-size:13px; font-family:ui-monospace, Menlo, monospace; margin:6px 0; }
+  td, th { border:1px solid var(--line); padding:3px 7px; text-align:right; } th { background:#efe7d6; font-weight:normal; }
+  td:first-child, th:first-child { text-align:left; }
+  img.sheet { width:100%; max-width:968px; display:block; margin:6px 0; border:1px solid var(--line); cursor:zoom-in; }
+  details.more { margin:10px 0 0; font-size:14px; } details.more summary { cursor:pointer; color:var(--mute); }
+  details.done { margin-top:50px; border-top:1px solid var(--line); padding-top:10px; color:var(--mute); font-size:14px; }
+  details.done summary { cursor:pointer; font-size:16px; color:var(--ink); }
+  details.done h4 { margin:16px 0 2px; font-weight:normal; color:var(--ink); }
+  details.done ul { margin:0; padding-left:20px; }
+  #zoom { position:fixed; inset:0; background:rgba(20,18,15,.92); display:none; align-items:center; justify-content:center; z-index:70; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:94vh; }
+  #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
+  #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
 </style></head><body>
-<h1>Act 3 in Godot, world built natively</h1>
-<p class="ver">Version gw3-v8 (2026-12-02), next to gw2. Local page, nothing published.</p>
-<p><b>New in gw3:</b> the same native-world clip (all 256 world objects built by Godot) re-rendered with the band's default foot setting <b>v8</b>
-(blended foot lock, chosen on 2026-11-28). gw2 was rendered before that, with the older v7 feet. The world is unchanged. Two other differences come from
-changes made since gw2: Jade's right-toe snap at 82.31 s and her 6 small knee pops are gone, and Charlie's hair uses the round-2 colour fix
-(less beige scalp at the front).</p>
-<p>Each clip runs 79.8–86.37 s with the song: the engine render up to the agreed join (81.367 s, 4-frame crossfade), then Godot only from 81.500 s.
-Keys: <b>V</b> = next version, <b>space</b> = play/pause.</p>
-<div class="bar"><button id="n0">engine</button><button id="n1">Godot native gw2 (v7 feet)</button><button id="n2">Godot native gw3 (v8 feet)</button>
-<button id="j1">jump to 82.1 s (Jade's toe snap)</button><button id="j2">jump to 83.0 s</button><button id="j3">jump to 84.4 s</button><button id="sl">speed 1x</button></div>
-<div class="stage" id="stage"></div>
-<p class="note">What to look for: Jade's feet around 82.3 s (in gw2 her right foot jumps about 40 cm in a single frame) and her knees at 83.1, 84.6, 84.8, 85.2, 85.4 and 86.0 s.</p>
-<h2>Old pop moments, 2x crops (gw2 left, gw3 right)</h2>
-<img class="sheet" src="media/crops_gw3.jpg?v=gw3" alt="crops">
-<h2>Motion QA (bakeoff/qa/check.py on the heroes, sampled at this clip's own frame times)</h2>
-<table><tr><th>check</th><th>gw2 (v7 feet)</th><th>gw3 (v8 feet)</th></tr><tr><td>jade: pops (events, t joint cm)</td><td>FAIL 3 (82.333 RightFoot 35.7, 84.800 RightHandMiddle1 26.2, 86.100 RightToe_End 22.9)</td><td>FAIL 2 (84.800 RightHandMiddle1 26.2, 86.067 RightLeg 25.1)</td></tr><tr><td>jade: feet</td><td>WARN worst slide 1.53 cm, sinks 6</td><td>PASS worst slide 0.75 cm, sinks 0</td></tr><tr><td>jade: jump gravity g_com (limit 11.28)</td><td>PASS 11.24@84.0</td><td>PASS 11.28@84.0</td></tr><tr><td>max: pops (events, t joint cm)</td><td>PASS 0</td><td>PASS 0</td></tr><tr><td>max: feet</td><td>WARN worst slide 3.78 cm, sinks 0</td><td>WARN worst slide 2.11 cm, sinks 0</td></tr><tr><td>charlie: pops (events, t joint cm)</td><td>FAIL 1 (84.800 RightForeArm 26.0)</td><td>FAIL 1 (84.800 RightForeArm 26.0)</td></tr><tr><td>charlie: feet</td><td>WARN worst slide 4.26 cm, sinks 0</td><td>WARN worst slide 4.35 cm, sinks 0</td></tr><tr><td>jade: physics landing (plan 84.352)</td><td>84.35 (render), 84.35 (dump)</td><td>84.35 (render), 84.35 (dump)</td></tr><tr><td>jade: max joint diff vs 120 Hz bakeoff/godot dump</td><td>5.35 cm (150 samples)</td><td>6.35 cm (150 samples)</td></tr><tr><td>max: max joint diff vs 120 Hz bakeoff/godot dump</td><td>2.35 cm (150 samples)</td><td>1.69 cm (150 samples)</td></tr><tr><td>charlie: max joint diff vs 120 Hz bakeoff/godot dump</td><td>1.0 cm (150 samples)</td><td>1.19 cm (150 samples)</td></tr></table>
-<p class="note">Sampled at 30 Hz (one sample per video frame), so check.py sees 4x larger steps than in its 120 Hz reports: compare the columns with each other. v8 removes Jade's right-foot snap at 82.33 s (35.7 cm in one frame) and her sole sinks. Still flagged in BOTH versions (not caused by v8): Jade's right knee 86.03-86.07 s (about 23 cm in one frame, then still: a quick knee kink at a step, also present in gw2; the 120 Hz check passes it as two 6 cm steps), and fast but smooth arm motion at 84.80 s (Jade's hand, Charlie's hat-throw forearm: 30-40 cm per frame sustained, no step). Native vs the 120 Hz bakeoff/godot runs: same motion within 1-6 cm (toe tips; the sub-frame sampling feeds the springs and the foot blend slightly differently).</p>
-<h2>Image numbers (150 frames, 81.40–86.37 s, both decoded from mp4)</h2>
-<table><tr><th>comparison</th><th>dE2000 world only</th><th>p95 of frames</th><th>SSIM world</th><th>dE full frame</th><th>SSIM full</th><th>world pixels dE&gt;2</th></tr><tr><td>native gw2 vs engine</td><td>2.218</td><td>3.13</td><td>0.922</td><td>2.801</td><td>0.892</td><td>41.63%</td></tr><tr><td>native gw3 vs engine</td><td>2.220</td><td>3.13</td><td>0.922</td><td>2.801</td><td>0.891</td><td>41.68%</td></tr><tr><td>native gw2 vs oracle</td><td>1.148</td><td>1.30</td><td>0.971</td><td>1.314</td><td>0.969</td><td>15.98%</td></tr><tr><td>native gw3 vs oracle</td><td>1.155</td><td>1.31</td><td>0.971</td><td>1.491</td><td>0.957</td><td>16.12%</td></tr><tr><td>native gw3 vs native gw2</td><td>0.985</td><td>1.18</td><td>0.976</td><td>1.327</td><td>0.962</td><td>13.30%</td></tr></table>
-<p class="note">"World only" leaves out the characters (hero mask grown by 24 px). Two separately encoded mp4s of identical frames measure 0.000 here (gw2 vs gw1).
-The oracle is Godot drawing the world exported from the engine.</p>
-<p class="note">Files: bakeoff/godot_native (render_clip.sh nat3 --native all, preset v8), checkpoint engine/checkpoints/native_world_v8.md. Older versions: engine/oracle/gw1 clips still in media/.</p>
+<header>
+  <h1>Act 3 in Godot: decisions for Jade</h1>
+  <span class="ver">page bhv2-2026-12-02</span>
+  <span class="count" id="count"></span>
+  <button class="primary" onclick="exportAnswers()">Copy my answers</button>
+</header>
+<main>
+  <p class="note">2026-12-02, after round 7. Open questions only; what is already decided is at the bottom, folded away. Pick an option or write a note,
+  then press "Copy my answers" and paste the result into the chat. Local page, nothing published.</p>
+
+  <div class="card" id="bhv_default">
+    <h3><span class="t">81.367-86.385</span> Make native Godot behaviour (--bhv native) the default for act 3?</h3>
+    <p class="ctx">Everything that moves in the world from the turn to 86.385 (the causeway segments and switches, the parachute, the 2D cubes,
+    the void wall, sparks and dust, the boomerang hat, the beams, the avenue paint, the camera and the colour script) now runs inside Godot
+    instead of being replayed from numbers exported from the engine. The state matches the engine's to rounding error. The one intended
+    difference: the beams start at the Godot cast's guitar and hand (you picked this). <b>bhv2</b> is the re-render with that behaviour,
+    v8 feet and the grain fix. <b>gw3 v8</b> is the current default: the same native world with the same v8 feet but replayed behaviour.
+    Each clip runs 79.8-86.37 s with the song: the engine up to the join (81.367 s, 4-frame crossfade), then Godot only.
+    Keys: <b>V</b> = next version, <b>space</b> = play/pause.</p>
+    <div class="bar"><span class="lbl">version</span><button id="n0">engine</button><button id="n1">gw3 v8 (nat3)</button><button id="n2">bhv2 (native behaviour)</button></div>
+    <div class="stage" id="stage"></div>
+    <div class="bar"><span class="lbl">jump</span><button id="j0">82.3 s</button><button id="j1">84.35 s</button><button id="j2">86.0 s</button>
+      <span class="lbl" style="margin-left:14px">speed</span><button id="s0">1x</button><button id="s1">0.5x</button><button id="s2">0.25x</button></div>
+    <p class="note">What to look for: the beams at 82.3 s (Max's chord) and 84.35 s (Jade's flick) start at the guitar / hand you see.
+    Differences from gw3 v8 you may see: at 82.3 s Max's chord beam now leaves his guitar (in gw3 it starts in the air beside him); Jade's flick beams (e.g. 84.2 s) leave her right hand; around 85.6 s Max's beam runs from his guitar higher across the frame, and Charlie's boomerang hat is in a different place near the top of the frame (it follows the Godot cast). At 84.35 and 86.0 s the two look the same apart from fine grain. Biggest still difference: 85.63 s (last row of the stills).</p>
+    <div class="opts">
+      <label><input type="radio" name="bhv_default" value="0"> Yes: make --bhv native the default<span class="rec">suggested</span></label>
+      <label><input type="radio" name="bhv_default" value="1"> Not yet: something looks off (say what in the note)</label>
+      <label><input type="radio" name="bhv_default" value="2"> No: keep the replayed behaviour (gw3 v8) as default</label>
+      <div class="sub"><label><input type="checkbox" name="feet_v8" value="0"> Also: the v8 feet in the native world (gw3 v8 / nat3, and the same feet in bhv2) look right</label></div>
+    </div>
+    <textarea placeholder="Notes or corrections (optional)" data-id="bhv_default"></textarea>
+    <details class="more"><summary>Stills and numbers</summary>
+      <img class="sheet" src="media/crops_bhv2.jpg?v=bhv2-2026-12-02" alt="stills at 82.3, 84.35, 86.0">
+      <table><tr><th>comparison (150 frames, 81.40-86.37 s, from mp4)</th><th>dE world</th><th>p95</th><th>SSIM world</th><th>min</th><th>dE full</th><th>SSIM full</th></tr><tr><td>gw3 (nat3) vs engine</td><td>2.220</td><td>3.13</td><td>0.922</td><td>0.860</td><td>2.801</td><td>0.891</td></tr><tr><td>bhv1 vs engine</td><td>2.561</td><td>4.42</td><td>0.914</td><td>0.838</td><td>3.116</td><td>0.884</td></tr><tr><td>bhv2 vs engine</td><td>2.563</td><td>4.43</td><td>0.915</td><td>0.838</td><td>3.119</td><td>0.884</td></tr><tr><td>bhv1 vs gw3 (nat3)</td><td>1.575</td><td>3.74</td><td>0.962</td><td>0.864</td><td>1.736</td><td>0.959</td></tr><tr><td>bhv2 vs gw3 (nat3)</td><td>1.554</td><td>3.73</td><td>0.963</td><td>0.866</td><td>1.712</td><td>0.961</td></tr><tr><td>bhv2 vs bhv1</td><td>1.192</td><td>1.43</td><td>0.970</td><td>0.950</td><td>1.357</td><td>0.967</td></tr></table>
+      <p class="note">"World" leaves out the characters (hero mask grown by 24 px); dE = CIEDE2000, lower is closer. bhv1 was the first
+      native-behaviour render (before the grain fix). Files: bakeoff/godot_native (render_clip.sh bhv2 --native all --bhv native, preset v8),
+      checkpoint engine/checkpoints/godot_native_behaviour.md.</p>
+    </details>
+  </div>
+
+  <details class="done" id="done"><summary>Decided, and older versions of this page</summary>
+    <h4>Decided 2026-12-02</h4>
+    <ul>
+      <li>Beams start at the Godot cast's guitar / hand, not at the engine cast's positions. You picked Godot.</li>
+      <li>HUD-shatter plates 81.40-81.90: port them to Godot (in progress; bhv2 still uses the engine plates).</li>
+      <li>Charlie hair round 3 (temple ledge becomes hair): approved.</li>
+      <li>Hero foot preset v8 (blended foot lock) is the default (2026-11-28). bhv2 and gw3 both use it.</li>
+    </ul>
+    <h4>Older versions (files kept)</h4>
+    <ul>
+      <li>gw3 v8 (2026-12-02): <a href="media/native_gw3.mp4">native_gw3.mp4</a>, <a href="media/crops_gw3.jpg">v7 vs v8 feet crops</a>, <a href="media/metrics_gw3.json">metrics_gw3.json</a></li>
+      <li>gw2 (2026-11-28, v7 feet): <a href="media/native_gw2.mp4">native_gw2.mp4</a>, <a href="media/stills_gw2.jpg">stills_gw2.jpg</a>, <a href="media/metrics_gw2.json">metrics_gw2.json</a></li>
+      <li>gw1 (2026-11-28): <a href="media/native_gw1.mp4">native_gw1.mp4</a>, <a href="media/oracle_gw1.mp4">oracle_gw1.mp4</a>, <a href="media/engine_gw1.mp4">engine_gw1.mp4</a>, <a href="media/stills_gw1.jpg">stills_gw1.jpg</a>, <a href="media/metrics_gw1.json">metrics_gw1.json</a></li>
+    </ul>
+  </details>
+</main>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
+<div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
 <script src="../_lib/abswitch.js"></script>
 <script>
-const V='gw3-v8-2026-12-02'; const ab=ABSwitch.create({stage:document.getElementById('stage'),version:V});
-const L=['engine','Godot native gw2 (v7 feet)','Godot native gw3 (v8 feet)'];
-const vs=[['engine','gw1'],['native','gw2'],['native','gw3']].map(([k,ver],i)=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+k+'_'+ver+'.mp4'); ab.add(v,L[i]); return v;});
-ab.start(vs[2]); let ia=2;
+const V='bhv2-2026-12-02'; const OFF=79.8;
+const ab=ABSwitch.create({stage:document.getElementById('stage'),version:V});
+const L=['engine','gw3 v8 (nat3)','bhv2 (native behaviour)'];
+const vs=[['engine','gw1'],['native','gw3'],['native','bhv2']].map(([k,ver],i)=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+k+'_'+ver+'.mp4'); ab.add(v,L[i]); return v;});
+let ia=2; ab.start(vs[2]);
 const go=i=>{ia=i; ab.show(vs[i]); for(let k=0;k<3;k++)document.getElementById('n'+k).setAttribute('aria-pressed',k===i);};
 for(let i=0;i<3;i++)document.getElementById('n'+i).onclick=()=>go(i); go(2);
-document.getElementById('j1').onclick=()=>ab.jump(82.1-79.8);
-document.getElementById('j2').onclick=()=>ab.jump(83.0-79.8);
-document.getElementById('j3').onclick=()=>ab.jump(84.4-79.8);
-const rates=[1,0.5,0.25]; let ri=0; document.getElementById('sl').onclick=e=>{ri=(ri+1)%3; for(const v of vs)v.playbackRate=rates[ri]; e.target.textContent='speed '+rates[ri]+'x';};
-document.addEventListener('keydown',e=>{ if(e.repeat)return; if(e.key==='v'||e.key==='V')go((ia+1)%3); else if(e.key===' '){e.preventDefault(); ab.toggle();} });
+[82.3,84.35,86.0].forEach((t,i)=>document.getElementById('j'+i).onclick=()=>ab.jump(t-OFF));
+const rates=[1,0.5,0.25]; const setRate=i=>{for(const v of vs)v.playbackRate=rates[i]; for(let k=0;k<3;k++)document.getElementById('s'+k).setAttribute('aria-pressed',k===i);};
+for(let i=0;i<3;i++)document.getElementById('s'+i).onclick=()=>setRate(i); setRate(0);
+for(const v of vs)v.addEventListener('play',()=>{const r=rates[[0,1,2].find(k=>document.getElementById('s'+k).getAttribute('aria-pressed')==='true')||0]; if(v.playbackRate!==r)v.playbackRate=r;});
+ab.bindKeys(()=>go((ia+1)%3));
+// answers (as in proof/media/decisions.html)
+const KEY='godot-port-decisions-v1'; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+const OPTS={bhv_default:['Yes: make --bhv native the default','Not yet: something looks off','No: keep the replayed behaviour (gw3 v8) as default']};
+const card=document.getElementById('bhv_default');
+const answered=()=>{const s=state.bhv_default||{}; return s.choice!==undefined||s.feet||(s.note||'').trim();};
+const mark=()=>{card.classList.toggle('answered',!!answered()); document.getElementById('count').textContent=(answered()?1:0)+' of 1 answered';};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state)); mark();};
+(()=>{const s=state.bhv_default||{}; if(s.choice!==undefined)card.querySelector('input[type=radio][value="'+s.choice+'"]').checked=true;
+  card.querySelector('input[name=feet_v8]').checked=!!s.feet; card.querySelector('textarea').value=s.note||''; mark();})();
+card.addEventListener('change',e=>{const s=(state.bhv_default||={}); if(e.target.type==='radio')s.choice=+e.target.value; if(e.target.name==='feet_v8')s.feet=e.target.checked; save();});
+card.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state.bhv_default||={}).note=e.target.value; save();}});
+document.querySelectorAll('img.sheet').forEach(im=>im.onclick=()=>{const z=document.getElementById('zoom'); z.querySelector('img').src=im.src; z.style.display='flex';});
+function exportAnswers(){
+  const s=state.bhv_default||{}; const lines=['Decisions (docs/pages/godot_world_port_local, page '+V+'):'];
+  if(answered()){ lines.push('- Make --bhv native the default for 81.367-86.385: '+(s.choice!==undefined?OPTS.bhv_default[s.choice]:'(no option picked)')+(s.feet?' | v8 feet in the native world look right':'')+((s.note||'').trim()?' — '+s.note.trim().replace(/\n+/g,' / '):'')); }
+  else lines.push('(nothing answered yet)');
+  document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
+}
+function copyOut(){const t=document.getElementById('outText'); t.select(); navigator.clipboard?.writeText(t.value).then(()=>document.getElementById('copied').textContent='Copied.',()=>{document.execCommand('copy'); document.getElementById('copied').textContent='Copied.';});}
 </script></body></html>

@@ -70,3 +70,57 @@ wrong, max matrix err in u, max uniform err, texture-swap frames wrong) + glob/c
   mean 17 u / max 24 u, Jade right hand mean 14 / max 25 u at the beam frames.
 - 11:07 fx_bhv sub-agent DONE (bursts/sparks closed form incl. footfall puffs, boomerang, beams, cypress paint uLY; addon burst.gd + beam.gd). All modules: bhv_diff all1: 72/73 dynamic oracle objects covered (only the sky sphere 0 = Godot sky), 0 vis frames wrong, 0 texture swaps wrong, max matrix err 1e-4 u, max uniform err 5e-7. Queued full clip bhv1 (--native all --bhv native, preset v8).
 - 11:44 clip bhv1 rendered (--native all --bhv native, v8; 140 objects native, 0 oracle-driven; 2028 s vs nat3 991 s: modules cost only ~2.5 s/clip (bhv_dump --sub), cause TBD). clip_metrics bhv1 vs engine: world dE 2.561 (p95 4.42) vs nat3 2.220 (3.13); bhv1 vs nat3 PNG: ~1.3 mean abs diff everywhere (suspect: final-pass uTime = last sub-frame t instead of the frame t -> grain/dither seed; FIXED in native_main) + spikes on beam frames 54/84/114/126 (beams now aim from the Godot cast's guitar / hand, 0.3-0.55 m from the engine cast's). Parity stills nat3s / bhv1e (hero_src engine, bhv_mblur 8) queued.
+
+## bhv2 re-render + open-decisions page (agent started 2026-12-02 14:09)
+- 14:09 launched `./render_clip.sh bhv2 --native all --bhv native > out/bhv2.log 2>&1` (bakeoff/godot_native, preset v8; render_clip takes the GPU lock itself). Page generator written: bakeoff/godot_native/tools/make_page_v4.py (decisions-style page, open card = --bhv native default, variants engine | gw3 v8 (nat3) | bhv2).
+- 14:23 bhv2 rendered (render_clip.sh bhv2 --native all --bhv native, preset v8, grain fix in): Godot 958 s (14:07:25-14:23:24 incl. ffmpeg; bhv1 2028 s, nat3 991 s -> bhv1's slowness was GPU sharing, not the modules). 140 objects native, 0 oracle-driven. native_main.gd was edited by the plates agent at 14:24:39, after Godot exited: bhv2 is unaffected.
+
+## RESULTS bhv2 (2026-12-02 14:30)
+clip_metrics (150 frames 81.40-86.37, mp4 decodes; world = hero mask grown 24 px left out):
+| comparison      | world dE | p95  | world SSIM | min   | full dE | full SSIM |
+| nat3 vs engine  | 2.220    | 3.13 | 0.922      | 0.860 | 2.801   | 0.891     |
+| bhv1 vs engine  | 2.561    | 4.42 | 0.915      | 0.838 | 3.116   | 0.884     |
+| bhv2 vs engine  | 2.563    | 4.43 | 0.915      | 0.838 | 3.119   | 0.884     |
+| bhv1 vs nat3    | 1.575    | 3.74 | 0.962      | 0.864 | 1.736   | 0.959     |
+| bhv2 vs nat3    | 1.554    | 3.73 | 0.963      | 0.866 | 1.712   | 0.961     |
+| bhv2 vs bhv1    | 1.192    | 1.43 | 0.970      | 0.950 | 1.357   | 0.967     |
+Per-frame world dE bhv2 vs nat3: median 1.15, the same level as any two separate renders (nat3 vs nat2 median 1.08, a world-identical pair),
+so the remaining "everywhere" difference is render-to-render grain/noise, not behaviour. Spikes only on beam frames: 85.57-85.70 (5.8-5.9),
+85.2 (4.3), 84.2, 83.2, 82.3 -> beams leaving the Godot cast's guitar / hand (APPROVED behaviour). bhv2 vs bhv1: no spikes (max 1.57 at 81.67).
+Stills (docs/pages/godot_world_port_local/media/crops_bhv2.jpg): 82.3 Max's beam leaves his guitar (nat3: starts in the air beside him);
+84.35 and 86.0 identical apart from grain; 85.63 (largest) Max's beam from his guitar runs higher across the frame, Charlie's boomerang hat
+in a different place near the top of the frame (follows the Godot cast).
+PAGE rebuilt as an OPEN-DECISIONS page (design of ~/Documents/proof/media/decisions.html): tools/make_page_v4.py bhv2 nat3 gw3 nat3tj ->
+media/native_bhv2.mp4 (gitignored; composite engine -> join 81.367 -> Godot, frame 2441 from nat3tj), crops_bhv2.jpg, metrics_bhv2.json,
+index.html; abswitch version 'bhv2-2026-12-02'. One open card "Make native Godot behaviour (--bhv native) the default for 81.367-86.385?"
+(engine | gw3 v8 (nat3) | bhv2, bhv2 selected; jump 82.3/84.35/86.0; speed 1/0.5/0.25x; radio answer + "v8 feet look right" tick = the
+folded gw3-v8 question; Copy my answers). Decided section (folded): beams from Godot cast, HUD plates to be ported (in progress), Charlie
+hair r3 approved, v8 feet default; links to all older gw1-gw3 files (kept).
+FOCUS fix (coordinator, after bhv2 finished): project.godot [display] window/size/no_focus=true; render_clip.sh, stills.sh,
+tools/pose_dump.sh launch Godot with --position 7680,2160 (bottom-right corner, mostly off-screen). Not yet exercised by a render here.
+
+## HUD-shatter plates native (plates agent, 2026-12-02 14:08-14:30)
+Brief: port the 81.40-81.90 HUD/bar shatter plates (until now the engine overlay world/ui/u%04d.png, composited by final.gdshader u_ui)
+to Godot under --bhv native, so nothing in 81.367-86.385 comes from engine pixels.
+- Source: engine/src/scenes/act3/turn_ui.js. HUD is retired (v4); only the build bar shatters. After the impact (snap(80.815) = 80.8) the bar
+  is frozen (tb = min(t, snap(IMP) - 0.5/fps)), so the plate is ONE texture. 224 tiles of 10x9 (design 320x180, y up) over the HUD band
+  (y 0..36, flies from (160,-6)) and the top band (153..180, from (160,184)); closed-form motion (hash delay, speed, lift, g 620, spin, shrink),
+  opacity 1 - smooth(0.6,1.4,s), crack flash < 0.1 s, hidden at s >= 1.6.
+- Canonical texture: the engine's own UI render target read back raw (bakeoff/godot_look/tools/dump_turn_plates.mjs, 1 engine run under the
+  GPU lock) -> bakeoff/godot_native/data/turn_plates/plate_rt.rgba (960x540 sRGB bytes, GL row order = "100% . LOADING.." gold bar) +
+  engine_shards.json (tile UVs, per-frame instance matrices / opacity / crack / visible 81.40-82.40). Nothing redrawn.
+- playthru (generic, scan.py 0 findings): behaviour/shatter.gd PlaythruShatter (tile grid over bands + closed-form state(s), params default to the
+  JS values), behaviour/shatter_layer.gd PlaythruShatterLayer (transparent SubViewport + one MultiMeshInstance2D, INSTANCE_CUSTOM = tile UV)
+  + behaviour/shatter_plate.gdshader; README rows. vibesong: builders/act3/plates_ui.gd (constants, impact, data load).
+- Wiring (look/native_main.gd, after bhv2 finished): under --bhv native the plate layer is built as a child of svfinal (renders first);
+  _set_ui poses it at the output frame's t and feeds its texture to u_ui. --plates engine = old png path. Default (no --bhv) unchanged.
+- Tools: tools/plates_still.gd (overlay stills p%04d.png / --state dump), tools/plates_diff.py (state | px).
+- PARITY. State (31 frames 81.40-82.40): tile matrices max err 3.0e-5 design px (float32), opacity / crack / visible exact.
+  Overlay pixels vs oracle ui/u%04d.png, frames 0-16: coverage px identical every frame; 15 of 16 frames bit-exact; k1 (81.433) 2 px differ
+  (raster edge tie); mean dE over plate coverage 0.0007, SSIM bbox 0.999999. Frame 16+ empty in both.
+  Full pipeline stills pl1 (stills.sh pl1 1,2,6,12 --native all --bhv native) vs clip bhv2 (engine plate pngs): plate-coverage dE
+  0.012 / 0.002 / 0.096 / 0.207 at 81.433 / 81.467 / 81.6 / 81.8 (residual = still-vs-clip world noise, full-frame dE 0.12-0.21);
+  vs the engine clip 6.1-7.1 on plate coverage, identical to bhv2-vs-engine (h264 4:2:0 on the sharp pixel art + world gap), so 0 added by the port.
+  Side-by-side: scratchpad plates_side_by_side.jpg (not kept).
+- Re-render: optional. Pixels equal to bhv2's engine plates, so bhv2 already shows what a re-render would; re-render only to have a clip
+  that literally runs the native plate path (next routine render picks it up automatically under --bhv native).

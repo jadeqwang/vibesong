@@ -1,0 +1,76 @@
+{
+ "clip": {
+  "gw3 (nat3) vs engine": {
+   "vs": "engine",
+   "full_ssim": 0.8912,
+   "full_ssim_min": 0.8459,
+   "full_dE": 2.8011,
+   "full_dE_p95": 3.4514,
+   "world_ssim": 0.9223,
+   "world_ssim_min": 0.8601,
+   "world_dE": 2.2203,
+   "world_dE_p95": 3.1303,
+   "world_px_dE_gt2": 0.4168
+  },
+  "bhv1 vs engine": {
+   "vs": "engine",
+   "full_ssim": 0.8842,
+   "full_ssim_min": 0.8112,
+   "full_dE": 3.1164,
+   "full_dE_p95": 5.2903,
+   "world_ssim": 0.9145,
+   "world_ssim_min": 0.8377,
+   "world_dE": 2.5612,
+   "world_dE_p95": 4.423,
+   "world_px_dE_gt2": 0.435
+  },
+  "bhv2 vs engine": {
+   "vs": "engine",
+   "full_ssim": 0.8844,
+   "full_ssim_min": 0.8118,
+   "full_dE": 3.1186,
+   "full_dE_p95": 5.278,
+   "world_ssim": 0.9148,
+   "world_ssim_min": 0.8383,
+   "world_dE": 2.5628,
+   "world_dE_p95": 4.4316,
+   "world_px_dE_gt2": 0.4357
+  },
+  "bhv1 vs gw3 (nat3)": {
+   "vs": "nat3",
+   "full_ssim": 0.9588,
+   "full_ssim_min": 0.8592,
+   "full_dE": 1.7362,
+   "full_dE_p95": 3.5385,
+   "world_ssim": 0.9615,
+   "world_ssim_min": 0.8641,
+   "world_dE": 1.5746,
+   "world_dE_p95": 3.7402,
+   "world_px_dE_gt2": 0.202
+  },
+  "bhv2 vs gw3 (nat3)": {
+   "vs": "nat3",
+   "full_ssim": 0.9609,
+   "full_ssim_min": 0.8614,
+   "full_dE": 1.7119,
+   "full_dE_p95": 3.5146,
+   "world_ssim": 0.9633,
+   "world_ssim_min": 0.866,
+   "world_dE": 1.5537,
+   "world_dE_p95": 3.7329,
+   "world_px_dE_gt2": 0.1969
+  },
+  "bhv2 vs bhv1": {
+   "vs": "bhv1",
+   "full_ssim": 0.9673,
+   "full_ssim_min": 0.95,
+   "full_dE": 1.3571,
+   "full_dE_p95": 1.5023,
+   "world_ssim": 0.9698,
+   "world_ssim_min": 0.9501,
+   "world_dE": 1.1918,
+   "world_dE_p95": 1.4299,
+   "world_px_dE_gt2": 0.1723
+  }
+ }
+}

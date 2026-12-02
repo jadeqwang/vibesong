@@ -8,6 +8,7 @@ run/main_scene="res://look/main.tscn"
 window/size/viewport_width=960
 window/size/viewport_height=540
 window/vsync/vsync_mode=0
+window/size/no_focus=true
 
 [physics]
 common/physics_ticks_per_second=120

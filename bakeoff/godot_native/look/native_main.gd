@@ -59,6 +59,7 @@ const SState = preload("res://addons/playthru/behaviour/scene_state.gd")
 var bhv_mods = []
 var bhv_S = null
 var bhv_stats = {}
+var plates = null        # (bhv) native HUD-shatter plates 81.40-81.90 (builders/act3/plates_ui.gd); --plates engine = the oracle ui/u%04d.png
 const SEGS = [[-408, 240, -1.0], [240, 352, 82.265], [352, 552, 83.09], [552, 664, 85.56], [664, 1400, 86.385]]   # turn_props.js causeway chunks
 
 func P(rel: String) -> String:
@@ -429,6 +430,8 @@ func _build_bhv() -> void:
 	bhv_mods = BHV.modules()
 	for m in bhv_mods: m.setup(ctx)
 	bhv_S = SState.new()
+	if A.get("plates", "native") == "native":
+		plates = preload("res://builders/act3/plates_ui.gd").new(); plates.build(svfinal, "res://data/turn_plates")
 	for u in objs:
 		if objs[u]["rec"].has("native"): objs[u]["nid"] = str(objs[u]["rec"]["native"])
 	var cov = 0
@@ -545,6 +548,9 @@ func _process(_dt: float) -> void:
 		pending = out_dir.path_join(("f%04d.png" % int(p["k"])) if not A.has("mode") else ("f%04d_%s.png" % [int(p["k"]), A["mode"]]))
 
 func _set_ui(k: int) -> void:
+	if plates != null:   # (bhv) the overlay is the native plate layer (a child of svfinal, so it renders first), posed at the frame t
+		var on = A.get("ui", "1") == "1" and plates.apply(float(fcam["calls"][clampi(k, 0, fcam["calls"].size() - 1)]["t"]))
+		final_mat.set_shader_parameter("u_ui", plates.texture()); final_mat.set_shader_parameter("u_ui_on", on); return
 	var f = WD + "/ui/u%04d.png" % k
 	if A.get("ui", "1") == "1" and FileAccess.file_exists(f):
 		final_mat.set_shader_parameter("u_ui", ImageTexture.create_from_image(Image.load_from_file(f))); final_mat.set_shader_parameter("u_ui_on", true)
