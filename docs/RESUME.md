@@ -1,5 +1,8 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 6 handoff is current; older blocks below are history)
 
+## 2026-12-02 ROUND 7 HANDOFF: READ docs/handoff_2026-12-02_round7.md FIRST
+Charlie hair round 3 APPROVED by Jade (temple "bunny ears" fixed). Native world clip with v8 feet (gw3-v8 page) and native act-3 behaviour (--bhv native, off by default, parity confirmed on stills) built. Nothing running. Next: bhv2 re-render + page, Jade's 3 behaviour questions.
+
 ## 2026-12-02 ROUND 6 HANDOFF: READ docs/handoff_2026-12-02_round6.md FIRST
 Charlie front-view beige hair fixed (round 2; page 2026-11-28z awaits Jade). Both repos pushed. Nothing running. Next: Jade picks from parked list.
 

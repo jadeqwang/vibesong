@@ -51,6 +51,14 @@ const NW = preload("res://builders/native_world.gd")
 const NTex = preload("res://builders/act3/tex.gd")
 var replaced = {}        # oracle uuid -> native id
 var native_objs = []
+# (bhv) --bhv native: scene BEHAVIOUR from the native modules (builders/act3/act3_bhv.gd: turn_bhv, fx_bhv, look_bhv) instead of
+# the oracle tracks / bursts / camera / globals; whatever a module does not write still comes from the oracle (fallback, counted
+# in the [bhv] log line). Default off = the gw2 path, unchanged. engine/checkpoints/godot_native_behaviour.md
+const BHV = preload("res://builders/act3/act3_bhv.gd")
+const SState = preload("res://addons/playthru/behaviour/scene_state.gd")
+var bhv_mods = []
+var bhv_S = null
+var bhv_stats = {}
 const SEGS = [[-408, 240, -1.0], [240, 352, 82.265], [352, 552, 83.09], [552, 664, 85.56], [664, 1400, 86.385]]   # turn_props.js causeway chunks
 
 func P(rel: String) -> String:
@@ -76,6 +84,7 @@ func _ready() -> void:
 	_build_env()
 	_build_world()
 	_build_heroes()
+	_build_bhv()
 	_build_plan()
 	print("[look] ready in %d ms: %d objects, %d godot frames planned" % [Time.get_ticks_msec() - t0, objs.size(), plan.size()])
 
@@ -408,6 +417,24 @@ func _build_native() -> void:
 			objs[uuid]["maps"] = maps["objs"][uuid]
 	print("[native] %d native objects, %d oracle objects replaced" % [native_objs.size(), replaced.size()])
 
+func _build_bhv() -> void:
+	if A.get("bhv", "") != "native": return
+	var uuid_of = {}
+	for u in objs:
+		if objs[u]["rec"].has("native"): uuid_of[str(objs[u]["rec"]["native"])] = u
+	var hn = {}
+	for H in heroes: hn[str(H.name)] = H
+	var ctx = BHV.make_ctx(native_objs, uuid_of, {"world": WD, "hero_nodes": hn, "headless": false, "mblur": int(A.get("bhv_mblur", "1"))})
+	if A.has("hero_src"): ctx["hero_src"] = A["hero_src"]   # engine = beams aim from the engine cast's recorded hands (pixel parity test)
+	bhv_mods = BHV.modules()
+	for m in bhv_mods: m.setup(ctx)
+	bhv_S = SState.new()
+	for u in objs:
+		if objs[u]["rec"].has("native"): objs[u]["nid"] = str(objs[u]["rec"]["native"])
+	var cov = 0
+	for m in bhv_mods: cov += m.covers().size()
+	print("[bhv] native behaviour: modules %s, %d objects covered" % [bhv_mods.map(func(m): return m.name()), cov])
+
 func _burst_index(uuid: String) -> int:
 	if not bursts.has("s") or bursts["s"].is_empty(): return -1
 	var s0: Array = bursts["s"][0]
@@ -498,9 +525,17 @@ func _process(_dt: float) -> void:
 		print("[look] done"); get_tree().quit(); return
 	var p: Dictionary = plan[step]
 	var t: float = p["t"]
-	_set_camera(p["cam"])
-	_set_world(t, int(p["k"]), int(p["i"]))
-	for H in heroes: H.pose_at(t)
+	if bhv_S != null:
+		for H in heroes: H.pose_at(t)
+		bhv_S.clear(t)
+		for m in bhv_mods: m.update(t, bhv_S)
+		_set_camera(bhv_S.cam if not bhv_S.cam.is_empty() else p["cam"])
+		_set_world(t, int(p["k"]), int(p["i"]))
+		if step % 240 == 0: print("[bhv] t %.3f: %s" % [t, bhv_stats])
+	else:
+		_set_camera(p["cam"])
+		_set_world(t, int(p["k"]), int(p["i"]))
+		for H in heroes: H.pose_at(t)
 	# accumulation: clear on the first sub-frame of every output frame
 	var i = int(p["i"])
 	if i <= 0: svacc.render_target_clear_mode = SubViewport.CLEAR_MODE_ONCE
@@ -544,7 +579,12 @@ func _lerpv(a, b, w: float):
 func _set_world(t: float, k: int, i: int) -> void:
 	var fi = _fidx(t); var i0: int = fi[0]; var i1: int = fi[1]; var w: float = fi[2]
 	var g0: Dictionary = tracks["glob"][i0]; var g1: Dictionary = tracks["glob"][i1]
+	var SG = bhv_S.glob if bhv_S != null and not bhv_S.glob.is_empty() else null
 	var G = func(path: Array):
+		if SG != null:
+			var x = SG
+			for key in path: x = x[key]
+			return x
 		var a = g0; var b = g1
 		for key in path: a = a[key]; b = b[key]
 		return _lerpv(a, b, w)
@@ -584,13 +624,13 @@ func _set_world(t: float, k: int, i: int) -> void:
 	if A.get("mode", "").find("amb0") >= 0: skymat.set_shader_parameter("u_env_int", 0.0); skymat.set_shader_parameter("u_hemi_i", 0.0)
 	# final pass
 	for k2 in ["uTone", "uExposure", "uFlatGain", "uVignette", "uGrain", "uGrade", "uSat", "uContrast", "uCsOn", "uCsSat", "uCsTintAmt", "uCsKeepAmt", "uCsProtL", "uCsProtSat", "uK8Lift"]:
-		if g0["fin"].has(k2): final_mat.set_shader_parameter(k2, float(G.call(["fin", k2])))
+		if (SG if SG != null else g0)["fin"].has(k2): final_mat.set_shader_parameter(k2, float(G.call(["fin", k2])))
 	final_mat.set_shader_parameter("uCsTint", _v3(G.call(["fin", "uCsTint"])))
-	final_mat.set_shader_parameter("uTime", float(g0["fin"]["uTime"]))   # the engine's final pass runs at the frame time (grain seed)
+	final_mat.set_shader_parameter("uTime", float(g0["fin"]["uTime"]) if SG == null else float(fcam["calls"][clampi(k, 0, fcam["calls"].size() - 1)]["t"]))   # the engine's final pass runs at the FRAME time (grain / dither seed); (bhv) = the output frame's t   # the engine's final pass runs at the frame time (grain seed)
 	# r5 column cull (constant over the shot)
 	if not has_meta("r5set"):
 		set_meta("r5set", true)
-		var r5 = g0["r5"]; var aa = []; var hh = PackedFloat32Array()
+		var r5 = (SG if SG != null else g0)["r5"]; var aa = []; var hh = PackedFloat32Array()
 		for j in 64:
 			aa.append(Vector4(r5["a"][j][0], r5["a"][j][1], r5["a"][j][2], r5["a"][j][3]) if j < int(r5["n"]) else Vector4())
 			hh.append(float(r5["h"][j]) if j < int(r5["n"]) else 0.0)
@@ -598,16 +638,20 @@ func _set_world(t: float, k: int, i: int) -> void:
 			for p in matpairs[mi]:
 				p.set_shader_parameter("u_r5n", int(r5["n"])); p.set_shader_parameter("u_r5a", aa); p.set_shader_parameter("u_r5h", hh)
 	# lights
+	var SL = SG["lights"] if SG != null and SG.has("lights") else null
 	for u in tracks["lights"]:
 		var L = tracks["lights"][u]; var l0 = L["l"][i0]; var l1 = L["l"][i1]
 		var inten = lerp(float(l0["i"]), float(l1["i"]), w)
+		var lm0 = L["m"][i0]; var lm1 = L["m"][i1]; var lw = w
+		if SL != null and SL.has(u):   # (bhv) native light state at t: {i, c, g, tg, m}
+			l0 = SL[u]; l1 = SL[u]; inten = float(l0["i"]); lm0 = l0["m"]; lm1 = l0["m"]; lw = 0.0
 		if l0["g"] != null:   # hemisphere
 			skymat.set_shader_parameter("u_hemi_sky", _v3(l0["c"])); skymat.set_shader_parameter("u_hemi_ground", _v3(l0["g"])); skymat.set_shader_parameter("u_hemi_i", 0.0 if A.get("mode", "").find("amb0") >= 0 else inten)
 			continue
 		if inten <= 0.0 or l0["tg"] == null: continue
-		var m0 = L["m"][i0]; var m1 = L["m"][i1]
-		var pos = _v3([m0[12], m0[13], m0[14]]).lerp(_v3([m1[12], m1[13], m1[14]]), w)
-		var tg = _v3(l0["tg"]).lerp(_v3(l1["tg"]), w)
+		var m0 = lm0; var m1 = lm1
+		var pos = _v3([m0[12], m0[13], m0[14]]).lerp(_v3([m1[12], m1[13], m1[14]]), lw)
+		var tg = _v3(l0["tg"]).lerp(_v3(l1["tg"]), lw)
 		var lt: DirectionalLight3D = sun if bool(light_uuid.get(u, _is_sun(u))) else fill
 		lt.light_color = Color(l0["c"][0], l0["c"][1], l0["c"][2]).linear_to_srgb(); lt.light_energy = inten / PI   # Godot light colours are sRGB
 		var md = A.get("mode", "")
@@ -621,9 +665,13 @@ func _set_world(t: float, k: int, i: int) -> void:
 			sun.directional_shadow_fade_start = 0.97
 		lt.global_transform = Transform3D(Basis.looking_at((tg - pos).normalized(), Vector3.UP if abs((tg - pos).normalized().y) < 0.99 else Vector3.RIGHT), Vector3.ZERO)
 	# objects
+	bhv_stats = {"native": 0, "oracle": 0}
 	for u in objs:
 		var O = objs[u]; var tr: Dictionary = O["tr"]
+		if bhv_S != null and O.has("nid") and bhv_S.objs.has(O["nid"]):
+			_apply_bhv(O, bhv_S.objs[O["nid"]], tr, i0); bhv_stats["native"] += 1; continue
 		if tr.is_empty(): continue
+		if bhv_S != null and (tr.has("m") or tr.has("mat") or tr.get("v", 1) is Array): bhv_stats["oracle"] += 1
 		var v = tr.get("v", 1)
 		var vis = (int(v[i0]) if v is Array else int(v)) == 1
 		for n in O["nodes"]: n.visible = vis
@@ -644,7 +692,7 @@ func _set_world(t: float, k: int, i: int) -> void:
 				var sn = round(te * 30.0) / 30.0; var ss = t - sn
 				sat = 0.05 if ss < 0.0 else 0.05 + 0.95 * smoothstep(0.0, 0.35, ss)
 			for p in O["pair"]: p.set_shader_parameter("u_strip_sat", sat)
-		if O.has("maps"):
+		if O.has("maps") and not O.get("bhv_map", false):
 			var key = O["maps"][i0]
 			if key != null and O.get("mapkey", "") != key:
 				O["mapkey"] = key
@@ -657,6 +705,8 @@ func _set_world(t: float, k: int, i: int) -> void:
 		var st: Array = bursts["s"][bi]
 		for u in burst_nodes:
 			var B = burst_nodes[u]; var s: Dictionary = st[B["k"]]
+			var nid = objs[u].get("nid", "")
+			if bhv_S != null and bhv_S.objs.has(nid) and bhv_S.objs[nid].has("inst"): _apply_bhv_inst(objs[u], B, bhv_S.objs[nid]); continue
 			var n = int(s["n"]); var buf = PackedFloat32Array(); buf.resize(n * 16)
 			var m: Array = s["m"]; var c = s["c"]
 			for j in n:
@@ -670,6 +720,43 @@ func _set_world(t: float, k: int, i: int) -> void:
 			for p in pr:
 				p.set_shader_parameter("u_emissive", _v3(s["em"]) * float(s["ei"])); p.set_shader_parameter("u_color", _v3(s["col"]))
 				p.set_shader_parameter("u_inst", true)
+
+## (bhv) one object's native state: visibility, matrix, material values, texture swap (bursts: _apply_bhv_inst)
+func _apply_bhv(O: Dictionary, st: Dictionary, tr: Dictionary, i0: int) -> void:
+	var vis = bool(st["v"]) if st.has("v") else ((int(tr["v"][i0]) if tr.get("v", 1) is Array else int(tr.get("v", 1))) == 1)
+	for n in O["nodes"]: n.visible = vis
+	if not vis: return
+	if st.has("m"):
+		var xf = _xf(st["m"])
+		for n in O["nodes"]: n.transform = xf
+	elif tr.has("m") and tr["m"][i0] != null:
+		for n in O["nodes"]: n.transform = _xf(tr["m"][i0])
+	if st.has("mat"): _apply_matvals(O["pair"], st["mat"])
+	elif tr.has("mat") and tr["mat"][i0] != null: _apply_matvals(O["pair"], tr["mat"][i0][0])
+	if st.has("map"):
+		O["bhv_map"] = true
+		var key: String = st["map"]
+		if O.get("mapkey", "") != key:
+			O["mapkey"] = key
+			var tx = _ntex(key)
+			for p in O["pair"]: p.set_shader_parameter("u_map_n", tx); p.set_shader_parameter("u_map", tx)
+
+func _apply_bhv_inst(O: Dictionary, B: Dictionary, st: Dictionary) -> void:
+	var I: Dictionary = st["inst"]; var n = int(I.get("n", 0))
+	var m: PackedFloat32Array = I.get("m", PackedFloat32Array()); var c = I.get("c", null)
+	var buf = PackedFloat32Array(); buf.resize(n * 16)
+	for j in n:
+		for r in 3:
+			for cc in 4: buf[j * 16 + r * 4 + cc] = m[j * 16 + cc * 4 + r]
+		buf[j * 16 + 12] = c[j * 3] if c != null else 1.0; buf[j * 16 + 13] = c[j * 3 + 1] if c != null else 1.0; buf[j * 16 + 14] = c[j * 3 + 2] if c != null else 1.0; buf[j * 16 + 15] = 0.0
+	B["mm"].instance_count = n
+	if n > 0: B["mm"].buffer = buf
+	var vis = bool(st.get("v", true)) and n > 0
+	B["node"].visible = vis; B["mask"].visible = vis
+	for p in O["pair"]:
+		if I.has("em"): p.set_shader_parameter("u_emissive", _v3(I["em"]) * float(I.get("ei", 1.0)))
+		if I.has("col"): p.set_shader_parameter("u_color", _v3(I["col"]))
+		p.set_shader_parameter("u_inst", true)
 
 func _burst_step(t: float) -> int:
 	var ts: Array = bursts["t"]; var best = 0; var bd = 1e9

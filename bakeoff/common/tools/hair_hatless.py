@@ -638,7 +638,24 @@ VAR = {
                               # (round 2, 2026-11-28) Jade: 'still a little beige, straight on': front hairline + fringe-lock texels
                               front=dict(hl=[(0.0, 1.5185), (0.02, 1.5185), (0.035, 1.5165), (0.05, 1.5115), (0.06, 1.5065), (0.07, 1.4995),
                                              (0.08, 1.490), (0.095, 1.478)], soft=0.0010, wobble=0.0008, strand=[0.0006, 0.0018], y=[-0.045, -0.030], zmin=1.476),
-                              graft_fix=dict(lmax=55, warm=6, ymax=-0.04))),
+                              graft_fix=dict(lmax=55, warm=6, ymax=-0.04),
+                              # (round 3, 2026-12-02) Jade: 'skin continuous with his skin = skin, the hair protrudes'. GEOMETRIC lift-off
+                              # line: per azimuth (deg from the front, about (0, cy)) the base z of the outward ledge (10-15 mm radial step
+                              # over 3 mm z) where the scan's old temple/sideburn hair volume stands off the face skin; (az, z_base, r_base from the
+                              # head axis (0, cy)); measured from the
+                              # shell+body surface by _work/haircolor/r3/ledge_fit2.py (cylinder map from relief.py on a dump.py npz). Shell above it = hair, below = skin (unchanged).
+                              # a = [full, gone] |az| at the front (brow end: edge rises into the front hairline) and the back (ear).
+                              ledge=dict(cy=0.010, dz=0.0006, soft=0.0005, rise=0.03, shelf=[0.005, 0.0015], a_front=[38.0, 46.0], a_back=[68.0, 72.0],
+                                         l=[(36, 1.4695, 0.0998), (38, 1.4682, 0.0981), (40, 1.4660, 0.0968), (42, 1.4607, 0.0956), (44, 1.4544, 0.0941),
+                                           (46, 1.4501, 0.0920), (48, 1.4468, 0.0896), (50, 1.4431, 0.0873), (52, 1.4391, 0.0849), (54, 1.4357, 0.0825),
+                                           (56, 1.4333, 0.0806), (58, 1.4317, 0.0793), (60, 1.4306, 0.0787), (62, 1.4299, 0.0790), (64, 1.4295, 0.0803),
+                                           (66, 1.4295, 0.0812), (68, 1.4299, 0.0813), (70, 1.4303, 0.0804), (72, 1.4305, 0.0779), (74, 1.4305, 0.0739),
+                                           (76, 1.4305, 0.0712)],
+                                         r=[(36, 1.4701, 0.1010), (38, 1.4687, 0.0988), (40, 1.4668, 0.0963), (42, 1.4649, 0.0940), (44, 1.4626, 0.0926),
+                                           (46, 1.4561, 0.0918), (48, 1.4465, 0.0902), (50, 1.4413, 0.0878), (52, 1.4392, 0.0856), (54, 1.4367, 0.0842),
+                                           (56, 1.4336, 0.0823), (58, 1.4311, 0.0795), (60, 1.4299, 0.0777), (62, 1.4295, 0.0771), (64, 1.4295, 0.0773),
+                                           (66, 1.4295, 0.0776), (68, 1.4297, 0.0771), (70, 1.4301, 0.0752), (72, 1.4305, 0.0731), (74, 1.4305, 0.0720),
+                                           (76, 1.4306, 0.0715)]))),
 }
 
 
@@ -1091,7 +1108,7 @@ def bake_joined(sh, G, hc, name):
     sc = bpy.context.scene; eng = sc.render.engine; sc.render.engine = 'CYCLES'; sc.cycles.samples = 1; sc.cycles.device = 'CPU'; sc.render.bake.margin = 8
     bpy.ops.object.bake(type='EMIT')
     if hc.get('brow_tex'): _brow_tex(nt, tx, img, em, tc, fl, mx, hc)
-    if hc.get('hairzone'): _hairzone_tex(nt, tx, img, em, tc, fl, mx, hc)
+    if hc.get('hairzone'): _hairzone_tex(nt, tx, img, em, tc, fl, mx, hc, ob=J)
     sc.render.engine = eng
     for nd in (uvn, stx, gain, vc, fl, mx, em, tc, mp, nz, mr, one, vm): nt.nodes.remove(nd)
     L(tx.outputs['Color'], bsdf.inputs['Base Color']); L(bsdf.outputs[0], out.inputs['Surface'])
@@ -1173,7 +1190,33 @@ def hairzone_mask(pos, shf, hc):
     m = m * side
     if z_.get('front'):     # (charlie_hair_color round 2) FRONT hairline: forehead + forehead corners above a photo hairline z(|x|)
         m = np.maximum(m, front_mask(pos, z_['front']))
+    if z_.get('ledge'):     # (round 3) geometric: the protruding temple/sideburn plateau above the measured ledge = hair (never the ear);
+        lh, lf = ledge_mask(pos, z_['ledge'], both=True)     # the flush skin below it (round 1's painted sideburn tab) = skin
+        m = np.maximum(m * (1 - lf), lh * (1 - _ss(-0.0008, 0.0008, ear)))
     return m * (shf > 0.5)
+
+
+def ledge_mask(pos, lg, both=False):
+    """(charlie_hair_color round 3, 2026-12-02) per-texel 0..1: shell above the geometric lift-off line lg['l'|'r'] = [(az_deg, z_base, r_base)]
+    (the base of the outward ledge where the hair volume stands off the face skin, measured from the surface). The edge sits dz above
+    the base (the step face itself is hair); at the front/back ends of the measured span it rises by lg['rise'] (no colour blend:
+    the hairline curves up into the front hairline / stops at the ear)."""
+    x, y, z = pos[..., 0], pos[..., 1], pos[..., 2]
+    az = np.degrees(np.arctan2(np.abs(x), -(y - lg['cy'])))
+    out = np.zeros(z.shape); flush = np.zeros(z.shape)
+    for side, sel in (('l', x > 0), ('r', x <= 0)):
+        t = np.array(lg[side], float); zb = np.interp(az, t[:, 0], t[:, 1])
+        k = _ss(lg['a_front'][0], lg['a_front'][1], az) * (1 - _ss(lg['a_back'][0], lg['a_back'][1], az))
+        ze = zb + lg['dz'] + (1 - k) * lg['rise']
+        m = _ss(-lg['soft'], lg['soft'], z - ze)
+        if lg.get('shelf'):   # the ledge underside (a near-horizontal shelf, normal down) below z_base: hair where it stands out
+            rb = np.interp(az, t[:, 0], t[:, 2]); r = np.hypot(x, y - lg['cy'])    # past the base radius (face skin below it)
+            m = np.maximum(m, _ss(-lg['soft'], lg['soft'], r - rb - lg['shelf'][1]) * (z > zb - lg['shelf'][0]) * (k > 0.5))
+        span = (az > t[0, 0] - 2) * (az < t[-1, 0] + 2)
+        out = np.where(sel, m * span, out)
+        # flush skin under the lift-off line in the full-strength span (k): continuous with the face, below the ledge
+        flush = np.where(sel, (1 - m) * k * (z < zb + 0.002) * (z > zb - lg.get('flush_dz', 0.04)) * span, flush)
+    return (out, flush) if both else out
 
 
 def front_mask(pos, fr):
@@ -1190,7 +1233,7 @@ def front_mask(pos, fr):
     return m * (1 - _ss(fr['y'][0], fr['y'][1], y)) * (z > fr['zmin'])
 
 
-def _hairzone_tex(nt, tx, img, em, tc, fl, mx, hc):
+def _hairzone_tex(nt, tx, img, em, tc, fl, mx, hc, ob=None):
     """(charlie_hair_color) paint the hair zone (hairzone_mask) on the baked shell texels: measured shell-hair colour + strand streaks"""
     W = img.size[0]; L = nt.links.new
     def bake_to(sock):
@@ -1206,14 +1249,55 @@ def _hairzone_tex(nt, tx, img, em, tc, fl, mx, hc):
     for l in list(em.inputs['Color'].links): nt.links.remove(l)
     L(mx.outputs[2], em.inputs['Color'])
     px = np.zeros(W * W * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(W, W, 4)
-    px[:, :, :3], n = hairzone_paint(px[:, :, :3], pos, shf, hc)
+    extra = face_ledge_mask(ob, W, pos, hc) if (ob is not None and hc['hairzone'].get('ledge')) else None
+    px[:, :, :3], n = hairzone_paint(px[:, :, :3], pos, shf, hc, extra=extra)
     img.pixels.foreach_set(px.ravel()); print('HAIRZONE texels', n, flush=True)
 
 
-def hairzone_paint(rgb, pos, shf, hc):
+def face_ledge_mask(ob, W, pos, hc):
+    """(charlie_hair_color round 3) per-texel 0/1 from the FACES (not the one baked position per texel): the scan's folded layers share
+    UV texels (an inner temple-skin layer ~14 mm under the protruding plateau maps onto the same texels as the plateau), so the
+    position bake paints those texels by whichever layer baked last. Every shell triangle classified hair by ledge_mask (any of its
+    corners) marks the texels its UV triangle covers, if the texel's baked position is within 25 mm (the same local fold, never a
+    far-away face)."""
+    me = ob.data; me.calc_loop_triangles(); nt_ = len(me.loop_triangles)
+    tl = np.zeros(nt_ * 3, np.int32); me.loop_triangles.foreach_get('loops', tl); tl = tl.reshape(-1, 3)
+    tv = np.zeros(nt_ * 3, np.int32); me.loop_triangles.foreach_get('vertices', tv); tv = tv.reshape(-1, 3)
+    nv = len(me.vertices); co = np.zeros(nv * 3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
+    uv = np.zeros(len(me.loops) * 2); me.uv_layers.active.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2)
+    sh = np.ones(nv)
+    if 'isshell' in me.attributes: me.attributes['isshell'].data.foreach_get('value', sh)
+    else:   # (exported glb: shell = faces with the _skin material)
+        ski = [i for i, m in enumerate(me.materials) if m and '_skin' in m.name]; pm = np.zeros(len(me.polygons), np.int32)
+        me.polygons.foreach_get('material_index', pm); tp = np.zeros(nt_, np.int32); me.loop_triangles.foreach_get('polygon_index', tp)
+        sh = None; tsh = np.isin(pm[tp], ski)
+    if sh is not None: tsh = sh[tv].min(1) > 0.5
+    lg = hc['hairzone']['ledge']; P = co[tv]                                  # (T, 3, 3)
+    lm = ledge_mask(P.reshape(-1, 3), lg).reshape(-1, 3).max(1)
+    sel = tsh & (lm > 0.5); P = P[sel]; U = uv[tl[sel]] * W - 0.5; cen = P.mean(1)
+    out = np.zeros((W, W)); hit = 0
+    lo = np.floor(U.min(1)).astype(int); hi = np.ceil(U.max(1)).astype(int); span = np.clip(hi - lo, 0, 8)
+    for dy in range(9):
+        for dx in range(9):
+            ok = (dx <= span[:, 0]) & (dy <= span[:, 1]); qx = lo[:, 0] + dx; qy = lo[:, 1] + dy
+            # point-in-triangle with a half-texel tolerance (barycentric in texel units)
+            a, b, c = U[:, 0], U[:, 1], U[:, 2]; q = np.c_[qx, qy].astype(float)
+            def ed(p0, p1):
+                e = p1 - p0; n_ = np.hypot(e[:, 0], e[:, 1]) + 1e-9; return (e[:, 0] * (q[:, 1] - p0[:, 1]) - e[:, 1] * (q[:, 0] - p0[:, 0])) / n_
+            s0, s1, s2 = ed(a, b), ed(b, c), ed(c, a); sg = np.sign(s0 + s1 + s2 + 1e-12)
+            inside = (s0 * sg > -0.5) & (s1 * sg > -0.5) & (s2 * sg > -0.5)
+            m = ok & inside & (qx >= 0) & (qx < W) & (qy >= 0) & (qy < W)
+            near = np.linalg.norm(pos[qy[m], qx[m]] - cen[m], axis=1) < 0.025
+            out[qy[m][near], qx[m][near]] = 1.0; hit += int(near.sum())
+    print('HAIRZONE face_ledge tris', int(sel.sum()), 'texel hits', hit, 'texels', int(out.sum()), flush=True)
+    return out
+
+
+def hairzone_paint(rgb, pos, shf, hc, extra=None):
     """rgb: (H, W, 3) stored sRGB 0..1 texels; returns (painted rgb, #texels > .5). Hair = hc['hairzone']['rgb'] (the shell's own painted
     short hair / graft median) with fine strands running back-and-down (sideburn flow)"""
     z_ = hc['hairzone']; m = hairzone_mask(pos, shf, hc)
+    if extra is not None: m = np.maximum(m, extra * (shf > 0.5))      # (round 3) face_ledge_mask: folded layers sharing texels
     x, y, z = pos[..., 0], pos[..., 1], pos[..., 2]
     u = z * 0.85 - y * 0.5                                                 # across the strands
     st = 1 + z_['streak'] * (0.55 * np.sin(u * 2300 + 3 * np.sin(y * 260)) + 0.45 * np.sin(u * 5100 + 1.7 + 2 * np.sin(z * 410))) \

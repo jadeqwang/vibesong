@@ -1,0 +1,176 @@
+{
+ "clip": {
+  "native_gw2_vs_engine": {
+   "vs": "engine",
+   "full_ssim": 0.8918,
+   "full_ssim_min": 0.8487,
+   "full_dE": 2.8012,
+   "full_dE_p95": 3.3884,
+   "world_ssim": 0.9223,
+   "world_ssim_min": 0.8595,
+   "world_dE": 2.2177,
+   "world_dE_p95": 3.1323,
+   "world_px_dE_gt2": 0.4163
+  },
+  "native_gw3_vs_engine": {
+   "vs": "engine",
+   "full_ssim": 0.8912,
+   "full_ssim_min": 0.8459,
+   "full_dE": 2.8011,
+   "full_dE_p95": 3.4514,
+   "world_ssim": 0.9223,
+   "world_ssim_min": 0.8601,
+   "world_dE": 2.2203,
+   "world_dE_p95": 3.1303,
+   "world_px_dE_gt2": 0.4168
+  },
+  "native_gw2_vs_oracle": {
+   "vs": "o1",
+   "full_ssim": 0.9689,
+   "full_ssim_min": 0.9509,
+   "full_dE": 1.314,
+   "full_dE_p95": 1.4367,
+   "world_ssim": 0.9711,
+   "world_ssim_min": 0.9534,
+   "world_dE": 1.1481,
+   "world_dE_p95": 1.2992,
+   "world_px_dE_gt2": 0.1598
+  },
+  "native_gw3_vs_oracle": {
+   "vs": "o1",
+   "full_ssim": 0.9571,
+   "full_ssim_min": 0.9277,
+   "full_dE": 1.4913,
+   "full_dE_p95": 1.9446,
+   "world_ssim": 0.971,
+   "world_ssim_min": 0.9533,
+   "world_dE": 1.1552,
+   "world_dE_p95": 1.307,
+   "world_px_dE_gt2": 0.1612
+  },
+  "native_gw3_vs_native_gw2": {
+   "vs": "nat2",
+   "full_ssim": 0.9616,
+   "full_ssim_min": 0.9288,
+   "full_dE": 1.327,
+   "full_dE_p95": 1.9338,
+   "world_ssim": 0.9757,
+   "world_ssim_min": 0.962,
+   "world_dE": 0.9849,
+   "world_dE_p95": 1.1794,
+   "world_px_dE_gt2": 0.133
+  }
+ },
+ "qa": {
+  "rows": [
+   [
+    "jade: pops (events, t joint cm)",
+    "FAIL 3 (82.333 RightFoot 35.7, 84.800 RightHandMiddle1 26.2, 86.100 RightToe_End 22.9)",
+    "FAIL 2 (84.800 RightHandMiddle1 26.2, 86.067 RightLeg 25.1)"
+   ],
+   [
+    "jade: feet",
+    "WARN worst slide 1.53 cm, sinks 6",
+    "PASS worst slide 0.75 cm, sinks 0"
+   ],
+   [
+    "jade: jump gravity g_com (limit 11.28)",
+    "PASS 11.24@84.0",
+    "PASS 11.28@84.0"
+   ],
+   [
+    "max: pops (events, t joint cm)",
+    "PASS 0",
+    "PASS 0"
+   ],
+   [
+    "max: feet",
+    "WARN worst slide 3.78 cm, sinks 0",
+    "WARN worst slide 2.11 cm, sinks 0"
+   ],
+   [
+    "charlie: pops (events, t joint cm)",
+    "FAIL 1 (84.800 RightForeArm 26.0)",
+    "FAIL 1 (84.800 RightForeArm 26.0)"
+   ],
+   [
+    "charlie: feet",
+    "WARN worst slide 4.26 cm, sinks 0",
+    "WARN worst slide 4.35 cm, sinks 0"
+   ],
+   [
+    "jade: physics landing (plan 84.352)",
+    "84.35 (render), 84.35 (dump)",
+    "84.35 (render), 84.35 (dump)"
+   ],
+   [
+    "jade: max joint diff vs 120 Hz bakeoff/godot dump",
+    "5.35 cm (150 samples)",
+    "6.35 cm (150 samples)"
+   ],
+   [
+    "max: max joint diff vs 120 Hz bakeoff/godot dump",
+    "2.35 cm (150 samples)",
+    "1.69 cm (150 samples)"
+   ],
+   [
+    "charlie: max joint diff vs 120 Hz bakeoff/godot dump",
+    "1.0 cm (150 samples)",
+    "1.19 cm (150 samples)"
+   ]
+  ],
+  "note": "Sampled at 30 Hz (one sample per video frame), so check.py sees 4x larger steps than in its 120 Hz reports: compare the columns with each other. v8 removes Jade's right-foot snap at 82.33 s (35.7 cm in one frame) and her sole sinks. Still flagged in BOTH versions (not caused by v8): Jade's right knee 86.03-86.07 s (about 23 cm in one frame, then still: a quick knee kink at a step, also present in gw2; the 120 Hz check passes it as two 6 cm steps), and fast but smooth arm motion at 84.80 s (Jade's hand, Charlie's hat-throw forearm: 30-40 cm per frame sustained, no step). Native vs the 120 Hz bakeoff/godot runs: same motion within 1-6 cm (toe tips; the sub-frame sampling feeds the springs and the foot blend slightly differently).",
+  "landing": {
+   "nat2": 84.35,
+   "nat3": 84.35,
+   "pd_v7": 84.35,
+   "pd_v8": 84.35
+  },
+  "equiv": {
+   "pd_v7": {
+    "charlie": {
+     "n_common": 150,
+     "max_cm": 1.0,
+     "t": 83.96667,
+     "joint": "RightLeg"
+    },
+    "jade": {
+     "n_common": 150,
+     "max_cm": 5.35,
+     "t": 82.13333,
+     "joint": "RightToe_End"
+    },
+    "max": {
+     "n_common": 150,
+     "max_cm": 2.35,
+     "t": 86.1,
+     "joint": "LeftLeg"
+    }
+   },
+   "pd_v8": {
+    "charlie": {
+     "n_common": 150,
+     "max_cm": 1.19,
+     "t": 82.3,
+     "joint": "RightLeg"
+    },
+    "jade": {
+     "n_common": 150,
+     "max_cm": 6.35,
+     "t": 85.5,
+     "joint": "LeftToe_End"
+    },
+    "max": {
+     "n_common": 150,
+     "max_cm": 1.69,
+     "t": 84.43333,
+     "joint": "RightLeg"
+    }
+   }
+  },
+  "reports": {
+   "pd_v7": "bakeoff/qa/out/native_pd_v7.md",
+   "pd_v8": "bakeoff/qa/out/native_pd_v8.md"
+  }
+ }
+}

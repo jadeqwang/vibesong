@@ -3,7 +3,7 @@
  "title": "Eyeball check: A cast rebuild, B Charlie cheekfix, C Jade toe pop",
  "note": "<b>Three yes/no questions.</b> Pick a group (A / B / C), press <b>V</b> or <b>1-3</b> to switch variants while it plays; the clip keeps its playhead. Details and my numbers are under each item below.<br>\n<b>A</b> Can you see any difference between the shipped cast and the cast rebuilt by playthru? <i>(measured: Max, Jade, all 6 motion clips: zero difference. Charlie: only his hatless hair differs; in this shot 18–50 pixels per frame on his head, only after the cap comes off)</i><br>\n<b>B</b> Can you see a difference on Charlie's cheek in front of the ear, with vs without the cheek fix? <i>(measured: 0.2–1.4 % of head pixels in a full-frame face close-up; a thin pale sliver line in front of the ear)</i><br>\n<b>C</b> Do you see Jade's right foot jump at about 82.31 s? <i>(measured: in the SHIPPED v7 render too: foot and toe move 39–41 cm in one 1/120 s step, normally 1–3 cm)</i><br><i>A/B/C clips were lost in a scratch cleanup (A and B already decided; C is re-rendered by the feet agent). Their notes and section images stay below.</i>",
  "blind": false,
- "version": "2026-11-28z",
+ "version": "2026-12-02g",
  "groups": [
   {
    "id": "HC",
@@ -15,7 +15,7 @@
      "label": "before (shipped)",
      "note": "Charlie's temple, sideburn, above/behind-ear and nape scalp were painted skin (beige) under the P13 hair; now hair-coloured. Face and hair shape unchanged (only the P13 hair texture differs).",
      "default": false,
-     "file": "media/HC_before_2026-11-28z.mp4"
+     "file": "media/HC_before_2026-12-02g.mp4"
     },
     {
      "id": "after",
@@ -23,7 +23,7 @@
      "label": "after (hair colour fix)",
      "note": "Charlie's temple, sideburn, above/behind-ear and nape scalp were painted skin (beige) under the P13 hair; now hair-coloured. Face and hair shape unchanged (only the P13 hair texture differs).",
      "default": true,
-     "file": "media/HC_after_2026-11-28z.mp4"
+     "file": "media/HC_after_2026-12-02g.mp4"
     }
    ]
   },
@@ -37,7 +37,7 @@
      "label": "before (shipped)",
      "note": "Godot trio 84.6-86.4, cap off 84.98-85.66",
      "default": false,
-     "file": "media/HCshot_before_2026-11-28z.mp4"
+     "file": "media/HCshot_before_2026-12-02g.mp4"
     },
     {
      "id": "after",
@@ -45,7 +45,7 @@
      "label": "after (hair colour fix)",
      "note": "Godot trio 84.6-86.4, cap off 84.98-85.66",
      "default": true,
-     "file": "media/HCshot_after_2026-11-28z.mp4"
+     "file": "media/HCshot_after_2026-12-02g.mp4"
     }
    ]
   },
@@ -58,14 +58,14 @@
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/media/gf_before.mp4",
      "label": "before (shipped)",
      "default": false,
-     "file": "media/HCfull_before_2026-11-28z.mp4"
+     "file": "media/HCfull_before_2026-12-02g.mp4"
     },
     {
      "id": "after",
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/media/gf_after.mp4",
      "label": "after",
      "default": true,
-     "file": "media/HCfull_after_2026-11-28z.mp4"
+     "file": "media/HCfull_after_2026-12-02g.mp4"
     }
    ]
   },
@@ -81,7 +81,7 @@
      "qa_json": "/home/jade/Documents/vibesong/bakeoff/qa/out/pt_godot_v8.json",
      "note": "v8 = v7 + --feet blend (blended lock engage/release, Jade's lock at her flat-foot height, soft leg reach, lock follows the clip past 6 cm)",
      "default": false,
-     "file": "media/F8_v7_2026-11-28z.mp4"
+     "file": "media/F8_v7_2026-12-02g.mp4"
     },
     {
      "id": "v8",
@@ -91,7 +91,7 @@
      "qa_json": "/home/jade/Documents/vibesong/bakeoff/qa/out/pt_godot_v8.json",
      "note": "v8 = v7 + --feet blend (blended lock engage/release, Jade's lock at her flat-foot height, soft leg reach, lock follows the clip past 6 cm)",
      "default": true,
-     "file": "media/F8_v8_2026-11-28z.mp4"
+     "file": "media/F8_v8_2026-12-02g.mp4"
     }
    ]
   },
@@ -104,14 +104,14 @@
      "src": "/home/jade/Documents/vibesong/bakeoff/godot/out/v7/trio.mp4",
      "label": "v7 (shipped)",
      "default": false,
-     "file": "media/F8trio_v7_2026-11-28z.mp4"
+     "file": "media/F8trio_v7_2026-12-02g.mp4"
     },
     {
      "id": "v8",
      "src": "/home/jade/Documents/vibesong/bakeoff/godot/out/v8/trio.mp4",
      "label": "v8 feet fix",
      "default": true,
-     "file": "media/F8trio_v8_2026-11-28z.mp4"
+     "file": "media/F8trio_v8_2026-12-02g.mp4"
     }
    ]
   },
@@ -124,14 +124,14 @@
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p83133_v7.mp4",
      "label": "v7 (shipped)",
      "default": false,
-     "file": "media/F8p83133_v7_2026-11-28z.mp4"
+     "file": "media/F8p83133_v7_2026-12-02g.mp4"
     },
     {
      "id": "v8",
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p83133_v8.mp4",
      "label": "v8 feet fix",
      "default": true,
-     "file": "media/F8p83133_v8_2026-11-28z.mp4"
+     "file": "media/F8p83133_v8_2026-12-02g.mp4"
     }
    ]
   },
@@ -144,14 +144,14 @@
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p84575_v7.mp4",
      "label": "v7 (shipped)",
      "default": false,
-     "file": "media/F8p84575_v7_2026-11-28z.mp4"
+     "file": "media/F8p84575_v7_2026-12-02g.mp4"
     },
     {
      "id": "v8",
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p84575_v8.mp4",
      "label": "v8 feet fix",
      "default": true,
-     "file": "media/F8p84575_v8_2026-11-28z.mp4"
+     "file": "media/F8p84575_v8_2026-12-02g.mp4"
     }
    ]
   },
@@ -164,14 +164,14 @@
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p84792_v7.mp4",
      "label": "v7 (shipped)",
      "default": false,
-     "file": "media/F8p84792_v7_2026-11-28z.mp4"
+     "file": "media/F8p84792_v7_2026-12-02g.mp4"
     },
     {
      "id": "v8",
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p84792_v8.mp4",
      "label": "v8 feet fix",
      "default": true,
-     "file": "media/F8p84792_v8_2026-11-28z.mp4"
+     "file": "media/F8p84792_v8_2026-12-02g.mp4"
     }
    ]
   },
@@ -184,14 +184,14 @@
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p85200_v7.mp4",
      "label": "v7 (shipped)",
      "default": false,
-     "file": "media/F8p85200_v7_2026-11-28z.mp4"
+     "file": "media/F8p85200_v7_2026-12-02g.mp4"
     },
     {
      "id": "v8",
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p85200_v8.mp4",
      "label": "v8 feet fix",
      "default": true,
-     "file": "media/F8p85200_v8_2026-11-28z.mp4"
+     "file": "media/F8p85200_v8_2026-12-02g.mp4"
     }
    ]
   },
@@ -204,14 +204,14 @@
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p85408_v7.mp4",
      "label": "v7 (shipped)",
      "default": false,
-     "file": "media/F8p85408_v7_2026-11-28z.mp4"
+     "file": "media/F8p85408_v7_2026-12-02g.mp4"
     },
     {
      "id": "v8",
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p85408_v8.mp4",
      "label": "v8 feet fix",
      "default": true,
-     "file": "media/F8p85408_v8_2026-11-28z.mp4"
+     "file": "media/F8p85408_v8_2026-12-02g.mp4"
     }
    ]
   },
@@ -224,14 +224,14 @@
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p86008_v7.mp4",
      "label": "v7 (shipped)",
      "default": false,
-     "file": "media/F8p86008_v7_2026-11-28z.mp4"
+     "file": "media/F8p86008_v7_2026-12-02g.mp4"
     },
     {
      "id": "v8",
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/feet_v8/media/p86008_v8.mp4",
      "label": "v8 feet fix",
      "default": true,
-     "file": "media/F8p86008_v8_2026-11-28z.mp4"
+     "file": "media/F8p86008_v8_2026-12-02g.mp4"
     }
    ]
   },
@@ -245,7 +245,7 @@
      "label": "before (shipped, round 1)",
      "note": "Front views (straight on, yaw ±15/±30/±45, slightly from above/below; 2x face crop). Beige band under the fringe, skin-coloured forehead corners and orange slivers poking out of the fringe are now hair. Face, hair shape and forehead height unchanged (only the P13 hair texture differs).",
      "default": false,
-     "file": "media/HC2_before_2026-11-28z.mp4"
+     "file": "media/HC2_before_2026-12-02g.mp4"
     },
     {
      "id": "after",
@@ -253,7 +253,7 @@
      "label": "after (front hairline)",
      "note": "Front views (straight on, yaw ±15/±30/±45, slightly from above/below; 2x face crop). Beige band under the fringe, skin-coloured forehead corners and orange slivers poking out of the fringe are now hair. Face, hair shape and forehead height unchanged (only the P13 hair texture differs).",
      "default": true,
-     "file": "media/HC2_after_2026-11-28z.mp4"
+     "file": "media/HC2_after_2026-12-02g.mp4"
     }
    ]
   },
@@ -267,7 +267,7 @@
      "label": "before (shipped, round 1)",
      "note": "Godot v7 trio 84.6-86.4, 3.3x zoom on Charlie, cap off 84.98-85.66",
      "default": false,
-     "file": "media/HC2trio_before_2026-11-28z.mp4"
+     "file": "media/HC2trio_before_2026-12-02g.mp4"
     },
     {
      "id": "after",
@@ -275,7 +275,7 @@
      "label": "after (front hairline)",
      "note": "Godot v7 trio 84.6-86.4, 3.3x zoom on Charlie, cap off 84.98-85.66",
      "default": true,
-     "file": "media/HC2trio_after_2026-11-28z.mp4"
+     "file": "media/HC2trio_after_2026-12-02g.mp4"
     }
    ]
   },
@@ -289,7 +289,7 @@
      "label": "before (shipped, round 1)",
      "note": "Godot --cam head:charlie:front, cap off 85.0-85.67, 4x slow",
      "default": false,
-     "file": "media/HC2head_before_2026-11-28z.mp4"
+     "file": "media/HC2head_before_2026-12-02g.mp4"
     },
     {
      "id": "after",
@@ -297,7 +297,139 @@
      "label": "after (front hairline)",
      "note": "Godot --cam head:charlie:front, cap off 85.0-85.67, 4x slow",
      "default": true,
-     "file": "media/HC2head_after_2026-11-28z.mp4"
+     "file": "media/HC2head_after_2026-12-02g.mp4"
+    }
+   ]
+  },
+  {
+   "id": "HC3front",
+   "title": "Charlie hair round 3: front (Blender)",
+   "variants": [
+    {
+     "id": "r2",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/front_r2.mp4",
+     "label": "round 2 (before)",
+     "note": "Straight on, yaw +-15, tilted up/down (1.5 s each). Temple corners above the ledge now hair; forehead unchanged.",
+     "default": false,
+     "file": "media/HC3front_r2_2026-12-02g.mp4"
+    },
+    {
+     "id": "r3",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/front_r3.mp4",
+     "label": "round 3 (geometric)",
+     "note": "Straight on, yaw +-15, tilted up/down (1.5 s each). Temple corners above the ledge now hair; forehead unchanged.",
+     "default": true,
+     "file": "media/HC3front_r3_2026-12-02g.mp4"
+    }
+   ]
+  },
+  {
+   "id": "HC3q",
+   "title": "Charlie hair round 3: 3/4 (Blender)",
+   "variants": [
+    {
+     "id": "r2",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/q_r2.mp4",
+     "label": "round 2 (before)",
+     "note": "Yaw +-45, +-60, +-45 from above. Main change: the beige temple plateau (old scan hair standing 10-15 mm off the face) is hair now; the flat painted sideburn below the ledge is skin.",
+     "default": false,
+     "file": "media/HC3q_r2_2026-12-02g.mp4"
+    },
+    {
+     "id": "r3",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/q_r3.mp4",
+     "label": "round 3 (geometric)",
+     "note": "Yaw +-45, +-60, +-45 from above. Main change: the beige temple plateau (old scan hair standing 10-15 mm off the face) is hair now; the flat painted sideburn below the ledge is skin.",
+     "default": true,
+     "file": "media/HC3q_r3_2026-12-02g.mp4"
+    }
+   ]
+  },
+  {
+   "id": "HC3side",
+   "title": "Charlie hair round 3: side (Blender)",
+   "variants": [
+    {
+     "id": "r2",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/side_r2.mp4",
+     "label": "round 2 (before)",
+     "note": "Yaw +-90, +-75, +-90 from above. Ledge plateau hair, skin below it; ears unchanged.",
+     "default": false,
+     "file": "media/HC3side_r2_2026-12-02g.mp4"
+    },
+    {
+     "id": "r3",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/side_r3.mp4",
+     "label": "round 3 (geometric)",
+     "note": "Yaw +-90, +-75, +-90 from above. Ledge plateau hair, skin below it; ears unchanged.",
+     "default": true,
+     "file": "media/HC3side_r3_2026-12-02g.mp4"
+    }
+   ]
+  },
+  {
+   "id": "HC3back",
+   "title": "Charlie hair round 3: back + top (Blender)",
+   "variants": [
+    {
+     "id": "r2",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/back_r2.mp4",
+     "label": "round 2 (before)",
+     "note": "Back 3/4 both sides, back, back from above, top, back from below. Expected unchanged (no ledge at the back).",
+     "default": false,
+     "file": "media/HC3back_r2_2026-12-02g.mp4"
+    },
+    {
+     "id": "r3",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/back_r3.mp4",
+     "label": "round 3 (geometric)",
+     "note": "Back 3/4 both sides, back, back from above, top, back from below. Expected unchanged (no ledge at the back).",
+     "default": true,
+     "file": "media/HC3back_r3_2026-12-02g.mp4"
+    }
+   ]
+  },
+  {
+   "id": "HC3trio",
+   "title": "Charlie hair round 3: Godot trio close-up",
+   "variants": [
+    {
+     "id": "r2",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/trio_r2.mp4",
+     "label": "round 2 (before)",
+     "note": "Godot v7 trio 84.6-86.4, 2.7x zoom on Charlie, cap off 84.98-85.66.",
+     "default": false,
+     "file": "media/HC3trio_r2_2026-12-02g.mp4"
+    },
+    {
+     "id": "r3",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/trio_r3.mp4",
+     "label": "round 3 (geometric)",
+     "note": "Godot v7 trio 84.6-86.4, 2.7x zoom on Charlie, cap off 84.98-85.66.",
+     "default": true,
+     "file": "media/HC3trio_r3_2026-12-02g.mp4"
+    }
+   ]
+  },
+  {
+   "id": "HC3head",
+   "title": "Charlie hair round 3: Godot front head close-up",
+   "variants": [
+    {
+     "id": "r2",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/head_r2.mp4",
+     "label": "round 2 (before)",
+     "note": "Godot --cam head:charlie:front, cap off 85.0-85.67, 4x slow. Skin px in the hair region 9.3% -> 0.06%.",
+     "default": false,
+     "file": "media/HC3head_r2_2026-12-02g.mp4"
+    },
+    {
+     "id": "r3",
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/head_r3.mp4",
+     "label": "round 3 (geometric)",
+     "note": "Godot --cam head:charlie:front, cap off 85.0-85.67, 4x slow. Skin px in the hair region 9.3% -> 0.06%.",
+     "default": true,
+     "file": "media/HC3head_r3_2026-12-02g.mp4"
     }
    ]
   }
@@ -318,11 +450,11 @@
    "imgs": [
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/restore/sec_b_charlie_cheekfix_cheek_relax_0_2026-11-28i.jpg",
-     "file": "media/sec_b_charlie_cheekfix_cheek_relax_0_2026-11-28z.jpg"
+     "file": "media/sec_b_charlie_cheekfix_cheek_relax_0_2026-12-02g.jpg"
     },
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/restore/sec_b_charlie_cheekfix_cheek_relax_1_2026-11-28i.png",
-     "file": "media/sec_b_charlie_cheekfix_cheek_relax_1_2026-11-28z.png"
+     "file": "media/sec_b_charlie_cheekfix_cheek_relax_1_2026-12-02g.png"
     }
    ]
   },
@@ -334,11 +466,11 @@
    "imgs": [
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/restore/sec_c_jade_s_right_toe_at_82_31_s_0_2026-11-28i.png",
-     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_0_2026-11-28z.png"
+     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_0_2026-12-02g.png"
     },
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/restore/sec_c_jade_s_right_toe_at_82_31_s_1_2026-11-28i.png",
-     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_1_2026-11-28z.png"
+     "file": "media/sec_c_jade_s_right_toe_at_82_31_s_1_2026-12-02g.png"
     }
    ]
   },
@@ -350,7 +482,7 @@
    "imgs": [
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/media/heatmap.jpg",
-     "file": "media/sec_charlie_hair_colour_before_after_0_2026-11-28z.jpg"
+     "file": "media/sec_charlie_hair_colour_before_after_0_2026-12-02g.jpg"
     }
    ]
   },
@@ -369,7 +501,19 @@
    "imgs": [
     {
      "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r2/media/heatmap_front.jpg",
-     "file": "media/sec_charlie_hair_colour_round_2_front_view_before_after_0_2026-11-28z.jpg"
+     "file": "media/sec_charlie_hair_colour_round_2_front_view_before_after_0_2026-12-02g.jpg"
+    }
+   ]
+  },
+  {
+   "id": "charlie_hair_colour_round_3_geometric_rule_round_2_round_3",
+   "title": "Charlie hair colour round 3: geometric rule (round 2 | round 3)",
+   "md": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/section.md",
+   "html": null,
+   "imgs": [
+    {
+     "src": "/home/jade/Documents/vibesong/bakeoff/common/_work/haircolor/r3/media/heatmap_geo.jpg",
+     "file": "media/sec_charlie_hair_colour_round_3_geometric_rule_round_2_round_3_0_2026-12-02g.jpg"
     }
    ]
   }
@@ -478,6 +622,34 @@
   {
    "version": "2026-11-28z",
    "what": "section: Charlie hair colour round 2: front view (before | after)"
+  },
+  {
+   "version": "2026-12-02a",
+   "what": "Charlie hair round 3: front (Blender): + round 2 (before), round 3 (geometric) (Straight on, yaw +-15, tilted up/down (1.5 s each). Temple corners above the ledge now hair; forehead unchanged.)"
+  },
+  {
+   "version": "2026-12-02b",
+   "what": "Charlie hair round 3: 3/4 (Blender): + round 2 (before), round 3 (geometric) (Yaw +-45, +-60, +-45 from above. Main change: the beige temple plateau (old scan hair standing 10-15 mm off the face) is hair now; the flat painted sideburn below the ledge is skin.)"
+  },
+  {
+   "version": "2026-12-02c",
+   "what": "Charlie hair round 3: side (Blender): + round 2 (before), round 3 (geometric) (Yaw +-90, +-75, +-90 from above. Ledge plateau hair, skin below it; ears unchanged.)"
+  },
+  {
+   "version": "2026-12-02d",
+   "what": "Charlie hair round 3: back + top (Blender): + round 2 (before), round 3 (geometric) (Back 3/4 both sides, back, back from above, top, back from below. Expected unchanged (no ledge at the back).)"
+  },
+  {
+   "version": "2026-12-02e",
+   "what": "Charlie hair round 3: Godot trio close-up: + round 2 (before), round 3 (geometric) (Godot v7 trio 84.6-86.4, 2.7x zoom on Charlie, cap off 84.98-85.66.)"
+  },
+  {
+   "version": "2026-12-02f",
+   "what": "Charlie hair round 3: Godot front head close-up: + round 2 (before), round 3 (geometric) (Godot --cam head:charlie:front, cap off 85.0-85.67, 4x slow. Skin px in the hair region 9.3% -> 0.06%.)"
+  },
+  {
+   "version": "2026-12-02g",
+   "what": "section: Charlie hair colour round 3: geometric rule (round 2 | round 3)"
   }
  ]
 }
