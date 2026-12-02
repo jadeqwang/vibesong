@@ -60,6 +60,13 @@ var bhv_mods = []
 var bhv_S = null
 var bhv_stats = {}
 var plates = null        # (bhv) native HUD-shatter plates 81.40-81.90 (builders/act3/plates_ui.gd); --plates engine = the oracle ui/u%04d.png
+# (drop) act3.drop from 86.385 (engine/checkpoints/native_drop_a1.md): drop_r5's per-frame world culls (world/culls.json from
+# bakeoff/drop_oracle/tools/dump_culls.mjs: hidden while the frame renders, restored before the export's snapshot), and the heroes:
+# --drop_heroes oracle (default) = the engine's r10 voxel figures replayed from the export (Godot cast hidden from 86.385),
+# godot = the Godot cast stays visible (no drop motion yet: placeholder), none = no heroes
+const DROP_T0 := 86.385
+var drop_cull := {}      # export uuid -> true
+var drop_heroes := "oracle"
 const SEGS = [[-408, 240, -1.0], [240, 352, 82.265], [352, 552, 83.09], [552, 664, 85.56], [664, 1400, 86.385]]   # turn_props.js causeway chunks
 
 func P(rel: String) -> String:
@@ -81,6 +88,10 @@ func _ready() -> void:
 	fcam = JSON.parse_string(FileAccess.get_file_as_string(cf))
 	if FileAccess.file_exists(WD + "/maps.json"): maps = JSON.parse_string(FileAccess.get_file_as_string(WD + "/maps.json"))
 	if FileAccess.file_exists(WD + "/bursts.json"): bursts = JSON.parse_string(FileAccess.get_file_as_string(WD + "/bursts.json"))
+	if FileAccess.file_exists(WD + "/culls.json"):   # (drop)
+		for fr in JSON.parse_string(FileAccess.get_file_as_string(WD + "/culls.json"))["frames"]:
+			for u in fr["hidden"]: drop_cull[u] = true
+	drop_heroes = A.get("drop_heroes", "oracle")
 	_build_viewports()
 	_build_env()
 	_build_world()
@@ -99,6 +110,9 @@ func _rect(vp: SubViewport, shader: String) -> ShaderMaterial:
 
 var bloom_hp: ShaderMaterial
 var bloom_comp: ShaderMaterial
+var post_k8: ShaderMaterial   # (k8) the half-2 post quad shader (look/shaders/post3d_k8.gdshader), swapped in for t >= 86.385
+var post_q: MeshInstance3D    # (k8) the full-screen post quad
+const LK8 = preload("res://builders/act3/look_k8.gd")   # (k8)
 
 func _build_viewports() -> void:
 	# Nested so that every consumer viewport is an ANCESTOR of what it reads (Godot draws child viewports first: no 1-frame lag):
@@ -133,6 +147,8 @@ func _build_viewports() -> void:
 	var q = MeshInstance3D.new(); var qm = QuadMesh.new(); qm.size = Vector2(1, 1); q.mesh = qm
 	post_mat = ShaderMaterial.new(); post_mat.shader = load("res://look/shaders/post3d.gdshader"); q.material_override = post_mat
 	if A.get("transpfix", "1") == "1": post_mat.render_priority = -128   # (turn_join) blended objects draw after the post3d quad (it overwrote them: screen texture = opaque pass only)
+	post_k8 = ShaderMaterial.new(); post_k8.shader = load("res://look/shaders/post3d_k8.gdshader"); post_k8.render_priority = post_mat.render_priority   # (k8)
+	post_k8.set_shader_parameter("u_mask_tex", svmask.get_texture()); post_q = q   # (k8) hero mask (b) for the r5 pair grade
 	q.extra_cull_margin = 16384.0; q.position = Vector3(0, 0, -1); q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; q.layers = 1
 	cam.add_child(q)
 	accum_mat = _rect(svacc, "accum"); accum_mat.set_shader_parameter("u_src", sv3d.get_texture()); accum_mat.set_shader_parameter("u_bloom", comp.get_texture())
@@ -299,8 +315,12 @@ func _build_world() -> void:
 	for rec in idx["objs"]:
 		if replaced.has(rec["uuid"]) or not use_oracle: continue
 		var mi = int(rec["mat"])
-		if not matpairs.has(mi): matpairs[mi] = _make_mat(mi, rec)
-		var pair: Array = matpairs[mi]
+		var r10 = str(rec.get("name", "")).begins_with("r10_")   # (drop) the engine's voxel heroes: hero look + hero mask
+		if r10 and drop_heroes != "oracle": continue
+		if r10 and not matpairs.has("r10:%d" % mi):
+			var M10: Dictionary = idx["mats"][mi].duplicate(); M10["key"] = str(M10.get("key", "")) + "|hero"; matpairs["r10:%d" % mi] = _make_mat_dict(M10, rec)
+		if not r10 and not matpairs.has(mi): matpairs[mi] = _make_mat(mi, rec)
+		var pair: Array = matpairs["r10:%d" % mi] if r10 else matpairs[mi]
 		if pair.is_empty(): continue   # sky sphere: Godot's sky
 		var bytes = FileAccess.get_file_as_bytes(WD + "/" + rec["bin"])
 		var sec: Dictionary = rec["sec"]
@@ -367,10 +387,29 @@ func _build_native() -> void:
 	for o in native_objs:
 		var k = int(o.get("oracle", -1))
 		if omap != null: k = int(omap.get(str(k), -1)) if k >= 0 else -1
+		# (k8ground) half-2 objects (oracle -1) reference the drop export directly: oracle_drop = its manifest index, used only if
+		# the loaded export's record there has the same uuid (oracle_uuid)
+		var kd = int(o.get("oracle_drop", -1))
+		if k < 0 and kd >= 0 and kd < man["objs"].size() and str(man["objs"][kd]["uuid"]) == str(o.get("oracle_uuid", "")): k = kd
 		var uuid = man["objs"][k]["uuid"] if k >= 0 else "native:" + str(o["id"])
 		if k >= 0: replaced[uuid] = o["id"]
 		var rec = {"uuid": uuid, "kind": o["kind"], "cast": o.get("cast", true), "matrix": o["matrix"], "native": o["id"]}
-		var pair: Array = _make_mat_dict(o["mat"], rec)
+		var pair: Array = []
+		var ssrc = str(o["mat"].get("shader_src", ""))
+		if str(o["mat"]["type"]) == "ShaderMaterial" and ssrc != "" and FileAccess.file_exists(ssrc):   # (rooma) builder-provided unlit shader (gate field, carve floor); [main, MASK]
+			var scode = FileAccess.get_file_as_string(ssrc)
+			for mdef in ["", "#define MASK\n"]:
+				var shm = Shader.new(); shm.code = scode.replace("shader_type spatial;", "shader_type spatial;\n" + mdef)
+				var sm = ShaderMaterial.new(); sm.shader = shm
+				for uk in o["mat"].get("uniforms", {}).keys():
+					var uv_ = o["mat"]["uniforms"][uk]
+					if uv_ is String: sm.set_shader_parameter(uk, _ntex(uv_))
+					elif uv_ is Array and uv_.size() == 3: sm.set_shader_parameter(uk, _v3(uv_))
+					elif uv_ is Array and uv_.size() == 2: sm.set_shader_parameter(uk, Vector2(float(uv_[0]), float(uv_[1])))
+					elif uv_ is float or uv_ is int: sm.set_shader_parameter(uk, float(uv_))
+				pair.append(sm)
+		else: pair = _make_mat_dict(o["mat"], rec)
+		if pair.is_empty(): continue   # (rooma) a ShaderMaterial with no Godot port: not drawn (same as the oracle path)
 		matpairs["n:" + str(o["id"])] = pair
 		var am = ArrayMesh.new()
 		if o.has("voidwall"):
@@ -402,6 +441,8 @@ func _build_native() -> void:
 		node.extra_cull_margin = 16384.0 if o.has("voidwall") else 64.0; mnode.extra_cull_margin = node.extra_cull_margin
 		var xform = _xf(o["matrix"]); node.transform = xform; mnode.transform = xform
 		root3d.add_child(node); root3d.add_child(mnode)
+		if k < 0 and o.has("t_on"): node.visible = false; mnode.visible = false   # (k8ground) not in this export: hidden unless a behaviour shows it
+		if k < 0 and omap != null and int(o.get("oracle", -1)) >= 0: node.visible = false; mnode.visible = false   # (drop) a first-half object this export never shows (chute, chant, cubes, ...): hidden unless a behaviour shows it
 		var tr = tracks["objs"].get(uuid, {})
 		if tr.has("m0"): node.transform = _xf(tr["m0"]); mnode.transform = node.transform
 		if tr.has("mat0"): _apply_matvals(pair, tr["mat0"][0])
@@ -539,6 +580,8 @@ func _process(_dt: float) -> void:
 		_set_camera(p["cam"])
 		_set_world(t, int(p["k"]), int(p["i"]))
 		for H in heroes: H.pose_at(t)
+	if t >= DROP_T0 - 1e-6 and drop_heroes != "godot":   # (drop) the Godot cast has no act3.drop motion yet
+		for H in heroes: H.visible = false
 	# accumulation: clear on the first sub-frame of every output frame
 	var i = int(p["i"])
 	if i <= 0: svacc.render_target_clear_mode = SubViewport.CLEAR_MODE_ONCE
@@ -643,6 +686,7 @@ func _set_world(t: float, k: int, i: int) -> void:
 		for mi in matpairs:
 			for p in matpairs[mi]:
 				p.set_shader_parameter("u_r5n", int(r5["n"])); p.set_shader_parameter("u_r5a", aa); p.set_shader_parameter("u_r5h", hh)
+	_set_k8(t, G, SG if SG != null else g0)   # (k8) the half-2 look (k08b + r5) for t >= 86.385; t < 86.385: switched off, the old path exactly
 	# lights
 	var SL = SG["lights"] if SG != null and SG.has("lights") else null
 	for u in tracks["lights"]:
@@ -689,6 +733,11 @@ func _set_world(t: float, k: int, i: int) -> void:
 		if tr.has("mat") and vis:
 			var ma = tr["mat"][i0]; var mb = tr["mat"][i1]
 			if ma != null and mb != null: _apply_matvals(O["pair"], _lerpv(ma[0], mb[0], w) if ma[0].keys() == mb[0].keys() else ma[0])
+	# (drop) drop_r5's per-frame world culls (cypresses / ruins / compose in the Room A lens box): hidden while the frame renders
+	if t >= DROP_T0 - 1e-6:
+		for u in drop_cull:
+			if objs.has(u):
+				for n in objs[u]["nodes"]: n.visible = false
 	# causeway chunk saturation (turn.js roadState) + texture swaps
 	for u in objs:
 		var O = objs[u]
@@ -779,3 +828,75 @@ func _is_sun(u: String) -> bool:
 		if float(x["i"]) > 2.0: sunish = true
 	light_uuid[u] = sunish
 	return sunish
+
+# ------------------------------------------------------------------ (k8) the half-2 look: engine look.js / env.js / paint.js / k08b.js / post.js r5
+## globals, the post quad (post3d_k8 for t >= 86.385, post3d before), final-pass values IN EFFECT (glob.fin8), per-material k8 kinds.
+## K = glob.k8 (oracle tracks: tools/dump_frames.mjs; native: builders/act3/look_k8.gd), lerped between frames by G like every glob key.
+func _set_k8(t: float, G: Callable, gsrc: Dictionary) -> void:
+	var RS = RenderingServer
+	var on = t >= LK8.H2_T0 - 1e-6 and gsrc.get("k8", null) != null
+	if not on:
+		if post_q.material_override != post_mat: post_q.material_override = post_mat
+		if has_meta("k8was"):   # a range that crosses back below 86.385 in one run: switch every k8 global off again
+			remove_meta("k8was"); RS.global_shader_parameter_set("g_k8_on", 0.0); RS.global_shader_parameter_set("g_k8_sky", 0.0)
+		return
+	set_meta("k8was", true)
+	if not has_meta("k8set"):   # material kinds (paint.js k8KindOf) + the hero mask channel, once
+		set_meta("k8set", true)
+		var nmat = {}
+		for o in native_objs: nmat[str(o["id"])] = o["mat"]
+		var todo = []   # [pair, material dict]: the shared pairs + the per-object copies (strip chunks, texture swaps)
+		for mi in matpairs: todo.append([matpairs[mi], idx["mats"][mi] if mi is int else nmat.get(str(mi).substr(2), {})])
+		for u in objs:
+			var rec: Dictionary = objs[u]["rec"]
+			todo.append([objs[u]["pair"], nmat.get(str(rec["native"]), {}) if rec.has("native") else idx["mats"][int(rec["mat"])]])
+		for it in todo:
+			var M: Dictionary = it[1]; var kind = LK8.kind_of(M); var hero = str(M.get("key", "")).find("|hero") >= 0
+			for p in it[0]:
+				if p == null: continue
+				p.set_shader_parameter("u_k8kind", kind); p.set_shader_parameter("u_mask_hero", 1.0 if hero else 0.0)
+				if str(M.get("key", "")).find("|k8grow") >= 0: p.set_shader_parameter("u_k8grow", 1.0); p.set_shader_parameter("u_k8stub", float(M.get("k8stub", 0.2)))
+		for H in heroes:   # the Godot cast: hero-masked surfaces (u_mask_val 1) are heroes for the pair grade too
+			for mi2 in H.find_children("*", "MeshInstance3D", true, false):
+				if mi2.layers != 2 or mi2.mesh == null: continue
+				for sidx in mi2.mesh.get_surface_count():
+					var mm = mi2.get_surface_override_material(sidx)
+					if mm is ShaderMaterial and float(mm.get_shader_parameter("u_mask_val")) > 0.5: mm.set_shader_parameter("u_mask_hero", 1.0)
+	var K: Dictionary = G.call(["k8"])
+	var M8: Dictionary = K["K8M"]; var U8: Dictionary = K["K8U"]
+	RS.global_shader_parameter_set("g_k8_on", float(M8["uK8On"])); RS.global_shader_parameter_set("g_k8_rim", float(M8["uK8Rim"]))
+	RS.global_shader_parameter_set("g_k8_rimcol", _v3(M8["uK8RimCol"])); RS.global_shader_parameter_set("g_k8_skyrimcol", _v3(M8["uK8SkyRimCol"]))
+	RS.global_shader_parameter_set("g_k8_sky", float(U8["uK8"]))
+	for k2 in [["g_k8_zen", "uK8Zen"], ["g_k8_hi", "uK8Hi"], ["g_k8_midsun", "uK8MidSun"], ["g_k8_midaway", "uK8MidAway"], ["g_k8_hzsun", "uK8HzSun"], ["g_k8_hzaway", "uK8HzAway"],
+			["g_k8_cloudlit", "uK8CloudLit"], ["g_k8_cloudshade", "uK8CloudShade"], ["g_k8_suncol", "uK8SunCol"]]:
+		RS.global_shader_parameter_set(k2[0], _v3(U8[k2[1]]))
+	RS.global_shader_parameter_set("g_k8_cloudcov", float(U8["uK8CloudCov"])); RS.global_shader_parameter_set("g_k8_halo", float(U8["uK8Halo"]))
+	# the post quad: same AO / atmos constants as post3d, the params IN EFFECT (look.js begin), the r5 DOF, the LookPass
+	if post_q.material_override != post_k8: post_q.material_override = post_k8
+	var pm: Dictionary = K["params"]; var D: Dictionary = K["dof"]; var LU: Dictionary = K["look"]
+	for k2 in ["u_dist_offset", "u_density", "u_height_fall", "u_sea_y", "u_ao", "u_ao_scale", "u_noise_seed"]: post_k8.set_shader_parameter(k2, post_mat.get_shader_parameter(k2))
+	post_k8.set_shader_parameter("u_atmos", float(pm["atmos"])); post_k8.set_shader_parameter("u_rays", float(pm["rays"]))
+	post_k8.set_shader_parameter("u_dof", float(pm["dof"]) if float(pm["dof"]) > 0.0001 else 0.0); post_k8.set_shader_parameter("u_focus", float(pm["focus"]))
+	var r5dof = int(K.get("dofR5", 0)) == 1
+	post_k8.set_shader_parameter("u_max_r", float(D["uMaxR"])); post_k8.set_shader_parameter("u_tilt", float(D.get("uTilt", 0.0)) if r5dof else 0.0)
+	post_k8.set_shader_parameter("u_tilt_y", float(D.get("uTiltY", 0.5))); post_k8.set_shader_parameter("u_dof_prot_l", float(D.get("uProtL", 1e9)) if r5dof else 1e9)
+	post_k8.set_shader_parameter("u_look_on", float(LU["uOn"]) > 0.5)
+	for k2 in [["u_warm", "uWarm"], ["u_split", "uSplit"], ["u_volmax", "uVolMax"], ["u_fog_start", "uFogStart"], ["u_fog_dens", "uFogDens"], ["u_fog_fall", "uFogFall"],
+			["u_fog_base", "uFogBase"], ["u_haze", "uHaze"], ["u_shaft", "uShaft"], ["u_fog_amb", "uFogAmb"], ["u_streak", "uStreak"], ["u_streak_thr", "uStreakThr"],
+			["u_pair_on", "uPairOn"], ["u_pair_amt", "uPairAmt"], ["u_prot_l", "uProtL"], ["u_prot_sat", "uProtSat"], ["u_sky_gain", "uSkyGain"]]:
+		post_k8.set_shader_parameter(k2[0], float(LU[k2[1]]))
+	for k2 in [["u_sand", "uSand"], ["u_key", "uKey"], ["u_fill", "uFill"], ["u_fog_col", "uFogCol"], ["u_sun_c", "uSunC"], ["u_pair_a", "uPairA"], ["u_pair_b", "uPairB"]]:
+		post_k8.set_shader_parameter(k2[0], _v3(LU[k2[1]]))
+	post_k8.set_shader_parameter("u_shadow_on", 0.0)   # (k8) sun-shaft shadow map: not ported yet (fog lit everywhere)
+	var mode = A.get("mode", "full")
+	if mode == "noatmos" or mode == "nopost": post_k8.set_shader_parameter("u_atmos", 0.0); post_k8.set_shader_parameter("u_rays", 0.0); post_k8.set_shader_parameter("u_look_on", false)
+	if mode == "noao" or mode == "nopost": post_k8.set_shader_parameter("u_ao", 0.0)
+	if mode == "nopost" or mode.find("0") >= 0: post_k8.set_shader_parameter("u_dof", 0.0); post_k8.set_shader_parameter("u_atmos", 0.0); post_k8.set_shader_parameter("u_rays", 0.0); post_k8.set_shader_parameter("u_ao", 0.0); post_k8.set_shader_parameter("u_look_on", false)
+	if mode == "nolook": post_k8.set_shader_parameter("u_look_on", false)
+	if mode == "nodof": post_k8.set_shader_parameter("u_dof", 0.0)
+	# final pass: the values in effect (vignette / grain / sat / contrast / lift nudged by the look, restored by the engine after the frame)
+	var F8 = gsrc.get("fin8", null)
+	if F8 != null:
+		for k2 in ["uExposure", "uVignette", "uGrain", "uGrade", "uSat", "uContrast", "uCsOn", "uCsSat", "uCsTintAmt", "uCsKeepAmt", "uCsProtL", "uCsProtSat", "uK8Lift"]:
+			if F8.has(k2): final_mat.set_shader_parameter(k2, float(G.call(["fin8", k2])))
+

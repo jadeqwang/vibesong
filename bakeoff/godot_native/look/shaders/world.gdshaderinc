@@ -1,6 +1,7 @@
 // "voxel look" world material: a port of the engine's MeshStandardMaterial + triplanar (src/materials.js) + act3 paint
 // (src/scenes/act3/world/paint.js applyPaint, the plaster world) + r5 column cull + hero fill/rim. Positions in ENGINE UNITS
-// (Godot metres x U) so every noise / paint function matches the engine bit for bit. Variants are made by the loader with
+// (Godot metres x U) so every noise / paint function matches the engine bit for bit. (k8) + the k08b material model (applyPaintK8) and
+// hero rim behind the global g_k8_on (t >= 86.385); off = the old path exactly. Variants are made by the loader with
 // render_mode + defines: UNLIT (MeshBasic), HERO (hero fill/rim), MASK (colour-script mask pass: white for heroes/csTag, else black).
 const float U = 44.375;
 uniform vec3 u_color = vec3(1.0);
@@ -40,6 +41,10 @@ uniform int u_r5n = 0;
 uniform vec4 u_r5a[64];
 uniform float u_r5h[64];
 uniform float u_mask_val = 0.0;     // MASK pass output (1 = keep canon colour: heroes, csTag)
+uniform float u_k8kind = 8.0;       // (k8) paint.js uK8Kind: 1 stone, 2 rock, 3 meadow, 4 clay, 5 paver, 6 roof, 7 ink, 8 generic, 9 strip grass, 10 voxel props
+uniform float u_k8grow = 0.0;       // (k8) k08b.js growWithColour: 1 = an instanced grass / flower layer that grows with colour
+uniform float u_k8stub = 0.2;       // (k8) uK8Stub: plaster stubble height factor (0 = flowers closed: the head shrinks to nothing)
+uniform float u_mask_hero = 0.0;    // (k8) MASK pass blue channel (t >= 86.385): 1 = hero / creature (paint.js hero: the r5 pair grade skips it)
 global uniform float g_flat;
 global uniform float g_value_keep;
 global uniform float g_accent;
@@ -49,6 +54,11 @@ global uniform vec3 g_paint_c;
 global uniform float g_hero_fill;
 global uniform float g_hero_rim;
 global uniform vec3 g_rim_col;
+global uniform float g_k8_on;       // (k8) paint.js K8M.uK8On: the k08b world material model (t >= 86.385)
+global uniform float g_k8_rim;      // (k8) K8M.uK8Rim / uK8RimCol / uK8SkyRimCol: hero rim, warm on the sun side, cool sky on the other
+global uniform vec3 g_k8_rimcol;
+global uniform vec3 g_k8_skyrimcol;
+global uniform vec3 g_sun_dir;
 
 varying vec3 v_pw;
 varying vec3 v_nw;
@@ -85,6 +95,98 @@ vec3 applyPaint(vec3 full){
   vec3 pencil = mix(full, pHue(dot(v_pw, vec3(0.002, 0.004, 0.003)) * (fq / 0.2) + n) * 1.15, 0.65 * (1.0 - t));
   return mix(plaster, pencil, cov);
 }
+
+// ---------------------------------------------------------------- (k8) engine paint.js K8_PAINT_GLSL (applyPaintK8), engine units.
+// K8M palette (sRGB hex -> linear, constants); uK8TealAmt = uK8Grain = 1; the colour-amount map (uK8ColOn) is off in Act III.
+const vec3 K8_SAND = vec3(0.838799, 0.715694, 0.552011);
+const vec3 K8_PAPER = vec3(0.863157, 0.783538, 0.658375);
+const vec3 K8_STONE = vec3(0.854993, 0.571125, 0.323143);
+const vec3 K8_TERRA = vec3(0.539479, 0.116971, 0.048172);
+const vec3 K8_TEAL = vec3(0.042311, 0.391572, 0.341914);
+const vec3 K8_MOSS = vec3(0.158961, 0.274677, 0.042311);
+const vec3 K8_ROCK = vec3(0.693872, 0.502886, 0.313989);
+const vec3 K8_ROCKF = vec3(0.644480, 0.323143, 0.138432);
+float k8h(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+vec2 k8Ashlar(vec3 p, vec3 fn){
+  if (abs(fn.y) > 0.7) {
+    vec2 q = p.xz / 18.0; q.x += mod(floor(q.y), 2.0) * 0.5;
+    vec2 fq = fract(q); float j = min(min(fq.x, 1.0 - fq.x), min(fq.y, 1.0 - fq.y)) * 18.0;
+    return vec2(k8h(vec3(floor(q), 3.1)), j);
+  }
+  float cy = floor(p.y / 14.0); float ax = abs(fn.x) > abs(fn.z) ? p.z : p.x; float L = 34.0 + 14.0 * k8h(vec3(cy, 9.0, 1.0)); float u = (ax + k8h(vec3(cy, 3.0, 3.0)) * L) / L;
+  float fx = fract(u), fy = fract(p.y / 14.0);
+  return vec2(k8h(vec3(floor(u), cy, 7.0)), min(min(fx, 1.0 - fx) * L, min(fy, 1.0 - fy) * 14.0));
+}
+vec3 applyPaintK8(vec3 full, vec3 camw){
+  // the facet normal from screen derivatives, turned to face the camera (WebGL's dFdy runs up, Vulkan's down: the sign is fixed here)
+  vec3 fn = normalize(cross(dFdx(v_pw), dFdy(v_pw))); if (dot(fn, camw - v_pw) < 0.0) fn = -fn;
+  float px = length(fwidth(v_pw));
+  float grain = (k8h(floor(v_pw / 0.3 + 0.013)) - 0.5) * (1.0 - smoothstep(0.08, 0.26, px));
+  float kind = u_k8kind;
+  if (u_nopaint) {
+    if (kind > 9.5) return full * (1.0 + 0.30 * grain);
+    if (kind > 8.5) {
+      vec3 g = vec3(full.r + full.g * 0.34, full.g * 0.97, full.b * 0.55);
+      float pa = pN(v_pw * 0.11), pb = pN(v_pw * 0.37 + 7.0), dry = smoothstep(0.60, 0.72, pN(v_pw * 0.045 + 3.0));
+      g *= (0.74 + 0.40 * pa) * (0.90 + 0.20 * pb);
+      g = mix(g, vec3(0.42, 0.40, 0.08) * (0.8 + 0.4 * pb), dry * 0.55);
+      return g * (1.0 + 0.30 * grain);
+    }
+    return full;
+  }
+  float lum = dot(full, vec3(0.299, 0.587, 0.114));
+  vec2 ash = k8Ashlar(v_pw, fn); float tone = ash.x;
+  float jl = (1.0 - smoothstep(0.0, 0.5 + 2.0 * px, ash.y)) * (1.0 - smoothstep(0.5, 1.5, px));
+  float chip = (1.0 - smoothstep(0.0, 1.6, ash.y)) * step(0.72, pN(v_pw * 0.8)) * (1.0 - smoothstep(0.4, 1.2, px));
+  float wx = pN(v_pw * 0.012);
+  float keep = mix(1.0, 0.76 + 0.48 * lum, 0.5);
+  float up = smoothstep(0.55, 0.9, fn.y);
+  vec3 P, F;
+  if (kind < 1.5 || (kind > 4.5 && kind < 5.5)) {
+    float tt = k8h(vec3(tone * 91.0, 1.0, 2.0));
+    vec3 s = K8_SAND * (0.91 + 0.15 * tone) * mix(vec3(1.0), vec3(1.05, 0.95, 0.90), step(0.72, tt));
+    P = s * keep * (1.0 - 0.05 * jl - 0.08 * chip) * (0.93 + 0.14 * wx) * (1.0 + 0.10 * grain);
+    vec3 st = K8_STONE * (0.86 + 0.26 * tone) * mix(vec3(1.0), vec3(1.06, 0.92, 0.86), step(0.7, tt));
+    float terra = step(0.55, k8h(vec3(floor(v_pw.y / 6.0), 2.0, 5.0))) * (1.0 - smoothstep(14.0, 15.0, v_pw.y)) * step(-30.0, v_pw.y) * (1.0 - smoothstep(0.3, 0.6, abs(fn.y)));
+    st = mix(st, K8_TERRA * (0.88 + 0.24 * tone), terra * (kind < 1.5 ? 1.0 : 0.0));
+    float teal = up * step(kind > 4.5 ? 0.80 : 0.86, tone);
+    st = mix(st, K8_TEAL * (0.86 + 0.28 * tt), teal);
+    F = st * mix(1.0, 0.80 + 0.32 * lum, 0.5) * (1.0 - 0.09 * jl - 0.12 * chip) * (0.94 + 0.12 * wx) * (1.0 + 0.12 * grain);
+    float moss = jl * step(0.42, pN(v_pw * 0.3)) * (0.35 + 0.65 * up) * (kind > 4.5 ? 1.0 : 0.6);
+    F = mix(F, K8_MOSS * (0.75 + 0.5 * tt) * (1.0 + 0.4 * grain), moss);
+    P = mix(P, P * vec3(0.92, 0.93, 0.90), moss);
+  } else if (kind < 2.5) {
+    float kr = mix(1.0, 0.55 + 0.75 * lum, 0.7);
+    P = K8_ROCK * kr * (0.92 + 0.16 * wx) * (1.0 + 0.10 * grain);
+    F = K8_ROCKF * kr * (0.90 + 0.2 * wx) * (1.0 + 0.12 * grain);
+    float moss = up * smoothstep(0.45, 0.62, pN(v_pw * 0.06));
+    F = mix(F, K8_MOSS * (0.8 + 0.4 * wx), moss * 0.85);
+  } else if (kind < 3.5) {
+    P = K8_PAPER * keep * (0.95 + 0.08 * wx) * (1.0 + 0.16 * grain);
+    F = full * (1.0 + 0.30 * grain) * (0.94 + 0.12 * wx);
+  } else if (kind < 4.5) {
+    P = K8_PAPER * vec3(0.97, 0.95, 0.92) * keep * (1.0 + 0.10 * grain);
+    F = full * (1.0 + 0.14 * grain);
+  } else if (kind < 6.5) {
+    P = mix(K8_SAND, K8_SAND * vec3(1.02, 0.88, 0.80), 0.6) * keep * (1.0 + 0.10 * grain);
+    F = K8_TERRA * (0.85 + 0.3 * tone) * mix(1.0, 0.8 + 0.4 * lum, 0.5);
+  } else {
+    P = u_plaster * mix(1.0, 0.72 + 0.9 * lum, g_value_keep) * vec3(1.0, 0.93, 0.83);
+    F = full;
+  }
+  float n = pN(v_pw * 0.035) - 0.5;
+  float tg = paintG(n), tl = paintL(n), t = max(tg, tl);
+  if (tl > tg) { F = clamp(mix(vec3(dot(F, vec3(0.299, 0.587, 0.114))), F, g_accent) * (0.9 + 0.1 * g_accent), 0.0, 1.0); }
+  if (t <= 0.0) return P;
+  if (t >= 1.0) return F;
+  if (tg >= tl && tg < 0.09) return mix(P, pHue(dot(v_pw, vec3(0.0011, 0.0006, 0.0013)) + n * 0.3) * 1.25, smoothstep(0.0, 0.02, tg));
+  float fq = tg >= tl ? 0.2 * clamp(90.0 / g_paint_w, 0.1, 1.0) : 0.2;
+  float h1 = fract(dot(v_pw, normalize(vec3(1.0, 0.85, 0.35))) * fq + n * 0.6);
+  float h2 = fract(dot(v_pw, normalize(vec3(-0.6, 1.0, 0.5))) * fq - n * 0.6);
+  float cov = max(step(h1, t * 1.25 - 0.05), step(h2, t * 1.25 - 0.55));
+  vec3 pencil = mix(F, pHue(dot(v_pw, vec3(0.002, 0.004, 0.003)) * (fq / 0.2) + n) * 1.15, 0.65 * (1.0 - t));
+  return mix(P, pencil, cov);
+}
 vec4 triSample(){ vec3 w = pow(abs(normalize(v_nw)), vec3(4.0)); w /= (w.x + w.y + w.z);
   vec3 p = v_pw * u_tri_scale;
   return texture(u_tri_tex, p.zy) * w.x + texture(u_tri_tex, p.xz) * w.y + texture(u_tri_tex, p.xy) * w.z; }
@@ -92,8 +194,19 @@ vec3 triPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float fd){
   vec3 sx = normalize(dFdx(surf_pos)), sy = normalize(dFdy(surf_pos)); vec3 R1 = cross(sy, surf_norm), R2 = cross(surf_norm, sx);
   float det = dot(sx, R1) * fd; vec3 g = sign(det) * (dHdxy.x * R1 + dHdxy.y * R2); return normalize(abs(det) * surf_norm - g); }
 
+// (k8) k08b.js GROW_VS k8Cov: colour coverage at the instance origin (flood sphere, local spheres / capsule / wipe / all; colour map off)
+float k8Cov(vec3 o){
+  float t = g_paint_r > 0.0 ? clamp((g_paint_r - distance(o, g_paint_c)) / g_paint_w + 0.4, 0.0, 1.0) : 0.0;
+  for (int i = 0; i < 8; i++) if (u_ls[i].w > 0.0) t = max(t, clamp((u_ls[i].w - distance(o, u_ls[i].xyz)) / u_lsw + 0.4, 0.0, 1.0));
+  if (u_capa.w > 0.0) { vec3 ab = u_capb - u_capa.xyz; float h = clamp(dot(o - u_capa.xyz, ab) / max(dot(ab, ab), 1e-4), 0.0, 1.0);
+    t = max(t, clamp((u_capa.w - distance(o, u_capa.xyz + ab * h)) / u_lsw + 0.4, 0.0, 1.0)); }
+  if (u_ly.y > 0.0) t = max(t, clamp((o.y - u_ly.x) / u_ly.y + 0.4, 0.0, 1.0));
+  return max(t, u_lall);
+}
 void vertex(){
   if (u_hanzi) { float pr = 1.0; float k = clamp((pr - INSTANCE_CUSTOM.a) / u_grow, 0.0, 1.0); VERTEX *= k * k * (3.0 - 2.0 * k); }
+  if (u_k8grow > 0.5 && g_k8_on > 0.5) { vec3 o = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz * U; float c = k8Cov(o); float g = mix(u_k8stub, 1.0, c * c * (3.0 - 2.0 * c));
+    VERTEX.y *= g; VERTEX.xz *= mix(1.0, g, step(u_k8stub, 0.01)); }   // (k8) colour makes the grass grow
   v_pw = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz * U;
   v_nw = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
   v_col = vec3(1.0);
@@ -105,7 +218,7 @@ void fragment(){
   if (u_r5cull) { for (int i = 0; i < 64; i++) { if (i >= u_r5n) break; vec4 a = u_r5a[i];
     float dx = v_pw.x - a.x, dz = v_pw.z - a.z; if (v_pw.y > a.y - 0.5 && v_pw.y < a.y + u_r5h[i] && dx * dx + dz * dz < a.w * a.w) discard; } }
 #ifdef MASK
-  ALBEDO = vec3(u_mask_val);
+  ALBEDO = vec3(u_mask_val, u_mask_val, g_k8_on > 0.5 ? u_mask_hero : u_mask_val);   // (k8) b = hero only once the half-2 look is on (the r5 pair-grade mask)
 #else
   vec3 dc = u_color; float alpha = u_opacity;
   vec2 uv = (u_uvx * vec3(UV, 1.0)).xy;
@@ -123,7 +236,7 @@ void fragment(){
   ALPHA = alpha; ALPHA_SCISSOR_THRESHOLD = 0.5;   // (turn_join --transpfix 1)
 #endif
 #else
-  if (u_paint) dc = applyPaint(dc);
+  if (u_paint) dc = g_k8_on > 0.5 ? applyPaintK8(dc, CAMERA_POSITION_WORLD * U) : applyPaint(dc);   // (k8)
   vec3 em = u_emissive + u_glowc * u_glow;
   float fl = u_paint ? g_flat : 0.0;
   // engine: outgoing = mix(lit, albedo * fs + emissive, uFlat)  ==  lit(albedo * (1 - flat)) + flat * (albedo * fs + emissive)
@@ -137,7 +250,9 @@ void fragment(){
   EMISSION = em * (1.0 - fl) + fl * (dc * fs + em);
 #ifdef HERO
   { float nv = max(dot(NORMAL, VIEW), 0.0);
-    EMISSION += dc * g_hero_fill * (0.35 + 0.65 * nv) + g_rim_col * g_hero_rim * pow(1.0 - nv, 3.0) * 0.6; }
+    EMISSION += dc * g_hero_fill * (0.35 + 0.65 * nv) + g_rim_col * g_hero_rim * pow(1.0 - nv, 3.0) * 0.6;
+    if (g_k8_on > 0.5) { float fr = pow(1.0 - nv, 2.6); float ss = clamp(dot(NORMAL, normalize((VIEW_MATRIX * vec4(g_sun_dir, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);   // (k8) paint.js hero rim
+      EMISSION += (g_k8_rimcol * smoothstep(0.35, 0.95, ss) + g_k8_skyrimcol * 0.3 * (1.0 - ss)) * fr * g_k8_rim; } }
 #endif
 #endif
 #endif

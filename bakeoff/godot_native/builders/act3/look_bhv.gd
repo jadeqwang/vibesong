@@ -91,6 +91,7 @@ func focus(t: float) -> Array:
 func covers() -> Array: return ["sea"]
 
 func update(t: float, S) -> void:
+	if t >= 86.385 - 1e-6: return   # (drop) act3.drop from 86.385: drop_bhv.gd
 	S.set_mat("sea", {"uTime": t})
 	var c := camera(t)
 	S.cam = {"p": c["p"], "q": c["q"], "fov": c["fov"], "near": c["near"], "far": c["far"]}

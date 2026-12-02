@@ -105,7 +105,15 @@ static func _r5(ctx: Dictionary) -> Dictionary:
 		_r5_cache = d["glob"][0]["r5"] if d else {"n": 0, "a": [], "h": []}
 	return _r5_cache
 
+## (k8) t >= 86.385 with a camera dict carrying the shot ({..., focus, look (LOOK() overrides incl. r5), target}, e.g. drop_bhv's
+## S.cam): the half-2 globals from look_k8.gd (keys = the old ones + k8 + fin8). Without "look" in cam the old formulas run as before.
 static func glob(t: float, cam: Dictionary, focus: Array, ctx: Dictionary = {}) -> Dictionary:
+	if t >= H2_T0 - 1e-6 and cam.has("look"):
+		var lo: Dictionary = cam["look"].duplicate(true); var r5o: Dictionary = lo.get("r5", {}); lo.erase("r5")
+		var tgt = ctx.get("target", cam.get("target", null))
+		if tgt == null: tgt = _target(t, cam, ctx, float(ctx.get("fps", 30.0)))
+		var fp = cam.get("focus", focus if focus.size() == 3 else tgt)
+		return load("res://builders/act3/look_k8.gd").glob(t, cam, {"target": tgt, "focus": fp, "look": lo, "r5": r5o, "shadowExtent": float(ctx.get("shadowExtent", cam.get("shadowExtent", 650.0)))}, ctx)
 	var fps := float(ctx.get("fps", 30.0)); var W := float(ctx.get("W", 960.0)); var H := float(ctx.get("H", 540.0))
 	var pix2D := float(ctx.get("pix2D", H / (180.0 * 2.0)))   # turn.js: height / (180 * densFor) with art2d 'pl' (DENS 2)
 	var L := look(t, fps, pix2D)

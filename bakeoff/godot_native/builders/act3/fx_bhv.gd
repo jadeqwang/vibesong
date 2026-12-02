@@ -138,6 +138,7 @@ static func _hat_idx(t: float) -> int:
 
 # ------------------------------------------------------------------ per frame
 func update(t: float, S) -> void:
+	if t >= B.DROP_T0 - 1e-6: return   # (drop) act3.drop from 86.385: drop_bhv.gd
 	_boomer_and_sparks(t, S)
 	_bursts(t, S)
 	_beams(t, S)

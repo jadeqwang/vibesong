@@ -5,7 +5,8 @@ extends RefCounted
 ## look/native_main.gd runs them with `--bhv native` (default off = the gw2 path: objects replay the oracle tracks.json);
 ## tools/bhv_dump.gd + tools/bhv_diff.py check them against the oracle recording headless.
 ## Modules missing on disk are skipped (parallel porting). Order matters: later modules may read what earlier ones wrote.
-const MODULES := ["turn_bhv", "fx_bhv", "look_bhv"]
+const MODULES := ["turn_bhv", "fx_bhv", "look_bhv", "drop_bhv", "k8ground_bhv"]   # (drop) drop_bhv: act3.drop from DROP_T0; (k8ground) reads S.cam: keep it last
+const DROP_T0 := 86.385
 const Cue = preload("res://addons/playthru/behaviour/cue.gd")
 
 ## engine/src/scenes/act3/common.js CUE (measured micro-cues) + the turn constants several modules share
@@ -27,7 +28,7 @@ static func modules() -> Array:
 ## shared setup context. objs: native object id -> {matrix (build-time world, 16 col-major), oracle, uuid, mat}
 static func make_ctx(native_objs: Array, uuid_of: Dictionary, extra: Dictionary = {}) -> Dictionary:
 	var by_id := {}
-	for o in native_objs: by_id[str(o["id"])] = {"matrix": o["matrix"], "oracle": int(o.get("oracle", -1)), "uuid": uuid_of.get(str(o["id"]), ""), "mat": o.get("mat", {}), "kind": o.get("kind", "mesh")}
+	for o in native_objs: by_id[str(o["id"])] = {"matrix": o["matrix"], "oracle": int(o.get("oracle", -1)), "uuid": uuid_of.get(str(o["id"]), ""), "mat": o.get("mat", {}), "kind": o.get("kind", "mesh"), "k8": o.get("k8", null)}   # (k8ground) k8 = k8ground_w.gd chunk record
 	var tj = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://../../analysis/timing.json")))
 	var c := {"objs": by_id, "beats": Cue.Beats.from_doc(tj), "fps": 30.0, "U": 44.375}
 	c.merge(extra, true)

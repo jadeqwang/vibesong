@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless dump of the native act-3 scene behaviour (builders/act3/act3_bhv.gd), no GPU: evaluates every module at the oracle
 ## export's frame times (world/tracks.json t, 30 fps) and writes out/bhv/<tag>.json = {t: [...], frames: [PlaythruSceneState.to_dict
 ## keyed by oracle uuid where the object has one]}. Diff with tools/bhv_diff.py <tag>.
-##   godot --headless --path bakeoff/godot_native -s tools/bhv_dump.gd -- [--tag x] [--world ../godot_look/world] [--sub 1]
+##   godot --headless --path bakeoff/godot_native -s tools/bhv_dump.gd -- [--tag x] [--world ../godot_look/world] [--sub 1] [--oracle_map out/oracle_map_drop.json]
 ##   --sub 1: also every motion-blur sub-frame (8 per frame, frames.json times) -> <tag>_sub.json (cameras, bursts)
 const NW = preload("res://builders/native_world.gd")
 const B = preload("res://builders/act3/act3_bhv.gd")
@@ -16,8 +16,12 @@ func _init():
 	var objs = NW.objects(NW.all_groups())
 	var man = JSON.parse_string(FileAccess.get_file_as_string(WD + "/manifest.json"))
 	var uuid_of = {}
+	var omap = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join(A["oracle_map"]))) if A.has("oracle_map") else null   # (drop) another export's index space
 	for o in objs:
 		var k = int(o.get("oracle", -1))
+		if omap != null and k >= 0: k = int(omap.get(str(k), -1))
+		var kd = int(o.get("oracle_drop", -1))   # (drop) half-2 objects (k8ground / rooma) reference the drop export directly
+		if k < 0 and kd >= 0 and kd < man["objs"].size() and str(man["objs"][kd]["uuid"]) == str(o.get("oracle_uuid", "")): k = kd
 		if k >= 0: uuid_of[str(o["id"])] = man["objs"][k]["uuid"]
 	var tracks = JSON.parse_string(FileAccess.get_file_as_string(WD + "/tracks.json"))
 	var ctx = B.make_ctx(objs, uuid_of, {"world": WD, "headless": true})

@@ -66,3 +66,9 @@ __pycache__/
 /bakeoff/common/anim/_bak_*/
 /bakeoff/common/anim/carriage/*.glb
 /engine/assets/carriage/*.glb
+# drop oracle exports (regenerable via bakeoff/drop_oracle/run_chain.sh); keep the small cull list
+bakeoff/drop_oracle/world/*
+!bakeoff/drop_oracle/world/culls.json
+bakeoff/drop_oracle/world_k8/
+bakeoff/drop_oracle/world_carve/
+bakeoff/drop_oracle/out/

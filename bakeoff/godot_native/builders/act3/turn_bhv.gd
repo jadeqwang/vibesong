@@ -74,6 +74,7 @@ func covers() -> Array: return keys
 func _bm(id: String) -> Array: return ctx["objs"][id]["matrix"]
 
 func update(t: float, S) -> void:
+	if t >= B.DROP_T0 - 1e-6: return   # (drop) act3.drop from 86.385: drop_bhv.gd
 	var I := imp(); var ut := t - I
 	if t < I: return   # the 2D phase (pre-impact) stays in the old engine (scope: Godot from the 81.367 join)
 	_road(t, S)
