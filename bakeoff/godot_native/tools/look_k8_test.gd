@@ -23,6 +23,11 @@ func _init() -> void:
 		var g: Dictionary = LK.glob(t, fin["cam"], LK.shot_a1(t, fin["cam"]["p"], tg), {"final_t": t, "final_cam": fin["cam"]})
 		var gs: Dictionary = LK.glob(float(sub["t"]), sub["cam"], LK.shot_a1(float(sub["t"]), sub["cam"]["p"], tg), {"final_t": t, "final_cam": fin["cam"]})
 		g["k8"] = gs["k8"]; g["k8"]["cam"] = sub["cam"]
+		if k == 0:   # the look_glob.gd dispatch (drop_bhv-style cam with focus + look + target) must give the same globals
+			var sh: Dictionary = LK.shot_a1(t, fin["cam"]["p"], tg); var c2: Dictionary = fin["cam"].duplicate(); c2["focus"] = sh["focus"]; c2["target"] = tg
+			var lo: Dictionary = sh["look"].duplicate(); lo["r5"] = sh["r5"]; c2["look"] = lo
+			var g2: Dictionary = LK.LG.glob(t, c2, [], {"final_t": t, "final_cam": fin["cam"]})
+			print("look_glob dispatch == look_k8.glob: ", JSON.stringify(g2["fin8"]) == JSON.stringify(g["fin8"]) and JSON.stringify(g2["lights"]) == JSON.stringify(g["lights"]) and JSON.stringify(g2["params"]) == JSON.stringify(g["params"]))
 		out["t"].append(t); out["glob"].append(g)
 	var f := FileAccess.open(ProjectSettings.globalize_path("res://out/look_k8_test.json"), FileAccess.WRITE)
 	f.store_string(JSON.stringify(out, "", false, true)); f.close()

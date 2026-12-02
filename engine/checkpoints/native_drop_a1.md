@@ -203,3 +203,44 @@ render_clip.sh, render a clip; if too big, finish a coherent sub-range end to en
   8% px > 8, the diff is ONLY on the heroes (stills pre-roll 2 frames vs the clip's continuous springs / feet), world ~ grain. OK.
 - 16:30 stills dbh2 (all native + bhv + look agent's k8 work in progress): world dE 3.31 (p95 12.0), SSIM .763 vs engine
   (dbh1 7.28 without k8). Visible gaps: r5 DOF strength (engine blurs the wall / mesa much more), mesa-top grass (k8grow stubble).
+- 16:34 OLD RANGE IDENTITY: ./stills.sh k8old2 30,120 (live tree, default native + bhv) vs the same stills from a scratch copy of the
+  live tree with only the k8 changes taken out (scratchpad mkbase.sh): f0030 / f0120 AND masks m0030 / m0120 bit-identical (max diff 0).
+- 16:34 + k8grow (k08b.js growWithColour) in world.gdshaderinc vertex(): u_k8grow / u_k8stub from the material key "|k8grow" +
+  "k8stub" (k8ground's native mats; oracle mats default stub 0.2), scale y (and xz when stub 0) by mix(stub, 1, coverage at the instance origin).
+  look_glob.glob dispatches to look_k8.glob for t >= 86.385 when cam carries "look" (+ focus, target): drop_bhv's S.cam (verified equal to
+  look_k8.glob directly). post3d_k8 + playthru post3d_diorama GPU-compiled OK (scratch shtest.gd).
+- 16:38 (finisher agent) baseline: grass k8grow already active in the current tree (dbh2 predates it): stills cur0 (0,6,12) world dE 3.283 (p95 11.8) SSIM .774
+- 16:39 carve (rooma_carve.gdshaderinc) hooked into world.gdshaderinc under #define CARVE (vertex cv_vertex, albedo after paint,
+  rough/metal/normal/key+emit) + once-block shader swap in _set_k8, BEHIND --carve 1: the include does not compile in Godot (mutable
+  shader globals gNL/gKeyVis/gEmit/gRough/gMetal: "Expected initialization of constant"). Fix needed in the include (rooma owner): drop the
+  globals, carveAlbedo(base, out vec3 gNL, out float gKeyVis, out vec3 gEmit, out float gRough, out float gMetal), cv_normal(vec3 gNL);
+  world.gdshaderinc already calls it that way. Then default --carve on.
+- 16:39 FINAL oracle-path A1 stills with k8grow: NATIVE= ./stills.sh k8b 0,6,12 --world ../drop_oracle/world -> world dE 3.35 / 3.22 /
+  3.50 (mean 3.36, p95 12.1), SSIM 0.773 (before 6.42 / 0.706). DOF check: DOF on vs off at k6 differs (mean 2.8 levels); residual vs engine
+  ~0.75 px gaussian on the wall (engine softer), tower / sea match. DONE (see report).
+- 17:xx (finisher) DOF: radius x1.5 / x2 tests (dbg) -> world dE 3.284 / 3.320 vs 3.283: the DOF is matched (as look_k8 said), not changed.
+  AO was the gap: post3d_k8 GTAO (a) now skips the engine's userData.noAO meshes (k8ground grass chunks: o["noAO"] -> MASK pass
+  green = 0.5 via u_mask_noao, t >= 86.385 only; post3d_k8 skips AO on those pixels and ignores them as occluders, = GTAOPass
+  overrideVisibility) -> 3.04; (b) k8 AO strength --ao_k8 (default 0.3; first half keeps ao_k .8) fitted: 0 / .25 / .4 / .8 ->
+  2.87 / 2.85 / 2.88 / 3.03. Stills lk1 (0,6,12): world dE 2.858 (p95 9.79) SSIM .815 (was 3.283 / 11.8 / .774).
+- carve: rooma_carve.gdshaderinc fixed (out params; cv_vertex inlined in world.gdshaderinc vertex(): Godot forbids varying writes in
+  functions); native_main --carve default 1. Per-frame carve uniforms in A1F (< 88.05) are static in the engine (glow/backK/hatchK
+  change only from 89.95 / SHOT[3]) -> nothing to drive yet.
+
+## 2026-12-02 16:54 DECISION (Jade): heroes after 86.385 = smooth glTF cast (option 2)
+- The master switches to r10 voxel figures at 86.385; Jade wants the smooth glTF cast for the rest of the video instead. Hero animation for the drop onward is a new project; --drop_heroes oracle stays as the interim until it lands.
+- 17:4x A1F: engine refs t86.833/87.0/87.4/87.8/88.033 rendered into drop_oracle/out/eng_a1 (eng_survey, mblur 8, 26 s). NOTE the
+  headless survey's 86.833 is STALE (still the A1 framing; the master full_v4.8b and Godot both cut at 86.819 -> ignore k13).
+  Stills lkf1 (carve on) vs lkf0 (--carve 0), k18/30/42/49: world dE 2.05/2.01/1.98/1.97 both (the carved face is csTag = in the hero
+  mask), FULL dE 7.99-8.93 -> 2.57-2.69, SSIM .75-.81 -> .87-.89. Carved FIXTURES matches the engine (letters, hatch, raking key).
+  Sheet: scratchpad lkf.jpg. Sun shafts: skipped (A1 in-scatter ~6% of ambient; not cheap: needs a light-space depth pass).
+- 17:02 CLIP act3a: REUSE=bhv2 DROP_FRAMES=0:50 ./render_act3.sh act3a (--drop_heroes oracle default) -> 200 frames 81.4-88.033,
+  drop part 350 s wall (Godot + ffmpeg), 0 shader errors. drop_metrics act3a_drop (frames 0-12 + 18,30,42,49; k13 ref stale):
+  world dE 2.61 mean (A1 k0-12 2.43-3.07, A1F 1.97-2.05), p95 8.86, full dE 4.68, SSIM .826. Sheet: scratchpad act3a_drop.jpg.
+- REVIEW PAIR (540p, audio, 200 frames each, aligned: checked 81.4 / 84.4 / 86.9 / 88.033):
+  bakeoff/godot_native/out/act3a/review/engine_master_v4.8b_81.400-88.033_540p.mp4 (cut from engine/out/master/full_v4.8b_1080p.mp4)
+  bakeoff/godot_native/out/act3a/review/act3a_godot_81.400-88.033_540p.mp4 (= out/act3a/act3.mp4)
+- playthru: post3d_diorama.gdshader + uniform ao_mask_skip (pair_mask g in (.3,.9) = no AO / not an occluder; default off); scan.py
+  0 findings; still not GPU-compiled there.
+- OPEN: gate lamps read lit (glossy #3a3540 spheres reflect Godot's sky radiance; engine: dark) ; sun shafts not ported; per-frame
+  carve uniforms needed from 89.95 (FUNCTIONS glow) / SHOT[3] (backK, hatchK); heroes = oracle r10 replay (Jade decision pending).

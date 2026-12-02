@@ -44,7 +44,8 @@ uniform float u_mask_val = 0.0;     // MASK pass output (1 = keep canon colour: 
 uniform float u_k8kind = 8.0;       // (k8) paint.js uK8Kind: 1 stone, 2 rock, 3 meadow, 4 clay, 5 paver, 6 roof, 7 ink, 8 generic, 9 strip grass, 10 voxel props
 uniform float u_k8grow = 0.0;       // (k8) k08b.js growWithColour: 1 = an instanced grass / flower layer that grows with colour
 uniform float u_k8stub = 0.2;       // (k8) uK8Stub: plaster stubble height factor (0 = flowers closed: the head shrinks to nothing)
-uniform float u_mask_hero = 0.0;    // (k8) MASK pass blue channel (t >= 86.385): 1 = hero / creature (paint.js hero: the r5 pair grade skips it)
+uniform float u_mask_hero = 0.0;
+uniform float u_mask_noao = 0.0;    // (k8) MASK pass green = 0.5 (t >= 86.385): engine userData.noAO (the k08b grass): GTAO skips it (post3d_k8)    // (k8) MASK pass blue channel (t >= 86.385): 1 = hero / creature (paint.js hero: the r5 pair grade skips it)
 global uniform float g_flat;
 global uniform float g_value_keep;
 global uniform float g_accent;
@@ -63,6 +64,9 @@ global uniform vec3 g_sun_dir;
 varying vec3 v_pw;
 varying vec3 v_nw;
 varying vec3 v_col;
+#ifdef CARVE
+#include "res://builders/act3/rooma_carve.gdshaderinc"   // (k8) the carved FIXTURES / FUNCTIONS stone (rooma agent: carved_slab.js CARVE_COMMON)
+#endif
 
 float pH(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 float pN(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
@@ -210,6 +214,10 @@ void vertex(){
   v_pw = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz * U;
   v_nw = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
   v_col = vec3(1.0);
+#ifdef CARVE
+  vLP = VERTEX; vLN = NORMAL;   // (rooma_carve.gdshaderinc cv_vertex, inline: varyings are written in vertex() only)
+  vTx = normalize((MODELVIEW_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz); vTy = normalize((MODELVIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz); vTz = normalize((MODELVIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
+#endif
   if (u_vc) v_col *= COLOR.rgb;
   if (u_inst) v_col *= INSTANCE_CUSTOM.rgb;
 }
@@ -218,7 +226,7 @@ void fragment(){
   if (u_r5cull) { for (int i = 0; i < 64; i++) { if (i >= u_r5n) break; vec4 a = u_r5a[i];
     float dx = v_pw.x - a.x, dz = v_pw.z - a.z; if (v_pw.y > a.y - 0.5 && v_pw.y < a.y + u_r5h[i] && dx * dx + dz * dz < a.w * a.w) discard; } }
 #ifdef MASK
-  ALBEDO = vec3(u_mask_val, u_mask_val, g_k8_on > 0.5 ? u_mask_hero : u_mask_val);   // (k8) b = hero only once the half-2 look is on (the r5 pair-grade mask)
+  ALBEDO = vec3(u_mask_val, (g_k8_on > 0.5 && u_mask_noao > 0.5 && u_mask_val < 0.5) ? 0.5 : u_mask_val, g_k8_on > 0.5 ? u_mask_hero : u_mask_val);   // (k8) b = hero only once the half-2 look is on (the r5 pair-grade mask)
 #else
   vec3 dc = u_color; float alpha = u_opacity;
   vec2 uv = (u_uvx * vec3(UV, 1.0)).xy;
@@ -237,6 +245,10 @@ void fragment(){
 #endif
 #else
   if (u_paint) dc = g_k8_on > 0.5 ? applyPaintK8(dc, CAMERA_POSITION_WORLD * U) : applyPaint(dc);   // (k8)
+#ifdef CARVE
+  vec3 gNL; float gKeyVis; vec3 gEmit; float gRough; float gMetal;   // (k8) Godot has no mutable shader globals: out params (the include must declare them so)
+  dc = carveAlbedo(dc, gNL, gKeyVis, gEmit, gRough, gMetal);
+#endif
   vec3 em = u_emissive + u_glowc * u_glow;
   float fl = u_paint ? g_flat : 0.0;
   // engine: outgoing = mix(lit, albedo * fs + emissive, uFlat)  ==  lit(albedo * (1 - flat)) + flat * (albedo * fs + emissive)
@@ -248,6 +260,10 @@ void fragment(){
   SPECULAR = 0.5;
   if (u_tri && u_bump > 0.0) NORMAL = triPerturb(VERTEX, NORMAL, vec2(dFdx(triT.a), dFdy(triT.a)) * u_bump, FRONT_FACING ? 1.0 : -1.0);
   EMISSION = em * (1.0 - fl) + fl * (dc * fs + em);
+#ifdef CARVE
+  ROUGHNESS = gRough; METALLIC = gMetal; NORMAL = cv_normal(gNL);
+  EMISSION += dc * u_cv_key_col * u_cv_key * max(dot(gNL, u_cv_key_dir), 0.0) * gKeyVis + gEmit;
+#endif
 #ifdef HERO
   { float nv = max(dot(NORMAL, VIEW), 0.0);
     EMISSION += dc * g_hero_fill * (0.35 + 0.65 * nv) + g_rim_col * g_hero_rim * pow(1.0 - nv, 3.0) * 0.6;

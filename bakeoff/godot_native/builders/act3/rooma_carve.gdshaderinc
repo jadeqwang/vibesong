@@ -1,13 +1,13 @@
 // (rooma) engine src/scenes/act3/carved_slab.js CARVE_COMMON (M3) for Godot: the carved FIXTURES / FUNCTIONS stone's albedo /
-// normal / roughness / metalness / raking-key / rainbow-spill model. NOT wired into look/shaders/world.gdshaderinc yet (look owner).
+// normal / roughness / metalness / raking-key / rainbow-spill model. Wired: world.gdshaderinc #ifdef CARVE (native_main _set_k8, --carve 1 default).
 // The native objects rooma_carve_fixtures / rooma_carve_functions carry the uniform values in mat.carveU (texture uniforms = Tex
 // names: uCvSD = rooma_carve_sd_<word> (data, linear, clamp), uCvHatch = rooma_hatch (sRGB, repeat)).
 // Integration (engine order: MeshStandard color -> patchPaint -> carveAlbedo; then roughness / metalness / normal overrides; the key
 // light + rainbow spill are ADDED to the outgoing light):
 //   #define CARVE + #include "res://builders/act3/rooma_carve.gdshaderinc"  (after world.gdshaderinc's uniforms)
-//   vertex():   cv_vertex(VERTEX, NORMAL, MODELVIEW_MATRIX);
-//   fragment(): after the paint:  dc = carveAlbedo(dc);  ROUGHNESS = gRough; METALLIC = gMetal;
-//               NORMAL = cv_normal();  EMISSION += dc * u_cv_key_col * u_cv_key * max(dot(gNL, u_cv_key_dir), 0.0) * gKeyVis + gEmit;
+//   vertex():   vLP / vLN / vTx / vTy / vTz written inline (see below)
+//   fragment(): after the paint:  dc = carveAlbedo(dc, gNL, gKeyVis, gEmit, gRough, gMetal) (out params: Godot has no mutable globals);
+//               ROUGHNESS = gRough; METALLIC = gMetal; NORMAL = cv_normal(gNL);  EMISSION += dc * u_cv_key_col * u_cv_key * max(dot(gNL, u_cv_key_dir), 0.0) * gKeyVis + gEmit;
 // (three: the key term is outgoingLight += ..., i.e. after tone-mapping-free lighting, before fog; EMISSION is the closest Godot slot.)
 uniform sampler2D u_cv_sd : filter_linear, repeat_disable;
 uniform sampler2D u_cv_hatch : source_color, filter_linear_mipmap, repeat_enable;
@@ -17,10 +17,9 @@ uniform float u_cv_glow = 1.0; uniform float u_cv_gain = 1.8; uniform float u_cv
 uniform float u_cv_sdr = 6.0; uniform float u_cv_hatchk = 0.55;
 uniform vec3 u_cv_key_dir = vec3(-0.6227, 0.5223, 0.5826); uniform vec3 u_cv_key_col = vec3(1.0, 0.7605, 0.5520);
 varying vec3 vLP; varying vec3 vLN; varying vec3 vTx; varying vec3 vTy; varying vec3 vTz;
-vec3 gNL; float gKeyVis; vec3 gEmit; float gRough; float gMetal;
-void cv_vertex(vec3 v, vec3 n, mat4 mv){ vLP = v; vLN = n;
-  vTx = normalize((mv * vec4(1.0, 0.0, 0.0, 0.0)).xyz); vTy = normalize((mv * vec4(0.0, 1.0, 0.0, 0.0)).xyz); vTz = normalize((mv * vec4(0.0, 0.0, 1.0, 0.0)).xyz); }
-vec3 cv_normal(){ return normalize(gNL.x * vTx + gNL.y * vTy + gNL.z * vTz); }
+// vertex(): Godot only lets vertex() itself write varyings, so world.gdshaderinc inlines this (CARVE):
+//   vLP = VERTEX; vLN = NORMAL; vTx / vTy / vTz = normalize(MODELVIEW_MATRIX * local x / y / z axes)
+vec3 cv_normal(vec3 gNL){ return normalize(gNL.x * vTx + gNL.y * vTy + gNL.z * vTz); }
 float cH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float cN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(cH(i), cH(i + vec2(1.0, 0.0)), f.x), mix(cH(i + vec2(0.0, 1.0)), cH(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -29,7 +28,7 @@ float cSD(vec2 p){ return (texture(u_cv_sd, cUV(p)).r - 0.5) * 2.0 * u_cv_sdr; }
 float cOut(vec2 p){ return 1.0 - texture(u_cv_sd, cUV(p)).b; }
 vec3 cHue(float h){ return clamp(abs(fract(h + vec3(0.0, 2.0/3.0, 1.0/3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0); }
 float cOn(float hx){ return 1.0 - smoothstep(u_cv_glow * 1.15 - 0.15, u_cv_glow * 1.15 - 0.1, hx); }
-vec3 carveAlbedo(vec3 base){
+vec3 carveAlbedo(vec3 base, out vec3 gNL, out float gKeyVis, out vec3 gEmit, out float gRough, out float gMetal){
   vec2 p = vLP.xy; float z = vLP.z; vec3 n = normalize(vLN);
   gNL = n; gKeyVis = 1.0; gEmit = vec3(0.0); gRough = 0.82; gMetal = 0.0;
   float hx = clamp((p.x - u_cv_hx.x) / (u_cv_hx.y - u_cv_hx.x), 0.0, 1.0); vec3 rb = cHue(hx * 0.8) * u_cv_gain * cOn(hx) * u_cv_rain;

@@ -435,6 +435,7 @@ func _build_native() -> void:
 			var n1 = MeshInstance3D.new(); n1.mesh = am; node = n1
 			var n2 = MeshInstance3D.new(); n2.mesh = am; mnode = n2
 		node.material_override = pair[0]; mnode.material_override = pair[1]
+		if o.get("noAO", false) and pair.size() > 1 and pair[1] is ShaderMaterial: pair[1].set_shader_parameter("u_mask_noao", 1.0)   # (k8) engine userData.noAO: hidden from the GTAO pass (mask g = 0.5, t >= 86.385 only)
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if o.get("cast", true) and str(o["mat"]["type"]) != "MeshBasicMaterial" else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mnode.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node.layers = 1; mnode.layers = 2
@@ -856,6 +857,16 @@ func _set_k8(t: float, G: Callable, gsrc: Dictionary) -> void:
 				if p == null: continue
 				p.set_shader_parameter("u_k8kind", kind); p.set_shader_parameter("u_mask_hero", 1.0 if hero else 0.0)
 				if str(M.get("key", "")).find("|k8grow") >= 0: p.set_shader_parameter("u_k8grow", 1.0); p.set_shader_parameter("u_k8stub", float(M.get("k8stub", 0.2)))
+			if A.get("carve", "1") == "1" and M.has("carveU") and it[0].size() > 0 and it[0][0] != null:   # (k8, default on; --carve 0 = plain world paint) the carved slab faces: the CARVE variant of the world shader + its uniforms
+				var cm: ShaderMaterial = it[0][0]; var CU: Dictionary = M["carveU"]
+				if not cm.has_meta("k8carve"):
+					cm.set_meta("k8carve", true); cm.shader = _shader("world", ["CARVE"], int(M.get("side", 0)))
+				cm.set_shader_parameter("u_cv_sd", _ntex(str(CU["uCvSD"]))); cm.set_shader_parameter("u_cv_hatch", _ntex(str(CU["uCvHatch"])))
+				cm.set_shader_parameter("u_cv_wh", Vector2(CU["uCvWH"][0], CU["uCvWH"][1])); cm.set_shader_parameter("u_cv_hx", Vector2(CU["uCvHX"][0], CU["uCvHX"][1]))
+				for k3 in [["u_cv_backk", "uCvBackK"], ["u_cv_depth", "uCvDepth"], ["u_cv_bev", "uCvBev"], ["u_cv_key", "uCvKey"], ["u_cv_glow", "uCvGlow"], ["u_cv_gain", "uCvGain"],
+						["u_cv_rain", "uCvRain"], ["u_cv_vox", "uCvVox"], ["u_cv_sdr", "uCvSDR"], ["u_cv_hatchk", "uCvHatchK"]]:
+					cm.set_shader_parameter(k3[0], float(CU[k3[1]]))
+				cm.set_shader_parameter("u_cv_key_dir", _v3(CU["uCvKeyDir"])); cm.set_shader_parameter("u_cv_key_col", _v3(CU["uCvKeyCol"]))
 		for H in heroes:   # the Godot cast: hero-masked surfaces (u_mask_val 1) are heroes for the pair grade too
 			for mi2 in H.find_children("*", "MeshInstance3D", true, false):
 				if mi2.layers != 2 or mi2.mesh == null: continue
@@ -876,6 +887,7 @@ func _set_k8(t: float, G: Callable, gsrc: Dictionary) -> void:
 	var pm: Dictionary = K["params"]; var D: Dictionary = K["dof"]; var LU: Dictionary = K["look"]
 	for k2 in ["u_dist_offset", "u_density", "u_height_fall", "u_sea_y", "u_ao", "u_ao_scale", "u_noise_seed"]: post_k8.set_shader_parameter(k2, post_mat.get_shader_parameter(k2))
 	post_k8.set_shader_parameter("u_atmos", float(pm["atmos"])); post_k8.set_shader_parameter("u_rays", float(pm["rays"]))
+	post_k8.set_shader_parameter("u_ao", float(pm["ao"]) * float(A.get("ao_k8", "0.3")))   # (k8) fitted vs the engine A1 stills (ao_k8 0 / .25 / .4 / .8: world dE 2.87 / 2.85 / 2.88 / 3.03): its GTAO reads much weaker here than post3d's ao_k .8
 	post_k8.set_shader_parameter("u_dof", float(pm["dof"]) if float(pm["dof"]) > 0.0001 else 0.0); post_k8.set_shader_parameter("u_focus", float(pm["focus"]))
 	var r5dof = int(K.get("dofR5", 0)) == 1
 	post_k8.set_shader_parameter("u_max_r", float(D["uMaxR"])); post_k8.set_shader_parameter("u_tilt", float(D.get("uTilt", 0.0)) if r5dof else 0.0)

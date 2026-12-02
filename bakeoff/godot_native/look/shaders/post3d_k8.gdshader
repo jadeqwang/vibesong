@@ -96,6 +96,7 @@ float gtao(vec2 uv, float depth, mat4 ip, mat4 pm, vec2 res, vec2 fc){
       for (int s = 0; s < 2; s++) {
         vec3 sp = viewPos + (s == 0 ? off : -off);
         vec4 cp = pm * vec4(sp, 1.0); vec2 suv = cp.xy / cp.w * 0.5 + 0.5;
+        float smg = texture(u_mask_tex, suv).g; if (smg > 0.3 && smg < 0.9) continue;   // noAO meshes (grass) are hidden from the engine's GTAO: no occluders either
         float sdp = texture(depth_tex, suv).x; vec3 svp = vpos(suv, sdp, ip); vec3 dlt = svp - viewPos;
         if (abs(dlt.z) < thickness) { float ch = dot(viewDir, normalize(dlt));
           if (s == 0) cosH.x += max(0.0, (ch - cosH.x) * mix(1.0, 2.0 / float(j + 2), u_ao_falloff));
@@ -158,7 +159,9 @@ void fragment(){
       acc += sane(texture(screen_tex, suv).rgb) * w; wsum += w; }
     c = acc / wsum;
   }
-  if (!sky && u_ao > 0.0) c *= mix(1.0, 0.5 * (gtao(uv, d0, ip, PROJECTION_MATRIX, res, FRAGCOORD.xy) + gtao(uv, d0, ip, PROJECTION_MATRIX, res, FRAGCOORD.xy + vec2(37.0, 17.0))), u_ao);
+  // engine post.js GTAO overrideVisibility hides userData.noAO meshes (the k08b grass chunks): no AO on them (mask g ~ 0.5; heroes g = 1)
+  float mg = texture(u_mask_tex, uv).g; bool noao = mg > 0.3 && mg < 0.9;
+  if (!sky && !noao && u_ao > 0.0) c *= mix(1.0, 0.5 * (gtao(uv, d0, ip, PROJECTION_MATRIX, res, FRAGCOORD.xy) + gtao(uv, d0, ip, PROJECTION_MATRIX, res, FRAGCOORD.xy + vec2(37.0, 17.0))), u_ao);
   vec3 camp = CAMERA_POSITION_WORLD * U;
   vec3 wp; float dist; vec3 rd;
   if (sky) { rd = normalize((INV_VIEW_MATRIX * vec4(view_at(uv, 0.5, ip), 0.0)).xyz); dist = 1e7; wp = camp + rd * 1e5; }
