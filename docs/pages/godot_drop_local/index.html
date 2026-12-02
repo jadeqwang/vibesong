@@ -1,0 +1,135 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Act 3 drop in Godot: decisions</title>
+<style>
+  :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+  header { position:sticky; top:0; z-index:60; background:rgba(246,241,230,.96); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:normal; letter-spacing:.02em; }
+  header .count { color:var(--mute); font-size:14px; }
+  header .ver { color:var(--gold); font:13px ui-monospace, Menlo, monospace; }
+  header button.primary { margin-left:auto; }
+  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--ink); background:#fffaf0; cursor:pointer; border-radius:3px; }
+  button.primary { background:var(--ink); color:var(--paper); }
+  button[aria-pressed=true] { background:var(--gold); border-color:var(--gold); color:#fff; }
+  main { max-width:1180px; margin:0 auto; padding:10px 28px 80px; }
+  h2 { font-weight:normal; font-size:24px; margin:40px 0 6px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .card { background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--gold); margin:16px 0; padding:16px 20px; border-radius:3px; }
+  .card.answered { border-left-color:var(--done); }
+  .card h3 { margin:0 0 6px; font-size:18px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .card h3 .t { color:var(--gold); font-size:15px; font-family:ui-monospace, Menlo, monospace; }
+  .card .ctx { color:var(--mute); font-size:15px; margin:0 0 10px; }
+  .stage { width:960px; max-width:100%; aspect-ratio:16/9; background:#000; position:relative; margin:8px 0 4px; }
+  .stage video { width:100%; height:100%; }
+  .bar { margin:6px 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .bar .lbl { color:var(--mute); font-size:13px; margin-right:2px; }
+  .bar button { font-size:13px; padding:4px 10px; }
+  .opts label { display:block; padding:3px 0; cursor:pointer; }
+  .opts .rec { color:var(--gold); font-size:13px; margin-left:6px; }
+  .opts .sub { margin-top:8px; padding-top:6px; border-top:1px dotted var(--line); }
+  textarea { width:100%; min-height:44px; font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); background:#fff; margin-top:6px; }
+  .note { color:var(--mute); font-size:14px; }
+  table { border-collapse:collapse; font-size:13px; font-family:ui-monospace, Menlo, monospace; margin:6px 0; }
+  td, th { border:1px solid var(--line); padding:3px 7px; text-align:right; } th { background:#efe7d6; font-weight:normal; }
+  td:first-child, th:first-child { text-align:left; }
+  img.sheet { width:100%; max-width:968px; display:block; margin:6px 0; border:1px solid var(--line); cursor:zoom-in; }
+  details.more { margin:10px 0 0; font-size:14px; } details.more summary { cursor:pointer; color:var(--mute); }
+  details.done { margin-top:50px; border-top:1px solid var(--line); padding-top:10px; color:var(--mute); font-size:14px; }
+  details.done summary { cursor:pointer; font-size:16px; color:var(--ink); }
+  details.done h4 { margin:16px 0 2px; font-weight:normal; color:var(--ink); }
+  details.done ul { margin:0; padding-left:20px; }
+  #zoom { position:fixed; inset:0; background:rgba(20,18,15,.92); display:none; align-items:center; justify-content:center; z-index:70; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:94vh; }
+  #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
+  #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
+</style></head><body>
+<header>
+  <h1>Act 3 drop in Godot: decisions for Jade</h1>
+  <span class="ver">page drop1-2026-12-02</span>
+  <span class="count" id="count"></span>
+  <button class="primary" onclick="exportAnswers()">Copy my answers</button>
+</header>
+<main>
+  <p class="note">2026-12-02. Open questions only; what is already decided is at the bottom, folded away. Pick an option or write a note,
+  then press "Copy my answers" and paste the result into the chat. Local page, nothing published.</p>
+
+  <div class="card" id="drop_world">
+    <h3><span class="t">86.385-88.033</span> Does the drop's world look right in Godot?</h3>
+    <p class="ctx">New this round: from the drop (86.385) through 88.033 the world now renders in Godot: the 4th click, the slab rising
+    with FIXTURES carved in it, the gate, the grass and the drop's colour look. Both clips run 81.4-88.033 with the song; before 86.385 it's
+    the part you already approved. <b>Ignore the band after 86.385</b>: in Godot they're blocky stand-ins until the smooth models are animated
+    (that's in progress, your option 2). Known differences: no sun shafts in Godot yet; Godot is a little more contrasty on the wall and
+    foreground grass. Keys: <b>V</b> = switch version, <b>space</b> = play/pause.</p>
+    <div class="bar"><span class="lbl">version</span><button id="n0">engine (master v4.8b)</button><button id="n1">Godot (act3a)</button></div>
+    <div class="stage" id="stage"></div>
+    <div class="bar"><span class="lbl">jump</span><button id="j0">86.4 s (drop)</button><button id="j1">86.9 s (slab)</button><button id="j2">87.6 s</button>
+      <span class="lbl" style="margin-left:14px">speed</span><button id="s0">1x</button><button id="s1">0.5x</button><button id="s2">0.25x</button></div>
+    <div class="opts">
+      <label><input type="radio" name="drop_world" value="0"> Looks right: keep going with the rest of the drop<span class="rec">suggested</span></label>
+      <label><input type="radio" name="drop_world" value="1"> Not yet: something looks off (say what in the note)</label>
+    </div>
+    <textarea placeholder="Notes (optional)" data-id="drop_world"></textarea>
+    <details class="more"><summary>Stills and numbers</summary>
+      <img class="sheet" src="media/act3a_drop.jpg?v=drop1-2026-12-02" alt="engine vs Godot stills">
+      <p class="note">World difference from the engine (dE, lower is closer; band excluded): 2.6 on average for the drop frames
+      (first half of act 3: about 2.2). Checkpoint: engine/checkpoints/native_drop_a1.md.</p>
+    </details>
+  </div>
+
+  <div class="card" id="lamps">
+    <h3><span class="t">86.9-88.0</span> The gate's three lamps: dark like the engine, or lit?</h3>
+    <p class="ctx">In Godot the gate's three lamps look lit: their glossy dark material reflects Godot's sky. In the engine they're dark.
+    Watch the gate around 86.9-87.6 s in both versions.</p>
+    <div class="opts">
+      <label><input type="radio" name="lamps" value="0"> Make them dark like the engine<span class="rec">suggested</span></label>
+      <label><input type="radio" name="lamps" value="1"> Keep them lit (it's what Godot does)</label>
+    </div>
+    <textarea placeholder="Notes (optional)" data-id="lamps"></textarea>
+  </div>
+
+  <details class="done" id="done"><summary>Decided</summary>
+    <h4>Decided 2026-12-02</h4>
+    <ul>
+      <li>The band after 86.385: the smooth models (the ones Godot uses before the drop) for the rest of the video, not the engine's blocky voxel figures. Animation in progress.</li>
+      <li>Godot is the default over the custom engine; native world + behaviour is the default for 81.367-86.385 (page godot_world_port_local).</li>
+    </ul>
+  </details>
+</main>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
+<div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const V='drop1-2026-12-02'; const OFF=81.4;
+const ab=ABSwitch.create({stage:document.getElementById('stage'),version:V});
+const L=['engine (master v4.8b)','Godot (act3a)'];
+const vs=['engine_act3a','godot_act3a'].map((f,i)=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+f+'.mp4'); ab.add(v,L[i]); return v;});
+let ia=1; ab.start(vs[1]);
+const go=i=>{ia=i; ab.show(vs[i]); for(let k=0;k<2;k++)document.getElementById('n'+k).setAttribute('aria-pressed',k===i);};
+for(let i=0;i<2;i++)document.getElementById('n'+i).onclick=()=>go(i); go(1);
+[86.4,86.9,87.6].forEach((t,i)=>document.getElementById('j'+i).onclick=()=>ab.jump(t-OFF));
+const rates=[1,0.5,0.25]; let ri=0; const setRate=i=>{ri=i; for(const v of vs)v.playbackRate=rates[i]; for(let k=0;k<3;k++)document.getElementById('s'+k).setAttribute('aria-pressed',k===i);};
+for(let i=0;i<3;i++)document.getElementById('s'+i).onclick=()=>setRate(i); setRate(0);
+for(const v of vs)v.addEventListener('play',()=>{if(v.playbackRate!==rates[ri])v.playbackRate=rates[ri];});
+ab.bindKeys(()=>go((ia+1)%2));
+const KEY='godot-drop-decisions-v1'; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+const Q={drop_world:{title:'Drop world 86.385-88.033 in Godot',opts:['Looks right: keep going with the rest of the drop','Not yet: something looks off']},
+         lamps:{title:'Gate lamps',opts:['Make them dark like the engine','Keep them lit']}};
+const ids=Object.keys(Q);
+const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
+const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state)); mark();};
+for(const id of ids){const card=document.getElementById(id), s=state[id]||{};
+  if(s.choice!==undefined)card.querySelector('input[type=radio][value="'+s.choice+'"]').checked=true;
+  card.querySelector('textarea').value=s.note||'';
+  card.addEventListener('change',e=>{if(e.target.type==='radio'){(state[id]||={}).choice=+e.target.value; save();}});
+  card.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state[id]||={}).note=e.target.value; save();}});}
+mark();
+document.querySelectorAll('img.sheet').forEach(im=>im.onclick=()=>{const z=document.getElementById('zoom'); z.querySelector('img').src=im.src; z.style.display='flex';});
+function exportAnswers(){
+  const lines=['Decisions (docs/pages/godot_drop_local, page '+V+'):']; let any=false;
+  for(const id of ids){if(!answered(id))continue; any=true; const s=state[id];
+    lines.push('- '+Q[id].title+': '+(s.choice!==undefined?Q[id].opts[s.choice]:'(no option picked)')+((s.note||'').trim()?' — '+s.note.trim().replace(/\n+/g,' / '):''));}
+  if(!any)lines.push('(nothing answered yet)');
+  document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
+}
+function copyOut(){const t=document.getElementById('outText'); t.select(); navigator.clipboard?.writeText(t.value).then(()=>document.getElementById('copied').textContent='Copied.',()=>{document.execCommand('copy'); document.getElementById('copied').textContent='Copied.';});}
+</script></body></html>
