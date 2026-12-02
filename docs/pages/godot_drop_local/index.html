@@ -44,7 +44,7 @@
 </style></head><body>
 <header>
   <h1>Act 3 drop in Godot: decisions for Jade</h1>
-  <span class="ver">page drop1-2026-12-02</span>
+  <span class="ver">page drop2-2026-12-02</span>
   <span class="count" id="count"></span>
   <button class="primary" onclick="exportAnswers()">Copy my answers</button>
 </header>
@@ -69,7 +69,7 @@
     </div>
     <textarea placeholder="Notes (optional)" data-id="drop_world"></textarea>
     <details class="more"><summary>Stills and numbers</summary>
-      <img class="sheet" src="media/act3a_drop.jpg?v=drop1-2026-12-02" alt="engine vs Godot stills">
+      <img class="sheet" src="media/act3a_drop.jpg?v=drop2-2026-12-02" alt="engine vs Godot stills">
       <p class="note">World difference from the engine (dE, lower is closer; band excluded): 2.6 on average for the drop frames
       (first half of act 3: about 2.2). Checkpoint: engine/checkpoints/native_drop_a1.md.</p>
     </details>
@@ -86,10 +86,59 @@
     <textarea placeholder="Notes (optional)" data-id="lamps"></textarea>
   </div>
 
+
+  <div class="card" id="smooth">
+    <h3><span class="t">86.385-88.05</span> The smooth band after the drop (first stretch): is this the right direction?</h3>
+    <p class="ctx">Your option 2: the band keeps the smooth models after the drop. This is the first stretch, master (blocky) on the left,
+    Godot smooth band on the right. The movement is the master's own motion moved onto the smooth bodies, so paths, spacing and timing match.
+    Feet check passes (no pops). Known: the band looks a little washed out under the drop's colour look (the blocky figures do too; the look
+    agent will fix that), and Max's guitar hangs in front so his thigh brushes it while walking (question below).</p>
+    <video controls loop preload="auto" src="media/smooth_sm2.mp4?v=drop2-2026-12-02" style="width:100%"></video>
+    <img class="sheet" src="media/smooth_stills.jpg?v=drop2-2026-12-02" alt="master vs smooth stills at 86.6 and 87.567">
+    <div class="opts">
+      <label><input type="radio" name="smooth" value="0"> Right direction: do the rest of act 3 this way<span class="rec">suggested</span></label>
+      <label><input type="radio" name="smooth" value="1"> Not yet: something looks off (say what in the note)</label>
+    </div>
+    <textarea placeholder="Notes (optional)" data-id="smooth"></textarea>
+  </div>
+
+  <div class="card" id="pencils">
+    <h3><span class="t">from 86.385</span> Jade's hair and pencils after the drop</h3>
+    <p class="ctx">In the master, Jade's hair is down and she holds the two pencils (the slash, later the poke and the flood). The smooth Jade
+    has the bun with the pencils in it. Your rule: bun with pencils OR hair down with pencils in hand, never both.</p>
+    <div class="opts">
+      <label><input type="radio" name="pencils" value="0"> Hair down + pencils in her hands, as in the master (one canonical pencil model per pencil, held in the hand)<span class="rec">suggested</span></label>
+      <label><input type="radio" name="pencils" value="1"> Keep the bun with pencils; she doesn't hold pencils (change the slash/poke/flood moments)</label>
+      <label><input type="radio" name="pencils" value="2"> Bun until she first uses a pencil, then hair down (a change moment needed)</label>
+    </div>
+    <textarea placeholder="Notes (optional)" data-id="pencils"></textarea>
+  </div>
+
+  <div class="card" id="maxguitar">
+    <h3><span class="t">86.385-~90</span> Max's guitar while he walks to the amp</h3>
+    <p class="ctx">On the smooth body his guitar hangs in front, and his thigh and forearm pass into it a little while walking.</p>
+    <div class="opts">
+      <label><input type="radio" name="maxguitar" value="0"> His right hand rests on the guitar body while walking<span class="rec">suggested</span></label>
+      <label><input type="radio" name="maxguitar" value="1"> Slung at his side until he plays at the amp</label>
+    </div>
+    <textarea placeholder="Notes (optional)" data-id="maxguitar"></textarea>
+  </div>
+
+  <div class="card" id="stone">
+    <h3><span class="t">87.0-88.0</span> The small stone in front of the slab: text or blank?</h3>
+    <p class="ctx">In Godot the small stone in front of the FIXTURES slab reads "&gt; level up reality"; in the master it's blank (see the lower still above).</p>
+    <div class="opts">
+      <label><input type="radio" name="stone" value="0"> Blank, like the master<span class="rec">suggested</span></label>
+      <label><input type="radio" name="stone" value="1"> Keep the text</label>
+    </div>
+    <textarea placeholder="Notes (optional)" data-id="stone"></textarea>
+  </div>
+
   <details class="done" id="done"><summary>Decided</summary>
     <h4>Decided 2026-12-02</h4>
     <ul>
       <li>The band after 86.385: the smooth models (the ones Godot uses before the drop) for the rest of the video, not the engine's blocky voxel figures. Animation in progress.</li>
+      <li>Defaults I'll use unless you object: Charlie's guitar slung on his back from the drop (as in the master); the engine's two motion glitches (Jade's slash snapping ~97&deg; in 1/120 s, Max's knee flip at 88.025) are smoothed, so the slash is slightly softer; the stiff keyed battle poses get free catalogued mocap layered in for idles and singing (subtext + one shift), keeping their timing. No paid mocap.</li>
       <li>Godot is the default over the custom engine; native world + behaviour is the default for 81.367-86.385 (page godot_world_port_local).</li>
     </ul>
   </details>
@@ -98,7 +147,7 @@
 <div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
 <script src="../_lib/abswitch.js"></script>
 <script>
-const V='drop1-2026-12-02'; const OFF=81.4;
+const V='drop2-2026-12-02'; const OFF=81.4;
 const ab=ABSwitch.create({stage:document.getElementById('stage'),version:V});
 const L=['engine (master v4.8b)','Godot (act3a)'];
 const vs=['engine_act3a','godot_act3a'].map((f,i)=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+f+'.mp4'); ab.add(v,L[i]); return v;});
@@ -112,7 +161,11 @@ for(const v of vs)v.addEventListener('play',()=>{if(v.playbackRate!==rates[ri])v
 ab.bindKeys(()=>go((ia+1)%2));
 const KEY='godot-drop-decisions-v1'; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
 const Q={drop_world:{title:'Drop world 86.385-88.033 in Godot',opts:['Looks right: keep going with the rest of the drop','Not yet: something looks off']},
-         lamps:{title:'Gate lamps',opts:['Make them dark like the engine','Keep them lit']}};
+         lamps:{title:'Gate lamps',opts:['Make them dark like the engine','Keep them lit']},
+         smooth:{title:'Smooth band after the drop, first stretch',opts:['Right direction: do the rest of act 3 this way','Not yet: something looks off']},
+         pencils:{title:'Jade hair + pencils after the drop',opts:['Hair down + pencils in hands, as in the master','Keep the bun with pencils; no pencils in hand','Bun until first pencil use, then hair down']},
+         maxguitar:{title:'Max guitar while walking',opts:['Right hand rests on the guitar body','Slung at his side until the amp']},
+         stone:{title:'Small stone text',opts:['Blank, like the master','Keep the text']}};
 const ids=Object.keys(Q);
 const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
 const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
