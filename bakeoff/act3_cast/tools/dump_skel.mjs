@@ -20,10 +20,14 @@ await page.evaluate(() => { const P = window.ENGINE.post; P.render = (scene, cam
 const grab = (t) => page.evaluate((t) => {
   const { scene } = window.__last; scene.updateMatrixWorld(true);
   const r = (a) => Array.from(a, (v) => +v.toPrecision(7)); const vis = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
-  const H = {}; scene.traverse((o) => { const F = o.userData?.F; const vn = F?.model?.r10?.vname || ''; const m = /^(jade|charlie|max)/.exec(vn); if (F && m && !H[m[1]] && vis(o)) H[m[1]] = { F, o, vn }; });
+  const H = {}, Hi = {}; scene.traverse((o) => { const F = o.userData?.F; const vn = F?.model?.r10?.vname || ''; const m = /^(jade|charlie|max)/.exec(vn); if (F && m && !H[m[1]] && vis(o)) H[m[1]] = { F, o, vn }; if (F && m && o.parent && F.J?.body) (Hi[m[1]] ||= []).push({ F, o, vn, hidden: 1 }); });
+  // (cast a2) a hero the scene hides (e.g. Jade in the 89.28-90.1 insert) still has its posed skeleton: the hidden figure nearest her last position
+  window.__lp ||= {}; const bp = (F) => F.J.body.getWorldPosition(new F.J.body.position.constructor());
+  for (const k of Object.keys(Hi)) if (!H[k] && window.__lp[k]) { let b = null, bd = 1e9; for (const c of Hi[k]) { const d = bp(c.F).distanceTo(window.__lp[k]); if (d < bd) { bd = d; b = c; } } H[k] = b; }
+  for (const [k, v] of Object.entries(H)) window.__lp[k] = bp(v.F);
   const out = { t, h: {} }; window.__st ||= {};
   for (const [hero, { F, o, vn }] of Object.entries(H)) {
-    const e = { vn, J: {} }; for (const [n, j] of Object.entries(F.J)) if (j?.isObject3D) e.J[n] = r(j.matrixWorld.elements);
+    const e = { vn, J: {}, hidden: H[hero].hidden || 0 }; for (const [n, j] of Object.entries(F.J)) if (j?.isObject3D) e.J[n] = r(j.matrixWorld.elements);
     e.root = r(o.matrixWorld.elements);
     const g = F.items?.guitar; if (g) e.gtr = { m: r(g.matrixWorld.elements), vis: vis(g), slung: !!g.userData.slung && g.position.distanceTo(g.userData.slung.pos) < 1e-3 };
     if (!window.__st[vn]) { const piv = {}; for (const [k, v] of Object.entries(F.rig?.piv || {})) piv[k] = v.toArray();

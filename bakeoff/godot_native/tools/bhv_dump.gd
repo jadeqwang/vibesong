@@ -17,14 +17,16 @@ func _init():
 	var man = JSON.parse_string(FileAccess.get_file_as_string(WD + "/manifest.json"))
 	var uuid_of = {}
 	var omap = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join(A["oracle_map"]))) if A.has("oracle_map") else null   # (drop) another export's index space
+	var nmap = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join(A["native_map"]))) if A.has("native_map") else null   # (a2)
 	for o in objs:
 		var k = int(o.get("oracle", -1))
 		if omap != null and k >= 0: k = int(omap.get(str(k), -1))
 		var kd = int(o.get("oracle_drop", -1))   # (drop) half-2 objects (k8ground / rooma) reference the drop export directly
 		if k < 0 and kd >= 0 and kd < man["objs"].size() and str(man["objs"][kd]["uuid"]) == str(o.get("oracle_uuid", "")): k = kd
+		if k < 0 and nmap != null and nmap.has(str(o["id"])) and str(man["objs"][int(nmap[str(o["id"])][0])]["uuid"]) == str(nmap[str(o["id"])][1]): k = int(nmap[str(o["id"])][0])   # (a2) --native_map
 		if k >= 0: uuid_of[str(o["id"])] = man["objs"][k]["uuid"]
 	var tracks = JSON.parse_string(FileAccess.get_file_as_string(WD + "/tracks.json"))
-	var ctx = B.make_ctx(objs, uuid_of, {"world": WD, "headless": true})
+	var ctx = B.make_ctx(objs, uuid_of, {"world": WD, "headless": true, "drop_glob": A.get("drop_glob", "native")})
 	var mods = B.modules()
 	for m in mods: m.setup(ctx)
 	print("[bhv_dump] modules: ", mods.map(func(m): return m.name()))
@@ -35,7 +37,9 @@ func _init():
 			for x in c["log"]:
 				if x["k"] == "sub" and x["mode"] == "sub": times.append(float(x["t"]))
 	var S = SS.new(); var frames = []; var t0 = Time.get_ticks_msec()
+	var tmax := float(A.get("tmax", "1e9"))   # (a2) the drop export past 93.0 has no 3D frames
 	for t in times:
+		if float(t) > tmax: continue
 		S.clear(float(t))
 		for m in mods: m.update(float(t), S)
 		var d = S.to_dict()

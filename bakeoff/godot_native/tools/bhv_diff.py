@@ -9,7 +9,7 @@ changes within the window; 'covered' = the native behaviour writes that channel 
 import json, sys, os, argparse
 import numpy as np
 
-ap = argparse.ArgumentParser(); ap.add_argument('tag'); ap.add_argument('--world', default='../godot_look/world'); ap.add_argument('--json'); ap.add_argument('--all', action='store_true')
+ap = argparse.ArgumentParser(); ap.add_argument('tag'); ap.add_argument('--world', default='../godot_look/world'); ap.add_argument('--json'); ap.add_argument('--all', action='store_true'); ap.add_argument('--tmax', type=float, default=1e9)   # (a2) world_a2: no 3D frames from 93.0
 a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 W = os.path.normpath(os.path.join(root, a.world))
@@ -18,6 +18,7 @@ T = json.load(open(os.path.join(W, 'tracks.json'))); M = json.load(open(os.path.
 man = json.load(open(os.path.join(W, 'manifest.json'))); idx = {o['uuid']: i for i, o in enumerate(man['objs'])}
 id_of = D.get('id_of', {})
 N = len(T['t']); assert len(D['frames']) == N, 'dump must be at the tracks frame times (no --sub)'
+N = sum(1 for t in T['t'] if t <= a.tmax)
 
 def ch_dyn(tr):
     out = []
@@ -34,7 +35,7 @@ def orc(tr, k, f):
 rows = []; texmap = {}
 for u, tr in T['objs'].items():
     dyn = ch_dyn(tr); dynmap = u in M['objs']
-    nat = [fr['objs'].get(u) for fr in D['frames']]
+    nat = [fr['objs'].get(u) for fr in D['frames'][:N]]
     wrote = set(k for x in nat if x for k in x)
     if not dyn and not dynmap and not wrote and not a.all: continue
     r = {'uuid': u, 'k': idx[u], 'id': id_of.get(u, ''), 'dyn': dyn + (['map'] if dynmap else []), 'covered': sorted(wrote)}

@@ -74,3 +74,15 @@ bakeoff/drop_oracle/world_carve/
 bakeoff/drop_oracle/out/
 # act3 smooth cast baked clips (regenerable: bakeoff/act3_cast/tools/build_seg.sh)
 bakeoff/act3_cast/anim/
+# drop3 (A2-A5) oracle exports + scratch: regenerable; keep small json
+bakeoff/drop_oracle/world_a2/bin/
+bakeoff/drop_oracle/world_a2/gd/
+bakeoff/act3_cast/out/
+bakeoff/act3_jade/out/
+bakeoff/drop_oracle/world_a2/*
+!bakeoff/drop_oracle/world_a2/culls.json
+bakeoff/drop_oracle/fx_a2/
+bakeoff/act3_jade/views/
+bakeoff/act3_jade/shots/
+bakeoff/act3_jade/cmp/
+bakeoff/act3_jade/ref/

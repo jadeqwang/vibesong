@@ -1,27 +1,45 @@
 {
  "format": "playthru-character-v1",
- "_doc": "max, act 3 smooth cast segment drop_a1 (tools/make_cast.py). Paths relative to this file.",
+ "_doc": "max, act 3 smooth cast, drop segments (tools/make_cast.py; native_drop_a2_cast.md). Paths relative to this file.",
  "id": "max",
  "model": "../../common/characters/max.glb",
  "height_m": 1.5891,
- "timemap": "tm_drop_a1_max.json",
+ "timemap": "tm_drop_max.json",
  "ground_y": 0.0,
  "clips": {
-  "song": "../anim/drop_a1_max.glb",
-  "song_t0": 86.39166666666667
+  "song_t0": 86.39166666666667,
+  "segments": [
+   {
+    "id": "drop_a1",
+    "song": "../anim/drop_a1_max.glb",
+    "song_t0": 86.39166666666667,
+    "from": 86.39166666666667,
+    "blend_s": 0.1,
+    "source": "engine dump retarget (takes/drop_a1_max.json)"
+   },
+   {
+    "id": "drop_a2",
+    "song": "../anim/drop_a2_max.glb",
+    "song_t0": 87.9,
+    "from": 87.95,
+    "blend_s": 0.08,
+    "source": "engine dump retarget (takes/drop_a2_max.json)"
+   }
+  ]
  },
  "start_t": 86.39166666666667,
  "present_from": -1000000000.0,
  "active_range": [
   86.39166666666667,
-  88.05
+  93.0
  ],
  "placement": {
   "mode": "none"
  },
  "feet_ik": {
   "enabled": true,
-  "blend": true
+  "blend": true,
+  "release_lift_m": 0.03
  },
  "springs": {
   "overrides": [
@@ -35,11 +53,214 @@
   "hair_hatless"
  ],
  "hidden_meshes": [],
+ "layers": [
+  {
+   "type": "reach",
+   "hand": "Right",
+   "windows": [
+    {
+     "window": [
+      85.39166666666667,
+      89.64
+     ],
+     "blend_in_s": 0.001,
+     "blend_out_s": 0.001,
+     "target": {
+      "space": "instrument",
+      "point": [
+       -0.02,
+       -0.03,
+       0.054
+      ],
+      "d": [
+       0.25,
+       -0.92,
+       -0.12
+      ],
+      "n": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "pole": [
+      -0.1,
+      0.28,
+      -0.12
+     ],
+     "pole_space": "instrument",
+     "curl": [
+      [
+       18,
+       22,
+       12
+      ],
+      [
+       20,
+       24,
+       12
+      ],
+      [
+       22,
+       26,
+       14
+      ],
+      [
+       24,
+       28,
+       14
+      ]
+     ],
+     "thumb": [
+      18,
+      12
+     ],
+     "max_wrist_deg": 50
+    },
+    {
+     "window": [
+      89.39,
+      89.78
+     ],
+     "blend_in_s": 0.25,
+     "blend_out_s": 0.07,
+     "target": {
+      "space": "world",
+      "point": [
+       15.14329,
+       0.8338,
+       0.08856
+      ],
+      "d": [
+       -0.1396,
+       0.0,
+       0.9902
+      ],
+      "n": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "press": {
+      "t": 89.69,
+      "dir": [
+       -0.1396,
+       0.0,
+       0.9902
+      ],
+      "depth_m": 0.03,
+      "dur_s": 0.1
+     },
+     "curl": [
+      [
+       40,
+       50,
+       30
+      ],
+      [
+       46,
+       56,
+       34
+      ],
+      [
+       55,
+       62,
+       40
+      ],
+      [
+       60,
+       66,
+       42
+      ]
+     ],
+     "thumb": [
+      30,
+      36
+     ],
+     "max_wrist_deg": 55,
+     "lean_deg": 22
+    },
+    {
+     "window": [
+      91.42,
+      92.44
+     ],
+     "blend_in_s": 0.15,
+     "blend_out_s": 0.1,
+     "target": {
+      "space": "instrument",
+      "point": [
+       -0.02,
+       -0.03,
+       0.054
+      ],
+      "d": [
+       0.25,
+       -0.92,
+       -0.12
+      ],
+      "n": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "pole": [
+      -0.1,
+      0.28,
+      -0.12
+     ],
+     "pole_space": "instrument",
+     "curl": [
+      [
+       18,
+       22,
+       12
+      ],
+      [
+       20,
+       24,
+       12
+      ],
+      [
+       22,
+       26,
+       14
+      ],
+      [
+       24,
+       28,
+       14
+      ]
+     ],
+     "thumb": [
+      18,
+      12
+     ],
+     "max_wrist_deg": 50
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "plug_r": {
+   "palm": "Right",
+   "offset": [
+    0.09,
+    0.0,
+    0.0
+   ]
+  },
+  "strum": {
+   "instrument_point": "strum"
+  }
+ },
  "instrument": {
   "config": "../../godot2/instruments/strat.json",
   "placement": {
    "cx": -0.1,
-   "cy": 0.12,
+   "cy": 0.14,
    "up": 18.0,
    "fw": 18.0,
    "tilt": 10.0,
@@ -50,24 +271,45 @@
   },
   "solve_range": [
    86.39166666666667,
-   88.05
+   93.0
   ],
+  "fret_hold": {
+   "pose": "../../common/fret/pose_max_strat_A5_vB2.json",
+   "apply": true
+  },
+  "strum_amplitude_m": 0.045,
   "free_hands": [
    {
     "hand": "Left",
     "window": [
      85.39166666666667,
-     999
+     89.45
     ],
-    "blend_s": 0.001
+    "blend_s": 0.2
    },
    {
     "hand": "Right",
     "window": [
      85.39166666666667,
-     999
+     89.94500000000001
     ],
-    "blend_s": 0.001
+    "blend_s": 0.085
+   },
+   {
+    "hand": "Right",
+    "window": [
+     90.08999999999999,
+     91.12
+    ],
+    "blend_s": 0.07
+   },
+   {
+    "hand": "Right",
+    "window": [
+     91.4,
+     92.44
+    ],
+    "blend_s": 0.07
    }
   ]
  }

@@ -1,0 +1,82 @@
+{
+ "_doc": "make_down.py config: Jade hair-DOWN variant (unit JADE, 2026-12-02). Paths relative to this file.",
+ "rig_blend": "../common/_work/jade/rig.blend",
+ "source": "../../engine/out/review/chars3d_r7/gen3d/raw/ja_mv/hy31_mv4j/model_glb.glb",
+ "out_blend": "../common/_work/jade/rig_down.blend",
+ "out": "../common/characters/jade_down.glb",
+ "bun_w": 0.15,
+ "graft": {
+  "dark_lum": 85,
+  "dark_chroma": 45,
+  "face_y": -0.045,
+  "face_x": 0.062,
+  "face_z": [
+   1.385,
+   1.515
+  ],
+  "jaw_z": 1.4,
+  "clear": 0.006,
+  "len_z": 1.12,
+  "front_len_z": 1.2,
+  "front_y": -0.02,
+  "len_noise": 0.012,
+  "len_curve": 0.02,
+  "min_island": 300,
+  "tris": 40000,
+  "push": 0.003,
+  "tex": 2048,
+  "spread": 1.0,
+  "shear_z0": 1.4,
+  "shear_ramp": 0.08,
+  "back_gap": 0.015,
+  "head_c": [
+   0,
+   0.01,
+   1.47
+  ],
+  "sink": 0.004,
+  "sink_reach": 0.03
+ },
+ "chains": {
+  "parent": "Head",
+  "front_y": -0.2,
+  "side_blend": 0.05,
+  "sigma_x": 0.045,
+  "ramp": 0.05,
+  "list": [
+   {
+    "name": "Spring_HairBackL",
+    "side": "back",
+    "x": 0.08,
+    "z": [
+     1.4,
+     1.27,
+     1.14
+    ],
+    "band": 0.04
+   },
+   {
+    "name": "Spring_HairBackC",
+    "side": "back",
+    "x": 0.0,
+    "z": [
+     1.4,
+     1.27,
+     1.14
+    ],
+    "band": 0.04
+   },
+   {
+    "name": "Spring_HairBackR",
+    "side": "back",
+    "x": -0.08,
+    "z": [
+     1.4,
+     1.27,
+     1.14
+    ],
+    "band": 0.04
+   }
+  ]
+ }
+}

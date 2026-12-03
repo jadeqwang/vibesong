@@ -5,7 +5,7 @@ extends RefCounted
 ## look/native_main.gd runs them with `--bhv native` (default off = the gw2 path: objects replay the oracle tracks.json);
 ## tools/bhv_dump.gd + tools/bhv_diff.py check them against the oracle recording headless.
 ## Modules missing on disk are skipped (parallel porting). Order matters: later modules may read what earlier ones wrote.
-const MODULES := ["turn_bhv", "fx_bhv", "look_bhv", "drop_bhv", "k8ground_bhv"]   # (drop) drop_bhv: act3.drop from DROP_T0; (k8ground) reads S.cam: keep it last
+const MODULES := ["turn_bhv", "fx_bhv", "look_bhv", "drop_bhv", "drop_fx_bhv", "k8ground_bhv"]   # (drop) drop_bhv: act3.drop from DROP_T0; (dropfx) drop_fx_bhv after drop_bhv (reads its Room A state + S.cam); (k8ground) reads S.cam: keep it last
 const DROP_T0 := 86.385
 const Cue = preload("res://addons/playthru/behaviour/cue.gd")
 
@@ -22,7 +22,10 @@ static func modules() -> Array:
 	var out := []
 	for m in MODULES:
 		var p := "res://builders/act3/%s.gd" % m
-		if FileAccess.file_exists(p): out.append(load(p).new())
+		if not FileAccess.file_exists(p): continue
+		var sc = load(p)   # (a2) a module that fails to parse (another unit mid-edit) is skipped with an error, not fatal to the rest
+		if sc == null or not sc.can_instantiate(): push_error("[bhv] module %s failed to load: skipped" % m); continue
+		out.append(sc.new())
 	return out
 
 ## shared setup context. objs: native object id -> {matrix (build-time world, 16 col-major), oracle, uuid, mat}

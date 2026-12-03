@@ -7,13 +7,14 @@ sys.path.insert(0, '/home/jade/Documents/vibesong/bakeoff/godot_look/tools'); fr
 from scipy.ndimage import binary_dilation
 from PIL import Image
 a = sys.argv[1:]; TAG = a[0]; VS = a[1] if len(a) > 1 and not a[1].startswith('--') else None
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REF = '/home/jade/Documents/vibesong/bakeoff/drop_oracle/out/eng_a1'
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REF = a[a.index('--ref') + 1] if '--ref' in a else '/home/jade/Documents/vibesong/bakeoff/drop_oracle/out/eng_a1'   # (a2) --ref dir --t0 88.0667 for world_a2 stills
+T0 = float(a[a.index('--t0') + 1]) if '--t0' in a else 86.4
 fr = [int(x) for x in a[a.index('--frames') + 1].split(',')] if '--frames' in a else sorted(int(f[1:5]) for f in os.listdir(f'{R}/out/{TAG}/show') if f.startswith('f'))
 def mask(tag, k):
     p = f'{R}/out/{tag}/show/m{k:04d}.png'; return np.asarray(Image.open(p).convert('L')) > 127 if os.path.exists(p) else None
 rows = []; tiles = []
 for k in fr:
-    t = 86.4 + k / 30; G = load(f'{R}/out/{TAG}/show/f{k:04d}.png')
+    t = T0 + k / 30; G = load(f'{R}/out/{TAG}/show/f{k:04d}.png')
     E = load(f'{R}/out/{VS}/show/f{k:04d}.png') if VS else load(f'{REF}/t{t:.3f}.png')
     hm = mask(TAG, k); hm2 = mask(VS, k) if VS else None
     if hm2 is not None: hm = hm | hm2

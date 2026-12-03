@@ -76,3 +76,11 @@ when the arm is forward, 0.03 has none (a plain unstriped light-blue armpit patc
 crotch) / charlie 34 -> 1. Old files *.glb.pre_wings_mc.bak (+ cfg/*.pre_wings_mc.bak, tools/rig.py.pre_wings_mc.bak); anims rebaked.
 Engine copies: engine/assets/cast_gltf/max_w.glb / charlie_w.glb, used by ?gltf=v6 (render.js --gltf v6); strap code
 engine/src/core/heromodels/cast_gltf_strap.js (--strap v2). Review: docs/pages/bakeoff_engine_local (page 2026-11-27eg10).
+2026-12-02 jade_down (unit JADE, engine/checkpoints/native_drop_a2_jade.md): jade_down.glb = Jade with her hair DOWN for act 3 after
+the drop (canon: bun with pencils OR loose hair with the pencils in hand, never both). Built by bakeoff/act3_jade/tools/make_down.py
+(+ act3_jade/jade_down.json) from _work/jade/rig.blend: bun + bun pencils deleted (bun hole closed, material bun_patch), the loose
+hair grafted from the existing hair-down Hunyuan3D scan gen3d/raw/ja_mv/hy31_mv4j (face ICP, hair-colour matched, trimmed to mid
+back, sheared onto her back), second skinned mesh `hair_down` with 3 new spring chains Spring_HairBack{L,C,R}{1,2}. The 61 jade.glb
+joints are identical (TRS + inverse binds): jade.glb clips play unchanged. jade.glb itself is untouched (used before the drop).
+Hand-held pencils: ../props/pencil.glb (nodes pencil_blue / pencil_pink, act3_jade/tools/make_pencil.py), held by the playthru
+hand_prop layer (act3_jade/jade_cast_fragment.json).

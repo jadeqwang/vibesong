@@ -160,6 +160,7 @@ export async function setup(ctx) {
   A.amp.updateMatrixWorld(true); const lens0 = A.amp.localToWorld(A.amp.userData.lens.clone());
   const tR = FUN + HOP[1];                                        // the beam reaches the receiver
   const tJolt = SWING0 + SWING_DUR * Math.sqrt(JOLT);
+  globalThis.__DROP_R5 = { TR, A, PB, R, F, tGate, tLip, tR, tJolt, recvC, crysC, fireflyAt, plateHeldA, lensK, fallAt, beamOff, jack0, lens0, cameraA5, plugT0 };   // (a2 dump hook: bakeoff/drop_oracle/tools/dump_heroes.mjs reads it; no effect on the render)
 
   const scene = await make3D(ctx, W, {
     frame(t) {

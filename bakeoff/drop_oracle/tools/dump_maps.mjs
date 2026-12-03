@@ -8,13 +8,13 @@ const res = { t: [], objs: {}, tex: {} }; const seen = new Set();
 for (let f = Math.round(from * fps); f <= Math.round(to * fps); f++) {
   const t = f / fps; res.t.push(t);
   await E.page.evaluate((tt) => { window.__calls = []; return window.ENGINE.render(tt); }, t);
-  const r = await E.page.evaluate(() => { const C = window.__calls; const { scene } = C[C.length - 1]; const out = {};
+  const r = await E.page.evaluate(() => { const C = window.__calls; if (!C.length) return {}; const { scene } = C[C.length - 1]; window.__lastSceneM = scene; const out = {};   // (a2) frames with no 3D pass (the dance video insert) are skipped
     scene.traverse((o) => { if (!o.isMesh) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (m && m.map) out[o.uuid] = m.map.uuid; }); return out; });
   for (const [u, k] of Object.entries(r)) { (res.objs[u] ||= []).push(k); seen.add(k); }
 }
 const nF = res.t.length; for (const u of Object.keys(res.objs)) { const a = res.objs[u]; if (a.length < nF) res.objs[u] = Array(nF - a.length).fill(null).concat(a); if (new Set(res.objs[u]).size <= 1) delete res.objs[u]; }
 const need = new Set(Object.values(res.objs).flat().filter(Boolean));
-const texs = await E.page.evaluate(async (keys) => { const THREE = await import('three'); const C = window.__calls; const { scene } = C[C.length - 1]; const found = {};
+const texs = await E.page.evaluate(async (keys) => { const THREE = await import('three'); const scene = window.__lastSceneM; const found = {};
   // textures may not be on any material at the last frame: search materials' userData caches too (switch faces are held in closures: re-render frames)
   return keys; }, [...need]);
 // collect texture images by re-rendering frames where each key is in use

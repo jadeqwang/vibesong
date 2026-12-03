@@ -62,12 +62,12 @@ var bhv_stats = {}
 var plates = null        # (bhv) native HUD-shatter plates 81.40-81.90 (builders/act3/plates_ui.gd); --plates engine = the oracle ui/u%04d.png
 # (drop) act3.drop from 86.385 (engine/checkpoints/native_drop_a1.md): drop_r5's per-frame world culls (world/culls.json from
 # bakeoff/drop_oracle/tools/dump_culls.mjs: hidden while the frame renders, restored before the export's snapshot), and the heroes:
-# --drop_heroes oracle (default) = the engine's r10 voxel figures replayed from the export (Godot cast hidden from 86.385),
+# --drop_heroes oracle = the engine's r10 voxel figures replayed from the export (Godot cast hidden from 86.385),
 # godot = the Godot cast stays visible (no drop motion yet: placeholder), none = no heroes
 const DROP_T0 := 86.385
 var drop_cull := {}      # export uuid -> true
-var drop_heroes := "oracle"
-# (smooth) --drop_heroes smooth (engine/checkpoints/smooth_cast_act3.md): from 86.385 the band = the SMOOTH glTF cast (playthru
+var drop_heroes := "smooth"   # (smooth) default
+# (smooth) --drop_heroes smooth (DEFAULT since native_drop_a2_cast.md; engine/checkpoints/smooth_cast_act3.md): from 86.385 the band = the SMOOTH glTF cast (playthru
 # PlaythruCharacter, configs --smooth_cast DIR, default ../act3_cast/cast: clips retargeted from the engine's evaluated voxel skeletons,
 # already in world metres), the bake-off cast and the r10 replay hidden. Before 86.385 nothing changes.
 var smooth_heroes := []
@@ -94,11 +94,12 @@ func _ready() -> void:
 	if FileAccess.file_exists(WD + "/bursts.json"): bursts = JSON.parse_string(FileAccess.get_file_as_string(WD + "/bursts.json"))
 	if FileAccess.file_exists(WD + "/culls.json"):   # (drop)
 		for fr in JSON.parse_string(FileAccess.get_file_as_string(WD + "/culls.json"))["frames"]:
-			for u in fr["hidden"]: drop_cull[u] = true
-	drop_heroes = A.get("drop_heroes", "oracle")
+			for u in (fr["hidden"] if fr["hidden"] != null else []): drop_cull[u] = true   # (a2) null = no 3D pass
+	drop_heroes = A.get("drop_heroes", "smooth")   # (smooth) default smooth from 86.385 (native_drop_a2_cast.md); --drop_heroes oracle = voxel replay
 	_build_viewports()
 	_build_env()
 	_build_world()
+	_drop_cull_rule()   # (a2) the native visibility rule (default; --drop_cull oracle = the dumped culls.json list)
 	_build_heroes()
 	_build_bhv()
 	_build_plan()
@@ -304,8 +305,9 @@ func _apply_matvals(pair: Array, vals: Dictionary) -> void:
 		if vals.has("color"): p.set_shader_parameter("u_color", _v3(vals["color"]))
 		if vals.has("emissive"): p.set_shader_parameter("u_emissive", _v3(vals["emissive"]))
 		if vals.has("opacity"): p.set_shader_parameter("u_opacity", float(vals["opacity"]))
-		for k in ["uT", "uCrack"]:
+		for k in ["uT", "uCrack", "uOpen", "uFlash", "uGlow", "uGain", "u_cv_glow", "u_cv_gain", "u_cv_backk", "u_cv_hatchk", "uAmt"]:   # (a2) + gate field, carve floor, carve uniforms, k8 sunbeam
 			if vals.has(k): p.set_shader_parameter(k, float(vals[k]))
+		if vals.has("u_cv_key_dir"): p.set_shader_parameter("u_cv_key_dir", _v3(vals["u_cv_key_dir"]))
 		for k in ["uBg", "uMinor", "uMajor"]:
 			if vals.has(k): p.set_shader_parameter(k, _v3(vals[k]))
 
@@ -388,6 +390,10 @@ func _build_native() -> void:
 	# --oracle_map: native oracle indices refer to bakeoff/godot_look/world; another export (e.g. bakeoff/turn_join/world for
 	# t < 81.4) lists the same scene objects under other indices (tools/oracle_map.py)
 	var omap = JSON.parse_string(FileAccess.get_file_as_string(P(A["oracle_map"]))) if A.has("oracle_map") else null
+	var nmap = JSON.parse_string(FileAccess.get_file_as_string(P(A["native_map"]))) if A.has("native_map") and not str(A["native_map"]).contains(",") else null   # (a2) (dropfx: single file here)
+	if A.has("native_map") and str(A["native_map"]).contains(","):   # (dropfx) several maps, comma-separated (W's + tools/dropfx_map.py's), merged in order
+		nmap = {}
+		for f in str(A["native_map"]).split(","): nmap.merge(JSON.parse_string(FileAccess.get_file_as_string(P(f))), true)
 	for o in native_objs:
 		var k = int(o.get("oracle", -1))
 		if omap != null: k = int(omap.get(str(k), -1)) if k >= 0 else -1
@@ -395,6 +401,9 @@ func _build_native() -> void:
 		# the loaded export's record there has the same uuid (oracle_uuid)
 		var kd = int(o.get("oracle_drop", -1))
 		if k < 0 and kd >= 0 and kd < man["objs"].size() and str(man["objs"][kd]["uuid"]) == str(o.get("oracle_uuid", "")): k = kd
+		if k < 0 and nmap != null and nmap.has(str(o["id"])):   # (a2) --native_map: half-2 objects in another drop export (tools/native_map_drop.py)
+			var nm = nmap[str(o["id"])]
+			if int(nm[0]) < man["objs"].size() and str(man["objs"][int(nm[0])]["uuid"]) == str(nm[1]): k = int(nm[0])
 		var uuid = man["objs"][k]["uuid"] if k >= 0 else "native:" + str(o["id"])
 		if k >= 0: replaced[uuid] = o["id"]
 		var rec = {"uuid": uuid, "kind": o["kind"], "cast": o.get("cast", true), "matrix": o["matrix"], "native": o["id"]}
@@ -451,7 +460,7 @@ func _build_native() -> void:
 		var tr = tracks["objs"].get(uuid, {})
 		if tr.has("m0"): node.transform = _xf(tr["m0"]); mnode.transform = node.transform
 		if tr.has("mat0"): _apply_matvals(pair, tr["mat0"][0])
-		objs[uuid] = {"nodes": [node, mnode], "rec": rec, "pair": pair, "tr": tr}
+		objs[uuid] = {"nodes": [node, mnode], "rec": rec, "pair": pair, "tr": tr, "noAO": o.get("noAO", false)}   # (a2) noAO for the drop cull rule
 		if str(o["mat"].get("key", "")).find("drawnstrip") >= 0:
 			# causeway chunk saturation (turn.js roadState closure, same rule as the oracle path above): per-mesh material
 			var x = float(o["matrix"][12]); var seg = 0
@@ -471,8 +480,12 @@ func _build_bhv() -> void:
 		if objs[u]["rec"].has("native"): uuid_of[str(objs[u]["rec"]["native"])] = u
 	var hn = {}
 	for H in heroes: hn[str(H.name)] = H
-	var ctx = BHV.make_ctx(native_objs, uuid_of, {"world": WD, "hero_nodes": hn, "headless": false, "mblur": int(A.get("bhv_mblur", "1"))})
+	var ctx = BHV.make_ctx(native_objs, uuid_of, {"world": WD, "hero_nodes": hn, "headless": false, "mblur": int(A.get("bhv_mblur", "1")), "drop_glob": A.get("drop_glob", "native")})   # (a2) drop_glob
 	if A.has("hero_src"): ctx["hero_src"] = A["hero_src"]   # engine = beams aim from the engine cast's recorded hands (pixel parity test)
+	var sn = {}   # (dropfx) the smooth cast for drop_fx_bhv's anchors (posed before the behaviour in _process); --fx_src engine = engine points
+	for S in smooth_heroes: sn[str(S.id) if str(S.get("id")) != "" else str(S.name).trim_prefix("smooth_")] = S   # (dropfx) by character id (node names get de-duplicated)
+	ctx["smooth_nodes"] = sn
+	if A.has("fx_src"): ctx["fx_src"] = A["fx_src"]
 	bhv_mods = BHV.modules()
 	for m in bhv_mods: m.setup(ctx)
 	bhv_S = SState.new()
@@ -580,6 +593,10 @@ func _subs(call: Dictionary, nsub: int) -> Array:
 	if s.is_empty():
 		for x in call["log"]:
 			if x["k"] == "final": s.append(x); break
+	if s.is_empty():   # (a2) a frame the engine drew no 3D pass for (world_a2 from 93.0: the dance video insert): synthetic sub-frame times
+		# at the export's shutter (8 x 0.33 / 30), placeholder camera = the export's first one (the behaviour sets S.cam: --bhv native)
+		var c0 = _subs(fcam["calls"][0], 1)[0]["cam"]
+		for i in nsub: s.append({"k": "sub", "mode": "sub", "t": float(call["t"]) + i * 0.33 / 30.0 / nsub, "cam": c0})
 	if nsub == 1: return [s[0]]
 	return s
 
@@ -596,6 +613,9 @@ func _process(_dt: float) -> void:
 	var t: float = p["t"]
 	if bhv_S != null:
 		for H in heroes: H.pose_at(t)
+		for S in smooth_heroes:   # (dropfx) the smooth cast is posed BEFORE the behaviour (drop_fx_bhv reads its hands / guitar)
+			S.visible = t >= DROP_T0 - 1e-6
+			if S.visible: S.pose_at(t)   # (sets visible from the config's hidden windows)
 		bhv_S.clear(t)
 		for m in bhv_mods: m.update(t, bhv_S)
 		_set_camera(bhv_S.cam if not bhv_S.cam.is_empty() else p["cam"])
@@ -608,8 +628,9 @@ func _process(_dt: float) -> void:
 	if t >= DROP_T0 - 1e-6 and drop_heroes != "godot":   # (drop) the Godot cast has no act3.drop motion yet
 		for H in heroes: H.visible = false
 	for S in smooth_heroes:   # (smooth) the act-3 smooth cast takes over at the drop
-		S.visible = t >= DROP_T0 - 1e-6
-		if S.visible: S.pose_at(t)
+		if t < DROP_T0 - 1e-6: S.visible = false
+		elif bhv_S == null: S.visible = true; S.pose_at(t)   # (dropfx) with --bhv native: already posed (and its visibility set) before the behaviour
+		# (drop3) pose_at owns visibility from the drop on: its config "hidden" windows (Jade in the LZ insert 89.284-90.105) were overwritten here
 	# accumulation: clear on the first sub-frame of every output frame
 	var i = int(p["i"])
 	if i <= 0: svacc.render_target_clear_mode = SubViewport.CLEAR_MODE_ONCE
@@ -816,6 +837,15 @@ func _apply_bhv(O: Dictionary, st: Dictionary, tr: Dictionary, i0: int) -> void:
 		for n in O["nodes"]: n.transform = _xf(tr["m"][i0])
 	if st.has("mat"): _apply_matvals(O["pair"], st["mat"])
 	elif tr.has("mat") and tr["mat"][i0] != null: _apply_matvals(O["pair"], tr["mat"][i0][0])
+	if st.has("inst") and O["nodes"][0] is MultiMeshInstance3D and not burst_nodes.has(O["rec"]["uuid"]):   # (a2) a behaviour-driven instanced object (e.g. the Room A conduit dashes)
+		var I: Dictionary = st["inst"]; var m: PackedFloat32Array = I.get("m", PackedFloat32Array()); var n = m.size() / 16
+		var mm: MultiMesh = O["nodes"][0].multimesh; var buf = PackedFloat32Array(); buf.resize(n * 16)
+		for j in n:
+			for r in 3:
+				for cc in 4: buf[j * 16 + r * 4 + cc] = m[j * 16 + cc * 4 + r]
+			buf[j * 16 + 12] = 1.0; buf[j * 16 + 13] = 1.0; buf[j * 16 + 14] = 1.0; buf[j * 16 + 15] = 0.0
+		mm.instance_count = n
+		if n > 0: mm.buffer = buf
 	if st.has("map"):
 		O["bhv_map"] = true
 		var key: String = st["map"]
@@ -856,6 +886,40 @@ func _is_sun(u: String) -> bool:
 		if float(x["i"]) > 2.0: sunish = true
 	light_uuid[u] = sunish
 	return sunish
+
+# ------------------------------------------------------------------ (a2) drop_r5.js world culls as a NATIVE rule (engine/checkpoints/native_drop_a2_world.md)
+## setup-time rule of drop_r5 (hidden while every act3.drop frame renders): plain meshes (not instanced, not noAO, not Room A / prebattle)
+## whose world AABB at build meets the lens box x 560..1060, z -340..-20, top above y 8, and narrower than 900; + the compose layer
+## (root + s88), W.ruins (ruins_* + monument_*), the avenue cypresses with 560 < x < 1060. Replaces the dumped culls.json list (checked against it at build).
+## Voxel-instance culls (InstancedMesh >= 2000 unnamed in the box): none in 86.4-94.2 (dump_culls), not ported.
+func _drop_cull_rule() -> void:
+	if A.get("drop_cull", "native") == "oracle": return
+	var man = JSON.parse_string(FileAccess.get_file_as_string(WD + "/manifest.json"))
+	var path_of := {}; var noao_of := {}
+	for r in man["objs"]: path_of[r["uuid"]] = str(r["path"]); noao_of[r["uuid"]] = bool(r.get("noAO", false))
+	var rule := {}
+	for u in objs:
+		var O = objs[u]; var rec = O["rec"]; var nid := str(rec.get("native", ""))
+		var path := str(path_of.get(u, rec.get("path", "")))
+		var x := float(rec["matrix"][12])
+		if nid.begins_with("ruins_") or nid.begins_with("monument_") or nid.begins_with("compose_") or path.begins_with("compose/") or (nid.begins_with("avenue_") and x > 560.0 and x < 1060.0): rule[u] = true; continue
+		if str(rec.get("kind", "mesh")) != "mesh" or O.get("noAO", false) or noao_of.get(u, false): continue
+		if path.begins_with("prebattle/") or nid.begins_with("rooma_") or nid.begins_with("k8g_") or str(rec.get("name", "")).begins_with("r10_"): continue
+		var n0 = O["nodes"][0]
+		if not (n0 is MeshInstance3D) or n0.mesh == null: continue
+		var bb: AABB = _xf(rec["matrix"]) * n0.mesh.get_aabb()
+		var mn := bb.position; var mx := bb.end
+		if mx.x > 560.0 and mn.x < 1060.0 and mx.z > -340.0 and mn.z < -20.0 and mx.y > 8.0 and (mx.x - mn.x) < 900.0: rule[u] = true
+	var miss := 0; var extra := 0
+	if not drop_cull.is_empty():
+		for u in drop_cull:
+			if objs.has(u) and not rule.has(u): miss += 1
+		for u in rule:
+			if not drop_cull.has(u): extra += 1
+	print("[drop] native cull rule: %d objects (vs the dumped culls.json: %d listed in the scene, %d missing, %d extra)" % [rule.size(), drop_cull.size(), miss, extra])
+	if A.get("drop_cull_dbg", "0") == "1":
+		for u in rule: print("[drop] cull ", u, " ", objs[u]["rec"].get("native", path_of.get(u, "")), " listed=", drop_cull.has(u))
+	drop_cull = rule
 
 # ------------------------------------------------------------------ (k8) the half-2 look: engine look.js / env.js / paint.js / k08b.js / post.js r5
 ## globals, the post quad (post3d_k8 for t >= 86.385, post3d before), final-pass values IN EFFECT (glob.fin8), per-material k8 kinds.

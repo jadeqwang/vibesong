@@ -21,19 +21,19 @@ for o in D['objs']:
     if o['id'].startswith('k8g_'): nat[o['k8']['layer']].append(o)
 exp = collections.defaultdict(list)
 for i, O in enumerate(man['objs']):
-    if O['path'].startswith('k08b_ground/'): exp[O['path'].split('/')[1]].append(i)
+    if O['path'].startswith('k08b_ground/') and 'inst' in O: exp[O['path'].split('/')[1]].append(i)   # (a2) k08b_ground/Mesh = the sunbeam cone (not a chunk)
 # tie-break for records with no kept instance (n == 0: nothing to compare but the variant + count): the per-frame visibility
 # track must equal the k08b chunk rule (k8ground_bhv.gd chunk_visible) at the engine's rendered cameras (frames.json 'final')
 TR = json.load(open(W + '/tracks.json')); FR = json.load(open(W + '/frames.json'))
 CAMS = {round(x['t'], 4): x['cam']['p'] for c in FR['calls'] for x in c['log'] if x['k'] == 'final'}
-CAMS = [CAMS[round(t, 4)] for t in TR['t']]
+CAMS = [CAMS.get(round(t, 4)) for t in TR['t']]   # (a2) None = no 3D pass that frame (world_a2: the dance video insert from 93.0)
 def rule(k8, p):
     import math
     d = math.hypot(k8['cx'] - p[0], k8['cz'] - p[2]) - k8['chunk'] * 0.72; dd = math.hypot(max(0.0, d), abs(p[1]) * 0.5)
     return int(dd < k8['far'] and (k8['near'] <= 0 or dd >= k8['near'] - k8['chunk']))
 def vis_ok(o, O):
     v = TR['objs'][O['uuid']].get('v', 1); v = v if isinstance(v, list) else [v] * len(CAMS)
-    return all(rule(o['k8'], p) == int(x) for p, x in zip(CAMS, v))
+    return all(rule(o['k8'], p) == int(x) for p, x in zip(CAMS, v) if p is not None)
 omap = {}; rows = []; ok_all = True
 for layer in sorted(set(nat) | set(exp)):
     N = nat[layer]; E = exp[layer]; j = 0
@@ -67,4 +67,5 @@ for layer in sorted(set(nat) | set(exp)):
 print('ALL OK' if ok_all else 'DIFFERENCES FOUND', '| mapped', len(omap), 'of', sum(len(v) for v in exp.values()), 'exported chunk meshes;', sum(len(v) for v in nat.values()), 'native')
 if '--no-write' not in args:
     json.dump(dict(sorted(omap.items())), open('builders/act3/k8ground_oracle.json', 'w'), indent=0); print('wrote builders/act3/k8ground_oracle.json')
+if '--map' in args: json.dump(dict(sorted(omap.items())), open(args[args.index('--map') + 1], 'w'), indent=0)   # (a2) the map for another export (native_main --native_map)
 if '--json' in args: json.dump(rows, open(args[args.index('--json') + 1], 'w'), indent=1)

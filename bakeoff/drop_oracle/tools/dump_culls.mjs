@@ -3,7 +3,7 @@
 // node dump_culls.mjs <out.json> [t,t,..]     -> { frames: [{t, hidden: [uuid], vox: {uuid: [instance idx]}}] }
 import { openEngine } from './eng_page.mjs'; import fs from 'node:fs';
 const OUT = process.argv[2]; const ts = (process.argv[3] || '86.4,86.6,86.8,87.5,88.0').split(',').map(Number);
-const E = await openEngine({ from: 86.385, to: 88.05 });
+const E = await openEngine({ from: Math.min(86.385, ...ts) - 0.01, to: Math.max(88.05, ...ts) + 0.01 });   // (a2) window follows the times asked
 await E.page.evaluate(() => { const P = window.ENGINE.post; const orig = P.__o2 ||= P.render.bind(P);
   const snap = (scene) => { const vis = {}, vox = {}; scene.updateMatrixWorld(true);
     scene.traverse((o) => { if (!o.isMesh) return; let v = true; for (let p = o; p; p = p.parent) v &&= p.visible; vis[o.uuid] = v;
@@ -15,10 +15,10 @@ const res = { frames: [] };
 for (const t of ts) {
   await E.page.evaluate(() => { window.__snapIn = null; });
   await E.page.evaluate((tt) => window.ENGINE.render(tt), t);
-  const r = await E.page.evaluate(() => { const a = window.__snapIn, b = window.__snapFn(window.__lastScene2); const hidden = [], vox = {};
+  const r = await E.page.evaluate(() => { const a = window.__snapIn; if (!a) return { hidden: null, vox: {} }; const b = window.__snapFn(window.__lastScene2); const hidden = [], vox = {};   // (a2) hidden null = no 3D pass (dance insert)
     for (const [u, v] of Object.entries(a.vis)) if (!v && b.vis[u]) hidden.push(u);
     for (const [u, z] of Object.entries(a.vox)) { const z0 = new Set(b.vox[u] || []); const d = z.filter((i) => !z0.has(i)); if (d.length) vox[u] = d; }
     return { hidden, vox }; });
-  res.frames.push({ t, ...r }); console.log('t', t, 'hidden', r.hidden.length, 'vox', Object.entries(r.vox).map(([u, z]) => z.length).join(','));
+  res.frames.push({ t, ...r }); console.log('t', t, 'hidden', r.hidden?.length, 'vox', Object.entries(r.vox).map(([u, z]) => z.length).join(','));
 }
 fs.writeFileSync(OUT, JSON.stringify(res)); await E.close();

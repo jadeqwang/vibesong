@@ -1,0 +1,248 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "jade, act 3 smooth cast, drop segments (tools/make_cast.py; native_drop_a2_cast.md). Paths relative to this file.",
+ "id": "jade",
+ "model": "/home/jade/Documents/vibesong/bakeoff/common/characters/jade_down.glb",
+ "height_m": 1.6088,
+ "timemap": "/home/jade/Documents/vibesong/bakeoff/act3_cast/cast/tm_drop_jade.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song_t0": 86.39166666666667,
+  "segments": [
+   {
+    "id": "drop_a1",
+    "song": "/home/jade/Documents/vibesong/bakeoff/act3_cast/anim/drop_a1_jade.glb",
+    "song_t0": 86.39166666666667,
+    "from": 86.39166666666667,
+    "blend_s": 0.1,
+    "source": "engine dump retarget (takes/drop_a1_jade.json)"
+   },
+   {
+    "id": "drop_a2",
+    "song": "/home/jade/Documents/vibesong/bakeoff/act3_cast/anim/drop_a2_jade.glb",
+    "song_t0": 87.9,
+    "from": 87.95,
+    "blend_s": 0.08,
+    "source": "engine dump retarget (takes/drop_a2_jade.json)"
+   }
+  ]
+ },
+ "start_t": 86.39166666666667,
+ "present_from": -1000000000.0,
+ "active_range": [
+  86.39166666666667,
+  93.0
+ ],
+ "placement": {
+  "mode": "none"
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true,
+  "release_lift_m": 0.03,
+  "drift_m": [
+   0.12,
+   0.2
+  ]
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   },
+   {
+    "contains": "HairBack",
+    "stiffness": 0.9,
+    "drag": 0.45,
+    "gravity": 0.8,
+    "radius": 0.03,
+    "end_length": 0.05
+   }
+  ],
+  "colliders": [
+   {
+    "bone": "Spine2",
+    "radius": 0.105,
+    "height": 0.34,
+    "offset": [
+     0,
+     0.07,
+     0
+    ]
+   },
+   {
+    "bone": "Spine1",
+    "radius": 0.1,
+    "height": 0.28,
+    "offset": [
+     0,
+     0.05,
+     0
+    ]
+   },
+   {
+    "bone": "Neck",
+    "radius": 0.06,
+    "height": 0.16,
+    "offset": [
+     0,
+     0.04,
+     0
+    ]
+   }
+  ],
+  "collide_chains": [
+   "HairBack"
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless",
+  "hair_down"
+ ],
+ "hidden_meshes": [],
+ "layers": [
+  {
+   "type": "hand_prop",
+   "id": "jade_pencils",
+   "model": "/home/jade/Documents/vibesong/bakeoff/common/props/pencil.glb",
+   "soft_m": 0.002,
+   "props": [
+    {
+     "id": "pencil_pink_R",
+     "node": "pencil_pink",
+     "hand": "Right",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "up": [
+      0.866,
+      0,
+      -0.5
+     ],
+     "grip_at_m": 0.155,
+     "radius_m": 0.005,
+     "curl_ratio": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "thumb": [
+      35,
+      45
+     ],
+     "windows": [
+      {
+       "t": [
+        86.38,
+        1000.0
+       ],
+       "cap_side": "thumb",
+       "tilt_deg": 50,
+       "roll_deg": 0,
+       "depth": 0.9
+      }
+     ],
+     "lead": {
+      "windows": [
+       [
+        86.57,
+        86.66
+       ],
+       [
+        86.81,
+        86.9
+       ],
+       [
+        87.07,
+        87.16
+       ]
+      ],
+      "max_roll_deg": 75,
+      "min_speed": 1.5,
+      "blend_s": 0.04,
+      "ease_s": 0.03,
+      "forearm_share": 0.5,
+      "down_only": true,
+      "_doc": "SLASH strokes 86.63 / 86.87 / 87.13 (engine talos_plan A5.SLASH; slashPose down-stroke = ts-0.032..ts-0.002)"
+     },
+     "fist": [
+      60,
+      70,
+      40
+     ],
+     "max_curl_deg": 100
+    },
+    {
+     "id": "pencil_blue_L",
+     "node": "pencil_blue",
+     "hand": "Left",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "up": [
+      0.866,
+      0,
+      -0.5
+     ],
+     "grip_at_m": 0.155,
+     "radius_m": 0.005,
+     "curl_ratio": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "thumb": [
+      35,
+      45
+     ],
+     "windows": [
+      {
+       "t": [
+        86.38,
+        1000.0
+       ],
+       "cap_side": "thumb",
+       "tilt_deg": 50,
+       "roll_deg": 0,
+       "depth": 0.9
+      }
+     ],
+     "fist": [
+      60,
+      70,
+      40
+     ],
+     "max_curl_deg": 100
+    }
+   ]
+  }
+ ],
+ "anchors": {},
+ "hidden": [
+  [
+   89.284,
+   90.105
+  ]
+ ],
+ "offsets": [
+  {
+   "vector": [
+    0.1434,
+    0.0,
+    0.0441
+   ],
+   "window": [
+    89.6,
+    92.25
+   ],
+   "blend_s": 0.35
+  }
+ ],
+ "_fragment": "../../act3_jade/jade_cast_fragment.json",
+ "_jade_fragment": "../../act3_jade/jade_cast_fragment.json"
+}
