@@ -458,3 +458,26 @@ If only three happen: 1, 2 and 3.
 3. **Is it Charlie's eraser?** `EST. 2011` on the sleeve makes it his. Too much, or right?
 4. **CC BY models** need a credit line each (cap, columns, cypress if not procedural). Fine to add to the credits, or CC0-only?
 5. **Voxels**: keep them for distance and remove them near the cast, as proposed, or do you want them gone, or kept everywhere?
+
+## 8. Concept stills (2026-12-03)
+
+Made with gpt-image through Codex, $0. Folder `assets/concepts/half2_r1/`; prompts and my notes on each in `prompts.md` there; job
+files with the exact prompts in `work/concepts/job_*.md`. Review page with decision cards: `docs/pages/concepts_half2_local/index.html`.
+
+| Idea | Stills |
+|---|---|
+| Bugs, direction 2 (ballpoint doodles, section 4.1) | `bugs_d2_doodle_line.png`, `bugs_d2_doodle_colour.png`, `bugs_d2_3d_turnaround.png`, `bugs_d2_3d_with_jade.png`, `bugs_d2_stage_before.png` |
+| Bugs, other directions | `bugs_d1_sprite_canon.png`, `bugs_d3_desk_drawer.png`, `bugs_d4_folded_paper.png`, `bugs_d4_paper_coloured.png` |
+| Eraser, direction 1 (kept everything, section 4.2) | `eraser_d1_before.png`, `eraser_d1_wear_sequence.png`, `eraser_d1_ghost_closeup.png`, `eraser_asked_for_help.png`, `eraser_stamps_fixtures.png`, `eraser_d1_after.png` |
+| Eraser, other directions | `eraser_d2_kneaded.png`, `eraser_d3_wedge.png`, `eraser_d4_faceless.png` |
+| The drawn material (section 5.4) | `world_lookdev_material.png` |
+| One-night colour script (brief section 2) | `world_one_night.png` |
+| The turn as a falling flat (main doc 1.3) | `world_flat_falls.png` |
+| The unison shot with the firefly crowd (main doc 1.7) | `world_crowd_syncs.png` |
+| Charlie's handwriting in the page (main doc 1.8) | `world_stuff_i_read.png` |
+
+What the stills changed in my view: the doodle look holds up as a 3D volume (the turnaround), so I still pick it. The sprite-canon
+and folded-paper sets are both better than I expected and are safe fallbacks on the same skeleton. For the Eraser, the ghost-image
+grime works best close up; the small pink form must stay a block and be waist-to-chest high, which the generator kept shrinking.
+The no-face slab is the most poster-like single image and could be used for the Eraser's first silhouette shot without changing
+the character.

@@ -106,3 +106,16 @@ bakeoff/drop_oracle/world_v2c/*
 /bakeoff/face_r1/*.blend1
 # (st) stage FX engine dump (regenerable: tools/dump_fx_st.mjs)
 bakeoff/drop_oracle/fx_st/
+# (bt) battle world export (regenerable: bakeoff/drop_oracle/out/bt_chain.sh)
+bakeoff/drop_oracle/world_bt/*
+!bakeoff/drop_oracle/world_bt/culls.json
+# (bt fxp) battle FXP engine dump (regenerable: tools/dump_fxp_bt.mjs)
+bakeoff/drop_oracle/fxp_bt/
+# (bt) battle bugs/features engine dump (regenerable: tools/dump_fx_bt.mjs)
+bakeoff/drop_oracle/fx_bt/
+# (db) RIG unit: downloaded donor pack (Quaternius UBC, CC0, 122 MB; re-download recipe in bakeoff/common/bugs/LICENCES.md)
+/bakeoff/common/bugs/_raw/
+
+# concept stills (large PNGs, local only; page has jpg copies)
+/assets/concepts/**/*.png
+/work/concepts/refs/

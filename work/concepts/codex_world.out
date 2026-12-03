@@ -1,0 +1,670 @@
+OpenAI Codex v0.171.0
+--------
+workdir: /home/jade/Documents/vibesong
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23dbc-864c-7973-aa3c-8eb80e972dd3
+--------
+user
+Read /home/jade/Documents/vibesong/work/concepts/job_world.md and do exactly what it says.
+codex
+I’ll read the instructions in `work/concepts/job_world.md` and follow them.
+exec
+/bin/bash -lc "pwd && rg --files -g 'AGENTS.md' -g 'job_world.md' -g '"'!node_modules'"' -g '"'!vendor'"'" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+/home/jade/Documents/vibesong
+work/concepts/job_world.md
+
+exec
+/bin/bash -lc 'cat work/concepts/job_world.md' in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+# Job WORLD: concept stills of scenes (image generation only)
+
+Use your built-in image generation tool (gpt-image). Do NOT edit any other files, no git, no network calls besides the image tool.
+Make each image LANDSCAPE 1536x1024, composed so the important content sits inside the central 16:9 band (it will be cropped
+to 16:9). Save as PNG at exactly the path given. Generate one at a time, in order. After each image, look at it and check it
+against its prompt and the CAST notes; regenerate ONCE if it clearly misses. No real people, no photos, no brand names or logos.
+After each saved image append `SAVED <filename>` to /home/jade/Documents/vibesong/assets/concepts/half2_r1/codex_world.log. When all are done append `WORLD_DONE`
+(or `WORLD_FAILED <reason>`).
+
+STYLE for all: a stylised 3D animated-film / game-engine render. The world is a DRAFT drawn in a notebook: cream paper and plaster
+architecture with visible graphite pencil construction lines and pencil hatching in the shadows; colour, where present, looks
+like coloured-pencil strokes. Smooth, appealing, slightly stylised human characters (not voxel, not photoreal).
+
+CAST (drawn character sheets, use them as the design reference for clothes, hair and instruments; ignore whatever the woman
+holds in her sheet):
+- JADE, sheet /home/jade/Documents/vibesong/work/concepts/refs/jade_sheet.png : young woman, long loose black hair worn DOWN, white cropped racer jacket with ONE horizontal
+  orange band across the chest and ONE around each upper arm, a small pale-blue dot on the chest, a small round black-and-white
+  patch on her left upper arm on top of the orange band, black high-neck crop top, a strip of bare midriff, full-length baggy
+  navy cargo trousers with long orange straps, chunky white sneakers, black headphones with orange rims resting round her NECK.
+  She holds one yellow pencil in each hand like drumsticks: the pencil in her RIGHT hand has a pink-orange eraser cap, the one
+  in her LEFT hand has a blue eraser cap.
+- MAX, sheet /home/jade/Documents/vibesong/work/concepts/refs/max_sheet.png : young man, short straight spiky black hair, blue-and-white vertical-striped shirt with sleeves
+  rolled, jeans, white sneakers, a natural-wood electric guitar on a dark strap (no logo on the headstock).
+- CHARLIE, sheet /home/jade/Documents/vibesong/work/concepts/refs/charlie_sheet.png : young man, dark curly hair under a beige newsboy flat cap, charcoal T-shirt, jeans,
+  brown boots, an acoustic guitar on a brown strap.
+For how the three look as 3D characters see /home/jade/Documents/vibesong/work/concepts/refs/godot_trio.jpg and /home/jade/Documents/vibesong/work/concepts/refs/godot_jade_charlie.jpg (renders).
+
+## 1. /home/jade/Documents/vibesong/assets/concepts/half2_r1/world_flat_falls.png
+Palette reference: /home/jade/Documents/vibesong/work/concepts/refs/k07.png .
+Prompt: Wide shot, low camera three-quarters behind JADE, MAX and CHARLIE, who are in mid-air, about to land. In front of them a
+huge matte black board printed with a faint blue blueprint grid, as big as a building, is toppling away from the camera like a
+theatre stage flat, half fallen, late-afternoon sun bursting over its top edge with long rays in the dust. Beyond it a
+Mediterranean coast: cream paper-and-plaster colonnades and stairs lying flat on the ground like the unopened pieces of a pop-up
+book, a few already hinging upright, a cobalt-blue sea and a clear sky. At frame left stands a tall sculpture of two Chinese
+characters 出发 coloured like layered rainbow coloured-pencil strokes. Only the sky, the sea, the rainbow sculpture and the three
+figures are saturated; everything else is cream and graphite. Long shadows. No other text.
+
+## 2. /home/jade/Documents/vibesong/assets/concepts/half2_r1/world_lookdev_material.png
+Prompt: Look-development still, eye level, late-afternoon sun from the right. A short colonnade of fluted classical columns on a
+stepped base beside three tall slim cypress trees, on a cliff above a cobalt sea. Everything is made of cream paper and plaster
+with a graphite pencil outline that wobbles slightly and overshoots at the corners, pencil hatching in the shadow sides, faint
+perspective construction lines running past the geometry toward the horizon, and a small handwritten pencil margin note with an
+arrow (illegible scribble, not readable words). The LEFT half of the frame is uncoloured draft: paper white and graphite only,
+cypresses as hatched grey cones. The RIGHT half has been coloured in with coloured pencil: deep green cypresses, warm stone,
+small flowers, stroke direction visible, slivers of paper showing through. Smooth forms, no voxels, no blocks.
+
+## 3. /home/jade/Documents/vibesong/assets/concepts/half2_r1/world_one_night.png
+Prompt: A colour-script sheet: a grid of six equal panels (three across, two down), thin cream gutters, no captions, no text.
+Every panel shows the SAME view of the same small Greek amphitheatre on a cliff over the sea, cream paper-and-plaster with
+graphite hatching, three tiny figures on the round stage. Panel 1: late afternoon, low amber sun, cobalt sea, long shadows, world
+uncoloured. Panel 2: sunset, sun on the horizon behind the stage, rose and amber, spotlight beams in haze. Panel 3: blue hour,
+indigo and violet sky, every seat holds a point of gold firefly light, a glowing wave of rainbow coloured-pencil colour spreading
+from the stage. Panel 4: night, the theatre erased to a blank pale paper plain, indigo sky, the firefly lights hanging overhead
+like stars, a few floating scraps of colour. Panel 5: sunrise, the sun breaking the horizon, full warm colour returning.
+Panel 6: bright clear morning, full colour, sharp shadows.
+
+## 4. /home/jade/Documents/vibesong/assets/concepts/half2_r1/bugs_d2_stage_before.png
+Reference for the bugs: /home/jade/Documents/vibesong/assets/concepts/half2_r1/bugs_d2_doodle_line.png (uncoloured ballpoint-doodle bugs).
+Prompt: Front-on wide of a small Greek amphitheatre stage at sunset, cream paper-and-plaster stone, the sun low behind the stage.
+On the right half of the round stage JADE, MAX and CHARLIE stand as a band, relaxed, looking across at their rivals. On the left
+half, facing them as a rival dance crew, the five ballpoint-doodle bug characters from the reference, each about waist-high to
+the humans, paper white with blue ink outlines and scribble shading, mid-pose in five different awkward dance poses, slightly
+out of step with each other. The stone seats behind hold scattered small gold points of firefly light. Warm rim light, long
+shadows toward camera. No text.
+
+## 5. /home/jade/Documents/vibesong/assets/concepts/half2_r1/world_crowd_syncs.png
+Reference for the bugs: /home/jade/Documents/vibesong/assets/concepts/half2_r1/bugs_d2_doodle_colour.png (coloured-in ballpoint-doodle bugs).
+Prompt: Front-on symmetrical wide of the same small Greek amphitheatre at blue hour, cream stone under a deep indigo and violet
+sky. Eight dancers in a V formation on the round stage, all in the same pose: one arm sweeping a flat horizontal slash.
+At the point of the V, JADE, a yellow pencil in each hand. Behind her MAX and CHARLIE with their guitars. Around them the five
+coloured-in ballpoint-doodle bug characters from the reference, waist-high, copying the pose. Every seat of the theatre holds a
+point of gold firefly light, all lit at once. A glowing wave of rainbow coloured-pencil hatching is lifting off the stage floor
+behind the dancers and cresting outward. White key light on the faces. No text.
+
+## 6. /home/jade/Documents/vibesong/assets/concepts/half2_r1/world_stuff_i_read.png
+Prompt: High angle over JADE's shoulder (we see the back of her head, loose black hair, and the back of her white jacket with a
+big pale-blue dot), looking down from a height at an endless blank paper ground before dawn. The paper is shaded soft graphite
+grey in a wide ring, as if rubbed with the side of a pencil; inside the shading, white lines show the ghost floor plan of erased
+colonnades and one long line of large cursive handwriting pressed into the paper that reads: the fixtures and the functions.
+Curved white rubbed trails cross the shading. Far below, small: MAX and CHARLIE with their guitars and a small grey rubber eraser
+block. Small warm firefly lights hang in the dark indigo sky like stars. The only text is that one handwritten line.
+
+## 7. /home/jade/Documents/vibesong/assets/concepts/half2_r1/eraser_asked_for_help.png
+Reference for the eraser: /home/jade/Documents/vibesong/assets/concepts/half2_r1/eraser_d1_before.png (same character, now small) and /home/jade/Documents/vibesong/assets/concepts/half2_r1/eraser_d1_after.png .
+Prompt: Two-shot at eye level, first sunrise light from the right, blank white paper ground. JADE kneels on one knee and holds
+out a yellow pencil, eraser-cap end first, toward a waist-high, worn, rounded GREY rubber eraser character with a flat drawn
+face, tired half-open eyes looking at the pencil, a rainbow coloured-pencil smudge on one cheek, a too-big cream paper sleeve
+slipping off it, sitting in a pile of its own crumbs, no arms. Between them on the ground stands a half-drawn graphite pencil
+column like a pop-up with one obviously crooked line. One bottom corner of the eraser is just beginning to turn clean pink.
+She is looking at its face, kind, waiting. No text.
+
+## 8. /home/jade/Documents/vibesong/assets/concepts/half2_r1/eraser_stamps_fixtures.png
+Reference for the eraser: /home/jade/Documents/vibesong/assets/concepts/half2_r1/eraser_d1_after.png .
+Prompt: Wide shot at golden sunrise on a white paper plain. The small eraser character (chest-high, mostly pink now with grey
+smears left on one side, oversized paper sleeve like a coat, flat drawn face concentrating) is pressed flat against the ground
+like a rubber stamp, mid-hop; behind it a row of things it has just stamped back stand up in grey graphite pencil like pop-ups:
+columns, a stair, an arch, each a little smudged. JADE walks behind it colouring each one with the blue-capped pencil, colour
+appearing as coloured-pencil strokes on the nearest column. MAX and CHARLIE play their guitars in the background. Faint ghost
+images of more drawings are still visible in the grey grime on the eraser's side. No text.
+
+exec
+/bin/bash -lc 'cat /home/jade/.codex/skills/.system/imagegen/SKILL.md' in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+codex
+I’m using the imagegen skill to create the eight stills in order, check each against the references, and save the PNGs and progress log at the specified paths.
+exec
+/bin/bash -lc 'ls -la assets/concepts/half2_r1' in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+total 22704
+drwxrwxr-x 2 jade jade    4096 Dec  3 15:07 .
+drwxrwxr-x 3 jade jade    4096 Dec  3 14:58 ..
+-rw-rw-r-- 1 jade jade 2070216 Dec  3 15:00 bugs_d1_sprite_canon.png
+-rw-rw-r-- 1 jade jade 2446607 Dec  3 15:02 bugs_d2_doodle_colour.png
+-rw-rw-r-- 1 jade jade 2808270 Dec  3 15:01 bugs_d2_doodle_line.png
+-rw-rw-r-- 1 jade jade 2041997 Dec  3 15:03 bugs_d3_desk_drawer.png
+-rw-rw-r-- 1 jade jade 2250254 Dec  3 15:03 bugs_d4_folded_paper.png
+-rw-rw-r-- 1 jade jade     303 Dec  3 15:08 codex_designs.log
+-rw-rw-r-- 1 jade jade 2599313 Dec  3 15:05 eraser_d1_after.png
+-rw-rw-r-- 1 jade jade 2441790 Dec  3 15:05 eraser_d1_before.png
+-rw-rw-r-- 1 jade jade 2407514 Dec  3 15:06 eraser_d2_kneaded.png
+-rw-rw-r-- 1 jade jade 2393317 Dec  3 15:07 eraser_d3_wedge.png
+-rw-rw-r-- 1 jade jade 1752754 Dec  3 15:07 eraser_d4_faceless.png
+-rw-rw-r-- 1 jade jade    1935 Dec  3 15:09 prompts.md
+
+codex
+The first still is generating. I’ve checked the cast sheets and palette reference, including Jade’s loose hair, jacket bands, neck headphones, and two pencil caps.
+codex
+The first image matches the scene, but Jade’s pencil-cap colors are reversed between her hands. I’ll use the permitted retry to correct them before saving it.
+exec
+/bin/bash -lc "python - <<'PY'
+from PIL import Image
+from pathlib import Path
+import shutil
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-b127dfcd-0c83-48ac-ad58-2d7526ace341.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1/world_flat_falls.png')
+with Image.open(src) as im:
+ assert im.size == (1536,1024) and im.format == 'PNG', (im.size,im.format)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ exited 127 in 0ms:
+/bin/bash: line 1: python: command not found
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from PIL import Image
+from pathlib import Path
+import shutil
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-b127dfcd-0c83-48ac-ad58-2d7526ace341.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1/world_flat_falls.png')
+with Image.open(src) as im:
+ assert im.size == (1536,1024) and im.format == 'PNG', (im.size,im.format)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'PIL'
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+import struct, shutil
+from pathlib import Path
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-b127dfcd-0c83-48ac-ad58-2d7526ace341.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1')/'world_flat_falls.png'
+with src.open('rb') as f: head=f.read(24)
+assert head[:8] == b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',head[16:24]) == (1536,1024), repr(head)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+world_flat_falls.png 1536x1024 PNG saved and logged
+
+codex
+Saved and logged `world_flat_falls.png` at 1536×1024. Next is the split look-development still showing the draft and colored-pencil materials.
+exec
+/bin/bash -lc "python3 - <<'PY'
+import struct, shutil
+from pathlib import Path
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-7a643e82-4af1-474b-84e3-559def9427f6.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1')/'world_lookdev_material.png'
+with src.open('rb') as f: head=f.read(24)
+assert head[:8] == b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',head[16:24]) == (1536,1024), repr(head)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+world_lookdev_material.png 1536x1024 PNG saved and logged
+
+codex
+Saved and logged `world_lookdev_material.png`. I’m moving to the six-panel color script, keeping the amphitheatre view consistent through the lighting changes and erased-world panel.
+codex
+The color script is still generating. The prompt specifies the same camera view in all six panels, with the theatre fully erased in panel four.
+exec
+/bin/bash -lc "python3 - <<'PY'
+import struct, shutil
+from pathlib import Path
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-5eb77726-bf4a-4284-820a-acded7007360.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1')/'world_one_night.png'
+with src.open('rb') as f: head=f.read(24)
+assert head[:8] == b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',head[16:24]) == (1536,1024), repr(head)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+world_one_night.png 1536x1024 PNG saved and logged
+
+codex
+Saved and logged `world_one_night.png`. Next is the sunset encounter, with the five uncolored doodle bugs on the left and the band on the right.
+exec
+/bin/bash -lc "python3 - <<'PY'
+import struct, shutil
+from pathlib import Path
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-09d092fd-e6ae-4d46-a638-f6f5b7fb7ce4.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1')/'bugs_d2_stage_before.png'
+with src.open('rb') as f: head=f.read(24)
+assert head[:8] == b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',head[16:24]) == (1536,1024), repr(head)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+bugs_d2_stage_before.png 1536x1024 PNG saved and logged
+
+codex
+Saved and logged `bugs_d2_stage_before.png`; all five bug designs and the three band members are present. Next is the synchronized V formation at blue hour.
+codex
+The blue-hour image is still generating. I’ve specified eight dancers, a shared horizontal arm sweep, and a gold firefly light in every seat.
+exec
+/bin/bash -lc "python3 - <<'PY'
+import struct, shutil
+from pathlib import Path
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-da6fd6e2-e779-4358-829f-6d89923a305a.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1')/'world_crowd_syncs.png'
+with src.open('rb') as f: head=f.read(24)
+assert head[:8] == b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',head[16:24]) == (1536,1024), repr(head)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+world_crowd_syncs.png 1536x1024 PNG saved and logged
+
+codex
+Saved and logged `world_crowd_syncs.png`. All eight dancers share the arm sweep, with the firefly seats lit and the rainbow wave behind them. Next is the erased paper world and its single handwritten line.
+codex
+The handwritten line is correct, and the erased-world view reads clearly. Jade’s pencil-cap colors are reversed again in this rear view; I’ll correct them with the permitted retry.
+exec
+/bin/bash -lc "python3 - <<'PY'
+import struct, shutil
+from pathlib import Path
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-23eba416-3c90-4b19-9cd9-55f04c606706.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1')/'world_stuff_i_read.png'
+with src.open('rb') as f: head=f.read(24)
+assert head[:8] == b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',head[16:24]) == (1536,1024), repr(head)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+world_stuff_i_read.png 1536x1024 PNG saved and logged
+
+codex
+The retry corrected the caps but removed the ghost floor plans, so I saved the first version of `world_stuff_i_read.png`. It retains the reversed caps. I’m moving to the two eraser scenes.
+codex
+The eraser interaction looks right, but the image added background colonnades where the prompt calls for blank paper. I’ll use the permitted retry to remove them.
+exec
+/bin/bash -lc "python3 - <<'PY'
+import struct, shutil
+from pathlib import Path
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-8ad6511e-5f11-4fee-adb1-b01ec5ae8d87.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1')/'eraser_asked_for_help.png'
+with src.open('rb') as f: head=f.read(24)
+assert head[:8] == b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',head[16:24]) == (1536,1024), repr(head)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+eraser_asked_for_help.png 1536x1024 PNG saved and logged
+
+codex
+Saved and logged `eraser_asked_for_help.png` with the blank paper background restored. The final still shows the eraser stamping the fixtures back and Jade coloring them.
+exec
+/bin/bash -lc "python3 - <<'PY'
+import struct, shutil
+from pathlib import Path
+src=Path('/home/jade/.codex/generated_images/01a23dbc-864c-7973-aa3c-8eb80e972dd3/exec-053eb745-3011-40eb-82c7-e467cd63c275.png')
+dst=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1')/'eraser_stamps_fixtures.png'
+with src.open('rb') as f: head=f.read(24)
+assert head[:8] == b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',head[16:24]) == (1536,1024), repr(head)
+shutil.copyfile(src,dst)
+with (dst.parent/'codex_world.log').open('a') as f: f.write('SAVED '+dst.name+'\\n')
+print(dst.name, '1536x1024 PNG saved and logged')
+PY" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+eraser_stamps_fixtures.png 1536x1024 PNG saved and logged
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+import struct
+folder=Path('/home/jade/Documents/vibesong/assets/concepts/half2_r1')
+names=['world_flat_falls.png','world_lookdev_material.png','world_one_night.png','bugs_d2_stage_before.png','world_crowd_syncs.png','world_stuff_i_read.png','eraser_asked_for_help.png','eraser_stamps_fixtures.png']
+log=(folder/'codex_world.log').read_text()
+for name in names:
+ with (folder/name).open('rb') as f: head=f.read(24)
+ assert head[:8]==b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',head[16:24])==(1536,1024), name
+ assert 'SAVED '+name+'\\n' in log, name
+with (folder/'codex_world.log').open('a') as f: f.write('WORLD_DONE\\n')
+print('Verified all 8 PNGs at 1536x1024; all SAVED entries present; appended WORLD_DONE.')
+PY" in /home/jade/Documents/vibesong
+ succeeded in 0ms:
+Verified all 8 PNGs at 1536x1024; all SAVED entries present; appended WORLD_DONE.
+
+codex
+Saved all eight 1536×1024 PNGs in [half2_r1](/home/jade/Documents/vibesong/assets/concepts/half2_r1), using the built-in image tool and the job’s prompts. Checked each image and appended `WORLD_DONE` to [codex_world.log](/home/jade/Documents/vibesong/assets/concepts/half2_r1/codex_world.log).
+
+Remaining discrepancy: `world_stuff_i_read.png` retains reversed pencil-cap colors; its single retry lost the ghost floor plans.
+tokens used
+70,118
+Saved all eight 1536×1024 PNGs in [half2_r1](/home/jade/Documents/vibesong/assets/concepts/half2_r1), using the built-in image tool and the job’s prompts. Checked each image and appended `WORLD_DONE` to [codex_world.log](/home/jade/Documents/vibesong/assets/concepts/half2_r1/codex_world.log).
+
+Remaining discrepancy: `world_stuff_i_read.png` retains reversed pencil-cap colors; its single retry lost the ghost floor plans.

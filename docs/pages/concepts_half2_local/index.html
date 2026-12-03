@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Half 2 concepts: bugs, Eraser, world</title>
+<style>
+  :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+  header { position:sticky; top:0; z-index:60; background:rgba(246,241,230,.96); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:normal; letter-spacing:.02em; }
+  header .count { color:var(--mute); font-size:14px; }
+  header .ver { color:var(--gold); font:13px ui-monospace, Menlo, monospace; }
+  header button.primary { margin-left:auto; }
+  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--ink); background:#fffaf0; cursor:pointer; border-radius:3px; }
+  button.primary { background:var(--ink); color:var(--paper); }
+  button[aria-pressed=true] { background:var(--gold); border-color:var(--gold); color:#fff; }
+  main { max-width:1180px; margin:0 auto; padding:10px 28px 80px; }
+  .card { background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--gold); margin:16px 0; padding:16px 20px; border-radius:3px; }
+  .card.answered { border-left-color:var(--done); }
+  .card h3 { margin:0 0 6px; font-size:18px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .card h3 .t { color:var(--gold); font-size:15px; font-family:ui-monospace, Menlo, monospace; }
+  .card .ctx { color:var(--mute); font-size:15px; margin:0 0 10px; }
+  .card code { font-size:13px; background:#efe7d6; padding:1px 4px; }
+  .bar { margin:6px 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .bar .lbl { color:var(--mute); font-size:13px; margin-right:2px; }
+  .bar button { font-size:13px; padding:4px 10px; }
+  .opts label { display:block; padding:3px 0; cursor:pointer; }
+  .opts .rec { color:var(--gold); font-size:13px; margin-left:6px; }
+  textarea { width:100%; min-height:44px; font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); background:#fff; margin-top:6px; }
+  .note { color:var(--mute); font-size:14px; }
+  img.sheet { width:100%; display:block; border:1px solid var(--line); cursor:zoom-in; }
+  .ab { position:relative; max-width:968px; margin:6px 0; }
+  .ab .lab { position:absolute; left:8px; top:8px; background:#f2c230; color:#16130a; font:600 13px system-ui,sans-serif; padding:3px 8px; border-radius:2px; }
+  #zoom { position:fixed; inset:0; background:rgba(20,18,15,.92); display:none; align-items:center; justify-content:center; z-index:70; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:94vh; }
+  #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
+  #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
+</style></head><body>
+<header>
+  <h1>Half 2 concepts: bugs, Eraser, world</h1>
+  <span class="ver">page concepts-r1-2026-12-03</span>
+  <span class="count" id="count"></span>
+  <button class="primary" onclick="exportAnswers()">Copy my answers</button>
+</header>
+<main>
+  <p class="note">2026-12-03. Open questions only, newest first. Each card: switch between stills with the buttons (click a still to
+  enlarge), pick an option or write a note, then "Copy my answers" and paste into the chat. Local page, nothing published.
+  These are concept stills made with gpt-image through Codex ($0; no fal or Cloudflare spend). They are drawings of ideas, not engine
+  renders: costume details and hands in them are not canon-checked. Write-up: docs/art_direction_half2_world.md (sections 4 to 7) and
+  docs/art_direction_half2_brief.md. Prompts: assets/concepts/half2_r1/prompts.md.</p>
+<div class="card" id="bugs_direction"><h3><span class="t">bugs</span> Which direction for the bugs?</h3>
+<p class="ctx">Four directions for the five dance-battle bugs. All are upright on two legs so human dance mocap can drive them, except the
+  desk-drawer set. Story idea behind the doodles: they are the blue-biro doodles from the margins of Charlie's 2011 notebook. Ink
+  cannot be erased (so the Eraser can do nothing about them), and you befriend one by colouring it in.
+  These are concept drawings: the real test of the doodle look is whether it holds as a 3D model (stills "3D test").</p>
+<div class="ab" data-g="bugs_direction"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
+<div class="bar"><span class="lbl">Show:</span><button data-g="bugs_direction" data-i="0">Doodles: before (ink only)</button><button data-g="bugs_direction" data-i="1">Doodles: after (coloured in)</button><button data-g="bugs_direction" data-i="2">Doodles: 3D test, ladybug both states</button><button data-g="bugs_direction" data-i="3">Doodles: 3D test with Jade</button><button data-g="bugs_direction" data-i="4">Doodles on the stage, before</button><button data-g="bugs_direction" data-i="5">Doodles on the stage, in sync (blue hour)</button><button data-g="bugs_direction" data-i="6">Sprite canon, smooth 3D</button><button data-g="bugs_direction" data-i="7">Folded paper</button><button data-g="bugs_direction" data-i="8">Folded paper, coloured</button><button data-g="bugs_direction" data-i="9">Desk-drawer stationery</button></div>
+<div class="opts"><label><input type="radio" name="bugs_direction" value="0"> Ballpoint doodles that get coloured in (go to a ladybug 3D look test)<span class="rec">suggested</span></label><label><input type="radio" name="bugs_direction" value="1"> Sprite canon, smooth 3D (what the build uses now)</label><label><input type="radio" name="bugs_direction" value="2"> Folded notebook paper, coloured in when befriended</label><label><input type="radio" name="bugs_direction" value="3"> Desk-drawer stationery bugs</label><label><input type="radio" name="bugs_direction" value="4"> A mix (say which parts in the notes)</label></div>
+<textarea placeholder="Notes (optional)" data-id="bugs_direction"></textarea></div>
+<div class="card" id="bugs_identity"><h3><span class="t">bugs</span> Each bug is a classic software bug, and its glitch becomes a dance move?</h3>
+<p class="ctx">Ladybug = off-by-one (always one count late, becomes the echo). Beetle = infinite loop (repeats two counts, becomes the hook and
+  the backspin). Moth = null (freezes in a T-pose, becomes the freeze on the stutter stops). Caterpillar = overflow (keeps adding
+  segments and trips the line, becomes the wave). Firefly = race condition (two of it arrive in the wrong order, become one; its
+  blink becomes the clap). Rating pops name them: <code>OFF BY ONE</code>, <code>LOOP</code>, <code>NULL</code>, <code>OVERFLOW</code>.
+  This is timing on top of ordinary dance clips, so it works with any look above.</p>
+<div class="opts"><label><input type="radio" name="bugs_identity" value="0"> Yes, all five<span class="rec">suggested</span></label><label><input type="radio" name="bugs_identity" value="1"> Yes, but fewer jokes (say which to keep)</label><label><input type="radio" name="bugs_identity" value="2"> No, just bugs that dance badly then well</label></div>
+<textarea placeholder="Notes (optional)" data-id="bugs_identity"></textarea></div>
+<div class="card" id="eraser_direction"><h3><span class="t">eraser</span> Which direction for the Eraser?</h3>
+<p class="ctx">Shared arc: it wears itself down by erasing, and it becomes a friend when Jade asks it to fix one line.
+  "Kept everything" adds: its grey is graphite grime made of ghost images of everything it ever erased; once befriended it stamps
+  the fixtures back onto the page while Jade colours them, and comes clean pink as it gives them back. The first three keep the
+  sleepy face from the first half; "no face" and "kneaded" would mean changing the first-half Eraser too.</p>
+<div class="ab" data-g="eraser_direction"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
+<div class="bar"><span class="lbl">Show:</span><button data-g="eraser_direction" data-i="0">Kept everything: before</button><button data-g="eraser_direction" data-i="1">Kept everything: wearing down, four stages</button><button data-g="eraser_direction" data-i="2">Kept everything: the grime up close</button><button data-g="eraser_direction" data-i="3">Kept everything: asked for help</button><button data-g="eraser_direction" data-i="4">Kept everything: stamping the fixtures back</button><button data-g="eraser_direction" data-i="5">Kept everything: after (first try)</button><button data-g="eraser_direction" data-i="6">Kneaded putty giant</button><button data-g="eraser_direction" data-i="7">Slanted wedge: before and after</button><button data-g="eraser_direction" data-i="8">No face until Jade draws one</button></div>
+<div class="opts"><label><input type="radio" name="eraser_direction" value="0"> Kept everything: the block with the sleepy face, grime of ghost drawings, stamps them back, pink underneath<span class="rec">suggested</span></label><label><input type="radio" name="eraser_direction" value="1"> Kneaded putty giant</label><label><input type="radio" name="eraser_direction" value="2"> Slanted wedge</label><label><input type="radio" name="eraser_direction" value="3"> No face until Jade draws one</label><label><input type="radio" name="eraser_direction" value="4"> A mix (say which parts in the notes)</label></div>
+<textarea placeholder="Notes (optional)" data-id="eraser_direction"></textarea></div>
+<div class="card" id="eraser_2011"><h3><span class="t">eraser</span> Is it Charlie&#x27;s eraser from 2011?</h3>
+<p class="ctx">A small <code>EST. 2011</code> on its paper sleeve would make it the eraser that kept his song in the drawer. (Not shown in the
+  stills: I kept text out of the generated images.)</p>
+<div class="opts"><label><input type="radio" name="eraser_2011" value="0"> Yes, EST. 2011 on the sleeve<span class="rec">suggested</span></label><label><input type="radio" name="eraser_2011" value="1"> Imply it, no date</label><label><input type="radio" name="eraser_2011" value="2"> No, it is just the Eraser</label></div>
+<textarea placeholder="Notes (optional)" data-id="eraser_2011"></textarea></div>
+<div class="card" id="world_look"><h3><span class="t">world</span> The drawn look: paper, pencil line, hatching, coloured-pencil colour</h3>
+<p class="ctx">One material recipe for the whole world so library models, procedural columns and hand-made props read as one hand.
+  Left half of the still is the uncoloured draft, right half is coloured in. This replaces flat plaster and the near-camera voxels.</p>
+<div class="ab" data-g="world_look"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
+<div class="opts"><label><input type="radio" name="world_look" value="0"> Yes, go to an in-engine test on one room<span class="rec">suggested</span></label><label><input type="radio" name="world_look" value="1"> Yes, but subtler (less outline and hatching)</label><label><input type="radio" name="world_look" value="2"> No, keep the plaster look and fix the light only</label></div>
+<textarea placeholder="Notes (optional)" data-id="world_look"></textarea></div>
+<div class="card" id="one_night"><h3><span class="t">world</span> One night: afternoon, sunset, blue hour, night, sunrise, morning</h3>
+<p class="ctx">The colour script from the brief as six panels of the same amphitheatre. The paint flood happens at blue hour and glows; the
+  erased world is a blank page at night; the sun rises on the 画 slam.</p>
+<div class="ab" data-g="one_night"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
+<div class="opts"><label><input type="radio" name="one_night" value="0"> Yes, the whole night<span class="rec">suggested</span></label><label><input type="radio" name="one_night" value="1"> Yes, but keep the flood in daylight as in k09</label><label><input type="radio" name="one_night" value="2"> No, keep it one golden afternoon</label></div>
+<textarea placeholder="Notes (optional)" data-id="one_night"></textarea></div>
+<div class="card" id="turn_flat"><h3><span class="t">world</span> The turn: the black void falls like a stage flat and the world pops up</h3>
+<p class="ctx">Replaces the tile shatter at 1:20. In the silence the camera slides sideways and shows the sprites are thin cards; on the drop
+  the black board falls and becomes the causeway, and the colonnades hinge up like a pop-up book.</p>
+<div class="ab" data-g="turn_flat"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
+<div class="opts"><label><input type="radio" name="turn_flat" value="0"> Yes, build it as one shot<span class="rec">suggested</span></label><label><input type="radio" name="turn_flat" value="1"> Keep the tile shatter, add only the pop-up unfold</label><label><input type="radio" name="turn_flat" value="2"> Keep the current turn</label></div>
+<textarea placeholder="Notes (optional)" data-id="turn_flat"></textarea></div>
+<div class="card" id="stuff_i_read"><h3><span class="t">world</span> The bridge: Charlie&#x27;s handwriting pressed into the blank page</h3>
+<p class="ctx">After the Eraser, Jade shades the page with the side of her pencil and the impression of Charlie's 2011 handwriting shows up,
+  on the line "I think about stuff I read". Is there a real 2011 lyric sheet or chord chart we could trace?</p>
+<div class="ab" data-g="stuff_i_read"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
+<div class="opts"><label><input type="radio" name="stuff_i_read" value="0"> Yes, and there is a real 2011 page to trace (tell me where)</label><label><input type="radio" name="stuff_i_read" value="1"> Yes, with a handwriting-style rendering<span class="rec">suggested</span></label><label><input type="radio" name="stuff_i_read" value="2"> No handwriting; keep the 画 lock only</label></div>
+<textarea placeholder="Notes (optional)" data-id="stuff_i_read"></textarea></div>
+<div class="card" id="voxels_near"><h3><span class="t">world</span> Voxels next to the smooth cast</h3>
+<p class="ctx">Far temples and hills read well as voxels. Near the cast (cypresses, the green causeway, the flooded ground, near walls)
+  they read as a different game.</p>
+<div class="opts"><label><input type="radio" name="voxels_near" value="0"> Remove voxels near the cast, keep them far away<span class="rec">suggested</span></label><label><input type="radio" name="voxels_near" value="1"> Remove them everywhere in the 3D half</label><label><input type="radio" name="voxels_near" value="2"> Keep them everywhere</label></div>
+<textarea placeholder="Notes (optional)" data-id="voxels_near"></textarea></div>
+<div class="card" id="cc_by"><h3><span class="t">models</span> Pre-made models that need a credit line</h3>
+<p class="ctx">Most picks are CC0 (Poly Haven, ambientCG, Quaternius, Kenney). A few of the best fits are CC BY 4.0 on Sketchfab and need a
+  credit each: a newsboy cap, a Doric column, a cypress. None carries a no-AI tag.</p>
+<div class="opts"><label><input type="radio" name="cc_by" value="0"> CC BY is fine, add the credits<span class="rec">suggested</span></label><label><input type="radio" name="cc_by" value="1"> CC0 only; build the rest ourselves</label></div>
+<textarea placeholder="Notes (optional)" data-id="cc_by"></textarea></div>
+<div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
+</main>
+<script src="../_lib/abswitch.js?v=concepts-r1-2026-12-03"></script>
+<script>
+const V='concepts-r1-2026-12-03'; const Q={"bugs_direction": {"title": "Which direction for the bugs?", "opts": ["Ballpoint doodles that get coloured in (go to a ladybug 3D look test)", "Sprite canon, smooth 3D (what the build uses now)", "Folded notebook paper, coloured in when befriended", "Desk-drawer stationery bugs", "A mix (say which parts in the notes)"]}, "bugs_identity": {"title": "Each bug is a classic software bug, and its glitch becomes a dance move?", "opts": ["Yes, all five", "Yes, but fewer jokes (say which to keep)", "No, just bugs that dance badly then well"]}, "eraser_direction": {"title": "Which direction for the Eraser?", "opts": ["Kept everything: the block with the sleepy face, grime of ghost drawings, stamps them back, pink underneath", "Kneaded putty giant", "Slanted wedge", "No face until Jade draws one", "A mix (say which parts in the notes)"]}, "eraser_2011": {"title": "Is it Charlie's eraser from 2011?", "opts": ["Yes, EST. 2011 on the sleeve", "Imply it, no date", "No, it is just the Eraser"]}, "world_look": {"title": "The drawn look: paper, pencil line, hatching, coloured-pencil colour", "opts": ["Yes, go to an in-engine test on one room", "Yes, but subtler (less outline and hatching)", "No, keep the plaster look and fix the light only"]}, "one_night": {"title": "One night: afternoon, sunset, blue hour, night, sunrise, morning", "opts": ["Yes, the whole night", "Yes, but keep the flood in daylight as in k09", "No, keep it one golden afternoon"]}, "turn_flat": {"title": "The turn: the black void falls like a stage flat and the world pops up", "opts": ["Yes, build it as one shot", "Keep the tile shatter, add only the pop-up unfold", "Keep the current turn"]}, "stuff_i_read": {"title": "The bridge: Charlie's handwriting pressed into the blank page", "opts": ["Yes, and there is a real 2011 page to trace (tell me where)", "Yes, with a handwriting-style rendering", "No handwriting; keep the \u753b lock only"]}, "voxels_near": {"title": "Voxels next to the smooth cast", "opts": ["Remove voxels near the cast, keep them far away", "Remove them everywhere in the 3D half", "Keep them everywhere"]}, "cc_by": {"title": "Pre-made models that need a credit line", "opts": ["CC BY is fine, add the credits", "CC0 only; build the rest ourselves"]}}; const G={"bugs_direction": [["media/bugs_d2_doodle_line.jpg", "Doodles: before (ink only)"], ["media/bugs_d2_doodle_colour.jpg", "Doodles: after (coloured in)"], ["media/bugs_d2_3d_turnaround.jpg", "Doodles: 3D test, ladybug both states"], ["media/bugs_d2_3d_with_jade.jpg", "Doodles: 3D test with Jade"], ["media/bugs_d2_stage_before.jpg", "Doodles on the stage, before"], ["media/world_crowd_syncs.jpg", "Doodles on the stage, in sync (blue hour)"], ["media/bugs_d1_sprite_canon.jpg", "Sprite canon, smooth 3D"], ["media/bugs_d4_folded_paper.jpg", "Folded paper"], ["media/bugs_d4_paper_coloured.jpg", "Folded paper, coloured"], ["media/bugs_d3_desk_drawer.jpg", "Desk-drawer stationery"]], "eraser_direction": [["media/eraser_d1_before.jpg", "Kept everything: before"], ["media/eraser_d1_wear_sequence.jpg", "Kept everything: wearing down, four stages"], ["media/eraser_d1_ghost_closeup.jpg", "Kept everything: the grime up close"], ["media/eraser_asked_for_help.jpg", "Kept everything: asked for help"], ["media/eraser_stamps_fixtures.jpg", "Kept everything: stamping the fixtures back"], ["media/eraser_d1_after.jpg", "Kept everything: after (first try)"], ["media/eraser_d2_kneaded.jpg", "Kneaded putty giant"], ["media/eraser_d3_wedge.jpg", "Slanted wedge: before and after"], ["media/eraser_d4_faceless.jpg", "No face until Jade draws one"]], "world_look": [["media/world_lookdev_material.jpg", "Look test: draft (left) and coloured (right)"]], "one_night": [["media/world_one_night.jpg", "Six lights, one place"]], "turn_flat": [["media/world_flat_falls.jpg", "80.9 s: the flat falls"]], "stuff_i_read": [["media/world_stuff_i_read.jpg", "135.6 s: stuff I read"]]};
+// still switcher per card (same cache-buster + "SHOWING" label convention as abswitch.js, which handles videos only)
+for(const g in G){const box=document.querySelector('.ab[data-g="'+g+'"]'), img=box.querySelector('img'), lab=box.querySelector('.lab');
+  const btn=document.querySelectorAll('button[data-g="'+g+'"]');
+  const show=i=>{img.src=G[g][i][0]+'?v='+V; lab.textContent='SHOWING: '+G[g][i][1]; btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));};
+  btn.forEach(b=>b.onclick=()=>show(+b.dataset.i)); G[g].forEach(a=>{const im=new Image(); im.src=a[0]+'?v='+V;}); show(0);}
+const KEY='concepts-half2-decisions-'+V; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+const ids=Object.keys(Q);
+const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
+const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state)); mark();};
+for(const id of ids){const card=document.getElementById(id), s=state[id]||{};
+  if(s.choice!==undefined)card.querySelector('input[type=radio][value="'+s.choice+'"]').checked=true;
+  card.querySelector('textarea').value=s.note||'';
+  card.addEventListener('change',e=>{if(e.target.type==='radio'){(state[id]||={}).choice=+e.target.value; save();}});
+  card.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state[id]||={}).note=e.target.value; save();}});}
+mark();
+function exportAnswers(){
+  const lines=['Decisions (docs/pages/concepts_half2_local, page '+V+'):']; let any=false;
+  for(const id of ids){if(!answered(id))continue; any=true; const s=state[id];
+    lines.push('- '+Q[id].title+': '+(s.choice!==undefined?Q[id].opts[s.choice]:'(no option picked)')+((s.note||'').trim()?' — '+s.note.trim().replace(/\n+/g,' / '):''));}
+  if(!any)lines.push('(nothing answered yet)');
+  document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
+}
+function copyOut(){const t=document.getElementById('outText'); t.select(); navigator.clipboard?.writeText(t.value).then(()=>document.getElementById('copied').textContent='Copied.',()=>{document.execCommand('copy'); document.getElementById('copied').textContent='Copied.';});}
+function zoom(i){const z=document.getElementById('zoom'); z.querySelector('img').src=i.src; z.style.display='flex';}
+</script><div id="zoom" onclick="this.style.display='none'"><img></div></body></html>
