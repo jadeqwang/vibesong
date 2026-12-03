@@ -272,3 +272,10 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 ## 2026-12-03 (Jade) Porting rule
 - When matching Godot to the engine master: if the Godot version is better, go with the better one. Parity catches bugs and keeps
   story/timing/framing; it is not a quality ceiling.
+
+## 2026-12-03 (Jade, page motion_swap_local ms1-2026-12-03)
+- Drop with canonical motion: keep ("not sure I can tell a difference"). BUT Max leaning back to play the guitar chord that fires up
+  FUNCTIONS reads weird in both versions -> fix that pose.
+- Jade's paint run: (a) Skip at her own pace; paint line + camera follow her body.
+- Verse 2 with canonical motion: keep.
+- Bridge run: natural run, end short of the master's marks.
