@@ -1,0 +1,73 @@
+{
+ "_doc": "motion_natural_drop card for docs/pages/motion_canon_local (mc2). Same dict shape as tools/make_page.py CARDS; media keys = files in media/ (hard links, gitignored). Coordinator merges.",
+ "id": "natural_drop",
+ "time": "86.385-88.033",
+ "title": "The drop's first stretch, made natural: which version?",
+ "ctx": "Why both earlier versions looked off: CURRENT runs a jog with the legs while the bodies barely move (choppy steps in place, crouched knees), all three step in lockstep, and they stop dead in a fraction of a second. CANONICAL crossfaded a slowed walk into a frozen stand, feet slid into place, Jade's head tipped sideways. New versions are stitched from real captured moments (free 100STYLE mocap): a real slow-down over 2-3 steps, a real standing idle that breathes and shifts weight, and a real start before Max and Charlie run off. The three stop at different moments, Jade's three slashes are kept (arms only), and everyone looks up at the slab rising in front of them. Same camera and same end spots as the master; they start a little further back. Two cameras: the real drop shot, and a close front view on a plain floor so you can see the feet.",
+ "vids": [
+  [
+   "nat_drop_cur",
+   "drop shot: current"
+  ],
+  [
+   "nat_drop_n1",
+   "drop shot: A walk in"
+  ],
+  [
+   "nat_drop_n2",
+   "drop shot: B brisk in"
+  ],
+  [
+   "nat_close_cur",
+   "close: current"
+  ],
+  [
+   "nat_close_n1",
+   "close: A walk in"
+  ],
+  [
+   "nat_close_n2",
+   "close: B brisk in"
+  ]
+ ],
+ "opts": [
+  [
+   "A: walk in, stop, look up at the slab",
+   false
+  ],
+  [
+   "B: brisker arrival, same idea (closest to the current energy)",
+   true
+  ],
+  [
+   "Keep the current motion",
+   false
+  ],
+  [
+   "Neither: notes below",
+   false
+  ]
+ ],
+ "jumps": [
+  [
+   "86.4",
+   0.0
+  ],
+  [
+   "86.8 cut",
+   0.42
+  ],
+  [
+   "87.5",
+   1.1
+  ]
+ ],
+ "media": {
+  "nat_drop_cur": "media/nat_drop_cur.mp4",
+  "nat_drop_n1": "media/nat_drop_n1.mp4",
+  "nat_drop_n2": "media/nat_drop_n2.mp4",
+  "nat_close_cur": "media/nat_close_cur.mp4",
+  "nat_close_n1": "media/nat_close_n1.mp4",
+  "nat_close_n2": "media/nat_close_n2.mp4"
+ }
+}

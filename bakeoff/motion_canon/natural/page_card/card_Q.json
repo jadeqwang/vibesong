@@ -1,0 +1,37 @@
+{
+ "natural_drop": {
+  "title": "The drop's first stretch, made natural: which version?",
+  "opts": [
+   "A: walk in, stop, look up at the slab",
+   "B: brisker arrival, same idea (closest to the current energy)",
+   "Keep the current motion",
+   "Neither: notes below"
+  ],
+  "vids": [
+   [
+    "nat_drop_cur",
+    "drop shot: current"
+   ],
+   [
+    "nat_drop_n1",
+    "drop shot: A walk in"
+   ],
+   [
+    "nat_drop_n2",
+    "drop shot: B brisk in"
+   ],
+   [
+    "nat_close_cur",
+    "close: current"
+   ],
+   [
+    "nat_close_n1",
+    "close: A walk in"
+   ],
+   [
+    "nat_close_n2",
+    "close: B brisk in"
+   ]
+  ]
+ }
+}

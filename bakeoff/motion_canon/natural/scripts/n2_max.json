@@ -1,0 +1,82 @@
+{
+ "format": "playthru-mm-script-v1",
+ "_doc": "N2 jog-in: Max (Proud) runs in, brakes ~86.95, idles, turning start toward the amp from ~87.5",
+ "fps": 60,
+ "rates": [
+  0.9,
+  1.1
+ ],
+ "credit": "100STYLE dataset \u2013 Ian Mason (CC BY 4.0)",
+ "segments": [
+  {
+   "name": "arrive",
+   "from": 85.8,
+   "to": 87.25,
+   "profile": [
+    [
+     85.8,
+     2.0
+    ],
+    [
+     86.4,
+     1.8
+    ],
+    [
+     86.95,
+     0.0
+    ],
+    [
+     87.25,
+     0.0
+    ]
+   ],
+   "still_after": 87.05,
+   "heading_deg": -30
+  },
+  {
+   "name": "idle",
+   "from": 87.0,
+   "to": 87.75,
+   "profile": [
+    [
+     87.0,
+     0
+    ],
+    [
+     87.75,
+     0
+    ]
+   ],
+   "still_after": 87.0
+  },
+  {
+   "name": "start",
+   "from": 87.45,
+   "to": 88.3,
+   "profile": [
+    [
+     87.45,
+     0.0
+    ],
+    [
+     87.6,
+     0.15
+    ],
+    [
+     87.85,
+     0.8
+    ],
+    [
+     88.05,
+     1.3
+    ],
+    [
+     88.3,
+     1.8
+    ]
+   ],
+   "turn_deg": -65,
+   "heading_deg": -95
+  }
+ ]
+}

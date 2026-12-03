@@ -82,7 +82,10 @@ bakeoff/act3_jade/out/
 bakeoff/drop_oracle/world_a2/*
 !bakeoff/drop_oracle/world_a2/culls.json
 bakeoff/drop_oracle/fx_a2/
+# (v2fx) verse-2 FX engine dump (regenerable: tools/dump_fx_v2.mjs)
+bakeoff/drop_oracle/fx_v2/
 bakeoff/act3_jade/views/
 bakeoff/act3_jade/shots/
 bakeoff/act3_jade/cmp/
 bakeoff/act3_jade/ref/
+bakeoff/motion_canon/natural/diag/
