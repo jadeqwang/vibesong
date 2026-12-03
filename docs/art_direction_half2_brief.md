@@ -144,3 +144,26 @@ the faces pass, the paper cards at 1:48 and 2:24. The tile-shatter turn if item 
 9. **Save as new** (`2011` and `2026` slots side by side) before `SAVE COMPLETE`: yes?
 10. **Graphite ghosts of the 2011 trio** in the gang vocal: want to see a still, or leave it out?
 11. **Mock stills:** may we generate the four target stills in section 1.13 of the main doc (through Codex) before building?
+
+## 9. Battle decision (Fable, 2026-12-03, on Jade's ask: which is more entertaining to watch?)
+
+**Recommendation: the dance battle scored as SYNC, with two menu frames kept as bookends.**
+
+The menu battle's case, fairly: JRPG windows dropping into a 3D world is a real nostalgia hit, the jokes are good (no FIGHT
+command, the nested syntax menu, "The BUGS look at you longingly"), and much of it exists. But those jokes are *read*, and the rap
+runs about ten syllables a second under two lines of subtitle. In 12.8 s a first-time viewer gets five turns, techs and five
+conversion cards while the heroes stand in a row. It rewards pausing, not watching. Nobody shares a menu.
+
+Dance wins on every viewer test: bodies moving on a trap beat read instantly; `OFF BEAT` → `PERFECT` needs no gaming knowledge;
+the trip-and-rewind performs "就当草稿再画"; the crowd flashing in sync launches the flood on "上色". Eight bodies in clean unison is
+also the strongest "AI can do this?" shot in the half, and the same assets pay for the gang vocal at 154.
+
+**Hybrid (better than either):** open with one window for one bar at 110.4: `FIGHT` greyed out, cursor lands on `DANCE`. Close with
+the recruit window at 121.4. That keeps the best gamer joke and the pacifist rule in two readable frames, and sets up the
+struck-through `FIGHT` at the Eraser.
+
+**Cost (my rough estimates):** finishing the menu port is about 2-4 agent-days; the world/fx dumps for 112.47-119.02 are done and the
+units are on hold. The dance battle is about 8-12 agent-days: five upright bug rigs, rating pops, crowd shader, choreography. The
+stage world dump, spotlights, cast, groove layer and flood all carry over; the bug/feature fx and battle-UI overlay ports do not.
+Main risk: the free-mocap agent found AIST++/Motorica unusable, so dance comes from Mixamo/CMU/ACCAD/Rokoko-free or from Jade
+performing. Fallback if rigs slip: existing voxel bugs bouncing procedurally, heroes on mocap.
