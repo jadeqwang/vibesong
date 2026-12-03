@@ -292,3 +292,9 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Scratch cleanup: delete all listed -> done by Claude 2026-12-03 (~5G freed).
 - Jade asked Fable to art-direct the second half (3D world onwards) with total freedom: ideas -> priorities -> brief
   (docs/art_direction_half2_fable.md).
+
+## 2026-12-03 (Jade, page face_quality_local face-r2-remesh-2026-12-03)
+- remesh_pick: picked "Start from Instant Meshes -f 1500 instead", with the note: "can we start with the MakeHuman head and have an agent
+  make it more like the anime reference images / bring it towards a jade_clean_head direction? (if this gives us a good result, we can
+  repeat it with the other characters)". Read as: try the MakeHuman base head (clean artist topology, real eye/mouth loops) wrapped and
+  shaped towards Jade's anime refs + jade_clean head; Instant Meshes -f 1500 is the fallback start. If it works, repeat for Max and Charlie.
