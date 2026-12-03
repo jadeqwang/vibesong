@@ -13,6 +13,7 @@ Spend so far this round: $0.
 - Native_main resolves `--out`/`--smooth_cast`/`--dump` relative to bakeoff/godot_native even when absolute: pass relative paths.
 
 ## Decisions by Jade this round (full text: bottom blocks of docs/decisions.md; godot-scope memory)
+- PORTING RULE (2026-12-03): parity with the master is a guide, not the goal. If Godot looks better, keep Godot's (memory godot-better-wins.md).
 - Drop 81.4-94.2 and verse 2 94.2-107.15 natively in Godot with the SMOOTH glTF band: approved ("carry on").
 - Gate lamps LIT; FIXTURES stone blank; Charlie's flying hats like master (thrown 1.3x, spare 2x).
 - Jade after the drop: hair DOWN (jade_down.glb), pencils in hand: graphite (pink/orange cap) RIGHT, blue LEFT, no swap, 1.3x,

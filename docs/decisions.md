@@ -268,3 +268,7 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - (Jade, 2026-12-03) "we definitely want faceit": use the Faceit Blender add-on (superhivemarket.com/products/faceit) for route B and
   all future game-character faces. Jade buys it (Claude can't purchase); suggested tier Faceit 2.3 ($99, unlimited expressions; 1.8 = $78
   ARKit-only). She wished she'd known about it earlier.
+
+## 2026-12-03 (Jade) Porting rule
+- When matching Godot to the engine master: if the Godot version is better, go with the better one. Parity catches bugs and keeps
+  story/timing/framing; it is not a quality ceiling.
