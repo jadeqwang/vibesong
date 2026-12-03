@@ -12,3 +12,9 @@
 | qf_vox_10000.obj | 9351 | 100.0 | 0 | 0 | 364 | 79 | 35 | 0.94 | 3.12 | 16.67 |
 | qf_vox_3000.obj | 2955 | 100.0 | 0 | 0 | 222 | 43 | 39 | 1.18 | 6.04 | 18.33 |
 | qf_vox_6000.obj | 5620 | 100.0 | 0 | 0 | 322 | 67 | 37 | 0.99 | 4.09 | 19.84 |
+| qw: jade_clean_rem_p0_1_quadrangulation_smooth_fixed.obj (QuadWild, src jade_clean.obj) | 10412 | 100.0 | 0 | 0 | 268 | 19* | 2* | 0.14 | 1.16 | 7.20 |
+| qw: makehuman_head_rem_p0_1_quadrangulation_smooth.obj (QuadWild, src makehuman_head.obj) | 8358 | 100.0 | 0 | 0 | 128 | 17* | 12* | 0.73 | 7.85 | 13.05 |
+
+\* QuadWild rows (added 2026-12-03 by the remesh subagent): eye/mouth counts use LANDMARK boxes (world-space boxes round the painted
+eyes/mouth, front surface only), not the bbox fractions above, because the QuadWild inputs have different bounding boxes; distances are
+vs each mesh's own source. Apples-to-apples table (all rows recomputed with landmark boxes): qw/metrics_qw.md (qw/tools/metrics2.py).
