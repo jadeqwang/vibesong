@@ -99,3 +99,8 @@ bakeoff/drop_oracle/world_st/*
 !bakeoff/drop_oracle/world_st/culls.json
 bakeoff/drop_oracle/world_v2c/*
 !bakeoff/drop_oracle/world_v2c/culls.json
+/bakeoff/face_r1/*.glb
+/bakeoff/face_r1/out/
+/bakeoff/face_r1/_dl/
+/bakeoff/face_r1/*.blend
+/bakeoff/face_r1/*.blend1
