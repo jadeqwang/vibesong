@@ -1,0 +1,43 @@
+{
+ "_doc": "hand_graft.py config for Jade (jade.glb from _work/jade/rig.blend, jade_down.glb from rig_down.blend). reweight_boxes: the face-side lock springs reached the outer eye corners (dark texels matched the lock mask) -> moved to Head in front of the face (y < -0.035) at eye/brow height. smooth_boxes: Taubin-smooth the eye regions' jagged eyelash/lid shards (rest geometry, texture untouched). pad_texture_px: dilate the body atlas past its UV islands (seam bleeding/flicker under mipmaps).",
+ "stump_m": 0.028,
+ "hem_n": 30,
+ "hem_back": 0.003,
+ "navy_br": 0.06,
+ "reweight_boxes": [
+  {
+   "bones": [
+    "Spring_HairL1",
+    "Spring_HairL2",
+    "Spring_HairR1",
+    "Spring_HairR2"
+   ],
+   "to": "Head",
+   "box": [
+    0.0,
+    0.075,
+    -0.2,
+    -0.035,
+    1.4,
+    1.5
+   ],
+   "abs_x": true
+  }
+ ],
+ "smooth_boxes": [
+  {
+   "box": [
+    0.008,
+    0.066,
+    -0.2,
+    -0.03,
+    1.422,
+    1.472
+   ],
+   "abs_x": true,
+   "iters": 12,
+   "feather": 0.004
+  }
+ ],
+ "pad_texture_px": 16
+}

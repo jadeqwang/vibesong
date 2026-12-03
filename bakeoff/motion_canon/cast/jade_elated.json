@@ -2,7 +2,7 @@
  "format": "playthru-character-v1",
  "_doc": "motion_canon bench candidate jade_elated (tools/make_cfg.py)",
  "id": "jade",
- "model": "../../common/characters/jade.glb",
+ "model": "/home/jade/Documents/vibesong/bakeoff/motion_canon/out/cf_mc2/hg/jade_before_cf.glb",
  "height_m": 1.6088,
  "timemap": "../takes/jade_elated.tm.json",
  "ground_y": 0.0,

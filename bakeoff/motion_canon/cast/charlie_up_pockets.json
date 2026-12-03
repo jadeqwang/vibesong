@@ -1,0 +1,316 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "motion_canon bench candidate charlie_up_pockets (tools/make_cfg.py) + pockets (tools/cast_fix/charlie_cfg.py) + pockets (tools/cast_fix/charlie_cfg.py) + pockets (tools/cast_fix/charlie_cfg.py)",
+ "id": "charlie",
+ "model": "../../common/characters/charlie.glb",
+ "height_m": 1.582,
+ "timemap": "../takes/charlie_up_pockets.tm.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song": "../anim/charlie_up_pockets.glb",
+  "song_t0": 93.804
+ },
+ "start_t": 93.804,
+ "present_from": -1000000000.0,
+ "active_range": [
+  93.804,
+  105.620667
+ ],
+ "placement": {
+  "mode": "fixed",
+  "position": [
+   0.0,
+   0.0
+  ],
+  "yaw_deg": 0.0
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "hidden_meshes": [
+  "hair_hatless"
+ ],
+ "instrument": {
+  "config": "../../godot2/instruments/acoustic.json",
+  "placement": {
+   "cx": -0.09,
+   "cy": 0.11,
+   "up": 14.0,
+   "fw": 10.0,
+   "tilt": 10.0,
+   "strum_x": 0.07
+  },
+  "strap": {
+   "mode": "ribbon"
+  },
+  "solve_range": [
+   93.804,
+   105.620667
+  ],
+  "free_hands": [
+   {
+    "hand": "Left",
+    "window": [
+     92.804,
+     999
+    ],
+    "blend_s": 0.001
+   },
+   {
+    "hand": "Right",
+    "window": [
+     92.804,
+     999
+    ],
+    "blend_s": 0.001
+   }
+  ],
+  "carry": [
+   {
+    "mode": "slung",
+    "window": [
+     92.804,
+     999
+    ],
+    "blend_s": 0.001,
+    "x_dir": [
+     0.55,
+     0.83,
+     0.0
+    ],
+    "z_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pos": [
+     -0.05,
+     0.16
+    ],
+    "clearance_m": 0.03
+   }
+  ]
+ },
+ "layers": [
+  {
+   "type": "reach",
+   "hand": "Left",
+   "_pocket": true,
+   "_doc": "cast_fix mc2 charlie_cfg.py: hand in the front jeans pocket (skin-space target [0.1228, 0.7864, 0.0741], inset 0.025 m under the denim)",
+   "windows": [
+    {
+     "window": [
+      92.804,
+      99.107
+     ],
+     "blend_in_s": 0.001,
+     "blend_out_s": 0.35,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "LeftUpLeg": 0.812,
+       "Hips": 0.151,
+       "Spine": 0.037
+      },
+      "point": [
+       0.1092,
+       0.7869,
+       0.0531
+      ],
+      "d": [
+       -0.2993,
+       -0.9389,
+       -0.1701
+      ],
+      "n": [
+       -0.5452,
+       0.0196,
+       -0.838
+      ]
+     },
+     "pole": [
+      0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45
+    },
+    {
+     "window": [
+      102.361,
+      106.024
+     ],
+     "blend_in_s": 0.35,
+     "blend_out_s": 0.35,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "LeftUpLeg": 0.812,
+       "Hips": 0.151,
+       "Spine": 0.037
+      },
+      "point": [
+       0.1092,
+       0.7869,
+       0.0531
+      ],
+      "d": [
+       -0.2993,
+       -0.9389,
+       -0.1701
+      ],
+      "n": [
+       -0.5452,
+       0.0196,
+       -0.838
+      ]
+     },
+     "pole": [
+      0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45,
+     "press": {
+      "t": 102.711,
+      "dir": [
+       -0.2993,
+       -0.9389,
+       -0.1701
+      ],
+      "depth_m": 0.05,
+      "dur_s": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hand": "Right",
+   "_pocket": true,
+   "_doc": "cast_fix mc2 charlie_cfg.py: hand in the front jeans pocket (skin-space target [-0.1198, 0.7885, 0.0771], inset 0.025 m under the denim)",
+   "windows": [
+    {
+     "window": [
+      92.804,
+      99.107
+     ],
+     "blend_in_s": 0.001,
+     "blend_out_s": 0.35,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "RightUpLeg": 0.801,
+       "Hips": 0.165,
+       "Spine": 0.034
+      },
+      "point": [
+       -0.1074,
+       0.7893,
+       0.0554
+      ],
+      "d": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "n": [
+       0.4952,
+       0.0309,
+       -0.8682
+      ]
+     },
+     "pole": [
+      -0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45
+    },
+    {
+     "window": [
+      102.361,
+      106.024
+     ],
+     "blend_in_s": 0.35,
+     "blend_out_s": 0.35,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "RightUpLeg": 0.801,
+       "Hips": 0.165,
+       "Spine": 0.034
+      },
+      "point": [
+       -0.1074,
+       0.7893,
+       0.0554
+      ],
+      "d": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "n": [
+       0.4952,
+       0.0309,
+       -0.8682
+      ]
+     },
+     "pole": [
+      -0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45,
+     "press": {
+      "t": 102.711,
+      "dir": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "depth_m": 0.05,
+      "dur_s": 0.3
+     }
+    }
+   ]
+  }
+ ]
+}

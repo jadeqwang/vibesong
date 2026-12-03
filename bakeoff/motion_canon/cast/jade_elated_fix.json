@@ -1,0 +1,190 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "motion_canon bench candidate jade_elated_fix (tools/make_cfg.py)",
+ "id": "jade",
+ "model": "/home/jade/Documents/vibesong/bakeoff/common/characters/jade_down.glb",
+ "height_m": 1.6088,
+ "timemap": "/home/jade/Documents/vibesong/bakeoff/motion_canon/takes/jade_elated_fix.tm.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song": "/home/jade/Documents/vibesong/bakeoff/motion_canon/anim/jade_elated_fix.glb",
+  "song_t0": 93.804
+ },
+ "start_t": 93.804,
+ "present_from": -1000000000.0,
+ "active_range": [
+  93.804,
+  105.620667
+ ],
+ "placement": {
+  "mode": "fixed",
+  "position": [
+   0.0,
+   0.0
+  ],
+  "yaw_deg": 0.0
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   },
+   {
+    "contains": "HairBack",
+    "stiffness": 0.9,
+    "drag": 0.45,
+    "gravity": 0.8,
+    "radius": 0.03,
+    "end_length": 0.05
+   }
+  ],
+  "colliders": [
+   {
+    "bone": "Spine2",
+    "radius": 0.105,
+    "height": 0.34,
+    "offset": [
+     0,
+     0.07,
+     0
+    ]
+   },
+   {
+    "bone": "Spine1",
+    "radius": 0.1,
+    "height": 0.28,
+    "offset": [
+     0,
+     0.05,
+     0
+    ]
+   },
+   {
+    "bone": "Neck",
+    "radius": 0.06,
+    "height": 0.16,
+    "offset": [
+     0,
+     0.04,
+     0
+    ]
+   }
+  ],
+  "collide_chains": [
+   "HairBack"
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless",
+  "hair_down"
+ ],
+ "hidden_meshes": [],
+ "layers": [
+  {
+   "type": "hand_prop",
+   "id": "jade_pencils",
+   "model": "/home/jade/Documents/vibesong/bakeoff/common/props/pencil.glb",
+   "soft_m": 0.002,
+   "props": [
+    {
+     "id": "pencil_pink_R",
+     "node": "pencil_pink",
+     "hand": "Right",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "up": [
+      0.866,
+      0,
+      -0.5
+     ],
+     "grip_at_m": 0.155,
+     "radius_m": 0.005,
+     "curl_ratio": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "thumb": [
+      20,
+      0
+     ],
+     "windows": [
+      {
+       "t": [
+        -1000000000.0,
+        1000000000.0
+       ],
+       "cap_side": "pinky",
+       "tilt_deg": 40,
+       "roll_deg": 0,
+       "depth": 0.9
+      }
+     ],
+     "fist": [
+      35,
+      55,
+      45
+     ],
+     "max_curl_deg": 100,
+     "thumb_mode": "along",
+     "thumb_gap_m": 0.006
+    },
+    {
+     "id": "pencil_blue_L",
+     "node": "pencil_blue",
+     "hand": "Left",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "up": [
+      0.866,
+      0,
+      -0.5
+     ],
+     "grip_at_m": 0.155,
+     "radius_m": 0.005,
+     "curl_ratio": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "thumb": [
+      20,
+      0
+     ],
+     "windows": [
+      {
+       "t": [
+        -1000000000.0,
+        1000000000.0
+       ],
+       "cap_side": "pinky",
+       "tilt_deg": 40,
+       "roll_deg": 0,
+       "depth": 0.9
+      }
+     ],
+     "fist": [
+      35,
+      55,
+      45
+     ],
+     "max_curl_deg": 100,
+     "thumb_mode": "along",
+     "thumb_gap_m": 0.006
+    }
+   ]
+  }
+ ],
+ "_jade_fragment": "../out/cf_mc2/_frag_jade_elated_fix.json"
+}

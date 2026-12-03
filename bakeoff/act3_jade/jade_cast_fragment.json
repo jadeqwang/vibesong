@@ -1,5 +1,5 @@
 {
- "_doc": "unit JADE fragment for bakeoff/act3_cast/cast/jade.json (merged by make_cast.py; paths relative to act3_cast/cast/). Hair DOWN glb (no bun, no bun pencils) + both canonical pencils in hand from the drop (86.385). Hands: PINK-orange cap / GRAPHITE core in the RIGHT (slashing) hand, BLUE cap / RAINBOW core in the LEFT, held for the whole drop: the master carves FIXTURES with the graphite pencil in her right hand (voxfig draw_graphite swaps geometry 86.51-87.48; outside it blue right) - no mid-shot swap here (a teleport on the smooth cast); open for Jade. Ice-pick grip: eraser out of the thumb side, tip out of the pinky side; right-hand 'lead' windows turn the forearm so the tip leads the 3 down-strokes (86.63 / 86.87 / 87.13).",
+ "_doc": "unit JADE fragment for bakeoff/act3_cast/cast/jade.json (merged by make_cast.py; paths relative to act3_cast/cast/). Hair DOWN glb (no bun, no bun pencils) + both canonical pencils in hand from the drop (86.385). Hands: PINK-orange cap / GRAPHITE core in the RIGHT (slashing) hand, BLUE cap / RAINBOW core in the LEFT, held for the whole drop: the master carves FIXTURES with the graphite pencil in her right hand (voxfig draw_graphite swaps geometry 86.51-87.48; outside it blue right) - no mid-shot swap here (a teleport on the smooth cast); open for Jade. Ice-pick grip: eraser out of the thumb side, tip out of the pinky side; right-hand 'lead' windows turn the forearm so the tip leads the 3 down-strokes (86.63 / 86.87 / 87.13). 2026-12-02 cast_fix_mc2 (Jade drop3): DRUMMER grip (pencil diagonal across the palm, eraser out of the heel of the hand, tip out between thumb and index, thumb along the pencil: hand_prop thumb_mode 'along'); hands are real separate-finger hands (common/tools/hand_graft.py). Graphite/pink RIGHT, blue LEFT for the whole drop (Jade confirmed). Lead forearm_share 0.5 -> 0.25 (less sleeve twist).",
  "model": "../../common/characters/jade_down.glb",
  "springs_overrides_add": [
   {
@@ -43,8 +43,8 @@
       0.8
      ],
      "thumb": [
-      35,
-      45
+      20,
+      0
      ],
      "windows": [
       {
@@ -52,8 +52,8 @@
         86.38,
         1000.0
        ],
-       "cap_side": "thumb",
-       "tilt_deg": 50,
+       "cap_side": "pinky",
+       "tilt_deg": 40,
        "roll_deg": 0,
        "depth": 0.9
       }
@@ -77,16 +77,18 @@
       "min_speed": 1.5,
       "blend_s": 0.04,
       "ease_s": 0.03,
-      "forearm_share": 0.5,
+      "forearm_share": 0.25,
       "down_only": true,
       "_doc": "SLASH strokes 86.63 / 86.87 / 87.13 (engine talos_plan A5.SLASH; slashPose down-stroke = ts-0.032..ts-0.002)"
      },
      "fist": [
-      60,
-      70,
-      40
+      35,
+      55,
+      45
      ],
-     "max_curl_deg": 100
+     "max_curl_deg": 100,
+     "thumb_mode": "along",
+     "thumb_gap_m": 0.006
     },
     {
      "id": "pencil_blue_L",
@@ -110,8 +112,8 @@
       0.8
      ],
      "thumb": [
-      35,
-      45
+      20,
+      0
      ],
      "windows": [
       {
@@ -119,18 +121,20 @@
         86.38,
         1000.0
        ],
-       "cap_side": "thumb",
-       "tilt_deg": 50,
+       "cap_side": "pinky",
+       "tilt_deg": 40,
        "roll_deg": 0,
        "depth": 0.9
       }
      ],
      "fist": [
-      60,
-      70,
-      40
+      35,
+      55,
+      45
      ],
-     "max_curl_deg": 100
+     "max_curl_deg": 100,
+     "thumb_mode": "along",
+     "thumb_gap_m": 0.006
     }
    ]
   }
