@@ -58,3 +58,11 @@ Without `--strap v2` (headless) 8 strap rows differ, as expected.
 - `cast/build.py`, `motion/bake.py` runs on the real assets (Blender) to confirm the new configs rebuild the shipped glbs/clips.
 - Charlie hair `variants` P13 extra keys (cheekfix) have no schema slot.
 - godot2 needs the set scene from the world port; then the first real Godot-vs-old-project parity run.
+
+## Installed tools (2026-12-03)
+
+Blender binary: `/home/jade/opt/blender-4.5.17-linux-x64/blender` (not on PATH). Add-ons live in `~/.config/blender/4.5/extensions/user_default/` and are enabled in the user prefs, so every `blender -b` picks them up. Running Blender processes are unaffected until restarted.
+
+- **Faceit 2.3.73** (paid, bought by Jade): `~/.config/blender/4.5/extensions/user_default/faceit/` (extension id `bl_ext.user_default.faceit`; source zip `~/Downloads/faceit-release-v2.3.73.zip`). Headless: `blender -b file.blend --python script.py`, then call `bpy.ops.faceit.*` (174 operators exposed). Licence: GPL-3.0-or-later per its manifest (paid purchase; keep the zip private anyway).
+- **Ucupaint 3.0.2**: `~/.config/blender/4.5/extensions/user_default/ucupaint/` (id `bl_ext.user_default.ucupaint`); download kept in `~/opt/dl/ucupaint/` (from extensions.blender.org, sha256 verified). Headless: enabled automatically; in a script check `bpy.context.preferences.addons.keys()` for `bl_ext.user_default.ucupaint`; it prints "Ucupaint 3.0.2 is registered!". Licence: GPL-3.0-or-later.
+- **Rhubarb Lip Sync 1.14.0**: `/home/jade/opt/rhubarb-lip-sync/rhubarb` (zip in `~/opt/dl/rhubarb/`, from the official DanielSWolf GitHub release). Call: `/home/jade/opt/rhubarb-lip-sync/rhubarb -r phonetic -f json -o out.json in.wav` (`-r phonetic` needs no speech model and ignores language; the default recogniser, pocketSphinx, is English only). Tested only on a generated sine wav. Licence: MIT.
