@@ -42,6 +42,16 @@ If the session ended, these stopped mid-way. Read their checkpoints, then resume
 Uncommitted working-tree changes at handoff belong to these two units (act3_cast/cast/*, v2_* builders, native_main.gd,
 engine battle.js hook): commit after checking their checkpoints say the work is consistent.
 
+
+## Paid/free tools installed 2026-12-03 (details: docs/playthru_usage.md "Installed tools")
+Faceit 2.3.73, Auto-Rig Pro 3.79.25 full (+ AI Smart module at ~/opt/arp_ai, one-device EULA: never in git) + Proxy Picker,
+UVPackmaster 4.1.4 PRO (engine ~/opt/uvpm-engine), Ucupaint 3.0.2, Rhubarb Lip Sync 1.14.0 (~/opt/rhubarb-lip-sync). All verified
+headless in Blender 4.5. NOT installed: ARP rig_tools (lite duplicate), ARP io_scene_gltf2 (old exporters that would shadow the built-in
+glTF exporter our pipeline uses). NexTopo was bought but is WINDOWS-ONLY (developer dropped Linux 2026-08-19): suggested Jade ask
+Superhive for a refund; for retopo use Instant Meshes (free, Linux CLI) first, ask Jade about Quad Remesher ($109.90) if not clean enough.
+Use these instead of homebrew where they fit: ARP Remap for retargeting (Charlie hunch / Max arm / rest-pose bugs came from our
+retarget), Faceit for face shapes, UVPackmaster for face texel density, Ucupaint to clean baked lighting, Rhubarb for visemes.
+
 ## Open for Jade
 - (DECIDED, queued, not started) **Face route B** (Jade 2026-12-03, page face_quality_local face-r1): rebuild the head as a clean
   retopologised game head with full face shapes (ARKit-style set incl. visemes for singing, real eyeballs + lids, jaw), 8-12 agent-days,
