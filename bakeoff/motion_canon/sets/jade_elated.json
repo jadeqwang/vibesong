@@ -1,0 +1,26 @@
+{
+ "format": "playthru-loco-set-v1",
+ "id": "jade_elated",
+ "lchar": 0.74,
+ "profile": "100style",
+ "credit": "100STYLE dataset \u2013 Ian Mason (CC BY 4.0)",
+ "catalog": {
+  "idle": "100style.elated_id",
+  "walk": "100style.elated_fw",
+  "run": "100style.elated_fr"
+ },
+ "states": {
+  "idle": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Elated_ID.bvh"
+  },
+  "walk": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Elated_FW.bvh",
+   "step_beats": 2
+  },
+  "run": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Elated_FR.bvh",
+   "step_beats": 1,
+   "speed_weight": 5
+  }
+ }
+}

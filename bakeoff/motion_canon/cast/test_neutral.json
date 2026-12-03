@@ -1,0 +1,43 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "motion_canon bench candidate test_neutral (tools/make_cfg.py)",
+ "id": "jade",
+ "model": "../../common/characters/jade.glb",
+ "height_m": 1.6088,
+ "timemap": "../takes/test_neutral.tm.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song": "../anim/test_neutral.glb",
+  "song_t0": 93.804
+ },
+ "start_t": 93.804,
+ "present_from": -1000000000.0,
+ "active_range": [
+  93.804,
+  105.620667
+ ],
+ "placement": {
+  "mode": "fixed",
+  "position": [
+   0.0,
+   0.0
+  ],
+  "yaw_deg": 0.0
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "hidden_meshes": []
+}

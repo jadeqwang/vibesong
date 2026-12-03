@@ -1,0 +1,27 @@
+{
+ "format": "playthru-loco-set-v1",
+ "id": "charlie_rec",
+ "lchar": 0.7,
+ "profile": "100style",
+ "credit": "100STYLE dataset \u2013 Ian Mason (CC BY 4.0)",
+ "_doc": "RECOMMENDED canonical locomotion set (motion_canon_act3); one performer across styles, so states can mix styles",
+ "catalog": {
+  "idle": "100style.handsinpockets_id",
+  "walk": "100style.handsinpockets_fw",
+  "run": "100style.neutral_fr"
+ },
+ "states": {
+  "idle": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/HandsInPockets_ID.bvh"
+  },
+  "walk": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/HandsInPockets_FW.bvh",
+   "step_beats": 2
+  },
+  "run": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Neutral_FR.bvh",
+   "step_beats": 1,
+   "speed_weight": 5
+  }
+ }
+}

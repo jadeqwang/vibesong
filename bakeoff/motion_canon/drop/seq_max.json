@@ -1,0 +1,3 @@
+{"format": "playthru-loco-seq-v1", "_doc": "drop A1/A1F: arrive on beat 206 (86.819, the A1->A1F cut), idle, run to the amp from 87.85 (push-off; first strike on beat 209)",
+ "beats": "../../../analysis/timing.json", "start_beat": 202, "xfade_s": 0.3, "pre_s": 0.3, "heading_deg": -155,
+ "seq": [["walk", 4], ["idle", 2.5], ["run", 1.5, {"heading_deg": -193}]]}

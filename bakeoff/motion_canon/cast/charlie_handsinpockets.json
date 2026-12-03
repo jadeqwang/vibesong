@@ -1,0 +1,106 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "motion_canon bench candidate charlie_handsinpockets (tools/make_cfg.py)",
+ "id": "charlie",
+ "model": "../../common/characters/charlie.glb",
+ "height_m": 1.582,
+ "timemap": "../takes/charlie_handsinpockets.tm.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song": "../anim/charlie_handsinpockets.glb",
+  "song_t0": 93.804
+ },
+ "start_t": 93.804,
+ "present_from": -1000000000.0,
+ "active_range": [
+  93.804,
+  105.620667
+ ],
+ "placement": {
+  "mode": "fixed",
+  "position": [
+   0.0,
+   0.0
+  ],
+  "yaw_deg": 0.0
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "hidden_meshes": [
+  "hair_hatless"
+ ],
+ "instrument": {
+  "config": "../../godot2/instruments/acoustic.json",
+  "placement": {
+   "cx": -0.09,
+   "cy": 0.11,
+   "up": 14.0,
+   "fw": 10.0,
+   "tilt": 10.0,
+   "strum_x": 0.07
+  },
+  "strap": {
+   "mode": "ribbon"
+  },
+  "solve_range": [
+   93.804,
+   105.620667
+  ],
+  "free_hands": [
+   {
+    "hand": "Left",
+    "window": [
+     92.804,
+     999
+    ],
+    "blend_s": 0.001
+   },
+   {
+    "hand": "Right",
+    "window": [
+     92.804,
+     999
+    ],
+    "blend_s": 0.001
+   }
+  ],
+  "carry": [
+   {
+    "mode": "slung",
+    "window": [
+     92.804,
+     999
+    ],
+    "blend_s": 0.001,
+    "x_dir": [
+     0.55,
+     0.83,
+     0.0
+    ],
+    "z_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pos": [
+     -0.05,
+     0.16
+    ],
+    "clearance_m": 0.03
+   }
+  ]
+ }
+}

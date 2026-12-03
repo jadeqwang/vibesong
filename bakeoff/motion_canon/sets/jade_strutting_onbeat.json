@@ -1,0 +1,27 @@
+{
+ "format": "playthru-loco-set-v1",
+ "id": "jade_strutting_onbeat",
+ "lchar": 0.74,
+ "profile": "100style",
+ "credit": "100STYLE dataset \u2013 Ian Mason (CC BY 4.0)",
+ "catalog": {
+  "idle": "100style.strutting_id",
+  "walk": "100style.strutting_fw",
+  "run": "100style.strutting_fr"
+ },
+ "states": {
+  "idle": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Strutting_ID.bvh"
+  },
+  "walk": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Strutting_FW.bvh",
+   "step_beats": 1
+  },
+  "run": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Strutting_FR.bvh",
+   "step_beats": 1,
+   "speed_weight": 5
+  }
+ },
+ "_doc": "walk strikes on EVERY beat (146 spm) instead of every 2nd"
+}

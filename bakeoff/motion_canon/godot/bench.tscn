@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://bench.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="m1"]
+shader = ExtResource("1")
+
+[sub_resource type="PlaneMesh" id="p1"]
+material = SubResource("m1")
+size = Vector2(400, 200)
+
+[sub_resource type="ProceduralSkyMaterial" id="s1"]
+sky_top_color = Color(0.45, 0.6, 0.8, 1)
+sky_horizon_color = Color(0.8, 0.82, 0.85, 1)
+ground_horizon_color = Color(0.8, 0.82, 0.85, 1)
+
+[sub_resource type="Sky" id="sk"]
+sky_material = SubResource("s1")
+
+[sub_resource type="Environment" id="e1"]
+background_mode = 2
+sky = SubResource("sk")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+tonemap_mode = 3
+ssao_enabled = true
+
+[node name="Set" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+mesh = SubResource("p1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 5, 0)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Env" type="WorldEnvironment" parent="."]
+environment = SubResource("e1")

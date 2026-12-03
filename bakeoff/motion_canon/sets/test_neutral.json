@@ -1,0 +1,4 @@
+{"format": "playthru-loco-set-v1", "id": "test_neutral", "lchar": 0.74, "profile": "100style", "credit": "100STYLE dataset – Ian Mason (CC BY 4.0)",
+ "states": {"idle": {"bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Neutral_ID.bvh", "t0": 3.0, "dur": 8.0},
+            "walk": {"bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Neutral_FW.bvh", "step_beats": 2},
+            "run": {"bvh": "/home/jade/.cache/playthru/mocap/100style_r3/Neutral_FR.bvh", "step_beats": 1, "speed_weight": 5}}}

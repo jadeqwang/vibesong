@@ -1,0 +1,26 @@
+{
+ "format": "playthru-loco-set-v1",
+ "id": "charlie_swingshoulders",
+ "lchar": 0.7,
+ "profile": "100style",
+ "credit": "100STYLE dataset \u2013 Ian Mason (CC BY 4.0)",
+ "catalog": {
+  "idle": "100style.swingshoulders_id",
+  "walk": "100style.swingshoulders_fw",
+  "run": "100style.swingshoulders_fr"
+ },
+ "states": {
+  "idle": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/SwingShoulders_ID.bvh"
+  },
+  "walk": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/SwingShoulders_FW.bvh",
+   "step_beats": 2
+  },
+  "run": {
+   "bvh": "/home/jade/.cache/playthru/mocap/100style_r3/SwingShoulders_FR.bvh",
+   "step_beats": 1,
+   "speed_weight": 5
+  }
+ }
+}

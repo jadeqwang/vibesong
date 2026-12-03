@@ -1,0 +1,71 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "motion_canon bench candidate max_proud (tools/make_cfg.py)",
+ "id": "max",
+ "model": "../../common/characters/max.glb",
+ "height_m": 1.5891,
+ "timemap": "../takes/max_proud.tm.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song": "../anim/max_proud.glb",
+  "song_t0": 93.804
+ },
+ "start_t": 93.804,
+ "present_from": -1000000000.0,
+ "active_range": [
+  93.804,
+  105.620667
+ ],
+ "placement": {
+  "mode": "fixed",
+  "position": [
+   0.0,
+   0.0
+  ],
+  "yaw_deg": 0.0
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "hidden_meshes": [],
+ "instrument": {
+  "config": "../../godot2/instruments/strat.json",
+  "placement": {
+   "cx": -0.1,
+   "cy": 0.12,
+   "up": 18.0,
+   "fw": 18.0,
+   "tilt": 10.0,
+   "strum_x": 0.0
+  },
+  "strap": {
+   "mode": "ribbon"
+  },
+  "solve_range": [
+   93.804,
+   105.620667
+  ],
+  "free_hands": [
+   {
+    "hand": "Left",
+    "window": [
+     92.804,
+     999
+    ],
+    "blend_s": 0.001
+   }
+  ]
+ }
+}

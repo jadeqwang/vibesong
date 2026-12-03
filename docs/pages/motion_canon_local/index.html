@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Act 3 motion canon: decisions</title>
+<style>
+  :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+  header { position:sticky; top:0; z-index:60; background:rgba(246,241,230,.96); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:normal; letter-spacing:.02em; }
+  header .count { color:var(--mute); font-size:14px; }
+  header .ver { color:var(--gold); font:13px ui-monospace, Menlo, monospace; }
+  header button.primary { margin-left:auto; }
+  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--ink); background:#fffaf0; cursor:pointer; border-radius:3px; }
+  button.primary { background:var(--ink); color:var(--paper); }
+  button[aria-pressed=true] { background:var(--gold); border-color:var(--gold); color:#fff; }
+  main { max-width:1180px; margin:0 auto; padding:10px 28px 80px; }
+  h2 { font-weight:normal; font-size:24px; margin:40px 0 6px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .card { background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--gold); margin:16px 0; padding:16px 20px; border-radius:3px; }
+  .card.answered { border-left-color:var(--done); }
+  .card h3 { margin:0 0 6px; font-size:18px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .card h3 .t { color:var(--gold); font-size:15px; font-family:ui-monospace, Menlo, monospace; }
+  .card .ctx { color:var(--mute); font-size:15px; margin:0 0 10px; }
+  .stage { width:960px; max-width:100%; aspect-ratio:16/9; background:#000; position:relative; margin:8px 0 4px; }
+  .stage video { width:100%; height:100%; }
+  .bar { margin:6px 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .bar .lbl { color:var(--mute); font-size:13px; margin-right:2px; }
+  .bar button { font-size:13px; padding:4px 10px; }
+  .opts label { display:block; padding:3px 0; cursor:pointer; }
+  .opts .rec { color:var(--gold); font-size:13px; margin-left:6px; }
+  .opts .sub { margin-top:8px; padding-top:6px; border-top:1px dotted var(--line); }
+  textarea { width:100%; min-height:44px; font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); background:#fff; margin-top:6px; }
+  .note { color:var(--mute); font-size:14px; }
+  table { border-collapse:collapse; font-size:13px; font-family:ui-monospace, Menlo, monospace; margin:6px 0; }
+  td, th { border:1px solid var(--line); padding:3px 7px; text-align:right; } th { background:#efe7d6; font-weight:normal; }
+  td:first-child, th:first-child { text-align:left; }
+  img.sheet { width:100%; max-width:968px; display:block; margin:6px 0; border:1px solid var(--line); cursor:zoom-in; }
+  details.more { margin:10px 0 0; font-size:14px; } details.more summary { cursor:pointer; color:var(--mute); }
+  details.done { margin-top:50px; border-top:1px solid var(--line); padding-top:10px; color:var(--mute); font-size:14px; }
+  details.done summary { cursor:pointer; font-size:16px; color:var(--ink); }
+  details.done h4 { margin:16px 0 2px; font-weight:normal; color:var(--ink); }
+  details.done ul { margin:0; padding-left:20px; }
+  #zoom { position:fixed; inset:0; background:rgba(20,18,15,.92); display:none; align-items:center; justify-content:center; z-index:70; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:94vh; }
+  #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
+  #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
+</style></head><body>
+<header>
+  <h1>Act 3 motion: canonical walks for the smooth band</h1>
+  <span class="ver">page mc1-2026-12-02</span>
+  <span class="count" id="count"></span>
+  <button class="primary" onclick="exportAnswers()">Copy my answers</button>
+</header>
+<main>
+  <p class="note">2026-12-02. Open questions only. Each card switches between versions on the same camera and music, keeping the playhead
+  (click a card's video first, then <b>V</b> = next version, <b>space</b> = play/pause). Pick an option or write a note, then "Copy my answers"
+  and paste into the chat. Local page, nothing published. Plan: docs/motion_canon_act3.md.</p>
+<div class="card" id="canon"><h3><span class="t">act 3</span> The approach: one canonical walk/run/idle per character, natural gait locked to the beat</h3><p class="ctx">Like a game character, each of you gets ONE locomotion set (idle, walk, run) used in every scene and in future game-style videos. Personality lives in the set; story actions (slash, throw, plug-in, hat tip, chords) are layered on top. Feet land on the music: a walk step every 2 beats, a run step on every beat, but the gait itself is real (free 100STYLE mocap, CC BY 4.0). Dance-walks only where the music IS the scene: the whistle-hook trio walk (already approved), the stage entrance (107-110) and the victory / recruit (119-123). The cards below pick each set. Plan: docs/motion_canon_act3.md.</p><div class="opts"><label><input type="radio" name="canon" value="0"> Yes: canonical sets, natural gait on the beat, dance only on the stage and at the victory<span class="rec">suggested</span></label><label><input type="radio" name="canon" value="1"> More dance: dance-walks in the puzzle rooms too</label><label><input type="radio" name="canon" value="2"> Less: no beat-locking, just natural walking</label></div><textarea placeholder="Notes (optional)" data-id="canon"></textarea></div>
+<div class="card" id="jade"><h3><span class="t">canon</span> Jade&#x27;s canonical idle / walk / run</h3><p class="ctx">Same camera, same music (verse 2 from 94.2), same sequence for every option: idle 1 bar, walk 2 bars (a step every 2 beats), run 2 bars (a step on every beat), walk, stop. Ignore the bun and the empty hands (hair down + pencils in hand are being built separately).</p><div class="bar"><span class="lbl">version</span><button data-v="0">Strutting (swagger, leaned back)</button><button data-v="1">Elated (springy, big arms)</button><button data-v="2">Neutral (plain)</button></div><div class="stage"></div><div class="bar"><span class="lbl">jump</span><button data-j="0.0">idle</button><button data-j="1.9">walk</button><button data-j="5.3">run</button><button data-j="8.4">walk again</button><button data-j="9.6">stop</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="opts"><label><input type="radio" name="jade" value="0"> Strutting<span class="rec">suggested</span></label><label><input type="radio" name="jade" value="1"> Elated</label><label><input type="radio" name="jade" value="2"> Neutral</label></div><textarea placeholder="Notes (optional)" data-id="jade"></textarea></div>
+<div class="card" id="max"><h3><span class="t">canon</span> Max&#x27;s canonical idle / walk / run</h3><p class="ctx">Right hand resting on the strat body (your call), left arm free. His arms are mostly the guitar&#x27;s, so legs and torso carry the personality. The wavy black strap is the headless test strap, not the real one.</p><div class="bar"><span class="lbl">version</span><button data-v="0">Proud (straight back, measured)</button><button data-v="1">Heavyset (more weight)</button><button data-v="2">Neutral (plain)</button></div><div class="stage"></div><div class="bar"><span class="lbl">jump</span><button data-j="0.0">idle</button><button data-j="1.9">walk</button><button data-j="5.3">run</button><button data-j="8.4">walk again</button><button data-j="9.6">stop</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="opts"><label><input type="radio" name="max" value="0"> Proud<span class="rec">suggested</span></label><label><input type="radio" name="max" value="1"> Heavyset</label><label><input type="radio" name="max" value="2"> Neutral</label></div><textarea placeholder="Notes (optional)" data-id="max"></textarea></div>
+<div class="card" id="charlie"><h3><span class="t">canon</span> Charlie&#x27;s canonical idle / walk / run</h3><p class="ctx">Acoustic slung on his back. Suggested: hands in pockets for idle and walk (his hands come out only to act: hat tip, throw, point, button), a plain run (nobody runs with hands in pockets). Known: the hands hover in front of his thighs instead of sitting in the pockets; a small hand-to-pocket fix is planned if you pick it.</p><div class="bar"><span class="lbl">version</span><button data-v="0">Hands in pockets + plain run</button><button data-v="1">Hands in pockets (run too)</button><button data-v="2">Swing shoulders (swagger)</button><button data-v="3">Neutral (plain)</button></div><div class="stage"></div><div class="bar"><span class="lbl">jump</span><button data-j="0.0">idle</button><button data-j="1.9">walk</button><button data-j="5.3">run</button><button data-j="8.4">walk again</button><button data-j="9.6">stop</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="opts"><label><input type="radio" name="charlie" value="0"> Hands in pockets walk + plain run<span class="rec">suggested</span></label><label><input type="radio" name="charlie" value="1"> Hands in pockets throughout</label><label><input type="radio" name="charlie" value="2"> Swing shoulders</label><label><input type="radio" name="charlie" value="3"> Neutral</label></div><textarea placeholder="Notes (optional)" data-id="charlie"></textarea></div>
+<div class="card" id="tempo"><h3><span class="t">walk tempo</span> Walk tempo and dance: a step every 2 beats, every beat, or a dance-walk?</h3><p class="ctx">Jade, Strutting. At ~146 BPM a natural walk fits a step every 2 beats (played a little slower than real: an unhurried swagger). A step on every beat needs the walk 1.6x faster (a quick strut). Skip = a playful skipping dance-walk, e.g. for her paint run across the bridge. Only the walk part differs (1.9-5.3 s and 8.4-9.6 s).</p><div class="bar"><span class="lbl">version</span><button data-v="0">step every 2 beats</button><button data-v="1">step on every beat</button><button data-v="2">Skip (dance-walk)</button></div><div class="stage"></div><div class="bar"><span class="lbl">jump</span><button data-j="0.0">idle</button><button data-j="1.9">walk</button><button data-j="5.3">run</button><button data-j="8.4">walk again</button><button data-j="9.6">stop</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="opts"><label><input type="radio" name="tempo" value="0"> Every 2 beats<span class="rec">suggested</span></label><label><input type="radio" name="tempo" value="1"> Every beat</label><label><input type="radio" name="tempo" value="2"> Skip dance-walk for the bridge paint run</label></div><textarea placeholder="Notes (optional)" data-id="tempo"></textarea></div>
+<div class="card" id="drop"><h3><span class="t">86.385-88.033</span> The drop&#x27;s first stretch: current motion vs the canonical sets</h3><p class="ctx">Current = the blocky figures&#x27; own motion moved onto the smooth bodies (a shuffle in place, then standing). Canonical = they arrive on the beat (Jade on 86.408, Max and Charlie on the 86.819 cut) and plant; Jade&#x27;s three slashes are kept exactly (upper body) on planted legs; Max and Charlie push off at 87.85 toward the amp / the lip. Same blocking (they end where the master has them). Two cameras: the real drop shot, and a close front view on a plain floor so you can see the feet. Washed-out heroes / bun / empty hands: other work in progress.</p><div class="bar"><span class="lbl">version</span><button data-v="0">drop shot: current</button><button data-v="1">drop shot: canonical</button><button data-v="2">close: current</button><button data-v="3">close: canonical</button></div><div class="stage"></div><div class="bar"><span class="lbl">jump</span><button data-j="0.0">86.4</button><button data-j="0.42">86.8 cut</button><button data-j="1.1">87.5</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="opts"><label><input type="radio" name="drop" value="0"> Canonical sets (arrive on the beat, planted slash)<span class="rec">suggested</span></label><label><input type="radio" name="drop" value="1"> Keep the current motion</label></div><textarea placeholder="Notes (optional)" data-id="drop"></textarea></div>
+  <details class="done" id="done"><summary>Decided</summary>
+    <h4>Decided 2026-12-02 (drop2 page)</h4>
+    <ul>
+      <li>Smooth band for all of act 3; bodies differ so motion is re-thought (this page).</li>
+      <li>Jade: hair down + both pencils in hand after the drop. Max: right hand resting on the guitar body while walking. Charlie: guitar slung on his back from the drop.</li>
+      <li>One held fretting chord shape is fine; singing / idle acting = subtext + one shift, never word-by-word gestures; no paid mocap.</li>
+    </ul>
+  </details>
+</main>
+<div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const V='mc1-2026-12-02'; const Q={"canon": {"title": "The approach: one canonical walk/run/idle per character, natural gait locked to the beat", "opts": ["Yes: canonical sets, natural gait on the beat, dance only on the stage and at the victory", "More dance: dance-walks in the puzzle rooms too", "Less: no beat-locking, just natural walking"], "vids": []}, "jade": {"title": "Jade's canonical idle / walk / run", "opts": ["Strutting", "Elated", "Neutral"], "vids": [["jade_strutting", "Strutting (swagger, leaned back)"], ["jade_elated", "Elated (springy, big arms)"], ["jade_neutral", "Neutral (plain)"]]}, "max": {"title": "Max's canonical idle / walk / run", "opts": ["Proud", "Heavyset", "Neutral"], "vids": [["max_proud", "Proud (straight back, measured)"], ["max_heavyset", "Heavyset (more weight)"], ["max_neutral", "Neutral (plain)"]]}, "charlie": {"title": "Charlie's canonical idle / walk / run", "opts": ["Hands in pockets walk + plain run", "Hands in pockets throughout", "Swing shoulders", "Neutral"], "vids": [["charlie_rec", "Hands in pockets + plain run"], ["charlie_handsinpockets", "Hands in pockets (run too)"], ["charlie_swingshoulders", "Swing shoulders (swagger)"], ["charlie_neutral", "Neutral (plain)"]]}, "tempo": {"title": "Walk tempo and dance: a step every 2 beats, every beat, or a dance-walk?", "opts": ["Every 2 beats", "Every beat", "Skip dance-walk for the bridge paint run"], "vids": [["jade_strutting", "step every 2 beats"], ["jade_strutting_onbeat", "step on every beat"], ["jade_skip", "Skip (dance-walk)"]]}, "drop": {"title": "The drop's first stretch: current motion vs the canonical sets", "opts": ["Canonical sets (arrive on the beat, planted slash)", "Keep the current motion"], "vids": [["drop_cur", "drop shot: current"], ["drop_rec", "drop shot: canonical"], ["rb_drop_cur", "close: current"], ["rb_drop_rec", "close: canonical"]]}};
+let active=null;
+for(const id of Object.keys(Q)){
+  const card=document.getElementById(id), q=Q[id]; if(!q.vids.length)continue;
+  const ab=ABSwitch.create({stage:card.querySelector('.stage'),version:V}); const vs=[]; let ia=0, rate=1;
+  q.vids.forEach(([k,l])=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.preload='auto'; v.setAttribute('src','media/'+k+'_'+V+'.mp4'); ab.add(v,l); vs.push(v);
+    v.addEventListener('play',()=>{if(v.playbackRate!==rate)v.playbackRate=rate; active=ctl;});});
+  ab.start(vs[0]);
+  const btn=card.querySelectorAll('button[data-v]');
+  const go=i=>{ia=i; ab.show(vs[i]); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); active=ctl;};
+  btn.forEach((b,i)=>b.onclick=()=>go(i)); btn[0].setAttribute('aria-pressed',true);
+  card.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{active=ctl; ab.jump(+b.dataset.j);});
+  const rb=card.querySelectorAll('button[data-r]');
+  rb.forEach(b=>b.onclick=()=>{rate=+b.dataset.r; for(const v of vs)v.playbackRate=rate; rb.forEach(x=>x.setAttribute('aria-pressed',x===b));}); rb[0].setAttribute('aria-pressed',true);
+  card.querySelector('.stage').addEventListener('click',()=>{active=ctl;});
+  const ctl={next:()=>go((ia+1)%vs.length),toggle:()=>ab.toggle()};
+}
+document.addEventListener('keydown',e=>{if(!active||e.repeat||/TEXTAREA|INPUT/.test(e.target.tagName))return;
+  if(e.key==='v'||e.key==='V'){active.next(); e.preventDefault();} else if(e.key===' '){active.toggle(); e.preventDefault();}});
+const KEY='motion-canon-decisions-v1'; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+const ids=Object.keys(Q);
+const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
+const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state)); mark();};
+for(const id of ids){const card=document.getElementById(id), s=state[id]||{};
+  if(s.choice!==undefined)card.querySelector('input[type=radio][value="'+s.choice+'"]').checked=true;
+  card.querySelector('textarea').value=s.note||'';
+  card.addEventListener('change',e=>{if(e.target.type==='radio'){(state[id]||={}).choice=+e.target.value; save();}});
+  card.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state[id]||={}).note=e.target.value; save();}});}
+mark();
+function exportAnswers(){
+  const lines=['Decisions (docs/pages/motion_canon_local, page '+V+'):']; let any=false;
+  for(const id of ids){if(!answered(id))continue; any=true; const s=state[id];
+    lines.push('- '+Q[id].title+': '+(s.choice!==undefined?Q[id].opts[s.choice]:'(no option picked)')+((s.note||'').trim()?' — '+s.note.trim().replace(/\n+/g,' / '):''));}
+  if(!any)lines.push('(nothing answered yet)');
+  document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
+}
+function copyOut(){const t=document.getElementById('outText'); t.select(); navigator.clipboard?.writeText(t.value).then(()=>document.getElementById('copied').textContent='Copied.',()=>{document.execCommand('copy'); document.getElementById('copied').textContent='Copied.';});}
+</script></body></html>

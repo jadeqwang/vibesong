@@ -1,0 +1,3 @@
+{"format": "playthru-loco-seq-v1", "_doc": "canonical-set demo: idle 1 bar, walk (half-time, step every 2 beats) 2 bars, run (step every beat) 2 bars, idle 1 bar; verse 2 music 94.204-",
+ "beats": "../../analysis/timing.json", "start_beat": 224, "xfade_s": 0.35, "pre_s": 0.4, "heading_deg": 0,
+ "seq": [["idle", 4], ["walk", 8], ["run", 8], ["walk", 4], ["idle", 4]]}

@@ -1,0 +1,10 @@
+takes/
+anim/
+out/
+drop/takes/
+drop/anim/
+drop/cur_anim/
+godot/.godot/
+godot/addons
+godot/import.log
+*.report.json
