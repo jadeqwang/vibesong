@@ -226,3 +226,14 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Jade after the drop: hair DOWN + both canonical pencils in her hands, as in the master (no bun).
 - Max's guitar while walking: right hand rests on the guitar body.
 - Small stone in front of the FIXTURES slab: blank, like the master (no "> level up reality").
+
+## 2026-12-02 (Jade, page motion_canon_local mc1-2026-12-02)
+- Canonical locomotion sets per character (approach) implicitly accepted: she picked sets.
+- Jade: ELATED (100STYLE). Note: "a little bit of something extra voxel thorns on her hand" -> find and remove.
+- Max: PROUD, but his right arm is weird in Proud (Heavyset's right arm is correct) -> fix; his guitar strap is loose and flows
+  around him weirdly -> strap must sit taut/natural.
+- Charlie: none picked. "he seems too hunched and 'hands in pockets' isn't even hands in pockets. can you make his body have a normal
+  upright posture before animating?" -> fix his rest posture upright first, then re-offer sets (with real hands in pockets if offered).
+- Walk tempo: Skip dance-walk for the bridge paint run (natural walk on 2 beats elsewhere, per the doc).
+- Drop first stretch 86.4-88.033: keep CURRENT motion for now; "neither canonical nor current motion are good. current is slightly
+  better. Can you find a way to make them more natural?"
