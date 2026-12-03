@@ -40,3 +40,8 @@ Brief: coordinator option A from docs/handoff_2026-12-02_round6.md. $0. No commi
   (engine | native gw2 v7 feet | native gw3 v8 feet, jump buttons 82.1/83.0/84.4, speed 1/0.5/0.25x; abswitch version 'gw3-v8-2026-12-02'),
   media/native_gw3.mp4 (gitignored, composite like gw2's), crops_gw3.jpg + metrics_gw3.json (not ignored, like stills_gw2.jpg). JS parses, refs exist.
   Page no longer shows oracle/gw1 buttons (files kept in media/).
+- 12-03 13:52 PNG stills s7 (PRESET v7) vs s8 (v8), k 30/75/120, --native all: world (hero mask +24 px excluded) 5 / 333 / 25 px differ,
+  max 1 / 1 / 21 levels (the 21 = a few px of hero shadow/contact outside the mask) -> world pixel-identical; only the heroes change.
+  The nat3-vs-nat2 mp4 world residual (dE 0.98) is encoder noise. DONE. Nothing committed (coordinator commits).
+  Disk to free later (scratch, not used by the page): out/pd_v7, out/pd_v8 (259 MB pose json each + show/), out/s7, out/s8, out/nat3/show_mp4.
+  Keep out/nat3/show (PNGs: page crops + future PNG-level comparisons), out/nat3tj.
