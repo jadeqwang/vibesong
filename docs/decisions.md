@@ -265,3 +265,6 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Face route: B = rebuild the head as a clean retopologised game head with full face shapes (8-12 agent-days, $0; most "made in a 3D
   modeler"; some risk of face-shape drift).
 - Order: Jade first; Max and Charlie only after she approves hers.
+- (Jade, 2026-12-03) "we definitely want faceit": use the Faceit Blender add-on (superhivemarket.com/products/faceit) for route B and
+  all future game-character faces. Jade buys it (Claude can't purchase); suggested tier Faceit 2.3 ($99, unlimited expressions; 1.8 = $78
+  ARKit-only). She wished she'd known about it earlier.
