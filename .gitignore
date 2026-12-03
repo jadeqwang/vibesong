@@ -104,3 +104,5 @@ bakeoff/drop_oracle/world_v2c/*
 /bakeoff/face_r1/_dl/
 /bakeoff/face_r1/*.blend
 /bakeoff/face_r1/*.blend1
+# (st) stage FX engine dump (regenerable: tools/dump_fx_st.mjs)
+bakeoff/drop_oracle/fx_st/

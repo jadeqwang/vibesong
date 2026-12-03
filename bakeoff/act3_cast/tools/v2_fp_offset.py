@@ -6,10 +6,10 @@
 import json, sys, os, numpy as np
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = json.load(open(f'{R}/../drop_oracle/world_v2a/hero_tracks.json')); T = np.array(H['t'], float)
-D = json.load(open(sys.argv[1])); C = D['characters']['jade']; P = np.array(C['pos']); t = np.array(C['t']); ji = {n: i for i, n in enumerate(C['joints'])}
+D = json.load(open(sys.argv[1])); C = D['characters']['jade']; P = np.array([[[np.nan] * 3 if q is None else q for q in fr] if fr is not None else [[np.nan] * 3] * len(C['joints']) for fr in C['pos']], float); t = np.array(C['t']); ji = {n: i for i, n in enumerate(C['joints'])}   # (ms) hidden frames = None
 cur = json.load(open(f'{R}/cast/v2_fp_offset.json'))['offset'] if os.path.exists(f'{R}/cast/v2_fp_offset.json') else [0, 0, 0]
 d = []
-for tt in np.arange(103.60, 104.79, 1 / 30):
+for tt in np.arange(103.60, 104.57, 1 / 30):   # (ms) Jade is not drawn 104.58-104.803 (no pose in the dump there)
     k = int(np.argmin(abs(T - tt))); cam = np.array(H['cam'][k]['pos']) / 44.375; j = int(np.argmin(abs(t - tt)))
     head = P[j, ji['Head']]; fw = P[j, ji['HeadTop_End']] - head; nk = head - P[j, ji['Neck']]
     f2 = np.cross(P[j, ji['LeftShoulder']] - P[j, ji['RightShoulder']], [0, 1, 0]); f2 /= np.linalg.norm(f2)   # facing (left x up)

@@ -7,23 +7,31 @@
  "timemap": "tm_drop_jade.json",
  "ground_y": 0.0,
  "clips": {
-  "song_t0": 86.39166666666667,
+  "song_t0": 85.8,
   "segments": [
    {
     "id": "drop_a1",
-    "song": "../anim/drop_a1_jade.glb",
-    "song_t0": 86.39166666666667,
-    "from": 86.39166666666667,
-    "blend_s": 0.1,
-    "source": "engine dump retarget (takes/drop_a1_jade.json)"
+    "song": "../../motion_swap/anim/ms_drop_jade.glb",
+    "song_t0": 85.8,
+    "from": 85.8,
+    "blend_s": 0.001,
+    "source": "override cast/motion_sources.json"
    },
    {
     "id": "drop_a2",
-    "song": "../anim/drop_a2_jade.glb",
-    "song_t0": 87.9,
+    "song": "../../motion_swap/anim/ms_drop_jade.glb",
+    "song_t0": 85.8,
     "from": 87.95,
     "blend_s": 0.08,
-    "source": "engine dump retarget (takes/drop_a2_jade.json)"
+    "source": "override cast/motion_sources.json"
+   },
+   {
+    "id": "ms_drop2",
+    "song": "../../motion_swap/anim/ms_drop2_jade.glb",
+    "song_t0": 89.8,
+    "from": 89.9,
+    "blend_s": 0.2,
+    "source": "added (motion_sources.json)"
    },
    {
     "id": "v2_room2",
@@ -34,20 +42,60 @@
     "source": "engine dump retarget (takes/v2_room2_jade.json)"
    },
    {
+    "id": "ms_v2r2",
+    "song": "../../motion_swap/anim/ms_v2r2_jade.glb",
+    "song_t0": 94.95,
+    "from": 96.667,
+    "blend_s": 0.001,
+    "source": "added (motion_sources.json)"
+   },
+   {
     "id": "v2_roomB",
-    "song": "../anim/v2_roomB_jade.glb",
+    "song": "../../motion_swap/anim/ms_v2rb_jade.glb",
     "song_t0": 101.0,
     "from": 101.0,
     "blend_s": 0.001,
-    "source": "engine dump retarget (takes/v2_roomB_jade.json)"
+    "source": "override cast/motion_sources.json"
+   },
+   {
+    "id": "ms_rb_tripod",
+    "song": "../anim/v2_roomB_jade.glb",
+    "song_t0": 101.0,
+    "from": 103.2,
+    "blend_s": 0.2,
+    "source": "added (motion_sources.json)"
+   },
+   {
+    "id": "ms_v2rb2",
+    "song": "../../motion_swap/anim/ms_v2rb_jade.glb",
+    "song_t0": 101.0,
+    "from": 105.3,
+    "blend_s": 0.2,
+    "source": "added (motion_sources.json)"
+   },
+   {
+    "id": "st_band",
+    "song": "../anim/st_band_jade.glb",
+    "song_t0": 109.625,
+    "from": 109.6,
+    "blend_s": 0.001,
+    "source": "engine dump retarget (takes/st_band_jade.json)"
+   },
+   {
+    "id": "st_t1",
+    "song": "../anim/st_t1_jade.glb",
+    "song_t0": 110.45,
+    "from": 110.45,
+    "blend_s": 0.001,
+    "source": "engine dump retarget (takes/st_t1_jade.json)"
    }
   ]
  },
- "start_t": 86.39166666666667,
+ "start_t": 85.8,
  "present_from": -1000000000.0,
  "active_range": [
-  86.39166666666667,
-  107.2
+  85.8,
+  112.5
  ],
  "placement": {
   "mode": "none"
@@ -59,6 +107,10 @@
   "drift_m": [
    0.12,
    0.2
+  ],
+  "ref_range": [
+   -1000000000.0,
+   "end_before:st_band"
   ]
  },
  "springs": {
@@ -8533,6 +8585,71 @@
    ],
    "meshes": [
     "hair"
+   ]
+  },
+  {
+   "type": "reach",
+   "hand": "Right",
+   "id": "st_mic",
+   "windows": [
+    {
+     "window": [
+      109.6,
+      110.45
+     ],
+     "blend_in_s": 0.001,
+     "blend_out_s": 0.001,
+     "target": {
+      "space": "bone",
+      "bone": "Head",
+      "point": [
+       -0.016,
+       -0.1244,
+       0.2483
+      ],
+      "d": [
+       0.0,
+       0.9906,
+       0.1368
+      ],
+      "n": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "max_wrist_deg": 60,
+     "lean_deg": 0
+    },
+    {
+     "window": [
+      112.005,
+      112.6
+     ],
+     "blend_in_s": 0.15,
+     "blend_out_s": 0.001,
+     "target": {
+      "space": "bone",
+      "bone": "Head",
+      "point": [
+       -0.016,
+       -0.1244,
+       0.2483
+      ],
+      "d": [
+       0.0,
+       0.9906,
+       0.1368
+      ],
+      "n": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "max_wrist_deg": 60,
+     "lean_deg": 0
+    }
    ]
   },
   {

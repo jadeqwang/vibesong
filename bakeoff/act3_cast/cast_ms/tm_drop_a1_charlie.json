@@ -1,0 +1,35 @@
+{
+ "format": "playthru-timemap-v1",
+ "_doc": "contacts of takes/drop_a1_charlie.json (skel2take sole flags), song time",
+ "tA": 86.39166666666667,
+ "song_range": [
+  86.39166666666667,
+  88.05
+ ],
+ "contacts": {
+  "left": [
+   [
+    86.39167,
+    86.9
+   ],
+   [
+    87.14167,
+    87.94167
+   ]
+  ],
+  "right": [
+   [
+    86.39167,
+    86.475
+   ],
+   [
+    86.775,
+    87.15833
+   ],
+   [
+    87.36667,
+    88.01667
+   ]
+  ]
+ }
+}

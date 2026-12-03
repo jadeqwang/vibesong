@@ -172,8 +172,8 @@ static func glob(t: float, cam: Dictionary, shot: Dictionary, ctx: Dictionary = 
 	var sd := sun_dir(t, L, R)
 	var k8 := k8_on(t); var r5 := r5_on(t)
 	# build.js applyLook (base) -> k08b.js post (TOD lights, rim) -> look.js LookPass.begin / _beginR5 (in effect during the chain)
-	var par := {"dof": float(L["dofAmount"]) * float(L["dof"]), "focus": LG._dist(p, fpt), "bloom": 0.35 * float(L["bloom"]), "ao": L["ao"], "atmos": L["atmos"], "distOffset": float(L.get("hazeStart", 0.0)), "rays": L["rays"]}
-	var dofB := 0.0
+	var par := {"dof": float(L["dofAmount"]) * float(L["dof"]), "focus": LG._dist(p, fpt), "bloom": float(L.get("bloomAmt", 0.35)) * float(L["bloom"]), "ao": L["ao"], "atmos": L["atmos"], "distOffset": float(L.get("hazeStart", 0.0)), "rays": L["rays"]}
+	var dofB := 0.0   # (st) params.bloom = (L.bloomAmt ?? 0.35) * L.bloom (build.js applyLook; the battle passes bloomAmt)
 	for b in BEATS:
 		if t >= b[0] and t < b[1]: dofB = maxf(dofB, b[2] * minf(1.0, minf((t - b[0]) / 0.25, (b[1] - t) / 0.25)))
 	if dofB > 0.0 and float(L["dof"]) > 0.0: par["dof"] = maxf(par["dof"], dofB * float(L["dof"]))

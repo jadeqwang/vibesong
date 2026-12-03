@@ -1,0 +1,45 @@
+{
+ "landmarks": {
+  "le": [
+   0.0436,
+   1.4278
+  ],
+  "re": [
+   -0.0301,
+   1.4278
+  ],
+  "chin": [
+   0.0067,
+   1.348
+  ]
+ },
+ "mid_x": 0.0067,
+ "eye_k": 1.25,
+ "cute": {
+  "l-eye-scale-incr": 0.6,
+  "r-eye-scale-incr": 0.6,
+  "l-eye-height2-incr": 0.6,
+  "r-eye-height2-incr": 0.6,
+  "head-round": 0.6,
+  "head-age-decr": 1.0,
+  "head-fat-incr": 0.3,
+  "chin-prominent-decr": 0.6,
+  "chin-width-decr": 0.3,
+  "nose-scale-horiz-decr": 1.0,
+  "nose-scale-vert-decr": 1.0,
+  "nose-scale-depth-decr": 1.0,
+  "nose-point-width-decr": 1.0,
+  "nose-volume-decr": 0.8,
+  "nose-flaring-decr": 1.0,
+  "mouth-scale-horiz-decr": 0.6,
+  "mouth-lowerlip-volume-decr": 1.0,
+  "mouth-upperlip-volume-decr": 1.0,
+  "mouth-lowerlip-height-decr": 0.6,
+  "mouth-upperlip-height-decr": 0.6,
+  "l-eye-bag-decr": 1.0,
+  "r-eye-bag-decr": 1.0,
+  "l-eye-eyefold-down": 0.0,
+  "r-eye-epicanthus-in": 0.0
+ },
+ "face_halfw": 0.056
+}

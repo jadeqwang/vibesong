@@ -25,6 +25,7 @@ const RoomA = preload("res://builders/act3/rooma_w.gd")
 
 const V2_T0 := 94.204
 const T_B := 101.0
+const V2_T1 := 107.22   # (st)
 const HERO_TRACKS := "res://../drop_oracle/world_v2a/hero_tracks.json"
 # talos_plan.js R2 / R2_5
 const R2 := {"TOP": 10.0, "TER": {"x0": 652.0, "x1": 905.0, "z0": 300.0, "z1": 422.0, "y": 44.0}, "LANE": {"jade": 348.0, "charlie": 392.0, "max": 312.0},
@@ -178,7 +179,7 @@ func bridge_at(t: float) -> float:
 
 # ================================================================================== update
 func update(t: float, S) -> void:
-	if t < V2_T0 - 1e-6: return
+	if t < V2_T0 - 1e-6 or t >= V2_T1: return   # (st) the verse ends with the K shot's s2 (107.2); st_bhv takes the stage from 109.6
 	for k in other_ids: S.set_visible(k, false)   # R.begin(): the talos_r4 root's children (Room A) hidden; each room shows its own
 	if s101 != "": S.set_visible(s101, false)
 	var c: Dictionary

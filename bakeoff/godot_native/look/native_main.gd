@@ -118,6 +118,7 @@ var bloom_hp: ShaderMaterial
 var bloom_comp: ShaderMaterial
 var post_k8: ShaderMaterial   # (k8) the half-2 post quad shader (look/shaders/post3d_k8.gdshader), swapped in for t >= 86.385
 var post_q: MeshInstance3D    # (k8) the full-screen post quad
+var fxlook_mats: Array = []   # (st) blended FX materials that take look.js pair grade + split tone (u_fxlook)
 const LK8 = preload("res://builders/act3/look_k8.gd")   # (k8)
 
 func _build_viewports() -> void:
@@ -456,6 +457,12 @@ func _build_native() -> void:
 		mnode.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if A.has("nocast") and str(o["id"]).begins_with(str(A["nocast"])): node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # (v2) debug: --nocast <native id prefix>
 		node.layers = 1; mnode.layers = 2
+		# (st) blended FX volumes (additive, or blended + depthWrite false + noAO: the stage cones / pools) never touch the engine's mask: additive
+		# blending leaves rtScene alpha (hero = .5) ~unchanged, and GTAO hides noAO meshes. Drawn opaque into the mask pass they occluded the heroes
+		# (no hero exemption from the warm-plaster grade / pair grade, no AO) -> layer 0 = not in the mask pass. --fxmask 1 = old behaviour.
+		var om = o["mat"]
+		if A.get("fxmask", "0") != "1" and om.get("transparent", false) and not om.get("depthWrite", true) and (int(om.get("blending", 1)) == 2 or o.get("noAO", false)): mnode.layers = 0
+		if om.get("fxlook", false) and A.get("fxlook", "1") == "1" and pair[0] is ShaderMaterial: fxlook_mats.append(pair[0]); pair[0].set_shader_parameter("u_fx_mask", svmask.get_texture())   # (st) LookPass colour terms on blended FX (_st_dbg)
 		node.extra_cull_margin = 16384.0 if o.has("voidwall") else 64.0; mnode.extra_cull_margin = node.extra_cull_margin
 		var xform = _xf(o["matrix"]); node.transform = xform; mnode.transform = xform
 		root3d.add_child(node); root3d.add_child(mnode)
@@ -631,6 +638,7 @@ func _process(_dt: float) -> void:
 		_set_camera(p["cam"])
 		_set_world(t, int(p["k"]), int(p["i"]))
 		for H in heroes: H.pose_at(t)
+	_st_dbg()
 	if t >= DROP_T0 - 1e-6 and drop_heroes != "godot":   # (drop) the Godot cast has no act3.drop motion yet
 		for H in heroes: H.visible = false
 	for S in smooth_heroes:   # (smooth) the act-3 smooth cast takes over at the drop
@@ -644,6 +652,22 @@ func _process(_dt: float) -> void:
 	if i == int(p["n"]) - 1:
 		_set_ui(int(p["k"]))
 		pending = out_dir.path_join(("f%04d.png" % int(p["k"])) if not A.has("mode") else ("f%04d_%s.png" % [int(p["k"]), A["mode"]]))
+
+# (st) debug single-term A/B (defaults unchanged): --stdbg nocs / nocone / nopool (any combination), applied after the world / look of the sub-frame
+func _st_dbg() -> void:
+	if not fxlook_mats.is_empty():   # (st) copy this sub-frame's LookPass pair grade / split tone onto the blended FX (drawn after the post quad)
+		var on = post_q != null and post_q.material_override == post_k8 and bool(post_k8.get_shader_parameter("u_look_on"))
+		for fm in fxlook_mats:
+			fm.set_shader_parameter("u_fxlook", on)
+			if on:
+				for kk in [["u_fx_pair_on", "u_pair_on"], ["u_fx_pair_amt", "u_pair_amt"], ["u_fx_pair_a", "u_pair_a"], ["u_fx_pair_b", "u_pair_b"], ["u_fx_prot_l", "u_prot_l"], ["u_fx_prot_sat", "u_prot_sat"], ["u_fx_split", "u_split"], ["u_fx_key", "u_key"], ["u_fx_fill", "u_fill"]]:
+					fm.set_shader_parameter(kk[0], post_k8.get_shader_parameter(kk[1]))
+	var dbg = str(A.get("stdbg", ""))
+	if dbg == "": return
+	if dbg.find("nocs") >= 0: final_mat.set_shader_parameter("uCsOn", 0.0)
+	for pk in matpairs.keys():
+		if (dbg.find("nocone") >= 0 and str(pk).begins_with("n:stfx_cone")) or (dbg.find("nopool") >= 0 and str(pk).begins_with("n:stfx_pool")):
+			for pm in matpairs[pk]: pm.set_shader_parameter("u_opacity", 0.0)
 
 func _set_ui(k: int) -> void:
 	if reticle != null:   # (v2fx) crosshair state of this frame's last sub-frame (v2_fx_bhv)
@@ -756,6 +780,7 @@ func _set_world(t: float, k: int, i: int) -> void:
 		var lm0 = L["m"][i0]; var lm1 = L["m"][i1]; var lw = w
 		if SL != null and SL.has(u):   # (bhv) native light state at t: {i, c, g, tg, m}
 			l0 = SL[u]; l1 = SL[u]; inten = float(l0["i"]); lm0 = l0["m"]; lm1 = l0["m"]; lw = 0.0
+		if _spot(u) != null: _set_spot(u, l0, l1, inten, lm0, lm1, lw); continue   # (st) three.js SpotLight (the stage spots) -> Godot SpotLight3D
 		if l0["g"] != null:   # hemisphere
 			skymat.set_shader_parameter("u_hemi_sky", _v3(l0["c"])); skymat.set_shader_parameter("u_hemi_ground", _v3(l0["g"])); skymat.set_shader_parameter("u_hemi_i", 0.0 if (A.get("mode", "").find("amb0") >= 0 or A.get("mode", "").find("hemi0") >= 0) else inten)   # (v2look) hemi0: hemi off
 			continue
@@ -895,6 +920,34 @@ func _burst_step(t: float) -> int:
 		var d = abs(float(ts[j]) - t)
 		if d < bd: bd = d; best = j
 	return best
+
+## (st) the stage spots (props.js P.spots: three.js SpotLight, castShadow false) as Godot SpotLight3D nodes, by light uuid (manifest
+## type SpotLight). Same distance falloff in both renderers (pow(d, -decay) x (1 - (d / distance)^4)^2): Godot metres = engine / U, so
+## energy = i x U^-decay (no 1/PI here: measured, see _set_spot). Angular falloff: three smoothstep(cos angle, cos angle(1 - penumbra)) ~ Godot
+## 1 - rim^e, e = 1.97 (least squares for penumbra .45, angle .17-.2). Per-frame angle / penumbra / distance / decay from the record
+## (bhv light keys angle, pen, dist, decay) else the manifest's.
+var spot_nodes = {}
+func _spot(u: String):
+	if spot_nodes.has(u): return spot_nodes[u]
+	spot_nodes[u] = null
+	var man = JSON.parse_string(FileAccess.get_file_as_string(WD + "/manifest.json"))
+	for L in man.get("lights", []):
+		if str(L["uuid"]) == u and str(L["type"]) == "SpotLight":
+			var n = SpotLight3D.new(); n.name = "Spot_" + u.substr(0, 8); n.shadow_enabled = false; n.light_specular = float(A.get("spot_spec", "1")); n.visible = false   # (st LOOK) --spot_spec: debug (spec .3 vs 1 at s90: mean |diff| 0.09; the acoustic hot stripe was the cast guitar, gone in the CAST update)
+			spot_nodes[u] = {"n": n, "rec": L}
+	return spot_nodes[u]
+func _set_spot(u: String, l0: Dictionary, l1: Dictionary, inten: float, lm0, lm1, lw: float) -> void:
+	var S = spot_nodes[u]; var n: SpotLight3D = S["n"]; var r: Dictionary = S["rec"]
+	if inten <= 0.0 or l0.get("tg", null) == null or A.get("mode", "").find("spot0") >= 0: n.visible = false; return
+	var pos = _v3([lm0[12], lm0[13], lm0[14]]).lerp(_v3([lm1[12], lm1[13], lm1[14]]), lw)
+	var tg = _v3(l0["tg"]).lerp(_v3(l1["tg"] if l1.get("tg", null) != null else l0["tg"]), lw)
+	var dec = float(l0.get("decay", r.get("decay", 2.0)))
+	n.visible = true; n.light_color = Color(l0["c"][0], l0["c"][1], l0["c"][2]).linear_to_srgb()
+	n.light_energy = inten * pow(U, -dec) * float(A.get("spot_k", "1"))   # NOT / PI (unlike sun / fill): A/B w_st1 vs w_st2 (native_stage_world.md 09:50): x PI matches the master's lit floors (Max pool floor 143 vs master 145; /PI 87); --spot_k debug multiplier
+	n.spot_range = float(l0.get("dist", r.get("distance", 400.0))) / U; n.spot_attenuation = dec
+	n.spot_angle = rad_to_deg(float(l0.get("angle", r.get("angle", 0.2)))); n.spot_angle_attenuation = 1.97
+	var d = (tg - pos).normalized()
+	n.global_transform = Transform3D(Basis.looking_at(d, Vector3.UP if abs(d.y) < 0.99 else Vector3.RIGHT), pos / U)
 
 func _is_sun(u: String) -> bool:
 	var L = tracks["lights"][u]

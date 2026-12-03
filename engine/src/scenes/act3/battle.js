@@ -932,7 +932,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       const g = smooth(OPEN, OPEN + 0.3, t) * (1 - smooth(REVEAL + 0.6, END - 0.2, t));
       const look = LOOK({ dim: 1 - 0.32 * dark, rays: 0.4 * (1 - dark) + 0.08 * g, atmos: 1, dofAmount: 0.18, bloomAmt: 0.18 + 0.1 * dark + 0.06 * g, hemi: 1 + 0.15 * g, fill: 1.1 + 0.3 * g,
         exposure: 0.6 + 0.13 * g, sunWarm: 1 + 0.5 * g, sunGain: 1 + 0.15 * g, heroFill: 0.42 + 0.25 * g, heroRim: 0.55 + 0.2 * g, sat: 1.12 + 0.08 * g, ...(sh.look || {}) });
-      if (globalThis.__ST_BTL) globalThis.__ST_BTL.last = { t, tw, pos, sh, H, S, dark, look, shadowExtent: sh.ext || 360 };   // (st dump hook)
+      if (globalThis.__ST_BTL) globalThis.__ST_BTL.last = { t, tw, pos, sh, H, S, dark, look, shadowExtent: sh.ext || 360, spotsIn: P.spots.map((sp) => [sp.light.intensity, sp.cone.material.opacity, sp.pool.material.opacity, sp.cone.visible ? 1 : 0, sp.pool.visible ? 1 : 0]), checkerIn: [FX.checker.visible ? 1 : 0, FX.checker.material.opacity, ...FX.checker.position.toArray(), FX.checker.scale.x, FX.checker.scale.y] };   // (st dump hook)
       return { camera, target: sh.tgt, focus: sh.focus || sh.tgt, look, shadowExtent: sh.ext || 360, ui2d: bui.ui2d, noSubs: battleOwnsSubs(t) };
     },
   });

@@ -60,6 +60,7 @@ const TREE := "res://data/v2fx/glitch_tree.json"
 const TAIL_EMI := [1.0, 0.6866853124288864, 0.06847816983662762]   # firefly tail #ffd84a (linear)
 const CAP_S2 := 1.15 * HS * 1.3                         # Room 2 free cap scale (cs * 1.3)
 const CAP_FREE_K := 1.3                                 # (st, Jade 12-03 "like the master") glTF thrown cap in flight: 1.3x its real size (eased in/out at release/catch)
+const V2_END := 107.22                                  # (st) last verse-2 frame rendered natively: s2 = 107.2
 const CAP2_K := 2.0                                     # (st, Jade 12-03) the spare cap: 2x his worn cap, as the master
 const SEEDS := {"ladybug": 1.0, "beetle": 2.0, "moth": 3.0, "firefly": 5.0}
 
@@ -225,7 +226,7 @@ func update(t: float, S) -> void:
 		var pm: MeshInstance3D = G["pm"]
 		for tw in G["tw"]: tw.top_level = true; tw.visible = pm.visible; tw.global_transform = pm.global_transform
 		if _c2 != null: for n in _c2: n.visible = false
-	if src == "off": return
+	if src == "off" or t >= V2_END: return   # (st) verse 2 ends with the swirl frames (s1-s2 107.1667-107.2); the battle scene from 109.6 is stage_fx_bhv's
 	if t < TB0: _room2(t, S)
 	else: _roomb(t, S)
 	_billboards(S, cam_q(S, t))

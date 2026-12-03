@@ -1,0 +1,71 @@
+{
+ "jade": {
+  "le": [
+   0.04360000044107437,
+   -0.03757205232977867,
+   1.4278000593185425
+  ],
+  "re": [
+   -0.03009999915957451,
+   -0.037963852286338806,
+   1.4278000593185425
+  ],
+  "chin": [
+   0.0066999997943639755,
+   -0.029208742082118988,
+   1.3480000495910645
+  ],
+  "front_y": -0.05261155962944031,
+  "skin_srgb": [
+   0.9215686917304993,
+   0.8156863451004028,
+   0.7529412508010864
+  ]
+ },
+ "fit": {
+  "sx": 0.833964701207853,
+  "sy": 0.9122807826553466,
+  "sz": 0.9905968641028402,
+  "eye_k": 1.25
+ },
+ "units": [
+  "eye-left-closure",
+  "eye-right-closure",
+  "mouth-open",
+  "mouth-corner-puller",
+  "mouth-pursing",
+  "eyebrows-left-inner-up",
+  "eyebrows-right-inner-up",
+  "eyebrows-left-up",
+  "eyebrows-right-up",
+  "eye-left-slit",
+  "eye-right-slit",
+  "mouth-elevation"
+ ],
+ "cute": {
+  "l-eye-scale-incr": 0.6,
+  "r-eye-scale-incr": 0.6,
+  "l-eye-height2-incr": 0.6,
+  "r-eye-height2-incr": 0.6,
+  "head-round": 0.6,
+  "head-age-decr": 1.0,
+  "head-fat-incr": 0.3,
+  "chin-prominent-decr": 0.6,
+  "chin-width-decr": 0.3,
+  "nose-scale-horiz-decr": 1.0,
+  "nose-scale-vert-decr": 1.0,
+  "nose-scale-depth-decr": 1.0,
+  "nose-point-width-decr": 1.0,
+  "nose-volume-decr": 0.8,
+  "nose-flaring-decr": 1.0,
+  "mouth-scale-horiz-decr": 0.6,
+  "mouth-lowerlip-volume-decr": 1.0,
+  "mouth-upperlip-volume-decr": 1.0,
+  "mouth-lowerlip-height-decr": 0.6,
+  "mouth-upperlip-height-decr": 0.6,
+  "l-eye-bag-decr": 1.0,
+  "r-eye-bag-decr": 1.0,
+  "l-eye-eyefold-down": 0.0,
+  "r-eye-epicanthus-in": 0.0
+ }
+}

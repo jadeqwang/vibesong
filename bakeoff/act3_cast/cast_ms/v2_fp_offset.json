@@ -1,0 +1,8 @@
+{
+ "_doc": "median (engine FP camera - smooth Jade eye) 103.6-104.79 from ../godot_native/out/act3_cast/v2c5.pose.json (tools/v2_fp_offset.py); spread p10/p90 per axis [[-0.165, 0.234, -0.106], [-0.12, 0.308, 0.144]]",
+ "offset": [
+  -0.1471,
+  0.2654,
+  -0.0583
+ ]
+}

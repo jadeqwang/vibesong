@@ -1,0 +1,1368 @@
+{
+"fx": [
+{
+"i": 0,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 1,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": true,
+"polygonOffsetFactor": -4,
+"alphaTest": 0,
+"map": true,
+"rep": [
+6.428571428571429,
+6
+],
+"uniforms": null
+},
+"geoType": "PlaneGeometry",
+"params": {
+"width": 90,
+"height": 84,
+"widthSegments": 1,
+"heightSegments": 1
+},
+"matrix": [
+1.45,
+0,
+0,
+0,
+0,
+1.2656542480726786e-16,
+-0.5700000000000001,
+0,
+0,
+1,
+2.220446049250313e-16,
+0,
+1358,
+10.25,
+496,
+1
+]
+},
+{
+"i": 1,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 2,
+"blending": 1,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": true,
+"polygonOffsetFactor": -4,
+"alphaTest": 0,
+"map": true,
+"rep": [
+16,
+1
+],
+"uniforms": null
+},
+"geoType": "RingGeometry",
+"params": {
+"innerRadius": 1,
+"outerRadius": 1.22,
+"thetaSegments": 64,
+"phiSegments": 1,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+2.220446049250313e-16,
+-1,
+0,
+0,
+1,
+2.220446049250313e-16,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 2,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 2,
+"blending": 1,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": true,
+"polygonOffsetFactor": -4,
+"alphaTest": 0,
+"map": true,
+"rep": [
+16,
+1
+],
+"uniforms": null
+},
+"geoType": "RingGeometry",
+"params": {
+"innerRadius": 1,
+"outerRadius": 1.22,
+"thetaSegments": 64,
+"phiSegments": 1,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+2.220446049250313e-16,
+-1,
+0,
+0,
+1,
+2.220446049250313e-16,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 3,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 2,
+"blending": 1,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": true,
+"polygonOffsetFactor": -4,
+"alphaTest": 0,
+"map": true,
+"rep": [
+16,
+1
+],
+"uniforms": null
+},
+"geoType": "RingGeometry",
+"params": {
+"innerRadius": 1,
+"outerRadius": 1.22,
+"thetaSegments": 64,
+"phiSegments": 1,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+2.220446049250313e-16,
+-1,
+0,
+0,
+1,
+2.220446049250313e-16,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 4,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 1,
+"depthWrite": true,
+"depthTest": false,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0.5,
+"map": true,
+"rep": [
+1,
+1
+],
+"uniforms": null
+},
+"geoType": "PlaneGeometry",
+"params": {
+"width": 1,
+"height": 1,
+"widthSegments": 1,
+"heightSegments": 1
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 5,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 1,
+"depthWrite": true,
+"depthTest": false,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0.5,
+"map": true,
+"rep": [
+1,
+1
+],
+"uniforms": null
+},
+"geoType": "PlaneGeometry",
+"params": {
+"width": 1,
+"height": 1,
+"widthSegments": 1,
+"heightSegments": 1
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 6,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 1,
+"depthWrite": true,
+"depthTest": false,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0.5,
+"map": true,
+"rep": [
+1,
+1
+],
+"uniforms": null
+},
+"geoType": "PlaneGeometry",
+"params": {
+"width": 1,
+"height": 1,
+"widthSegments": 1,
+"heightSegments": 1
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 7,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshStandardMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"emissive": [
+0,
+0,
+0
+],
+"emissiveIntensity": 1,
+"roughness": 0.8,
+"metalness": 0,
+"envMapIntensity": 1,
+"opacity": 1,
+"transparent": false,
+"vertexColors": true,
+"side": 0,
+"blending": 1,
+"depthWrite": true,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "BufferGeometry",
+"params": null,
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 8,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshStandardMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"emissive": [
+0,
+0,
+0
+],
+"emissiveIntensity": 1,
+"roughness": 0.8,
+"metalness": 0,
+"envMapIntensity": 1,
+"opacity": 1,
+"transparent": false,
+"vertexColors": true,
+"side": 0,
+"blending": 1,
+"depthWrite": true,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "BufferGeometry",
+"params": null,
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 9,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshStandardMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"emissive": [
+0,
+0,
+0
+],
+"emissiveIntensity": 1,
+"roughness": 0.8,
+"metalness": 0,
+"envMapIntensity": 1,
+"opacity": 1,
+"transparent": false,
+"vertexColors": true,
+"side": 0,
+"blending": 1,
+"depthWrite": true,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "BufferGeometry",
+"params": null,
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 10,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshStandardMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"emissive": [
+0,
+0,
+0
+],
+"emissiveIntensity": 1,
+"roughness": 0.8,
+"metalness": 0,
+"envMapIntensity": 1,
+"opacity": 1,
+"transparent": false,
+"vertexColors": true,
+"side": 0,
+"blending": 1,
+"depthWrite": true,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "BufferGeometry",
+"params": null,
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 11,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshStandardMaterial",
+"name": "",
+"color": [
+0.04817182422013895,
+0.04817182422013895,
+0.059511238155621766
+],
+"emissive": [
+0,
+0,
+0
+],
+"emissiveIntensity": 1,
+"roughness": 0.45,
+"metalness": 0.35,
+"envMapIntensity": 1,
+"opacity": 1,
+"transparent": false,
+"vertexColors": false,
+"side": 0,
+"blending": 1,
+"depthWrite": true,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "CylinderGeometry",
+"params": {
+"radiusTop": 1.5,
+"radiusBottom": 2.1,
+"height": 1,
+"radialSegments": 8,
+"heightSegments": 1,
+"openEnded": false,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 12,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+0.6366922722102659,
+2.4208567729952617,
+3
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 2,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "TorusGeometry",
+"params": {
+"radius": 1,
+"tube": 0.035,
+"radialSegments": 8,
+"tubularSegments": 72,
+"arc": 6.283185307179586
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 13,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+0.6366922722102659,
+2.4208567729952617,
+3
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 2,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "TorusGeometry",
+"params": {
+"radius": 1,
+"tube": 0.035,
+"radialSegments": 8,
+"tubularSegments": 72,
+"arc": 6.283185307179586
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 14,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+0.6366922722102659,
+2.4208567729952617,
+3
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 2,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "TorusGeometry",
+"params": {
+"radius": 1,
+"tube": 0.035,
+"radialSegments": 8,
+"tubularSegments": 72,
+"arc": 6.283185307179586
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 15,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+0.6366922722102659,
+2.4208567729952617,
+3
+],
+"opacity": 1,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 2,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "TorusGeometry",
+"params": {
+"radius": 1,
+"tube": 0.035,
+"radialSegments": 8,
+"tubularSegments": 72,
+"arc": 6.283185307179586
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 16,
+"type": "Mesh",
+"isInst": true,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1.775294966863192,
+2.0274800838061746,
+2.2
+],
+"opacity": 0.85,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 2,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "BoxGeometry",
+"params": {
+"width": 0.5,
+"height": 7,
+"depth": 0.5,
+"widthSegments": 1,
+"heightSegments": 1,
+"depthSegments": 1
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 17,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"opacity": 0.85,
+"transparent": true,
+"vertexColors": false,
+"side": 2,
+"blending": 1,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": true,
+"rep": [
+20,
+5.666666666666667
+],
+"uniforms": null
+},
+"geoType": "PlaneGeometry",
+"params": {
+"width": 120,
+"height": 34,
+"widthSegments": 1,
+"heightSegments": 1
+},
+"matrix": [
+2.220446049250313e-16,
+0,
+-1,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+2.220446049250313e-16,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 18,
+"type": "Mesh",
+"isInst": true,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+1,
+1
+],
+"opacity": 1,
+"transparent": false,
+"vertexColors": false,
+"side": 0,
+"blending": 1,
+"depthWrite": true,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "BoxGeometry",
+"params": {
+"width": 3,
+"height": 3,
+"depth": 3,
+"widthSegments": 1,
+"heightSegments": 1,
+"depthSegments": 1
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+},
+{
+"i": 19,
+"type": "Mesh",
+"isInst": false,
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+0.33956921184547517,
+0.883218242405504,
+1.6
+],
+"opacity": 0.35,
+"transparent": true,
+"vertexColors": false,
+"side": 2,
+"blending": 2,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": false,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"geoType": "SphereGeometry",
+"params": {
+"radius": 1,
+"widthSegments": 32,
+"heightSegments": 16,
+"phiStart": 0,
+"phiLength": 3.141592653589793,
+"thetaStart": 0,
+"thetaLength": 3.141592653589793
+},
+"matrix": [
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+}
+],
+"spots": [
+{
+"col": "#fff2d8",
+"cone": {
+"geoType": "ConeGeometry",
+"params": {
+"radius": 16,
+"height": 170,
+"radialSegments": 32,
+"heightSegments": 1,
+"openEnded": true,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+0.8,
+0.4315835912026999,
+0.054782535869302096
+],
+"opacity": 0,
+"transparent": true,
+"vertexColors": false,
+"side": 2,
+"blending": 2,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"name": "cs:stage_cone_0"
+},
+"pool": {
+"geoType": "CircleGeometry",
+"params": {
+"radius": 15,
+"segments": 40,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+0.5855315401030373,
+0.16163035285296487
+],
+"opacity": 0,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 1,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": true,
+"polygonOffsetFactor": -2,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"name": "cs:stage_pool_0"
+},
+"light": {
+"distance": 400,
+"decay": 1.2,
+"penumbra": 0.45
+}
+},
+{
+"col": "#ff4fb8",
+"cone": {
+"geoType": "ConeGeometry",
+"params": {
+"radius": 16,
+"height": 170,
+"radialSegments": 32,
+"heightSegments": 1,
+"openEnded": true,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+0.8,
+0.09154829905416274,
+0.33861413598080503
+],
+"opacity": 0,
+"transparent": true,
+"vertexColors": false,
+"side": 2,
+"blending": 2,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"name": "cs:stage_cone_1"
+},
+"pool": {
+"geoType": "CircleGeometry",
+"params": {
+"radius": 15,
+"segments": 40,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+1,
+0.2029918364359331,
+0.48094090297840564
+],
+"opacity": 0,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 1,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": true,
+"polygonOffsetFactor": -2,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"name": "cs:stage_pool_1"
+},
+"light": {
+"distance": 400,
+"decay": 1.2,
+"penumbra": 0.45
+}
+},
+{
+"col": "#3fd8ff",
+"cone": {
+"geoType": "ConeGeometry",
+"params": {
+"radius": 16,
+"height": 170,
+"radialSegments": 32,
+"heightSegments": 1,
+"openEnded": true,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+0.039765252781830206,
+0.5379545255608107,
+0.6330383522625241
+],
+"opacity": 0,
+"transparent": true,
+"vertexColors": false,
+"side": 2,
+"blending": 2,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": false,
+"polygonOffsetFactor": 0,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"name": "cs:stage_cone_2"
+},
+"pool": {
+"geoType": "CircleGeometry",
+"params": {
+"radius": 15,
+"segments": 40,
+"thetaStart": 0,
+"thetaLength": 6.283185307179586
+},
+"mat": {
+"type": "MeshBasicMaterial",
+"name": "",
+"color": [
+0.144735909379559,
+0.705198841255912,
+0.8121681462953396
+],
+"opacity": 0,
+"transparent": true,
+"vertexColors": false,
+"side": 0,
+"blending": 1,
+"depthWrite": false,
+"depthTest": true,
+"toneMapped": true,
+"polygonOffset": true,
+"polygonOffsetFactor": -2,
+"alphaTest": 0,
+"map": false,
+"rep": null,
+"uniforms": null
+},
+"name": "cs:stage_pool_2"
+},
+"light": {
+"distance": 400,
+"decay": 1.2,
+"penumbra": 0.45
+}
+}
+],
+"CAST_S": 0.9
+}

@@ -48,6 +48,27 @@ uniform float u_k8kind = 8.0;       // (k8) paint.js uK8Kind: 1 stone, 2 rock, 3
 uniform float u_k8grow = 0.0;       // (k8) k08b.js growWithColour: 1 = an instanced grass / flower layer that grows with colour
 uniform float u_k8stub = 0.2;       // (k8) uK8Stub: plaster stubble height factor (0 = flowers closed: the head shrinks to nothing)
 uniform float u_mask_hero = 0.0;
+// (st) blended FX volumes (stage spot cones / pools) draw AFTER the post3d_k8 quad (transpfix: the quad's screen texture is the opaque pass), so they
+// skipped LookPass; the engine draws them into rtScene BEFORE it. u_fxlook applies look.js's colour terms (r5 pair grade + key/fill split tone)
+// to their own colour (additive add / blended layer ~ graded separately). Per frame from post_k8 (native_main _fx_look). Default off.
+uniform bool u_fxlook = false;
+uniform sampler2D u_fx_mask : filter_nearest, repeat_disable;   // the mask pass (b = hero): the engine pair grade skips heroes (additive keeps rtScene alpha .5)
+uniform float u_fx_pair_on = 0.0; uniform float u_fx_pair_amt = 0.0; uniform vec3 u_fx_pair_a = vec3(1.0, 0.8, 0.55); uniform vec3 u_fx_pair_b = vec3(0.3, 0.25, 0.5);
+uniform float u_fx_prot_l = 2.0; uniform float u_fx_prot_sat = 2.2; uniform float u_fx_split = 0.0; uniform vec3 u_fx_key = vec3(1.0); uniform vec3 u_fx_fill = vec3(1.0);
+float fxLum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+vec3 fxLook(vec3 c, float heroM){   // look.js pairGrade(c, 1) (not on heroes) + split tone (same code as post3d_k8.gdshader)
+  if (u_fx_pair_on > 0.5 && heroM < 0.5) {
+    float L = fxLum(c); vec3 ch = c - vec3(L); float m = length(ch);
+    if (m >= 1e-5 && L >= 1e-5) {
+      vec3 d = ch / m; vec3 ca = normalize(u_fx_pair_a - vec3(fxLum(u_fx_pair_a))), cb = normalize(u_fx_pair_b - vec3(fxLum(u_fx_pair_b)));
+      float a = max(dot(d, ca), 0.0), b = max(dot(d, cb), 0.0); float al = max(a, b); al *= al;
+      float keep = max(al, smoothstep(u_fx_prot_sat, u_fx_prot_sat * 1.5, m / L));
+      float amt = u_fx_pair_amt * (1.0 - smoothstep(u_fx_prot_l, u_fx_prot_l * 1.6, L));
+      vec3 d2 = normalize(mix(d, a >= b ? ca : cb, amt * 0.6 * (1.0 - keep)));
+      c = max(vec3(L) + d2 * m * mix(1.0 - amt, 1.0, keep), 0.0); } }
+  float L2 = fxLum(c); float lit = smoothstep(0.04, 0.55, L2 / (1.0 + L2));
+  return c * mix(vec3(1.0), mix(u_fx_fill, u_fx_key, lit), u_fx_split);
+}
 uniform float u_mask_noao = 0.0;    // (k8) MASK pass green = 0.5 (t >= 86.385): engine userData.noAO (the k08b grass): GTAO skips it (post3d_k8)    // (k8) MASK pass blue channel (t >= 86.385): 1 = hero / creature (paint.js hero: the r5 pair grade skips it)
 global uniform float g_flat;
 global uniform float g_value_keep;
@@ -246,6 +267,7 @@ void fragment(){
 #ifdef UNLIT
   ALBEDO = dc;
 #ifdef TRANSP
+  if (u_fxlook) ALBEDO = fxLook(dc, texture(u_fx_mask, SCREEN_UV).b);   // (st)
   ALPHA = alpha;
 #endif
 #ifdef SCISSOR

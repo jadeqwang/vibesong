@@ -45,115 +45,109 @@
 </style></head><body>
 <header>
   <h1>Act 3 in Godot: decisions for Jade</h1>
-  <span class="ver">page verse2-2026-12-03</span>
+  <span class="ver">page stage-2026-12-03</span>
   <span class="count" id="count"></span>
   <button class="primary" onclick="exportAnswers()">Copy my answers</button>
 </header>
 <main>
-  <p class="note">2026-12-03, round 4 of this page: verse 2. Only open questions are shown; your answers from the drop pages are folded away
-  at the bottom. Pick an option or write a note, then press "Copy my answers" and paste the result into the chat. Local page, nothing published.</p>
+  <p class="note">2026-12-03, round 5 of this page: the stage and your first battle turn. Only open questions are shown; earlier answers are folded
+  away at the bottom. Pick an option or write a note, then press "Copy my answers" and paste the result into the chat. Local page, nothing published.</p>
 
-  <div class="card" id="v2_look">
-    <h3><span class="t">94.2-107.15</span> Verse 2 in Godot, with the smooth band: does it look right?</h3>
-    <p class="ctx">New: all of verse 2 now renders in Godot. Room 2: Jade's vault, Charlie's cap trampoline, Max's stuttering lift and Jade's
-    pencil poke that frees the beetle, the firefly glitch on the cypress, the terrace to the "because" gate and the ladybug close-up. Room B:
-    your front-on "my imagination" shot, the reveal, Max plugging in, Charlie on the plate, the first-person tripod carry and plant, the moth,
-    the spare hat on the plate and the rainbow bridge crossing. The subtitles and the 绽 character are the master's own, laid on top. The band
-    is the smooth models with all of today's fixes (your new hands with the drummer grip, Charlie upright, Max's taut strap and hand on his
-    guitar). Their walking is still the master's motion moved onto the smooth bodies, which shuffles in place in a few spots (Max to the lift and
-    along the terrace, Charlie to the cap spot and to the plate); the canonical walks will replace exactly those stretches. Keys: <b>V</b> = switch
-    version, <b>space</b> = play/pause.</p>
-    <div class="bar"><span class="lbl">version</span><button id="n0">engine (master v4.8b)</button><button id="n1">Godot (v2f2)</button><button id="n2">side by side</button></div>
+  <div class="card" id="stage_look">
+    <h3><span class="t">107.15-112.43</span> The stage and the first battle turn in Godot: does it look right?</h3>
+    <p class="ctx">New: from 世界 是我的舞台 to the cut after "let's dance", in Godot with the smooth band. The paper card 05 (107.23-109.6) is the
+    master's own video. Then the band on the stage under the three coloured spots (gold you, rose Charlie, teal Max) with 舞台, Charlie on his
+    acoustic and Max on his Strat (one held chord, strumming), you singing into your pink pencil. Then the battle line: the five bugs, the SYNTAX
+    textbooks, you typing "&gt; let's dance" with your pencils, ENTER, the front-on shot and the firefly flying in. Charlie's hats in verse 2 are now
+    like the master (thrown 1.3x, spare 2x), as you asked. The band still moves with the master's motion; the new canonical walks you picked
+    replace it in a later pass, and <b>verse 2 will change when that lands</b> (this clip still uses the old verse-2 motion so it stays consistent).
+    Keys: <b>V</b> = switch version, <b>space</b> = play/pause.</p>
+    <div class="bar"><span class="lbl">version</span><button id="n0">engine (master v4.8b)</button><button id="n1">Godot (st1)</button><button id="n2">side by side</button></div>
     <div class="stage" id="stage"></div>
-    <div class="bar"><span class="lbl">jump</span><button id="j0">94.2 climb</button><button id="j1">96.7 cypress</button><button id="j2">98.3 terrace</button><button id="j3">100.8 ladybug</button><button id="j4">101.0 front-on</button><button id="j5">102.0 reveal</button><button id="j6">102.8 plug-in</button><button id="j7">103.6 first person</button><button id="j8">104.8 crossing</button>
+    <div class="bar"><span class="lbl">jump</span><button id="j0">107.17 end of verse 2</button><button id="j1">107.23 card 05</button><button id="j2">109.63 band on stage</button><button id="j3">110.47 battle line</button><button id="j4">111.24 let's dance</button><button id="j5">111.67 front-on</button>
       <span class="lbl" style="margin-left:14px">speed</span><button id="s0">1x</button><button id="s1">0.5x</button><button id="s2">0.25x</button></div>
+    <details class="more"><summary>Watch it run on from verse 2 (94.2-112.4, Godot only)</summary>
+      <video controls preload="none" style="width:960px;max-width:100%" src="media/godot_v2st1.mp4?v=stage-2026-12-03"></video></details>
     <div class="opts">
-      <label><input type="radio" name="v2_look" value="0"> Looks right: carry on into the stage (107.15-110.41) the same way<span class="rec">suggested</span></label>
-      <label><input type="radio" name="v2_look" value="1"> Not yet: something looks off (say what and when in the note)</label>
+      <label><input type="radio" name="stage_look" value="0"> Looks right: carry on into the rest of the battle (112.47 onward) the same way<span class="rec">suggested</span></label>
+      <label><input type="radio" name="stage_look" value="1"> Not yet: something looks off (say what and when in the note)</label>
     </div>
-    <textarea placeholder="Notes (optional)" data-id="v2_look"></textarea>
-    <details class="more"><summary>Numbers and known issues</summary>
+    <textarea placeholder="Notes (optional)" data-id="stage_look"></textarea>
+    <details class="more"><summary>Numbers, known issues, where Godot differs from the master</summary>
       <table>
 <tr><th>shot</th><th>time</th><th>world dE vs master</th></tr>
-<tr><td>C1 the climb</td><td>94.2-96.6</td><td>3.9</td></tr>
-<tr><td>C2 cypress / firefly</td><td>96.7-98.3</td><td>3.1</td></tr>
-<tr><td>C3 terrace to the gate</td><td>98.3-100.7</td><td>8.9</td></tr>
-<tr><td>C4 ladybug close-up</td><td>100.8-101.0</td><td>11.2</td></tr>
-<tr><td>F front-on (my imagination)</td><td>101.0-101.9</td><td>2.2</td></tr>
-<tr><td>B1 reveal</td><td>102.0-102.8</td><td>2.4</td></tr>
-<tr><td>B2 plug-in / pickup</td><td>102.8-103.6</td><td>3.1</td></tr>
-<tr><td>first person</td><td>103.6-104.8</td><td>11.9</td></tr>
-<tr><td>crossing</td><td>104.8-107.1</td><td>2.4</td></tr>
+<tr><td>end of verse 2</td><td>107.17-107.2</td><td>4.0</td></tr>
+<tr><td>card 05 (master video)</td><td>107.23-109.6</td><td>-</td></tr>
+<tr><td>band on stage</td><td>109.63-110.43</td><td>3.2</td></tr>
+<tr><td>battle line (wide)</td><td>110.47-111.63</td><td>2.4</td></tr>
+<tr><td>front-on</td><td>111.67-112.43</td><td>2.0</td></tr>
 </table>
-<p class="note">World difference from the master (dE, lower is closer; the band and the subtitles masked out; every 3rd frame; the drop
-was 2.8). C3, C4 and first person are higher mostly because the master's blocky band stands elsewhere / its blocky hands and pencils fill
-the first-person view (not masked). Fixed on the way: Room 2 was much too dark (a broken sky-light value in Godot; the engine already
-guarded it) and black crack lines on the band's clothes (also in the drop: gone now). Band checks (120 Hz): feet slide Jade 1.1 / Max 1.0 /
-Charlie 1.7 cm; Max's plug 2.4 cm from the jack; Charlie's hand on his hat within 0.4 cm. Known: Max's right knee flips for 3 frames at
-106.0 (run start, wide shot); Jade's pencil poke stops ~5 cm short of the cog (96.2); in first person her hands sit lower than in the master;
-the band's faces don't act yet (no face rig) in the front-on shot. Checkpoint: engine/checkpoints/native_verse2.md.</p>
+<p class="note">World difference from the master (dE, lower is closer; band and subtitles masked; every frame; verse 2 was 5.1). Fixed on the
+way: the stage spotlights were not real spotlights in Godot; the coloured light cones washed the band grey and were drawn too strong (they
+skipped the colour grade). Band checks (120 Hz): feet slide under 0.1 cm; strumming hands 5-9.5 cm from the strings, held chords; pencils stay
+in your hands (graphite right, blue left). Known: the band is planted on the stage with no bounce (next card); on the stage the band reads a bit
+darker than the master's blocky figures; Charlie glides about 1 m to the firefly at 112.1 with his feet off the ground (the master does the same,
+the canonical run will fix it); your typing moves are big. Differs from the master, we think it's better: the master's subtitle box flickers
+darker for one frame at 109.8 and 110.6, Godot's does not.</p>
     </details>
   </div>
 
-  <div class="card" id="cap_size">
-    <h3><span class="t">94.8-96.0, 105.2-105.6</span> Charlie's flying hats: how big?</h3>
-    <p class="ctx">In Godot the hat Charlie throws onto the trampoline spot (and bounces on) and the spare hat he leaves on the plate are his
-    real hat at real size. The master draws the thrown hat 1.3x bigger and the spare about 2x, so they read from across the room. Left: master,
-    right: Godot.</p>
-    <img class="sheet" src="media/caps_v2.jpg?v=verse2-2026-12-03" alt="the thrown hat and the spare hat: master vs Godot">
+  <div class="card" id="stage_groove">
+    <h3><span class="t">109.6-112.4</span> On the stage the band stands still: add a groove?</h3>
+    <p class="ctx">This is the one place in act 3 where dancing is natural (your rule: dance only on the stage and at the victory). Right now the
+    three are planted and only their arms play. The motion doc suggests a small on-beat groove on top of each canonical idle (a 2-3 cm dip
+    of the hips on every beat and a head nod), not a choreographed dance, and the same groove as the battle idle on the battle line.</p>
     <div class="opts">
-      <label><input type="radio" name="cap_size" value="0"> Like the master: thrown hat 1.3x, spare hat 2x<span class="rec">suggested (they're game props; at real size they vanish in the wide shots)</span></label>
-      <label><input type="radio" name="cap_size" value="1"> Both 1.3x</label>
-      <label><input type="radio" name="cap_size" value="2"> Keep real size</label>
+      <label><input type="radio" name="stage_groove" value="0"> Yes: subtle on-beat groove (hip dip + nod) on the stage and the battle line<span class="rec">suggested</span></label>
+      <label><input type="radio" name="stage_groove" value="1"> Yes, but bigger: a real performer's bounce on the stage, subtle on the battle line</label>
+      <label><input type="radio" name="stage_groove" value="2"> No: keep them still</label>
     </div>
-    <textarea placeholder="Notes (optional)" data-id="cap_size"></textarea>
+    <textarea placeholder="Notes (optional)" data-id="stage_groove"></textarea>
   </div>
 
   <details class="done" id="done"><summary>Decided (click to show)</summary>
-    <h4>Decided 2026-12-02 (page drop3)</h4>
+    <h4>Decided 2026-12-03 (page verse2)</h4>
     <ul>
-      <li>Whole drop 81.4-94.2 in Godot with the smooth band: looks right; carry on into verse 2 (this version).</li>
-      <li>Pencils: graphite (pink/orange cap) in her right hand, blue in her left, no swap.</li>
-      <li>Pencil size 1.3x; her hand holds it like a drummer holds a stick (new real hands); sleeve cleaned; spikes removed.</li>
-      <li>Hair-down model: looks like her; eyes fixed.</li>
+      <li>Verse 2 94.2-107.15 in Godot with the smooth band: looks right; carry on into the stage (this version).</li>
+      <li>Charlie's flying hats like the master: thrown 1.3x, spare 2x (done in verse 2; re-rendered).</li>
     </ul>
-    <h4>Decided 2026-12-02 (page drop2)</h4>
+    <h4>Decided 2026-12-03 (motion page)</h4>
     <ul>
-      <li>Drop world in Godot looks right; gate lamps lit; smooth band for all of act 3; hair down + pencils in hand after the drop;
-      Max's right hand rests on his guitar while walking; the stone in front of FIXTURES blank; Charlie's guitar on his back.</li>
+      <li>Canonical sets: you Elated, Max Proud, Charlie real hands-in-pockets walk + plain run; one locked heel strike per bar; dance-walks only on the stage and at the victory.</li>
+    </ul>
+    <h4>Decided 2026-12-02 (pages drop2 / drop3)</h4>
+    <ul>
+      <li>Whole drop in Godot looks right; gate lamps lit; smooth band for all of act 3; hair down + pencils in hand (graphite right, blue left, 1.3x, drummer grip);
+      Max's right hand rests on his guitar while walking; the FIXTURES stone blank; Charlie's guitar on his back.</li>
     </ul>
     <h4>Defaults in this version (say if you object)</h4>
     <ul>
-      <li>First person: the crosshair is kept on screen (the engine's own formula pushes it below the frame for a moment as she plants the tripod).</li>
-      <li>The ladybug sits on the crown of Charlie's hat (the master's hovers half a head above it).</li>
-      <li>During the tripod carry both pencils stay in her fists, along the tripod legs, as in the master.</li>
+      <li>No subtitle on the two frames after 107.15 (the master has none there either).</li>
+      <li>The spotlight cones are faint graded shafts like the master; a bolder, saturated pink/teal version is one switch away if you want the spots to pop more.</li>
+      <li>Charlie plays his acoustic on the stage and has it on his back again on the battle line.</li>
     </ul>
-    <h4>Decided earlier</h4>
-    <ul>
-      <li>Godot is the default over the custom engine; the band after 86.385 is the smooth models, not the voxel figures.</li>
-    </ul>
-    <p class="note">Previous version of this page (drop3) and its clips: media/engine_drop3.mp4, godot_drop3.mp4, sbs_drop3.mp4.</p>
+    <p class="note">Previous version of this page (verse2) and its clips: media/engine_v2.mp4, godot_v2f2.mp4, sbs_v2f2.mp4.</p>
   </details>
 </main>
 <div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
 <div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
-<script src="../_lib/abswitch.js?v=verse2-2026-12-03"></script>
+<script src="../_lib/abswitch.js?v=stage-2026-12-03"></script>
 <script>
-const V='verse2-2026-12-03'; const OFF=94.2;
+const V='stage-2026-12-03'; const OFF=107.1667;
 const ab=ABSwitch.create({stage:document.getElementById('stage'),version:V});
-const L=['engine (master v4.8b)','Godot (v2f2)','side by side: master | Godot'];
-const vs=['engine_v2','godot_v2f2','sbs_v2f2'].map((f,i)=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+f+'.mp4?v='+V); ab.add(v,L[i]); return v;});
+const L=['engine (master v4.8b)','Godot (st1)','side by side: master | Godot'];
+const vs=['engine_st','godot_st1','sbs_st1'].map((f,i)=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+f+'.mp4?v='+V); ab.add(v,L[i]); return v;});
 let ia=1; ab.start(vs[1]);
 const go=i=>{ia=i; ab.show(vs[i]); for(let k=0;k<3;k++)document.getElementById('n'+k).setAttribute('aria-pressed',k===i);};
 for(let i=0;i<3;i++)document.getElementById('n'+i).onclick=()=>go(i); go(1);
-[94.24,96.67,98.3,100.77,101.0,101.97,102.8,103.6,104.84].forEach((t,i)=>document.getElementById('j'+i).onclick=()=>ab.jump(t-OFF));
+[107.1667,107.24,109.64,110.47,111.24,111.67].forEach((t,i)=>document.getElementById('j'+i).onclick=()=>ab.jump(t-OFF));
 const rates=[1,0.5,0.25]; let ri=0; const setRate=i=>{ri=i; for(const v of vs)v.playbackRate=rates[i]; for(let k=0;k<3;k++)document.getElementById('s'+k).setAttribute('aria-pressed',k===i);};
 for(let i=0;i<3;i++)document.getElementById('s'+i).onclick=()=>setRate(i); setRate(0);
 for(const v of vs)v.addEventListener('play',()=>{if(v.playbackRate!==rates[ri])v.playbackRate=rates[ri];});
 ab.bindKeys(()=>go((ia+1)%3));
-const KEY='godot-act3-decisions-verse2'; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
-const Q={v2_look:{title:'Verse 2 94.2-107.15 in Godot with the smooth band',opts:['Looks right: carry on into the stage','Not yet: something looks off']},
-         cap_size:{title:'Charlie flying hats size',opts:['Like the master: thrown 1.3x, spare 2x','Both 1.3x','Keep real size']}};
+const KEY='godot-act3-decisions-stage'; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+const Q={stage_look:{title:'Stage + first battle turn 107.15-112.43 in Godot',opts:['Looks right: carry on into the rest of the battle','Not yet: something looks off']},
+         stage_groove:{title:'Band groove on the stage / battle line',opts:['Subtle on-beat groove (hip dip + nod)','Bigger performer bounce on the stage, subtle on the battle line','Keep them still']}};
 const ids=Object.keys(Q);
 const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
 const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};

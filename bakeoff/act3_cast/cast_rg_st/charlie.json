@@ -1,0 +1,1039 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "Charlie extras (motion-swap Charlie fork, tools/charlie_pockets.py): real hands in pockets",
+ "id": "charlie",
+ "model": "../../common/characters/charlie.glb",
+ "height_m": 1.582,
+ "timemap": "tm_drop_charlie.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song_t0": 85.8,
+  "segments": [
+   {
+    "id": "drop_a1",
+    "song": "../../motion_swap/anim/ms_drop1_charlie.glb",
+    "song_t0": 85.8,
+    "from": 85.8,
+    "blend_s": 0.1,
+    "source": "override cast/motion_sources.json"
+   },
+   {
+    "id": "drop_a2",
+    "song": "../anim/drop_a2_charlie.glb",
+    "song_t0": 87.9,
+    "from": 88.2,
+    "blend_s": 0.1,
+    "source": "override cast/motion_sources.json"
+   },
+   {
+    "id": "ms_drop2",
+    "song": "../../motion_swap/anim/ms_drop2_charlie.glb",
+    "song_t0": 89.0,
+    "from": 89.15,
+    "blend_s": 0.25,
+    "source": "added (motion_sources.json)"
+   },
+   {
+    "id": "v2_room2",
+    "song": "../../motion_swap/anim/ms_v2r2a_charlie.glb",
+    "song_t0": 94.0,
+    "from": 94.208,
+    "blend_s": 0.001,
+    "source": "override cast/motion_sources.json"
+   },
+   {
+    "id": "ms_r2_tramp",
+    "song": "../anim/v2_room2_charlie.glb",
+    "song_t0": 94.20833333333333,
+    "from": 95.1,
+    "blend_s": 0.1,
+    "source": "added (motion_sources.json)"
+   },
+   {
+    "id": "ms_v2r2b",
+    "song": "../../motion_swap/anim/ms_v2r2b_charlie.glb",
+    "song_t0": 95.75,
+    "from": 95.85,
+    "blend_s": 0.2,
+    "source": "added (motion_sources.json)"
+   },
+   {
+    "id": "v2_roomB",
+    "song": "../../motion_swap/anim/ms_v2rba_charlie.glb",
+    "song_t0": 100.95,
+    "from": 101.0,
+    "blend_s": 0.001,
+    "source": "override cast/motion_sources.json"
+   },
+   {
+    "id": "ms_v2rbb",
+    "song": "../../motion_swap/anim/ms_v2rbb_charlie.glb",
+    "song_t0": 105.9,
+    "from": 106.2,
+    "blend_s": 0.15,
+    "source": "added (motion_sources.json)"
+   },
+   {
+    "id": "st_band",
+    "song": "../anim/st_band_charlie.glb",
+    "song_t0": 109.625,
+    "from": 109.6,
+    "blend_s": 0.001,
+    "source": "engine dump retarget (takes/st_band_charlie.json)"
+   },
+   {
+    "id": "st_t1",
+    "song": "../anim/st_t1_charlie.glb",
+    "song_t0": 110.45,
+    "from": 110.45,
+    "blend_s": 0.001,
+    "source": "engine dump retarget (takes/st_t1_charlie.json)"
+   }
+  ]
+ },
+ "start_t": 85.8,
+ "present_from": -1000000000.0,
+ "active_range": [
+  85.8,
+  112.5
+ ],
+ "placement": {
+  "mode": "none"
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true,
+  "release_lift_m": 0.03,
+  "ref_range": [
+   -1000000000.0,
+   "end_before:st_band"
+  ]
+ },
+ "springs": {
+  "overrides": [
+   {
+    "contains": "Hem",
+    "stiffness": 2.0
+   }
+  ]
+ },
+ "surface_exclude": [
+  "hair_hatless"
+ ],
+ "hidden_meshes": [],
+ "layers": [
+  {
+   "type": "worn_prop",
+   "bone": "Spring_Cap1",
+   "parent_bone": "Head",
+   "hair_prefix": "hair_hatless",
+   "hair_node": "hair_hatless_P13",
+   "off": [
+    [
+     88.06,
+     89.025
+    ],
+    [
+     94.82,
+     96.02
+    ]
+   ],
+   "held": [
+    {
+     "window": [
+      88.06,
+      88.3
+     ],
+     "hand": "Right",
+     "offset": [
+      0.0,
+      0.09,
+      0.03
+     ],
+     "rot_deg": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "window": [
+      94.82,
+      94.97
+     ],
+     "hand": "Right",
+     "offset": [
+      0.0,
+      0.09,
+      0.03
+     ],
+     "rot_deg": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "window": [
+      95.8,
+      96.02
+     ],
+     "hand": "Right",
+     "offset": [
+      0.0,
+      0.09,
+      0.03
+     ],
+     "rot_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "external": [
+    [
+     88.3,
+     89.025
+    ],
+    [
+     94.97,
+     95.8
+    ]
+   ],
+   "lift": [
+    {
+     "t": 93.85,
+     "dur_s": 0.34,
+     "height_m": 0.07,
+     "tilt_deg": -17
+    },
+    {
+     "t": 105.68,
+     "dur_s": 0.34,
+     "height_m": 0.07,
+     "tilt_deg": -17
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hand": "Right",
+   "windows": [
+    {
+     "window": [
+      95.82,
+      96.16
+     ],
+     "blend_in_s": 0.1,
+     "blend_out_s": 0.1,
+     "target": {
+      "space": "bone",
+      "bone": "Head",
+      "point": [
+       0.0,
+       0.215,
+       0.04
+      ],
+      "d": [
+       0.0,
+       0.25,
+       1.0
+      ],
+      "n": [
+       0.0,
+       -1.0,
+       0.1
+      ]
+     },
+     "curl": [
+      [
+       30,
+       36,
+       20
+      ],
+      [
+       30,
+       36,
+       20
+      ],
+      [
+       30,
+       36,
+       20
+      ],
+      [
+       30,
+       36,
+       20
+      ]
+     ],
+     "thumb": [
+      25,
+      20
+     ],
+     "max_wrist_deg": 55
+    },
+    {
+     "window": [
+      104.94,
+      105.32000000000001
+     ],
+     "blend_in_s": 0.14,
+     "blend_out_s": 0.06,
+     "target": {
+      "space": "bone",
+      "bone": "Head",
+      "point": [
+       0.0,
+       0.215,
+       0.04
+      ],
+      "d": [
+       0.0,
+       0.25,
+       1.0
+      ],
+      "n": [
+       0.0,
+       -1.0,
+       0.1
+      ]
+     },
+     "curl": [
+      [
+       34,
+       40,
+       24
+      ],
+      [
+       34,
+       40,
+       24
+      ],
+      [
+       34,
+       40,
+       24
+      ],
+      [
+       34,
+       40,
+       24
+      ]
+     ],
+     "thumb": [
+      28,
+      24
+     ],
+     "max_wrist_deg": 55
+    },
+    {
+     "window": [
+      105.22,
+      105.64
+     ],
+     "blend_in_s": 0.16,
+     "blend_out_s": 0.12,
+     "target": {
+      "space": "world",
+      "point": [
+       21.0028,
+       0.6817,
+       11.5831
+      ],
+      "d": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "n": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "press": {
+      "t": 105.4,
+      "dir": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "depth_m": 0.06,
+      "dur_s": 0.12
+     },
+     "curl": [
+      [
+       34,
+       40,
+       24
+      ],
+      [
+       34,
+       40,
+       24
+      ],
+      [
+       34,
+       40,
+       24
+      ],
+      [
+       34,
+       40,
+       24
+      ]
+     ],
+     "thumb": [
+      28,
+      24
+     ],
+     "max_wrist_deg": 60,
+     "lean_deg": 55
+    },
+    {
+     "window": [
+      105.52000000000001,
+      105.94000000000001
+     ],
+     "blend_in_s": 0.12,
+     "blend_out_s": 0.12,
+     "target": {
+      "space": "bone",
+      "bone": "Head",
+      "point": [
+       0.03,
+       0.175,
+       0.13
+      ],
+      "d": [
+       0.0,
+       1.0,
+       0.25
+      ],
+      "n": [
+       0.0,
+       0.1,
+       -1.0
+      ]
+     },
+     "curl": [
+      [
+       45,
+       50,
+       30
+      ],
+      [
+       45,
+       50,
+       30
+      ],
+      [
+       45,
+       50,
+       30
+      ],
+      [
+       45,
+       50,
+       30
+      ]
+     ],
+     "thumb": [
+      35,
+      40
+     ],
+     "max_wrist_deg": 55
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hand": "Left",
+   "_pocket": true,
+   "_doc": "motion swap: hand in the front jeans pocket (cast-fix charlie_cfg.pocket, skin-space target [0.1228, 0.7864, 0.0741], inset 0.025 m); windows = idle / pockets walk",
+   "windows": [
+    {
+     "window": [
+      84.8,
+      87.72
+     ],
+     "blend_in_s": 0.001,
+     "blend_out_s": 0.25,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "LeftUpLeg": 0.812,
+       "Hips": 0.151,
+       "Spine": 0.037
+      },
+      "point": [
+       0.1092,
+       0.7869,
+       0.0531
+      ],
+      "d": [
+       -0.2993,
+       -0.9389,
+       -0.1701
+      ],
+      "n": [
+       -0.5452,
+       0.0196,
+       -0.838
+      ]
+     },
+     "pole": [
+      0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45
+    },
+    {
+     "window": [
+      89.35,
+      94.85
+     ],
+     "blend_in_s": 0.35,
+     "blend_out_s": 0.25,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "LeftUpLeg": 0.812,
+       "Hips": 0.151,
+       "Spine": 0.037
+      },
+      "point": [
+       0.1092,
+       0.7869,
+       0.0531
+      ],
+      "d": [
+       -0.2993,
+       -0.9389,
+       -0.1701
+      ],
+      "n": [
+       -0.5452,
+       0.0196,
+       -0.838
+      ]
+     },
+     "pole": [
+      0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45,
+     "press": {
+      "t": 89.7,
+      "dir": [
+       -0.2993,
+       -0.9389,
+       -0.1701
+      ],
+      "depth_m": 0.05,
+      "dur_s": 0.3
+     }
+    },
+    {
+     "window": [
+      96.0,
+      100.3
+     ],
+     "blend_in_s": 0.35,
+     "blend_out_s": 0.25,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "LeftUpLeg": 0.812,
+       "Hips": 0.151,
+       "Spine": 0.037
+      },
+      "point": [
+       0.1092,
+       0.7869,
+       0.0531
+      ],
+      "d": [
+       -0.2993,
+       -0.9389,
+       -0.1701
+      ],
+      "n": [
+       -0.5452,
+       0.0196,
+       -0.838
+      ]
+     },
+     "pole": [
+      0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45,
+     "press": {
+      "t": 96.35,
+      "dir": [
+       -0.2993,
+       -0.9389,
+       -0.1701
+      ],
+      "depth_m": 0.05,
+      "dur_s": 0.3
+     }
+    },
+    {
+     "window": [
+      100.99,
+      106.1
+     ],
+     "blend_in_s": 0.001,
+     "blend_out_s": 0.25,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "LeftUpLeg": 0.812,
+       "Hips": 0.151,
+       "Spine": 0.037
+      },
+      "point": [
+       0.1092,
+       0.7869,
+       0.0531
+      ],
+      "d": [
+       -0.2993,
+       -0.9389,
+       -0.1701
+      ],
+      "n": [
+       -0.5452,
+       0.0196,
+       -0.838
+      ]
+     },
+     "pole": [
+      0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hand": "Right",
+   "_pocket": true,
+   "_doc": "motion swap: hand in the front jeans pocket (cast-fix charlie_cfg.pocket, skin-space target [-0.1198, 0.7885, 0.0771], inset 0.025 m); windows = idle / pockets walk",
+   "windows": [
+    {
+     "window": [
+      84.8,
+      87.72
+     ],
+     "blend_in_s": 0.001,
+     "blend_out_s": 0.25,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "RightUpLeg": 0.801,
+       "Hips": 0.165,
+       "Spine": 0.034
+      },
+      "point": [
+       -0.1074,
+       0.7893,
+       0.0554
+      ],
+      "d": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "n": [
+       0.4952,
+       0.0309,
+       -0.8682
+      ]
+     },
+     "pole": [
+      -0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45
+    },
+    {
+     "window": [
+      89.35,
+      94.5
+     ],
+     "blend_in_s": 0.35,
+     "blend_out_s": 0.25,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "RightUpLeg": 0.801,
+       "Hips": 0.165,
+       "Spine": 0.034
+      },
+      "point": [
+       -0.1074,
+       0.7893,
+       0.0554
+      ],
+      "d": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "n": [
+       0.4952,
+       0.0309,
+       -0.8682
+      ]
+     },
+     "pole": [
+      -0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45,
+     "press": {
+      "t": 89.7,
+      "dir": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "depth_m": 0.05,
+      "dur_s": 0.3
+     }
+    },
+    {
+     "window": [
+      96.3,
+      100.3
+     ],
+     "blend_in_s": 0.35,
+     "blend_out_s": 0.25,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "RightUpLeg": 0.801,
+       "Hips": 0.165,
+       "Spine": 0.034
+      },
+      "point": [
+       -0.1074,
+       0.7893,
+       0.0554
+      ],
+      "d": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "n": [
+       0.4952,
+       0.0309,
+       -0.8682
+      ]
+     },
+     "pole": [
+      -0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45,
+     "press": {
+      "t": 96.65,
+      "dir": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "depth_m": 0.05,
+      "dur_s": 0.3
+     }
+    },
+    {
+     "window": [
+      100.99,
+      102.6
+     ],
+     "blend_in_s": 0.001,
+     "blend_out_s": 0.25,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "RightUpLeg": 0.801,
+       "Hips": 0.165,
+       "Spine": 0.034
+      },
+      "point": [
+       -0.1074,
+       0.7893,
+       0.0554
+      ],
+      "d": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "n": [
+       0.4952,
+       0.0309,
+       -0.8682
+      ]
+     },
+     "pole": [
+      -0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45
+    },
+    {
+     "window": [
+      103.2,
+      104.8
+     ],
+     "blend_in_s": 0.35,
+     "blend_out_s": 0.25,
+     "target": {
+      "space": "skin",
+      "weights": {
+       "RightUpLeg": 0.801,
+       "Hips": 0.165,
+       "Spine": 0.034
+      },
+      "point": [
+       -0.1074,
+       0.7893,
+       0.0554
+      ],
+      "d": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "n": [
+       0.4952,
+       0.0309,
+       -0.8682
+      ]
+     },
+     "pole": [
+      -0.35,
+      -0.25,
+      -0.18
+     ],
+     "pole_space": "torso",
+     "curl": 35,
+     "thumb": [
+      25,
+      15
+     ],
+     "max_wrist_deg": 45,
+     "press": {
+      "t": 103.55,
+      "dir": [
+       0.2988,
+       -0.9344,
+       -0.1938
+      ],
+      "depth_m": 0.05,
+      "dur_s": 0.3
+     }
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "cap": {
+   "layer": "worn_prop"
+  }
+ },
+ "instrument": {
+  "config": "../../godot2/instruments/acoustic.json",
+  "placement": {
+   "cx": -0.09,
+   "cy": 0.11,
+   "up": 14.0,
+   "fw": 10.0,
+   "tilt": 10.0,
+   "strum_x": 0.07
+  },
+  "strap": {
+   "mode": "ribbon"
+  },
+  "solve_range": [
+   85.8,
+   107.2
+  ],
+  "free_hands": [
+   {
+    "hand": "Left",
+    "window": [
+     84.8,
+     109.6
+    ],
+    "blend_s": 0.001
+   },
+   {
+    "hand": "Left",
+    "window": [
+     110.45,
+     999
+    ],
+    "blend_s": 0.001
+   },
+   {
+    "hand": "Right",
+    "window": [
+     84.8,
+     109.6
+    ],
+    "blend_s": 0.001
+   },
+   {
+    "hand": "Right",
+    "window": [
+     110.45,
+     999
+    ],
+    "blend_s": 0.001
+   }
+  ],
+  "carry": [
+   {
+    "mode": "slung",
+    "window": [
+     84.8,
+     109.6
+    ],
+    "blend_s": 0.001,
+    "x_dir": [
+     0.55,
+     0.83,
+     0.0
+    ],
+    "z_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pos": [
+     -0.05,
+     0.16
+    ],
+    "clearance_m": 0.03
+   },
+   {
+    "mode": "slung",
+    "window": [
+     110.45,
+     999
+    ],
+    "blend_s": 0.001,
+    "x_dir": [
+     0.55,
+     0.83,
+     0.0
+    ],
+    "z_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pos": [
+     -0.05,
+     0.16
+    ],
+    "clearance_m": 0.03
+   }
+  ],
+  "fret_hold": {
+   "pose": "../../common/fret/pose_charlie_acoustic_A5.json",
+   "apply": true
+  },
+  "strum_amplitude_m": 0.05,
+  "place_solve_times": [
+   109.65,
+   109.757,
+   109.864,
+   109.971,
+   110.079,
+   110.186,
+   110.293,
+   110.4
+  ]
+ },
+ "offsets": [
+  {
+   "vector": [
+    0.4,
+    0.0,
+    0.0
+   ],
+   "window": [
+    97.9,
+    101.0
+   ],
+   "blend_s": 0.005
+  }
+ ]
+}

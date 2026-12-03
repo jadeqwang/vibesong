@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""(OVL, native_verse2) composite the engine overlay layer (subtitle bar + 绽 type, out/v2/ovl/o%04d.png, straight RGBA 1920x1080,
+"""(OVL, native_verse2; --stage for native_stage) composite the engine overlay layer (subtitle bar + 绽 type, out/v2/ovl/o%04d.png, straight RGBA 1920x1080,
 o(k+1) = song time 94.2 + k/30, made by tools/v2_ovl_dump.mjs) over a Godot PNG sequence, any resolution (1080p or 540p: the layer is
 box-filtered in premultiplied space to the input size). out = c*a + bg*(1-a), exactly the engine's straight-alpha blend.
 
@@ -8,6 +8,8 @@ box-filtered in premultiplied space to the input size). out = c*a + bg*(1-a), ex
 
 Input frame number n (from --first, e.g. f0000) is at song time t0 + (n - first)/30. Frames whose time falls outside the layer
 (94.2 .. 107.1333) or whose layer is empty are copied unchanged (--link: hard-linked). Output names = input names.
+native_stage: --stage (layer out/st/ovl, o%04d = s, t = 107.1333 + s/30), e.g.
+  .venv/bin/python bakeoff/godot_native/tools/v2_overlay_comp.py IN OUT --stage --t0 107.1333 --fmt f%04d.png --first 0
 """
 import argparse, os, shutil, sys
 import numpy as np
@@ -20,15 +22,27 @@ ap.add_argument('--fmt', default='f%04d.png'); ap.add_argument('--first', type=i
 ap.add_argument('--t0', type=float, default=94.2, help='song time of the first input frame')
 ap.add_argument('--ovl', default=os.path.join(HERE, '..', 'out', 'v2', 'ovl'))
 ap.add_argument('--link', action='store_true')
+ap.add_argument('--stage', action='store_true', help='(native_stage) layer out/st/ovl: o%%04d = s at 107.1333 + s/30, s1-s2 + s75-s159 '
+                'present; frames without a layer file (the card-05 master frames s3-s74) are copied unchanged')
+ap.add_argument('--ovl-t0', type=float, default=None, help='song time of overlay index 0 (default 94.2, --stage 3214/30)')
+ap.add_argument('--ovl-off', type=int, default=None, help='overlay file number = index + off (default 1, --stage 0)')
 A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
-OT0, NK = 94.2, 389
+if A.stage:
+    if A.ovl == ap.get_default('ovl'): A.ovl = os.path.join(HERE, '..', 'out', 'st', 'ovl')
+    OT0, NK, OFF, MISSING_OK = 3214 / 30.0, 160, 0, True
+else:
+    OT0, NK, OFF, MISSING_OK = 94.2, 389, 1, False
+if A.ovl_t0 is not None: OT0 = A.ovl_t0
+if A.ovl_off is not None: OFF = A.ovl_off
 cache = {}
 
 def layer(k, w, h):
     """premultiplied colour (h,w,3) float and alpha (h,w,1) float in 0..1 for overlay frame k at the input size (None if empty)"""
-    p = os.path.join(A.ovl, 'o%04d.png' % (k + 1))
-    if not os.path.exists(p): sys.exit('missing overlay frame ' + p)
+    p = os.path.join(A.ovl, 'o%04d.png' % (k + OFF))
+    if not os.path.exists(p):
+        if MISSING_OK: return None
+        sys.exit('missing overlay frame ' + p)
     o = np.asarray(Image.open(p).convert('RGBA'), dtype=np.float64) / 255.0
     a = o[..., 3:4]
     if not a.any(): return None
@@ -40,15 +54,19 @@ def layer(k, w, h):
         pm = pm.reshape(h, f, w, f, 3).mean(axis=(1, 3)); a = a.reshape(h, f, w, f, 1).mean(axis=(1, 3))
     return pm, a
 
-n = A.first; done = comp = 0
+n = A.first; done = comp = gap = 0
 while True:
     src = os.path.join(A.inp, A.fmt % n)
-    if not os.path.exists(src): break
+    if not os.path.exists(src):   # (st) gaps allowed (stage: s3-s74 are card-05 master frames): stop after 300 missing in a row
+        gap += 1; n += 1
+        if gap > 300: break
+        continue
+    gap = 0
     dst = os.path.join(A.out, A.fmt % n)
     t = A.t0 + (n - A.first) / 30.0
     k = int(round((t - OT0) * 30.0))
     L = None; img = None
-    if 0 <= k < NK and abs((t - OT0) * 30.0 - k) < 1e-3:
+    if 0 <= k < NK and abs((t - OT0) * 30.0 - k) < 0.02:   # (st) 0.02: --t0 107.1333 is 1e-3 frames off 3214/30
         img = Image.open(src); w, h = img.size
         L = layer(k, w, h)
     if L is None:
