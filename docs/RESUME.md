@@ -1,6 +1,7 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 10 handoff is current; older blocks below are history)
 
 ## 2026-12-03 ROUND 10 HANDOFF: READ docs/handoff_2026-12-03_round10.md FIRST
+UPDATE ~14:30: Jade answered all 6 cards (docs/decisions.md). Scratch deleted. Agents running: remesh (engine/checkpoints/remesh_qw.md, page face_quality_local), stage re-render + battle to 119.02 (engine/checkpoints/native_battle.md, page godot_drop_local), free mocap + AI-OK dance packs (engine/checkpoints/free_mocap.md, page mocap_free_local), Fable art direction for half 2 (docs/art_direction_half2_fable.md). If interrupted, relaunch each with "resume from your checkpoint".
 UPDATE ~14:00 (bottom of the handoff): card 5 done, QuadWild outputs in bakeoff/remesh_spike/qw (Jade's has 1 pinch vertex); subagent brief ready to start.
 Act 3 in Godot through 112.43 (stage + first battle turn awaiting Jade). ALL open questions on docs/pages/godot_drop_local (open-2026-12-03). Face route B (Jade first) queued with Faceit proven headless. Nothing running; both repos pushed.
 
