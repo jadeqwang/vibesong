@@ -1,4 +1,7 @@
-# Resume runbook (V4 2026-10-18 is current; ROUND 6 handoff is current; older blocks below are history)
+# Resume runbook (V4 2026-10-18 is current; ROUND 8 handoff is current; older blocks below are history)
+
+## 2026-12-02 ROUND 8 HANDOFF: READ docs/handoff_2026-12-02_round8.md FIRST
+Godot is now the DEFAULT over the engine (Jade). 81.367-86.385 fully native by default (bhv + HUD plates). Act 3 drop A1/A1F (86.385-88.033) native + k8 look (act3a clip, world dE 2.61). Band after the drop = smooth glTF cast (first stretch behind --drop_heroes smooth). Page docs/pages/godot_drop_local drop2 has 6 open cards for Jade. Both repos pushed. Nothing running.
 
 ## 2026-12-02 ROUND 7 HANDOFF: READ docs/handoff_2026-12-02_round7.md FIRST
 Charlie hair round 3 APPROVED by Jade (temple "bunny ears" fixed). Native world clip with v8 feet (gw3-v8 page) and native act-3 behaviour (--bhv native, off by default, parity confirmed on stills) built. Nothing running. Next: bhv2 re-render + page, Jade's 3 behaviour questions.
