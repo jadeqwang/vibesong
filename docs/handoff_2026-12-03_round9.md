@@ -45,7 +45,7 @@ engine battle.js hook): commit after checking their checkpoints say the work is 
   drift: gate likeness against the approved model (jade.glb / jade_down.glb) and memory jade-character-rules.md + 3d-face-direction.md
   (cute cartoon, not skull; liked hy31_front face). Use MakeHuman/MPFB only as a parts library (eyeballs, teeth, shape targets), not
   the face. Keep shape and bone names stable so Godot wiring doesn't change. Work on copies; swap the glb at a clean point (no units
-  rendering). FACEIT APPROVED by Jade ("we definitely want faceit"): she buys it herself (suggest Faceit 2.3, $99 one-time, GPL, unlimited expressions; 1.8 = $78 ARKit-only); first ask her to install it (or give the .zip path) before starting. Check what can be scripted headless (landmark placement is normally interactive: if so, ask Jade to place landmarks, ~10 min/character, or drive it via its operators). Checkpoint with turntables + an expression/viseme sheet on a
+  rendering). FACEIT APPROVED by Jade ("we definitely want faceit"): she buys it herself (suggest Faceit 2.3, $99 one-time, GPL, unlimited expressions; 1.8 = $78 ARKit-only); STATUS 2026-12-03: Jade is signing up on Superhive to buy it now; first ask her whether the purchase went through and to install it in Blender (or give the downloaded .zip path) before starting. Check what can be scripted headless (landmark placement is normally interactive: if so, ask Jade to place landmarks, ~10 min/character, or drive it via its operators). Checkpoint with turntables + an expression/viseme sheet on a
   face_quality_local page version for her approval before Max/Charlie.
 - Coming: motion_swap_local page (current vs canonical, drop + verse 2) and godot_drop_local stage page.
 
