@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Act 3 motion swap: decisions</title>
+<style>
+  :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+  header { position:sticky; top:0; z-index:60; background:rgba(246,241,230,.96); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:normal; letter-spacing:.02em; }
+  header .count { color:var(--mute); font-size:14px; }
+  header .ver { color:var(--gold); font:13px ui-monospace, Menlo, monospace; }
+  header button.primary { margin-left:auto; }
+  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--ink); background:#fffaf0; cursor:pointer; border-radius:3px; }
+  button.primary { background:var(--ink); color:var(--paper); }
+  button[aria-pressed=true] { background:var(--gold); border-color:var(--gold); color:#fff; }
+  main { max-width:1180px; margin:0 auto; padding:10px 28px 80px; }
+  h2 { font-weight:normal; font-size:24px; margin:40px 0 6px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .card { background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--gold); margin:16px 0; padding:16px 20px; border-radius:3px; }
+  .card.answered { border-left-color:var(--done); }
+  .card h3 { margin:0 0 6px; font-size:18px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .card h3 .t { color:var(--gold); font-size:15px; font-family:ui-monospace, Menlo, monospace; }
+  .card .ctx { color:var(--mute); font-size:15px; margin:0 0 10px; }
+  .stage { width:960px; max-width:100%; aspect-ratio:16/9; background:#000; position:relative; margin:8px 0 4px; }
+  .stage video { width:100%; height:100%; }
+  .bar { margin:6px 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .bar .lbl { color:var(--mute); font-size:13px; margin-right:2px; }
+  .bar button { font-size:13px; padding:4px 10px; }
+  .opts label { display:block; padding:3px 0; cursor:pointer; }
+  .opts .rec { color:var(--gold); font-size:13px; margin-left:6px; }
+  .opts .sub { margin-top:8px; padding-top:6px; border-top:1px dotted var(--line); }
+  textarea { width:100%; min-height:44px; font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); background:#fff; margin-top:6px; }
+  .note { color:var(--mute); font-size:14px; }
+  table { border-collapse:collapse; font-size:13px; font-family:ui-monospace, Menlo, monospace; margin:6px 0; }
+  td, th { border:1px solid var(--line); padding:3px 7px; text-align:right; } th { background:#efe7d6; font-weight:normal; }
+  td:first-child, th:first-child { text-align:left; }
+  img.sheet { width:100%; max-width:968px; display:block; margin:6px 0; border:1px solid var(--line); cursor:zoom-in; }
+  details.more { margin:10px 0 0; font-size:14px; } details.more summary { cursor:pointer; color:var(--mute); }
+  details.done { margin-top:50px; border-top:1px solid var(--line); padding-top:10px; color:var(--mute); font-size:14px; }
+  details.done summary { cursor:pointer; font-size:16px; color:var(--ink); }
+  details.done h4 { margin:16px 0 2px; font-weight:normal; color:var(--ink); }
+  details.done ul { margin:0; padding-left:20px; }
+  #zoom { position:fixed; inset:0; background:rgba(20,18,15,.92); display:none; align-items:center; justify-content:center; z-index:70; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:94vh; }
+  #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
+  #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
+</style></head><body>
+<header>
+  <h1>Act 3: canonical motion in the drop and verse 2</h1>
+  <span class="ver">page ms1-2026-12-03</span>
+  <span class="count" id="count"></span>
+  <button class="primary" onclick="exportAnswers()">Copy my answers</button>
+</header>
+<main>
+  <p class="note">2026-12-03. Open questions only. Each card switches between versions on the same camera and music, keeping the playhead
+  (click a card's video first, then <b>V</b> = next version, <b>space</b> = play/pause). Pick an option or write a note, then "Copy my answers"
+  and paste into the chat. Local page, nothing published. Log: engine/checkpoints/motion_swap_act3.md.</p>
+<div class="card" id="drop"><h3><span class="t">81.4-94.2</span> The drop with canonical motion: right?</h3><p class="ctx">The band now walks and runs with their own canonical sets (Jade Elated, Max Proud, Charlie hands in pockets + plain run), motion-matched from real captures: real stops and starts, no legs jogging in place, not in lockstep, one heel strike per bar on the downbeat, heads look at what changes. 86.4-88.0 is your pick B (brisk walk-in); Max and Charlie accelerate into A2 behind the cut. 81.4-86.4 (the trio walk) is unchanged. Jade&#x27;s bridge paint run is the Skip dance-walk you asked for, but it is a lot slower than the old 5 m/s sprint, so she is ~2 m behind where the paint line and camera expect her at 93.0 (they follow the old path).</p><div class="bar"><span class="lbl">version</span><button data-v="0">current</button><button data-v="1">canonical</button><button data-v="2">side by side</button></div><div class="stage"></div><div class="bar"><span class="lbl">jump</span><button data-j="5.0">86.4 arrive</button><button data-j="6.65">88.05 A2</button><button data-j="7.9">89.3 plug-in</button><button data-j="9.9">91.3 A4</button><button data-j="10.6">92.0 paint run</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><p class="note">stills, current | canonical (86.6, 87.4, 88.7, 90.9, 92.4, 92.8)</p><img class="sheet" src="media/img_drop_ms1-2026-12-03.jpg?v=ms1-2026-12-03" alt="stills, current | canonical (86.6, 87.4, 88.7, 90.9, 92.4, 92.8)" onclick="zoom(this)"><details class="more"><summary>numbers (QA)</summary><table><tr><th>window</th><th>before (engine dump)</th><th>after (canonical)</th></tr><tr><td>Jade/Max/Charlie arrive 86.4-87.4</td><td>203 / 0.6 / 0.17 all three, in lockstep</td><td>B: staggered real stops (n2 picks), planted slash</td></tr><tr><td>Max run to the amp 87.9-89.1</td><td>232 / 1.64 / 0.42</td><td>145 / 1.42 / 0.59, real run-to-stop (decel 6 m/s2)</td></tr><tr><td>Max at the amp 90.1-90.6</td><td>277 spm shuffle in place</td><td>real Proud idle + a stepped turn after the fling</td></tr><tr><td>Charlie on the plate 89.8-90.2</td><td>267 spm shuffle in place</td><td>real idle, 2 turning steps toward Max</td></tr><tr><td>Jade run to GLAM 88.3-89.8</td><td>186 / 1.87 / 0.60</td><td>144 / 1.69 / 0.70, real stop</td></tr><tr><td>Jade paint run 92.0-93.0</td><td>engine sprint 5.3 m/s</td><td>Skip (dance-walk, as you asked) 1.6 m/s, strike on 92.566</td></tr><tr><td>plug tip at the jack 89.69</td><td>0.9 cm</td><td>4.3 cm</td></tr></table><p class="note">steps/min / root m/s / step m. Before = legs jogging while the hips barely move (treadmill).</p></details><div class="opts"><label><input type="radio" name="drop" value="0"> Canonical reads right; keep it<span class="rec">suggested</span></label><label><input type="radio" name="drop" value="1"> Better, but notes (where)</label><label><input type="radio" name="drop" value="2"> Keep the current motion</label></div><textarea placeholder="Notes (optional)" data-id="drop"></textarea></div>
+<div class="card" id="paint_run"><h3><span class="t">92.0-93.0</span> Jade&#x27;s paint run: Skip at her own pace, or fast?</h3><p class="ctx">The Skip dance-walk covers 2.3 m where the engine sprint covered 4.3 m. Options: (a) keep Skip and make the paint line + camera follow her real body (an FX/camera change); (b) a plain Elated run (also slower than the sprint, same lag); (c) back to the fast engine sprint (paint/camera in sync, no Skip). In the canonical drop clip you can see it at 92.4-92.97: the rainbow paint line runs ahead of her along the old path.</p><div class="opts"><label><input type="radio" name="paint_run" value="0"> (a) Skip, paint + camera follow her<span class="rec">suggested</span></label><label><input type="radio" name="paint_run" value="1"> (b) Elated run</label><label><input type="radio" name="paint_run" value="2"> (c) the fast engine sprint</label></div><textarea placeholder="Notes (optional)" data-id="paint_run"></textarea></div>
+<div class="card" id="v2"><h3><span class="t">94.2-107.15</span> Verse 2 with canonical motion: right?</h3><p class="ctx">Same approach through Room 2 and Room B. Specials stay the engine&#x27;s own motion: Jade&#x27;s vault flip, poke, tripod pickup / first-person carry / plant; Max&#x27;s lift hop and ride; Charlie&#x27;s cap trampoline. Max&#x27;s e-test is now his own leg on a planted stance, his knee flip at 106.0 is gone. The runs across the bridge at the end are natural-speed, so Max and Charlie end 0.5 / 0.8 m short of the old marks right before the 107.23 cut to card 05.</p><div class="bar"><span class="lbl">version</span><button data-v="0">current</button><button data-v="1">canonical</button><button data-v="2">side by side</button></div><div class="stage"></div><div class="bar"><span class="lbl">jump</span><button data-j="0.2">94.4 vault</button><button data-j="2.0">96.2 poke</button><button data-j="4.1">98.3 terrace</button><button data-j="6.0">100.2 the e</button><button data-j="6.8">101.0 Room B</button><button data-j="9.4">103.6 carry (FP)</button><button data-j="11.55">105.75 crossing</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><p class="note">stills, current | canonical (94.8, 96.1, 98.7, 100.3, 103.2, 106.0, 106.6, 107.0)</p><img class="sheet" src="media/img_v2_ms1-2026-12-03.jpg?v=ms1-2026-12-03" alt="stills, current | canonical (94.8, 96.1, 98.7, 100.3, 103.2, 106.0, 106.6, 107.0)" onclick="zoom(this)"><details class="more"><summary>numbers (QA)</summary><table><tr><th>window</th><th>before (engine dump)</th><th>after (canonical)</th></tr><tr><td>Max to the lift 94.2-95.3</td><td>253 / 0.4 / 0.09</td><td>129 / 0.45 / 0.22</td></tr><tr><td>Charlie to the cap 94.2-95.1</td><td>300 / 1.12 / 0.22</td><td>120 / 0.57 / 0.28 (master only moves him 0.5 m: a walk)</td></tr><tr><td>Max terrace walk 97.2-101.0</td><td>161 / 0.97 / 0.36</td><td>104 / 0.86 / 0.49; e-test = his right leg over a planted stance</td></tr><tr><td>Charlie terrace walk 96.6-99.9</td><td>117 / 1.34 / 0.69 (snap)</td><td>148 / 1.29 / 0.52, hands really in pockets</td></tr><tr><td>Jade terrace walk 96.7-100.1</td><td>115 / 1.49 / 0.78</td><td>131 / 1.57 / 0.72 (Elated), strikes on bars 97.476 / 99.107</td></tr><tr><td>Max to the amp 101.0-102.4</td><td>207 / 0.65 / 0.21</td><td>2 steps + turning settle</td></tr><tr><td>Charlie to the plate 103.0-103.5</td><td>309 / 0.65 / 0.13</td><td>one 0.23 m step</td></tr><tr><td>Max run across 105.8-107.15</td><td>knee flips at 106.0</td><td>real start ~105.5, Proud run 2.0-2.4 m/s, knee PASS; ends 0.5 m behind the master</td></tr><tr><td>Charlie run across 106.2-107.15</td><td>sprint ~3 m/s</td><td>natural run 1.2-1.4 m/s, ends 0.8 m short</td></tr><tr><td>Jade poke / tripod carry</td><td>5.3 cm / 7-9 cm</td><td>unchanged (kept on the engine body: the upright canonical body missed by 11 / 24 cm)</td></tr></table><p class="note">steps/min / root m/s / step m. Before = legs jogging while the hips barely move (treadmill).</p></details><div class="opts"><label><input type="radio" name="v2" value="0"> Canonical reads right; keep it<span class="rec">suggested</span></label><label><input type="radio" name="v2" value="1"> Better, but notes (where)</label><label><input type="radio" name="v2" value="2"> Keep the current motion</label></div><textarea placeholder="Notes (optional)" data-id="v2"></textarea></div>
+<div class="card" id="cross_speed"><h3><span class="t">105.75-107.15</span> The run across the bridge: natural speed or hit the old marks?</h3><p class="ctx">The engine sprinted them across at ~3 m/s; real runs from the capture library are 1.2-2.4 m/s. Keep the natural run (they end a little short, hidden by the cut), or fetch a free CMU sprint capture to match the old speed.</p><div class="opts"><label><input type="radio" name="cross_speed" value="0"> Natural run, end short<span class="rec">suggested</span></label><label><input type="radio" name="cross_speed" value="1"> Find a sprint capture to match the old marks</label></div><textarea placeholder="Notes (optional)" data-id="cross_speed"></textarea></div>
+  <details class="done" id="done"><summary>Decided</summary>
+    <h4>Decided 2026-12-03 (motion_canon_local mc2)</h4>
+    <ul><li>Jade = Elated (fixed hands); Max = Proud (elbow hinge + taut strap); Charlie = real hands-in-pockets walk + plain run (upright).</li>
+      <li>Drop first stretch 86.4-88.033 = B (brisk walk-in, motion-matched); Max and Charlie accelerate into A2.</li>
+      <li>Walk tempo: one locked heel strike per bar, natural steps in between. Skip dance-walk for the bridge paint run; dance-walks only on the stage and at the victory.</li></ul>
+    <h4>Decided 2026-12-02/03 (godot_drop_local)</h4>
+    <ul><li>Drop and verse 2 in Godot with the smooth band: right; carry on. Charlie's flying hats like the master (thrown 1.3x, spare 2x).</li></ul>
+
+  </details>
+</main>
+<div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
+<script src="../_lib/abswitch.js"></script>
+<script>
+const V='ms1-2026-12-03'; const Q={"drop": {"title": "The drop with canonical motion: right?", "opts": ["Canonical reads right; keep it", "Better, but notes (where)", "Keep the current motion"], "vids": [["drop_current", "current"], ["drop_canon", "canonical"], ["drop_sbs", "side by side"]]}, "paint_run": {"title": "Jade's paint run: Skip at her own pace, or fast?", "opts": ["(a) Skip, paint + camera follow her", "(b) Elated run", "(c) the fast engine sprint"], "vids": []}, "v2": {"title": "Verse 2 with canonical motion: right?", "opts": ["Canonical reads right; keep it", "Better, but notes (where)", "Keep the current motion"], "vids": [["v2_current", "current"], ["v2_canon", "canonical"], ["v2_sbs", "side by side"]]}, "cross_speed": {"title": "The run across the bridge: natural speed or hit the old marks?", "opts": ["Natural run, end short", "Find a sprint capture to match the old marks"], "vids": []}};
+let active=null;
+for(const id of Object.keys(Q)){
+  const card=document.getElementById(id), q=Q[id]; if(!q.vids.length)continue;
+  const ab=ABSwitch.create({stage:card.querySelector('.stage'),version:V}); const vs=[]; let ia=0, rate=1;
+  q.vids.forEach(([k,l])=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.preload='auto'; v.setAttribute('src','media/'+k+'_'+V+'.mp4?v='+V); ab.add(v,l); vs.push(v);
+    v.addEventListener('play',()=>{if(v.playbackRate!==rate)v.playbackRate=rate; active=ctl;});});
+  ab.start(vs[0]);
+  const btn=card.querySelectorAll('button[data-v]');
+  const go=i=>{ia=i; ab.show(vs[i]); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); active=ctl;};
+  btn.forEach((b,i)=>b.onclick=()=>go(i)); btn[0].setAttribute('aria-pressed',true);
+  card.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{active=ctl; ab.jump(+b.dataset.j);});
+  const rb=card.querySelectorAll('button[data-r]');
+  rb.forEach(b=>b.onclick=()=>{rate=+b.dataset.r; for(const v of vs)v.playbackRate=rate; rb.forEach(x=>x.setAttribute('aria-pressed',x===b));}); rb[0].setAttribute('aria-pressed',true);
+  card.querySelector('.stage').addEventListener('click',()=>{active=ctl;});
+  const ctl={next:()=>go((ia+1)%vs.length),toggle:()=>ab.toggle()};
+}
+document.addEventListener('keydown',e=>{if(!active||e.repeat||/TEXTAREA|INPUT/.test(e.target.tagName))return;
+  if(e.key==='v'||e.key==='V'){active.next(); e.preventDefault();} else if(e.key===' '){active.toggle(); e.preventDefault();}});
+const KEY="motion-swap-decisions-"+V; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+const ids=Object.keys(Q);
+const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
+const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state)); mark();};
+for(const id of ids){const card=document.getElementById(id), s=state[id]||{};
+  if(s.choice!==undefined)card.querySelector('input[type=radio][value="'+s.choice+'"]').checked=true;
+  card.querySelector('textarea').value=s.note||'';
+  card.addEventListener('change',e=>{if(e.target.type==='radio'){(state[id]||={}).choice=+e.target.value; save();}});
+  card.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state[id]||={}).note=e.target.value; save();}});}
+mark();
+function exportAnswers(){
+  const lines=['Decisions (docs/pages/motion_swap_local, page '+V+'):']; let any=false;
+  for(const id of ids){if(!answered(id))continue; any=true; const s=state[id];
+    lines.push('- '+Q[id].title+': '+(s.choice!==undefined?Q[id].opts[s.choice]:'(no option picked)')+((s.note||'').trim()?' — '+s.note.trim().replace(/\n+/g,' / '):''));}
+  if(!any)lines.push('(nothing answered yet)');
+  document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
+}
+function copyOut(){const t=document.getElementById('outText'); t.select(); navigator.clipboard?.writeText(t.value).then(()=>document.getElementById('copied').textContent='Copied.',()=>{document.execCommand('copy'); document.getElementById('copied').textContent='Copied.';});}
+function zoom(i){const z=document.getElementById('zoom'); z.querySelector('img').src=i.src; z.style.display='flex';}
+</script><div id="zoom" onclick="this.style.display='none'"><img></div></body></html>

@@ -1,0 +1,54 @@
+{
+ "_doc": "Max (motion swap, engine/checkpoints/motion_swap_act3_max.md): drop = B first stretch + A2 run-to-stop + idle/turn at the amp (one take overriding drop_a1 and drop_a2); verse 2 Room 2 = swap parts + the dump's lift hop/ride/hop-off; Room B = one swap take",
+ "segments": [
+  {
+   "id": "drop_a1",
+   "kind": "swap",
+   "spec": "ms_drop_max",
+   "from": 86.392,
+   "blend_s": 0.1
+  },
+  {
+   "id": "drop_a2",
+   "kind": "swap",
+   "spec": "ms_drop_max",
+   "from": 87.95,
+   "blend_s": 0.08
+  },
+  {
+   "id": "v2_room2",
+   "kind": "swap",
+   "spec": "ms_v2r2a_max",
+   "from": 94.208,
+   "blend_s": 0.001
+  },
+  {
+   "id": "ms_r2_lift",
+   "kind": "dump",
+   "seg": "v2_room2",
+   "from": 95.3,
+   "blend_s": 0.15
+  },
+  {
+   "id": "ms_v2r2b",
+   "kind": "swap",
+   "spec": "ms_v2r2b_max",
+   "from": 96.95,
+   "blend_s": 0.15
+  },
+  {
+   "id": "v2_roomB",
+   "kind": "swap",
+   "spec": "ms_v2rB1_max",
+   "from": 101.0,
+   "blend_s": 0.001
+  },
+  {
+   "id": "ms_v2rB2",
+   "kind": "swap",
+   "spec": "ms_v2rB2_max",
+   "from": 105.3,
+   "blend_s": 0.2
+  }
+ ]
+}

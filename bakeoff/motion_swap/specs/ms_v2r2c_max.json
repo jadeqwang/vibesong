@@ -1,0 +1,53 @@
+{
+ "hero": "max",
+ "id": "ms_v2r2c_max",
+ "ref": "v2_room2",
+ "db": [
+  "Proud_FW",
+  "Proud_FR",
+  "Proud_ID",
+  "Proud_TR1"
+ ],
+ "_doc": "after the e-test: a real start, walking through the gate to the 101.0 cut",
+ "segments": [
+  {
+   "name": "start",
+   "from": 100.5,
+   "to": 101.05,
+   "profile": [
+    [
+     100.5,
+     0
+    ],
+    [
+     100.65,
+     0
+    ],
+    [
+     100.85,
+     0.8
+    ],
+    [
+     101.05,
+     0.95
+    ]
+   ],
+   "heading_deg": 85
+  }
+ ],
+ "marks": [
+  [
+   100.62,
+   2.0
+  ],
+  [
+   101.0,
+   0.5
+  ]
+ ],
+ "lock": null,
+ "gait": [
+  100.62,
+  101.0
+ ]
+}

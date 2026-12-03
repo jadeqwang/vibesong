@@ -24,7 +24,7 @@ Animation: Opus 5.5 and a supporting cast of Veo 3.1, GPT Image 2.5, Nano Banana
 **Motion sources (not models; no credit line required, recorded for licences):**
 - Quaternius Universal Animation Library 1 + 2, Standard editions, CC0 1.0 (licence copy engine/assets/mocap/ual/LICENSE_UAL.txt): the 3D heroes' gaits and one-shots since round 4; v4.8 also layers its 'Dance' clip as the upper-body groove of the 1:23 dance-walk (engine/src/scenes/act3/turn.js WALK_V48).
 - engine/src/core/motion/dance48.js (v4.8): procedural, hand-keyed on the measured beat grid; no third-party motion data.
-- 100STYLE dataset (Ian Mason et al.), CC BY 4.0: act-3 canonical locomotion sets for the smooth glTF cast (2026-12-02). CREDIT REQUIRED: "100STYLE dataset – Ian Mason (CC BY 4.0)".
+- 100STYLE dataset (Ian Mason et al.), CC BY 4.0: act-3 canonical locomotion sets for the smooth glTF cast (2026-12-02). CREDIT REQUIRED: "100STYLE dataset – Ian Mason (CC BY 4.0)". Motion-swap unit 2026-12-03: Elated, Proud, HandsInPockets, Neutral, Skip (FW/FR/ID/TR1) across the drop + verse 2.
 
 **Mesh sources:**
 - MakeHuman base mesh hands (via MPFB), CC0: Jade's grafted hands on jade.glb / jade_down.glb (2026-12-02, bakeoff/common/tools/hand_graft.py).

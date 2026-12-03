@@ -1,0 +1,250 @@
+{
+ "hero": "max",
+ "id": "ms_v2rB_max",
+ "ref": "v2_roomB",
+ "db": [
+  "Proud_FW",
+  "Proud_FR",
+  "Proud_ID",
+  "Proud_TR1"
+ ],
+ "_doc": "Room B: two Proud steps to the amp + a turning stop (plug 101.28 = runtime reach), idle at the amp (playing = runtime strum), push-off ~0.4 s before the 105.75 crossing, real start into a Proud run that curves across to the bridge",
+ "segments": [
+  {
+   "name": "walk_stop",
+   "from": 100.95,
+   "to": 101.75,
+   "profile": [
+    [
+     100.95,
+     0.6
+    ],
+    [
+     101.2,
+     0.85
+    ],
+    [
+     101.45,
+     0.5
+    ],
+    [
+     101.6,
+     0.05
+    ],
+    [
+     101.75,
+     0.0
+    ]
+   ],
+   "still_after": 101.62,
+   "heading_deg": 86,
+   "only_src": [
+    "Proud_FW"
+   ]
+  },
+  {
+   "name": "turn",
+   "from": 101.5,
+   "to": 102.45,
+   "profile": [
+    [
+     101.5,
+     0
+    ],
+    [
+     101.85,
+     0.2
+    ],
+    [
+     102.2,
+     0.1
+    ],
+    [
+     102.45,
+     0
+    ]
+   ],
+   "turn_deg": -45,
+   "side_ok": true,
+   "only_src": [
+    "Proud_TR1",
+    "Proud_FW",
+    "Proud_ID"
+   ]
+  },
+  {
+   "name": "idle",
+   "from": 102.2,
+   "to": 105.6,
+   "profile": [
+    [
+     102.0,
+     0
+    ],
+    [
+     105.6,
+     0
+    ]
+   ],
+   "still_after": 102.0,
+   "only_src": [
+    "Proud_ID"
+   ]
+  },
+  {
+   "name": "start",
+   "from": 105.3,
+   "to": 106.05,
+   "profile": [
+    [
+     105.3,
+     0
+    ],
+    [
+     105.45,
+     0.0
+    ],
+    [
+     105.65,
+     0.6
+    ],
+    [
+     105.85,
+     1.4
+    ],
+    [
+     106.05,
+     1.9
+    ]
+   ],
+   "turn_deg": -30,
+   "heading_deg": 5,
+   "only_src": [
+    "Proud_FR",
+    "Proud_TR1"
+   ]
+  },
+  {
+   "name": "run",
+   "from": 105.8,
+   "to": 107.25,
+   "profile": [
+    [
+     105.8,
+     1.9
+    ],
+    [
+     106.1,
+     2.3
+    ],
+    [
+     107.25,
+     2.4
+    ]
+   ],
+   "heading_deg": 45,
+   "turn_deg": 0,
+   "only_src": [
+    "Proud_FR"
+   ],
+   "rates": [
+    0.95,
+    1.1
+   ]
+  }
+ ],
+ "marks": [
+  [
+   101.28,
+   2.0
+  ],
+  [
+   102.3,
+   3.0
+  ],
+  [
+   105.6,
+   4.0
+  ],
+  [
+   106.2,
+   1.0
+  ],
+  [
+   106.8,
+   0.7
+  ],
+  [
+   107.15,
+   0.3
+  ]
+ ],
+ "lock": {
+  "from": 105.9,
+  "to": 107.2,
+  "pins": [
+   105.6
+  ],
+  "beats": "beats"
+ },
+ "looks": [
+  [
+   101.0,
+   101.45,
+   [
+    21.45,
+    0.7,
+    9.41
+   ]
+  ],
+  [
+   101.45,
+   103.0,
+   "hero:jade"
+  ],
+  [
+   103.0,
+   105.2,
+   "hero:charlie"
+  ],
+  [
+   105.2,
+   106.5,
+   [
+    21.6,
+    1.0,
+    11.0
+   ]
+  ],
+  [
+   106.5,
+   107.2,
+   [
+    23.8,
+    1.0,
+    11.4
+   ]
+  ]
+ ],
+ "gait": [
+  105.6,
+  107.15
+ ],
+ "max_stride": 0.1,
+ "max_spread": 0.08,
+ "layers": [
+  {
+   "over": "v2_roomB",
+   "joints": "Spine1,Spine2,Spine3",
+   "ref": "Pelvis",
+   "windows": [
+    [
+     101.12,
+     101.38
+    ]
+   ],
+   "blend": 0.18,
+   "weight": 0.9
+  }
+ ]
+}

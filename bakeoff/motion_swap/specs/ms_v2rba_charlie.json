@@ -1,0 +1,175 @@
+{
+ "hero": "charlie",
+ "id": "ms_v2rba_charlie",
+ "ref": "v2_roomB",
+ "db": [
+  "HandsInPockets_FW",
+  "HandsInPockets_ID",
+  "HandsInPockets_TR1",
+  "Neutral_FR",
+  "Neutral_TR1"
+ ],
+ "_doc": "Room B: idle (pockets), point = R arm from the dump 102.7-103.1, HandsInPockets step(s) to the plate (master 0.44 m), idle on the plate (cap pull / drop / tip = runtime reach) to the run start",
+ "rates": [
+  0.9,
+  1.15
+ ],
+ "segments": [
+  {
+   "name": "idle",
+   "from": 100.95,
+   "to": 103.05,
+   "profile": [
+    [
+     100.95,
+     0
+    ],
+    [
+     103.05,
+     0
+    ]
+   ],
+   "still_after": 100.95,
+   "heading_deg": 124,
+   "only_src": [
+    "HandsInPockets_ID"
+   ]
+  },
+  {
+   "name": "walk",
+   "from": 102.85,
+   "to": 103.6,
+   "profile": [
+    [
+     102.85,
+     0
+    ],
+    [
+     102.95,
+     0.5
+    ],
+    [
+     103.1,
+     1.2
+    ],
+    [
+     103.3,
+     1.0
+    ],
+    [
+     103.42,
+     0.3
+    ],
+    [
+     103.55,
+     0
+    ]
+   ],
+   "heading_deg": 163,
+   "still_after": 103.45,
+   "only_src": [
+    "HandsInPockets_FW",
+    "HandsInPockets_TR1"
+   ],
+   "still_before": 102.92
+  },
+  {
+   "name": "idle2",
+   "from": 103.4,
+   "to": 106.4,
+   "profile": [
+    [
+     103.4,
+     0
+    ],
+    [
+     106.3,
+     0
+    ]
+   ],
+   "still_after": 103.45,
+   "only_src": [
+    "HandsInPockets_ID"
+   ]
+  }
+ ],
+ "marks": [
+  [
+   103.45,
+   3.0
+  ],
+  [
+   104.5,
+   2.0
+  ],
+  [
+   106.2,
+   2.0
+  ]
+ ],
+ "lock": null,
+ "layers": [
+  {
+   "over": "v2_roomB",
+   "joints": "R_Shoulder,R_Elbow,R_Wrist",
+   "ref": "Spine3",
+   "windows": [
+    [
+     102.72,
+     103.08
+    ]
+   ],
+   "blend": 0.12
+  }
+ ],
+ "looks": [
+  [
+   101.0,
+   102.7,
+   "hero:jade"
+  ],
+  [
+   102.7,
+   103.4,
+   [
+    21.09,
+    0.3,
+    11.54
+   ]
+  ],
+  [
+   103.4,
+   105.05,
+   "hero:jade"
+  ],
+  [
+   105.05,
+   105.7,
+   [
+    21.0,
+    0.3,
+    11.6
+   ]
+  ],
+  [
+   105.7,
+   106.15,
+   "hero:max"
+  ],
+  [
+   106.15,
+   106.4,
+   [
+    24.0,
+    1.4,
+    11.2
+   ]
+  ]
+ ],
+ "pitch_offset": 20,
+ "gait": [
+  102.9,
+  103.5
+ ],
+ "fix_yaw": 0
+}

@@ -37,7 +37,9 @@ CARRY_Y = {'Right': 38.0, 'Left': 37.0}   # grip heights on the folded tripod's 
 OFF_SNAP = 97.9       # the gate offsets snap in here (C2 cypress cutaway 96.667-98.267: no heroes in frame)
 RELEASE = 105.40       # Charlie lets the spare cap go (palm down, ~0.3 m over the plate): FX drops it onto the plate by hatDrop 105.52
 LEG_R = 0.0155        # tripod leg radius (engine CylinderGeometry 0.62-0.8 u)
-PALM_OFF = 0.042      # palm centre off the leg axis: leg radius + palm soft tissue (~2.5 cm)
+PALM_OFF = 0.042       # palm centre off the leg axis: leg radius + palm soft tissue (~2.5 cm)
+# (ms) motion swap (engine/checkpoints/motion_swap_act3_jade.md): the poke over the canonical idle: torso lean cap + a knee dip (m)
+MS_POKE = {'lean': 50, 'dip_m': 0.0, 'plant_lean': 30, 'plant_dip_m': 0.0}   # (ms) coordinator: (a deeper press, 8 cm, did not move the tip: the arm is at full reach on the dump body); poke + tripod plant run on the DUMP body again (the swap's upright Elated idle missed the cog by 11 cm, the legs by up to 24 cm); JADE fork values were lean 80 / dip 0.10 / plant lean 45 / plant dip 0.08 (out/v2_cast.py.pre_coord.bak)
 
 
 def _load(R, seg):
@@ -129,9 +131,10 @@ def apply(h, c, tm, R):
             dict(window=[94.0, RB['plug_t0'] + 0.04], blend_in_s=0.001, blend_out_s=0.001, **rest),           # Room 2 + the walk to the amp
             dict(window=[RB['plug_t0'] - 0.05, RB['plug'] + 0.09], blend_in_s=0.12, blend_out_s=0.07, target=plug_t,
                  press={'t': RB['plug'], 'dir': list(np.round(pdir, 4)), 'depth_m': 0.03, 'dur_s': 0.1},
-                 curl=[[40, 50, 30], [46, 56, 34], [55, 62, 40], [60, 66, 42]], thumb=[30, 36], max_wrist_deg=55, lean_deg=45),
+                 curl=[[40, 50, 30], [46, 56, 34], [55, 62, 40], [60, 66, 42]], thumb=[30, 36], max_wrist_deg=55, lean_deg=60),   # (ms) 45 -> 60: the upright Proud body (dump crouched 60 deg)
             dict(window=[RB['cross'] + 0.03, 999], blend_in_s=0.15, blend_out_s=0.001, **rest)]                  # crossing: hand back on the body
         v2['plug'] = {'jack_m': rd['jack'], 'dir': rd['jack_dir'], 'plug_t': RB['plug']}
+        if 'lean_deg' in reach['windows'][1]: reach['windows'][1]['lean_deg'] = 30   # (ms) drop plug (make_cast: 22; 50 flipped the arm at the blend-out): the upright Proud idle reaches the low jack by leaning (dump crouched 32 deg)
     if h == 'charlie':
         wp = next(L for L in c['layers'] if L['type'] == 'worn_prop')
         # Room 2: cap in the right hand 94.82-94.97 (the throw), FX flies it 94.97-95.8 (onto the cap spot, trampoline, back up), caught
@@ -171,24 +174,33 @@ def apply(h, c, tm, R):
         c['layers'].append({'type': 'reach', 'hand': 'Right', 'windows': [
             dict(window=[R2['poke'][0] - 0.27, R2['poke'][2] + 0.3], blend_in_s=0.22, blend_out_s=0.2,
                  target={'space': 'world', 'point': list(np.round(palm, 5)), 'd': list(np.round(d, 4)), 'n': list(np.round(n, 4))},
-                 press={'t': R2['poke'][1], 'dir': [0.0, -1.0, 0.0], 'depth_m': 0.025, 'dur_s': 0.12}, max_wrist_deg=55, lean_deg=50),
+                 press={'t': R2['poke'][1], 'dir': [0.0, -1.0, 0.0], 'depth_m': MS_POKE.get('press_m', 0.025), 'dur_s': 0.12}, max_wrist_deg=55, lean_deg=MS_POKE['lean']),   # (ms) lean
             dict(window=[RB['pick'] - 0.2, RB['plant'] - 0.04], blend_in_s=0.18, blend_out_s=0.12, target={'space': 'track', 'track': tripod_tracks(rd, RB['pick'] - 0.2, RB['plant'], 'Right', CARRY_Y['Right'], 'carry')}, max_wrist_deg=60, lean_deg=45),
-            dict(window=[RB['plant'] - 0.16, 105.7], blend_in_s=0.12, blend_out_s=0.12, target={'space': 'track', 'track': tripod_tracks(rd, RB['plant'] - 0.16, 105.7, 'Right', 34.0, 'plant')}, max_wrist_deg=60, lean_deg=30)]})
+            dict(window=[RB['plant'] - 0.16, 105.7], blend_in_s=0.12, blend_out_s=0.12, target={'space': 'track', 'track': tripod_tracks(rd, RB['plant'] - 0.16, 105.7, 'Right', 34.0, 'plant')}, max_wrist_deg=60, lean_deg=MS_POKE['plant_lean'])]})
         c['layers'].append({'type': 'reach', 'hand': 'Left', 'windows': [
             dict(window=[RB['pick'] - 0.2, RB['plant'] - 0.04], blend_in_s=0.18, blend_out_s=0.12, target={'space': 'track', 'track': tripod_tracks(rd, RB['pick'] - 0.2, RB['plant'], 'Left', CARRY_Y['Left'], 'carry')}, max_wrist_deg=60, lean_deg=45),
-            dict(window=[RB['plant'] - 0.16, RB['plant'] + 0.32], blend_in_s=0.12, blend_out_s=0.1, target={'space': 'track', 'track': tripod_tracks(rd, RB['plant'] - 0.16, RB['plant'] + 0.32, 'Left', 28.0, 'plant')}, max_wrist_deg=60, lean_deg=30)]})
+            dict(window=[RB['plant'] - 0.16, RB['plant'] + 0.32], blend_in_s=0.12, blend_out_s=0.1, target={'space': 'track', 'track': tripod_tracks(rd, RB['plant'] - 0.16, RB['plant'] + 0.32, 'Left', 28.0, 'plant')}, max_wrist_deg=60, lean_deg=MS_POKE['plant_lean'])]})
         # FIRST PERSON (camera at her eyes, W unit's eye rig): head, neck, torso, collars and hair hidden; arms + hands + pencils + legs drawn
         c['layers'].append({'type': 'hide_bones', 'windows': [list(RB['fp'])], 'bones': ['Head', 'HeadTop_End', 'Neck', 'Spine', 'Spine1', 'Spine2', 'LeftArm', 'RightArm'],   # upper arms too: at the plant dip they fill the lens (an FPS viewmodel = forearms + hands)
                             'prefixes': ['Spring_'], 'meshes': ['hair']})
         # FP: her eyes onto W's eye camera (the engine eye rig floats ~0.27 m over the smooth head): a placement offset for the FP shot only
         # (hard cuts both sides; legs out of frame), measured by tools/v2_fp_offset.py -> cast/v2_fp_offset.json
         if os.path.exists(f'{R}/cast/v2_fp_offset.json'):
-            c.setdefault('offsets', []).append({'vector': json.load(open(f'{R}/cast/v2_fp_offset.json'))['offset'], 'window': list(RB['fp']), 'blend_s': 0.005})
+            FO = json.load(open(f'{R}/cast/v2_fp_offset.json'))
+            if FO.get('windows') and os.environ.get('MS_OFF') != '1':   # (ms) piecewise eye track (motion_swap/tools/fp_track.py), cross-faded
+                for k_, (a_, b_, v_) in enumerate(FO['windows']):
+                    c.setdefault('offsets', []).append({'vector': v_, 'window': [a_, b_], 'blend_s': 0.005 if k_ == 0 else FO.get('windows_blend_s', 0.08)})
+            else: c.setdefault('offsets', []).append({'vector': FO['offset'], 'window': list(RB['fp']), 'blend_s': 0.005})
             split_contacts(tm, RB['fp'])   # the feet re-lock at both snaps (cuts)
         # the plant in first person (104.58 -> the K cut 104.803): the eye rig dips onto the socket and her forearms swing through the lens
         # (a white sleeve filling the frame); the master shows no hands there either (only the tripod coming down) -> not drawn
         c.setdefault('hidden', []).append([104.58, RB['fp'][1]])
         c['anchors']['pencil_tip_r'] = {'palm': 'Right', 'offset': list(np.round(tip, 4))}
+        if MS_POKE['dip_m']:   # (ms) motion swap: the canonical (upright Elated) body dips into the poke: a body offset down, the feet IK
+            # keeps the soles on the terrace, so the knees bend (a real crouch) and the graphite tip reaches the cog (it stopped short)
+            c.setdefault('offsets', []).append({'vector': [0.0, -MS_POKE['dip_m'], 0.0], 'window': [R2['poke'][0] - 0.2, R2['poke'][2] + 0.12], 'blend_s': 0.2})
+        if MS_POKE['plant_dip_m']:   # (ms) and into the tripod plant (the engine figure dipped ~9 cm there too)
+            c.setdefault('offsets', []).append({'vector': [0.0, -MS_POKE['plant_dip_m'], 0.0], 'window': [RB['plant'] - 0.2, RB['plant'] + 0.4], 'blend_s': 0.2})
         v2['poke'] = {'cog_top_m': list(np.round(cog, 5)), 'tip_target_m': list(np.round(tip_t, 5)), 'hit': R2['poke'][1]}
         v2['tripod'] = {'pick': RB['pick'], 'plant': RB['plant'], 'right_on_leg_to': 105.7, 'left_on_leg_to': RB['plant'] + 0.32, 'fp': list(RB['fp'])}
     # the because gate (C3, 99.6-101.0): the engine walks Charlie through the gate's centre line right where Max stands testing the e

@@ -1,0 +1,218 @@
+{
+ "hero": "jade",
+ "id": "ms_drop_jade",
+ "ref": "drop_a2",
+ "db": [
+  "Elated_FW",
+  "Elated_FR",
+  "Elated_ID",
+  "Elated_TR1",
+  "Skip_FR",
+  "Skip_FW"
+ ],
+ "_doc": "drop 85.8-90.1: B (natural n2 picks verbatim, slash arms, gaze at the slab) -> turning start + Elated run to GLAM (hidden from 89.284), stop",
+ "segments": [
+  {
+   "name": "arrive",
+   "from": 85.8,
+   "to": 87.0,
+   "profile": [
+    [
+     85.8,
+     2.1
+    ],
+    [
+     86.2,
+     1.9
+    ],
+    [
+     86.62,
+     0.0
+    ],
+    [
+     87.0,
+     0.0
+    ]
+   ],
+   "still_after": 86.72,
+   "heading_deg": 5,
+   "only_src": [
+    "Elated"
+   ],
+   "profile_space": "source"
+  },
+  {
+   "name": "idle",
+   "from": 86.75,
+   "to": 88.15,
+   "profile": [
+    [
+     86.75,
+     0
+    ],
+    [
+     88.15,
+     0
+    ]
+   ],
+   "still_after": 86.75,
+   "only_src": [
+    "Elated"
+   ],
+   "profile_space": "source"
+  },
+  {
+   "name": "turn_start",
+   "from": 87.95,
+   "to": 88.95,
+   "profile": [
+    [
+     87.95,
+     0
+    ],
+    [
+     88.15,
+     0.1
+    ],
+    [
+     88.45,
+     1.0
+    ],
+    [
+     88.7,
+     1.8
+    ],
+    [
+     88.95,
+     2.0
+    ]
+   ],
+   "turn_deg": -100,
+   "heading_deg": -100,
+   "only_src": [
+    "Elated_FR",
+    "Elated_TR1",
+    "Elated_FW"
+   ]
+  },
+  {
+   "name": "run_stop",
+   "from": 88.75,
+   "to": 90.1,
+   "profile": [
+    [
+     88.75,
+     1.9
+    ],
+    [
+     89.1,
+     1.9
+    ],
+    [
+     89.45,
+     0.6
+    ],
+    [
+     89.7,
+     0.0
+    ],
+    [
+     89.95,
+     0.0
+    ]
+   ],
+   "still_after": 89.72,
+   "heading_deg": -100,
+   "only_src": [
+    "Elated_FR",
+    "Elated_TR1",
+    "Elated_FW"
+   ]
+  }
+ ],
+ "marks": [
+  [
+   85.8,
+   17.483,
+   -0.655,
+   3
+  ],
+  [
+   86.4,
+   17.541,
+   0.055,
+   3
+  ],
+  [
+   87.5,
+   17.608,
+   0.26,
+   5
+  ],
+  [
+   89.75,
+   3.0
+  ]
+ ],
+ "lock": {
+  "from": 88.3,
+  "to": 90.1,
+  "pins": [
+   87.9,
+   88.3
+  ]
+ },
+ "layers": [
+  {
+   "over": "drop_a1",
+   "joints": "R_Shoulder,R_Elbow,R_Wrist",
+   "ref": "Spine3",
+   "windows": [
+    [
+     86.42,
+     87.86
+    ]
+   ],
+   "blend": 0.18
+  },
+  {
+   "over": "drop_a1",
+   "joints": "L_Shoulder,L_Elbow,L_Wrist",
+   "ref": "Spine3",
+   "windows": [
+    [
+     86.42,
+     87.2
+    ]
+   ],
+   "blend": 0.2,
+   "weight": 0.5
+  }
+ ],
+ "clear": 0.26,
+ "looks": [
+  [
+   86.45,
+   88.2,
+   [
+    18.298591549295775,
+    2.0,
+    5.633802816901408
+   ]
+  ],
+  [
+   88.2,
+   89.3,
+   [
+    15.0,
+    1.2,
+    -0.2
+   ]
+  ]
+ ],
+ "gait": [
+  88.3,
+  89.8
+ ],
+ "fix_yaw": 0
+}

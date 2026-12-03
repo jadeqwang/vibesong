@@ -1,0 +1,177 @@
+{
+ "hero": "max",
+ "id": "ms_v2rB1_max",
+ "ref": "v2_roomB",
+ "db": [
+  "Proud_FW",
+  "Proud_FR",
+  "Proud_ID",
+  "Proud_TR1"
+ ],
+ "_doc": "Room B part 1: two Proud steps to the amp (facing the jack for the plug 101.28 + the dump's spine bend layered), turning settle (dump 101.8-102.3), idle at the amp (playing = runtime strum)",
+ "segments": [
+  {
+   "name": "walk_stop",
+   "from": 100.95,
+   "to": 102.05,
+   "profile": [
+    [
+     100.95,
+     0.75
+    ],
+    [
+     101.2,
+     0.95
+    ],
+    [
+     101.6,
+     0.85
+    ],
+    [
+     101.8,
+     0.4
+    ],
+    [
+     101.95,
+     0.0
+    ],
+    [
+     102.05,
+     0.0
+    ]
+   ],
+   "still_after": 101.95,
+   "heading_deg": 86,
+   "only_src": [
+    "Proud_FW"
+   ]
+  },
+  {
+   "name": "turn",
+   "from": 101.85,
+   "to": 102.6,
+   "profile": [
+    [
+     101.85,
+     0
+    ],
+    [
+     102.05,
+     0.2
+    ],
+    [
+     102.35,
+     0.1
+    ],
+    [
+     102.6,
+     0
+    ]
+   ],
+   "turn_deg": -45,
+   "side_ok": true,
+   "only_src": [
+    "Proud_TR1",
+    "Proud_FW",
+    "Proud_ID"
+   ]
+  },
+  {
+   "name": "idle",
+   "from": 102.4,
+   "to": 105.8,
+   "profile": [
+    [
+     102.0,
+     0
+    ],
+    [
+     105.6,
+     0
+    ]
+   ],
+   "still_after": 102.0,
+   "only_src": [
+    "Proud_ID"
+   ]
+  }
+ ],
+ "marks": [
+  [
+   101.0,
+   1.0
+  ],
+  [
+   101.28,
+   2.0
+  ],
+  [
+   102.3,
+   3.0
+  ],
+  [
+   105.6,
+   4.0
+  ]
+ ],
+ "lock": null,
+ "looks": [
+  [
+   101.0,
+   101.45,
+   [
+    21.45,
+    0.7,
+    9.41
+   ]
+  ],
+  [
+   101.45,
+   103.0,
+   "hero:jade"
+  ],
+  [
+   103.0,
+   105.2,
+   "hero:charlie"
+  ],
+  [
+   105.2,
+   106.5,
+   [
+    21.6,
+    1.0,
+    11.0
+   ]
+  ],
+  [
+   105.2,
+   105.8,
+   [
+    21.6,
+    1.0,
+    11.0
+   ]
+  ]
+ ],
+ "gait": [
+  101.0,
+  102.4
+ ],
+ "max_stride": 0.1,
+ "max_spread": 0.08,
+ "layers": [],
+ "lean": [
+  [
+   101.08,
+   101.36,
+   45,
+   [
+    21.45,
+    0.7,
+    9.41
+   ],
+   0.16
+  ]
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "hero": "charlie",
+ "id": "ms_drop2_charlie",
+ "ref": "drop_a2",
+ "db": [
+  "HandsInPockets_FW",
+  "HandsInPockets_ID",
+  "HandsInPockets_TR1",
+  "Neutral_FR",
+  "Neutral_TR1"
+ ],
+ "_doc": "after the glide landing (dump to 89.15): a real idle on the plate, turn on the spot toward the amp side (the dump's shuffle 89.79-90.24 goes), idle to the insert",
+ "segments": [
+  {
+   "name": "idle1",
+   "from": 89.0,
+   "to": 89.75,
+   "profile": [
+    [
+     89.0,
+     0
+    ],
+    [
+     89.75,
+     0
+    ]
+   ],
+   "still_after": 89.0,
+   "heading_deg": -7,
+   "only_src": [
+    "HandsInPockets_ID",
+    "HandsInPockets_TR1"
+   ]
+  },
+  {
+   "name": "turn",
+   "from": 89.55,
+   "to": 90.55,
+   "profile": [
+    [
+     89.55,
+     0
+    ],
+    [
+     89.8,
+     0.25
+    ],
+    [
+     90.2,
+     0.25
+    ],
+    [
+     90.55,
+     0
+    ]
+   ],
+   "turn_deg": 171,
+   "heading_deg": 80,
+   "side_ok": true,
+   "only_src": [
+    "HandsInPockets_TR1",
+    "HandsInPockets_FW",
+    "HandsInPockets_ID"
+   ]
+  },
+  {
+   "name": "idle2",
+   "from": 90.35,
+   "to": 93.65,
+   "profile": [
+    [
+     90.35,
+     0
+    ],
+    [
+     93.65,
+     0
+    ]
+   ],
+   "still_after": 90.4,
+   "only_src": [
+    "HandsInPockets_ID"
+   ]
+  }
+ ],
+ "marks": [
+  [
+   89.2,
+   17.66,
+   7.1,
+   3.0
+  ],
+  [
+   90.5,
+   17.69,
+   7.14,
+   1.0
+  ],
+  [
+   93.0,
+   17.69,
+   7.14,
+   1.0
+  ]
+ ],
+ "lock": null,
+ "looks": [
+  [
+   89.15,
+   90.3,
+   [
+    17.7,
+    1.4,
+    3.0
+   ]
+  ],
+  [
+   90.3,
+   93.65,
+   "hero:max"
+  ]
+ ],
+ "pitch_offset": 20,
+ "gait": [
+  89.2,
+  93.0
+ ],
+ "fix_yaw": 0,
+ "foot_match": [
+  {
+   "t": 89.15
+  }
+ ]
+}

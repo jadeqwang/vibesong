@@ -1,0 +1,290 @@
+{
+ "hero": "jade",
+ "id": "ms_v2rb_jade",
+ "ref": "v2_roomB",
+ "db": [
+  "Elated_FW",
+  "Elated_FR",
+  "Elated_ID",
+  "Elated_TR1"
+ ],
+ "_doc": "Room B: idle (nod = the dump's neck/head), pickup = runtime reach over a planted idle, first-person carry-walk (Elated walk, hands on the tripod legs by reach), stop at the socket, settle turn, idle with a hand on the tripod, push-off ~0.2 s before the 105.75 crossing, Elated run across",
+ "segments": [
+  {
+   "name": "idle",
+   "from": 101.0,
+   "to": 103.65,
+   "profile": [
+    [
+     101.0,
+     0
+    ],
+    [
+     103.65,
+     0
+    ]
+   ],
+   "still_after": 101.0,
+   "heading_deg": 137,
+   "only_src": [
+    "Elated_ID"
+   ]
+  },
+  {
+   "name": "carry",
+   "from": 103.5,
+   "to": 105.0,
+   "profile": [
+    [
+     103.5,
+     0
+    ],
+    [
+     103.62,
+     0.3
+    ],
+    [
+     103.85,
+     1.0
+    ],
+    [
+     104.3,
+     1.0
+    ],
+    [
+     104.45,
+     0.4
+    ],
+    [
+     104.6,
+     0.0
+    ],
+    [
+     105.0,
+     0.0
+    ]
+   ],
+   "turn_deg": 25,
+   "still_after": 104.58,
+   "only_src": [
+    "Elated_FW",
+    "Elated_TR1"
+   ]
+  },
+  {
+   "name": "settle_turn",
+   "from": 104.85,
+   "to": 105.35,
+   "profile": [
+    [
+     104.85,
+     0
+    ],
+    [
+     105.0,
+     0.12
+    ],
+    [
+     105.2,
+     0.05
+    ],
+    [
+     105.35,
+     0
+    ]
+   ],
+   "turn_deg": -45,
+   "side_ok": true,
+   "only_src": [
+    "Elated_FR",
+    "Elated_TR1",
+    "Elated_FW"
+   ],
+   "rates": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "name": "stand",
+   "from": 105.2,
+   "to": 105.65,
+   "profile": [
+    [
+     105.1,
+     0
+    ],
+    [
+     105.65,
+     0
+    ]
+   ],
+   "still_after": 105.1,
+   "only_src": [
+    "Elated_ID"
+   ]
+  },
+  {
+   "name": "push_off",
+   "from": 105.5,
+   "to": 106.3,
+   "profile": [
+    [
+     105.5,
+     0
+    ],
+    [
+     105.6,
+     0.2
+    ],
+    [
+     105.85,
+     1.5
+    ],
+    [
+     106.1,
+     2.3
+    ],
+    [
+     106.3,
+     2.5
+    ]
+   ],
+   "turn_deg": -25,
+   "heading_deg": 88,
+   "only_src": [
+    "Elated_FR"
+   ],
+   "rates": [
+    0.95,
+    1.2
+   ]
+  },
+  {
+   "name": "run",
+   "from": 106.1,
+   "to": 107.25,
+   "profile": [
+    [
+     106.1,
+     2.5
+    ],
+    [
+     107.25,
+     2.5
+    ]
+   ],
+   "heading_deg": 88,
+   "only_src": [
+    "Elated_FR"
+   ],
+   "rates": [
+    0.95,
+    1.2
+   ]
+  }
+ ],
+ "marks": [
+  [
+   101.0,
+   3.0
+  ],
+  [
+   103.55,
+   3.0
+  ],
+  [
+   104.0,
+   1.0
+  ],
+  [
+   104.5,
+   2.0
+  ],
+  [
+   104.8,
+   3.0
+  ],
+  [
+   105.4,
+   3.0
+  ],
+  {
+   "t": 106.6,
+   "arc_from": 105.5,
+   "w": 1.0
+  },
+  {
+   "t": 107.15,
+   "arc_from": 105.5,
+   "w": 0.5
+  }
+ ],
+ "fix_yaw": 0,
+ "warp_anchor": true,
+ "max_stride": 0.15,
+ "lock": {
+  "from": 103.6,
+  "to": 107.25,
+  "pins": [
+   105.4
+  ]
+ },
+ "layers": [
+  {
+   "over": "v2_roomB",
+   "joints": "Neck,Head",
+   "ref": "Spine3",
+   "windows": [
+    [
+     102.75,
+     103.25
+    ]
+   ],
+   "blend": 0.12
+  }
+ ],
+ "looks": [
+  [
+   101.0,
+   102.7,
+   "hero:max"
+  ],
+  [
+   102.7,
+   103.3,
+   "hero:charlie"
+  ],
+  [
+   103.3,
+   104.6,
+   [
+    22.2,
+    0.3,
+    10.6
+   ]
+  ],
+  [
+   104.8,
+   105.55,
+   [
+    22.3,
+    1.0,
+    10.7
+   ]
+  ],
+  [
+   105.55,
+   107.25,
+   [
+    26.0,
+    1.2,
+    11.4
+   ]
+  ]
+ ],
+ "gait": [
+  103.55,
+  107.15
+ ]
+}

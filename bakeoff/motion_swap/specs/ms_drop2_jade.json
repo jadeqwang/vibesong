@@ -1,0 +1,185 @@
+{
+ "hero": "jade",
+ "id": "ms_drop2_jade",
+ "ref": "drop_a2",
+ "db": [
+  "Elated_FW",
+  "Elated_FR",
+  "Elated_ID",
+  "Elated_TR1",
+  "Skip_FR",
+  "Skip_FW"
+ ],
+ "_doc": "drop 89.8-93.6 (joined while hidden in the LZ insert): turn to face Max, idle (glance), Skip paint run from a ~0.45 s early push-off, painting arm from the dump",
+ "segments": [
+  {
+   "name": "stand",
+   "from": 89.8,
+   "to": 90.5,
+   "profile": [
+    [
+     89.8,
+     0
+    ],
+    [
+     90.5,
+     0
+    ]
+   ],
+   "heading_deg": 15,
+   "only_src": [
+    "Elated_ID"
+   ]
+  },
+  {
+   "name": "idle",
+   "from": 90.3,
+   "to": 91.45,
+   "profile": [
+    [
+     90.3,
+     0
+    ],
+    [
+     91.7,
+     0
+    ]
+   ],
+   "still_after": 90.3,
+   "only_src": [
+    "Elated_ID"
+   ]
+  },
+  {
+   "name": "push_off",
+   "from": 91.2,
+   "to": 92.3,
+   "profile": [
+    [
+     91.2,
+     0
+    ],
+    [
+     91.35,
+     0.1
+    ],
+    [
+     91.6,
+     1.2
+    ],
+    [
+     91.9,
+     2.0
+    ],
+    [
+     92.3,
+     2.4
+    ]
+   ],
+   "turn_deg": 55,
+   "heading_deg": 70,
+   "only_src": [
+    "Skip_FR",
+    "Skip_FW"
+   ],
+   "rates": [
+    0.95,
+    1.2
+   ]
+  },
+  {
+   "name": "paint_run",
+   "from": 92.1,
+   "to": 93.6,
+   "profile": [
+    [
+     92.1,
+     2.6
+    ],
+    [
+     93.6,
+     2.6
+    ]
+   ],
+   "heading_deg": 40,
+   "only_src": [
+    "Skip_FR"
+   ],
+   "rates": [
+    0.95,
+    1.2
+   ]
+  }
+ ],
+ "marks": [
+  [
+   90.0,
+   3.0
+  ],
+  [
+   91.2,
+   3.0
+  ],
+  {
+   "t": 92.3,
+   "arc_from": 91.2,
+   "w": 1.0
+  },
+  {
+   "t": 92.975,
+   "arc_from": 91.2,
+   "w": 1.0
+  }
+ ],
+ "fix_yaw": 0,
+ "lock": {
+  "from": 91.3,
+  "to": 93.6
+ },
+ "layers": [
+  {
+   "over": "drop_a2",
+   "joints": "R_Shoulder,R_Elbow,R_Wrist",
+   "ref": "Spine3",
+   "windows": [
+    [
+     92.05,
+     93.0
+    ]
+   ],
+   "blend": 0.2,
+   "weight": 0.8
+  }
+ ],
+ "clear": 0.26,
+ "looks": [
+  [
+   90.2,
+   91.35,
+   "hero:max"
+  ],
+  [
+   91.0,
+   92.3,
+   [
+    18.0,
+    0.8,
+    2.6
+   ]
+  ],
+  [
+   92.3,
+   93.6,
+   [
+    18.6,
+    0.6,
+    3.8
+   ]
+  ]
+ ],
+ "gait": [
+  91.5,
+  93.0
+ ],
+ "max_stride": 0.15
+}

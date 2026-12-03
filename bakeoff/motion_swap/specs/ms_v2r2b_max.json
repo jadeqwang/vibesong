@@ -1,0 +1,245 @@
+{
+ "hero": "max",
+ "id": "ms_v2r2b_max",
+ "ref": "v2_room2",
+ "db": [
+  "Proud_FW",
+  "Proud_FR",
+  "Proud_ID",
+  "Proud_TR1"
+ ],
+ "_doc": "Room 2 terrace (C2 cutaway hides 96.67-98.27): stand after the hop-off, real start, Proud walk along the terrace, curve, turning stop at the e; the e-test = the dump's RIGHT LEG layered over the planted stance (100.15-100.66); real start through the gate to the 101.0 cut",
+ "segments": [
+  {
+   "name": "stand",
+   "from": 96.85,
+   "to": 97.4,
+   "profile": [
+    [
+     96.85,
+     0
+    ],
+    [
+     97.4,
+     0
+    ]
+   ],
+   "still_after": 96.85,
+   "heading_deg": 90,
+   "only_src": [
+    "Proud_ID"
+   ]
+  },
+  {
+   "name": "start_walk",
+   "from": 97.15,
+   "to": 98.7,
+   "profile": [
+    [
+     97.15,
+     0
+    ],
+    [
+     97.3,
+     0.3
+    ],
+    [
+     97.6,
+     1.0
+    ],
+    [
+     97.9,
+     1.2
+    ],
+    [
+     98.7,
+     1.2
+    ]
+   ],
+   "heading_deg": 90,
+   "only_src": [
+    "Proud_FW",
+    "Proud_TR1"
+   ]
+  },
+  {
+   "name": "curve",
+   "from": 98.45,
+   "to": 99.7,
+   "profile": [
+    [
+     98.45,
+     1.2
+    ],
+    [
+     99.7,
+     1.2
+    ]
+   ],
+   "heading_deg": 50,
+   "only_src": [
+    "Proud_FW",
+    "Proud_TR1"
+   ]
+  },
+  {
+   "name": "stop",
+   "from": 99.45,
+   "to": 100.75,
+   "profile": [
+    [
+     99.45,
+     1.1
+    ],
+    [
+     99.75,
+     0.6
+    ],
+    [
+     99.98,
+     0.0
+    ],
+    [
+     100.75,
+     0.0
+    ]
+   ],
+   "turn_deg": 50,
+   "heading_deg": 70,
+   "still_after": 99.98,
+   "only_src": [
+    "Proud_FW",
+    "Proud_TR1",
+    "Proud_ID"
+   ]
+  },
+  {
+   "name": "start",
+   "from": 100.5,
+   "to": 101.05,
+   "profile": [
+    [
+     100.5,
+     0
+    ],
+    [
+     100.65,
+     0
+    ],
+    [
+     100.85,
+     0.8
+    ],
+    [
+     101.05,
+     0.95
+    ]
+   ],
+   "heading_deg": 85,
+   "only_src": [
+    "Proud_TR1",
+    "Proud_FW"
+   ]
+  }
+ ],
+ "marks": [
+  [
+   97.0,
+   15.13,
+   6.96,
+   4.0
+  ],
+  [
+   98.3,
+   1.0
+  ],
+  [
+   99.1,
+   1.0
+  ],
+  [
+   99.95,
+   2.0
+  ],
+  [
+   100.62,
+   2.0
+  ],
+  [
+   101.0,
+   0.5
+  ]
+ ],
+ "lock": {
+  "from": 97.2,
+  "to": 99.9,
+  "pins": [
+   99.95
+  ]
+ },
+ "looks": [
+  [
+   96.9,
+   98.3,
+   [
+    17.9,
+    1.6,
+    8.3
+   ]
+  ],
+  [
+   98.3,
+   99.6,
+   [
+    17.9,
+    1.6,
+    8.3
+   ]
+  ],
+  [
+   99.6,
+   100.7,
+   [
+    18.3,
+    1.2,
+    7.85
+   ]
+  ],
+  [
+   100.7,
+   101.05,
+   [
+    19.5,
+    1.5,
+    8.2
+   ]
+  ]
+ ],
+ "gait": [
+  97.2,
+  101.0
+ ],
+ "layers": [
+  {
+   "over": "v2_room2",
+   "joints": "R_Hip,R_Knee,R_Ankle,R_Foot",
+   "ref": "Pelvis",
+   "windows": [
+    [
+     100.17,
+     100.64
+    ]
+   ],
+   "blend": 0.12
+  }
+ ],
+ "unplant": [
+  [
+   100.12,
+   100.68,
+   "R"
+  ]
+ ],
+ "max_spread": 0.08,
+ "max_stride": 0.1
+}

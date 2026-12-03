@@ -1,0 +1,127 @@
+{
+ "hero": "charlie",
+ "id": "ms_v2r2a_charlie",
+ "ref": "v2_room2",
+ "db": [
+  "HandsInPockets_FW",
+  "HandsInPockets_ID",
+  "HandsInPockets_TR1",
+  "Neutral_FR",
+  "Neutral_TR1"
+ ],
+ "_doc": "Room 2 (C1): from the insert cut a few steps to the cap spot (master travel ~0.5 m: a walk, not a run), cap off + throw = R arm from the dump 94.75-95.15, planted 95.1 -> dump (step on the cap, boing, flight to the terrace)",
+ "segments": [
+  {
+   "name": "walk_stop",
+   "from": 94.0,
+   "to": 95.25,
+   "profile": [
+    [
+     94.0,
+     0.5
+    ],
+    [
+     94.25,
+     0.6
+    ],
+    [
+     94.85,
+     0.6
+    ],
+    [
+     95.02,
+     0.1
+    ],
+    [
+     95.12,
+     0.0
+    ],
+    [
+     95.25,
+     0.0
+    ]
+   ],
+   "still_after": 95.08,
+   "heading_deg": 90,
+   "only_src": [
+    "HandsInPockets_FW",
+    "HandsInPockets_TR1",
+    "HandsInPockets_ID"
+   ]
+  }
+ ],
+ "marks": [
+  [
+   94.21,
+   1.0
+  ],
+  [
+   95.1,
+   3.0
+  ]
+ ],
+ "lock": {
+  "from": 94.0,
+  "to": 95.0,
+  "pins": [
+   95.1
+  ]
+ },
+ "layers": [
+  {
+   "over": "v2_room2",
+   "joints": "R_Shoulder,R_Elbow,R_Wrist",
+   "ref": "Spine3",
+   "windows": [
+    [
+     94.78,
+     95.12
+    ]
+   ],
+   "blend": 0.12
+  },
+  {
+   "over": "v2_room2",
+   "joints": "L_Shoulder,L_Elbow,L_Wrist",
+   "ref": "Spine3",
+   "windows": [
+    [
+     94.85,
+     95.12
+    ]
+   ],
+   "blend": 0.12,
+   "weight": 0.6
+  }
+ ],
+ "looks": [
+  [
+   94.2,
+   94.8,
+   [
+    13.8,
+    0.3,
+    8.8
+   ]
+  ],
+  [
+   94.8,
+   95.25,
+   [
+    14.3,
+    1.2,
+    8.85
+   ]
+  ]
+ ],
+ "pitch_offset": 20,
+ "gait": [
+  94.21,
+  95.1
+ ],
+ "foot_match": [
+  {
+   "t": 95.1
+  }
+ ]
+}

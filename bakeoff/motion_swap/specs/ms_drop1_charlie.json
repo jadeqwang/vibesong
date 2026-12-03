@@ -1,0 +1,173 @@
+{
+ "hero": "charlie",
+ "id": "ms_drop1_charlie",
+ "ref": "drop_a1",
+ "db": [
+  "HandsInPockets_FW",
+  "HandsInPockets_ID",
+  "HandsInPockets_TR1",
+  "Neutral_FR",
+  "Neutral_TR1"
+ ],
+ "_doc": "drop first stretch = candidate B (brisk walk-in, motion-matched) with Charlie's canonical HandsInPockets set; standing mark = engine hips at 87.5; push-off ~87.6 (0.45 s before the 88.05 hit), two brisk steps to the lip, planted at 88.2 for the throw (arms from the drop_a2 dump) -> drop_a2 dump (jump/glide) from 88.2",
+ "segments": [
+  {
+   "name": "arrive",
+   "from": 85.8,
+   "to": 87.1,
+   "profile": [
+    [
+     85.8,
+     1.5
+    ],
+    [
+     86.3,
+     1.4
+    ],
+    [
+     86.8,
+     0.0
+    ],
+    [
+     87.1,
+     0.0
+    ]
+   ],
+   "still_after": 86.9,
+   "heading_deg": 0,
+   "only_src": [
+    "HandsInPockets_FW",
+    "HandsInPockets_TR1",
+    "HandsInPockets_ID"
+   ]
+  },
+  {
+   "name": "idle",
+   "from": 86.9,
+   "to": 87.75,
+   "profile": [
+    [
+     86.9,
+     0
+    ],
+    [
+     87.75,
+     0
+    ]
+   ],
+   "still_after": 86.9,
+   "only_src": [
+    "HandsInPockets_ID",
+    "HandsInPockets_FW",
+    "HandsInPockets_TR1"
+   ]
+  },
+  {
+   "name": "start",
+   "from": 87.5,
+   "to": 88.3,
+   "profile": [
+    [
+     87.5,
+     0
+    ],
+    [
+     87.62,
+     0.15
+    ],
+    [
+     87.8,
+     0.8
+    ],
+    [
+     87.95,
+     0.9
+    ],
+    [
+     88.1,
+     0.4
+    ],
+    [
+     88.22,
+     0.0
+    ],
+    [
+     88.3,
+     0.0
+    ]
+   ],
+   "heading_deg": -10,
+   "still_after": 88.2,
+   "only_src": [
+    "HandsInPockets_TR1",
+    "HandsInPockets_FW",
+    "Neutral_FR",
+    "Neutral_TR1"
+   ]
+  }
+ ],
+ "marks": [
+  [
+   87.5,
+   17.09,
+   0.8,
+   3.0
+  ],
+  [
+   88.2,
+   17.02,
+   1.11,
+   3.0
+  ]
+ ],
+ "lock": {
+  "from": 88.0,
+  "to": 88.3
+ },
+ "layers": [
+  {
+   "over": "drop_a2",
+   "joints": "R_Shoulder,R_Elbow,R_Wrist",
+   "ref": "Spine3",
+   "windows": [
+    [
+     88.02,
+     88.32
+    ]
+   ],
+   "blend": 0.12
+  }
+ ],
+ "looks": [
+  [
+   86.5,
+   87.4,
+   [
+    18.3,
+    2.0,
+    5.63
+   ]
+  ],
+  [
+   87.4,
+   88.3,
+   [
+    17.09,
+    0.4,
+    2.6
+   ]
+  ]
+ ],
+ "pitch_offset": 20,
+ "gait": [
+  85.8,
+  88.2
+ ],
+ "foot_match": [
+  {
+   "t": 88.2,
+   "ref": "drop_a2"
+  }
+ ],
+ "clear": 0.2
+}

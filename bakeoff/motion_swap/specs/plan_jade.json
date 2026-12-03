@@ -1,0 +1,9 @@
+{"_doc": "Jade drop + verse 2 (motion swap; JADE fork + coordinator): canonical Elated (Skip for the drop paint run). DUMP kept for the vault flip + the poke (94.208-96.667, swap from the C2 cutaway cut) and for the pickup / first-person carry / plant (103.2-105.3: the swap body missed the cog by 11 cm and the tripod legs by up to 24 cm; fork plan in out/plan_jade.fork.json)",
+ "segments": [
+  {"id": "drop_a1", "kind": "swap", "spec": "ms_drop_jade", "from": 85.8, "blend_s": 0.001},
+  {"id": "drop_a2", "kind": "swap", "spec": "ms_drop_jade", "from": 87.95, "blend_s": 0.08},
+  {"id": "ms_drop2", "kind": "swap", "spec": "ms_drop2_jade", "from": 89.9, "blend_s": 0.2},
+  {"id": "ms_v2r2", "kind": "swap", "spec": "ms_v2r2_jade", "from": 96.667, "blend_s": 0.001},
+  {"id": "v2_roomB", "kind": "swap", "spec": "ms_v2rb_jade", "from": 101.0, "blend_s": 0.001},
+  {"id": "ms_rb_tripod", "kind": "dump", "seg": "v2_roomB", "from": 103.2, "blend_s": 0.2},
+  {"id": "ms_v2rb2", "kind": "swap", "spec": "ms_v2rb_jade", "from": 105.3, "blend_s": 0.2}]}

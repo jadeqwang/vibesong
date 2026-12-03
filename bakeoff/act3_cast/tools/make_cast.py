@@ -36,6 +36,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v2_cast
 import st_cast                                                # (st) the stage + T1 windows (tools/st_cast.py)
 ST = any(s.startswith('st_') for s in SEGS)
+OUT = os.environ.get('CAST_OUT', 'cast')   # (st) write the configs to <act3_cast>/<CAST_OUT>/ (same depth as cast/: relative paths hold), e.g. a regression build
+os.makedirs(f'{R}/{OUT}', exist_ok=True)
 HEIGHT = {'jade': 1.6088, 'max': 1.5891, 'charlie': 1.582}
 UPM = 44.375
 POP, LAND_T, TIP = 88.3, 88.86, 93.85
@@ -64,6 +66,9 @@ def runs_mask(m, tt):   # (v2cast) [t0, t1] runs of a boolean mask over times tt
         i += 1
     return out
 
+def ms_take(o):   # (ms) motion-swap unit (engine/checkpoints/motion_swap_act3.md): the segment's own take, path relative to cast/
+    return json.load(open(os.path.normpath(os.path.join(R, 'cast', o['take']))))
+
 def seg_list(h, src):
     out = []
     for k, seg in enumerate(SEGS):
@@ -72,10 +77,14 @@ def seg_list(h, src):
              'blend_s': SEG_JOIN.get(seg, {}).get('blend_s', 0.1), 'source': f'engine dump retarget (takes/{seg}_{h}.json)', '_take': T,
              '_end': t0 + (n - 1) / fps}
         o = src.get(h, {}).get(seg)
-        if o: e.update({k2: v for k2, v in o.items() if k2 != 'contacts'}); e['source'] = 'override cast/motion_sources.json'; e['_ov'] = o
+        if o: e.update({k2: v for k2, v in o.items() if k2 not in ('contacts', 'take')}); e['source'] = 'override cast/motion_sources.json'; e['_ov'] = o
+        if o and o.get('take'): e['_take'] = ms_take(o); e['_end'] = e['_take']['t0'] + (len(e['_take']['P']) - 1) / e['_take']['fps']   # (ms)
         out.append(e)
     for sid, o in src.get(h, {}).items():   # added segments
-        if sid not in SEGS: out.append({'id': sid, **{k2: v for k2, v in o.items() if k2 != 'contacts'}, 'source': 'added (motion_sources.json)', '_ov': o, '_take': None})
+        if sid not in SEGS:
+            T2 = ms_take(o) if o.get('take') else None   # (ms) an override / added segment may carry its own take (contacts + per-foot ground track)
+            out.append({'id': sid, **{k2: v for k2, v in o.items() if k2 not in ('contacts', 'take')}, 'source': 'added (motion_sources.json)', '_ov': o, '_take': T2,
+                        **({'_end': T2['t0'] + (len(T2['P']) - 1) / T2['fps']} if T2 else {})})
     out.sort(key=lambda e: e['from'])
     return out
 
@@ -148,12 +157,13 @@ def max_hand_track(t0, t1):
         if t0 - 1e-6 <= s['t'] <= t1 + 1e-6: ts.append(s['t']); P.append([v / UPM for v in s['h']['max']['J']['handR'][12:15]])
     return ts, P
 
-src = json.load(open(f'{R}/cast/motion_sources.json')) if os.path.exists(f'{R}/cast/motion_sources.json') else {}
+_MS = os.environ.get('MOTION_SOURCES', f'{R}/cast/motion_sources.json')   # (st) frozen sources for a race-free build (e.g. cast_cur/motion_sources.json)
+src = json.load(open(_MS)) if os.path.exists(_MS) else {}
 for h in ('jade', 'max', 'charlie'):
     segs = seg_list(h, src)
     tm, tt = merged_timemap(h, segs)
     if h == 'max': tm['strum'] = {'t0': float(tt[0]), 'rate': 120.0, 'z': np.round(max_strum(tt), 4).tolist()}
-    json.dump(tm, open(f'{R}/cast/tm_drop_{h}.json', 'w'))
+    json.dump(tm, open(f'{R}/{OUT}/tm_drop_{h}.json', 'w'))
     t0 = segs[0]['song_t0']; t1 = tm['song_range'][1]
     c = {'format': 'playthru-character-v1', '_doc': f'{h}, act 3 smooth cast, drop segments (tools/make_cast.py; native_drop_a2_cast.md). Paths relative to this file.',
          'id': h, 'model': f'../../common/characters/{h}.glb', 'height_m': HEIGHT[h], 'timemap': f'tm_drop_{h}.json', 'ground_y': 0.0,
@@ -217,11 +227,11 @@ for h in ('jade', 'max', 'charlie'):
             dict(window=[LZ['end'] + 0.02, HEY[0] - 0.12], blend_in_s=0.15, blend_out_s=0.1, **rest)]})
         c['anchors'] = {'plug_r': {'palm': 'Right', 'offset': [grip, 0.0, 0.0]}, 'strum': {'instrument_point': 'strum'}}
         tm['_plug'] = {'jack_m': list(np.round(jack, 5)), 'dir': list(np.round(pdir, 4)), 'plug_t': LZ['plug']}
-        json.dump(tm, open(f'{R}/cast/tm_drop_{h}.json', 'w'))
+        json.dump(tm, open(f'{R}/{OUT}/tm_drop_{h}.json', 'w'))
     if V2:   # (v2cast) verse-2 layers / windows / anchors (before the JADE fragment: its hand_prop layer stays LAST)
-        v2_cast.apply(h, c, tm, R); json.dump(tm, open(f'{R}/cast/tm_drop_{h}.json', 'w'))
+        v2_cast.apply(h, c, tm, R); json.dump(tm, open(f'{R}/{OUT}/tm_drop_{h}.json', 'w'))
     if ST:   # (st) stage + T1: Charlie plays on his front in the band shot, both strum tables on the 8ths, Max's rest windows
-        st_cast.apply(h, c, tm, R, tt); json.dump(tm, open(f'{R}/cast/tm_drop_{h}.json', 'w'))
+        st_cast.apply(h, c, tm, R, tt); json.dump(tm, open(f'{R}/{OUT}/tm_drop_{h}.json', 'w'))
     fr = f'{R}/../act3_jade/{h}_cast_fragment.json'   # the JADE unit's fragment (hair-down glb + hand-held pencils; act3_jade/tools/merge_fragment.py
     if os.path.exists(fr) and os.environ.get('NO_FRAGMENT') != '1':   # semantics, paths relative to cast/). NO_FRAGMENT=1 skips it.
         F = json.load(open(fr)); c['model'] = F.get('model', c['model'])
@@ -240,5 +250,5 @@ for h in ('jade', 'max', 'charlie'):
             if k == 'layers': c['layers'] += v
             elif k == 'anchors': c['anchors'].update(v)
             else: c[k] = v
-    json.dump(c, open(f'{R}/cast/{h}.json', 'w'), indent=1)
+    json.dump(c, open(f'{R}/{OUT}/{h}.json', 'w'), indent=1)
     print(h, 'segments', [(e['id'], round(e['from'], 3), os.path.basename(str(e['song']))) for e in segs], 'contacts', {k: len(v) for k, v in tm['contacts'].items()})

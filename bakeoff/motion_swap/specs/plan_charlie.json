@@ -1,0 +1,10 @@
+{"_doc": "Charlie, drop + verse 2 (motion-swap Charlie fork, engine/checkpoints/motion_swap_act3_charlie.md): canonical HandsInPockets walk/idle + Neutral run; dump kept only for the glide (drop_a2 88.2-89.15) and the cap trampoline (v2_room2 95.1-95.85)",
+ "segments": [
+  {"id": "drop_a1", "kind": "swap", "spec": "ms_drop1_charlie", "from": 85.8, "blend_s": 0.1},
+  {"id": "drop_a2", "kind": "dump", "seg": "drop_a2", "from": 88.2, "blend_s": 0.1},
+  {"id": "ms_drop2", "kind": "swap", "spec": "ms_drop2_charlie", "from": 89.15, "blend_s": 0.25},
+  {"id": "v2_room2", "kind": "swap", "spec": "ms_v2r2a_charlie", "from": 94.208, "blend_s": 0.001},
+  {"id": "ms_r2_tramp", "kind": "dump", "seg": "v2_room2", "from": 95.1, "blend_s": 0.1},
+  {"id": "ms_v2r2b", "kind": "swap", "spec": "ms_v2r2b_charlie", "from": 95.85, "blend_s": 0.2},
+  {"id": "v2_roomB", "kind": "swap", "spec": "ms_v2rba_charlie", "from": 101.0, "blend_s": 0.001},
+  {"id": "ms_v2rbb", "kind": "swap", "spec": "ms_v2rbb_charlie", "from": 106.2, "blend_s": 0.15}]}
