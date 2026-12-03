@@ -47,8 +47,11 @@ engine battle.js hook): commit after checking their checkpoints say the work is 
 Faceit 2.3.73, Auto-Rig Pro 3.79.25 full (+ AI Smart module at ~/opt/arp_ai, one-device EULA: never in git) + Proxy Picker,
 UVPackmaster 4.1.4 PRO (engine ~/opt/uvpm-engine), Ucupaint 3.0.2, Rhubarb Lip Sync 1.14.0 (~/opt/rhubarb-lip-sync). All verified
 headless in Blender 4.5. NOT installed: ARP rig_tools (lite duplicate), ARP io_scene_gltf2 (old exporters that would shadow the built-in
-glTF exporter our pipeline uses). NexTopo was bought but is WINDOWS-ONLY (developer dropped Linux 2026-08-19): suggested Jade ask
-Superhive for a refund; for retopo use Instant Meshes (free, Linux CLI) first, ask Jade about Quad Remesher ($109.90) if not clean enough.
+glTF exporter our pipeline uses). NexTopo was bought but is WINDOWS-ONLY (developer dropped Linux 2026-08-19): Jade is getting a refund.
+REMESHER (Jade's licence research 2026-12-03): Quad Remesher is OUT for the pipeline (EULA bans scripted/headless/blender -b use and
+calling its engine; manual GUI use only). Use free tools: Blender QuadriFlow (bpy.ops.object.quadriflow_remesh, needs a clean manifold
+mesh), Instant Meshes (BSD CLI), optionally QuadWild-BiMDF (GPL CLI; QRemeshify $7 wraps it). Plan: auto-remesh a starting mesh, then
+hand-retopologise the eyes and mouth. Spike results: engine/checkpoints/instant_meshes_spike.md.
 Use these instead of homebrew where they fit: ARP Remap for retargeting (Charlie hunch / Max arm / rest-pose bugs came from our
 retarget), Faceit for face shapes, UVPackmaster for face texel density, Ucupaint to clean baked lighting, Rhubarb for visemes.
 
