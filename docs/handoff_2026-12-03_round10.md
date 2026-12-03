@@ -90,3 +90,30 @@ ARP rig_tools (duplicate), ARP io_scene_gltf2 (old exporters that would shadow B
    $0 unless approved, no commits, timestamped checkpoint, deliverable = 540p clips + an open-decisions page version.
 4. When they report: commit (big regenerable exports gitignored; page mp4s are gitignored hard links), push vibesong; playthru
    tools/scan.py then commit + push; xdg-open the page; tell Jade the exact cards with recommendations.
+
+## UPDATE 2026-12-03 ~14:00: card 5 done (Jade ran QuadWild), brief ready for a remesh subagent
+Card 5 (quadwild_run) is DONE: Jade ran both `quad_from_patches` commands at 13:52. Both segfault AFTER saving (crash on exit,
+harmless: check the output .obj exists, not the exit code). bakeoff/remesh_spike/ is fully gitignored, so these files are local only.
+
+| run | output (…_1_quadrangulation_smooth.obj; non-smooth version beside it) | result |
+|--|--|--|
+| MakeHuman head | bakeoff/remesh_spike/qw/mh/makehuman_head_rem_p0_… | 8360 v / 8358 quads, closed, genus 0, clean. Solver: regularity 135/136, sing. alignment 55/57 |
+| Jade clean head | bakeoff/remesh_spike/qw/jade/jade_clean_rem_p0_… | 10419 v / 10412 quads, 1 boundary loop (input has it too, 18 -> 16 edges). DEFECT: one NON-MANIFOLD vertex, index 539 (1-based OBJ), at (0.0028, 0.0218, 1.3399), centre line ~chin/neck; three separate face fans meet there, so genus reads 1 (input genus 0). Likely from QuadWild's cleanup ("removed 2 duplicate vertices", "Removed 1 doublets"). Solver: regularity 269/284, sing. alignment 91/102 |
+
+### Brief for the subagent (general-purpose, Opus; $0; no commits; checkpoint engine/checkpoints/remesh_qw.md with timestamps)
+Read first: this handoff's Machine rules + Queued work item 1 (face route B), bakeoff/remesh_spike/metrics.md (Instant Meshes /
+QuadFlow table) and its scripts (metrics.py, sheet.py, look.py, inspect.py). Do NOT run QuadWild yourself (auto mode blocks downloaded
+binaries): if a rerun is needed, write the exact one-line command for Jade to run with `!`.
+1. Fix the Jade pinch: split vertex 539 into one vertex per face fan (Blender 4.5 headless under `flock /tmp/vibesong-gpu.lock`, or
+   a short Python script) -> write jade_clean_rem_p0_1_quadrangulation_smooth_fixed.obj beside it; verify 1 component, 1 boundary
+   loop, genus 0, 0 non-manifold vertices/edges, all quads. Look at the spot in a close render: if the area is crumpled (two sheets
+   fused), instead find the near-coincident sheets in jade_clean_rem_p0.obj / jade_clean.obj, separate them, and hand Jade the
+   rerun command.
+2. Add both QuadWild outputs (MakeHuman + fixed Jade) as rows in metrics.md with the same columns (quad%, interior poles, poles in
+   eye zones / mouth zone, mean / p99 / Hausdorff mm vs the source), and to a contact sheet (wireframe front / 3/4 / side, close-ups
+   of eyes and mouth) next to the best Instant Meshes candidate (im_q1500 family) at a similar face count.
+3. Verdict for face route B: does QuadWild give better edge loops round the eyes and mouth than Instant Meshes (rings vs spirals,
+   poles kept out of the eye/mouth zones)? Recommend which to start the hand retopo from. If QuadWild wins, note QRemeshify ($7,
+   QuadWild inside Blender): check its licence + whether it runs headless before recommending it.
+4. Deliverable: a new version of docs/pages/face_quality_local (abswitch.js, cache-busters, version label, open decisions only,
+   newest first) with the sheet + table + one card "remesh_pick" with a recommendation. Report back; the main session commits.
