@@ -279,3 +279,5 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Jade's paint run: (a) Skip at her own pace; paint line + camera follow her body.
 - Verse 2 with canonical motion: keep.
 - Bridge run: natural run, end short of the master's marks.
+- (Jade 2026-12-03) Use good public mocap (free or paid packs, she buys) instead of in-house keyed motion for performance moves
+  (Max's power chord) and object interactions (placing the tripod, poke, plug-in, throws, pickups). Hand IK only for final contact.
