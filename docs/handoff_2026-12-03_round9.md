@@ -64,6 +64,13 @@ weights, untuned). EN usable (median 41 ms; first-word cue often late +0.13 s, u
 aligned_refined.json word start; treat A < 80 ms as B). ZH phonetic mode = jaw open/close only, jittery: drive Mandarin from the lyric
 text instead (pinyin initials -> shapes, finals -> jaw, syllables on work/syllable_onsets.npy). Chants 13-16, 33-36 = gang.
 
+## Remesh spike (2026-12-03; engine/checkpoints/instant_meshes_spike.md, bakeoff/remesh_spike/contact_sheet.png)
+Instant Meshes installed (~/opt/instant-meshes, prebuilt, runs with no display): best start, `-d -b -r 4 -p 4 -f 1500` (~6k quads)
+or `-f 2500` (~10k); mean fit 0.1-0.25 mm, <1 s. QuadriFlow needs solidify+voxel+decimate prep, loses eyelids, back shell: last.
+QuadWild-BiMDF v0.0.2 downloaded to ~/opt/dl/quadwild/x/ but NOT run (auto-mode blocked executing the downloaded binary; needs Jade's
+OK). It's the only candidate that might give real eye/mouth loops. None gave loops on the test input; the input (jade_down face crop:
+2.1k tris, open, hair shards fused at brows/eyes) is the bigger problem: separate a clean head from the hair first.
+
 ## Open for Jade
 - (DECIDED, queued, not started) **Face route B** (Jade 2026-12-03, page face_quality_local face-r1): rebuild the head as a clean
   retopologised game head with full face shapes (ARKit-style set incl. visemes for singing, real eyeballs + lids, jaw), 8-12 agent-days,

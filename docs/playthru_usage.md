@@ -81,3 +81,4 @@ Blender binary: `/home/jade/opt/blender-4.5.17-linux-x64/blender` (not on PATH).
   ```
   Licence: proprietary engine EULA (`~/opt/uvpm-engine/EULA.rtf`, third-party notices in `THIRD-PARTY-LICENSES.txt`); add-on manifest says GPL-2.0-or-later. CPU only was tested; GPU packing was not tried.
 - **NexTopo**: not installed. The download was the Windows build (`bin/nextopo_engine.exe`); waiting for the Linux build.
+- **Instant Meshes** (BSD): official prebuilt Linux binary `~/opt/instant-meshes/"Instant Meshes"` (from wjakob README zip; download in `~/opt/dl/instant-meshes/`); batch CLI works with no display: `-o out.obj -f N -r 4 -p 4 -d -b in.obj` (pure-quad `-f` is x4 quads; `-D` for ~N). Spike results in `engine/checkpoints/instant_meshes_spike.md`, `bakeoff/remesh_spike/`. Blender QuadriFlow works headless only after Voxel -> Decimate on a closed mesh. QuadWild-BiMDF binaries downloaded to `~/opt/dl/quadwild/`, not yet run.
