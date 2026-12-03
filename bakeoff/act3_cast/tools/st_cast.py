@@ -59,6 +59,29 @@ def strum_8ths(tt, R, phase, t0, t1):
     return z
 
 
+# (bt) GROOVE (Jade 2026-12-03: subtle on-beat groove, hip dip + head nod, as a layer over the planted motion, on the stage and the
+# battle line): playthru layer "groove" (groove.gd, runs before the feet IK). Per-hero windows skip the stretches where the dump already
+# moves on the beat or the hero acts (Jade's rap nods from the engine's rapJade groove, typing, ENTER; Charlie's engine beat bounce).
+GROOVE = dict(dip_m=0.02, nod_deg=4.0, chest_deg=1.0, lag_beats=0.08, sharpness=2.0, every_beats=1)
+GROOVE_HERO = {
+    'jade':    dict(phase_beats=0.0, windows=[(109.6, 110.45, {}), (110.45, 111.24, {'nod_deg': 0.0}), (112.005, 112.6, {'nod_deg': 0.0})]),
+    'max':     dict(phase_beats=0.04, windows=[(109.6, 112.6, {})]),
+    'charlie': dict(phase_beats=-0.04, windows=[(109.6, 110.45, {})]),
+}
+
+
+def groove_layers(h, R):
+    """all groove layers for a hero: the base windows + one layer per override set"""
+    gh = GROOVE_HERO.get(h)
+    if not gh: return []
+    bt, _ = beat_index(R); out = []
+    for k, (a, b, ov) in enumerate(gh['windows']):
+        p = dict(GROOVE, phase_beats=gh['phase_beats']); p.update(ov)
+        out.append(dict(type='groove', id=f'st_groove_{h}_{k}', windows=[dict(window=[a, b], blend_in_s=0.001 if a in (109.6, 110.45) else 0.25,
+                    blend_out_s=0.001 if b == 110.45 else 0.25)], beats=[round(float(x), 4) for x in bt], **p))
+    return out
+
+
 def _cut_window(ws, at, key='window'):
     """windows that run past `at` (a hard switch: the BAND starts) end there"""
     for w in ws:
@@ -69,11 +92,15 @@ def apply(h, c, tm, R, tt):
     st = {'_doc': 'stage + T1 (tools/st_cast.py): windows in song time; engine refs battle.js (BAND_T, T1_CUT, RAP_FACE, ENTER)'}
     # the feet's rest / planted ankle references are clip-wide (playthru character.gd): measured over the segments before the stage only,
     # so appending st_* cannot move the drop / verse-2 feet (regression found 2-5 cm leg differences without this)
-    c['feet_ik']['ref_range'] = [109.6, 1e9] if os.environ.get('ST_REF') == 'stage' else [-1e9, 'end_before:st_band']   # (st) ST_REF=stage: stage-only ankle refs (independent of earlier swaps; test)
+    stage_ref = os.environ.get('ST_REF') == 'stage'
+    c['feet_ik']['ref_range'] = [109.6, 1e9] if stage_ref else [-1e9, 'end_before:st_band']   # (st) ST_REF=stage: stage-only ankle refs (independent of earlier swaps)
     if h in ('max', 'charlie'):
         ins = c['instrument']
-        # the placement / carry / elbow-hinge solves sample poses over solve_range: pinned to the drop + verse-2 span so their numbers don't move
-        ins['solve_range'] = [ins['solve_range'][0], 107.2]
+        # the placement / carry / elbow-hinge solves sample poses over solve_range: pinned to the drop + verse-2 span so their numbers don't move;
+        # (bt) ST_REF=stage: pinned to the stage window instead (a stage-only review cast: its numbers don't depend on earlier swaps; the
+        # drop / verse 2 are rendered from their own approved cast)
+        ins['solve_range'] = [109.6, 112.47] if stage_ref else [ins['solve_range'][0], 107.2]
+        if stage_ref: ins['push_continuous'] = True   # (bt) playthru: no whole-step elbow jumps (Max's single-frame forearm flips 109.84 / 110.25)
         phase = 1 if h == 'max' else 0                      # engine: Charlie frame = e8 % 2, Max = (e8 + 1) % 2
         z = strum_8ths(tt, R, phase, BAND[0] - 0.05, BAND[1] + 0.05)
         if h == 'charlie' or 'strum' not in tm:
@@ -125,4 +152,16 @@ def apply(h, c, tm, R, tt):
             dict(window=list(BAND), blend_in_s=0.001, blend_out_s=0.001, target=tgt, max_wrist_deg=60, lean_deg=0),
             dict(window=[ENTER + 0.3, 112.6], blend_in_s=0.15, blend_out_s=0.001, target=tgt, max_wrist_deg=60, lean_deg=0)]})
         st['mic'] = {'tip_in_head_m': MIC_TIP, 'windows': [list(BAND), [ENTER + 0.3, 112.6]]}
+        tp = f'{R}/out/st/typing_track.json'
+        if os.environ.get('ST_REF') == 'stage' and os.path.exists(tp):
+            # (bt) typing taps on the 16ths (tools/st_typing.py): the dumped hold + 2.5 cm taps, hands alternating; palm only (the hand keeps
+            # its clip orientation, the pencils ride along). Inserted before the hand props so the pencils follow the tapping hand.
+            TY = json.load(open(tp)); i0 = next((k for k, L in enumerate(c['layers']) if L['type'] != 'groove'), len(c['layers']))
+            for side in ('Right', 'Left'):
+                c['layers'].insert(i0, {'type': 'reach', 'hand': side, 'id': f'st_typing_{side}', 'windows': [dict(window=TY['window'], blend_in_s=0.05,
+                    blend_out_s=0.05, target={'space': 'track', 'track': {'t0': TY['t0'], 'rate': TY['rate'], 'p': TY['hands'][side]}}, max_wrist_deg=60, lean_deg=0)]})
+            st['typing_taps'] = {'window': TY['window'], 'tap_m': TY['tap_m']}
+    if os.environ.get('ST_GROOVE', '1') == '1':
+        gl = groove_layers(h, R)
+        c['layers'] = gl + c['layers']; st['groove'] = [{k: g[k] for k in g if k != 'beats'} for g in gl]
     tm['_st'] = st

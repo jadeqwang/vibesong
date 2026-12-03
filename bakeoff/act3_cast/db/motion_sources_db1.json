@@ -1,0 +1,256 @@
+{
+ "max": {
+  "drop_a1": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_drop_max.glb",
+   "song_t0": 85.8,
+   "from": 86.392,
+   "blend_s": 0.1,
+   "take": "../../motion_swap/takes/ms_drop_max.final.json"
+  },
+  "drop_a2": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_drop_max.glb",
+   "song_t0": 85.8,
+   "from": 87.95,
+   "blend_s": 0.08,
+   "take": "../../motion_swap/takes/ms_drop_max.final.json"
+  },
+  "v2_room2": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2r2a_max.glb",
+   "song_t0": 94.0,
+   "from": 94.208,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/ms_v2r2a_max.final.json"
+  },
+  "ms_r2_lift": {
+   "_ms": 1,
+   "song": "../anim/v2_room2_max.glb",
+   "song_t0": 94.20833333333333,
+   "from": 95.3,
+   "blend_s": 0.15,
+   "take": "../takes/v2_room2_max.json"
+  },
+  "ms_v2r2b": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2r2b_max.glb",
+   "song_t0": 96.85,
+   "from": 96.95,
+   "blend_s": 0.15,
+   "take": "../../motion_swap/takes/ms_v2r2b_max.final.json"
+  },
+  "v2_roomB": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2rB1_max.glb",
+   "song_t0": 100.95,
+   "from": 101.0,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/ms_v2rB1_max.final.json"
+  },
+  "ms_v2rB2": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2rB2_max.glb",
+   "song_t0": 105.0,
+   "from": 105.3,
+   "blend_s": 0.2,
+   "take": "../../motion_swap/takes/ms_v2rB2_max.final.json"
+  },
+  "st_t1": {
+   "_db": "idle (canonical 100STYLE ID + gaze; groove = runtime layer)",
+   "song": "../../motion_swap/anim/db_idle_max.glb",
+   "song_t0": 110.35,
+   "from": 110.45,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/db_idle_max.final.json"
+  },
+  "db_dance_c": {
+   "_db": "93_08",
+   "song": "../anim/db_c_max.glb",
+   "song_t0": 113.57000000000001,
+   "from": 113.65,
+   "blend_s": 0.001,
+   "take": "../takes/db_c_max.json"
+  },
+  "db_dance_d": {
+   "_db": "143_35",
+   "song": "../anim/db_d_max.glb",
+   "song_t0": 116.805,
+   "from": 116.885,
+   "blend_s": 0.001,
+   "take": "../takes/db_d_max.json"
+  }
+ },
+ "jade": {
+  "drop_a1": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_drop_jade.glb",
+   "song_t0": 85.8,
+   "from": 85.8,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/ms_drop_jade.final.json"
+  },
+  "drop_a2": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_drop_jade.glb",
+   "song_t0": 85.8,
+   "from": 87.95,
+   "blend_s": 0.08,
+   "take": "../../motion_swap/takes/ms_drop_jade.final.json"
+  },
+  "ms_drop2": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_drop2_jade.glb",
+   "song_t0": 89.8,
+   "from": 89.9,
+   "blend_s": 0.2,
+   "take": "../../motion_swap/takes/ms_drop2_jade.final.json"
+  },
+  "ms_v2r2": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2r2_jade.glb",
+   "song_t0": 94.95,
+   "from": 96.667,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/ms_v2r2_jade.final.json"
+  },
+  "v2_roomB": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2rb_jade.glb",
+   "song_t0": 101.0,
+   "from": 101.0,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/ms_v2rb_jade.final.json"
+  },
+  "ms_rb_tripod": {
+   "_ms": 1,
+   "song": "../anim/v2_roomB_jade.glb",
+   "song_t0": 101.0,
+   "from": 103.2,
+   "blend_s": 0.2,
+   "take": "../takes/v2_roomB_jade.json"
+  },
+  "ms_v2rb2": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2rb_jade.glb",
+   "song_t0": 101.0,
+   "from": 105.3,
+   "blend_s": 0.2,
+   "take": "../../motion_swap/takes/ms_v2rb_jade.final.json"
+  },
+  "st_t1": {
+   "_db": "idle (canonical 100STYLE ID + gaze; groove = runtime layer)",
+   "song": "../../motion_swap/anim/db_idle_jade.glb",
+   "song_t0": 110.35,
+   "from": 110.45,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/db_idle_jade.final.json"
+  },
+  "db_dance_c": {
+   "_db": "55_27",
+   "song": "../anim/db_c_jade.glb",
+   "song_t0": 113.57000000000001,
+   "from": 113.65,
+   "blend_s": 0.001,
+   "take": "../takes/db_c_jade.json"
+  },
+  "db_dance_d": {
+   "_db": "143_35",
+   "song": "../anim/db_d_jade.glb",
+   "song_t0": 116.805,
+   "from": 116.885,
+   "blend_s": 0.001,
+   "take": "../takes/db_d_jade.json"
+  }
+ },
+ "charlie": {
+  "drop_a1": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_drop1_charlie.glb",
+   "song_t0": 85.8,
+   "from": 85.8,
+   "blend_s": 0.1,
+   "take": "../../motion_swap/takes/ms_drop1_charlie.final.json"
+  },
+  "drop_a2": {
+   "_ms": 1,
+   "song": "../anim/drop_a2_charlie.glb",
+   "song_t0": 87.9,
+   "from": 88.2,
+   "blend_s": 0.1,
+   "take": "../takes/drop_a2_charlie.json"
+  },
+  "ms_drop2": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_drop2_charlie.glb",
+   "song_t0": 89.0,
+   "from": 89.15,
+   "blend_s": 0.25,
+   "take": "../../motion_swap/takes/ms_drop2_charlie.final.json"
+  },
+  "v2_room2": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2r2a_charlie.glb",
+   "song_t0": 94.0,
+   "from": 94.208,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/ms_v2r2a_charlie.final.json"
+  },
+  "ms_r2_tramp": {
+   "_ms": 1,
+   "song": "../anim/v2_room2_charlie.glb",
+   "song_t0": 94.20833333333333,
+   "from": 95.1,
+   "blend_s": 0.1,
+   "take": "../takes/v2_room2_charlie.json"
+  },
+  "ms_v2r2b": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2r2b_charlie.glb",
+   "song_t0": 95.75,
+   "from": 95.85,
+   "blend_s": 0.2,
+   "take": "../../motion_swap/takes/ms_v2r2b_charlie.final.json"
+  },
+  "v2_roomB": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2rba_charlie.glb",
+   "song_t0": 100.95,
+   "from": 101.0,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/ms_v2rba_charlie.final.json"
+  },
+  "ms_v2rbb": {
+   "_ms": 1,
+   "song": "../../motion_swap/anim/ms_v2rbb_charlie.glb",
+   "song_t0": 105.9,
+   "from": 106.2,
+   "blend_s": 0.15,
+   "take": "../../motion_swap/takes/ms_v2rbb_charlie.final.json"
+  },
+  "st_t1": {
+   "_db": "idle (canonical 100STYLE ID + gaze; groove = runtime layer)",
+   "song": "../../motion_swap/anim/db_idle_charlie.glb",
+   "song_t0": 110.35,
+   "from": 110.45,
+   "blend_s": 0.001,
+   "take": "../../motion_swap/takes/db_idle_charlie.final.json"
+  },
+  "db_dance_c": {
+   "_db": "141_12",
+   "song": "../anim/db_c_charlie.glb",
+   "song_t0": 113.57000000000001,
+   "from": 113.65,
+   "blend_s": 0.001,
+   "take": "../takes/db_c_charlie.json"
+  },
+  "db_dance_d": {
+   "_db": "143_35",
+   "song": "../anim/db_d_charlie.glb",
+   "song_t0": 116.805,
+   "from": 116.885,
+   "blend_s": 0.001,
+   "take": "../takes/db_d_charlie.json"
+  }
+ }
+}

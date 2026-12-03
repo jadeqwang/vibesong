@@ -1,0 +1,60 @@
+{
+ "format": "playthru-character-v1",
+ "_doc": "ladybug: dance battle bug dancer (tools/db_bugs.py; RIG proxy ladybug.glb)",
+ "id": "ladybug",
+ "model": "../../common/bugs/ladybug.glb",
+ "height_m": 0.7,
+ "timemap": "tm_ladybug.json",
+ "ground_y": 0.0,
+ "clips": {
+  "song_t0": 110.35,
+  "segments": [
+   {
+    "id": "db_bug_0",
+    "song": "../anim/dbb_ladybug_ab_nt.glb",
+    "song_t0": 110.35,
+    "from": 110.35,
+    "blend_s": 0.001,
+    "source": "tools/db_bugs.py (CMU 55_27 + 143_35, glitch timing)"
+   },
+   {
+    "id": "db_bug_1",
+    "song": "../anim/dbb_ladybug_d_nt.glb",
+    "song_t0": 116.78500000000001,
+    "from": 116.885,
+    "blend_s": 0.001,
+    "source": "tools/db_bugs.py (CMU 55_27 + 143_35, glitch timing)"
+   }
+  ]
+ },
+ "start_t": 110.35,
+ "present_from": 110.45,
+ "active_range": [
+  110.35,
+  119.10166666666667
+ ],
+ "placement": {
+  "mode": "none"
+ },
+ "feet_ik": {
+  "enabled": true,
+  "blend": true,
+  "release_lift_m": 0.02
+ },
+ "springs": {
+  "overrides": []
+ },
+ "surface_exclude": [],
+ "hidden_meshes": [],
+ "layers": [],
+ "anchors": {
+  "head_top": {
+   "bone": "Head",
+   "offset": [
+    0.0,
+    0.25666666666666665,
+    0.0
+   ]
+  }
+ }
+}

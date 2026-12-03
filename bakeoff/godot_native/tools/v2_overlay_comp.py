@@ -10,6 +10,8 @@ Input frame number n (from --first, e.g. f0000) is at song time t0 + (n - first)
 (94.2 .. 107.1333) or whose layer is empty are copied unchanged (--link: hard-linked). Output names = input names.
 native_stage: --stage (layer out/st/ovl, o%04d = s, t = 107.1333 + s/30), e.g.
   .venv/bin/python bakeoff/godot_native/tools/v2_overlay_comp.py IN OUT --stage --t0 107.1333 --fmt f%04d.png --first 0
+native_battle: --battle (layer out/bt/ovl, same s index, s160-s356), e.g. frames f0160.. = s160..:
+  .venv/bin/python bakeoff/godot_native/tools/v2_overlay_comp.py IN OUT --battle --t0 112.4667 --fmt f%04d.png --first 160
 """
 import argparse, os, shutil, sys
 import numpy as np
@@ -24,11 +26,16 @@ ap.add_argument('--ovl', default=os.path.join(HERE, '..', 'out', 'v2', 'ovl'))
 ap.add_argument('--link', action='store_true')
 ap.add_argument('--stage', action='store_true', help='(native_stage) layer out/st/ovl: o%%04d = s at 107.1333 + s/30, s1-s2 + s75-s159 '
                 'present; frames without a layer file (the card-05 master frames s3-s74) are copied unchanged')
+ap.add_argument('--battle', action='store_true', help='(native_battle) layer out/bt/ovl: o%%04d = s at 107.1333 + s/30, s160-s356 '
+                'present (subtitle bar, BUG -> FEATURE tags, the GUARD flash s303); frames without a layer file are copied unchanged')
 ap.add_argument('--ovl-t0', type=float, default=None, help='song time of overlay index 0 (default 94.2, --stage 3214/30)')
 ap.add_argument('--ovl-off', type=int, default=None, help='overlay file number = index + off (default 1, --stage 0)')
 A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
-if A.stage:
+if A.battle:   # (bt) same index as --stage, its own layer dir
+    if A.ovl == ap.get_default('ovl'): A.ovl = os.path.join(HERE, '..', 'out', 'bt', 'ovl')
+    OT0, NK, OFF, MISSING_OK = 3214 / 30.0, 357, 0, True
+elif A.stage:
     if A.ovl == ap.get_default('ovl'): A.ovl = os.path.join(HERE, '..', 'out', 'st', 'ovl')
     OT0, NK, OFF, MISSING_OK = 3214 / 30.0, 160, 0, True
 else:

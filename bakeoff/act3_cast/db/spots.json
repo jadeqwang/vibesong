@@ -1,0 +1,24 @@
+{
+ "_doc": "dance battle band spots (hip midpoint, world m = engine u / 44.375) + facing heading deg (atan2(x, z)); engine T1 facing -65.9 kept for the idle; spread to ~0.75 m along x for arm room (engine PARTY 0.6 m); Max kept left of the arch column (C1 still cdb1 s230); Charlie 0.33 m upstage of the line (-z): his Twist arms reached Max / Jade at 0.75 m spacing (QA db1)",
+ "heading_deg": -65.9,
+ "jade": [
+  32.95,
+  11.168
+ ],
+ "charlie": [
+  33.72,
+  10.72
+ ],
+ "max": [
+  34.45,
+  11.263
+ ],
+ "bugs_look": [
+  29.9,
+  0.35,
+  11.1
+ ],
+ "heading_c": -32.0,
+ "heading_d": -25.0,
+ "_doc_heading": "heading_deg = the idle (A/B, engine T1 facing); heading_c = dance C (frontal to W camera C1, toward (1430,-,600)); heading_d = dance D (toward the D wide at (1404,-,770))"
+}

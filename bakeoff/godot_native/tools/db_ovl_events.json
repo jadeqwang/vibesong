@@ -1,0 +1,396 @@
+{
+ "_doc": "(OVL, dance battle) timing of the 2D layer (song seconds). Edited by hand; tools/db_ui.mjs reads it. Beats: analysis/timing.json (bar 67 = 110.45 ... bar 72 = 118.525). pops: [t, text, target, kind]; kind bad|good|perfect|big. Targets are anchor ids (bugs: firefly beetle moth ladybug caterpillar; heroes: jade charlie max; 'line' = centre of all visible anchors). sync: [t, percent] steps (the bar eases 3 frames to each). Rewind: output frames rewind.s0-s1 show the reversed source frames (see db_assemble.sh); pops born before the rewind are cleared by it.",
+ "menu": {
+  "open": 110.45,
+  "cursorFight": 110.853,
+  "bonk": 111.257,
+  "dance": 111.662,
+  "confirm": 112.0,
+  "close": 112.066,
+  "items": [
+   "FIGHT",
+   "DANCE"
+  ]
+ },
+ "meterIn": 112.066,
+ "sync": [
+  [
+   112.066,
+   12
+  ],
+  [
+   112.268,
+   10
+  ],
+  [
+   112.673,
+   11
+  ],
+  [
+   113.13,
+   9
+  ],
+  [
+   113.482,
+   12
+  ],
+  [
+   113.6,
+   10
+  ],
+  [
+   113.683,
+   16
+  ],
+  [
+   114.087,
+   21
+  ],
+  [
+   114.492,
+   27
+  ],
+  [
+   114.899,
+   32
+  ],
+  [
+   115.303,
+   38
+  ],
+  [
+   115.706,
+   44
+  ],
+  [
+   116.109,
+   50
+  ],
+  [
+   116.512,
+   60
+  ],
+  [
+   116.915,
+   66
+  ],
+  [
+   117.317,
+   72
+  ],
+  [
+   117.72,
+   41
+  ],
+  [
+   118.525,
+   88
+  ],
+  [
+   118.927,
+   99
+  ]
+ ],
+ "pops": [
+  [
+   112.268,
+   "OFF BEAT",
+   "firefly",
+   "bad"
+  ],
+  [
+   112.673,
+   "LOOP",
+   "beetle",
+   "bad"
+  ],
+  [
+   113.13,
+   "MISS",
+   "moth",
+   "bad"
+  ],
+  [
+   113.482,
+   "GLITCH",
+   "ladybug",
+   "bad"
+  ],
+  [
+   113.6,
+   "LAG",
+   "caterpillar",
+   "bad"
+  ],
+  [
+   113.683,
+   "PERFECT",
+   "jade",
+   "perfect"
+  ],
+  [
+   114.492,
+   "PERFECT",
+   "max",
+   "perfect"
+  ],
+  [
+   115.303,
+   "PERFECT",
+   "charlie",
+   "perfect"
+  ],
+  [
+   115.706,
+   "GOOD",
+   "firefly",
+   "good"
+  ],
+  [
+   116.109,
+   "PERFECT",
+   "jade",
+   "perfect"
+  ],
+  [
+   116.512,
+   "GOOD",
+   "beetle",
+   "good"
+  ],
+  [
+   116.915,
+   "PERFECT",
+   "max",
+   "perfect"
+  ],
+  [
+   117.317,
+   "PERFECT",
+   "charlie",
+   "perfect"
+  ],
+  [
+   117.72,
+   "MISS",
+   "caterpillar",
+   "bad"
+  ],
+  [
+   118.525,
+   "PERFECT",
+   "caterpillar",
+   "perfect"
+  ],
+  [
+   118.927,
+   "ALL PERFECT",
+   "line",
+   "big"
+  ]
+ ],
+ "popLife": 0.75,
+ "bigLife": 1.2,
+ "rewind": {
+  "s0": 330,
+  "s1": 335,
+  "label": "◀◀ REWIND",
+  "syncBack": 72
+ },
+ "shots": [
+  [
+   100,
+   "A"
+  ],
+  [
+   148,
+   "B"
+  ],
+  [
+   196,
+   "C1"
+  ],
+  [
+   245,
+   "C2"
+  ],
+  [
+   293,
+   "D"
+  ]
+ ],
+ "fallback": {
+  "_doc": "normalized screen [u, v] (0..1, top-left) of each anchor per shot, used until W's cams.json + FXB/CAST anchors exist",
+  "A": {
+   "firefly": [
+    0.3,
+    0.42
+   ],
+   "beetle": [
+    0.2,
+    0.45
+   ],
+   "moth": [
+    0.38,
+    0.35
+   ],
+   "ladybug": [
+    0.12,
+    0.47
+   ],
+   "caterpillar": [
+    0.26,
+    0.5
+   ],
+   "jade": [
+    0.6,
+    0.3
+   ],
+   "charlie": [
+    0.72,
+    0.3
+   ],
+   "max": [
+    0.84,
+    0.3
+   ]
+  },
+  "B": {
+   "firefly": [
+    0.22,
+    0.3
+   ],
+   "beetle": [
+    0.36,
+    0.36
+   ],
+   "moth": [
+    0.5,
+    0.24
+   ],
+   "ladybug": [
+    0.64,
+    0.36
+   ],
+   "caterpillar": [
+    0.78,
+    0.42
+   ],
+   "jade": [
+    0.88,
+    0.25
+   ],
+   "charlie": [
+    0.95,
+    0.25
+   ],
+   "max": [
+    0.92,
+    0.25
+   ]
+  },
+  "C1": {
+   "jade": [
+    0.5,
+    0.2
+   ],
+   "max": [
+    0.28,
+    0.24
+   ],
+   "charlie": [
+    0.72,
+    0.24
+   ],
+   "firefly": [
+    0.1,
+    0.4
+   ],
+   "beetle": [
+    0.9,
+    0.45
+   ],
+   "moth": [
+    0.12,
+    0.3
+   ],
+   "ladybug": [
+    0.9,
+    0.4
+   ],
+   "caterpillar": [
+    0.85,
+    0.5
+   ]
+  },
+  "C2": {
+   "jade": [
+    0.58,
+    0.28
+   ],
+   "max": [
+    0.46,
+    0.3
+   ],
+   "charlie": [
+    0.7,
+    0.3
+   ],
+   "firefly": [
+    0.18,
+    0.36
+   ],
+   "beetle": [
+    0.28,
+    0.42
+   ],
+   "moth": [
+    0.12,
+    0.3
+   ],
+   "ladybug": [
+    0.84,
+    0.4
+   ],
+   "caterpillar": [
+    0.92,
+    0.46
+   ]
+  },
+  "D": {
+   "ladybug": [
+    0.1,
+    0.4
+   ],
+   "beetle": [
+    0.2,
+    0.4
+   ],
+   "moth": [
+    0.3,
+    0.36
+   ],
+   "firefly": [
+    0.4,
+    0.38
+   ],
+   "caterpillar": [
+    0.48,
+    0.46
+   ],
+   "jade": [
+    0.6,
+    0.34
+   ],
+   "charlie": [
+    0.72,
+    0.34
+   ],
+   "max": [
+    0.84,
+    0.34
+   ]
+  }
+ },
+ "_aligned": "(coordinator) bug pop + sync times aligned with FXB bug_timing.json solos"
+}

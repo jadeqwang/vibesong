@@ -491,7 +491,7 @@ func _build_bhv() -> void:
 		if objs[u]["rec"].has("native"): uuid_of[str(objs[u]["rec"]["native"])] = u
 	var hn = {}
 	for H in heroes: hn[str(H.name)] = H
-	var ctx = BHV.make_ctx(native_objs, uuid_of, {"world": WD, "hero_nodes": hn, "headless": false, "mblur": int(A.get("bhv_mblur", "1")), "drop_glob": A.get("drop_glob", "native")})   # (a2) drop_glob
+	var ctx = BHV.make_ctx(native_objs, uuid_of, {"world": WD, "hero_nodes": hn, "headless": false, "mblur": int(A.get("bhv_mblur", "1")), "drop_glob": A.get("drop_glob", "native"), "db_notrip": A.get("db_notrip", "0") == "1"})   # (a2) drop_glob   # (db) --db_notrip 1: the dance battle no-trip variant (FXB / CAST / db_bhv)
 	if A.has("hero_src"): ctx["hero_src"] = A["hero_src"]   # engine = beams aim from the engine cast's recorded hands (pixel parity test)
 	var sn = {}   # (dropfx) the smooth cast for drop_fx_bhv's anchors (posed before the behaviour in _process); --fx_src engine = engine points
 	for S in smooth_heroes: sn[str(S.id) if str(S.get("id")) != "" else str(S.name).trim_prefix("smooth_")] = S   # (dropfx) by character id (node names get de-duplicated)
@@ -551,6 +551,12 @@ func _build_smooth_heroes() -> void:
 			for sidx in mi2.mesh.get_surface_count():
 				var mm = mi2.get_surface_override_material(sidx)
 				if mm is ShaderMaterial and float(mm.get_shader_parameter("u_mask_val")) > 0.5: mm.set_shader_parameter("u_mask_hero", 1.0)
+	if A.has("smooth_bugs"):   # (db) --smooth_bugs DIR: extra playthru characters (the five bug dancers), ids from DIR/cast_list.json; plain lit (not hero-masked)
+		var bdir = P(A["smooth_bugs"])
+		for bid in JSON.parse_string(FileAccess.get_file_as_string(bdir.path_join("cast_list.json")))["ids"]:
+			var Sb = load("res://addons/playthru/character/character.gd").new(); Sb.name = "smooth_" + str(bid)
+			hero_parent.add_child(Sb); Sb.load_config(bdir.path_join(str(bid) + ".json")); Sb.visible = false; smooth_heroes.append(Sb)
+			for mi in Sb.find_children("*", "MeshInstance3D", true, false): _hero_look(mi, false)
 	print("[smooth] act-3 smooth cast from %s: %d heroes" % [dir, smooth_heroes.size()])
 
 func _hero_look(mi: MeshInstance3D, hero: bool) -> void:

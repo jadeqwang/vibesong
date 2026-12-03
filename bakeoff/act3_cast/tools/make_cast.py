@@ -232,6 +232,8 @@ for h in ('jade', 'max', 'charlie'):
         v2_cast.apply(h, c, tm, R); json.dump(tm, open(f'{R}/{OUT}/tm_drop_{h}.json', 'w'))
     if ST:   # (st) stage + T1: Charlie plays on his front in the band shot, both strum tables on the 8ths, Max's rest windows
         st_cast.apply(h, c, tm, R, tt); json.dump(tm, open(f'{R}/{OUT}/tm_drop_{h}.json', 'w'))
+    if ST and os.environ.get('DB') == '1':   # (db) the dance battle 110.45-119.0 (tools/db_cast.py; DB=1, off by default)
+        import db_cast; db_cast.apply(h, c, tm, R, tt); json.dump(tm, open(f'{R}/{OUT}/tm_drop_{h}.json', 'w'))
     fr = f'{R}/../act3_jade/{h}_cast_fragment.json'   # the JADE unit's fragment (hair-down glb + hand-held pencils; act3_jade/tools/merge_fragment.py
     if os.path.exists(fr) and os.environ.get('NO_FRAGMENT') != '1':   # semantics, paths relative to cast/). NO_FRAGMENT=1 skips it.
         F = json.load(open(fr)); c['model'] = F.get('model', c['model'])

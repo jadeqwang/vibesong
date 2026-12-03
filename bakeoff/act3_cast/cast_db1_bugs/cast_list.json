@@ -1,0 +1,14 @@
+{
+ "_doc": "bug dancers for native_main --smooth_bugs (tools/db_bugs.py)",
+ "ids": [
+  "firefly",
+  "ladybug",
+  "beetle",
+  "moth",
+  "caterpillar",
+  "cat1",
+  "cat2",
+  "cat3",
+  "cat4"
+ ]
+}

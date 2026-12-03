@@ -1,0 +1,64 @@
+{
+ "hero": "jade",
+ "id": "db_idle_jade",
+ "ref": "st_t1",
+ "db": [
+  "Elated_ID"
+ ],
+ "_doc": "dance battle A/B idle 110.45-113.683 (+0.25 s): canonical ID clip at the band spot, gaze at the bugs (groove = runtime layer)",
+ "segments": [
+  {
+   "name": "stand",
+   "from": 110.35,
+   "to": 114.0,
+   "profile": [
+    [
+     110.35,
+     0
+    ],
+    [
+     114.0,
+     0
+    ]
+   ],
+   "still_after": 110.35,
+   "heading_deg": -65.9,
+   "only_src": [
+    "Elated_ID"
+   ]
+  }
+ ],
+ "marks": [
+  [
+   110.45,
+   32.95,
+   11.168,
+   5.0
+  ],
+  [
+   113.9,
+   32.95,
+   11.168,
+   5.0
+  ]
+ ],
+ "fix_yaw": 0,
+ "lock": null,
+ "warp": false,
+ "looks": [
+  [
+   110.4,
+   114.0,
+   [
+    30.5,
+    0.35,
+    11.1
+   ]
+  ]
+ ],
+ "pitch_offset": 0,
+ "gait": [
+  110.45,
+  113.9
+ ]
+}

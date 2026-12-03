@@ -15,7 +15,7 @@ const C3 = preload("res://addons/playthru/world/color3.gd")
 const Glob = preload("res://builders/act3/look_glob.gd")
 
 const ST_T0 := 109.6
-const ST_T1 := 113.885          # (SENT_CUT: the next camera this module does not port)
+const ST_T1 := 110.4666        # (db) db_bhv owns t >= snap(T1_CUT) 110.4667 (the dance battle); was 113.885 (SENT_CUT)
 const TOP := 10.0               # MESA_B.top
 const DISC := 16.0              # top + 6
 const SC: Array[float] = [1360.0, 10.0, 450.0]

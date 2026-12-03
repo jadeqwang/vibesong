@@ -50,162 +50,81 @@
 </style></head><body>
 <header>
   <h1>Vibesong: everything waiting on you</h1>
-  <span class="ver">page open-2026-12-03</span>
+  <span class="ver">page groove-2026-12-03</span>
   <span class="count" id="count"></span>
   <button class="primary" onclick="exportAnswers()">Copy my answers</button>
 </header>
 <main>
-  <p class="note">2026-12-03. One page for every open question: the Godot stage (newest) first, then the paint run and the mocap purchase
-  (moved here from the motion swap page), then two small jobs. Decided items are folded away at the bottom. Click a card's video, then
-  <b>V</b> = next version, <b>space</b> = play/pause. Pick an option or write a note, then "Copy my answers" and paste into the chat.
+  <p class="note">2026-12-03, after your answers on the open-2026-12-03 version. Two checks, newest first: the stage with the groove you asked for,
+  then the drop re-rendered so it matches everything that changed since its clip was made. The dance battle you picked (110.45-119.0, replacing the menu battle) is being built; it comes on the next version of this page. The stage clip below still ends with the old battle-line shots after 110.45; those get replaced by the dance battle.
+  Click a card's video, then <b>V</b> = next version, <b>space</b> = play/pause. Pick an option or write a note, then "Copy my answers" and paste into the chat.
   Local page, nothing published.</p>
 
-  <div class="card" id="stage_look" data-off="107.1667" data-start="1">
-    <h3><span class="t">107.15-112.43</span> The stage and the first battle turn in Godot: does it look right?</h3>
-    <p class="ctx">New: from 世界 是我的舞台 to the cut after "let's dance", in Godot with the smooth band. The paper card 05 (107.23-109.6) is the
-    master's own video. Then the band on the stage under the three coloured spots (gold you, rose Charlie, teal Max) with 舞台, Charlie on his
-    acoustic and Max on his Strat (one held chord, strumming), you singing into your pink pencil. Then the battle line: the five bugs, the SYNTAX
-    textbooks, you typing "&gt; let's dance" with your pencils, ENTER, the front-on shot and the firefly flying in. Charlie's hats in verse 2 are now
-    like the master (thrown 1.3x, spare 2x), as you asked. The band still moves with the master's motion; the new canonical walks you picked
-    replace it in a later pass, and <b>verse 2 will change when that lands</b> (this clip still uses the old verse-2 motion so it stays consistent).
-    Keys: <b>V</b> = switch version, <b>space</b> = play/pause.</p>
-    <div class="bar"><span class="lbl">version</span><button data-v="0">engine (master v4.8b)</button><button data-v="1">Godot (st1)</button><button data-v="2">side by side</button></div>
+  <div class="card" id="stage_groove_look" data-off="107.1667" data-start="2">
+    <h3><span class="t">107.15-112.43</span> The stage again, now with the groove and the approved motion</h3>
+    <p class="ctx">What changed since you said "carry on": the subtle on-beat groove you picked (hips dip about 2 cm onto every beat, the head nods a
+    moment later, the chest gives a little; Max and Charlie are a hair ahead / behind you so it doesn't look drilled), on the stage and on the
+    battle line. Feet stay planted. Where your rap already nods on the beat (battle line, front-on shot) only your hips dip, so you don't
+    double-nod; Charlie's own beat bounce on the battle line is kept. Also: the two frames at 107.17 now use the approved verse-2 motion; your
+    typing at 111.3 now shows small taps on the 16ths (before, your hands just froze in place); Max's elbow no longer jumps for single frames
+    while strumming. The stage's numbers no longer depend on earlier scenes, so later fixes to the drop or verse 2 can't move it.</p>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">engine (master v4.8b)</button><button data-v="1">Godot before (st1, no groove)</button><button data-v="2">Godot now (st2, groove)</button><button data-v="3">side by side: master | Godot now</button></div>
     <div class="stage"></div>
-    <div class="bar"><span class="lbl">jump</span><button data-t="107.1667">107.17 end of verse 2</button><button data-t="107.24">107.23 card 05</button><button data-t="109.64">109.63 band on stage</button><button data-t="110.47">110.47 battle line</button><button data-t="111.24">111.24 let's dance</button><button data-t="111.67">111.67 front-on</button>
+    <div class="bar"><span class="lbl">jump</span><button data-t="107.1667">107.17 end of verse 2</button><button data-t="109.64">109.63 band on stage</button><button data-t="110.47">110.47 battle line</button><button data-t="111.24">111.24 typing</button><button data-t="111.67">111.67 front-on</button>
       <span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div>
     <details class="more"><summary>Watch it run on from verse 2 (94.2-112.4, Godot only)</summary>
-      <video controls preload="none" style="width:960px;max-width:100%" src="media/godot_v2st1.mp4?v=open-2026-12-03"></video></details>
-    <div class="opts">
-      <label><input type="radio" name="stage_look" value="0"> Looks right: carry on into the rest of the battle (112.47 onward) the same way<span class="rec">suggested</span></label>
-      <label><input type="radio" name="stage_look" value="1"> Not yet: something looks off (say what and when in the note)</label>
-    </div>
-    <textarea placeholder="Notes (optional)" data-id="stage_look"></textarea>
-    <details class="more"><summary>Numbers, known issues, where Godot differs from the master</summary>
-      <table>
-<tr><th>shot</th><th>time</th><th>world dE vs master</th></tr>
-<tr><td>end of verse 2</td><td>107.17-107.2</td><td>4.0</td></tr>
-<tr><td>card 05 (master video)</td><td>107.23-109.6</td><td>-</td></tr>
-<tr><td>band on stage</td><td>109.63-110.43</td><td>3.2</td></tr>
-<tr><td>battle line (wide)</td><td>110.47-111.63</td><td>2.4</td></tr>
-<tr><td>front-on</td><td>111.67-112.43</td><td>2.0</td></tr>
-</table>
-<p class="note">World difference from the master (dE, lower is closer; band and subtitles masked; every frame; verse 2 was 5.1). Fixed on the
-way: the stage spotlights were not real spotlights in Godot; the coloured light cones washed the band grey and were drawn too strong (they
-skipped the colour grade). Band checks (120 Hz): feet slide under 0.1 cm; strumming hands 5-9.5 cm from the strings, held chords; pencils stay
-in your hands (graphite right, blue left). Known: the band is planted on the stage with no bounce (next card); on the stage the band reads a bit
-darker than the master's blocky figures; Charlie glides about 1 m to the firefly at 112.1 with his feet off the ground (the master does the same,
-the canonical run will fix it); your typing moves are big. Differs from the master, we think it's better: the master's subtitle box flickers
-darker for one frame at 109.8 and 110.6, Godot's does not.</p>
+      <video controls preload="none" style="width:960px;max-width:100%" src="media/godot_v2st2.mp4?v=groove-2026-12-03"></video></details>
+    <div class="opts"><label><input type="radio" name="stage_groove_look" value="0"> Looks right: keep this groove<span class="rec">suggested</span></label><label><input type="radio" name="stage_groove_look" value="1"> Groove a bit bigger on the stage (performer bounce), subtle on the battle line</label><label><input type="radio" name="stage_groove_look" value="2"> No groove after all</label><label><input type="radio" name="stage_groove_look" value="3"> Something else looks off</label></div><textarea placeholder="Notes (optional)" data-id="stage_groove_look"></textarea>
+    <details class="more"><summary>Numbers and known issues</summary>
+      <table><tr><th>shot</th><th>time</th><th>world dE now</th><th>before</th></tr>
+      <tr><td>end of verse 2</td><td>107.17-107.2</td><td>4.92</td><td>4.00</td></tr>
+      <tr><td>band on stage</td><td>109.63-110.43</td><td>3.24</td><td>3.22</td></tr>
+      <tr><td>battle line</td><td>110.47-111.63</td><td>2.36</td><td>2.37</td></tr>
+      <tr><td>front-on</td><td>111.67-112.43</td><td>2.03</td><td>2.02</td></tr></table>
+      <p class="note">World difference from the master (lower is closer, band and subtitles masked; the end-of-verse-2 frames moved because the
+      band there now uses the approved verse-2 motion). Band checks at 120 Hz: hips groove 2.0-2.5 cm, feet slide under 0.1 cm, no elbow pops.
+      Still open: Charlie glides about 1 m to the firefly at 112.1 with both feet off the ground (toe pop at 112.29; behind you in the front-on
+      shot; the master does the same; it gets a real run with the battle work); the band on the stage reads a bit darker than the master.</p>
     </details>
   </div>
 
-  <div class="card" id="stage_groove">
-    <h3><span class="t">109.6-112.4</span> On the stage the band stands still: add a groove?</h3>
-    <p class="ctx">This is the one place in act 3 where dancing is natural (your rule: dance only on the stage and at the victory). Right now the
-    three are planted and only their arms play. The motion doc suggests a small on-beat groove on top of each canonical idle (a 2-3 cm dip
-    of the hips on every beat and a head nod), not a choreographed dance, and the same groove as the battle idle on the battle line.</p>
-    <div class="opts">
-      <label><input type="radio" name="stage_groove" value="0"> Yes: subtle on-beat groove (hip dip + nod) on the stage and the battle line<span class="rec">suggested</span></label>
-      <label><input type="radio" name="stage_groove" value="1"> Yes, but bigger: a real performer's bounce on the stage, subtle on the battle line</label>
-      <label><input type="radio" name="stage_groove" value="2"> No: keep them still</label>
-    </div>
-    <textarea placeholder="Notes (optional)" data-id="stage_groove"></textarea>
+  <div class="card" id="drop_rerender" data-off="81.4" data-start="2">
+    <h3><span class="t">81.4-94.2</span> The drop, re-rendered so its clip is current</h3>
+    <p class="ctx">The drop clip you approved was made before several fixes, so it is re-rendered here end to end with what you already approved:
+    the canonical motion (you Elated, Max Proud, Charlie hands in pockets), paint and camera following your Skip, and the sky / rim fixes that
+    removed stray bright dots on the heroes. Nothing new was designed; this is a check that the current build of the drop is what you expect.
+    Max's lean-back on the FUNCTIONS chord is unchanged (waits on free mocap).</p>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">engine (master v4.8b)</button><button data-v="1">Godot before (drop3, old motion)</button><button data-v="2">Godot now (dr5)</button><button data-v="3">side by side: master | Godot now</button></div>
+    <div class="stage"></div>
+    <div class="bar"><span class="lbl">jump</span><button data-t="81.4">81.4 start</button><button data-t="86.4">86.4 drop</button><button data-t="88.07">88.07 A2</button><button data-t="89.9">89.9 FUNCTIONS</button><button data-t="92.0">92.0 paint run</button>
+      <span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div>
+    <div class="opts"><label><input type="radio" name="drop_rerender" value="0"> Looks right: this is the drop<span class="rec">suggested</span></label><label><input type="radio" name="drop_rerender" value="1"> Something looks off</label></div><textarea placeholder="Notes (optional)" data-id="drop_rerender"></textarea>
+    <details class="more"><summary>Numbers</summary><p class="note">Fresh end-to-end render (dr5) from the approved cast (cast_ms2), 0 script errors. Against the latest motion-swap drop render (ms_drop4, which already had the fixes) it differs by 0.06/255 on average (max 0.4): the current build is stable. The difference you'll see is against the old page clip (drop3), which predates the canonical motion, the paint follow and the dot fixes.</p></details>
   </div>
 
-<div class="card" id="paint_follow" data-off="81.4" data-start="0"><h3><span class="t">92.0-93.0</span> Jade&#x27;s paint run: paint and camera now follow her</h3><p class="ctx">From the motion swap page (ms2). Your ms1 answer (a). The paint and the closing follow camera now read the body Godot shows (her Skip at her own pace) instead of the old 5 m/s sprint path; the paint starts only when her pencil hand reaches the plank. Honest finding while checking it: with her natural Skip she reaches the plank just as the dance insert cuts in (93.0), so in the 3D frames before and after look almost the same. The rainbow strip on the end of the fallen plank (92.86-92.97) is not her paint: it is the plank&#x27;s own colour edge and the master has it too. The pull-back shot over the receiver is framed on the receiver in the master, so the camera there is unchanged; the follow camera only matters in the last frame before the insert.</p><div class="bar"><span class="lbl">version</span><button data-v="0">before (ms1)</button><button data-v="1">after</button><button data-v="2">side by side</button></div><div class="stage"></div><div class="bar"><span class="lbl">jump</span><button data-t="91.2">91.2 push-off</button><button data-t="92.0">92.0 run</button><button data-t="92.6">92.6</button><button data-t="92.86">92.86 slab falls</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="opts"><label><input type="radio" name="paint_follow" value="0"> Fine as it is (paint follows her; nothing runs ahead)<span class="rec">suggested</span></label><label><input type="radio" name="paint_follow" value="1"> Start her run earlier so she visibly paints before the insert</label><label><input type="radio" name="paint_follow" value="2"> Notes</label></div><textarea placeholder="Notes (optional)" data-id="paint_follow"></textarea></div>
-<div class="card" id="mocap_buy"><h3><span class="t">shopping list</span> Real mocap for the power chord and the object interactions: buy these?</h3><p class="ctx">From the motion swap page (ms2). You asked for real mocap instead of in-house keying. No free guitar mocap allows commercial use, so the power chord needs a paid pack; the free CMU library (commercial use OK) and Quaternius (CC0) cover most object interactions. ONE purchase: (1) IM3D &quot;MetaHuman Cinema Pack: Music Mocap&quot; (Fab) $99.99: guitar + rap + crowd/victory for the battle; its listing says &quot;AI usage: No&quot;, so ask the seller first whether renders used as guides for video models are OK (fallback: spaceblock &quot;Music Performer Animation Pack&quot; $40.99). (2) Quick Motion &quot;NPC Carry &amp; Lift Kit&quot; (Fab) $7.99: tripod pick-up / carry / put-down. Core total $107.98. Optional: XM3 Object Interaction #01 $28.99 (reach / press detail), MC Skydive $39.99 (only if CMU drops don&#x27;t read as a parachute landing). Nothing has been built on paid data; the free picks (CMU, Quaternius) can start now.</p><details class="more"><summary>numbers (QA)</summary><table><tr><th>interaction</th><th>free (CMU: commercial use OK, no raw redistribution; Quaternius CC0)</th><th>paid</th><th>pick</th></tr>
-<tr><td>Max power chord (FUNCTIONS)</td><td>none usable</td><td>IM3D Music Mocap $99.99 (36 guitar clips) / spaceblock Music Performer $40.99 (5 electric)</td><td>IM3D</td></tr>
-<tr><td>Jade poke (crouch + press)</td><td>CMU 69_70 squat, 15_07 reach</td><td>XM3 Object Interaction #01 $28.99</td><td>CMU + last-cm hand IK</td></tr>
-<tr><td>tripod pick up / carry / plant</td><td>CMU 69_70-75, 111_36, 113_26, 69_68/72</td><td>Quick Motion Carry &amp; Lift Kit $7.99</td><td>carry kit</td></tr>
-<tr><td>vault flip, Max's lift hop</td><td>CMU 88_02, 83_03, 13_35; Quaternius parkour</td><td>none good</td><td>CMU</td></tr>
-<tr><td>pencil slashes</td><td>Quaternius UAL2 melee combos; CMU 02_07-09</td><td>-</td><td>Quaternius</td></tr>
-<tr><td>Max plug-in</td><td>CMU 62_24 (bolt in)</td><td>XM3 reaches</td><td>CMU</td></tr>
-<tr><td>Charlie cap throw / catch / tip</td><td>CMU 124_09 frisbee, 141_10 / 22_22 catch, 79_28 / 80_22 cap</td><td>-</td><td>CMU</td></tr>
-<tr><td>trampoline bounce, glide landing</td><td>CMU 49_02; 82_02-04 ledge drop</td><td>MC Skydive (Unity) $39.99</td><td>CMU first</td></tr>
-<tr><td>battle: rap, celebration, victory</td><td>CMU 142_08/09, 79_69 (joy)</td><td>IM3D (52 rap, 87 crowd clips)</td><td>IM3D</td></tr>
-<tr><td>typing, giant-pencil hold</td><td>CMU 79_85; Quaternius two-hand idle</td><td>-</td><td>free</td></tr></table>
-<p class="note">From listing text and catalogue descriptions only: no preview was watched. Fab listings marked "AI usage: No" (IM3D, XM3) need the seller's OK for renders used as guides for video models.</p></details><div class="opts"><label><input type="radio" name="mocap_buy" value="0"> Buy the core two ($107.98) once IM3D confirms the AI use<span class="rec">suggested</span></label><label><input type="radio" name="mocap_buy" value="1"> Core + both optional packs ($176.96)</label><label><input type="radio" name="mocap_buy" value="2"> Free only for now</label></div><textarea placeholder="Notes (optional)" data-id="mocap_buy"></textarea></div>
-<div class="card todo" id="quadwild_run"><h3><span class="kind">to-do</span> QuadWild: please run two commands</h3>
-<p class="ctx">Not a decision, a job for you. QuadWild-BiMDF's prep step worked on both clean test heads (MakeHuman and yours). The next step,
-building the quads, has to be run by you: auto mode won't let agents run downloaded programs. Send each line as its own message
-starting with <b>!</b> (one at a time).</p>
-<div class="cmdrow"><pre class="cmd">! cd ~/opt/dl/quadwild/x &amp;&amp; ./quad_from_patches /home/jade/Documents/vibesong/bakeoff/remesh_spike/qw/mh/makehuman_head_rem_p0.obj 1 config/main_config/flow.txt</pre><button class="cp">Copy</button></div>
-<div class="cmdrow"><pre class="cmd">! cd ~/opt/dl/quadwild/x &amp;&amp; ./quad_from_patches /home/jade/Documents/vibesong/bakeoff/remesh_spike/qw/jade/jade_clean_rem_p0.obj 1 config/main_config/flow.txt</pre><button class="cp">Copy</button></div>
-<div class="opts"><label><input type="radio" name="quadwild_run" value="0"> Ran both<span class="rec">suggested</span></label><label><input type="radio" name="quadwild_run" value="1"> Skip QuadWild, use Instant Meshes</label><label><input type="radio" name="quadwild_run" value="2"> Notes</label></div>
-<textarea placeholder="Notes (optional)" data-id="quadwild_run"></textarea></div>
-<div class="card" id="scratch_cleanup"><h3><span class="t">disk</span> Delete this round's scratch renders (4.9G)?</h3>
-<p class="ctx">Test renders and check frames from the drop, verse 2 and stage rounds. All can be re-rendered, all are git-ignored, and no review
-page links to any of them (checked every docs/pages/*/index.html). Nothing has been deleted.</p>
-<details class="more"><summary>The list (sizes from du -sh)</summary><table>
-<tr><th>path</th><th>size</th><th>what</th></tr>
-<tr><td>bakeoff/godot_native/out/drop3</td><td>1.3G</td><td class="l">drop3 render (superseded by drop3b)</td></tr>
-<tr><td>bakeoff/godot_native/out/d3fhS, d3fhO</td><td>4.2M</td><td class="l">drop3 checks</td></tr>
-<tr><td>bakeoff/godot_native/out/d3m</td><td>152M</td><td class="l">drop3 checks</td></tr>
-<tr><td>bakeoff/godot_native/out/d3g</td><td>132M</td><td class="l">drop3 checks</td></tr>
-<tr><td>bakeoff/godot_native/out/w_a2* (5)</td><td>115M</td><td class="l">world tests</td></tr>
-<tr><td>bakeoff/godot_native/out/w_rtest* (2)</td><td>107M</td><td class="l">world tests</td></tr>
-<tr><td>bakeoff/godot_native/out/w_v2* (23 incl. logs)</td><td>236M</td><td class="l">verse 2 world tests</td></tr>
-<tr><td>bakeoff/godot_native/out/v2look* (29)</td><td>35M</td><td class="l">verse 2 look tests (+2 small debug scripts)</td></tr>
-<tr><td>bakeoff/godot_native/out/v2fx* (11)</td><td>59M</td><td class="l">verse 2 effect tests</td></tr>
-<tr><td>bakeoff/godot_native/out/v2w1* (4)</td><td>563M</td><td class="l">verse 2 first render</td></tr>
-<tr><td>bakeoff/godot_native/out/v2f1* (4)</td><td>560M</td><td class="l">verse 2 render (superseded by v2f2)</td></tr>
-<tr><td>bakeoff/godot_native/out/st_ovl_mball</td><td>815M</td><td class="l">stage overlay tests</td></tr>
-<tr><td>bakeoff/godot_native/out/st_ovl_check, st_ovl_540</td><td>133M</td><td class="l">stage overlay tests</td></tr>
-<tr><td>bakeoff/godot_native/out/w_st1, w_st1v, w_st2, w_streg</td><td>10M</td><td class="l">stage world tests</td></tr>
-<tr><td>bakeoff/godot_native/out/stfx0, stfx1, stfx2</td><td>15M</td><td class="l">stage effect tests</td></tr>
-<tr><td>bakeoff/godot_native/out/stlook_* (11), st_look</td><td>33M</td><td class="l">stage look tests</td></tr>
-<tr><td>bakeoff/godot_native/out/stw1* (5)</td><td>60M</td><td class="l">stage first render</td></tr>
-<tr><td>bakeoff/godot_native/out/dropfx/tmp</td><td>280K</td><td class="l">temp</td></tr>
-<tr><td>bakeoff/drop_oracle/out/eng_v2* (8)</td><td>12M</td><td class="l">engine verse 2 tests</td></tr>
-<tr><td>bakeoff/drop_oracle/world_k8</td><td>815M</td><td class="l">old world frames</td></tr>
-<tr><td>bakeoff/arp_spike/takes</td><td>2.7M</td><td class="l">arp test takes</td></tr>
-<tr><th>total</th><th>4.9G</th><th class="l">about 4.5G actually freed (see below)</th></tr></table>
-<p class="note">Hard links: about 990 frames in drop3, d3g and w_rtest are also hard-linked from folders we keep (drop3b, act3a, ms_*, bhv2,
-cf_jade1); those names keep working after the delete, which is why only about 4.5G is freed. One page clip, godot_drop_local/media/engine_drop3.mp4,
-is the same file as drop3/review/engine_master_v4.8b_81.400-94.204_540p.mp4; the page copy stays. Left out on purpose: act3_cast/cast_rg_st,
-cast_rg_nost, cast_rf_pre, cast_rf_swap (1.6M): they are committed to git and noted in engine/checkpoints/native_stage_cast.md.</p></details>
-<p class="note">To delete, send this as one message (it starts with <b>!</b>):</p>
-<div class="cmdrow"><pre class="cmd">! cd /home/jade/Documents/vibesong &amp;&amp; rm -rf bakeoff/godot_native/out/{d3fhO,d3fhS,d3g,d3m,drop3,stfx0,stfx1,stfx2,st_look,stlook_a,stlook_b,stlook_nocone,stlook_nocone_nocs,stlook_nocs,stlook_nospot,stlook_rd_new,stlook_rd_old,stlook_rv_new,stlook_rv_old,stlook_spec1,st_ovl_540,st_ovl_check,st_ovl_mball,stw1,stw1_render.log,stw1_render_v2c.log,stw1_world_st,stw1_world_v2c,v2f1,v2f1_render.log,v2f1_world_v2a,v2f1_world_v2b,v2fx,v2fxa0,v2fxa1,v2fxb0,v2fxb1,v2fxc1,v2fxc2,v2fxcl,v2fxs1,v2fxs2,v2fxs3,v2look_a1_da2,v2look_a1_dw,v2look_a1_world_v2a,v2look_a1_world_v2b,v2look_acne_asis,v2look_acne_d,v2look_acne_fix,v2look_acne.log,v2look_acne_nb3,v2look_acne_noao,v2look_acne_nolook,v2look_acne_nopost,v2look_acne_nosh,v2look_acne.sh,v2look_after_a1.log,v2look_after.sh,v2look_d_asis,v2look_d_env,v2look_eng,v2look_g_amb,v2look_g_asis,v2look_g_bare,v2look_g_env,v2look_g_fill,v2look_g_hemi,v2look_g_sun,v2look_g_sunns,v2look_terms.sh,v2look_tools,v2w1,v2w1_render.log,v2w1_world_v2a,v2w1_world_v2b,w_a2,w_a2_master,w_a2s1,w_a2s2,w_a2s3,w_rtest,w_rtest_world_a2,w_st1,w_st1v,w_st2,w_streg,w_v2ao0,w_v2ao0.log,w_v2fill0,w_v2fill0.log,w_v2_master,w_v2noat,w_v2noat.log,w_v2nodof,w_v2nodof.log,w_v2nolet,w_v2nolet.log,w_v2nosh,w_v2nosh.log,w_v2o,w_v2o.log,w_v2reg,w_v2reg.log,w_v2s1a,w_v2s1a.log,w_v2s1b,w_v2s1b.log,w_v2s2a,w_v2s2a.log} bakeoff/godot_native/out/dropfx/tmp bakeoff/drop_oracle/out/{eng_v2,eng_v2.log,eng_v2x,eng_v2x.log,eng_v2y,eng_v2y.log,eng_v2z,eng_v2z.log} bakeoff/drop_oracle/world_k8 bakeoff/arp_spike/takes</pre><button class="cp">Copy</button></div>
-<div class="opts"><label><input type="radio" name="scratch_cleanup" value="0"> Delete all listed<span class="rec">suggested</span></label><label><input type="radio" name="scratch_cleanup" value="1"> Keep</label><label><input type="radio" name="scratch_cleanup" value="2"> Notes</label></div>
-<textarea placeholder="Notes (optional)" data-id="scratch_cleanup"></textarea></div>
-
-
   <details class="done" id="done"><summary>Decided (click to show)</summary>
-    <h4>Decided 2026-12-03 (page verse2)</h4>
+    <h4>Decided 2026-12-03 (page open-2026-12-03)</h4>
     <ul>
-      <li>Verse 2 94.2-107.15 in Godot with the smooth band: looks right; carry on into the stage (this version).</li>
-      <li>Charlie's flying hats like the master: thrown 1.3x, spare 2x (done in verse 2; re-rendered).</li>
+      <li>Stage + first battle turn 107.15-112.43 in Godot: looks right; carry on. Battle: the dance battle scored as SYNC with two menu bookends (being built).</li>
+      <li>Band groove: subtle on-beat hip dip + head nod on the stage and the battle line (this version).</li>
+      <li>Paint run: fine as it is. Mocap: free only for now. QuadWild: you ran both commands. Scratch cleanup: done.</li>
     </ul>
-    <h4>Decided 2026-12-03 (motion page)</h4>
+    <h4>Decided earlier (verse2, motion pages, drop2 / drop3)</h4>
     <ul>
-      <li>Canonical sets: you Elated, Max Proud, Charlie real hands-in-pockets walk + plain run; one locked heel strike per bar; dance-walks only on the stage and at the victory.</li>
+      <li>Verse 2 in Godot: looks right. Charlie's flying hats like the master (thrown 1.3x, spare 2x).</li>
+      <li>Canonical sets: you Elated, Max Proud, Charlie hands in pockets + plain run; one locked heel strike per bar; dance-walks only on the stage and at the victory.</li>
+      <li>Drop and verse 2 with canonical motion: keep; bridge run at natural speed; paint + camera follow your Skip.</li>
+      <li>Whole drop in Godot; gate lamps lit; smooth band; hair down + pencils (graphite right, blue left, 1.3x, drummer grip); Max's hand on his guitar while walking; Charlie's guitar on his back.</li>
     </ul>
-    <h4>Decided 2026-12-02 (pages drop2 / drop3)</h4>
-    <ul>
-      <li>Whole drop in Godot looks right; gate lamps lit; smooth band for all of act 3; hair down + pencils in hand (graphite right, blue left, 1.3x, drummer grip);
-      Max's right hand rests on his guitar while walking; the FIXTURES stone blank; Charlie's guitar on his back.</li>
-    </ul>
-    <h4>Defaults in this version (say if you object)</h4>
-    <ul>
-      <li>No subtitle on the two frames after 107.15 (the master has none there either).</li>
-      <li>The spotlight cones are faint graded shafts like the master; a bolder, saturated pink/teal version is one switch away if you want the spots to pop more.</li>
-      <li>Charlie plays his acoustic on the stage and has it on his back again on the battle line.</li>
-    </ul>
-    <h4>Decided 2026-12-03 (motion swap ms1 page)</h4>
-    <ul><li>Drop and verse 2 with canonical motion: keep. Bridge run: natural speed, ending short of the old marks.</li>
-      <li>Max leaning back on the FUNCTIONS power chord reads weird in both versions: fix it with real mocap (the shopping card), not in-house keying.</li>
-      <li>Jade's paint run: (a) Skip at her own pace, paint + camera follow her (the paint card).</li></ul>
-    <h4>Decided 2026-12-03 (motion_canon_local mc2)</h4>
-    <ul><li>Jade = Elated, Max = Proud, Charlie = hands in pockets + plain run; drop first stretch = B; one locked heel strike per bar.</li></ul>
-    <p class="note">Previous version of this page (verse2) and its clips: media/engine_v2.mp4, godot_v2f2.mp4, sbs_v2f2.mp4.</p>
+    <p class="note">Previous version of this page: bakeoff/godot_native/out/bt_coord/page/index_open-2026-12-03_backup.html (its clips stay in media/).</p>
   </details>
 </main>
 <div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
 <div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
-<script src="../_lib/abswitch.js?v=open-2026-12-03"></script>
+<script src="../_lib/abswitch.js?v=groove-2026-12-03"></script>
 <script>
-const V='open-2026-12-03';
-const Q={"stage_look": {"title": "Stage + first battle turn 107.15-112.43 in Godot", "opts": ["Looks right: carry on into the rest of the battle", "Not yet: something looks off"], "vids": [["engine_st", "engine (master v4.8b)"], ["godot_st1", "Godot (st1)"], ["sbs_st1", "side by side: master | Godot"]]}, "stage_groove": {"title": "Band groove on the stage / battle line", "opts": ["Subtle on-beat groove (hip dip + nod)", "Bigger performer bounce on the stage, subtle on the battle line", "Keep them still"], "vids": []}, "paint_follow": {"title": "Jade's paint run: paint and camera now follow her", "opts": ["Fine as it is (paint follows her; nothing runs ahead)", "Start her run earlier so she visibly paints before the insert", "Notes"], "vids": [["paint_before_ms2-2026-12-03", "before (ms1)"], ["paint_after_ms2-2026-12-03", "after"], ["paint_sbs_ms2-2026-12-03", "side by side"]]}, "mocap_buy": {"title": "Real mocap for the power chord and the object interactions: buy these?", "opts": ["Buy the core two ($107.98) once IM3D confirms the AI use", "Core + both optional packs ($176.96)", "Free only for now"], "vids": []}, "quadwild_run": {"title": "QuadWild: run the two quad commands", "opts": ["Ran both", "Skip QuadWild, use Instant Meshes", "Notes"], "vids": []}, "scratch_cleanup": {"title": "Delete this round's scratch renders (4.9G)", "opts": ["Delete all listed", "Keep", "Notes"], "vids": []}};
+const V='groove-2026-12-03';
+const Q={"stage_groove_look": {"title": "Stage 107.15-112.43 re-rendered with the groove + canonical motion", "opts": ["Looks right: keep this groove", "Groove a bit bigger on the stage (performer bounce), subtle on the battle line", "No groove after all", "Something else looks off"], "vids": [["engine_st", "engine (master v4.8b)"], ["godot_st1", "Godot before (st1, no groove)"], ["godot_st2", "Godot now (st2, groove)"], ["sbs_st2", "side by side: master | Godot now"]]}, "drop_rerender": {"title": "Drop 81.4-94.2 re-rendered with the approved motion and all later fixes", "opts": ["Looks right: this is the drop", "Something looks off"], "vids": [["engine_drop3", "engine (master v4.8b)"], ["godot_drop3", "Godot before (drop3, old motion)"], ["godot_dr5", "Godot now (dr5)"], ["sbs_dr5", "side by side: master | Godot now"]]}};
 const ids=Object.keys(Q);
 let active=null;
 for(const id of ids){
@@ -230,7 +149,7 @@ document.addEventListener('keydown',e=>{if(!active||e.repeat||e.ctrlKey||e.metaK
 const KEY='vibesong-open-decisions-'+V;
 let state=JSON.parse(localStorage.getItem(KEY)||'null');
 if(!state){state={}; // carry over anything typed on the old pages
-  for(const k of ['godot-act3-decisions-stage','motion-swap-decisions-ms2-2026-12-03']){try{Object.assign(state,JSON.parse(localStorage.getItem(k)||'{}'));}catch(e){}}}
+  for(const k of []){try{Object.assign(state,JSON.parse(localStorage.getItem(k)||'{}'));}catch(e){}}}
 for(const k of Object.keys(state))if(!Q[k])delete state[k];
 const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
 const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
