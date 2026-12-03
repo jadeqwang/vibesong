@@ -327,3 +327,4 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Dance flavour: party dances. Fancy Charleston is good for Max; Jade's walking ant isn't bad but she wants more options.
 - Dance sources: CMU + 100STYLE (+ ACCAD) now; Jade is signing up for Mixamo and Rokoko (Claude recommends Mixamo first).
 - Other free CMU picks (plug, vault, cap throw/catch, trampoline, glide landing, typing): yes, build them into the scenes and show her.
+- (Jade, later 2026-12-03) Emailed Prof. Zhou (ZJU) for GVHMR commercial permission; awaiting reply. Signed up for Mixamo and Rokoko.
