@@ -87,6 +87,18 @@ shows OUR debt: retarget.py over-bends knees (heel-strike knee 14-21 deg vs moca
 fix those in playthru retarget.py (TODO, small). ARP stays useful for rigging NEW characters (clean game rigs, Godot export). Bone map
 for 100STYLE -> our Mixamo-named cast: bakeoff/arp_spike/bonemap_100style_mixamo.{json,bmap}.
 
+## UPDATE (end of 2026-12-03 afternoon): both in-flight units FINISHED and committed
+- Motion swap: canonical locomotion shipped (cast_ms2) for drop + verse 2; Jade approved (ms1). ms2 page open: paint_follow
+  [fine as is], mocap_buy [core: IM3D Music Mocap $99.99 after asking seller about its "AI usage: No" flag + Quick Motion NPC Carry
+  & Lift Kit $7.99]. Max's FUNCTIONS power chord waits on that purchase (no free commercial guitar mocap). Free CMU/Quaternius
+  interaction clips listed in motion_swap_act3.md + bakeoff/motion_swap/out/cmu_meta.csv: next step (needs CMU download + importer;
+  never commit raw CMU data, public repo).
+- Stage: 107.15-112.43 done (world dE 2.56), page godot_drop_local stage-2026-12-03: stage_look [carry on into the battle],
+  stage_groove [subtle hip dip + head nod]. Next: adopt ST_REF=stage + stage-pinned instrument solve, re-render stage with cast_ms2
+  (+ groove if yes), then battle from 112.47 (RAP_FIRE reverse, firefly lamp, moth glider ... to the flood at 119.02).
+- QuadWild: works on clean input (prep step OK on both bakeoff/remesh_spike/qw/{mh,jade}); quad_from_patches step not yet run
+  (Jade runs it: auto mode blocks agents running downloaded binaries).
+
 ## Open for Jade
 - (DECIDED, queued, not started) **Face route B** (Jade 2026-12-03, page face_quality_local face-r1): rebuild the head as a clean
   retopologised game head with full face shapes (ARKit-style set incl. visemes for singing, real eyeballs + lids, jaw), 8-12 agent-days,
