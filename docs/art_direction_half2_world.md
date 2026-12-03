@@ -481,3 +481,219 @@ and folded-paper sets are both better than I expected and are safe fallbacks on 
 grime works best close up; the small pink form must stay a block and be waist-to-chest high, which the generator kept shrinking.
 The no-face slab is the most poster-like single image and could be used for the Eraser's first silhouette shot without changing
 the character.
+
+## 9. Round 2: "vibecoded into completion" (the world-completion system)
+
+Jade, 2026-12-03: "it would be really cool if every action they took (playing music, dancing, solving puzzles) was actively
+causing the world to get vibecoded into completion." This section makes that the rule of the whole second half and is written
+for the Godot room-test agent. It builds on the drawn look (section 5.4), which Jade approved for an in-engine test.
+
+### 9.1 The idea in one line
+
+The 3D world starts as a pop-up book nobody has opened and ends, at sunrise, as a finished, living place. **Nothing in it
+advances unless one of the three of them does something, on a beat, and you can see the change leave their body and cross the
+ground.** In the first half the level ran out and the Eraser ate it from behind. In the second half the world grows outward from
+them.
+
+### 9.2 Two channels, five looks
+
+Every surface has two values. They are separate because the Eraser removes one and cannot touch the other (approved rule:
+graphite erases, colour does not).
+
+- **f, fixture (structure), 0 to 1.** Graphite. Drawn by the right-hand pencil, resolved by music, raised by solved puzzles.
+- **g, function (colour and life), 0 to 1.** Coloured pencil. Drawn by the left-hand pencil, spread by dance, completed by sync.
+
+| Look | f | g | What you see |
+|---|---|---|---|
+| **BLANK** | 0 | 0 | Cream paper. Structures lie flat on the page as unopened pop-up pieces; only faint guide lines |
+| **SKETCH** | 0.5 | 0 | Pieces stand up. Paper-white surfaces, loose graphite construction lines that overlap and wobble (redrawn 8 times a second), boxes and ellipses roughing the forms, guide lines running past the geometry. No shading |
+| **FIXTURE** | 1 | 0 | A clean pencil drawing in 3D: one steady outline, neat hatching in the shadows. This is the "drawn look" in its resting state |
+| **FUNCTION** | 1 | 0.5 | Coloured in: coloured-pencil strokes, a little paper showing through. Things start to work (lamps light, water runs, doors open) |
+| **LIVE** | 1 | 1 | Finished: strokes settle into full colour and light, wind in the trees, glitter on the sea, flowers, birds |
+
+One more state falls out of the two channels for free: **f = 0 with g > 0** is colour with no structure under it, which is exactly
+the floating colour skins of the erased world.
+
+Voxels have a place here: far geometry Jade said to keep can simply be the BLANK/SKETCH stand-in for land nobody has reached.
+
+### 9.3 What each action does
+
+| Action | Who | Effect | How it looks leaving the body |
+|---|---|---|---|
+| **Draw** (graphite pencil, right hand) | Jade | f: 0 → 1 on one object, one stroke per accent | The object's lines draw on in stroke order from the pencil tip |
+| **Colour** (blue-cap pencil, left hand) | Jade | g: 0 → 0.5 on one object, or along her path | Hatch strokes spread from the tip or from her feet (already approved for cypresses and the paint run) |
+| **Play a chord / hold a note** | Max | f: SKETCH → FIXTURE inside an expanding ring; things already coloured start *working* (g 0.5 → 0.75) | Pencil-drawn sound-wave arcs in cyan roll out along the ground; wobbly lines **snap clean** as the ring passes. Music quantises the sketch |
+| **Strum** | Charlie | A small steady ring round him doing the same, half strength; keeps nearby lamps lit | Soft amber ripple on each strum |
+| **Ship** (hat lands on something) | Charlie | That one object jumps straight to LIVE (f 1, g 1) | A single bounce and an amber flash. One hat, one finished thing |
+| **Solve a puzzle** | Any two or three together | The next chunk of world goes BLANK → SKETCH: it pops up | Pieces hinge upright in a wave travelling away from the solved device, one per 8th note, with a spring overshoot |
+| **Dance step that lands on the beat** | Anyone | g: +0.25 in a small patch under the foot; flowers at LIVE | A hatch-edged footprint of colour that spreads for one beat |
+| **Dance in sync** | A group | Patch radius multiplies with SYNC; at 100% it becomes one wave | The k09 colour wave: the flood is this rule at full strength |
+| **Walk** | Anyone | Nothing, except the short trail of flowers already approved for Jade | Keeps "action" special |
+
+So the three kinds Jade named each own one visible job: **puzzles raise the world, music cleans the lines, dance brings colour and
+life.** The pencils do by hand, one object at a time, what the group later does at scale.
+
+Friends join the system when they join the band: after 121.4 the bugs' steps colour too; after 149 the Eraser's stamps set f to 1
+(it gives back fixtures), which is why the rebuild is fast.
+
+### 9.4 Reading it in one second
+
+1. **The cause is a body on a beat**: a strum, a foot, a hat, a pencil stroke. Never a UI event.
+2. **A front leaves that body** and crosses the ground at a set speed, in that hero's colour for the first few frames (Max cyan,
+   Charlie amber, Jade rainbow), then fades to neutral. The front is drawn like the medium: arcs for sound, hatch strokes for colour,
+   a fold line for pop-ups.
+3. **Before and after differ in kind**, not degree: wobbly to steady, line to colour, flat to standing.
+4. **One kind of event per shot** in the early sections, so the viewer learns the three rules separately before the battle mixes them.
+5. The world never advances off screen and then gets revealed. If it changed, we saw who did it.
+
+### 9.5 The ramp across the night
+
+| Section | Time | What they do | World at the end of the section |
+|---|---|---|---|
+| Turn | 80.8 | The flat falls | BLANK: pop-up pieces lying on the page |
+| Whistle hook | 81.4-86.4 | The trio's dance-walk; Max's accent hits | Near pieces pop up to SKETCH along their path; far land BLANK. Jade colours a few cypresses by hand |
+| FIXTURES / FUNCTIONS | 86.4-94.2 | Jade draws the slab; Max's chord | Room A snaps to FIXTURE on the chord; the beam's parts go to FUNCTION. Solve: the climb pops up |
+| Verse 2 rooms | 94.2-107.15 | Two solves, hats, colouring | A corridor of FIXTURE with FUNCTION patches behind them; SKETCH to either side; the amphitheatre pops up on the Room B solve |
+| Stage | 107.15-110.4 | The band plays | The amphitheatre goes clean FIXTURE in three rings, one per stutter stop |
+| Dance battle | 110.4-119.0 | Steps, then steps in time | Colour patches under the band's feet only; then under the bugs' feet as each syncs |
+| Flood | 119.0-123.2 | Unison | FUNCTION everywhere in sight, glowing |
+| Erasure | 123.2-129.3 | (The Eraser acts, not them) | f → 0 island-wide. Colour skins float. Paper ground |
+| Bridge | 129.4-139.4 | Jade shades, Max holds the note | The grooves show the old f as a ghost. Lock: 画 |
+| Befriend, rebuild | 143.5-154.2 | The Eraser stamps, Jade colours | f back to 1 in stamped pieces, g following her pencil |
+| Gang vocal | 154.3-160.8 | Nine dance in sync | LIVE: wind, water, birds, every string light on. **The world is finished at sunrise** |
+| Build | 161.7-173.4 | They run | The world now completes *ahead* of them, faster than they run. The opposite of verse 1 |
+| Drop 2 | 174.4 | | Beyond LIVE: photoreal (as approved) |
+
+### 9.6 Implementation notes for the Godot room test
+
+**Material.** One shader for all world meshes with two inputs per fragment, `f` and `g`, and these layers:
+- paper albedo (triplanar grain), always on;
+- line layer: `sketch_lines` (several offset, noisy strokes; vertex or screen jitter stepped at 8 fps; extension past corners) blended
+  to `clean_line` (single stroke) as f goes 0.5 → 1; below 0.5 the mesh is folded flat (see pop-up);
+- hatch layer in shadow, weight `smoothstep(0.6, 1.0, f)`;
+- colour layer: albedo tint × stroke texture, weight `smoothstep(0.0, 0.5, g)`;
+- live layer: full lighting response and less paper, weight `smoothstep(0.5, 1.0, g)`; also gates wind, water and emissive.
+If outline is done as a post pass, pass f through a screen buffer so the pass can switch stroke style per pixel.
+
+**Where f and g come from.** `value = max(base, fronts)` per channel:
+- `base`: a per-instance uniform pair on each object (for single-object events: draw, colour, ship, stamp);
+- `fronts`: a global table of wave events sampled in the shader, so a front crosses geometry per pixel instead of popping whole
+  objects. Each event: origin (xyz), start time, speed, max radius, channel (f or g), target value, tint. A fragment takes the
+  target if `distance(frag, origin) < (now - t0) * speed`, with the edge broken up by a stroke-noise texture over a 0.3-0.6 m band so
+  the front looks drawn, and the tint shown only within that band. 32 simultaneous events are plenty; a small float data texture
+  set as a global shader parameter works.
+- Monotonic, except **erase** events, which lower f only (g is never lowered).
+
+**Pop-up.** Each structure has a hinge axis on its base and a parameter p (0 flat, 1 upright), animated with a short spring
+(overshoot about 8%, settle in 6 frames). p reaching 1 sets base f to 0.5. Driven by solve events and by proximity in the whistle hook.
+
+**Events.** One JSON track keyed to song time, authored against the measured beat grid, each entry `{t, type, source, target or
+origin, params}` with types `draw, colour, chord, strum, ship, solve, step, sync_wave, erase, stamp`. Suggested defaults at the act-3
+tempo (beat 0.411 s): step = radius 1.2 m in one beat; chord = 14 m in two beats; strum = 4 m in one beat; solve wave = one piece
+per 8th note; flood = island radius in four bars.
+
+**The room to test on: Room A, 86.4-94.2** (cues from `game_design_half2_r5.md`):
+
+| t | Event |
+|---|---|
+| 86.40 | State: the room is SKETCH within 20 m of the trio, BLANK beyond; the gate and far mesa lie flat |
+| 86.63 / 86.87 / 87.10 | `draw` ×3: Jade's three slashes are the slab's three strokes; slab f 0 → 1 |
+| 87.26-87.81 | Stop. Nothing changes (the rule: no action, no change) |
+| 88.86 | `ship`: Charlie lands on the plate; plate to LIVE, amber |
+| 89.68 | `solve` (small): the receiver post pops up |
+| 89.95 | `chord`: Max. A cyan ring from the amp, 14 m in two beats: SKETCH → FIXTURE across the room; the beam path, crystal and receiver go to FUNCTION |
+| 90.375-91.085 | Freeze on the glamour frame: a clean pencil room, one cyan line, the rest of the world still loose sketch |
+| 92.56 / 92.90 / 93.20 | `chord` ×3 (hey hey hey): three small rings |
+| 92.56-94.20 | `colour`: Jade colours the slab bridge as she crosses, g following her feet |
+| 94.20 | `solve`: the gate drops; the climb's terraces pop up in a wave away from the gate, one per 8th |
+
+What to show Jade from the test: the 89.95 chord ring in motion, and a held frame at 90.4 with all three states in one view.
+
+## 10. Round 2: the stationery bugs and the Eraser
+
+Jade picked the desk-drawer direction ("really, really cool, especially since the eraser is there") and noted the rhyme with
+rewind-take-two, where a monochrome engraved city bursts into colour and giant books are the architecture.
+
+### 10.1 Why this is the right pick, and what it unlocks
+
+- **Everyone they meet in the 3D world came out of the same drawer.** The bugs, the Eraser, the giant pencil. The video's
+  dedication is "For every partial project in a drawer." The drawer is now on screen.
+- **Scale explains itself.** The band are living on a notebook page, so they are a few centimetres tall, and real stationery at
+  real size is waist-high to them. A pencil is a tower. An eraser is a hill.
+- **Their "bugs" are real malfunctions**: a jammed clip, a flickering bulb, a tangled chain, a snapped lead, a pin one hole off.
+  Nobody needs to know any programming to see that something is stuck.
+- **The rhyme with rewind**: ordinary objects at architectural scale, and a grey world that earns its colour. Two cheap echoes are
+  worth doing: the SYNTAX and MANUAL books in the rap as real giant books, and the stage as something recognisably from a desk only
+  on a second viewing (a roll of tape is a round stage; a stack of sticky notes is a flight of steps). Do not turn the whole world
+  into a desk: it stays the drawn Mediterranean draft Jade approved. The desk shows through at the edges.
+
+### 10.2 The cast (software-bug identities merged; my proposal, the card is still open)
+
+Each is one hero object plus a shared limb kit, so the five read as a crew: **arms and legs of vinyl-coated paper-clip wire** in the
+bug's colour, **ball-head map pins for hands**, **pink pencil-cap erasers for shoes**, **stick-on googly eyes**. Big hands, big shoes
+and big eyes carry the pose in a wide shot; the wire only connects them.
+
+| Name | Object | Bug it is | Drawer state (unfinished) | Befriended | Dance identity |
+|---|---|---|---|---|---|
+| **Pin** (ladybug, leader) | Red dome push-pin head worn as a shell, marker dots, steel point as a tail | **Off-by-one**: a pin that always lands one hole over | Scuffed, one dot smeared out of place, one count behind | Polished red; the stray dot sits on her cheek | The echo: every move one count after the line, on purpose |
+| **Clip** (beetle) | Black binder clip on end; the two wire handles flip up as looped horns | **Infinite loop**: its handles are loops, and it gets stuck in one | Handles jammed crooked; spins on the spot | Handles flip in time like arms thrown up | The hook repeat, and the backspin (a binder clip on its back spins beautifully) |
+| **Nib** (moth) | Yellow pencil stub with a snapped tip; pencil-shaving wings as a cape | **Null pointer**: a pencil with no point | Grey limp shavings; reaches for the light and freezes | Sharpened by Jade in one twist: a fresh coloured shaving curls off and becomes a new wing | The freeze, exactly on the stutter stops |
+| **Link** (caterpillar) | A chain of paper clips; the first stands up and has the eyes and arms | **Overflow**: keeps hooking on more clips | Plain steel, tangled round its own feet; trips the line | Each link a different colour; untangled | The wave, passed down the chain a beat at a time |
+| **Bulb** (firefly) | One fairy-light bulb off the jam room's string, cut cable as a tail, tracing-paper wings | **Flaky**: a loose bulb | Dark with a random flicker | Steady warm light that pulses on 2 and 4 | The clap; and it is the key light in the bridge |
+
+The crowd in the seats is **the rest of that string of lights**, hundreds of bulbs on their wire draped along the stone rows,
+flickering at random until the sync. That replaces the anonymous firefly swarm and it is the same string that hangs over the
+three of them in the 2011 jam-room drawing.
+
+Before and after is the same parameter as the world's: in the drawer state every bug is dulled under **graphite dust** (the same
+grime as the Eraser); befriending cleans it to full colour from the feet up. Googly-eye pupils roll loose when a bug is stuck and
+hold a gaze once it is in sync, so the eyes tell the state in a close-up.
+
+### 10.3 Body plan and the dance build
+
+- **The shared humanoid dancer skeleton works for all five.** Legs, arms, hands and feet are ordinary chains (wire skinned along
+  them bends like a noodle, which suits wire).
+- **The torso is a rigid object.** A push-pin or a binder clip cannot bend at the waist, so weight the whole body to the chest
+  bone and let spine motion become a lean of the whole object. Dance clips that depend on body rolls will read stiffer on bugs than
+  on the band; pick clips that live in the arms, legs and bounce. That stiffness is charming, not a defect, but it should be chosen.
+- **No neck on Pin, Clip and Bulb**: eyes sit on the body; head rotation from mocap is dropped or turned into a small eye-direction
+  offset. Nib has a head end (the pencil tip).
+- **Extras outside the humanoid rig**: Clip's two handles (one hinge each), Nib's two shaving wings (three cloth bones each),
+  Link's four follower links (each replays the lead's root motion one beat later and has two tiny feet), Bulb's cable tail
+  (spring bones) and an emissive plus a real light.
+- **Physics**: these are hard objects. Feet must plant, and Clip's backspin must rest on real contact with the stage.
+- **Sourcing**: a binder clip, push-pin, paper clip, pencil stub and bulb are simple enough to model exactly, and exact real
+  proportions are the charm, so model them (or take Poly Haven `stationery_supplies`, CC0, for the pencil and eraser, and check the
+  libraries in section 5 for the rest). Materials are real: glossy plastic, sprung steel, wood, glass. The drawn-look shader does
+  **not** go on them. They are objects that fell onto the drawing, and their realism against the pencil world is the point.
+- **This does not block the build that has started**: same skeleton, same clips. The current bodies remain proxies until these
+  models exist. Height: 0.9 m at the band's scale (Pin 0.7 m).
+
+### 10.4 The Eraser, refined
+
+Decided by Jade: "kept everything"; it is implied to be Charlie's from 2011, with no date on it.
+
+- **How it is implied**: it is the same pink block eraser that sits on the desk in the 2011 jam-room drawing (opening and outro),
+  small, next to the laptop. No text needed. If the opening art is not to be touched, add it only to the outro spread.
+- **Form**: a rectangular vinyl block, about 1.6 times taller than wide, in a cream paper sleeve with one plain band and a small
+  pencil star. It stays a block at every size; the generator kept turning the small state into a pebble and that is wrong.
+- **Sizes**: a hill at 123 s; **waist-to-chest on the band** from 143 s on.
+- **Face**: flat, drawn on in graphite, heavy lids. It smudges when the Eraser scrubs.
+- **Grime**: graphite smeared in the direction of rubbing, holding ghost drawings (half-1 level tiles, the *because* letters,
+  columns, the stage). Readable only in close-up and in raking light.
+- **Movement**: big, it shoves once per beat and its trail is its path. Small, it rocks from corner to corner. No arms; the two torn
+  flaps of the sleeve gesture.
+- **Stamping** (149 s): it rocks forward and presses a grimy face flat to the page, like a stamp, once per beat; what it lifts off
+  leaves a graphite piece standing (f = 1) and a clean pink patch on the Eraser. Jade colours each piece as it lands.
+- **Materials**: real rubber, like the bugs. It is an object, not a drawing.
+- **Rig**: none. A rounded box with blend shapes for wear and squash, size animated, grime as a mask that wipes away, face as an
+  animated decal, sleeve flaps on cloth bones, crumbs as rigid bodies.
+
+## 11. Round-2 concept stills
+
+Big PNGs in `assets/concepts/half2_r2/` (gitignored), notes and known misses in its `prompts.md`, exact prompts in
+`work/concepts/job_r2.md`, review page `docs/pages/concepts_half2_local/` (version `concepts-r2-2026-12-03`, open decisions only).
+Ten stills, $0. What they showed: the shared limb kit makes five different objects read as one crew; the drawer state (graphite
+dust) and the befriended state are the same models with one dirt parameter; real objects on a drawn stage work. Corrections to carry
+into modelling: bugs waist-high (the stills made them thigh-high); the chord ring as pencil arcs with a brief cyan tint, not a neon
+ring; the flood as coloured-pencil hatching, less saturated than the still.

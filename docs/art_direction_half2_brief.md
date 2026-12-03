@@ -1,15 +1,47 @@
 # Build brief: second half (80.8 s to the end)
 
 Fable 5.2, 2026-12-03. Reasoning, full idea list, critique and ranking: `docs/art_direction_half2_fable.md`.
-Status: **PROPOSED. Nothing here is decided until Jade answers section 8.** Several items change things she has approved
-(marked ⚠). Times are song seconds; measured cues in `game_design_half2_r5.md` and `v47_boss_design.md` win over `script.md`.
+Status: **CURRENT PLAN, updated 2026-12-03 after Jade's answers on concepts-r1 (round 2).** Section 0 lists what is DECIDED and
+what is still OPEN; where older text below disagrees with section 0, section 0 wins. Items marked ⚠ changed something she had
+approved earlier; those in the decided list are now approved. Times are song seconds; measured cues in `game_design_half2_r5.md` and `v47_boss_design.md` win over `script.md`.
+
+## 0. Decided / open (2026-12-03)
+
+**DECIDED by Jade** (logged in `docs/decisions.md`):
+
+| # | Decision | Where specified |
+|---|---|---|
+| D1 | Battle 110.4-123.2 is a **dance battle scored as SYNC** with two menu bookends ("for now") | Section 9 |
+| D2 | Bugs are **desk-drawer stationery** at real scale (the band are a few cm tall on the page; bugs waist-high) | World doc 10 |
+| D3 | Eraser is **"kept everything"**: sleepy block, grime of ghost drawings, stamps them back, pink underneath. Implied to be Charlie's from 2011, **no date or lettering on it** | World doc 10.4 |
+| D4 | **Drawn look** (paper, pencil line, hatching, coloured pencil): yes, tested in engine on one room first (another agent builds the test) | World doc 5.4, 9.6 |
+| D5 | **Every action (playing, dancing, solving) visibly completes the world** ("vibecoded into completion") | Section 10; world doc 9 |
+| D6 | **One night**: afternoon → sunset → blue hour → night → sunrise → morning | Section 2 |
+| D7 | **The turn** is one shot: the black void falls like a stage flat, the world pops up | Section 3, priority 8 |
+| D8 | **Bridge**: Charlie's handwriting pressed into the blank page, as a handwriting-style rendering | Section 3, priority 6 |
+| D9 | **Voxels**: removed near the cast, kept far (far = unreached land in the completion system) | World doc 2, 9.2 |
+| D10 | **CC BY models** are fine, with credits in `docs/credits_models.md` | World doc 5 |
+
+**OPEN** (cards on `docs/pages/concepts_half2_local`, or questions in section 8):
+
+| # | Question | My pick |
+|---|---|---|
+| O1 | Stationery cast: these five designs, names and the shared limb kit? | Yes (world doc 10.2) |
+| O2 | Software-bug identities merged into the stationery (off-by-one, loop, null, overflow, flaky)? | Yes, shown as physical faults, never as text |
+| O3 | The crowd: the rest of the jam room's string of lights instead of a firefly swarm? | Yes |
+| O4 | Completion rules: puzzles raise the world, music cleans the lines, dance brings colour? | Yes |
+| O5 | Stationery and Eraser as real materials against the drawn world (not drawn themselves)? | Yes |
+| O6 | Desk objects as architecture: how much (books and stage only, or more)? | Edges only |
+| O7-O12 | Performance capture (Jade; Charlie and Max), a real 2011 artefact, paper cards to engine, save-as-new, graphite ghosts | Section 8 |
 
 ## 1. Vision
 
 The level ran out because the song was never finished. The 3D world is the unwritten part of Charlie's 2011 notebook: a draft in
 graphite and cream paper that opens like a pop-up book at the drop, and the three of them stay up all night finishing it, from
-late afternoon to sunrise. Colour and detail arrive wherever they pay attention. Nobody is defeated: a bug becomes a friend when it
-is in time with everyone else (a dance battle scored as SYNC, in front of a firefly crowd that really synchronises), and the Eraser
+late afternoon to sunrise. Nothing in it advances unless one of them does something on a beat: solving raises the world off the
+page, music cleans the sketch into a drawing, dance brings colour and life. Nobody is defeated: a bug becomes a friend when it
+is in time with everyone else (a dance battle scored as SYNC against five stationery bugs out of the same 2011 desk drawer, in front of a crowd of string
+lights that really synchronises), and the Eraser
 becomes a friend when it is asked for help. In the erased world Jade shades the blank page with the side of her pencil and finds the
 impression of Charlie's handwriting, on the line "I think about stuff I read". The sun rises on 画, all nine dance the chorus in one
 shot, and the book closes onto the sketchbook page we started on, saved as a new file beside the 2011 one.
@@ -70,13 +102,18 @@ screen left, as in the 2D half.
 
 Each line says why it serves the "AI art can do this?" goal.
 
+0. **World-completion system (D5) on the drawn-look shader (D4)**: the room test on Room A 86.4-94.2 (world doc 9.6), then rolled
+   out section by section. This now carries the look of the whole half, so it goes first; item 1 is tuned on top of it. Gate: the
+   89.95 chord ring in motion plus a held frame at 90.4 showing SKETCH, FIXTURE and FUNCTION in one view.
 1. **Light and colour pass on what is already in Godot (81.4-112.4)**, plus hero colour coding and the lock-before-tools wides.
    Cheap, no new assets, and nothing reads as crafted in flat light. Gate: side-by-side stills against k07 / k08b.
-2. **Firefly crowd with real synchronisation** (instanced, coupled oscillators locked to the beat grid). A crowd where every member
+2. **The crowd of lights with real synchronisation** (instanced, coupled oscillators locked to the beat grid; as fairy-light strings
+   along the seats if O3 is approved, otherwise fireflies). A crowd where every member
    follows a rule is something viewers have not seen from AI. It serves 107-161 and the last frame.
 3. **Jade's face: Faceit head (already queued) + one capture session of her singing the song + gaze targets and blinks on all three.**
    Intention behind the eyes is the single biggest "not generated" signal. Gate: one in-engine close-up of the 123-129 couplet.
-4. **Dance battle as dance (110.4-123.2)**: upright humanoid-rig bugs, rating pops and SYNC meter, four phrases, k09 wave caused by
+4. **Dance battle as dance (110.4-123.2)** (DECIDED, build started): upright humanoid-rig bugs (stationery bodies swap in on the same
+   skeleton when modelled; world doc 10.3), rating pops and SYNC meter, four phrases, k09 wave caused by
    the unison. First pass with library dance mocap to prove staging; then the stroke dance. Eight bodies in unison is the classic
    thing AI video fails at.
 5. **The stroke dance** (four counts, 一 笔 一 画), ideally performed by Jade and captured. Used at 119, 154 and on the chant shouts.
@@ -101,7 +138,7 @@ Room B; hats out of the hat; colour is hard to erase; the k09 wave; the 画 lock
 drop 2 in full; the outro, captions and dedication; the subtitle system; all Jade character canon (hair down, graphite right,
 blue left, drummer grip).
 
-**Cut (all ⚠, pending Jade):** the JRPG command menus, nested-menu gag, `> let's dance`, techs and ♥ meters; the `BUG → FEATURE`
+**Cut (the battle items are decided by D1; the turn by D7; the rest still ⚠ pending Jade):** the JRPG command menus, nested-menu gag, `> let's dance`, techs and ♥ meters; the `BUG → FEATURE`
 cards and the five object morphs (wheel, lamp, glider, bridge, button); the bug cart; the paper/code split screen at 2:04; the
 light-spiral braid and roll call (129-135); the tower-sized pink Eraser; the overhead platform shots for the gang vocal; and, once
 the faces pass, the paper cards at 1:48 and 2:24. The tile-shatter turn if item 8 is approved.
@@ -127,23 +164,20 @@ the faces pass, the paper cards at 1:48 and 2:24. The tile-shatter turn if item 
 
 ## 8. Open questions for Jade
 
-1. **Battle: dance or menus?** The rest of the JRPG battle is next in the Godot port. Do we port it as designed, or switch now to the
-   dance battle scored as SYNC (no menus, bugs stay bugs, no object morphs)? This is the most time-sensitive question.
-2. **Will you perform?** (a) Sing the song once to a camera for the face capture. Do you have an iPhone with Face ID, or should we
-   use a webcam? (b) Would you make up and dance the four-count stroke move (and a two-bar phrase) for body capture?
-3. **Charlie and Max:** would they each record ten minutes on a webcam, playing and reacting, to drive their own characters' faces?
-4. **Is there a real 2011 artefact?** A handwritten lyric sheet, chord chart or notebook page of "The Product Manager Song". If so,
-   may the ground handwriting be traced from it? If not, is a handwriting-style rendering of "the fixtures and the functions" as
-   Charlie's all right with him?
-5. **One night:** are you happy for the half to run afternoon → dusk → night → sunrise, with the flood at blue hour (glowing) instead
-   of in daylight as k09 shows it?
-6. **The Eraser at hero size** after it wears itself down, pink and small enough to dance in the line: yes?
-7. **The turn:** replace the tile shatter with the falling flat and the pop-up unfold, as one shot?
-8. **Paper cards in the 3D half:** once the faces hold a close-up, may the 1:48 and 2:24 cards become in-engine shots (paper kept for
-   the first half and the outro)?
-9. **Save as new** (`2011` and `2026` slots side by side) before `SAVE COMPLETE`: yes?
-10. **Graphite ghosts of the 2011 trio** in the gang vocal: want to see a still, or leave it out?
-11. **Mock stills:** may we generate the four target stills in section 1.13 of the main doc (through Codex) before building?
+Answered and moved to section 0: battle (D1), one night (D6), the turn (D7), handwriting as a rendering (D8), mock stills (done,
+two rounds). Still open:
+
+1. **Stationery cast, identities, string-light crowd, completion rules, real materials, desk architecture** (O1-O6): cards on the
+   concepts page, round 2.
+2. **Will you perform?** (a) Sing the song once to a camera for the face capture (iPhone with Face ID, or a webcam?). (b) Would you
+   make up and dance the four-count stroke move and a two-bar phrase for body capture?
+3. **Charlie and Max:** would they each record ten minutes on a webcam, playing and reacting, to drive their characters' faces?
+4. **A real 2011 artefact?** D8 settles a handwriting-style rendering. If a real lyric sheet or notebook page exists, tracing it
+   would still be better; is Charlie all right with either?
+5. **The Eraser at hero size**: waist-to-chest on the band after it wears down (drawn that way in the round-2 stills). Confirm.
+6. **Paper cards in the 3D half:** once faces hold a close-up, may the 1:48 and 2:24 cards become in-engine shots?
+7. **Save as new** (`2011` and `2026` slots side by side) before `SAVE COMPLETE`: yes?
+8. **Graphite ghosts of the 2011 trio** in the gang vocal: want a still, or leave it out?
 
 ## 9. Battle decision (Fable, 2026-12-03, on Jade's ask: which is more entertaining to watch?)
 
@@ -167,3 +201,20 @@ units are on hold. The dance battle is about 8-12 agent-days: five upright bug r
 stage world dump, spotlights, cast, groove layer and flood all carry over; the bug/feature fx and battle-UI overlay ports do not.
 Main risk: the free-mocap agent found AIST++/Motorica unusable, so dance comes from Mixamo/CMU/ACCAD/Rokoko-free or from Jade
 performing. Fallback if rigs slip: existing voxel bugs bouncing procedurally, heroes on mocap.
+
+## 10. World completion ("vibecoded into completion", D5)
+
+Full spec, event types and the Room A cue table: `docs/art_direction_half2_world.md` section 9. Summary for builders:
+
+- Two values on every surface: **f (fixture, graphite structure)** and **g (function, colour and life)**. Looks: BLANK (flat
+  pop-up pieces on paper) → SKETCH (standing, wobbly construction lines) → FIXTURE (clean pencil drawing with hatching) →
+  FUNCTION (coloured pencil, things work) → LIVE (finished, moving).
+- **Puzzles raise the world** (BLANK → SKETCH, a pop-up wave). **Music cleans the lines** (SKETCH → FIXTURE in a ring from the
+  instrument). **Dance brings colour and life** (g, in footprints; the patch grows with SYNC until it is the flood). Jade's two
+  pencils do the same by hand, one object at a time; Charlie's hat finishes one object outright.
+- The Eraser lowers f only. Colour without structure is the floating skins of the erased world. Its stamps put f back.
+- Reading rule: the cause is a body on a beat, a front leaves that body in the hero's colour, and the world never advances off
+  screen.
+- Ramp: blank at the turn; a finished corridor behind them through verse 2; the amphitheatre drawn clean by the band at 107;
+  colour from the battle; flood at blue hour; f wiped in the erasure; rebuilt by stamp and pencil; **LIVE everywhere at sunrise
+  in the gang vocal**; in the build the world completes ahead of them.
