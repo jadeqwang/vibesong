@@ -7,6 +7,11 @@
 #   {"max": {"drop_a2": {"song": "../anim/new_walk_max.glb", "song_t0": 88.0, "from": 88.0, "blend_s": 0.15,
 #                        "contacts": "../anim/new_walk_max.contacts.json" (optional: {left: [[t0, t1]...], right: [...]}, song time)}}}
 # and re-run this script (paths relative to cast/). A clip may also be ADDED as a new segment id (it takes over from its `from`).
+#   (v2cast) VERSE 2 (94.2333-107.15): segments v2_room2 (dump 94.204-100.996) + v2_roomB (101.0-107.2), default when their takes
+#   exist; the per-hero v2 layers / windows / anchors live in tools/v2_cast.py. CANONICAL LOCOMOTION SWAP POINTS (where Jade's picks
+#   Elated / Proud / Charlie TBD replace the dump's walk / run / idle, per hero with times): see the header of tools/v2_cast.py and
+#   engine/checkpoints/native_verse2_cast.md. The swap = a motion_sources.json override (or added segment) per stretch, the actions
+#   (vault, throw / bounce, hop, poke, nod, pickup, point, cap tricks, e-test, duck) layered back from the dump (playthru take_layer.py).
 # Hands / props (song time; Jade's drop2 answers, docs/decisions.md):
 #   Max: right hand RESTS ON THE STRAT (reach layer, instrument space) while walking / standing; plugs the jack into the amp (reach
 #        along the engine's own dumped hand path, pushed home at LZ.plug 89.69); wind-up / fling = the engine arm (free); the strokes
@@ -19,8 +24,14 @@
 import sys, json, os
 import numpy as np
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SEGS = sys.argv[1:] or ['drop_a1', 'drop_a2']
-SEG_JOIN = {'drop_a2': {'from': 87.95, 'blend_s': 0.08}}      # a2 (dump 87.9-93.0) fades in 87.95-88.03 over a1 (ends 88.05)
+SEGS = sys.argv[1:] or ['drop_a1', 'drop_a2'] + [s for s in ('v2_room2', 'v2_roomB') if os.path.exists(f'{R}/takes/{s}_jade.json')]   # (v2cast)
+SEG_JOIN = {'drop_a2': {'from': 87.95, 'blend_s': 0.08},      # a2 (dump 87.9-93.0) fades in 87.95-88.03 over a1 (ends 88.05)
+            'v2_room2': {'blend_s': 0.001},                   # (v2cast) verse 2 Room 2 (dump 94.204-100.996): a hard switch inside the dance.s1 insert
+            'v2_roomB': {'from': 101.0, 'blend_s': 0.001}}    # (v2cast) Room B (dump 101.0-107.2): the C4 -> F cut at 101.0
+V2 = any(s.startswith('v2_') for s in SEGS)                   # (v2cast) verse 2 in the build: tools/v2_cast.py adds its windows; drop windows
+                                                              # that ran to 999 stop at v2_cast.CUT (inside the insert, t < 93.0 unchanged)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import v2_cast
 HEIGHT = {'jade': 1.6088, 'max': 1.5891, 'charlie': 1.582}
 UPM = 44.375
 POP, LAND_T, TIP = 88.3, 88.86, 93.85
@@ -36,6 +47,16 @@ def runs(fl, t0, fps):
             j = i
             while j + 1 < len(fl) and fl[j + 1]: j += 1
             out.append([round(t0 + i / fps, 5), round(t0 + j / fps, 5)]); i = j
+        i += 1
+    return out
+
+def runs_mask(m, tt):   # (v2cast) [t0, t1] runs of a boolean mask over times tt
+    out = []; i = 0
+    while i < len(m):
+        if m[i]:
+            j = i
+            while j + 1 < len(m) and m[j + 1]: j += 1
+            out.append([round(float(tt[i]), 5), round(float(tt[j]), 5)]); i = j
         i += 1
     return out
 
@@ -75,10 +96,25 @@ def merged_timemap(h, segs):
             for c0, c1 in cl[s]:
                 c0, c1 = max(c0, a), min(c1, b)
                 if c1 - c0 > 1e-3: con[s].append([round(c0, 5), round(c1, 5)])
+    # (v2cast) no foot lock on MOVING ground (Max's lift 95.9-97.2: the lock holds its engage height while the pad rises -> 23 cm sinks,
+    # knee hyperextension): contact frames where that foot's ground moves faster than 3 cm/s are dropped (the clip rides the lift itself)
+    for s, gg in (('left', gL), ('right', gR)):
+        mv = np.abs(np.gradient(gg) * rate) > 0.03; r2 = []
+        for c0, c1 in con[s]:
+            m = (tt >= c0) & (tt <= c1)
+            if not mv[m].any(): r2.append([c0, c1]); continue
+            for q0, q1 in runs_mask(~mv & m, tt): r2.append([q0, q1])
+        con[s] = [c for c in r2 if c[1] - c[0] > 0.04]
+    hard = [e['from'] for e in segs[1:] if e.get('blend_s', 0.1) < 0.01]   # (v2cast) hard switches (a cut / a room change): never join runs across
     for s in ('left', 'right'):   # join runs that touch at a segment boundary
-        r = sorted(con[s]); out = []
+        r = []
+        for c0, c1 in sorted(con[s]):
+            for hb in hard:
+                if c0 < hb <= c1: c1 = round(hb - 1 / 120.0, 5)   # (v2cast) a run ends before a hard switch
+            if c1 - c0 > 1e-3: r.append([c0, c1])
+        out = []
         for c in r:
-            if out and c[0] - out[-1][1] < 0.02: out[-1][1] = max(out[-1][1], c[1])
+            if out and c[0] - out[-1][1] < 0.02 and not any(out[-1][1] < hb + 1e-6 and c[0] >= hb - 1e-3 for hb in hard): out[-1][1] = max(out[-1][1], c[1])
             else: out.append(c)
         con[s] = out
     tm = {'format': 'playthru-timemap-v1', '_doc': f'{h}: merged segments {[e["id"] for e in segs]} (tools/make_cast.py), song time',
@@ -149,7 +185,8 @@ for h in ('jade', 'max', 'charlie'):
         # instrument hands: Left = clip until the chord at the amp; Right = clip except the strokes (rest / plug = the reach layer on top)
         # (the power chord: the engine slams the hand from the wind-up onto the strings over 89.903-89.933; ours lands at 89.945 after an
         # 0.085 s slam, the hand's top speed ~5 m/s)
-        strokes = [[LZ['hit'] + 0.012, LZ['fling'] - 0.01, 0.085], [LZ['rehit'] + 0.01, LZ['end'], 0.07], [HEY[0] - 0.12, 999, 0.07]]
+        strokes = [[LZ['hit'] + 0.012, LZ['fling'] - 0.01, 0.085], [LZ['rehit'] + 0.01, LZ['end'], 0.07], [HEY[0] - 0.12, v2_cast.CUT if V2 else 999, 0.07]]
+        if V2: strokes.append([v2_cast.RB['amp'] - 0.06, v2_cast.RB['cross'] + 0.03, 0.12])   # (v2cast) Room B: plays at the amp (plugged in 101.28) until the crossing
         free_r = []; a = t0 - 1
         for s0, s1, bl in strokes: free_r.append({'hand': 'Right', 'window': [a, s0], 'blend_s': bl}); a = s1
         ins['free_hands'] = [{'hand': 'Left', 'window': [t0 - 1, LZ['plug'] - 0.24], 'blend_s': 0.2}] + free_r
@@ -173,6 +210,8 @@ for h in ('jade', 'max', 'charlie'):
         c['anchors'] = {'plug_r': {'palm': 'Right', 'offset': [grip, 0.0, 0.0]}, 'strum': {'instrument_point': 'strum'}}
         tm['_plug'] = {'jack_m': list(np.round(jack, 5)), 'dir': list(np.round(pdir, 4)), 'plug_t': LZ['plug']}
         json.dump(tm, open(f'{R}/cast/tm_drop_{h}.json', 'w'))
+    if V2:   # (v2cast) verse-2 layers / windows / anchors (before the JADE fragment: its hand_prop layer stays LAST)
+        v2_cast.apply(h, c, tm, R); json.dump(tm, open(f'{R}/cast/tm_drop_{h}.json', 'w'))
     fr = f'{R}/../act3_jade/{h}_cast_fragment.json'   # the JADE unit's fragment (hair-down glb + hand-held pencils; act3_jade/tools/merge_fragment.py
     if os.path.exists(fr) and os.environ.get('NO_FRAGMENT') != '1':   # semantics, paths relative to cast/). NO_FRAGMENT=1 skips it.
         F = json.load(open(fr)); c['model'] = F.get('model', c['model'])
@@ -183,6 +222,7 @@ for h in ('jade', 'max', 'charlie'):
             if se not in c['surface_exclude']: c['surface_exclude'].append(se)
         for l in F.get('layers_add', []): c['layers'] = [x for x in c['layers'] if not (x.get('type') == l['type'] and x.get('id') == l.get('id'))] + [l]
         c['_fragment'] = os.path.relpath(fr, f'{R}/cast')
+    if V2: v2_cast.post(h, c, R)   # (v2cast) pencils pinned along the tripod legs (prop_pin, after hand_prop)
     ex = f'{R}/cast/{h}_extra.json'   # other units' fragments, merged last
     if os.path.exists(ex):
         X = json.load(open(ex))

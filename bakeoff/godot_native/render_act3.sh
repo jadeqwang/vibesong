@@ -31,7 +31,7 @@ for P in $PARTS; do
   case $W in
     world)    MAPS="--oracle_map out/oracle_map_drop.json" ;;
     world_a2) MAPS="--oracle_map out/oracle_map_a2.json --native_map out/native_map_a2.json$([ -f out/native_map_a2_fx.json ] && echo ,out/native_map_a2_fx.json)" ;;   # (+ FX unit dropfx map)
-    *)        MAPS="--oracle_map out/oracle_map_$W.json --native_map out/native_map_$W.json" ;;
+    *)        MAPS="--oracle_map out/oracle_map_$W.json --native_map out/native_map_$W.json$([ -f out/native_map_${W}_fx.json ] && echo ,out/native_map_${W}_fx.json)" ;;   # (v2fx) + the FX unit map (tools/v2fx_map.py)
   esac
   OFF=$(python3 -c "import json;print(round(json.load(open('../drop_oracle/$W/tracks.json'))['t'][0]*30 - 81.4*30))")
   OD=out/${TAG}_$W; [ $W = world ] && OD=out/${TAG}_drop   # (the A1 part keeps its old folder name)

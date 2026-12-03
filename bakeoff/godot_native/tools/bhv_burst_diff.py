@@ -19,6 +19,7 @@ id_of = D.get('id_of', {}); uu = {v: k for k, v in id_of.items()}
 nt = np.array(D['t'], float)
 res = {}
 for nid in ['burst_burst', 'burst_sparks']:
+    if nid not in uu or not any(s['uuid'] == uu[nid] for s in BJ['s'][0]): print(nid, 'not in this export'); continue   # (v2)
     u = uu[nid]; k = [i for i, s in enumerate(BJ['s'][0]) if s['uuid'] == u][0]
     R = {'steps': 0, 'count_bad': 0, 'count_bad_steps': [], 'v_bad': 0, 'pos_err': 0.0, 'mat_err': 0.0, 'col_err': 0.0, 'by_tag': {}, 'order_steps': 0, 'nn_steps': 0}
     for si, t in enumerate(BJ['t']):

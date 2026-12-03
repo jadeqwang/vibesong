@@ -24,6 +24,22 @@
     "from": 87.95,
     "blend_s": 0.08,
     "source": "engine dump retarget (takes/drop_a2_max.json)"
+   },
+   {
+    "id": "v2_room2",
+    "song": "../anim/v2_room2_max.glb",
+    "song_t0": 94.20833333333333,
+    "from": 94.20833333333333,
+    "blend_s": 0.001,
+    "source": "engine dump retarget (takes/v2_room2_max.json)"
+   },
+   {
+    "id": "v2_roomB",
+    "song": "../anim/v2_roomB_max.glb",
+    "song_t0": 101.0,
+    "from": 101.0,
+    "blend_s": 0.001,
+    "source": "engine dump retarget (takes/v2_roomB_max.json)"
    }
   ]
  },
@@ -31,7 +47,7 @@
  "present_from": -1000000000.0,
  "active_range": [
   86.39166666666667,
-  93.0
+  107.2
  ],
  "placement": {
   "mode": "none"
@@ -239,6 +255,188 @@
       12
      ],
      "max_wrist_deg": 50
+    },
+    {
+     "window": [
+      94.0,
+      101.09
+     ],
+     "blend_in_s": 0.001,
+     "blend_out_s": 0.001,
+     "target": {
+      "space": "instrument",
+      "point": [
+       -0.02,
+       -0.03,
+       0.054
+      ],
+      "d": [
+       0.25,
+       -0.92,
+       -0.12
+      ],
+      "n": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "pole": [
+      -0.1,
+      0.28,
+      -0.12
+     ],
+     "pole_space": "instrument",
+     "curl": [
+      [
+       18,
+       22,
+       12
+      ],
+      [
+       20,
+       24,
+       12
+      ],
+      [
+       22,
+       26,
+       14
+      ],
+      [
+       24,
+       28,
+       14
+      ]
+     ],
+     "thumb": [
+      18,
+      12
+     ],
+     "max_wrist_deg": 50
+    },
+    {
+     "window": [
+      101.0,
+      101.37
+     ],
+     "blend_in_s": 0.12,
+     "blend_out_s": 0.07,
+     "target": {
+      "space": "world",
+      "point": [
+       21.36586,
+       0.69859,
+       9.42939
+      ],
+      "d": [
+       0.9843,
+       0.0,
+       -0.1767
+      ],
+      "n": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "press": {
+      "t": 101.28,
+      "dir": [
+       0.9843,
+       0.0,
+       -0.1767
+      ],
+      "depth_m": 0.03,
+      "dur_s": 0.1
+     },
+     "curl": [
+      [
+       40,
+       50,
+       30
+      ],
+      [
+       46,
+       56,
+       34
+      ],
+      [
+       55,
+       62,
+       40
+      ],
+      [
+       60,
+       66,
+       42
+      ]
+     ],
+     "thumb": [
+      30,
+      36
+     ],
+     "max_wrist_deg": 55,
+     "lean_deg": 45
+    },
+    {
+     "window": [
+      105.78,
+      999
+     ],
+     "blend_in_s": 0.15,
+     "blend_out_s": 0.001,
+     "target": {
+      "space": "instrument",
+      "point": [
+       -0.02,
+       -0.03,
+       0.054
+      ],
+      "d": [
+       0.25,
+       -0.92,
+       -0.12
+      ],
+      "n": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "pole": [
+      -0.1,
+      0.28,
+      -0.12
+     ],
+     "pole_space": "instrument",
+     "curl": [
+      [
+       18,
+       22,
+       12
+      ],
+      [
+       20,
+       24,
+       12
+      ],
+      [
+       22,
+       26,
+       14
+      ],
+      [
+       24,
+       28,
+       14
+      ]
+     ],
+     "thumb": [
+      18,
+      12
+     ],
+     "max_wrist_deg": 50
     }
    ]
   }
@@ -271,7 +469,7 @@
   },
   "solve_range": [
    86.39166666666667,
-   93.0
+   107.2
   ],
   "fret_hold": {
    "pose": "../../common/fret/pose_max_strat_A5_vB2.json",
@@ -310,7 +508,37 @@
      92.44
     ],
     "blend_s": 0.07
+   },
+   {
+    "hand": "Right",
+    "window": [
+     93.6,
+     101.3
+    ],
+    "blend_s": 0.12
+   },
+   {
+    "hand": "Right",
+    "window": [
+     105.78,
+     999
+    ],
+    "blend_s": 0.12
    }
   ]
- }
+ },
+ "offsets": [
+  {
+   "vector": [
+    -0.18,
+    0.0,
+    0.0
+   ],
+   "window": [
+    97.9,
+    101.0
+   ],
+   "blend_s": 0.005
+  }
+ ]
 }

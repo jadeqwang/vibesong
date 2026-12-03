@@ -215,6 +215,7 @@ func ff_glow(tc: float, F: Dictionary) -> float:
 func update(t: float, S) -> void:
 	for id in ids: S.set_visible(id, false)
 	if t < T0 - 1e-6 or src == "off": return   # --fx_src off: every FX prop hidden (A/B stills)
+	if t >= 94.204 - 1e-6: return   # (v2fx) verse 2 from 94.204 (engine PB.begin / R.begin hide all): v2_fx_bhv owns the reused dropfx ids
 	var tc := t   # (v47 'drift': tau = identity)
 	var camq: Array = S.cam["q"] if S.cam.has("q") else eng("", "camq", t)
 	var recvC := _crys(S, "rooma_recv_gem", "recvC", t)

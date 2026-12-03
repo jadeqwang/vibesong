@@ -60,6 +60,7 @@ var bhv_mods = []
 var bhv_S = null
 var bhv_stats = {}
 var plates = null        # (bhv) native HUD-shatter plates 81.40-81.90 (builders/act3/plates_ui.gd); --plates engine = the oracle ui/u%04d.png
+var reticle = null       # (v2fx) first-person crosshair layer (playthru PlaythruReticleLayer), posed from v2_fx_bhv.cross_state()
 # (drop) act3.drop from 86.385 (engine/checkpoints/native_drop_a1.md): drop_r5's per-frame world culls (world/culls.json from
 # bakeoff/drop_oracle/tools/dump_culls.mjs: hidden while the frame renders, restored before the export's snapshot), and the heroes:
 # --drop_heroes oracle = the engine's r10 voxel figures replayed from the export (Godot cast hidden from 86.385),
@@ -176,7 +177,7 @@ func _build_env() -> void:
 	for k in 7: env.set_glow_level(k, lv[k])
 	env.glow_intensity = 0.35
 	var we = WorldEnvironment.new(); we.environment = env; sv3d.add_child(we)
-	sun = DirectionalLight3D.new(); sun.name = "Sun"; sun.shadow_enabled = true; sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun = DirectionalLight3D.new(); sun.name = "Sun"; sun.shadow_enabled = A.get("sun_shadow", "1") == "1"; sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = float(A.get("shadow_dist", "60")); sun.shadow_blur = float(A.get("shadow_blur", "1.0")); sun.shadow_bias = 0.03; sun.shadow_normal_bias = 1.0
 	sun.directional_shadow_blend_splits = true; sun.light_specular = 1.0
 	sv3d.add_child(sun)
@@ -280,6 +281,7 @@ func _make_mat_dict(M: Dictionary, rec: Dictionary) -> Array:
 		p.set_shader_parameter("u_paint", key.find("act3paint") >= 0)
 		p.set_shader_parameter("u_strip", key.find("drawnstrip") >= 0)
 		p.set_shader_parameter("u_hanzi", key.find("blockhanzi") >= 0)
+		p.set_shader_parameter("u_ink", key.find("inkstroke") >= 0)   # (v2) the 一 stroke bridge (roomb_w.gd v2yi)
 		p.set_shader_parameter("u_r5cull", key.find("r5cull") >= 0)
 		if M.has("paint"): _apply_paint(p, M["paint"])
 	return [mat, mmat]
@@ -305,9 +307,10 @@ func _apply_matvals(pair: Array, vals: Dictionary) -> void:
 		if vals.has("color"): p.set_shader_parameter("u_color", _v3(vals["color"]))
 		if vals.has("emissive"): p.set_shader_parameter("u_emissive", _v3(vals["emissive"]))
 		if vals.has("opacity"): p.set_shader_parameter("u_opacity", float(vals["opacity"]))
-		for k in ["uT", "uCrack", "uOpen", "uFlash", "uGlow", "uGain", "u_cv_glow", "u_cv_gain", "u_cv_backk", "u_cv_hatchk", "uAmt"]:   # (a2) + gate field, carve floor, carve uniforms, k8 sunbeam
+		for k in ["uT", "uCrack", "uOpen", "uFlash", "uGlow", "uGain", "u_cv_glow", "u_cv_gain", "u_cv_backk", "u_cv_hatchk", "uAmt", "u_ink_prog", "u_ink_col", "uCell", "uR"]:   # (v2fx) uR glitch radius   # (v2) + ink bridge, checker cell   # (a2) + gate field, carve floor, carve uniforms, k8 sunbeam
 			if vals.has(k): p.set_shader_parameter(k, float(vals[k]))
 		if vals.has("u_cv_key_dir"): p.set_shader_parameter("u_cv_key_dir", _v3(vals["u_cv_key_dir"]))
+		if vals.has("uC"): p.set_shader_parameter("uC", _v3(vals["uC"]))   # (v2fx) glitch centre
 		for k in ["uBg", "uMinor", "uMajor"]:
 			if vals.has(k): p.set_shader_parameter(k, _v3(vals[k]))
 
@@ -451,6 +454,7 @@ func _build_native() -> void:
 		if o.get("noAO", false) and pair.size() > 1 and pair[1] is ShaderMaterial: pair[1].set_shader_parameter("u_mask_noao", 1.0)   # (k8) engine userData.noAO: hidden from the GTAO pass (mask g = 0.5, t >= 86.385 only)
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if o.get("cast", true) and str(o["mat"]["type"]) != "MeshBasicMaterial" else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mnode.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if A.has("nocast") and str(o["id"]).begins_with(str(A["nocast"])): node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # (v2) debug: --nocast <native id prefix>
 		node.layers = 1; mnode.layers = 2
 		node.extra_cull_margin = 16384.0 if o.has("voidwall") else 64.0; mnode.extra_cull_margin = node.extra_cull_margin
 		var xform = _xf(o["matrix"]); node.transform = xform; mnode.transform = xform
@@ -491,6 +495,8 @@ func _build_bhv() -> void:
 	bhv_S = SState.new()
 	if A.get("plates", "native") == "native":
 		plates = preload("res://builders/act3/plates_ui.gd").new(); plates.build(svfinal, "res://data/turn_plates")
+	if A.get("ui", "1") == "1":   # (v2fx) the verse-2 crosshair (R.cross ui2d), drawn after the post chain like the plates
+		reticle = preload("res://addons/playthru/behaviour/reticle_layer.gd").new(); reticle.name = "RETICLE"; svfinal.add_child(reticle); reticle.setup(svfinal.size)
 	for u in objs:
 		if objs[u]["rec"].has("native"): objs[u]["nid"] = str(objs[u]["rec"]["native"])
 	var cov = 0
@@ -640,6 +646,10 @@ func _process(_dt: float) -> void:
 		pending = out_dir.path_join(("f%04d.png" % int(p["k"])) if not A.has("mode") else ("f%04d_%s.png" % [int(p["k"]), A["mode"]]))
 
 func _set_ui(k: int) -> void:
+	if reticle != null:   # (v2fx) crosshair state of this frame's last sub-frame (v2_fx_bhv)
+		for m in bhv_mods:
+			if m.has_method("cross_state") and reticle.apply(m.cross_state()):
+				final_mat.set_shader_parameter("u_ui", reticle.get_texture()); final_mat.set_shader_parameter("u_ui_on", true); return
 	if plates != null:   # (bhv) the overlay is the native plate layer (a child of svfinal, so it renders first), posed at the frame t
 		var on = A.get("ui", "1") == "1" and plates.apply(float(fcam["calls"][clampi(k, 0, fcam["calls"].size() - 1)]["t"]))
 		final_mat.set_shader_parameter("u_ui", plates.texture()); final_mat.set_shader_parameter("u_ui_on", on); return
@@ -720,14 +730,16 @@ func _set_world(t: float, k: int, i: int) -> void:
 	if mode == "nopost" or mode.find("0") >= 0: post_mat.set_shader_parameter("u_dof", 0.0); bloom_comp.set_shader_parameter("u_strength", 0.0); post_mat.set_shader_parameter("u_atmos", 0.0); post_mat.set_shader_parameter("u_rays", 0.0); post_mat.set_shader_parameter("u_ao", 0.0)
 	skymat.set_shader_parameter("u_env_int", float(G.call(["envInt"])))
 	if A.get("mode", "").find("amb0") >= 0: skymat.set_shader_parameter("u_env_int", 0.0); skymat.set_shader_parameter("u_hemi_i", 0.0)
+	if A.get("mode", "").find("env0") >= 0: skymat.set_shader_parameter("u_env_int", 0.0)   # (v2look) single-term A/B: IBL off
 	# final pass
 	for k2 in ["uTone", "uExposure", "uFlatGain", "uVignette", "uGrain", "uGrade", "uSat", "uContrast", "uCsOn", "uCsSat", "uCsTintAmt", "uCsKeepAmt", "uCsProtL", "uCsProtSat", "uK8Lift"]:
 		if (SG if SG != null else g0)["fin"].has(k2): final_mat.set_shader_parameter(k2, float(G.call(["fin", k2])))
 	final_mat.set_shader_parameter("uCsTint", _v3(G.call(["fin", "uCsTint"])))
 	final_mat.set_shader_parameter("uTime", float(g0["fin"]["uTime"]) if SG == null else float(fcam["calls"][clampi(k, 0, fcam["calls"].size() - 1)]["t"]))   # the engine's final pass runs at the FRAME time (grain / dither seed); (bhv) = the output frame's t   # the engine's final pass runs at the frame time (grain seed)
 	# r5 column cull (constant over the shot)
-	if not has_meta("r5set"):
-		set_meta("r5set", true)
+	var r5k = str((SG if SG != null else g0)["r5"]["n"]) + ":" + str((SG if SG != null else g0)["r5"]["h"]).md5_text() + str((SG if SG != null else g0)["r5"]["a"]).md5_text()   # (v2) re-set when the shot's column-cull list changes (verse 2: keep M1 per shot)
+	if get_meta("r5set", "") != r5k:
+		set_meta("r5set", r5k)
 		var r5 = (SG if SG != null else g0)["r5"]; var aa = []; var hh = PackedFloat32Array()
 		for j in 64:
 			aa.append(Vector4(r5["a"][j][0], r5["a"][j][1], r5["a"][j][2], r5["a"][j][3]) if j < int(r5["n"]) else Vector4())
@@ -745,7 +757,7 @@ func _set_world(t: float, k: int, i: int) -> void:
 		if SL != null and SL.has(u):   # (bhv) native light state at t: {i, c, g, tg, m}
 			l0 = SL[u]; l1 = SL[u]; inten = float(l0["i"]); lm0 = l0["m"]; lm1 = l0["m"]; lw = 0.0
 		if l0["g"] != null:   # hemisphere
-			skymat.set_shader_parameter("u_hemi_sky", _v3(l0["c"])); skymat.set_shader_parameter("u_hemi_ground", _v3(l0["g"])); skymat.set_shader_parameter("u_hemi_i", 0.0 if A.get("mode", "").find("amb0") >= 0 else inten)
+			skymat.set_shader_parameter("u_hemi_sky", _v3(l0["c"])); skymat.set_shader_parameter("u_hemi_ground", _v3(l0["g"])); skymat.set_shader_parameter("u_hemi_i", 0.0 if (A.get("mode", "").find("amb0") >= 0 or A.get("mode", "").find("hemi0") >= 0) else inten)   # (v2look) hemi0: hemi off
 			continue
 		if inten <= 0.0 or l0["tg"] == null: continue
 		var m0 = lm0; var m1 = lm1
@@ -762,6 +774,9 @@ func _set_world(t: float, k: int, i: int) -> void:
 			var camp = cam.global_position * U
 			sun.directional_shadow_max_distance = (camp.distance_to(tg) + float(A.get("shadow_box", "700"))) / U
 			sun.directional_shadow_fade_start = 0.97
+			if t >= 94.204 - 1e-6 and A.get("shadow_cull", "1") == "1":   # (v2) the engine's ortho shadow box: only casters inside it shadow (verse 2: low sun, long shadows)
+				var pk = G.call(["k8", "K8M", "uK8PenK"]) if (SG != null and SG.has("k8")) or (g0.has("k8")) else null
+				_shadow_box_cull(tg, pos, 5990.0 * 0.03 / (2.0 * float(pk)) if pk != null and float(pk) > 0.0 else 700.0)
 		lt.global_transform = Transform3D(Basis.looking_at((tg - pos).normalized(), Vector3.UP if abs((tg - pos).normalized().y) < 0.99 else Vector3.RIGHT), Vector3.ZERO)
 	# objects
 	bhv_stats = {"native": 0, "oracle": 0}
@@ -783,7 +798,7 @@ func _set_world(t: float, k: int, i: int) -> void:
 			var ma = tr["mat"][i0]; var mb = tr["mat"][i1]
 			if ma != null and mb != null: _apply_matvals(O["pair"], _lerpv(ma[0], mb[0], w) if ma[0].keys() == mb[0].keys() else ma[0])
 	# (drop) drop_r5's per-frame world culls (cypresses / ruins / compose in the Room A lens box): hidden while the frame renders
-	if t >= DROP_T0 - 1e-6:
+	if t >= DROP_T0 - 1e-6 and (t < 94.204 - 1e-6 or A.get("drop_cull", "native") == "oracle"):   # (v2) act3.verse2 (94.204) has no lens-box culls (--drop_cull oracle: the dumped list of this export)
 		for u in drop_cull:
 			if objs.has(u):
 				for n in objs[u]["nodes"]: n.visible = false
@@ -843,7 +858,9 @@ func _apply_bhv(O: Dictionary, st: Dictionary, tr: Dictionary, i0: int) -> void:
 		for j in n:
 			for r in 3:
 				for cc in 4: buf[j * 16 + r * 4 + cc] = m[j * 16 + cc * 4 + r]
-			buf[j * 16 + 12] = 1.0; buf[j * 16 + 13] = 1.0; buf[j * 16 + 14] = 1.0; buf[j * 16 + 15] = 0.0
+			var ic = I.get("c", null)   # (v2) per-instance colours (flowers)
+			if ic != null: buf[j * 16 + 12] = ic[j * 3]; buf[j * 16 + 13] = ic[j * 3 + 1]; buf[j * 16 + 14] = ic[j * 3 + 2]; buf[j * 16 + 15] = 0.0
+			else: buf[j * 16 + 12] = 1.0; buf[j * 16 + 13] = 1.0; buf[j * 16 + 14] = 1.0; buf[j * 16 + 15] = 0.0
 		mm.instance_count = n
 		if n > 0: mm.buffer = buf
 	if st.has("map"):
@@ -886,6 +903,24 @@ func _is_sun(u: String) -> bool:
 		if float(x["i"]) > 2.0: sunish = true
 	light_uuid[u] = sunish
 	return sunish
+
+## (v2) emulate three.js's directional shadow camera (sun at target + sd * 3000 looking at the target, ortho +-ext, near 10, far 6000):
+## an object casts only if its world AABB meets that box in light space (Godot's PSSM would shadow from everything in range: with the
+## verse-2 sun at 11-18 deg, far props drew long bands the engine never has). Objects that do not cast at build are left alone.
+func _shadow_box_cull(tg: Vector3, lpos: Vector3, ext: float) -> void:
+	var fwd := (tg - lpos).normalized(); var up := Vector3.UP if absf(fwd.y) < 0.99 else Vector3.RIGHT
+	var right := fwd.cross(up).normalized(); var up2 := right.cross(fwd)
+	for u in objs:
+		var O = objs[u]; var n0 = O["nodes"][0]
+		if not O.has("cast0"): O["cast0"] = n0.cast_shadow
+		if O["cast0"] == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or not n0.visible: continue
+		var bb: AABB = n0.global_transform * n0.get_aabb()
+		var mn := Vector3(1e30, 1e30, 1e30); var mx := -mn
+		for c in 8:
+			var q := (bb.get_endpoint(c) * U) - lpos
+			var l := Vector3(q.dot(right), q.dot(up2), q.dot(fwd)); mn = mn.min(l); mx = mx.max(l)
+		var inside := mx.x >= -ext and mn.x <= ext and mx.y >= -ext and mn.y <= ext and mx.z >= 10.0 and mn.z <= 6000.0
+		n0.cast_shadow = O["cast0"] if inside else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 # ------------------------------------------------------------------ (a2) drop_r5.js world culls as a NATIVE rule (engine/checkpoints/native_drop_a2_world.md)
 ## setup-time rule of drop_r5 (hidden while every act3.drop frame renders): plain meshes (not instanced, not noAO, not Room A / prebattle)

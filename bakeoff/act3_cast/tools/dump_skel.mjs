@@ -36,6 +36,13 @@ const grab = (t) => page.evaluate((t) => {
       window.__st[vn] = 1; out.static ||= {}; out.static[vn] = { piv, foot, loc, u: F.model.u, hand: F.model.r10.meta.hand }; }
     out.h[hero] = e;
   }
+  // (v2cast) room props the cast's hands touch (duck-typed, visible only): tripods (prebattle_props Tripod: legs / feet / crystal),
+  // amps (userData.jack / lens: the jack in world), gear housings (userData.cog). World matrices / points, engine units.
+  const P = {}; scene.traverse((o) => { if (!o.isObject3D || !vis(o)) return;
+    if (o.legs && o.feet && o.crystal && typeof o.set === 'function') (P.tripod ||= []).push({ m: r(o.matrixWorld.elements), H: o.H, legs: o.legs.map((l) => r(l.matrixWorld.elements)), feet: o.feet.map((f) => r(f.matrixWorld.elements)) });
+    else if (o.userData?.jack?.isVector3 && o.userData?.lens?.isVector3) (P.amp ||= []).push({ m: r(o.matrixWorld.elements), jack: r(o.localToWorld(o.userData.jack.clone()).toArray()) });
+    else if (o.userData?.cog?.isObject3D && o.userData?.skin) (P.housing ||= []).push({ cog: r(o.userData.cog.matrixWorld.elements), w: o.userData.w }); });
+  if (Object.keys(P).length) out.props = P;
   return out; }, t);
 const out = { from, to, rate, q, samples: [], static: {} }; const t0w = Date.now();
 const n0 = Math.ceil(from * rate - 1e-6), n1 = Math.floor(to * rate + 1e-6);

@@ -35,6 +35,9 @@ uniform vec3 u_glowc = vec3(1.0);
 uniform bool u_strip = false;       // drawn strip: desaturate by u_strip_sat
 uniform float u_strip_sat = 1.0;
 uniform bool u_hanzi = false;
+uniform bool u_ink = false;          // (v2) props.js InkStroke (the 一 stroke bridge): INSTANCE_CUSTOM = (aP, aE, aS); grows with u_ink_prog, rainbow below u_ink_col
+uniform float u_ink_prog = 1.0;
+uniform float u_ink_col = 0.0;
 uniform float u_grow = 0.06;
 uniform bool u_r5cull = false;
 uniform int u_r5n = 0;
@@ -208,6 +211,7 @@ float k8Cov(vec3 o){
   return max(t, u_lall);
 }
 void vertex(){
+  if (u_ink) { float k = clamp((u_ink_prog - INSTANCE_CUSTOM.r) / 0.04, 0.0, 1.0); VERTEX *= k * k * (3.0 - 2.0 * k); }   // (v2)
   if (u_hanzi) { float pr = 1.0; float k = clamp((pr - INSTANCE_CUSTOM.a) / u_grow, 0.0, 1.0); VERTEX *= k * k * (3.0 - 2.0 * k); }
   if (u_k8grow > 0.5 && g_k8_on > 0.5) { vec3 o = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz * U; float c = k8Cov(o); float g = mix(u_k8stub, 1.0, c * c * (3.0 - 2.0 * c));
     VERTEX.y *= g; VERTEX.xz *= mix(1.0, g, step(u_k8stub, 0.01)); }   // (k8) colour makes the grass grow
@@ -219,7 +223,11 @@ void vertex(){
   vTx = normalize((MODELVIEW_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz); vTy = normalize((MODELVIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz); vTz = normalize((MODELVIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
 #endif
   if (u_vc) v_col *= COLOR.rgb;
-  if (u_inst) v_col *= INSTANCE_CUSTOM.rgb;
+  if (u_inst && !u_ink) v_col *= INSTANCE_CUSTOM.rgb;
+  if (u_ink) { float vP = INSTANCE_CUSTOM.r, vE = INSTANCE_CUSTOM.g; float dry = clamp((vE - 1.0) / 3.0, 0.0, 1.0);   // (v2) InkStroke colour_fragment (per instance)
+    vec3 ink = mix(vec3(0.17, 0.168, 0.165), vec3(0.02, 0.02, 0.025), dry);
+    vec3 hh = fract(vP * 0.85 + 0.82 + vec3(0.0, 2.0 / 3.0, 1.0 / 3.0)); vec3 rb = mix(clamp(abs(hh * 6.0 - 3.0) - 1.0, 0.0, 1.0), vec3(1.0), 0.12) * mix(1.15, 0.85, dry);
+    v_col = mix(rb, ink, smoothstep(u_ink_col - 0.03, u_ink_col, vP)); }
 }
 
 void fragment(){

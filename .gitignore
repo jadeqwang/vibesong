@@ -89,3 +89,9 @@ bakeoff/act3_jade/shots/
 bakeoff/act3_jade/cmp/
 bakeoff/act3_jade/ref/
 bakeoff/motion_canon/natural/diag/
+# (v2) verse-2 oracle exports (regenerable: bakeoff/drop_oracle/out/v2_chain.sh + tools/dump_v2.mjs); keep the cull lists
+bakeoff/drop_oracle/world_v2a/*
+!bakeoff/drop_oracle/world_v2a/culls.json
+bakeoff/drop_oracle/world_v2b/*
+!bakeoff/drop_oracle/world_v2b/culls.json
+bakeoff/godot_native/out/w_v2*/

@@ -122,6 +122,7 @@ static func holdClock(t: float, stops: Array) -> float:
 
 func update(t: float, S) -> void:
 	if t < T0 - 1e-6: return
+	if t >= 94.204 - 1e-6: return   # (v2) act3.verse2 from 94.204: v2_bhv.gd
 	var tc := t   # (v47_drop 'drift') tau = identity
 	S.set_mat("sea", {"uTime": t})
 	_carry(t, S)

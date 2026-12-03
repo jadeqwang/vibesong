@@ -157,6 +157,7 @@ function makeRoomB(ctx, W, R, PB, X) {
     const un = smooth(tPlant, tPlant + 0.16, t); tp.set(0.35 * (1 - a) + 0.12 * a * (1 - un) + un, 0);
   }
 
+  globalThis.__V2_R5B = { TR, X, R, PB, P, F, Q, tPick, tPlant, tLit, openAt, litAt, stall, bridgeAt, lens0, stackHit, recvC, plateHeld5, PLATE_PT, tReach, tPull, eyeRig, cameraB, last: null };   // (v2 dump hook: bakeoff/drop_oracle/tools/dump_v2.mjs reads it; no effect on the render)
   return function frame(t) {
     F.jade.group.visible = F.charlie.group.visible = F.max.group.visible = true;
     F.jade.apply(jade, t, { layers: layers.jade, pencil: true, look: looks.jade });
@@ -239,6 +240,7 @@ function makeRoomB(ctx, W, R, PB, X) {
     const look = fp ? LOOK({ rays: 0.12, bloom: 0.35, bloomThr: 2.4, dofAmount: 0.04, k8SunAz: SUN_AZ_B, r5: { dof: 0, beam: 0, rim: 0, columns: { keep: ['M1'] }, ...KEY_B } }) : LOOK({ rays: 0.3, dofAmount: cam.dof ?? 0.18, k8SunAz: SUN_AZ_B, r5: { ...KEY_B, ...(cam.r5 || {}) } });
     talosDump(t, { room: 'B', solids: { amp: X.amp, stack: X.stack, tripod: X.tripod, socket: X.socket, recv: X.recv, curtain: X.curtainG, plate: X.plate },
       heroes: { jade: F.jade, charlie: F.charlie, max: F.max }, states: st, supports: { bridge: P.yiBridge, plate: X.plate, socket: X.socket }, beams: { amp: R.beams[0], switch: P.beam }, camera });
+    if (globalThis.__V2_R5B) globalThis.__V2_R5B.last = { t, cam, st, open, lit, held, ampOn, look };   // (v2 dump hook)
     return { camera, target: cam.tgt, focus: cam.focus || cam.tgt, look, shadowExtent: 520, ui2d, fp };
   };
 
@@ -325,6 +327,7 @@ function makeRoom2(ctx, W, R, PB, Q, X) {
   };
   const glitchSkin = (t) => { const L = Q2.LIFT5; if (t < L.t0 + 0.02 || t >= L.free) return 0; const f = Math.floor(t * 18); return (f % 3 === 0) ? 1 : (f % 7 === 0 ? 1 : 0); };
 
+  globalThis.__V2_R52 = { TR: { jade, charlie, max }, X, R, PB, P, F, Q, stompT, tTake, hopOff, vaultSeg, hatOff, treeC, treeR, treeBox, tree, capRest, glitchSkin, GX, GZ, EH, EW, ED, GAP, FFw, GLITCH, last: null };   // (v2 dump hook: bakeoff/drop_oracle/tools/dump_v2.mjs; no effect on the render)
   return function frame(t) {
     const hNH = hatOff(t); const ch = hNH ? F.charlieNH : F.charlie;
     F.jade.group.visible = ch.group.visible = F.max.group.visible = true;
@@ -403,6 +406,7 @@ function makeRoom2(ctx, W, R, PB, Q, X) {
       pos = lb.clone().addScaledVector(fw, -24).addScaledVector(rt, 12).add(V(0, 14, 0)); tgt = lb.clone().add(V(0, 1, 0)).addScaledVector(fw, 6); fov = 30; focus = lb; dof = 0.5;   // from behind-right-above: the crown, the rider, the letters ahead
     }
     const camera = aim(persp('v2R5_2', aspect), pos, tgt, fov);
+    if (globalThis.__V2_R52) globalThis.__V2_R52.last = { t, pos, tgt, fov, focus: focus || tgt, dof, st, jx, ch };   // (v2 dump hook)
     talosDump(t, { room: '2', solids: { terrace: X.terrace, block: X.block, lift: X.lift, housing: X.housing }, heroes: { jade: F.jade, charlie: ch, max: F.max }, states: st, supports: { terrace: X.terrace, lift: X.lift, block: X.block, because: P.because }, beams: { b0: R.beams[0], b1: R.beams[1] }, camera });
     return { camera, target: tgt, focus: focus || tgt, look: LOOK({ rays: 0.3, dofAmount: dof ?? 0.2, r5: { dof: dof ?? 0.45, focus: focus || tgt, beam: 0 } }), shadowExtent: 450 };
   };
