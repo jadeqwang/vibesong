@@ -54,3 +54,22 @@ Work dir: bakeoff/motion_swap/ (tools, specs, takes, anim, out). Page: docs/page
   cross_speed (rec natural run); decided behind toggle; abswitch, ?v=, version label; JS node --check OK; media = gitignored hard links.
   credits_models.md: 100STYLE row lists the styles. playthru scan 0 findings (uncommitted: character.gd teleport, mm_search, take_beatlock,
   take_fit, READMEs; instrument.gd + godot/README are other units').
+- 12:20 FOLLOW-UP (coordinator): ms1 answered (keep canonical drop + v2; natural bridge run OK; cast_ms2 committed). Tasks: (1) restage Max's FUNCTIONS power chord ~89.9-90.1 (no lean back; planted, knee dip, torso into the guitar, strum arm down; same hit frame); (2) paint run (a): rainbow line + camera follow Jade's Skip body 92.0-93.0. Page ms2-2026-12-03.
+- 12:22 Jade (relay): power chord = real mocap, not hand-keyed. Research subagent launched (free + paid guitar mocap; stop before building if paid). My hand-keyed 'hit' accent (swap.py hit_pose) built once and REVERTED (take bit-exact restored); kept only as fallback spec specs/fallback_hit_max.json. Paint-run follow going ahead.
+- 12:24 paint run (a): drop_bhv.gd (ms) LIVE track (data/drop_live_jade.json from motion_swap/tools/live_track.py on the cast_ms2 dump): paint front = her right hand, A5 cross rig shifted by her offset from the old track (--jade_live 0 = old). Rendering act3 k310-347 (ms_paint1).
+- 12:24 guitar mocap research (subagent, web only, no motion watched): no free commercial-usable rock-guitar mocap (CMU none found, Bandai-Namco NC-ND, academic sets NC). Paid (Fab): IM3D 'MetaHuman Cinema Pack: Music Mocap' $99.99 (36 guitar clips, Xsens 60 fps, flagged 'AI usage not allowed' -> ask seller), spaceblock 'Music Performer Animation Pack' $40.99 (5 electric, fingers), Ursa 'Guitarist | Animations' $24.99 (59 clips, unknown capture), Ailive 'Play Instruments' $4.99 (1 electric clip, AI: No). Widened interaction search running.
+- 13:xx INTERACTION MOCAP SHORTLIST (research subagent; listing text only, no previews watched): free = CMU (commercial use OK, no raw
+  redistribution; 120 fps, no fingers) for squat/pick-up 69_70-75, carry 111_36 / 113_26, set-down 69_68/72, ledge/flip 88_02 / 83_03,
+  frisbee throw 124_09, catch 141_10 / 22_22, cap on 79_28 / 80_22, bounce 49_02, ledge drop 82_02-04, typing 79_85, joy 142_08/09,
+  bolt-in 62_24 (plug); Quaternius UAL1/2 (CC0) melee combos (slashes), parkour. Bandai-Namco NC-ND = unusable. Mixamo: free commercial,
+  login needed, names unconfirmed. PAID shopping list: IM3D 'MetaHuman Cinema Pack: Music Mocap' (Fab) $99.99 (guitar 36, rap 52,
+  crowd/victory 87; 'AI usage: No' flag -> ask seller first); Quick Motion 'NPC Carry & Lift Kit' (Fab) $7.99 (box lift/carry/put-down,
+  AI flag Yes); optional XM3 'Object Interaction Pack #01' $28.99 (AI No), MC Skydive (Unity) $39.99. Core $107.98, all $176.96.
+- 14:xx paint follow: drop_bhv.gd (ms) live track + paint gated on her hand reaching the plank foot; renders ms_paint1 (k310-347) + ms_paint2
+  (k325-347), spliced into ms_drop4 (ms_drop2 frames elsewhere) -> godot_native/out/ms_drop4/review/*. FINDING: before/after look almost the
+  same: she reaches the plank only as the dance insert cuts in (93.0); the rainbow strip on the plank end at 92.86-92.97 is the plank's own
+  colour edge (in the master too), not her paint. Follow camera only matters on the last frame before the insert (A4 pull-back is
+  receiver-framed in the master).
+- PAGE docs/pages/motion_swap_local ms2-2026-12-03: open cards paint_follow (rec: fine as is) + mocap_buy (shopping list, rec: core $107.98
+  after IM3D confirms AI use); ms1 answers folded into Decided. JS OK. ms1 cards saved in bakeoff/motion_swap/page/cards_ms1.json.
+  Power chord NOT changed yet (waits on the purchase); hand-keyed fallback spec only (specs/fallback_hit_max.json).

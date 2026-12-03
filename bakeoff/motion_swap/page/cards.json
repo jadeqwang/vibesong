@@ -1,186 +1,84 @@
 {
  "date": "2026-12-03",
  "src": {
-  "drop_current": "/home/jade/Documents/vibesong/bakeoff/godot_native/out/ms_cur_drop/review/ms_cur_drop_godot_81.400-94.204_540p.mp4",
-  "drop_canon": "/home/jade/Documents/vibesong/bakeoff/godot_native/out/ms_drop2/review/ms_drop2_godot_81.400-94.204_540p.mp4",
-  "drop_sbs": "/home/jade/Documents/vibesong/bakeoff/motion_swap/out/sbs_drop.mp4",
-  "v2_current": "/home/jade/Documents/vibesong/bakeoff/godot_native/out/v2f3/review/v2f3_godot_94.200-107.133_540p.mp4",
-  "v2_canon": "/home/jade/Documents/vibesong/bakeoff/godot_native/out/ms_v2_2/review/ms_v2_2_godot_94.200-107.133_540p.mp4",
-  "v2_sbs": "/home/jade/Documents/vibesong/bakeoff/motion_swap/out/sbs_v2.mp4",
-  "img_drop": "/home/jade/Documents/vibesong/bakeoff/motion_swap/out/sheet_drop.jpg",
-  "img_v2": "/home/jade/Documents/vibesong/bakeoff/motion_swap/out/sheet_v2.jpg"
+  "paint_before": "/home/jade/Documents/vibesong/bakeoff/godot_native/out/ms_drop2/review/ms_drop2_godot_81.400-94.204_540p.mp4",
+  "paint_after": "/home/jade/Documents/vibesong/bakeoff/godot_native/out/ms_drop4/review/ms_drop4_godot_81.400-94.204_540p.mp4",
+  "paint_sbs": "/home/jade/Documents/vibesong/bakeoff/motion_swap/out/sbs_paint.mp4"
  },
  "cards": [
   {
-   "id": "drop",
-   "time": "81.4-94.2",
-   "title": "The drop with canonical motion: right?",
-   "ctx": "The band now walks and runs with their own canonical sets (Jade Elated, Max Proud, Charlie hands in pockets + plain run), motion-matched from real captures: real stops and starts, no legs jogging in place, not in lockstep, one heel strike per bar on the downbeat, heads look at what changes. 86.4-88.0 is your pick B (brisk walk-in); Max and Charlie accelerate into A2 behind the cut. 81.4-86.4 (the trio walk) is unchanged. Jade's bridge paint run is the Skip dance-walk you asked for, but it is a lot slower than the old 5 m/s sprint, so she is ~2 m behind where the paint line and camera expect her at 93.0 (they follow the old path).",
-   "vids": [
-    [
-     "drop_current",
-     "current"
-    ],
-    [
-     "drop_canon",
-     "canonical"
-    ],
-    [
-     "drop_sbs",
-     "side by side"
-    ]
-   ],
-   "jumps": [
-    [
-     "86.4 arrive",
-     5.0
-    ],
-    [
-     "88.05 A2",
-     6.65
-    ],
-    [
-     "89.3 plug-in",
-     7.9
-    ],
-    [
-     "91.3 A4",
-     9.9
-    ],
-    [
-     "92.0 paint run",
-     10.6
-    ]
-   ],
-   "table_html": "<table><tr><th>window</th><th>before (engine dump)</th><th>after (canonical)</th></tr><tr><td>Jade/Max/Charlie arrive 86.4-87.4</td><td>203 / 0.6 / 0.17 all three, in lockstep</td><td>B: staggered real stops (n2 picks), planted slash</td></tr><tr><td>Max run to the amp 87.9-89.1</td><td>232 / 1.64 / 0.42</td><td>145 / 1.42 / 0.59, real run-to-stop (decel 6 m/s2)</td></tr><tr><td>Max at the amp 90.1-90.6</td><td>277 spm shuffle in place</td><td>real Proud idle + a stepped turn after the fling</td></tr><tr><td>Charlie on the plate 89.8-90.2</td><td>267 spm shuffle in place</td><td>real idle, 2 turning steps toward Max</td></tr><tr><td>Jade run to GLAM 88.3-89.8</td><td>186 / 1.87 / 0.60</td><td>144 / 1.69 / 0.70, real stop</td></tr><tr><td>Jade paint run 92.0-93.0</td><td>engine sprint 5.3 m/s</td><td>Skip (dance-walk, as you asked) 1.6 m/s, strike on 92.566</td></tr><tr><td>plug tip at the jack 89.69</td><td>0.9 cm</td><td>4.3 cm</td></tr></table><p class=\"note\">steps/min / root m/s / step m. Before = legs jogging while the hips barely move (treadmill).</p>",
-   "opts": [
-    [
-     "Canonical reads right; keep it",
-     true
-    ],
-    [
-     "Better, but notes (where)",
-     false
-    ],
-    [
-     "Keep the current motion",
-     false
-    ]
-   ],
-   "imgs": [
-    [
-     "img_drop",
-     "stills, current | canonical (86.6, 87.4, 88.7, 90.9, 92.4, 92.8)"
-    ]
-   ]
-  },
-  {
-   "id": "paint_run",
+   "id": "paint_follow",
    "time": "92.0-93.0",
-   "title": "Jade's paint run: Skip at her own pace, or fast?",
-   "ctx": "The Skip dance-walk covers 2.3 m where the engine sprint covered 4.3 m. Options: (a) keep Skip and make the paint line + camera follow her real body (an FX/camera change); (b) a plain Elated run (also slower than the sprint, same lag); (c) back to the fast engine sprint (paint/camera in sync, no Skip). In the canonical drop clip you can see it at 92.4-92.97: the rainbow paint line runs ahead of her along the old path.",
-   "opts": [
-    [
-     "(a) Skip, paint + camera follow her",
-     true
-    ],
-    [
-     "(b) Elated run",
-     false
-    ],
-    [
-     "(c) the fast engine sprint",
-     false
-    ]
-   ]
-  },
-  {
-   "id": "v2",
-   "time": "94.2-107.15",
-   "title": "Verse 2 with canonical motion: right?",
-   "ctx": "Same approach through Room 2 and Room B. Specials stay the engine's own motion: Jade's vault flip, poke, tripod pickup / first-person carry / plant; Max's lift hop and ride; Charlie's cap trampoline. Max's e-test is now his own leg on a planted stance, his knee flip at 106.0 is gone. The runs across the bridge at the end are natural-speed, so Max and Charlie end 0.5 / 0.8 m short of the old marks right before the 107.23 cut to card 05.",
+   "title": "Jade's paint run: paint and camera now follow her",
+   "ctx": "Your ms1 answer (a). The paint and the closing follow camera now read the body Godot shows (her Skip at her own pace) instead of the old 5 m/s sprint path; the paint starts only when her pencil hand reaches the plank. Honest finding while checking it: with her natural Skip she reaches the plank just as the dance insert cuts in (93.0), so in the 3D frames before and after look almost the same. The rainbow strip on the end of the fallen plank (92.86-92.97) is not her paint: it is the plank's own colour edge and the master has it too. The pull-back shot over the receiver is framed on the receiver in the master, so the camera there is unchanged; the follow camera only matters in the last frame before the insert.",
    "vids": [
     [
-     "v2_current",
-     "current"
+     "paint_before",
+     "before (ms1)"
     ],
     [
-     "v2_canon",
-     "canonical"
+     "paint_after",
+     "after"
     ],
     [
-     "v2_sbs",
+     "paint_sbs",
      "side by side"
     ]
    ],
    "jumps": [
     [
-     "94.4 vault",
-     0.2
+     "91.2 push-off",
+     9.8
     ],
     [
-     "96.2 poke",
-     2.0
+     "92.0 run",
+     10.6
     ],
     [
-     "98.3 terrace",
-     4.1
+     "92.6",
+     11.2
     ],
     [
-     "100.2 the e",
-     6.0
-    ],
-    [
-     "101.0 Room B",
-     6.8
-    ],
-    [
-     "103.6 carry (FP)",
-     9.4
-    ],
-    [
-     "105.75 crossing",
-     11.55
+     "92.86 slab falls",
+     11.46
     ]
    ],
-   "table_html": "<table><tr><th>window</th><th>before (engine dump)</th><th>after (canonical)</th></tr><tr><td>Max to the lift 94.2-95.3</td><td>253 / 0.4 / 0.09</td><td>129 / 0.45 / 0.22</td></tr><tr><td>Charlie to the cap 94.2-95.1</td><td>300 / 1.12 / 0.22</td><td>120 / 0.57 / 0.28 (master only moves him 0.5 m: a walk)</td></tr><tr><td>Max terrace walk 97.2-101.0</td><td>161 / 0.97 / 0.36</td><td>104 / 0.86 / 0.49; e-test = his right leg over a planted stance</td></tr><tr><td>Charlie terrace walk 96.6-99.9</td><td>117 / 1.34 / 0.69 (snap)</td><td>148 / 1.29 / 0.52, hands really in pockets</td></tr><tr><td>Jade terrace walk 96.7-100.1</td><td>115 / 1.49 / 0.78</td><td>131 / 1.57 / 0.72 (Elated), strikes on bars 97.476 / 99.107</td></tr><tr><td>Max to the amp 101.0-102.4</td><td>207 / 0.65 / 0.21</td><td>2 steps + turning settle</td></tr><tr><td>Charlie to the plate 103.0-103.5</td><td>309 / 0.65 / 0.13</td><td>one 0.23 m step</td></tr><tr><td>Max run across 105.8-107.15</td><td>knee flips at 106.0</td><td>real start ~105.5, Proud run 2.0-2.4 m/s, knee PASS; ends 0.5 m behind the master</td></tr><tr><td>Charlie run across 106.2-107.15</td><td>sprint ~3 m/s</td><td>natural run 1.2-1.4 m/s, ends 0.8 m short</td></tr><tr><td>Jade poke / tripod carry</td><td>5.3 cm / 7-9 cm</td><td>unchanged (kept on the engine body: the upright canonical body missed by 11 / 24 cm)</td></tr></table><p class=\"note\">steps/min / root m/s / step m. Before = legs jogging while the hips barely move (treadmill).</p>",
    "opts": [
     [
-     "Canonical reads right; keep it",
+     "Fine as it is (paint follows her; nothing runs ahead)",
      true
     ],
     [
-     "Better, but notes (where)",
+     "Start her run earlier so she visibly paints before the insert",
      false
     ],
     [
-     "Keep the current motion",
+     "Notes",
      false
-    ]
-   ],
-   "imgs": [
-    [
-     "img_v2",
-     "stills, current | canonical (94.8, 96.1, 98.7, 100.3, 103.2, 106.0, 106.6, 107.0)"
     ]
    ]
   },
   {
-   "id": "cross_speed",
-   "time": "105.75-107.15",
-   "title": "The run across the bridge: natural speed or hit the old marks?",
-   "ctx": "The engine sprinted them across at ~3 m/s; real runs from the capture library are 1.2-2.4 m/s. Keep the natural run (they end a little short, hidden by the cut), or fetch a free CMU sprint capture to match the old speed.",
+   "id": "mocap_buy",
+   "time": "shopping list",
+   "title": "Real mocap for the power chord and the object interactions: buy these?",
+   "ctx": "You asked for real mocap instead of in-house keying. No free guitar mocap allows commercial use, so the power chord needs a paid pack; the free CMU library (commercial use OK) and Quaternius (CC0) cover most object interactions. ONE purchase: (1) IM3D \"MetaHuman Cinema Pack: Music Mocap\" (Fab) $99.99: guitar + rap + crowd/victory for the battle; its listing says \"AI usage: No\", so ask the seller first whether renders used as guides for video models are OK (fallback: spaceblock \"Music Performer Animation Pack\" $40.99). (2) Quick Motion \"NPC Carry & Lift Kit\" (Fab) $7.99: tripod pick-up / carry / put-down. Core total $107.98. Optional: XM3 Object Interaction #01 $28.99 (reach / press detail), MC Skydive $39.99 (only if CMU drops don't read as a parachute landing). Nothing has been built on paid data; the free picks (CMU, Quaternius) can start now.",
+   "table_html": "<table><tr><th>interaction</th><th>free (CMU: commercial use OK, no raw redistribution; Quaternius CC0)</th><th>paid</th><th>pick</th></tr>\n<tr><td>Max power chord (FUNCTIONS)</td><td>none usable</td><td>IM3D Music Mocap $99.99 (36 guitar clips) / spaceblock Music Performer $40.99 (5 electric)</td><td>IM3D</td></tr>\n<tr><td>Jade poke (crouch + press)</td><td>CMU 69_70 squat, 15_07 reach</td><td>XM3 Object Interaction #01 $28.99</td><td>CMU + last-cm hand IK</td></tr>\n<tr><td>tripod pick up / carry / plant</td><td>CMU 69_70-75, 111_36, 113_26, 69_68/72</td><td>Quick Motion Carry &amp; Lift Kit $7.99</td><td>carry kit</td></tr>\n<tr><td>vault flip, Max's lift hop</td><td>CMU 88_02, 83_03, 13_35; Quaternius parkour</td><td>none good</td><td>CMU</td></tr>\n<tr><td>pencil slashes</td><td>Quaternius UAL2 melee combos; CMU 02_07-09</td><td>-</td><td>Quaternius</td></tr>\n<tr><td>Max plug-in</td><td>CMU 62_24 (bolt in)</td><td>XM3 reaches</td><td>CMU</td></tr>\n<tr><td>Charlie cap throw / catch / tip</td><td>CMU 124_09 frisbee, 141_10 / 22_22 catch, 79_28 / 80_22 cap</td><td>-</td><td>CMU</td></tr>\n<tr><td>trampoline bounce, glide landing</td><td>CMU 49_02; 82_02-04 ledge drop</td><td>MC Skydive (Unity) $39.99</td><td>CMU first</td></tr>\n<tr><td>battle: rap, celebration, victory</td><td>CMU 142_08/09, 79_69 (joy)</td><td>IM3D (52 rap, 87 crowd clips)</td><td>IM3D</td></tr>\n<tr><td>typing, giant-pencil hold</td><td>CMU 79_85; Quaternius two-hand idle</td><td>-</td><td>free</td></tr></table>\n<p class=\"note\">From listing text and catalogue descriptions only: no preview was watched. Fab listings marked \"AI usage: No\" (IM3D, XM3) need the seller's OK for renders used as guides for video models.</p>",
    "opts": [
     [
-     "Natural run, end short",
+     "Buy the core two ($107.98) once IM3D confirms the AI use",
      true
     ],
     [
-     "Find a sprint capture to match the old marks",
+     "Core + both optional packs ($176.96)",
+     false
+    ],
+    [
+     "Free only for now",
      false
     ]
    ]
   }
  ],
- "decided_html": "    <h4>Decided 2026-12-03 (motion_canon_local mc2)</h4>\n    <ul><li>Jade = Elated (fixed hands); Max = Proud (elbow hinge + taut strap); Charlie = real hands-in-pockets walk + plain run (upright).</li>\n      <li>Drop first stretch 86.4-88.033 = B (brisk walk-in, motion-matched); Max and Charlie accelerate into A2.</li>\n      <li>Walk tempo: one locked heel strike per bar, natural steps in between. Skip dance-walk for the bridge paint run; dance-walks only on the stage and at the victory.</li></ul>\n    <h4>Decided 2026-12-02/03 (godot_drop_local)</h4>\n    <ul><li>Drop and verse 2 in Godot with the smooth band: right; carry on. Charlie's flying hats like the master (thrown 1.3x, spare 2x).</li></ul>\n"
+ "decided_html": "    <h4>Decided 2026-12-03 (ms1 page)</h4>\n    <ul><li>Drop and verse 2 with canonical motion: keep. Bridge run: natural speed, ending short of the old marks.</li>\n      <li>Max leaning back on the FUNCTIONS power chord reads weird in both versions: fix it with real mocap (shopping card above), not in-house keying.</li>\n      <li>Jade's paint run: (a) Skip at her own pace, paint + camera follow her (card above).</li></ul>\n    <h4>Decided 2026-12-03 (motion_canon_local mc2)</h4>\n    <ul><li>Jade = Elated, Max = Proud, Charlie = hands in pockets + plain run; drop first stretch = B; one locked heel strike per bar.</li></ul>\n"
 }

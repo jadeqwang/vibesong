@@ -1,0 +1,15 @@
+{
+ "_doc": "hand-keyed fallback for the FUNCTIONS power chord (NOT used: Jade wants real mocap); add as spec key \"hit\" to specs/ms_drop_max.json",
+ "hit": [
+  {
+   "_doc": "FUNCTIONS power chord: weight into the guitar on the slam (89.945 = instrument stroke landing), knee dip, nod; hit2 90.05 held, release by 90.6",
+   "t": 89.945,
+   "a": 89.74,
+   "b": 90.6,
+   "hold": 0.15,
+   "fwd_deg": 16,
+   "nod_deg": 10,
+   "dip_m": 0.05
+  }
+ ]
+}

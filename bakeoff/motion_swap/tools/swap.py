@@ -85,6 +85,28 @@ def bend(T, specs):
     T['P'] = P.round(5).tolist(); T['Q'] = Q.round(6).tolist()
 
 
+def hit_pose(T, specs):
+    """(ms follow-up) a keyed accent over the take (e.g. a rock power-chord hit): weight w(t) rises over [a, t] (smoothstep), holds to
+    t + hold, releases by b. The trunk tips FORWARD over the hips (Spine1..3 share fwd_deg, axis = the hips' own left axis, so 'forward'
+    is wherever the body faces), Neck + Head nod by nod_deg, and the body drops dip_m (pelvis and everything above it; knees / ankles /
+    feet stay, so retarget's leg IK bends the knees on the planted feet). spec: {t, a, b, hold, fwd_deg, nod_deg, dip_m}"""
+    names = T['names']; par = T['parents']; P = np.array(T['P']); Q = np.array(T['Q']); tt = T['t0'] + np.arange(len(P)) / T['fps']
+    ix = {n: i for i, n in enumerate(names)}; kids = {j: [k for k in range(len(names)) if _anc(par, k, j)] for j in range(len(names))}
+    legs = {ix[n] for n in ('L_Knee', 'R_Knee', 'L_Ankle', 'R_Ankle', 'L_Foot', 'R_Foot')}
+    for H in specs:
+        sm = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+        w = np.where(tt < H['t'], sm((tt - H['a']) / max(H['t'] - H['a'], 1e-3)), 1 - sm((tt - H['t'] - H.get('hold', 0.1)) / max(H['b'] - H['t'] - H.get('hold', 0.1), 1e-3)))
+        w[(tt < H['a']) | (tt > H['b'])] = 0
+        for i in np.where(w > 0)[0]:
+            l = P[i, ix['L_Hip']] - P[i, ix['R_Hip']]; l[1] = 0; ax = l / max(np.linalg.norm(l), 1e-6)   # +angle about the left axis tips the top forward
+            for jn, deg in (('Spine1', H.get('fwd_deg', 0) / 3), ('Spine2', H.get('fwd_deg', 0) / 3), ('Spine3', H.get('fwd_deg', 0) / 3), ('Neck', H.get('nod_deg', 0) / 2), ('Head', H.get('nod_deg', 0) / 2)):
+                h = np.radians(deg) * w[i] / 2; q = np.r_[ax * np.sin(h), np.cos(h)]; R = _qm(q); j = ix[jn]; piv = P[i, j].copy()
+                for k in kids[j]: P[i, k] = piv + R @ (P[i, k] - piv); Q[i, k] = _qmul(q, Q[i, k])
+            for k in range(len(names)):
+                if k not in legs: P[i, k, 1] -= H.get('dip_m', 0) * w[i]
+    T['P'] = P.round(5).tolist(); T['Q'] = Q.round(6).tolist()
+
+
 def _anc(par, k, j):
     while k >= 0:
         if k == j: return True
@@ -157,6 +179,8 @@ def main():
         op, _ = ref_take(Ly['over'], h)
         print(run([PY, f'{PT}/take_layer.py', '--base', cur, '--over', op, '--out', cur, '--joints', Ly['joints'], '--ref', Ly.get('ref', 'Spine3'),
                    '--blend', Ly.get('blend', 0.15), '--weight', Ly.get('weight', 1.0)] + (['--fk'] if Ly.get('fk', True) else []) + sum([['--window', a, b] for a, b in Ly['windows']], [])))
+    if S.get('hit'):   # (ms follow-up) keyed accents: [{t, a, b, hold, fwd_deg, nod_deg, dip_m}] (tools/swap.py hit_pose)
+        T = json.load(open(cur)); hit_pose(T, S['hit']); json.dump(T, open(cur, 'w'))
     if S.get('lean'):   # (max fork) [[a, b, deg, [x, y, z] world target, blend_s], ...]: a hip-hinge lean toward a world point (e.g. a low
         T = json.load(open(cur)); bend(T, S['lean']); json.dump(T, open(cur, 'w'))   # socket the hand must reach), Spine1..3 share it
     if S.get('unplant'):   # [[a, b, 'L'|'R'], ...]: that foot is free in the window (a layered leg action, e.g. a foot tap)

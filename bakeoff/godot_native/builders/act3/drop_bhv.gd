@@ -60,6 +60,7 @@ var road_keys := []
 var ra_piv := {}        # rooma pivot name -> {w (rest world), parent, L (rest local vs parent)}
 var ra_objs := {}       # rooma object id -> {pivot, local (vs the pivot's rest world)}
 var ra_keys := []
+var LIVE = null         # (ms) Jade's live smooth-cast track {from, hz, hips, hand_r} (engine units), see setup
 var HT = null           # (a2) engine hero tracks (hero_tracks.json): {t0, hz, heroes: {n: [[x, y, z, h, air], ...]}, room, tGate, ...}
 var tGate := 94.3; var tR := 90.15; var tJolt := 91.27; var jack0 := [671.426018, 37.0, 7.884345]
 var FLAT := 0.0         # the slab's lie-down angle (PI/2 - slope)
@@ -105,6 +106,10 @@ func setup(c: Dictionary) -> void:
 	if FileAccess.file_exists(hp):
 		HT = JSON.parse_string(FileAccess.get_file_as_string(hp))
 		tGate = float(HT["tGate"]); jack0 = HT["room"][0]["jack"]
+	# (ms) Jade's paint run follows HER smooth body (Jade, ms1 answers: Skip at her own pace; paint + camera follow her): the live
+	# smooth-cast track baked from a cast pose dump (bakeoff/motion_swap/tools/live_track.py); --jade_live 0 = the engine track (old)
+	var lp := ProjectSettings.globalize_path("res://data/drop_live_jade.json").simplify_path()
+	if str(c.get("jade_live", "1")) == "1" and FileAccess.file_exists(lp): LIVE = JSON.parse_string(FileAccess.get_file_as_string(lp))
 	ra_late = []
 	for k in ra_objs.keys():
 		if not (k in ra_keys) and not _fx_obj(k): ra_late.append(k)
@@ -285,6 +290,12 @@ func hero(n: String, t: float) -> Array:
 	var dh := fposmod(float(b[3]) - float(a[3]) + PI, TAU) - PI
 	return [lerpf(a[0], b[0], w), lerpf(a[1], b[1], w), lerpf(a[2], b[2], w), float(a[3]) + dh * w]
 
+## (ms) Jade's live smooth body (engine units) for the paint run + the A5 follow: key "hips" | "hand_r"; the engine track without LIVE
+func jade_live(t: float, key: String = "hips") -> Array:
+	if LIVE == null: return hero("jade", t)
+	var A: Array = LIVE[key]; var f := clampf((t - float(LIVE["from"])) * float(LIVE["hz"]), 0.0, A.size() - 1.0); var i0 := int(floor(f)); var i1 := mini(i0 + 1, A.size() - 1); var w := f - i0
+	return [lerpf(A[i0][0], A[i1][0], w), lerpf(A[i0][1], A[i1][1], w) - (40.0 if key == "hips" else 0.0), lerpf(A[i0][2], A[i1][2], w)]   # hips -> ground level like the engine track
+
 static func glide_y(u: float) -> float: return RA5["LY"] * u + 46.0 * pow(sin(PI * pow(u, 0.5)), 1.2)
 static func glide_u(t: float) -> float: return (t - RA5["POP"]) / (RA5["LAND_T"] - RA5["POP"])
 
@@ -299,7 +310,9 @@ func _rig_a2(tt: float) -> Dictionary:
 	return {"pos": pos, "tgt": tgt, "fov": 44.0, "focus": fo, "r5": {"dof": 0.4, "focus": fo, "beam": 0.0}}
 
 func _rig_a5(tt: float) -> Dictionary:
-	var s := hero("jade", minf(tt, 93.9)); var u := Cue.smooth(SHOT[4], 94.2, tt); var C: Array = RA5["CAM"]["cross"]
+	var s := jade_live(minf(tt, 93.9)); var u := Cue.smooth(SHOT[4], 94.2, tt); var C: Array = RA5["CAM"]["cross"]   # (ms) live body
+	if LIVE != null:   # (ms) keep the master's framing relative to HER: the cross rig moves by her offset from the old track
+		var e := hero("jade", minf(tt, 93.9)); var d := [s[0] - e[0], 0.0, s[2] - e[2]]; C = [_add3(C[0], d), _add3(C[1], d)]
 	var fo := [s[0], s[1] + 30.0, s[2]]
 	return {"pos": [C[0][0] - 10.0 * u, C[0][1] + 4.0 * u, C[0][2] + 30.0 * u], "tgt": _lerp3(C[1], fo, 0.3), "fov": 44.0, "r5": {"dof": 0.4, "focus": fo, "beam": 0.0}}
 
@@ -463,8 +476,10 @@ func _room_late(t: float, tc: float, S, P: Dictionary) -> void:
 	for i in 8: ls.append([0.0, 0.0, 0.0, -1.0])
 	var lsw := 30.0
 	if t >= RA5["RUN"] - 0.05:
-		var s := hero("jade", tc); var along := Cue.clamp01((s[2] - RA5["LAND"][1]) / (RA5["HINGE"][1] - RA5["LAND"][1])); var c := Cue.smooth(RA5["RUN"] - 0.05, RA5["RUN"] + 0.3, t)
-		ls[0] = [RA5["LAND"][0], 2.0, RA5["LAND"][1], maxf(1e-3, (10.0 + 22.0 * c) + (LEN + 36.0) * along)]; lsw = 14.0
+		var s := jade_live(t, "hand_r") if LIVE != null else hero("jade", tc)   # (ms) the paint front = her pencil hand (live), not the old sprint path
+		var along := Cue.clamp01((s[2] - RA5["LAND"][1]) / (RA5["HINGE"][1] - RA5["LAND"][1])); var c := Cue.smooth(RA5["RUN"] - 0.05, RA5["RUN"] + 0.3, t)
+		var reach := 1.0 if LIVE == null else Cue.clamp01((s[2] - (RA5["LAND"][1] - 24.0)) / 24.0)   # (ms) live: no paint until her hand reaches the plank foot
+		ls[0] = [RA5["LAND"][0], 2.0, RA5["LAND"][1], maxf(1e-3, (10.0 + 22.0 * c) * reach + (LEN + 36.0) * along)]; lsw = 14.0
 	var paint := {"uLS": ls, "uLSW": lsw}
 	for k in ["rooma_strut_bar", "rooma_carve_fixtures", "rooma_carve_functions"]: S.set_mat(k, paint.duplicate())
 	if t >= RA5["RUN"] - 0.05: S.set_mat("rooma_slab_beam", {"color": PIER_COL, "uLS": _ls_empty(), "uLSW": 30.0})
