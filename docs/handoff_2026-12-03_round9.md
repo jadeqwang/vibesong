@@ -50,7 +50,10 @@ headless in Blender 4.5. NOT installed: ARP rig_tools (lite duplicate), ARP io_s
 glTF exporter our pipeline uses). NexTopo was bought but is WINDOWS-ONLY (developer dropped Linux 2026-08-19): Jade is getting a refund.
 REMESHER (Jade's licence research 2026-12-03): Quad Remesher is OUT for the pipeline (EULA bans scripted/headless/blender -b use and
 calling its engine; manual GUI use only). Use free tools: Blender QuadriFlow (bpy.ops.object.quadriflow_remesh, needs a clean manifold
-mesh), Instant Meshes (BSD CLI), optionally QuadWild-BiMDF (GPL CLI; QRemeshify $7 wraps it). Plan: auto-remesh a starting mesh, then
+mesh), Instant Meshes (BSD CLI), optionally QuadWild-BiMDF (GPL CLI).
+QREMESHIFY (Jade asked to note it): $7 Blender extension (Superhive), Linux supported, wraps QuadWild-BiMDF inside Blender, usually
+better edge flow than QuadriFlow. Check its licence allows scripted/headless use and that its operator runs under blender -b, then
+suggest Jade buy it if the remesh spike ranks QuadWild best or the raw QuadWild CLI won't build. Plan: auto-remesh a starting mesh, then
 hand-retopologise the eyes and mouth. Spike results: engine/checkpoints/instant_meshes_spike.md.
 Use these instead of homebrew where they fit: ARP Remap for retargeting (Charlie hunch / Max arm / rest-pose bugs came from our
 retarget), Faceit for face shapes, UVPackmaster for face texel density, Ucupaint to clean baked lighting, Rhubarb for visemes.
