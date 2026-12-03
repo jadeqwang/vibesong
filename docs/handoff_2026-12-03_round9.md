@@ -58,6 +58,12 @@ hand-retopologise the eyes and mouth. Spike results: engine/checkpoints/instant_
 Use these instead of homebrew where they fit: ARP Remap for retargeting (Charlie hunch / Max arm / rest-pose bugs came from our
 retarget), Faceit for face shapes, UVPackmaster for face texel density, Ucupaint to clean baked lighting, Rhubarb for visemes.
 
+## Visemes (Rhubarb, 2026-12-03; log engine/checkpoints/rhubarb_visemes.md)
+All 38 sung lines (21 EN, 17 ZH) -> work/visemes/visemes_song.json (cues on the song timeline) + rhubarb_to_arkit.json (A-H/X -> ARKit
+weights, untuned). EN usable (median 41 ms; first-word cue often late +0.13 s, up to 0.67 s: add a pass snapping the first cue to the
+aligned_refined.json word start; treat A < 80 ms as B). ZH phonetic mode = jaw open/close only, jittery: drive Mandarin from the lyric
+text instead (pinyin initials -> shapes, finals -> jaw, syllables on work/syllable_onsets.npy). Chants 13-16, 33-36 = gang.
+
 ## Open for Jade
 - (DECIDED, queued, not started) **Face route B** (Jade 2026-12-03, page face_quality_local face-r1): rebuild the head as a clean
   retopologised game head with full face shapes (ARKit-style set incl. visemes for singing, real eyeballs + lids, jaw), 8-12 agent-days,

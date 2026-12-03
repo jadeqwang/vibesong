@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "soundFile": "/home/jade/Documents/vibesong/work/visemes/wav/line27.wav",
+    "duration": 3.23
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.08, "value": "B" },
+    { "start": 0.08, "end": 0.19, "value": "A" },
+    { "start": 0.19, "end": 0.59, "value": "B" },
+    { "start": 0.59, "end": 0.92, "value": "X" },
+    { "start": 0.92, "end": 1.18, "value": "B" },
+    { "start": 1.18, "end": 1.33, "value": "A" },
+    { "start": 1.33, "end": 1.74, "value": "C" },
+    { "start": 1.74, "end": 2.20, "value": "B" },
+    { "start": 2.20, "end": 2.24, "value": "C" },
+    { "start": 2.24, "end": 2.87, "value": "B" },
+    { "start": 2.87, "end": 3.22, "value": "F" },
+    { "start": 3.22, "end": 3.23, "value": "X" }
+  ]
+}

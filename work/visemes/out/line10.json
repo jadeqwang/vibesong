@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "soundFile": "/home/jade/Documents/vibesong/work/visemes/wav/line10.wav",
+    "duration": 5.50
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.81, "value": "X" },
+    { "start": 0.81, "end": 1.21, "value": "B" },
+    { "start": 1.21, "end": 1.33, "value": "A" },
+    { "start": 1.33, "end": 1.45, "value": "C" },
+    { "start": 1.45, "end": 2.29, "value": "B" },
+    { "start": 2.29, "end": 2.50, "value": "F" },
+    { "start": 2.50, "end": 2.64, "value": "D" },
+    { "start": 2.64, "end": 2.89, "value": "B" },
+    { "start": 2.89, "end": 2.95, "value": "C" },
+    { "start": 2.95, "end": 3.21, "value": "B" },
+    { "start": 3.21, "end": 3.35, "value": "F" },
+    { "start": 3.35, "end": 3.42, "value": "D" },
+    { "start": 3.42, "end": 3.49, "value": "B" },
+    { "start": 3.49, "end": 3.77, "value": "C" },
+    { "start": 3.77, "end": 4.12, "value": "B" },
+    { "start": 4.12, "end": 4.28, "value": "X" },
+    { "start": 4.28, "end": 5.17, "value": "B" },
+    { "start": 5.17, "end": 5.38, "value": "C" },
+    { "start": 5.38, "end": 5.45, "value": "B" },
+    { "start": 5.45, "end": 5.50, "value": "X" }
+  ]
+}

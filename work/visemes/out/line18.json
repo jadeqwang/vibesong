@@ -1,0 +1,9 @@
+{
+  "metadata": {
+    "soundFile": "/home/jade/Documents/vibesong/work/visemes/wav/line18.wav",
+    "duration": 1.08
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 1.08, "value": "X" }
+  ]
+}

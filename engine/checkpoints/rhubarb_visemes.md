@@ -1,0 +1,6 @@
+# Rhubarb visemes (2026-12-03)
+- Pipeline: work/visemes/run.py (cut stem lines +-0.15 s, 16 kHz mono 16-bit, Rhubarb 1.14.0 --extendedShapes GHX; EN = pocketSphinx + -d lyric text, ZH = -r phonetic), check.py/check2.py (sanity). Line table = work/aligned_refined.json (38 lines: 21 EN, 17 ZH; chants labelled singer "gang", lines 12/32 "jade+gang", rest "jade").
+- Outputs: work/visemes/visemes_song.json (cues trimmed to line span +-0.05 s, final X appended), rhubarb_to_arkit.json (proposal), check/*.png (lines 4,10,11 EN; 6,21,26 ZH), wav/ (gitignored by *.wav).
+- Alignment vs work/vocal_onsets.npy (nearest cue to each vocal onset): EN median 41 ms, 64% within 60 ms, 80% within 120 ms; ZH median 53 ms, 55% / 74%.
+- Known issues: EN pocketSphinx often starts the first word late (median +0.13 s, up to +0.6 s on lines 4,9,10,30,31); line 18 "because" came back all-X, replaced by a phonetic run; A/X appear over loud sound ~75% of closed time (phonetic A fires on syllable dips); EN m/b/p word starts showed closed A/X in 5/11 cases.
+- Mandarin: usable for jaw-open timing only; shapes are not phoneme-true. Better: pinyin-driven visemes from lyrics + syllable onsets (work/syllable_onsets.npy).

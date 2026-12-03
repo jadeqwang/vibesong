@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "soundFile": "/home/jade/Documents/vibesong/work/visemes/wav/line34.wav",
+    "duration": 1.40
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.11, "value": "X" },
+    { "start": 0.11, "end": 0.23, "value": "B" },
+    { "start": 0.23, "end": 0.31, "value": "A" },
+    { "start": 0.31, "end": 0.90, "value": "B" },
+    { "start": 0.90, "end": 0.97, "value": "C" },
+    { "start": 0.97, "end": 1.11, "value": "B" },
+    { "start": 1.11, "end": 1.18, "value": "H" },
+    { "start": 1.18, "end": 1.32, "value": "D" },
+    { "start": 1.32, "end": 1.39, "value": "B" },
+    { "start": 1.39, "end": 1.40, "value": "X" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "_comment": "PROPOSAL, untuned. Rhubarb 1.14.0 mouth shapes (README 'Mouth shapes') -> ARKit/Faceit blendshape weights (0..1). Apply per cue, ease between cues over ~60-80 ms. Always also set eyes/brows separately. Singing: scale jawOpen up ~1.2 on held notes.",
+ "source": "https://github.com/DanielSWolf/rhubarb-lip-sync#mouth-shapes",
+ "shapes": {
+  "X": {"rhubarb": "Idle/rest position; mouth closed (silence, also used for pauses)", "arkit": {"jawOpen": 0.0, "mouthClose": 0.0}},
+  "A": {"rhubarb": "Closed mouth for P, B, M sounds; slightly pressed lips, no teeth gap", "arkit": {"mouthClose": 0.7, "mouthPressLeft": 0.4, "mouthPressRight": 0.4, "jawOpen": 0.0, "mouthRollLower": 0.15, "mouthRollUpper": 0.1}},
+  "B": {"rhubarb": "Slightly open mouth, teeth together; K, S, T, EE (consonants and the EE vowel)", "arkit": {"jawOpen": 0.12, "mouthSmileLeft": 0.3, "mouthSmileRight": 0.3, "mouthStretchLeft": 0.25, "mouthStretchRight": 0.25, "mouthLowerDownLeft": 0.1, "mouthLowerDownRight": 0.1}},
+  "C": {"rhubarb": "Open mouth; EH, AE (as in 'bed', 'cat')", "arkit": {"jawOpen": 0.4, "mouthLowerDownLeft": 0.3, "mouthLowerDownRight": 0.3, "mouthUpperUpLeft": 0.15, "mouthUpperUpRight": 0.15, "mouthStretchLeft": 0.1, "mouthStretchRight": 0.1}},
+  "D": {"rhubarb": "Wide open mouth; AA (as in 'father')", "arkit": {"jawOpen": 0.85, "mouthLowerDownLeft": 0.4, "mouthLowerDownRight": 0.4, "mouthUpperUpLeft": 0.2, "mouthUpperUpRight": 0.2}},
+  "E": {"rhubarb": "Slightly rounded mouth; AO (as in 'off'), ER (as in 'bird')", "arkit": {"jawOpen": 0.3, "mouthFunnel": 0.45, "mouthPucker": 0.2}},
+  "F": {"rhubarb": "Puckered lips; UW, OW, W (as in 'you', 'show', 'way')", "arkit": {"jawOpen": 0.12, "mouthPucker": 0.85, "mouthFunnel": 0.5}},
+  "G": {"rhubarb": "Upper teeth touching the lower lip; F, V (extended shape)", "arkit": {"jawOpen": 0.1, "mouthRollLower": 0.7, "mouthUpperUpLeft": 0.35, "mouthUpperUpRight": 0.35, "mouthLowerDownLeft": 0.0, "mouthLowerDownRight": 0.0}},
+  "H": {"rhubarb": "Tongue raised behind upper teeth; long L (extended shape)", "arkit": {"jawOpen": 0.3, "tongueOut": 0.0, "mouthLowerDownLeft": 0.15, "mouthLowerDownRight": 0.15, "mouthStretchLeft": 0.1, "mouthStretchRight": 0.1}, "note": "ARKit's tongue shapes are limited (tongueOut only); H is approximated as a mid-open mouth, add a tongue bone/shape key if the Faceit rig has one."}
+ },
+ "notes": ["Phonetic mode sometimes emits A mid-phrase while the voice is loud (dips between syllables); consider treating A shorter than 80 ms as B.", "Mandarin: smile bias (mouthSmile) can be added to B for 'i' vowels."]
+}

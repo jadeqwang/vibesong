@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "soundFile": "/home/jade/Documents/vibesong/work/visemes/wav/line15.wav",
+    "duration": 0.82
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.20, "value": "X" },
+    { "start": 0.20, "end": 0.29, "value": "B" },
+    { "start": 0.29, "end": 0.36, "value": "C" },
+    { "start": 0.36, "end": 0.57, "value": "B" },
+    { "start": 0.57, "end": 0.78, "value": "C" },
+    { "start": 0.78, "end": 0.82, "value": "X" }
+  ]
+}

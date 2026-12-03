@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "soundFile": "/home/jade/Documents/vibesong/work/visemes/wav/line09.wav",
+    "duration": 3.14
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.78, "value": "X" },
+    { "start": 0.78, "end": 0.89, "value": "B" },
+    { "start": 0.89, "end": 0.96, "value": "C" },
+    { "start": 0.96, "end": 1.04, "value": "A" },
+    { "start": 1.04, "end": 1.24, "value": "C" },
+    { "start": 1.24, "end": 1.68, "value": "B" },
+    { "start": 1.68, "end": 1.83, "value": "D" },
+    { "start": 1.83, "end": 1.90, "value": "B" },
+    { "start": 1.90, "end": 2.40, "value": "X" },
+    { "start": 2.40, "end": 2.65, "value": "B" },
+    { "start": 2.65, "end": 2.79, "value": "C" },
+    { "start": 2.79, "end": 3.14, "value": "B" }
+  ]
+}
