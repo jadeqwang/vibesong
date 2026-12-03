@@ -302,3 +302,18 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 ## 2026-12-03 (Jade, after Fable's battle recommendation)
 - Battle 110.4-123.2: build the DANCE battle scored as SYNC with two menu bookends (FIGHT greyed -> DANCE at 110.4; recruit window at
   121.4), per docs/art_direction_half2_brief.md section 9. "For now": can change later if Fable recommends otherwise.
+
+## 2026-12-03 (Jade, page concepts_half2_local concepts-r1-2026-12-03)
+- Bugs: DESK-DRAWER STATIONERY bugs (direction 3: built from 2011 desk objects at real scale). "Really, really cool, especially since
+  the eraser is there"; a thematic/stylistic rhyme with rewind-take-two (~/Documents/rewind-take-two: Jade and alternate-timeline Jades
+  running through an Escher woodcut cityscape and sliding down books in a chase).
+- Eraser: "kept everything" (sleepy-faced block, grime of ghost drawings, stamps them back, pink underneath).
+- Charlie's eraser from 2011? Imply it, NO date (no "EST. 2011").
+- Drawn look (paper, pencil line, hatching, coloured pencil): yes, in-engine test on one room. Jade: "it would be really cool if every
+  action they took (playing music, dancing, solving puzzles) was actively causing the world to get vibecoded into completion."
+- One night (afternoon -> sunset -> blue hour -> night -> sunrise -> morning): yes, the whole night.
+- The turn: black void falls like a stage flat, world pops up: yes, one shot.
+- Bridge: Charlie's handwriting pressed into the blank page, handwriting-style rendering: yes.
+- Voxels: remove near the cast, keep far.
+- CC BY models: fine, add the credits.
+- (Card "software-bug dance identities" not answered.)
