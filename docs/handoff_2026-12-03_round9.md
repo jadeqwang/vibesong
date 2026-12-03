@@ -71,6 +71,14 @@ QuadWild-BiMDF v0.0.2 downloaded to ~/opt/dl/quadwild/x/ but NOT run (auto-mode 
 OK). It's the only candidate that might give real eye/mouth loops. None gave loops on the test input; the input (jade_down face crop:
 2.1k tris, open, hair shards fused at brows/eyes) is the bigger problem: separate a clean head from the hair first.
 
+## Faceit headless spike (2026-12-03; engine/checkpoints/faceit_headless_spike.md, bakeoff/faceit_spike/)
+Faceit runs fully headless (setup -> 52 ARKit shape keys in ~9 s, tools/run_all.sh). The one interactive step, landmark placement, is
+replaced by: CPU front render -> MediaPipe FaceLandmarker (free) -> 31/41 Faceit landmarks mapped, 10 warped -> +Y raycast projection.
+Gotchas: split eyes/teeth into one object per Faceit group; clear shape_keys.animation_data.action (faceit_bake_test_action) before
+render/export; init_retargeting's UI-redraw error is harmless. Default expression strengths are uneven (jawOpen too wide, eyeWide
+pulls the lid off the iris): tune per expression. Load PHONEMES + TONGUE too for singing. Main risk: MediaPipe on the stylised cute
+face; fallback = Jade nudges landmarks in a prepared GUI session (~5-10 min/character), then agents rerun headless.
+
 ## Open for Jade
 - (DECIDED, queued, not started) **Face route B** (Jade 2026-12-03, page face_quality_local face-r1): rebuild the head as a clean
   retopologised game head with full face shapes (ARKit-style set incl. visemes for singing, real eyeballs + lids, jaw), 8-12 agent-days,
