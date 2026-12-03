@@ -317,3 +317,13 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Voxels: remove near the cast, keep far.
 - CC BY models: fine, add the credits.
 - (Card "software-bug dance identities" not answered.)
+
+## 2026-12-03 (Jade, page mocap_free_local fm1-2026-12-03)
+- Max's FUNCTIONS power chord: real-guitarist body (middle take, pc_cb_dip) + strum-arm downstroke layer. Jade will email ZJU for
+  GVHMR commercial permission (Claude drafts the email). Until permission: look test only, not shippable.
+- Jade's poke: CMU 69_73 reach, fitted to her mark, hand IK for the last cm.
+- Tripod: CMU carry + set-down is "better than the in-house by leaps and bounds" but the legs go out and seem to glitch at the bottom.
+  Use CMU as the default for now; look for other CMU takes; check her suspicion that the asymmetrical starting leg position causes it.
+- Dance flavour: party dances. Fancy Charleston is good for Max; Jade's walking ant isn't bad but she wants more options.
+- Dance sources: CMU + 100STYLE (+ ACCAD) now; Jade is signing up for Mixamo and Rokoko (Claude recommends Mixamo first).
+- Other free CMU picks (plug, vault, cap throw/catch, trampoline, glide landing, typing): yes, build them into the scenes and show her.
