@@ -1,0 +1,830 @@
+{
+ "generated": "2026-12-03",
+ "agent": "mixamo/rokoko download agent",
+ "settings_mixamo": {
+  "format": "FBX Binary (.fbx)",
+  "skin": "Without Skin",
+  "fps": 30,
+  "keyframe_reduction": "none",
+  "in_place": false,
+  "character": "X Bot (Mixamo default)",
+  "sliders": "defaults (untouched)",
+  "trim": "full clip"
+ },
+ "licence_mixamo": {
+  "source": "Mixamo (Adobe)",
+  "terms": [
+   "https://community.adobe.com/questions-696/mixamo-faq-licensing-royalties-ownership-eula-and-tos-589400",
+   "https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html",
+   "https://www.adobe.com/legal/terms.html (s.17(C))"
+  ],
+  "commercial": true,
+  "credit_required": false,
+  "redistribution_of_raw_files": false,
+  "ai_clause": "ML/AI training, testing or improving prohibited (FAQ + General Terms 17(C)); guide-render use is not training"
+ },
+ "rokoko": {
+  "downloaded": 0,
+  "status": "blocked: free packs need a sign-up form with personal data + marketing-consent checkbox, or the Rokoko Studio desktop app (Motion Library). Needs Jade."
+ },
+ "clips": [
+  {
+   "slug": "guitar_playing",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/guitar_playing.fbx",
+   "bytes": 663440,
+   "category": "guitar",
+   "source": "mixamo",
+   "mixamo_name": "Guitar Playing",
+   "mixamo_description": "Playing A Guitar",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Playing%20A%20Guitar",
+   "frames": [
+    0,
+    143
+   ],
+   "seconds": 4.77,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Max: rock-guitar body for verse/FUNCTIONS look test (commercial-safe alternative to GVHMR pc_cb_dip)",
+   "why": "Only Mixamo electric-style guitar take: crouched, bobbing rock stance, both arms in guitar position. Hands/strum need IK layer."
+  },
+  {
+   "slug": "guitar_playing_bass",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/guitar_playing_bass.fbx",
+   "bytes": 814656,
+   "category": "guitar",
+   "source": "mixamo",
+   "mixamo_name": "Guitar Playing",
+   "mixamo_description": "Playing The Bass Guitar",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Playing%20The%20Bass%20Guitar",
+   "frames": [
+    0,
+    187
+   ],
+   "seconds": 6.23,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Max or Charlie: standing guitar groove alt; Charlie acoustic idle-play",
+   "why": "Upright, steadier stance than the rock take; good base for Charlie's acoustic or a calmer Max."
+  },
+  {
+   "slug": "jade_raise_the_roof",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/jade_raise_the_roof.fbx",
+   "bytes": 638800,
+   "category": "jade_party",
+   "source": "mixamo",
+   "mixamo_name": "Hip Hop Dancing",
+   "mixamo_description": "Female Hip Hop 'Raise The Roof' Dancing",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Female%20Hip%20Hop%20%27Raise%20The%20Roof%27%20Dancing",
+   "frames": [
+    0,
+    123
+   ],
+   "seconds": 4.1,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade party dance option",
+   "why": "Big readable arms-up party move, female performer, energetic."
+  },
+  {
+   "slug": "jade_around_the_world",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/jade_around_the_world.fbx",
+   "bytes": 572384,
+   "category": "jade_party",
+   "source": "mixamo",
+   "mixamo_name": "Jazz Dancing",
+   "mixamo_description": "Female Jazz Dancing 'Around The World' (non-loop)",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Female%20Jazz%20Dancing%20%27Around%20The%20World%27",
+   "frames": [
+    0,
+    82
+   ],
+   "seconds": 2.73,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade party dance option",
+   "why": "Showy jazz arm circles, fun at stage distance."
+  },
+  {
+   "slug": "jade_running_man",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/jade_running_man.fbx",
+   "bytes": 1208288,
+   "category": "jade_party",
+   "source": "mixamo",
+   "mixamo_name": "Dancing Running Man",
+   "mixamo_description": "Dancing The Running Man",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Dancing%20The%20Running%20Man",
+   "frames": [
+    0,
+    325
+   ],
+   "seconds": 10.83,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade (or group) party dance option",
+   "why": "Classic recognisable party step, steady on-beat."
+  },
+  {
+   "slug": "jade_shimmy",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/jade_shimmy.fbx",
+   "bytes": 1213168,
+   "category": "jade_party",
+   "source": "mixamo",
+   "mixamo_name": "Hip Hop Dancing",
+   "mixamo_description": "Hip Hop Dancing Shimmy",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Hip%20Hop%20Dancing%20Shimmy",
+   "frames": [
+    0,
+    359
+   ],
+   "seconds": 11.97,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade party dance option",
+   "why": "Shoulder shimmy, bouncy, works in mid shots."
+  },
+  {
+   "slug": "jade_northern_soul",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/jade_northern_soul.fbx",
+   "bytes": 1614352,
+   "category": "jade_party",
+   "source": "mixamo",
+   "mixamo_name": "Northern Soul Dance",
+   "mixamo_description": "Basic Northern Soul Step",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Basic%20Northern%20Soul%20Step",
+   "frames": [
+    0,
+    482
+   ],
+   "seconds": 16.07,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade party dance option",
+   "why": "Retro footwork step; pairs with Max's Charleston era vibe."
+  },
+  {
+   "slug": "jade_samba_funky_pocoto",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/jade_samba_funky_pocoto.fbx",
+   "bytes": 2446576,
+   "category": "jade_party",
+   "source": "mixamo",
+   "mixamo_name": "Samba Dancing",
+   "mixamo_description": "Samba Funky Pocoto Variation 1",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Samba%20Funky%20Pocoto%20Variation%201",
+   "frames": [
+    0,
+    836
+   ],
+   "seconds": 27.87,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade party dance option (long take)",
+   "why": "Long energetic take; lots of usable windows."
+  },
+  {
+   "slug": "jade_house_dance_v2",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/jade_house_dance_v2.fbx",
+   "bytes": 2440384,
+   "category": "jade_party",
+   "source": "mixamo",
+   "mixamo_name": "House Dancing",
+   "mixamo_description": "House Dance Variation Two",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=House%20Dance%20Variation%20Two",
+   "frames": [
+    0,
+    785
+   ],
+   "seconds": 26.17,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade party dance option",
+   "why": "Club/house footwork, high energy."
+  },
+  {
+   "slug": "jade_rockette_kick",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/jade_rockette_kick.fbx",
+   "bytes": 663600,
+   "category": "jade_party",
+   "source": "mixamo",
+   "mixamo_name": "Jazz Dancing",
+   "mixamo_description": "Female Jazz Dancing 'Rockette Kick'",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Female%20Jazz%20Dancing%20%27Rockette%20Kick%27",
+   "frames": [
+    0,
+    163
+   ],
+   "seconds": 5.43,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade party dance / finale kick line with bugs",
+   "why": "Kick line reads instantly; doubles as a unison finale."
+  },
+  {
+   "slug": "charlie_just_listening",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/charlie_just_listening.fbx",
+   "bytes": 1710816,
+   "category": "charlie",
+   "source": "mixamo",
+   "mixamo_name": "Hip Hop Dancing",
+   "mixamo_description": "Hip Hop Just Listening Dancing Variation",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Hip%20Hop%20Just%20Listening%20Dancing%20Variation",
+   "frames": [
+    0,
+    557
+   ],
+   "seconds": 18.57,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Charlie: cool minimal groove (hands near hips, swap to pockets)",
+   "why": "Low-effort head-nod groove matches hands-in-pockets cool."
+  },
+  {
+   "slug": "charlie_side_to_side",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/charlie_side_to_side.fbx",
+   "bytes": 1417952,
+   "category": "charlie",
+   "source": "mixamo",
+   "mixamo_name": "Hip Hop Dancing",
+   "mixamo_description": "Hip Hop Dancing Side To Side",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Hip%20Hop%20Dancing%20Side%20To%20Side",
+   "frames": [
+    0,
+    409
+   ],
+   "seconds": 13.63,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Charlie dance option",
+   "why": "Relaxed side-to-side two-step; arms easy to pin to pockets."
+  },
+  {
+   "slug": "charlie_slide_hiphop",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/charlie_slide_hiphop.fbx",
+   "bytes": 1626448,
+   "category": "charlie",
+   "source": "mixamo",
+   "mixamo_name": "Slide Hip Hop Dance",
+   "mixamo_description": "Slide Hip Hop Dance Variation One",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Slide%20Hip%20Hop%20Dance%20Variation%20One",
+   "frames": [
+    0,
+    519
+   ],
+   "seconds": 17.3,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Charlie dance option",
+   "why": "Smooth slides, cool rather than showy."
+  },
+  {
+   "slug": "charlie_moonwalk_hiphop",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/charlie_moonwalk_hiphop.fbx",
+   "bytes": 1683888,
+   "category": "charlie",
+   "source": "mixamo",
+   "mixamo_name": "Hip Hop Dancing",
+   "mixamo_description": "Hip Hop Dance Moonwalk",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Hip%20Hop%20Dance%20Moonwalk",
+   "frames": [
+    0,
+    517
+   ],
+   "seconds": 17.23,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Charlie signature move option",
+   "why": "A moonwalk is a cool, upper-body-quiet move."
+  },
+  {
+   "slug": "group_silly_twist",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/group_silly_twist.fbx",
+   "bytes": 612288,
+   "category": "group_unison",
+   "source": "mixamo",
+   "mixamo_name": "Silly Dancing",
+   "mixamo_description": "Silly Dancing The Twist",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Silly%20Dancing%20The%20Twist",
+   "frames": [
+    0,
+    163
+   ],
+   "seconds": 5.43,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Group unison / bugs in sync",
+   "why": "Simple, symmetric, everyone can do it in sync."
+  },
+  {
+   "slug": "group_shim_sham_v1",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/group_shim_sham_v1.fbx",
+   "bytes": 2168080,
+   "category": "group_unison",
+   "source": "mixamo",
+   "mixamo_name": "Swing Dancing",
+   "mixamo_description": "Swing Dance Shim Sham Variation 1",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Swing%20Dance%20Shim%20Sham%20Variation%201",
+   "frames": [
+    0,
+    741
+   ],
+   "seconds": 24.7,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Group unison line dance (swing era matches Max's Charleston)",
+   "why": "The Shim Sham is literally a unison line dance."
+  },
+  {
+   "slug": "group_maraschino_step",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/group_maraschino_step.fbx",
+   "bytes": 629072,
+   "category": "group_unison",
+   "source": "mixamo",
+   "mixamo_name": "Dancing Maraschino Step",
+   "mixamo_description": "Dancing The Maraschino Step",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Dancing%20The%20Maraschino%20Step",
+   "frames": [
+    0,
+    97
+   ],
+   "seconds": 3.23,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Group unison",
+   "why": "Novelty step, cheerful, simple."
+  },
+  {
+   "slug": "group_shopping_cart",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/group_shopping_cart.fbx",
+   "bytes": 1519648,
+   "category": "group_unison",
+   "source": "mixamo",
+   "mixamo_name": "Shopping Cart Dance",
+   "mixamo_description": "Shopping Cart Silly Dance",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Shopping%20Cart%20Silly%20Dance",
+   "frames": [
+    0,
+    478
+   ],
+   "seconds": 15.93,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Group unison (comic)",
+   "why": "Comic party move readable on small bug bodies."
+  },
+  {
+   "slug": "group_hokey_pokey",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/group_hokey_pokey.fbx",
+   "bytes": 1247600,
+   "category": "group_unison",
+   "source": "mixamo",
+   "mixamo_name": "Hokey Pokey",
+   "mixamo_description": "Doing The Hokey Pokey",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Doing%20The%20Hokey%20Pokey",
+   "frames": [
+    0,
+    350
+   ],
+   "seconds": 11.67,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Group unison / bugs learning the steps",
+   "why": "Call-and-response feel suits 'bugs get in sync'."
+  },
+  {
+   "slug": "victory_strut_walk",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/victory_strut_walk.fbx",
+   "bytes": 378512,
+   "category": "victory",
+   "source": "mixamo",
+   "mixamo_name": "Strut Walking",
+   "mixamo_description": "Male Strut Walk (In Place OFF)",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Male%20Strut%20Walk",
+   "frames": [
+    0,
+    43
+   ],
+   "seconds": 1.43,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Victory dance-walk (Max proud strut)",
+   "why": "Proud swagger walk with root motion."
+  },
+  {
+   "slug": "victory_joyful_jump",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/victory_joyful_jump.fbx",
+   "bytes": 470064,
+   "category": "victory",
+   "source": "mixamo",
+   "mixamo_name": "Joyful Jump",
+   "mixamo_description": "Ecstatic Jumping With Both Legs And Arms",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Ecstatic%20Jumping%20With%20Both%20Legs%20And%20Arms",
+   "frames": [
+    0,
+    56
+   ],
+   "seconds": 1.87,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Victory jump / battle win beat",
+   "why": "Big celebratory jump."
+  },
+  {
+   "slug": "victory_happy_walk",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/victory_happy_walk.fbx",
+   "bytes": 387152,
+   "category": "victory",
+   "source": "mixamo",
+   "mixamo_name": "Happy Walk",
+   "mixamo_description": "Happy Walking Forward (In Place OFF)",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Happy%20Walking%20Forward",
+   "frames": [
+    0,
+    33
+   ],
+   "seconds": 1.1,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Victory dance-walk (Jade / bugs)",
+   "why": "Bouncy happy walk with root motion."
+  },
+  {
+   "slug": "bug_cabbage_patch",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/bug_cabbage_patch.fbx",
+   "bytes": 572912,
+   "category": "bugs",
+   "source": "mixamo",
+   "mixamo_name": "Silly Dancing",
+   "mixamo_description": "Silly Dancing The Cabbage Patch",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Silly%20Dancing%20The%20Cabbage%20Patch",
+   "frames": [
+    0,
+    115
+   ],
+   "seconds": 3.83,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Bug dance (clumsy/comic)",
+   "why": "Goofy, loopy arms; great off-beat start."
+  },
+  {
+   "slug": "bug_robot_hiphop",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/bug_robot_hiphop.fbx",
+   "bytes": 1529232,
+   "category": "bugs",
+   "source": "mixamo",
+   "mixamo_name": "Robot Hip Hop Dance",
+   "mixamo_description": "Robot Hip Hop Dance Variation One",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Robot%20Hip%20Hop%20Dance%20Variation%20One",
+   "frames": [
+    0,
+    463
+   ],
+   "seconds": 15.43,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Bug dance: robot/popping (binder-clip beetle?)",
+   "why": "Mechanical robot moves fit stationery bugs."
+  },
+  {
+   "slug": "bug_tut_hiphop",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/bug_tut_hiphop.fbx",
+   "bytes": 1592896,
+   "category": "bugs",
+   "source": "mixamo",
+   "mixamo_name": "Tut Hip Hop Dance",
+   "mixamo_description": "Tut Hip Hop Dance Variation One",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Tut%20Hip%20Hop%20Dance%20Variation%20One",
+   "frames": [
+    0,
+    508
+   ],
+   "seconds": 16.93,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Bug dance: tutting (paper-clip caterpillar angles?)",
+   "why": "Angular arm geometry reads on thin bodies."
+  },
+  {
+   "slug": "bug_locking_hiphop",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/bug_locking_hiphop.fbx",
+   "bytes": 1609008,
+   "category": "bugs",
+   "source": "mixamo",
+   "mixamo_name": "Locking Hip Hop Dance",
+   "mixamo_description": "Locking Hip Hop Dance Variation Two",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Locking%20Hip%20Hop%20Dance%20Variation%20Two",
+   "frames": [
+    0,
+    510
+   ],
+   "seconds": 17.0,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Bug dance: popping/locking freezes",
+   "why": "Hits and freezes = easy to place on/off beat."
+  },
+  {
+   "slug": "bug_chicken_dance",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/bug_chicken_dance.fbx",
+   "bytes": 692080,
+   "category": "bugs",
+   "source": "mixamo",
+   "mixamo_name": "Chicken Dance",
+   "mixamo_description": "Doing The Chicken Dance",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Doing%20The%20Chicken%20Dance",
+   "frames": [
+    0,
+    143
+   ],
+   "seconds": 4.77,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Bug dance (comic, wing flaps for moth/firefly)",
+   "why": "Flapping arms = wings."
+  },
+  {
+   "slug": "bug_timid_dancing",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/bug_timid_dancing.fbx",
+   "bytes": 1261152,
+   "category": "bugs",
+   "source": "mixamo",
+   "mixamo_name": "Hip Hop Dancing",
+   "mixamo_description": "Timid Dancing",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Timid%20Dancing",
+   "frames": [
+    0,
+    391
+   ],
+   "seconds": 13.03,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Bug off-beat start (shy, unsure)",
+   "why": "Hesitant, small dance: the 'not in sync yet' state."
+  },
+  {
+   "slug": "bug_trip_forward_walk",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/bug_trip_forward_walk.fbx",
+   "bytes": 576160,
+   "category": "bugs",
+   "source": "mixamo",
+   "mixamo_name": "Tripping",
+   "mixamo_description": "Tripping Forward While Walking",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Tripping%20Forward%20While%20Walking",
+   "frames": [
+    0,
+    83
+   ],
+   "seconds": 2.77,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Bug trip + recover",
+   "why": "Trip mid-walk and catch balance."
+  },
+  {
+   "slug": "bug_jog_stumble",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/bug_jog_stumble.fbx",
+   "bytes": 394720,
+   "category": "bugs",
+   "source": "mixamo",
+   "mixamo_name": "Jogging Stumble",
+   "mixamo_description": "Brief Stumble While Jogging",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Brief%20Stumble%20While%20Jogging",
+   "frames": [
+    0,
+    35
+   ],
+   "seconds": 1.17,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Bug stumble + recover (short)",
+   "why": "Short stumble that recovers into motion."
+  },
+  {
+   "slug": "bug_edge_slip_recover",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/bug_edge_slip_recover.fbx",
+   "bytes": 543072,
+   "category": "bugs",
+   "source": "mixamo",
+   "mixamo_name": "Edge Slip",
+   "mixamo_description": "Slipping Off An Edge Then Regaining Balance",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Slipping%20Off%20An%20Edge%20Then%20Regaining%20Balance",
+   "frames": [
+    0,
+    74
+   ],
+   "seconds": 2.47,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Bug slips at desk edge, recovers",
+   "why": "Arm-windmill balance recovery, comic."
+  },
+  {
+   "slug": "obj_put_down",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_put_down.fbx",
+   "bytes": 1111776,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Putting Down",
+   "mixamo_description": "Putting Down An Object",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Putting%20Down%20An%20Object",
+   "frames": [
+    0,
+    310
+   ],
+   "seconds": 10.33,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Tripod set-down (alt to CMU 69_70 squat glitch)",
+   "why": "Clean bend-and-place; compare legs at the bottom vs CMU."
+  },
+  {
+   "slug": "obj_lift_heavy",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_lift_heavy.fbx",
+   "bytes": 1120832,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Lifting Object",
+   "mixamo_description": "Lifting A Heavy Object With Both Hands",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Lifting%20A%20Heavy%20Object%20With%20Both%20Hands",
+   "frames": [
+    0,
+    345
+   ],
+   "seconds": 11.5,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Tripod pick-up (both hands)",
+   "why": "Two-hand lift for a tall object."
+  },
+  {
+   "slug": "obj_holding_walk",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_holding_walk.fbx",
+   "bytes": 414448,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Holding Walk",
+   "mixamo_description": "Holding An Object While Walking (In Place OFF)",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Holding%20An%20Object%20While%20Walking",
+   "frames": [
+    0,
+    41
+   ],
+   "seconds": 1.37,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Tripod carry walk",
+   "why": "Carry walk to splice between lift and set-down."
+  },
+  {
+   "slug": "obj_button_push",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_button_push.fbx",
+   "bytes": 587168,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Button Pushing",
+   "mixamo_description": "Pushing A Button With The Right Hand",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Pushing%20A%20Button%20With%20The%20Right%20Hand",
+   "frames": [
+    0,
+    97
+   ],
+   "seconds": 3.23,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade's poke at the cog / any button press",
+   "why": "Single clean right-hand press."
+  },
+  {
+   "slug": "obj_typing_seated",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_typing_seated.fbx",
+   "bytes": 1607216,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Typing",
+   "mixamo_description": "Sitting At A Computer And Typing",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Sitting%20At%20A%20Computer%20And%20Typing",
+   "frames": [
+    0,
+    494
+   ],
+   "seconds": 16.47,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Typing (seated only; CMU 79_85 is standing)",
+   "why": "Only Mixamo typing take; seated."
+  },
+  {
+   "slug": "obj_vault_one_hand",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_vault_one_hand.fbx",
+   "bytes": 394720,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Jumping",
+   "mixamo_description": "Male Jumping Over An Obstacle With 1 Hand Planted",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Male%20Jumping%20Over%20An%20Obstacle%20With%201%20Hand%20Planted",
+   "frames": [
+    0,
+    35
+   ],
+   "seconds": 1.17,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Jade vault (CMU has no hand-plant vault)",
+   "why": "Real hand-plant vault: fills the CMU gap."
+  },
+  {
+   "slug": "obj_throw_standing",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_throw_standing.fbx",
+   "bytes": 511904,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Throw",
+   "mixamo_description": "Throwing An Object From A Standard Pose",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Throwing%20An%20Object%20From%20A%20Standard%20Pose",
+   "frames": [
+    0,
+    66
+   ],
+   "seconds": 2.2,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Charlie cap throw",
+   "why": "Standing throw from neutral pose."
+  },
+  {
+   "slug": "obj_catch_pop_fly",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_catch_pop_fly.fbx",
+   "bytes": 951056,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Baseball Catcher",
+   "mixamo_description": "Baseball Catcher Pop Fly",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Baseball%20Catcher%20Pop%20Fly",
+   "frames": [
+    0,
+    275
+   ],
+   "seconds": 9.17,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Catch (overhead) - pair with throw",
+   "why": "Overhead catch; trim the crouch start if needed."
+  },
+  {
+   "slug": "obj_landing_from_jump",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_landing_from_jump.fbx",
+   "bytes": 500560,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Landing",
+   "mixamo_description": "Landing From Jump",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Landing%20From%20Jump",
+   "frames": [
+    0,
+    63
+   ],
+   "seconds": 2.1,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Glide landing",
+   "why": "Clean land into stand."
+  },
+  {
+   "slug": "obj_hard_landing",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_hard_landing.fbx",
+   "bytes": 518912,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Hard Landing",
+   "mixamo_description": "Mid-Air Falling To A Hard Landing (non game-blend)",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Mid-Air%20Falling%20To%20A%20Hard%20Landing",
+   "frames": [
+    0,
+    75
+   ],
+   "seconds": 2.5,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Glide landing (heavier) / trampoline dismount",
+   "why": "Falling idle into a heavy landing."
+  },
+  {
+   "slug": "obj_jump_in_place",
+   "file": "bakeoff/free_mocap/dl/mixamo/batch1/obj_jump_in_place.fbx",
+   "bytes": 508112,
+   "category": "objects",
+   "source": "mixamo",
+   "mixamo_name": "Jump",
+   "mixamo_description": "Jumping In Place",
+   "page": "https://www.mixamo.com/#/?type=Motion%2CMotionPack&query=Jumping%20In%20Place",
+   "frames": [
+    0,
+    65
+   ],
+   "seconds": 2.17,
+   "n_bones": null,
+   "meshes": null,
+   "intended_use": "Trampoline bounce (loop the airborne part)",
+   "why": "Simple vertical jump; loopable."
+  }
+ ]
+}
