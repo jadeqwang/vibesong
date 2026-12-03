@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Act 3 in Godot: decisions</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Vibesong: open decisions for Jade</title>
 <style>
   :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
   * { box-sizing:border-box; }
@@ -42,18 +42,25 @@
   #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
   #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
   details.done .card { opacity:.85; }
+  pre.cmd { background:#2b2824; color:#f6f1e6; font:13px/1.45 ui-monospace, Menlo, monospace; padding:8px 10px; margin:4px 0; white-space:pre-wrap; word-break:break-all; border-radius:3px; }
+  .cmdrow { display:flex; gap:8px; align-items:flex-start; } .cmdrow pre { flex:1; } .cmdrow button { font-size:13px; padding:4px 10px; margin-top:4px; }
+  .card.todo { border-left-style:dashed; }
+  .kind { font:12px ui-monospace, Menlo, monospace; color:#fff; background:var(--gold); padding:1px 6px; border-radius:2px; }
+  td.l { text-align:left; }
 </style></head><body>
 <header>
-  <h1>Act 3 in Godot: decisions for Jade</h1>
-  <span class="ver">page stage-2026-12-03</span>
+  <h1>Vibesong: everything waiting on you</h1>
+  <span class="ver">page open-2026-12-03</span>
   <span class="count" id="count"></span>
   <button class="primary" onclick="exportAnswers()">Copy my answers</button>
 </header>
 <main>
-  <p class="note">2026-12-03, round 5 of this page: the stage and your first battle turn. Only open questions are shown; earlier answers are folded
-  away at the bottom. Pick an option or write a note, then press "Copy my answers" and paste the result into the chat. Local page, nothing published.</p>
+  <p class="note">2026-12-03. One page for every open question: the Godot stage (newest) first, then the paint run and the mocap purchase
+  (moved here from the motion swap page), then two small jobs. Decided items are folded away at the bottom. Click a card's video, then
+  <b>V</b> = next version, <b>space</b> = play/pause. Pick an option or write a note, then "Copy my answers" and paste into the chat.
+  Local page, nothing published.</p>
 
-  <div class="card" id="stage_look">
+  <div class="card" id="stage_look" data-off="107.1667" data-start="1">
     <h3><span class="t">107.15-112.43</span> The stage and the first battle turn in Godot: does it look right?</h3>
     <p class="ctx">New: from 世界 是我的舞台 to the cut after "let's dance", in Godot with the smooth band. The paper card 05 (107.23-109.6) is the
     master's own video. Then the band on the stage under the three coloured spots (gold you, rose Charlie, teal Max) with 舞台, Charlie on his
@@ -62,12 +69,12 @@
     like the master (thrown 1.3x, spare 2x), as you asked. The band still moves with the master's motion; the new canonical walks you picked
     replace it in a later pass, and <b>verse 2 will change when that lands</b> (this clip still uses the old verse-2 motion so it stays consistent).
     Keys: <b>V</b> = switch version, <b>space</b> = play/pause.</p>
-    <div class="bar"><span class="lbl">version</span><button id="n0">engine (master v4.8b)</button><button id="n1">Godot (st1)</button><button id="n2">side by side</button></div>
-    <div class="stage" id="stage"></div>
-    <div class="bar"><span class="lbl">jump</span><button id="j0">107.17 end of verse 2</button><button id="j1">107.23 card 05</button><button id="j2">109.63 band on stage</button><button id="j3">110.47 battle line</button><button id="j4">111.24 let's dance</button><button id="j5">111.67 front-on</button>
-      <span class="lbl" style="margin-left:14px">speed</span><button id="s0">1x</button><button id="s1">0.5x</button><button id="s2">0.25x</button></div>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">engine (master v4.8b)</button><button data-v="1">Godot (st1)</button><button data-v="2">side by side</button></div>
+    <div class="stage"></div>
+    <div class="bar"><span class="lbl">jump</span><button data-t="107.1667">107.17 end of verse 2</button><button data-t="107.24">107.23 card 05</button><button data-t="109.64">109.63 band on stage</button><button data-t="110.47">110.47 battle line</button><button data-t="111.24">111.24 let's dance</button><button data-t="111.67">111.67 front-on</button>
+      <span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div>
     <details class="more"><summary>Watch it run on from verse 2 (94.2-112.4, Godot only)</summary>
-      <video controls preload="none" style="width:960px;max-width:100%" src="media/godot_v2st1.mp4?v=stage-2026-12-03"></video></details>
+      <video controls preload="none" style="width:960px;max-width:100%" src="media/godot_v2st1.mp4?v=open-2026-12-03"></video></details>
     <div class="opts">
       <label><input type="radio" name="stage_look" value="0"> Looks right: carry on into the rest of the battle (112.47 onward) the same way<span class="rec">suggested</span></label>
       <label><input type="radio" name="stage_look" value="1"> Not yet: something looks off (say what and when in the note)</label>
@@ -105,6 +112,64 @@ darker for one frame at 109.8 and 110.6, Godot's does not.</p>
     <textarea placeholder="Notes (optional)" data-id="stage_groove"></textarea>
   </div>
 
+<div class="card" id="paint_follow" data-off="81.4" data-start="0"><h3><span class="t">92.0-93.0</span> Jade&#x27;s paint run: paint and camera now follow her</h3><p class="ctx">From the motion swap page (ms2). Your ms1 answer (a). The paint and the closing follow camera now read the body Godot shows (her Skip at her own pace) instead of the old 5 m/s sprint path; the paint starts only when her pencil hand reaches the plank. Honest finding while checking it: with her natural Skip she reaches the plank just as the dance insert cuts in (93.0), so in the 3D frames before and after look almost the same. The rainbow strip on the end of the fallen plank (92.86-92.97) is not her paint: it is the plank&#x27;s own colour edge and the master has it too. The pull-back shot over the receiver is framed on the receiver in the master, so the camera there is unchanged; the follow camera only matters in the last frame before the insert.</p><div class="bar"><span class="lbl">version</span><button data-v="0">before (ms1)</button><button data-v="1">after</button><button data-v="2">side by side</button></div><div class="stage"></div><div class="bar"><span class="lbl">jump</span><button data-t="91.2">91.2 push-off</button><button data-t="92.0">92.0 run</button><button data-t="92.6">92.6</button><button data-t="92.86">92.86 slab falls</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="opts"><label><input type="radio" name="paint_follow" value="0"> Fine as it is (paint follows her; nothing runs ahead)<span class="rec">suggested</span></label><label><input type="radio" name="paint_follow" value="1"> Start her run earlier so she visibly paints before the insert</label><label><input type="radio" name="paint_follow" value="2"> Notes</label></div><textarea placeholder="Notes (optional)" data-id="paint_follow"></textarea></div>
+<div class="card" id="mocap_buy"><h3><span class="t">shopping list</span> Real mocap for the power chord and the object interactions: buy these?</h3><p class="ctx">From the motion swap page (ms2). You asked for real mocap instead of in-house keying. No free guitar mocap allows commercial use, so the power chord needs a paid pack; the free CMU library (commercial use OK) and Quaternius (CC0) cover most object interactions. ONE purchase: (1) IM3D &quot;MetaHuman Cinema Pack: Music Mocap&quot; (Fab) $99.99: guitar + rap + crowd/victory for the battle; its listing says &quot;AI usage: No&quot;, so ask the seller first whether renders used as guides for video models are OK (fallback: spaceblock &quot;Music Performer Animation Pack&quot; $40.99). (2) Quick Motion &quot;NPC Carry &amp; Lift Kit&quot; (Fab) $7.99: tripod pick-up / carry / put-down. Core total $107.98. Optional: XM3 Object Interaction #01 $28.99 (reach / press detail), MC Skydive $39.99 (only if CMU drops don&#x27;t read as a parachute landing). Nothing has been built on paid data; the free picks (CMU, Quaternius) can start now.</p><details class="more"><summary>numbers (QA)</summary><table><tr><th>interaction</th><th>free (CMU: commercial use OK, no raw redistribution; Quaternius CC0)</th><th>paid</th><th>pick</th></tr>
+<tr><td>Max power chord (FUNCTIONS)</td><td>none usable</td><td>IM3D Music Mocap $99.99 (36 guitar clips) / spaceblock Music Performer $40.99 (5 electric)</td><td>IM3D</td></tr>
+<tr><td>Jade poke (crouch + press)</td><td>CMU 69_70 squat, 15_07 reach</td><td>XM3 Object Interaction #01 $28.99</td><td>CMU + last-cm hand IK</td></tr>
+<tr><td>tripod pick up / carry / plant</td><td>CMU 69_70-75, 111_36, 113_26, 69_68/72</td><td>Quick Motion Carry &amp; Lift Kit $7.99</td><td>carry kit</td></tr>
+<tr><td>vault flip, Max's lift hop</td><td>CMU 88_02, 83_03, 13_35; Quaternius parkour</td><td>none good</td><td>CMU</td></tr>
+<tr><td>pencil slashes</td><td>Quaternius UAL2 melee combos; CMU 02_07-09</td><td>-</td><td>Quaternius</td></tr>
+<tr><td>Max plug-in</td><td>CMU 62_24 (bolt in)</td><td>XM3 reaches</td><td>CMU</td></tr>
+<tr><td>Charlie cap throw / catch / tip</td><td>CMU 124_09 frisbee, 141_10 / 22_22 catch, 79_28 / 80_22 cap</td><td>-</td><td>CMU</td></tr>
+<tr><td>trampoline bounce, glide landing</td><td>CMU 49_02; 82_02-04 ledge drop</td><td>MC Skydive (Unity) $39.99</td><td>CMU first</td></tr>
+<tr><td>battle: rap, celebration, victory</td><td>CMU 142_08/09, 79_69 (joy)</td><td>IM3D (52 rap, 87 crowd clips)</td><td>IM3D</td></tr>
+<tr><td>typing, giant-pencil hold</td><td>CMU 79_85; Quaternius two-hand idle</td><td>-</td><td>free</td></tr></table>
+<p class="note">From listing text and catalogue descriptions only: no preview was watched. Fab listings marked "AI usage: No" (IM3D, XM3) need the seller's OK for renders used as guides for video models.</p></details><div class="opts"><label><input type="radio" name="mocap_buy" value="0"> Buy the core two ($107.98) once IM3D confirms the AI use<span class="rec">suggested</span></label><label><input type="radio" name="mocap_buy" value="1"> Core + both optional packs ($176.96)</label><label><input type="radio" name="mocap_buy" value="2"> Free only for now</label></div><textarea placeholder="Notes (optional)" data-id="mocap_buy"></textarea></div>
+<div class="card todo" id="quadwild_run"><h3><span class="kind">to-do</span> QuadWild: please run two commands</h3>
+<p class="ctx">Not a decision, a job for you. QuadWild-BiMDF's prep step worked on both clean test heads (MakeHuman and yours). The next step,
+building the quads, has to be run by you: auto mode won't let agents run downloaded programs. Send each line as its own message
+starting with <b>!</b> (one at a time).</p>
+<div class="cmdrow"><pre class="cmd">! cd ~/opt/dl/quadwild/x &amp;&amp; ./quad_from_patches /home/jade/Documents/vibesong/bakeoff/remesh_spike/qw/mh/makehuman_head_rem_p0.obj 1 config/main_config/flow.txt</pre><button class="cp">Copy</button></div>
+<div class="cmdrow"><pre class="cmd">! cd ~/opt/dl/quadwild/x &amp;&amp; ./quad_from_patches /home/jade/Documents/vibesong/bakeoff/remesh_spike/qw/jade/jade_clean_rem_p0.obj 1 config/main_config/flow.txt</pre><button class="cp">Copy</button></div>
+<div class="opts"><label><input type="radio" name="quadwild_run" value="0"> Ran both<span class="rec">suggested</span></label><label><input type="radio" name="quadwild_run" value="1"> Skip QuadWild, use Instant Meshes</label><label><input type="radio" name="quadwild_run" value="2"> Notes</label></div>
+<textarea placeholder="Notes (optional)" data-id="quadwild_run"></textarea></div>
+<div class="card" id="scratch_cleanup"><h3><span class="t">disk</span> Delete this round's scratch renders (4.9G)?</h3>
+<p class="ctx">Test renders and check frames from the drop, verse 2 and stage rounds. All can be re-rendered, all are git-ignored, and no review
+page links to any of them (checked every docs/pages/*/index.html). Nothing has been deleted.</p>
+<details class="more"><summary>The list (sizes from du -sh)</summary><table>
+<tr><th>path</th><th>size</th><th>what</th></tr>
+<tr><td>bakeoff/godot_native/out/drop3</td><td>1.3G</td><td class="l">drop3 render (superseded by drop3b)</td></tr>
+<tr><td>bakeoff/godot_native/out/d3fhS, d3fhO</td><td>4.2M</td><td class="l">drop3 checks</td></tr>
+<tr><td>bakeoff/godot_native/out/d3m</td><td>152M</td><td class="l">drop3 checks</td></tr>
+<tr><td>bakeoff/godot_native/out/d3g</td><td>132M</td><td class="l">drop3 checks</td></tr>
+<tr><td>bakeoff/godot_native/out/w_a2* (5)</td><td>115M</td><td class="l">world tests</td></tr>
+<tr><td>bakeoff/godot_native/out/w_rtest* (2)</td><td>107M</td><td class="l">world tests</td></tr>
+<tr><td>bakeoff/godot_native/out/w_v2* (23 incl. logs)</td><td>236M</td><td class="l">verse 2 world tests</td></tr>
+<tr><td>bakeoff/godot_native/out/v2look* (29)</td><td>35M</td><td class="l">verse 2 look tests (+2 small debug scripts)</td></tr>
+<tr><td>bakeoff/godot_native/out/v2fx* (11)</td><td>59M</td><td class="l">verse 2 effect tests</td></tr>
+<tr><td>bakeoff/godot_native/out/v2w1* (4)</td><td>563M</td><td class="l">verse 2 first render</td></tr>
+<tr><td>bakeoff/godot_native/out/v2f1* (4)</td><td>560M</td><td class="l">verse 2 render (superseded by v2f2)</td></tr>
+<tr><td>bakeoff/godot_native/out/st_ovl_mball</td><td>815M</td><td class="l">stage overlay tests</td></tr>
+<tr><td>bakeoff/godot_native/out/st_ovl_check, st_ovl_540</td><td>133M</td><td class="l">stage overlay tests</td></tr>
+<tr><td>bakeoff/godot_native/out/w_st1, w_st1v, w_st2, w_streg</td><td>10M</td><td class="l">stage world tests</td></tr>
+<tr><td>bakeoff/godot_native/out/stfx0, stfx1, stfx2</td><td>15M</td><td class="l">stage effect tests</td></tr>
+<tr><td>bakeoff/godot_native/out/stlook_* (11), st_look</td><td>33M</td><td class="l">stage look tests</td></tr>
+<tr><td>bakeoff/godot_native/out/stw1* (5)</td><td>60M</td><td class="l">stage first render</td></tr>
+<tr><td>bakeoff/godot_native/out/dropfx/tmp</td><td>280K</td><td class="l">temp</td></tr>
+<tr><td>bakeoff/drop_oracle/out/eng_v2* (8)</td><td>12M</td><td class="l">engine verse 2 tests</td></tr>
+<tr><td>bakeoff/drop_oracle/world_k8</td><td>815M</td><td class="l">old world frames</td></tr>
+<tr><td>bakeoff/arp_spike/takes</td><td>2.7M</td><td class="l">arp test takes</td></tr>
+<tr><th>total</th><th>4.9G</th><th class="l">about 4.5G actually freed (see below)</th></tr></table>
+<p class="note">Hard links: about 990 frames in drop3, d3g and w_rtest are also hard-linked from folders we keep (drop3b, act3a, ms_*, bhv2,
+cf_jade1); those names keep working after the delete, which is why only about 4.5G is freed. One page clip, godot_drop_local/media/engine_drop3.mp4,
+is the same file as drop3/review/engine_master_v4.8b_81.400-94.204_540p.mp4; the page copy stays. Left out on purpose: act3_cast/cast_rg_st,
+cast_rg_nost, cast_rf_pre, cast_rf_swap (1.6M): they are committed to git and noted in engine/checkpoints/native_stage_cast.md.</p></details>
+<p class="note">To delete, send this as one message (it starts with <b>!</b>):</p>
+<div class="cmdrow"><pre class="cmd">! cd /home/jade/Documents/vibesong &amp;&amp; rm -rf bakeoff/godot_native/out/{d3fhO,d3fhS,d3g,d3m,drop3,stfx0,stfx1,stfx2,st_look,stlook_a,stlook_b,stlook_nocone,stlook_nocone_nocs,stlook_nocs,stlook_nospot,stlook_rd_new,stlook_rd_old,stlook_rv_new,stlook_rv_old,stlook_spec1,st_ovl_540,st_ovl_check,st_ovl_mball,stw1,stw1_render.log,stw1_render_v2c.log,stw1_world_st,stw1_world_v2c,v2f1,v2f1_render.log,v2f1_world_v2a,v2f1_world_v2b,v2fx,v2fxa0,v2fxa1,v2fxb0,v2fxb1,v2fxc1,v2fxc2,v2fxcl,v2fxs1,v2fxs2,v2fxs3,v2look_a1_da2,v2look_a1_dw,v2look_a1_world_v2a,v2look_a1_world_v2b,v2look_acne_asis,v2look_acne_d,v2look_acne_fix,v2look_acne.log,v2look_acne_nb3,v2look_acne_noao,v2look_acne_nolook,v2look_acne_nopost,v2look_acne_nosh,v2look_acne.sh,v2look_after_a1.log,v2look_after.sh,v2look_d_asis,v2look_d_env,v2look_eng,v2look_g_amb,v2look_g_asis,v2look_g_bare,v2look_g_env,v2look_g_fill,v2look_g_hemi,v2look_g_sun,v2look_g_sunns,v2look_terms.sh,v2look_tools,v2w1,v2w1_render.log,v2w1_world_v2a,v2w1_world_v2b,w_a2,w_a2_master,w_a2s1,w_a2s2,w_a2s3,w_rtest,w_rtest_world_a2,w_st1,w_st1v,w_st2,w_streg,w_v2ao0,w_v2ao0.log,w_v2fill0,w_v2fill0.log,w_v2_master,w_v2noat,w_v2noat.log,w_v2nodof,w_v2nodof.log,w_v2nolet,w_v2nolet.log,w_v2nosh,w_v2nosh.log,w_v2o,w_v2o.log,w_v2reg,w_v2reg.log,w_v2s1a,w_v2s1a.log,w_v2s1b,w_v2s1b.log,w_v2s2a,w_v2s2a.log} bakeoff/godot_native/out/dropfx/tmp bakeoff/drop_oracle/out/{eng_v2,eng_v2.log,eng_v2x,eng_v2x.log,eng_v2y,eng_v2y.log,eng_v2z,eng_v2z.log} bakeoff/drop_oracle/world_k8 bakeoff/arp_spike/takes</pre><button class="cp">Copy</button></div>
+<div class="opts"><label><input type="radio" name="scratch_cleanup" value="0"> Delete all listed<span class="rec">suggested</span></label><label><input type="radio" name="scratch_cleanup" value="1"> Keep</label><label><input type="radio" name="scratch_cleanup" value="2"> Notes</label></div>
+<textarea placeholder="Notes (optional)" data-id="scratch_cleanup"></textarea></div>
+
+
   <details class="done" id="done"><summary>Decided (click to show)</summary>
     <h4>Decided 2026-12-03 (page verse2)</h4>
     <ul>
@@ -126,45 +191,66 @@ darker for one frame at 109.8 and 110.6, Godot's does not.</p>
       <li>The spotlight cones are faint graded shafts like the master; a bolder, saturated pink/teal version is one switch away if you want the spots to pop more.</li>
       <li>Charlie plays his acoustic on the stage and has it on his back again on the battle line.</li>
     </ul>
+    <h4>Decided 2026-12-03 (motion swap ms1 page)</h4>
+    <ul><li>Drop and verse 2 with canonical motion: keep. Bridge run: natural speed, ending short of the old marks.</li>
+      <li>Max leaning back on the FUNCTIONS power chord reads weird in both versions: fix it with real mocap (the shopping card), not in-house keying.</li>
+      <li>Jade's paint run: (a) Skip at her own pace, paint + camera follow her (the paint card).</li></ul>
+    <h4>Decided 2026-12-03 (motion_canon_local mc2)</h4>
+    <ul><li>Jade = Elated, Max = Proud, Charlie = hands in pockets + plain run; drop first stretch = B; one locked heel strike per bar.</li></ul>
     <p class="note">Previous version of this page (verse2) and its clips: media/engine_v2.mp4, godot_v2f2.mp4, sbs_v2f2.mp4.</p>
   </details>
 </main>
 <div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
 <div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
-<script src="../_lib/abswitch.js?v=stage-2026-12-03"></script>
+<script src="../_lib/abswitch.js?v=open-2026-12-03"></script>
 <script>
-const V='stage-2026-12-03'; const OFF=107.1667;
-const ab=ABSwitch.create({stage:document.getElementById('stage'),version:V});
-const L=['engine (master v4.8b)','Godot (st1)','side by side: master | Godot'];
-const vs=['engine_st','godot_st1','sbs_st1'].map((f,i)=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+f+'.mp4?v='+V); ab.add(v,L[i]); return v;});
-let ia=1; ab.start(vs[1]);
-const go=i=>{ia=i; ab.show(vs[i]); for(let k=0;k<3;k++)document.getElementById('n'+k).setAttribute('aria-pressed',k===i);};
-for(let i=0;i<3;i++)document.getElementById('n'+i).onclick=()=>go(i); go(1);
-[107.1667,107.24,109.64,110.47,111.24,111.67].forEach((t,i)=>document.getElementById('j'+i).onclick=()=>ab.jump(t-OFF));
-const rates=[1,0.5,0.25]; let ri=0; const setRate=i=>{ri=i; for(const v of vs)v.playbackRate=rates[i]; for(let k=0;k<3;k++)document.getElementById('s'+k).setAttribute('aria-pressed',k===i);};
-for(let i=0;i<3;i++)document.getElementById('s'+i).onclick=()=>setRate(i); setRate(0);
-for(const v of vs)v.addEventListener('play',()=>{if(v.playbackRate!==rates[ri])v.playbackRate=rates[ri];});
-ab.bindKeys(()=>go((ia+1)%3));
-const KEY='godot-act3-decisions-stage'; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
-const Q={stage_look:{title:'Stage + first battle turn 107.15-112.43 in Godot',opts:['Looks right: carry on into the rest of the battle','Not yet: something looks off']},
-         stage_groove:{title:'Band groove on the stage / battle line',opts:['Subtle on-beat groove (hip dip + nod)','Bigger performer bounce on the stage, subtle on the battle line','Keep them still']}};
+const V='open-2026-12-03';
+const Q={"stage_look": {"title": "Stage + first battle turn 107.15-112.43 in Godot", "opts": ["Looks right: carry on into the rest of the battle", "Not yet: something looks off"], "vids": [["engine_st", "engine (master v4.8b)"], ["godot_st1", "Godot (st1)"], ["sbs_st1", "side by side: master | Godot"]]}, "stage_groove": {"title": "Band groove on the stage / battle line", "opts": ["Subtle on-beat groove (hip dip + nod)", "Bigger performer bounce on the stage, subtle on the battle line", "Keep them still"], "vids": []}, "paint_follow": {"title": "Jade's paint run: paint and camera now follow her", "opts": ["Fine as it is (paint follows her; nothing runs ahead)", "Start her run earlier so she visibly paints before the insert", "Notes"], "vids": [["paint_before_ms2-2026-12-03", "before (ms1)"], ["paint_after_ms2-2026-12-03", "after"], ["paint_sbs_ms2-2026-12-03", "side by side"]]}, "mocap_buy": {"title": "Real mocap for the power chord and the object interactions: buy these?", "opts": ["Buy the core two ($107.98) once IM3D confirms the AI use", "Core + both optional packs ($176.96)", "Free only for now"], "vids": []}, "quadwild_run": {"title": "QuadWild: run the two quad commands", "opts": ["Ran both", "Skip QuadWild, use Instant Meshes", "Notes"], "vids": []}, "scratch_cleanup": {"title": "Delete this round's scratch renders (4.9G)", "opts": ["Delete all listed", "Keep", "Notes"], "vids": []}};
 const ids=Object.keys(Q);
+let active=null;
+for(const id of ids){
+  const card=document.getElementById(id), q=Q[id]; if(!q.vids.length)continue;
+  const off=+(card.dataset.off||0), st=+(card.dataset.start||0);
+  const ab=ABSwitch.create({stage:card.querySelector('.stage'),version:V}); const vs=[]; let ia=st, rate=1;
+  const ctl={next:()=>go((ia+1)%vs.length),toggle:()=>ab.toggle()};
+  q.vids.forEach(([k,l])=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+k+'.mp4?v='+V); ab.add(v,l); vs.push(v);
+    v.addEventListener('play',()=>{if(v.playbackRate!==rate)v.playbackRate=rate; active=ctl;});});
+  ab.start(vs[st]);
+  const btn=card.querySelectorAll('button[data-v]');
+  function go(i){ia=i; ab.show(vs[i]); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); active=ctl;}
+  btn.forEach((b,i)=>b.onclick=()=>go(i)); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===st));
+  card.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{active=ctl; ab.jump(+b.dataset.t-off);});
+  const rb=card.querySelectorAll('button[data-r]');
+  rb.forEach(b=>b.onclick=()=>{rate=+b.dataset.r; for(const v of vs)v.playbackRate=rate; rb.forEach(x=>x.setAttribute('aria-pressed',x===b));}); rb[0].setAttribute('aria-pressed',true);
+  card.querySelector('.stage').addEventListener('click',()=>{active=ctl;});
+  if(!active)active=ctl;
+}
+document.addEventListener('keydown',e=>{if(!active||e.repeat||e.ctrlKey||e.metaKey||e.altKey||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key==='v'||e.key==='V'){active.next(); e.preventDefault();} else if(e.key===' '&&!/BUTTON|VIDEO/.test(e.target.tagName)){active.toggle(); e.preventDefault();}});
+const KEY='vibesong-open-decisions-'+V;
+let state=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!state){state={}; // carry over anything typed on the old pages
+  for(const k of ['godot-act3-decisions-stage','motion-swap-decisions-ms2-2026-12-03']){try{Object.assign(state,JSON.parse(localStorage.getItem(k)||'{}'));}catch(e){}}}
+for(const k of Object.keys(state))if(!Q[k])delete state[k];
 const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
 const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(state)); mark();};
 for(const id of ids){const card=document.getElementById(id), s=state[id]||{};
-  if(s.choice!==undefined)card.querySelector('input[type=radio][value="'+s.choice+'"]').checked=true;
-  card.querySelector('textarea').value=s.note||'';
+  if(s.choice!==undefined){const r=card.querySelector('input[type=radio][value="'+s.choice+'"]'); if(r)r.checked=true;}
+  card.querySelector('textarea[data-id]').value=s.note||'';
   card.addEventListener('change',e=>{if(e.target.type==='radio'){(state[id]||={}).choice=+e.target.value; save();}});
   card.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state[id]||={}).note=e.target.value; save();}});}
 mark();
 document.querySelectorAll('img.sheet').forEach(im=>im.onclick=()=>{const z=document.getElementById('zoom'); z.querySelector('img').src=im.src; z.style.display='flex';});
+function copyText(t,done){const fb=()=>{const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb); else fb();}
+document.querySelectorAll('button.cp').forEach(b=>b.onclick=()=>copyText(b.parentNode.querySelector('pre').textContent,()=>{b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1500);}));
 function exportAnswers(){
-  const lines=['Decisions (docs/pages/godot_drop_local, page '+V+'):']; let any=false;
-  for(const id of ids){if(!answered(id))continue; any=true; const s=state[id];
-    lines.push('- '+Q[id].title+': '+(s.choice!==undefined?Q[id].opts[s.choice]:'(no option picked)')+((s.note||'').trim()?' — '+s.note.trim().replace(/\n+/g,' / '):''));}
-  if(!any)lines.push('(nothing answered yet)');
+  const lines=['Decisions (docs/pages/godot_drop_local, page '+V+'):'];
+  for(const id of ids){const s=state[id]||{}, note=(s.note||'').trim();
+    const ans=s.choice!==undefined?Q[id].opts[s.choice]:(note?'(no option picked)':'(not answered)');
+    lines.push('- '+Q[id].title+': '+ans+(note?' — '+note.replace(/\n+/g,' / '):''));}
   document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
 }
-function copyOut(){const t=document.getElementById('outText'); t.select(); navigator.clipboard?.writeText(t.value).then(()=>document.getElementById('copied').textContent='Copied.',()=>{document.execCommand('copy'); document.getElementById('copied').textContent='Copied.';});}
+function copyOut(){const t=document.getElementById('outText'); t.select(); copyText(t.value,()=>document.getElementById('copied').textContent='Copied.');}
 </script></body></html>
