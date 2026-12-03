@@ -216,3 +216,13 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - 9:16 launch cuts 1 and 2: post the CLEAN versions (no end title card). Cut 3: needs work (notes pending).
 - Thumbnail: F (anime band on stage, 1:47 card) first choice, E2 (2026 end page) second; A/B test them with YouTube's thumbnail test. A dropped.
 - v4.8 review: all ten sections approved as v4.8. Card 06 = v4.7 take with the label-rewrite patch (pb_label48). 3D dance library not used; anime dance inserts under review.
+
+## 2026-12-02 (Jade, page godot_drop_local drop2-2026-12-02)
+- Drop world 86.385-88.033 in Godot: looks right; keep going with the rest of the drop (A2-A5, 88.05-94.204) natively.
+- Gate's three lamps: keep them LIT (Godot look; differs from the engine's dark lamps).
+- Smooth glTF band after the drop: right direction; do the rest of act 3 this way. Jade: "since the bodies are now different, they'll
+  need to move differently" -> a motion-design agent decides which mocaps to use, what mix of natural walking vs dance walking feels
+  natural, and whether each video-game character gets a canonical walk carried across scenes.
+- Jade after the drop: hair DOWN + both canonical pencils in her hands, as in the master (no bun).
+- Max's guitar while walking: right hand rests on the guitar body.
+- Small stone in front of the FIXTURES slab: blank, like the master (no "> level up reality").
