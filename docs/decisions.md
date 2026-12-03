@@ -248,3 +248,7 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 ## 2026-12-02 (Jade)
 - Approach confirmed: one canonical idle/walk/run per character, natural gait on the beat, dance only on the stage and at the victory.
 - Whole drop 81.4-94.2 in Godot with the smooth band: looks right; carry on into verse 2 (94.2-107.15).
+
+## 2026-12-03 (Jade, page godot_drop_local verse2-2026-12-03)
+- Verse 2 94.2-107.15 in Godot with the smooth band: looks right; carry on into the stage.
+- Charlie's flying hats: like the master (thrown 1.3x, spare 2x).
