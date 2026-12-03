@@ -237,3 +237,10 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Walk tempo: Skip dance-walk for the bridge paint run (natural walk on 2 beats elsewhere, per the doc).
 - Drop first stretch 86.4-88.033: keep CURRENT motion for now; "neither canonical nor current motion are good. current is slightly
   better. Can you find a way to make them more natural?"
+
+## 2026-12-02 (Jade, page godot_drop_local drop3-2026-12-02)
+- Pencils: graphite (pink/orange cap) RIGHT hand, blue LEFT, no swap through the drop.
+- Pencil size: keep 1.3x. BUT her hand must be a normal hand holding the pencil like a drummer holds a drumstick, not "the weird
+  spikey thing"; make her sleeve more normal; do an overall pass on her character to remove spikes from rendering glitches.
+- Hair-down model: looks like her, use it; take a close look at her eyes and fix glitching.
+- (Card "drop 81.4-94.2 looks right / carry on into verse 2" not answered yet.)
