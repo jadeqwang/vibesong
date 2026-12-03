@@ -855,6 +855,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       return { pos, tgt, fov: 56, ext: 2400, look: { rays: 0.25, dofAmount: 0, sat: 1.22, atmos: 0.7, r5: { dof: 0.05, tilt: 0 } } }; }]);
     K9_SHOTS.length = 0; K9_SHOTS.push(...keep);
   }
+  globalThis.__ST_BTL = { W, P, cast, FX, heroesAt, bugsAt, hitStop, spotLamp, bookPose, SHOTS_R5, PARTY, STAGEB, BUGB, BOOK_A, FALL, BAND_T, BAND_CUT, T1_CUT, last: null };   // (st dump hook: bakeoff/drop_oracle/tools/dump_st.mjs reads it; no effect on the render)
   const main = await make3D(ctx, W, {
     frame(t, fxs) {
       const beat = T.beatAt(t);
@@ -931,6 +932,7 @@ export async function setupBattle(ctx, { withVerse2 = false } = {}) {
       const g = smooth(OPEN, OPEN + 0.3, t) * (1 - smooth(REVEAL + 0.6, END - 0.2, t));
       const look = LOOK({ dim: 1 - 0.32 * dark, rays: 0.4 * (1 - dark) + 0.08 * g, atmos: 1, dofAmount: 0.18, bloomAmt: 0.18 + 0.1 * dark + 0.06 * g, hemi: 1 + 0.15 * g, fill: 1.1 + 0.3 * g,
         exposure: 0.6 + 0.13 * g, sunWarm: 1 + 0.5 * g, sunGain: 1 + 0.15 * g, heroFill: 0.42 + 0.25 * g, heroRim: 0.55 + 0.2 * g, sat: 1.12 + 0.08 * g, ...(sh.look || {}) });
+      if (globalThis.__ST_BTL) globalThis.__ST_BTL.last = { t, tw, pos, sh, H, S, dark, look, shadowExtent: sh.ext || 360 };   // (st dump hook)
       return { camera, target: sh.tgt, focus: sh.focus || sh.tgt, look, shadowExtent: sh.ext || 360, ui2d: bui.ui2d, noSubs: battleOwnsSubs(t) };
     },
   });

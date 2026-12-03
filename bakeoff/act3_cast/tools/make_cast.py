@@ -24,14 +24,18 @@
 import sys, json, os
 import numpy as np
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SEGS = sys.argv[1:] or ['drop_a1', 'drop_a2'] + [s for s in ('v2_room2', 'v2_roomB') if os.path.exists(f'{R}/takes/{s}_jade.json')]   # (v2cast)
+SEGS = sys.argv[1:] or ['drop_a1', 'drop_a2'] + [s for s in ('v2_room2', 'v2_roomB', 'st_band', 'st_t1') if os.path.exists(f'{R}/takes/{s}_jade.json')]   # (v2cast) (st)
 SEG_JOIN = {'drop_a2': {'from': 87.95, 'blend_s': 0.08},      # a2 (dump 87.9-93.0) fades in 87.95-88.03 over a1 (ends 88.05)
             'v2_room2': {'blend_s': 0.001},                   # (v2cast) verse 2 Room 2 (dump 94.204-100.996): a hard switch inside the dance.s1 insert
-            'v2_roomB': {'from': 101.0, 'blend_s': 0.001}}    # (v2cast) Room B (dump 101.0-107.2): the C4 -> F cut at 101.0
+            'v2_roomB': {'from': 101.0, 'blend_s': 0.001},    # (v2cast) Room B (dump 101.0-107.2): the C4 -> F cut at 101.0
+            'st_band': {'from': 109.6, 'blend_s': 0.001},     # (st) the band shot (dump 109.55-110.47): hard switch under the card 05 video
+            'st_t1': {'from': 110.45, 'blend_s': 0.001}}      # (st) T1 + RAP_FACE (dump 110.43-112.5): the T1 cut 110.45
 V2 = any(s.startswith('v2_') for s in SEGS)                   # (v2cast) verse 2 in the build: tools/v2_cast.py adds its windows; drop windows
                                                               # that ran to 999 stop at v2_cast.CUT (inside the insert, t < 93.0 unchanged)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v2_cast
+import st_cast                                                # (st) the stage + T1 windows (tools/st_cast.py)
+ST = any(s.startswith('st_') for s in SEGS)
 HEIGHT = {'jade': 1.6088, 'max': 1.5891, 'charlie': 1.582}
 UPM = 44.375
 POP, LAND_T, TIP = 88.3, 88.86, 93.85
@@ -216,6 +220,8 @@ for h in ('jade', 'max', 'charlie'):
         json.dump(tm, open(f'{R}/cast/tm_drop_{h}.json', 'w'))
     if V2:   # (v2cast) verse-2 layers / windows / anchors (before the JADE fragment: its hand_prop layer stays LAST)
         v2_cast.apply(h, c, tm, R); json.dump(tm, open(f'{R}/cast/tm_drop_{h}.json', 'w'))
+    if ST:   # (st) stage + T1: Charlie plays on his front in the band shot, both strum tables on the 8ths, Max's rest windows
+        st_cast.apply(h, c, tm, R, tt); json.dump(tm, open(f'{R}/cast/tm_drop_{h}.json', 'w'))
     fr = f'{R}/../act3_jade/{h}_cast_fragment.json'   # the JADE unit's fragment (hair-down glb + hand-held pencils; act3_jade/tools/merge_fragment.py
     if os.path.exists(fr) and os.environ.get('NO_FRAGMENT') != '1':   # semantics, paths relative to cast/). NO_FRAGMENT=1 skips it.
         F = json.load(open(fr)); c['model'] = F.get('model', c['model'])

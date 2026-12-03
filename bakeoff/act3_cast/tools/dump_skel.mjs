@@ -46,7 +46,9 @@ const grab = (t) => page.evaluate((t) => {
   return out; }, t);
 const out = { from, to, rate, q, samples: [], static: {} }; const t0w = Date.now();
 const n0 = Math.ceil(from * rate - 1e-6), n1 = Math.floor(to * rate + 1e-6);
-for (let n = n0; n <= n1; n++) { const t = n / rate; await page.evaluate((tt) => window.ENGINE.render(tt), t); const s = await grab(t);
+for (let n = n0; n <= n1; n++) { const t = n / rate; await page.evaluate((tt) => { window.__last = undefined; window.ENGINE.render(tt); }, t);
+  if (!(await page.evaluate(() => !!window.__last))) continue;   // (st) no 3D draw at t (e.g. the card 05 paper video 107.233-109.6): no sample
+  const s = await grab(t);
   if (s.static) { Object.assign(out.static, s.static); delete s.static; } out.samples.push(s);
   if ((n - n0) % 60 === 0) console.log('t', t.toFixed(3), Object.keys(s.h).join(','), ((Date.now() - t0w) / 1000).toFixed(0) + 's'); }
 out.logs = logs; fs.writeFileSync(A.out, JSON.stringify(out)); await browser.close(); srv.kill(); console.log('dump done', out.samples.length, ((Date.now() - t0w) / 1000).toFixed(0) + 's');

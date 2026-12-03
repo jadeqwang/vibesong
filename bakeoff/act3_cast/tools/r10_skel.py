@@ -27,7 +27,9 @@ def groundR2(x, z, t):
     if abs(x - 624) < 16 and abs(z - 314) < 16: return 10 + 1.6 + liftY(t)
     return 44.0 if (652 <= x <= 905 and 300 <= z <= 422) else 10.0
 def groundB(x, z, t): return 11.5 if (976 < x < 1114 and abs(z - 500) < 12 and 996 < x < 1094) else 10.0
+def floorST(x, z): return 16.0 if math.hypot(x - 1360, z - 450) < 46 else 10.0   # (st) battle.js floorY: the stage disc (DISC = top + 6) / mesa B top
 def ground_at(x, z, t):
+    if t >= 109.0: return floorST(x, z)   # (st) the stage + battle line (the card 05 video hides 107.233-109.6)
     if t < 94.2: return deckA5(x, z)
     return groundR2(x, z, t) if t < 101.0 else groundB(x, z, t)
 D = json.load(open(sys.argv[1])); out = {'format': 'playthru-skel-v1', 'fps': D['rate'], 't0': D['samples'][0]['t'], 'units_per_m': 44.375,

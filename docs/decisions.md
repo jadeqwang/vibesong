@@ -252,3 +252,11 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 ## 2026-12-03 (Jade, page godot_drop_local verse2-2026-12-03)
 - Verse 2 94.2-107.15 in Godot with the smooth band: looks right; carry on into the stage.
 - Charlie's flying hats: like the master (thrown 1.3x, spare 2x).
+
+## 2026-12-03 (Jade, page motion_canon_local mc2-2026-12-02)
+- Jade's hands, drummer grip, sleeves: right. Eyes "good enough for now" -> an agent should think about making her face/eyes more like a
+  video-game character built in a 3D modeler, with fewer artifacts from being made from a drawing.
+- Canonical sets: Jade = Elated (fixed hands); Max = Proud (fixed arm, taut strap); Charlie = real Hands-in-pockets walk + plain run.
+- Drop first stretch 86.4-88.033: B (brisk walk-in, motion-matched).
+- Max and Charlie accelerate into A2 (the cut hides it).
+- Walk tempo: one locked heel strike per bar, natural steps in between.

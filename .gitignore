@@ -95,3 +95,7 @@ bakeoff/drop_oracle/world_v2a/*
 bakeoff/drop_oracle/world_v2b/*
 !bakeoff/drop_oracle/world_v2b/culls.json
 bakeoff/godot_native/out/w_v2*/
+bakeoff/drop_oracle/world_st/*
+!bakeoff/drop_oracle/world_st/culls.json
+bakeoff/drop_oracle/world_v2c/*
+!bakeoff/drop_oracle/world_v2c/culls.json

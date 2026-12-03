@@ -59,7 +59,8 @@ const RIGS := "res://data/v2fx/rigs.json"
 const TREE := "res://data/v2fx/glitch_tree.json"
 const TAIL_EMI := [1.0, 0.6866853124288864, 0.06847816983662762]   # firefly tail #ffd84a (linear)
 const CAP_S2 := 1.15 * HS * 1.3                         # Room 2 free cap scale (cs * 1.3)
-const CAP_FREE_K := 1.0                                 # glTF free cap: x its real size (the engine draws the thrown cap 1.3x)
+const CAP_FREE_K := 1.3                                 # (st, Jade 12-03 "like the master") glTF thrown cap in flight: 1.3x its real size (eased in/out at release/catch)
+const CAP2_K := 2.0                                     # (st, Jade 12-03) the spare cap: 2x his worn cap, as the master
 const SEEDS := {"ladybug": 1.0, "beetle": 2.0, "moth": 3.0, "firefly": 5.0}
 
 var beats
@@ -250,7 +251,8 @@ func _room2(t: float, S) -> void:
 			S.set_visible("dropfx_cap", true); S.set_matrix("dropfx_cap", m)
 			crown = _add(cap[0], [0.0, 5.0 * HS, 0.0])   # engine: cap.position + (-3, 5 hs - 1.5, 0)
 		else:
-			var xf := _place_cap(G, [G["pm"]] + G["tw"], cap[0], cap[1], cap[2], CAP_FREE_K)
+			var fk := 1.0 + (CAP_FREE_K - 1.0) * Cue.smooth(CH["throw"], CH["throw"] + 0.1, t) * (1.0 - Cue.smooth(CH["caught"] - 0.1, CH["caught"], t))   # (st) no size pop in his hand
+			var xf := _place_cap(G, [G["pm"]] + G["tw"], cap[0], cap[1], cap[2], fk)
 			crown = _xfp(xf, G["top"])
 		var lb := _add(crown, [-3.0, -1.5, 0.0])
 		if t >= CH["on"] and t < CH["land"]: lb[1] += 4.0 * HS * absf(sin((t - CH["on"]) * 18.0))
@@ -359,7 +361,7 @@ func _roomb(t: float, S) -> void:
 		var G := _cast_cap()
 		if G.is_empty():
 			var cs := HS * k; S.set_visible("v2fx_cap2", true); S.set_matrix("v2fx_cap2", M4.trs(p[0], p[1], p[2], e[0], e[1], e[2], cs, cs, cs))
-		else: _place_cap(G, _cap2_nodes(G), p, e, 1.0, k)
+		else: _place_cap(G, _cap2_nodes(G), p, e, 1.0, k * CAP2_K)   # (st) 2x
 	# ---- the moth: drawn to the tripod -> receiver line, bonks twice, leaves
 	if t >= 104.55 and t < 106.0:
 		var k := 0.42 + 0.06 * sin((t - 104.0) * 1.3); var onBeam := _lerp3(c, rc, k)
