@@ -244,3 +244,7 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
   spikey thing"; make her sleeve more normal; do an overall pass on her character to remove spikes from rendering glitches.
 - Hair-down model: looks like her, use it; take a close look at her eyes and fix glitching.
 - (Card "drop 81.4-94.2 looks right / carry on into verse 2" not answered yet.)
+
+## 2026-12-02 (Jade)
+- Approach confirmed: one canonical idle/walk/run per character, natural gait on the beat, dance only on the stage and at the victory.
+- Whole drop 81.4-94.2 in Godot with the smooth band: looks right; carry on into verse 2 (94.2-107.15).
