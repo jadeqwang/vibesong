@@ -1,4 +1,7 @@
-# Resume runbook (V4 2026-10-18 is current; ROUND 8 handoff is current; older blocks below are history)
+# Resume runbook (V4 2026-10-18 is current; ROUND 9 handoff is current; older blocks below are history)
+
+## 2026-12-03 ROUND 9 HANDOFF: READ docs/handoff_2026-12-03_round9.md FIRST
+Drop + verse 2 (81.4-107.15) approved natively in Godot with the smooth band and fixed cast. Motion swap (canonical sets) and stage units were in flight; face route page open for Jade. The handoff says how to take in Jade's pasted decisions.
 
 ## 2026-12-02 ROUND 8 HANDOFF: READ docs/handoff_2026-12-02_round8.md FIRST
 Godot is now the DEFAULT over the engine (Jade). 81.367-86.385 fully native by default (bhv + HUD plates). Act 3 drop A1/A1F (86.385-88.033) native + k8 look (act3a clip, world dE 2.61). Band after the drop = smooth glTF cast (first stretch behind --drop_heroes smooth). Page docs/pages/godot_drop_local drop2 has 6 open cards for Jade. Both repos pushed. Nothing running.

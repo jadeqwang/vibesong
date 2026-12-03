@@ -1,0 +1,71 @@
+# Handoff 2026-12-03 (round 9): act 3 in Godot through verse 2; motion swap + stage in flight; face route open
+
+Read this first. Older context: docs/handoff_2026-12-02_round8.md (machine rules unchanged, repeated briefly below).
+Spend so far this round: $0.
+
+## Machine rules (unchanged)
+- GPU shared (another Claude session + Jade's other video). `nvidia-smi` first. render_clip.sh / stills.sh / render_act3.sh /
+  render_v2.sh take `/tmp/vibesong-gpu.lock` THEMSELVES: never wrap in flock. Standalone Godot/Blender: `flock /tmp/vibesong-gpu.lock <cmd>`.
+- Godot never steals focus: launches pass `--position 7680,2160`. Don't open windows/browsers except review pages for Jade (xdg-open).
+- Venv `/home/jade/Documents/vibesong/.venv/bin/python`. Never `pkill -f` a pattern that's in your own command line.
+- **/tmp is 98% full** (tmpfs 16G, ~12 GB is another project's session scratch in /tmp/claude-1000): tell Jade; keep scratch in
+  gitignored repo out/ dirs. Root disk 155 GB free.
+- Native_main resolves `--out`/`--smooth_cast`/`--dump` relative to bakeoff/godot_native even when absolute: pass relative paths.
+
+## Decisions by Jade this round (full text: bottom blocks of docs/decisions.md; godot-scope memory)
+- Drop 81.4-94.2 and verse 2 94.2-107.15 natively in Godot with the SMOOTH glTF band: approved ("carry on").
+- Gate lamps LIT; FIXTURES stone blank; Charlie's flying hats like master (thrown 1.3x, spare 2x).
+- Jade after the drop: hair DOWN (jade_down.glb), pencils in hand: graphite (pink/orange cap) RIGHT, blue LEFT, no swap, 1.3x,
+  DRUMMER grip (real MakeHuman-derived hands, hand_graft.py). Hands, grip, sleeves approved. Eyes "good enough for now".
+- Max: right hand rests on guitar body while walking (elbow_hinge), taut strap (strap_taut.gd). Charlie: upright calibration.
+- Motion canon: one canonical idle/walk/run per character, natural gait, ONE locked heel strike per BAR with natural steps between;
+  dance-walks only on the stage and at the victory; Skip dance-walk for the bridge paint run.
+  Sets: Jade = 100STYLE Elated, Max = Proud, Charlie = real Hands-in-pockets walk + plain run.
+  Drop first stretch 86.4-88.033 = candidate B (brisk walk-in, motion-matched); Max/Charlie accelerate into A2 (cut hides it).
+
+## In flight at handoff (background agents of the previous session; they die with it)
+If the session ended, these stopped mid-way. Read their checkpoints, then resume or relaunch with the same brief.
+1. **Motion swap** (engine/checkpoints/motion_swap_act3.md + motion_swap_act3_{jade,max,charlie}.md; tools bakeoff/motion_swap/,
+   page docs/pages/motion_swap_local/ not yet built): canonical/motion-matched locomotion replacing the interim dump route over the drop
+   + verse 2. Pre-swap cast frozen at bakeoff/act3_cast/cast_cur/. Jade fork found REGRESSIONS to decide on (poke 5.3->11.4 cm,
+   tripod palm 8.9->13.7 cm, plant 1.2->23.8 cm; Skip paint run lags camera/paint ~2 m at 92.97): coordinator must decide reverts
+   (likely: keep the dump for those action windows as layers, canonical legs elsewhere). Key lessons in its checkpoint (world-speed
+   profiles / s; small specials as layers over planted mocap; join dump segments only where both stand still).
+2. **Stage onward** (engine/checkpoints/native_stage.md + native_stage_*.md; tools/st_assemble.sh): stage 107.15-110.41 (card05 video
+   107.23-109.62) then on toward the battle. Done so far: v2f3 = verse 2 with hat sizes (bakeoff/godot_native/out/v2f3/review/);
+   stage overlay layer (out/st/ovl). Will publish docs/pages/godot_drop_local version stage-2026-12-0x.
+Uncommitted working-tree changes at handoff belong to these two units (act3_cast/cast/*, v2_* builders, native_main.gd,
+engine battle.js hook): commit after checking their checkpoints say the work is consistent.
+
+## Open for Jade
+- **docs/pages/face_quality_local** (face-r1-2026-12-03), 2 cards: which face route (rec: A = upgrade in place: clean face texture,
+  real eyeballs + lids, jaw + ~8 mouth shapes, 4-5 agent-days $0, then Max/Charlie ~1.5 d each; B = rebuilt game head later if singing
+  needs more; B might want Faceit ~$78: ask first), and order of characters. Write-up docs/face_quality_r1.md.
+- Coming: motion_swap_local page (current vs canonical, drop + verse 2) and godot_drop_local stage page.
+
+## How to receive Jade's decisions (she pastes "Decisions (docs/pages/<page>, page <version>): - card: answer — note")
+1. Append them verbatim-ish to docs/decisions.md under a dated heading; update memory godot-scope.md if they change scope/canon; commit.
+2. Map each answer to work:
+   - godot_drop_local "looks right / carry on" -> next section via the same pipeline (oracle export -> native port -> parity/dE ->
+     smooth band segment -> page). Remaining act 3 after the stage: rap / battle to 123.35 (see native_stage.md for where it stopped).
+   - motion_swap_local picks -> set motion_sources.json entries; then apply the recipe to the stage/battle windows.
+   - face_quality_local route -> brief a face unit on copies (never overwrite character .glb while other units render; swap at a clean point).
+   - Any "none of the above" + note -> brief a unit to fix the note, re-offer on the next page version.
+3. Brief background agents (general-purpose, Opus) with: what to read first, Jade's canon, machine rules, ownership of files/pages,
+   $0, no commits, checkpoint file, deliverable = 540p clips + open-decisions page (abswitch.js, cache-busters, version label).
+4. When they report: commit (keep big regenerable exports gitignored; page mp4s are gitignored hard links), push vibesong; scan +
+   commit + push ~/Documents/playthru; xdg-open the page; tell Jade the exact cards with recommendations.
+
+## Known issues / backlog
+- Heroes washed out under the k8 look; sun shafts not ported; sea.gdshader unclamped nv (no visible bug yet).
+- Drop clip not re-rendered since the sky/rim NaN fixes (hero dots) and the cast fixes: re-render in the motion-swap pass.
+- Jade puffy sleeves: starburst shading at close range; faint see-through sheets inside the right cuff on forearm twist (scan filler).
+- Max guitar sits lower than band photos (neck 18 vs 25-35 deg); Max's guitar into Charlie 3.1 cm in verse 2; thigh brushes guitar.
+- FP view: Jade's hands lower in frame than master. No facial acting on glTF faces (face route above).
+- playthru strap gap QA reads one frame late (false ~3 cm penetration).
+- Scratch that can go (ask Jade, give `! rm` lines): bakeoff/godot_native/out/{drop3,d3fhS,d3fhO,d3m,d3g,w_a2*,w_rtest*,w_v2*,v2look*,
+  v2fx*,v2w1*,v2f1*}, out/dropfx/tmp, bakeoff/drop_oracle/out/eng_v2*, bakeoff/drop_oracle/world_k8 (815 MB). Check page links first.
+
+## How Jade likes to work (unchanged; see memory dir)
+Delegate to background agents, relay conclusions; agents $0 unless approved; checkpoint with timestamps; coordinator commits.
+Reviews by watching switchable 540p variants on an open-decisions page; open the page for her and name the exact cards.
