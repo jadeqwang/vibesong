@@ -38,9 +38,15 @@ Uncommitted working-tree changes at handoff belong to these two units (act3_cast
 engine battle.js hook): commit after checking their checkpoints say the work is consistent.
 
 ## Open for Jade
-- **docs/pages/face_quality_local** (face-r1-2026-12-03), 2 cards: which face route (rec: A = upgrade in place: clean face texture,
-  real eyeballs + lids, jaw + ~8 mouth shapes, 4-5 agent-days $0, then Max/Charlie ~1.5 d each; B = rebuilt game head later if singing
-  needs more; B might want Faceit ~$78: ask first), and order of characters. Write-up docs/face_quality_r1.md.
+- (DECIDED, queued, not started) **Face route B** (Jade 2026-12-03, page face_quality_local face-r1): rebuild the head as a clean
+  retopologised game head with full face shapes (ARKit-style set incl. visemes for singing, real eyeballs + lids, jaw), 8-12 agent-days,
+  $0. **Jade first; Max and Charlie only after she approves hers.** Start it in the next session (she chose not to start it now).
+  Brief: docs/face_quality_r1.md (diagnosis, route B section, prototypes in bakeoff/face_r1/). Watch the main risk, face-shape
+  drift: gate likeness against the approved model (jade.glb / jade_down.glb) and memory jade-character-rules.md + 3d-face-direction.md
+  (cute cartoon, not skull; liked hy31_front face). Use MakeHuman/MPFB only as a parts library (eyeballs, teeth, shape targets), not
+  the face. Keep shape and bone names stable so Godot wiring doesn't change. Work on copies; swap the glb at a clean point (no units
+  rendering). Faceit (~$78) could speed up the shapes: ASK Jade before spending. Checkpoint with turntables + an expression/viseme sheet on a
+  face_quality_local page version for her approval before Max/Charlie.
 - Coming: motion_swap_local page (current vs canonical, drop + verse 2) and godot_drop_local stage page.
 
 ## How to receive Jade's decisions (she pastes "Decisions (docs/pages/<page>, page <version>): - card: answer — note")

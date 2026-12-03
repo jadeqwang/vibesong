@@ -260,3 +260,8 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Drop first stretch 86.4-88.033: B (brisk walk-in, motion-matched).
 - Max and Charlie accelerate into A2 (the cut hides it).
 - Walk tempo: one locked heel strike per bar, natural steps in between.
+
+## 2026-12-03 (Jade, page face_quality_local face-r1-2026-12-03) — NOT started; queued for the next session
+- Face route: B = rebuild the head as a clean retopologised game head with full face shapes (8-12 agent-days, $0; most "made in a 3D
+  modeler"; some risk of face-shape drift).
+- Order: Jade first; Max and Charlie only after she approves hers.
