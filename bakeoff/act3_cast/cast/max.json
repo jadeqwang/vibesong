@@ -465,7 +465,8 @@
    "strum_x": 0.0
   },
   "strap": {
-   "mode": "ribbon"
+   "mode": "taut",
+   "width_m": 0.05
   },
   "solve_range": [
    86.39166666666667,
@@ -474,6 +475,20 @@
   "fret_hold": {
    "pose": "../../common/fret/pose_max_strat_A5_vB2.json",
    "apply": true
+  },
+  "elbow_hinge": {
+   "mode": "auto",
+   "blend_deg": [
+    179.0,
+    180.0
+   ],
+   "axis": {
+    "Right": [
+     0.778728,
+     0.0,
+     0.627361
+    ]
+   }
   },
   "strum_amplitude_m": 0.045,
   "free_hands": [

@@ -273,7 +273,7 @@ void fragment(){
   EMISSION += dc * u_cv_key_col * u_cv_key * max(dot(gNL, u_cv_key_dir), 0.0) * gKeyVis + gEmit;
 #endif
 #ifdef HERO
-  { float nv = max(dot(NORMAL, VIEW), 0.0);
+  { float nv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);   // (v2look) was max(.., 0): nv rounds to 1+eps where the surface faces the camera exactly -> pow(1 - nv, 3 / 2.6) of a negative = NaN = black dotted "crack" lines along folds
     EMISSION += dc * g_hero_fill * (0.35 + 0.65 * nv) + g_rim_col * g_hero_rim * pow(1.0 - nv, 3.0) * 0.6;
     if (g_k8_on > 0.5) { float fr = pow(1.0 - nv, 2.6); float ss = clamp(dot(NORMAL, normalize((VIEW_MATRIX * vec4(g_sun_dir, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);   // (k8) paint.js hero rim
       EMISSION += (g_k8_rimcol * smoothstep(0.35, 0.95, ss) + g_k8_skyrimcol * 0.3 * (1.0 - ss)) * fr * g_k8_rim; } }

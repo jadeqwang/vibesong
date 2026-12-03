@@ -13,6 +13,9 @@ void sky(){
   if (AT_CUBEMAP_PASS) {
     vec3 c = skyColor(d, false); if (d.y < 0.0) c = mix(vec3(0.20,0.19,0.14), c, exp(d.y*30.0));
     c += vec3(12.0,7.0,3.0) * pow(max(dot(d, g_sun_dir),0.0), 400.0);
+    // (v2look) engine env.js (v4) guard: one non-finite sky texel (pow of a slightly negative base where dh = -sh) poisons the whole
+    // radiance map; in Godot the IBL AND the hemi folded in below then contribute nothing (Room 2, verse 2: sun azimuth ~-12 deg)
+    if (any(isnan(c)) || any(isinf(c))) c = vec3(0.0);
     COLOR = c * u_env_int + (d.y >= 0.0 ? u_hemi_sky : u_hemi_ground) * u_hemi_i / PI;
   } else {
     COLOR = skyColor(d, true);

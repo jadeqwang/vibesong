@@ -178,7 +178,7 @@ func _build_env() -> void:
 	env.glow_intensity = 0.35
 	var we = WorldEnvironment.new(); we.environment = env; sv3d.add_child(we)
 	sun = DirectionalLight3D.new(); sun.name = "Sun"; sun.shadow_enabled = A.get("sun_shadow", "1") == "1"; sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_max_distance = float(A.get("shadow_dist", "60")); sun.shadow_blur = float(A.get("shadow_blur", "1.0")); sun.shadow_bias = 0.03; sun.shadow_normal_bias = 1.0
+	sun.directional_shadow_max_distance = float(A.get("shadow_dist", "60")); sun.shadow_blur = float(A.get("shadow_blur", "1.0")); sun.shadow_bias = float(A.get("shadow_b", "0.03")); sun.shadow_normal_bias = float(A.get("shadow_nb", "1.0"))   # (v2look) --shadow_b / --shadow_nb debug args (defaults unchanged)
 	sun.directional_shadow_blend_splits = true; sun.light_specular = 1.0
 	sv3d.add_child(sun)
 	fill = DirectionalLight3D.new(); fill.name = "Fill"; fill.shadow_enabled = false; sv3d.add_child(fill)

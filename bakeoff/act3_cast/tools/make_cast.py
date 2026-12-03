@@ -181,6 +181,10 @@ for h in ('jade', 'max', 'charlie'):
         ins = c['instrument']
         ins['placement'] = dict(ins['placement'], cy=float(os.environ.get('MAX_CY', 0.14)))   # worn higher (real band photos: short straps) -> clear of his thighs while walking
         ins['fret_hold'] = {'pose': '../../common/fret/pose_max_strat_A5_vB2.json', 'apply': True}
+        # (v2cast) cast-fix mc2 (engine/checkpoints/cast_fix_mc2_max.md, settings as bakeoff/motion_canon/cast/max_proud_fix.json): taut strap
+        # (playthru instrument/strap_taut.gd, per-frame fit, no springs) + the right elbow's hinge axis (resting hand on the body: no upper-arm roll flips)
+        ins['strap'] = {'mode': 'taut', 'width_m': 0.05}
+        ins['elbow_hinge'] = {'mode': 'auto', 'blend_deg': [179.0, 180.0], 'axis': {'Right': [0.778728, 0.0, 0.627361]}}
         ins['strum_amplitude_m'] = 0.045
         # instrument hands: Left = clip until the chord at the amp; Right = clip except the strokes (rest / plug = the reach layer on top)
         # (the power chord: the engine slams the hand from the wind-up onto the strings over 89.903-89.933; ours lands at 89.945 after an
