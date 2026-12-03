@@ -298,3 +298,7 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
   make it more like the anime reference images / bring it towards a jade_clean_head direction? (if this gives us a good result, we can
   repeat it with the other characters)". Read as: try the MakeHuman base head (clean artist topology, real eye/mouth loops) wrapped and
   shaped towards Jade's anime refs + jade_clean head; Instant Meshes -f 1500 is the fallback start. If it works, repeat for Max and Charlie.
+
+## 2026-12-03 (Jade, after Fable's battle recommendation)
+- Battle 110.4-123.2: build the DANCE battle scored as SYNC with two menu bookends (FIGHT greyed -> DANCE at 110.4; recruit window at
+  121.4), per docs/art_direction_half2_brief.md section 9. "For now": can change later if Fable recommends otherwise.
