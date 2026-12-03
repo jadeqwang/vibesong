@@ -281,3 +281,14 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Bridge run: natural run, end short of the master's marks.
 - (Jade 2026-12-03) Use good public mocap (free or paid packs, she buys) instead of in-house keyed motion for performance moves
   (Max's power chord) and object interactions (placing the tripod, poke, plug-in, throws, pickups). Hand IK only for final contact.
+
+## 2026-12-03 (Jade, page godot_drop_local open-2026-12-03)
+- Stage + first battle turn 107.15-112.43 in Godot: looks right -> carry on into the rest of the battle.
+- Band groove on the stage / battle line: subtle on-beat groove (hip dip + head nod).
+- Jade's paint run: fine as it is (paint + camera follow her; nothing runs ahead).
+- Mocap: FREE ONLY for now (no IM3D / Quick Motion purchase). Judge the look with free mocap; buy only if not satisfied.
+  Also find free / open-source DANCE mocap packs whose licence allows AI usage (renders used as video-model guides).
+- QuadWild: Jade ran both commands (13:52). Remesh comparison subagent started.
+- Scratch cleanup: delete all listed -> done by Claude 2026-12-03 (~5G freed).
+- Jade asked Fable to art-direct the second half (3D world onwards) with total freedom: ideas -> priorities -> brief
+  (docs/art_direction_half2_fable.md).
