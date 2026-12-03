@@ -34,6 +34,11 @@ If the session ended, these stopped mid-way. Read their checkpoints, then resume
 2. **Stage onward** (engine/checkpoints/native_stage.md + native_stage_*.md; tools/st_assemble.sh): stage 107.15-110.41 (card05 video
    107.23-109.62) then on toward the battle. Done so far: v2f3 = verse 2 with hat sizes (bakeoff/godot_native/out/v2f3/review/);
    stage overlay layer (out/st/ovl). Will publish docs/pages/godot_drop_local version stage-2026-12-0x.
+   STAGE STATUS (13:xx 12-03): window 107.1667-112.4333 (stops at the clean cut 112.467; fallback stop s99/110.45). Units W/FX/CAST/OVL
+   done, look unit was still running. Remaining: render_st.sh st1 -> tools/st_assemble.sh st1 v2f3 -> tools/st_metrics.py -> page
+   godot_drop_local stage-2026-12-03 (cards: stage+first battle turn OK? [carry on]; add canonical groove layer on stage [yes]).
+   Build the stage cast with CAST_OUT=<own dir> (cast/ race with motion swap); s1-s2 use the pre-swap cast_cur. Hats done in v2f3.
+   playthru fix: feet_ik.ref_range / place_solve_times (adding segments had moved earlier feet 2-5 cm); motion swap told to use them.
 Uncommitted working-tree changes at handoff belong to these two units (act3_cast/cast/*, v2_* builders, native_main.gd,
 engine battle.js hook): commit after checking their checkpoints say the work is consistent.
 
