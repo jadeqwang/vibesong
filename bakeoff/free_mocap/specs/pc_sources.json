@@ -1,0 +1,41 @@
+{
+ "_note": "Real-guitarist takes from CC BY YouTube via GVHMR (engine/out/dev/mocap_r12 venv, run_gvhmr.py STATIC=0 + post_smpl.py sigma 1.2), 24 fps SMPL-22 playthru-take-v1. LOOK TEST ONLY: GVHMR licence is non-commercial until ZJU grants permission. No take contains a true wind-up power-chord hit (none found in the CC BY footage within budget); these are the closest real rock body motions. Work dir engine/out/dev/free_mocap_pc (PROGRESS.md, overlay sheets).",
+ "gvhmr_licence": "non-commercial; permission needed (dl/GVHMR/LICENSE: educational, research and non-profit only; commercial use -> xwzhou@zju.edu.cn)",
+ "takes": [
+  {
+   "take": "takes/pc_cb_dip.take.json",
+   "url": "https://www.youtube.com/watch?v=KhXX1uIX_HA",
+   "title": "Cardinal Bloom - \"Waste Your Time\" Live on KRCL",
+   "uploader": "KRCL Radio",
+   "licence": "Creative Commons Attribution license (reuse allowed)",
+   "trim_start_s": 150.9,
+   "trim_dur_s": 7.4,
+   "performer": "left guitarist (black 'Punk Rock Farmer' tee, grey trousers, sunburst/white-pickguard strat on strap, right-handed), GVHMR track 3",
+   "hit_times_s": [5.0],
+   "events": "0-0.5 s leaning into guitar (lean 14 deg); ~1.0-1.5 hair/head throw back; 2-4 s upright playing, wide planted stance; 4.5-5.0 knee dip (pelvis -4 cm) + torso lean 10 deg + head nods down (to ~5.5 s) = best 'hit' accent; 5.5-7.4 head-down playing",
+   "facing": "front to the camera, slightly 3/4 to his left; static tripod wide shot with a very slow horizontal drift (pan leaks a little into root yaw/translation; travel 0.22 m)",
+   "fit_quality": "good: full body incl. feet, no occlusion, 1080p; legs/torso/head track the video well; fretting arm on the neck; strum arm sits on the body but individual strum strokes are tiny (wrist joint moves only ~0.1-0.4 m/s, same in the 2D ViTPose keypoints, i.e. real, not a GVHMR artefact)",
+   "overlay_sheet": "engine/out/dev/free_mocap_pc/pc_cb_dip_overlay_sheet.jpg"
+  },
+  {
+   "take": "takes/pc_cb_bend.take.json",
+   "url": "https://www.youtube.com/watch?v=KhXX1uIX_HA",
+   "title": "Cardinal Bloom - \"Waste Your Time\" Live on KRCL",
+   "uploader": "KRCL Radio",
+   "licence": "Creative Commons Attribution license (reuse allowed)",
+   "trim_start_s": 74.25,
+   "trim_dur_s": 9.6,
+   "performer": "same left guitarist, GVHMR track 2",
+   "hit_times_s": [],
+   "events": "0-3 s bent 25-31 deg into the guitar, head hanging (head-bang posture); 3-4.5 straightening; 4.5-6.2 rises upright with head lift (lean 4 deg); 7.0 small head nod; 8-9.6 upright playing. Usable as 'torso into the guitar' then recover; no single hard downstroke",
+   "facing": "front, static wide shot with slow horizontal drift",
+   "fit_quality": "good legs/torso/head; when he is bent over (0-4 s) the hair hides the face so head pitch is approximate; arms plausible",
+   "overlay_sheet": "engine/out/dev/free_mocap_pc/pc_cb_bend_overlay_sheet.jpg"
+  }
+ ],
+ "rejected": {
+  "fBOMNiRuTLo (KRCL Live Session: Fleeing The Scene, CC BY)": "energetic punk, one continuous camera, but the singer constantly crosses in front of the guitarist -> YOLO track fragments; GVHMR tracks were the singer/drummer; the 'arm-up' at 1068.5 s was the singer's arm",
+  "pPEnG1G__Is (KRCL Giants in the Oak Tree, CC BY)": "clean fits (gv/gia_050) but gentle indie strumming, no accents",
+  "untested_backup": "ql0sWccqNaI (KRCL RADIOACTIVE: What Goesss, CC BY): static wide band shots at 3:40-7:10, 34:30-38:10, 56:00-60:00"
+ }
+}

@@ -1,0 +1,106 @@
+[
+ {
+  "id": "power_chord",
+  "t": "89.9-90.1",
+  "title": "Max's FUNCTIONS power chord: base it on a real guitarist?",
+  "ctx": "Left: now (the lean-back you said reads weird). Middle and right: a REAL guitarist from Creative-Commons-BY concert footage (KRCL Radio, 'Cardinal Bloom - Waste Your Time, Live on KRCL'), turned into motion by video mocap (GVHMR) and put on Max with his strat (guitar here simply rides on his torso). Middle: planted stance, 4 cm knee dip, torso into the guitar, head nod on the hit at 5.0 s. Right: bent into the guitar, then straightens. Two honest catches: (1) no free mocap DATASET has rock guitar for commercial use (the good ones are non-commercial), and no clean CC BY clip had a big wind-up power-chord hit; the strumming hand barely moves in real footage, so the hard downstroke would be a layer. (2) GVHMR's own licence is research / non-profit only: shipping this needs a (free) permission email to its authors at Zhejiang University (xwzhou@zju.edu.cn), which only you can send. Without it, this is a look test.",
+  "vids": [
+   [
+    "pc",
+    "now | real: dip + nod | real: bent into guitar"
+   ]
+  ],
+  "opts": [
+   "Yes: real-guitarist body (middle) + a strum-arm downstroke layer; I'll email ZJU for GVHMR permission",
+   "Better: I (or a friend) film a real power chord on a phone, then the same pipeline (still needs the ZJU permission)",
+   "Skip video mocap: keep Max planted with an in-house hit pose for now",
+   "Buy a guitar pack after all"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "poke",
+  "t": "95.9-96.6",
+  "title": "Jade's poke at the cog: switch to the free CMU lean-over reach?",
+  "ctx": "Left: what she does now (in-house keyed poke on the old engine body: she arches back, then hinges stiffly). Right: CMU 69_73, a real person walking up and leaning over to reach a low object. The orange ball marks the cog top (left only). In the scene we would fit the CMU reach onto her mark and finish the last few cm with hand IK (graphite tip onto the cog), as you asked. Licence: CMU, free for commercial use, credit line, no AI clause.",
+  "vids": [
+   [
+    "poke",
+    "now | free CMU 69_73"
+   ]
+  ],
+  "opts": [
+   "Use the CMU reach (fit onto her mark, hand IK for the last cm)",
+   "Keep the current poke",
+   "Neither: look for another take"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "tripod",
+  "t": "102.8-106.0",
+  "title": "Jade carries and plants the tripod: switch to the free CMU carry + squat set-down?",
+  "ctx": "Left: now (in-house pick-up, carry and plant on the old engine body). Right: CMU 69_70, a real person carrying an object and squatting to set it down (no tripod drawn: the hands show where it would be). In the scene: fit onto her marks, tripod legs held by hand IK. Licence: CMU (OK). Honest caveat: the CMU person squats to put a small object on the floor; a tall tripod is usually planted half-standing. If the squat reads wrong with the tripod, CMU 69_72 (set down without squatting) is the next take to try.",
+  "vids": [
+   [
+    "tripod",
+    "now | free CMU 69_70"
+   ]
+  ],
+  "opts": [
+   "Use the CMU carry + set-down",
+   "Keep the current motion",
+   "Neither: look for another take"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "dance_take",
+  "t": "battle",
+  "title": "Bug dance battle: which free dance flavour?",
+  "ctx": "Free CMU dance takes on our cast, no music sync yet (in the scene each would be beat-locked like the walks). Version 1 'bug': dancing ant (Jade), dancing animal (Max), Mickey dance (Charlie). Version 2 'party': Macarena (Jade), fancy Charleston (Max), the Twist (Charlie). Mix and match is fine (write it in the note). Max's guitar is not drawn here.",
+  "vids": [
+   [
+    "dance_bug",
+    "1: bug / animal pantomime"
+   ],
+   [
+    "dance_party",
+    "2: party dances"
+   ]
+  ],
+  "opts": [
+   "Bug / animal pantomime (1)",
+   "Party dances (2)",
+   "A mix (say which in the note)",
+   "None reads right: look at Mixamo / Rokoko (needs an account)"
+  ],
+  "rec": 2
+ },
+ {
+  "id": "dance_pack",
+  "t": "licence",
+  "title": "Which dance sources may we use beyond CMU?",
+  "ctx": "Read from the actual licence texts (table in docs/research/free_mocap_2026-12-03.md). OK now, no account: CMU (credit), 100STYLE (credit, for the victory dance-walks), ACCAD Open Motion (CC BY 3.0, a few clips). OK but needs an account YOU create: Mixamo (Adobe ID; free commercial use, only forbids using it to TRAIN AI; renders as video-model guides are not training, but keep provider settings that don't train on uploads) and Rokoko free packs (sign-up form; same training-only clause). NOT usable: AIST / AIST++, Motorica Dance, FineDance, Bandai Namco, LaFAN1, ChoreoMaster, Motion-X (all non-commercial or paid licence), Unity Asset Store and MoCap Online free packs (their AI clauses cover our use), ActorCore (ambiguous, leans no).",
+  "vids": [],
+  "opts": [
+   "CMU + 100STYLE (+ ACCAD) only",
+   "Also Mixamo: I'll make an Adobe ID",
+   "Also Mixamo and Rokoko: I'll sign up to both"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "other_picks",
+  "t": "rest of act 3",
+  "title": "Go ahead with the other free CMU picks?",
+  "ctx": "Picked from stick-figure previews (not rendered yet): plug-in = 62_24 'putting bolt in'; vault = 127_25 'run jump over' (no hand-plant vault in CMU: hand contact layered); cap throw / catch = 141_10 'toss and catch'; trampoline = 49_02 'jump up and down'; glide landing = 82_02 'jump off ledge'; typing = 79_85 'typing on a laptop'. Each would be fitted into its scene with the swap recipe and shown to you before it replaces anything.",
+  "vids": [],
+  "opts": [
+   "Yes, build them into the scenes and show me",
+   "Only some (say which)",
+   "Not yet"
+  ],
+  "rec": 0
+ }
+]

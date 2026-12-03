@@ -1,0 +1,4 @@
+{"id": "tripod", "fps": 30, "panels": [
+ {"label": "NOW: in-house keyed pick-up + plant (dump)", "char": "jade_down", "take": "../act3_cast/takes/v2_roomB_jade.json", "t": [102.8, 106.0], "place": "world", "cam": {"yaw": 70}},
+ {"label": "FREE: CMU 69_70 carry + squat set-down", "char": "jade_down", "take": "takes/cmu_69_70.take.json", "t": [5.2, 8.6], "cam": {"yaw": 70}}
+]}

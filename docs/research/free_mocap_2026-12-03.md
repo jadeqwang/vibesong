@@ -1,0 +1,99 @@
+# Free mocap for act 3 (2026-12-03, free-mocap agent)
+
+Jade's decision (page open-2026-12-03): FREE mocap only for now; judge the look, buy only if not satisfied. Also find free/open DANCE
+mocap whose licence allows our use: renders of the retargeted motion become GUIDES for image/video models (Veo, Seedance), and the
+video is posted commercially on YouTube/Twitter. Spend $0, nothing bought, no accounts made.
+
+Review page: docs/pages/mocap_free_local, version fm1-2026-12-03 (6 open cards). Checkpoint log: engine/checkpoints/free_mocap.md.
+Raw licence notes (quotes, URLs): bakeoff/free_mocap/out/{licence_research,dance_notes,academic_notes}.md (local, gitignored).
+
+## Verdict in one paragraph
+CMU is the workhorse: free for all uses including commercial products, no AI clause, credit requested, never redistribute the raw or
+converted data. It covers every interaction we need EXCEPT rock guitar. No free mocap dataset with guitar allows commercial use (the
+best ones, MMIP and the Xu & Wang guitar set, are CC BY-NC), so Max's power chord comes from **video mocap**: GVHMR (already installed,
+local, $0) run on Creative-Commons-BY YouTube footage of real guitarists (credit the uploader). For dance, every academic dance set
+(AIST/AIST++, Motorica, FineDance, Bandai Namco, LaFAN1, ChoreoMaster, Motion-X, AIOZ) is non-commercial or needs a paid licence:
+NOT usable. Usable free dance = CMU (Macarena, Chicken Dance, Charleston, salsa, lambada, Twist, pantomime "dancing ant / animal /
+bear"), 100STYLE stylised walks for victory dance-walks (already credited), ACCAD Open Motion (CC BY 3.0, small), and, with an
+account Jade would have to create, Mixamo (Adobe ID; terms only forbid ML *training*) and Rokoko's free packs (sign-up form).
+
+## Picks per move
+
+| move | take (window) | source | licence verdict | link |
+|---|---|---|---|---|
+| Max: FUNCTIONS power chord | GVHMR video mocap of a real standing electric guitarist (see "Power chord" below) | CC BY YouTube footage -> local GVHMR | OK with credit to the uploader (CC BY 3.0 on YouTube); GVHMR output is ours. Weights: GVHMR code/ckpt research licence, see note | see below |
+| Jade: poke at the cog | CMU 69_73 "walk up to object, lean over, pick up object" (2.0-4.6 s: the lean-over reach) | CMU | OK (commercial, credit, no raw redistribution) | http://mocap.cs.cmu.edu/search.php?subjectnumber=69 |
+| Jade: carry + place the tripod | CMU 69_70 "walk up to object, squat, pick up object, set down in another place" (pick-up 2.5-3.6, carry, squat set-down 6.8-8.0) | CMU | OK | same |
+| Max: plug-in | CMU 62_24 "bolt tightening, with putting bolt in" (reach to a fixture at chest height, 3.6-14 s) | CMU | OK | http://mocap.cs.cmu.edu/search.php?subjectnumber=62 |
+| Jade: vault | CMU 127_25 "Run Jump Over" (2 s); alt 40_07 "jump over stepstool". No hand-plant vault in CMU: keep the hand contact as a layer | CMU | OK | http://mocap.cs.cmu.edu/search.php?subjectnumber=127 |
+| Charlie: cap throw / catch | CMU 141_10 "Toss and Catch"; alt 22_22 "catches keys", 124_09 frisbee throw | CMU | OK | http://mocap.cs.cmu.edu/search.php?subjectnumber=141 |
+| trampoline bounce | CMU 49_02 "jump up and down" (4.5-7.5: squat + big jump); alt 124_11 "2 foot jump" | CMU | OK | http://mocap.cs.cmu.edu/search.php?subjectnumber=49 |
+| glide landing | CMU 82_02 "Jump off ledge" (10-12.5 landing); alt 141_04 "Jump distances" | CMU | OK | http://mocap.cs.cmu.edu/search.php?subjectnumber=82 |
+| Jade: typing | CMU 79_85 "typing on a laptop" (standing) | CMU | OK | http://mocap.cs.cmu.edu/search.php?subjectnumber=79 |
+| bug dance battle | CMU 55_27 "dancing ant", 55_25 "dancing animal", 120_05 "Mickey dance", 143_35 Macarena, 93_08 "xtra fancy Charleston", 141_12 "Dance, Twist" | CMU | OK | subjects 55 / 93 / 120 / 141 / 143 |
+| victory dance-walks | 100STYLE (Proud, Elated, Strutting, WiggleHips, Skip, HighKnees ...); CMU 104_12 "ExcitedWalk", 142_09 "Joy" | 100STYLE CC BY 4.0, CMU | OK with credit | https://zenodo.org/records/8127870 |
+
+Rendered look tests (540p, current in-house vs free): poke, tripod, power chord, two dance sets; see the page. The rest (plug, vault,
+throw/catch, trampoline, glide landing, typing) were picked from stick-figure strips only (bakeoff/free_mocap/out/strips/, local).
+
+## Dance packs: licence verdicts (read from the actual terms)
+
+| source | licence (decisive text) | commercial | AI / ML clause | verdict |
+|---|---|---|---|---|
+| CMU Graphics Lab (dance subjects 05, 55, 60, 61, 93, 120, 141, 143) | "This dataset of motions is free for all uses." "You may include this data in commercially-sold products, but you may not resell this data directly, even in converted form." | yes | none | **OK** (credit) |
+| 100STYLE (stylised locomotion) | CC BY 4.0; "For creative or commercial work please credit ... 'The 100STYLE Dataset - Ian Mason'" | yes | none | **OK with credit** |
+| ACCAD Open Motion Project | CC BY 3.0 Unported | yes | none | **OK with credit** (few dance clips: "Dance Motion 1", "Break Dancer 1") |
+| Mixamo (Adobe) | FAQ: free "for unlimited commercial or non commercial use"; "The only research application Mixamo content can't be used in is training machine-learning models." Adobe General Terms 17(C): no use to "create, train, test, or otherwise improve any machine learning algorithms" | yes | training only; renders as conditioning input are not training, but use video-model settings that don't train on uploads | **OK with caveat; needs an Adobe ID (Jade)** |
+| Rokoko free packs | Studio ToS 5.1 licence lasts while the account exists; 5.4 no use "for developing, training, or enhancing ML/AI models"; club pack "including for commercial use" | yes | training only | **OK; needs an account / sign-up form (Jade)** |
+| Quaternius UAL1/UAL2 | CC0 | yes | none | OK, but no real dance (emotes only) |
+| AIST Dance DB / AIST++ | AIST terms: commercial use needs "a commercial license agreement with AIST"; AIST++ annotations CC BY 4.0 but derived from the AIST videos | no | broad | **NOT OK** |
+| Motorica Dance (KTH) | "Use for commercial purposes is not permitted without prior written consent" | no | yes | **NOT OK** (consent: simonal@kth.se) |
+| FineDance, AIOZ-GDANCE | non-commercial research/education/art only | no | - | **NOT OK** |
+| Bandai Namco Research Motiondataset | CC BY-NC 4.0 | no | - | **NOT OK** |
+| Ubisoft LaFAN1 | CC BY-NC-ND 4.0 | no | - | **NOT OK** |
+| ChoreoMaster, Motion-X, DanceCamera3D | non-commercial research only | no | - | **NOT OK** |
+| PopDanceSet / POPDG, EDGE | code MIT; data = BiliBili videos / AIST++ | unclear | - | **lean NOT OK** |
+| BEAT / BEAT2 (gesture) | conflicting (Apache-2.0 card vs CC BY-NC) | unclear | - | AMBIGUOUS |
+| ActorCore / Reallusion free motions | EULA restricts "For machine learning, AI training, fine-tuning"; staff read renders as covered | video yes | broad | **AMBIGUOUS, lean NOT OK** |
+| Unity Asset Store free mocap | "as inputs for artificial intelligence or machine learning model programs" prohibited | in products | **covers our use** | **NOT OK** |
+| MoCap Online free packs | "AI usage is strictly prohibited ... Any use of artificial intelligence ... with our animation data" | capped | **covers our use** | **NOT OK** |
+| Fab free assets | standard licence fine, but listings tagged NoAI / "Allows usage with AI: No" excluded | yes | per listing | OK per asset (skip NoAI) |
+
+## Guitar: no free commercial mocap
+- MMIP (mmip.cs.ucy.ac.cy): FBX body + fingers + instrument, ~3.5 h incl. guitar; CC BY-NC-SA 4.0, commercial by request
+  (t.kyriakou@cyens.org.cy). Xu & Wang guitar set (github.com/xupei0610/guitar): CC BY-NC-ND 4.0. KIT Whole-Body #636/#637
+  "stroke guitar": no licence stated (ask H2T). Paid Fab packs (IM3D, Ailive) carry "AI usage: No".
+- So: GVHMR video mocap of CC BY footage (route already used for the 8-guitarist arm reference, engine/out/dev/guitar_nat/ref).
+
+## Power chord (video mocap)
+- **Licence blocker found:** GVHMR's own LICENSE (engine/out/dev/mocap_r12/dl/GVHMR/LICENSE) allows "educational, research and
+  non-profit purposes only ... For commercial uses of this software, please send email to xwzhou@zju.edu.cn". So any GVHMR take is a
+  LOOK TEST until ZJU grants permission (a free email). This also applies to the older GVHMR "mocapB" walk (opt-in only, not shipped as
+  far as I can see: engine turn.js `?walk=mocapB`).
+- Takes made (sub-agent, $0; bakeoff/free_mocap/specs/pc_sources.json): source "Cardinal Bloom - Waste Your Time, Live on KRCL"
+  (https://www.youtube.com/watch?v=KhXX1uIX_HA, uploader KRCL Radio, "Creative Commons Attribution license (reuse allowed)"), left
+  guitarist, strat on a strap, full body, front 3/4. `pc_cb_dip` (hit at 5.0 s: pelvis drops 4 cm, torso 10 deg into the guitar, head
+  nod) and `pc_cb_bend` (bent 25-31 deg into the guitar with the head hanging, then straightens). Rejected: KRCL "Fleeing The Scene"
+  (singer occludes; tracks break), "Giants in the Oak Tree" (gentle strumming, no accents).
+- Finding: individual strum strokes barely register (wrist 0.1-0.4 m/s in both GVHMR and raw 2D keypoints): a strum is mostly forearm /
+  hand rotation. The big strum-arm downstroke needs a layer whatever the source.
+- No true wind-up power-chord hit was found in clean CC BY full-body footage. Cleanest real route: film one ourselves (phone on a
+  tripod, full body, 3-4 hits) and get ZJU's permission for GVHMR, or use a commercially licensed video-mocap tool (not checked here).
+
+## Pipeline (new, $0)
+- `bakeoff/free_mocap/tools/amc2skel.py`: CMU ASF/AMC -> playthru-skel-v1 (one joint per ASF bone, rest = CMU T-pose), then playthru
+  `motion/skel2take.py --map bakeoff/free_mocap/specs/cmu_smplmap.json` -> playthru take (SMPL-22 P/Q + contacts) -> `retarget.py`.
+  Any CMU trial now goes into the swap.py recipe as a take (take_fit / take_layer / take_gaze / retarget --place world).
+- `tools/compare.py specs/cmp_*.json`: retarget each panel onto the cast glb, render with `tools/render_cmp.py` (Blender 4.5 EEVEE,
+  `--factory-startup`, under the GPU lock), label, hstack -> `render/<id>.mp4` (540p). `tools/strip.py`: stick-figure filmstrips.
+- `tools/build_page.py VERSION`: the review page from `page/cards.json`.
+- Downloads: ~/.cache/playthru/mocap/cmu_amc_fm1, cmu_amc_fm2 (outside git, one new dir per batch). Converted takes / anims /
+  renders in bakeoff/free_mocap/{takes,anim,render,out} (gitignored). Never commit them: CMU forbids redistribution even converted.
+
+## Credits to add at picture lock (docs/credits_models.md "Motion sources")
+- CMU: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+- 100STYLE (already there). Each CC BY YouTube guitarist used for the power chord: uploader + video title + URL.
+
+## Retarget debt (handoff item 4)
+NOT changed in this round: playthru motion/retarget.py is untouched (knee over-bend at heel strike / flattened foot pitch remain).
+The look tests here are mostly standing actions, where the debt shows least.

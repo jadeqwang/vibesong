@@ -1,0 +1,8 @@
+{"id": "pc", "fps": 30, "panels": [
+ {"label": "NOW: lean-back chord (89.9)", "char": "max", "take": "../motion_swap/takes/ms_drop_max.final.json", "t": [88.6, 91.4], "place": "world",
+  "props": [{"kind": "guitar", "glb": "../common/props/strat.glb", "bone": "Spine", "tilt": 25}], "cam": {"yaw": 35}},
+ {"label": "REAL: dip + nod (hit 5.0 s)", "char": "max", "take": "takes/pc_cb_dip.take.json", "t": [3.6, 6.4],
+  "props": [{"kind": "guitar", "glb": "../common/props/strat.glb", "bone": "Spine", "tilt": 25}], "cam": {"yaw": 35}},
+ {"label": "REAL: bent into guitar", "char": "max", "take": "takes/pc_cb_bend.take.json", "t": [1.5, 4.3],
+  "props": [{"kind": "guitar", "glb": "../common/props/strat.glb", "bone": "Spine", "tilt": 25}], "cam": {"yaw": 35}}
+]}

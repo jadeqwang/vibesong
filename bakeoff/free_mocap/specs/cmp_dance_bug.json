@@ -1,0 +1,5 @@
+{"id": "dance_bug", "fps": 30, "panels": [
+ {"label": "Jade: CMU 55_27 dancing ant", "char": "jade_down", "take": "takes/cmu_55_27.take.json", "t": [8.0, 15.0], "cam": {"yaw": 20}},
+ {"label": "Max: CMU 55_25 dancing animal", "char": "max", "take": "takes/cmu_55_25.take.json", "t": [10.0, 17.0], "cam": {"yaw": 20}},
+ {"label": "Charlie: CMU 120_05 Mickey dance", "char": "charlie", "take": "takes/cmu_120_05.take.json", "t": [3.0, 10.0], "cam": {"yaw": 20}}
+]}

@@ -1,0 +1,19 @@
+{"format": "playthru-skelmap-v1",
+ "_doc": "CMU ASF skeleton (free_mocap/tools/amc2skel.py: skel joint = ASF bone, position = bone start, rotation = bone world rotation) -> SMPL-22",
+ "map": {
+  "Pelvis": {"pos": "root", "rot": "lowerback"},
+  "L_Hip": {"pos": "lfemur", "rot": "lfemur"}, "R_Hip": {"pos": "rfemur", "rot": "rfemur"},
+  "Spine1": {"pos": "upperback", "rot": "upperback"},
+  "L_Knee": {"pos": "ltibia", "rot": "ltibia"}, "R_Knee": {"pos": "rtibia", "rot": "rtibia"},
+  "Spine2": {"pos": "thorax", "rot": "thorax"},
+  "L_Ankle": {"pos": "lfoot", "rot": "lfoot"}, "R_Ankle": {"pos": "rfoot", "rot": "rfoot"},
+  "Spine3": {"pos": {"lerp": ["thorax", "lowerneck", 0.6]}, "rot": "thorax"},
+  "L_Foot": {"pos": "ltoes", "rot": "ltoes"}, "R_Foot": {"pos": "rtoes", "rot": "rtoes"},
+  "Neck": {"pos": "lowerneck", "rot": {"slerp": ["lowerneck", "upperneck", 0.5]}},
+  "L_Collar": {"pos": {"lerp": ["lclavicle", "lhumerus", 0.3]}, "rot": "lclavicle"},
+  "R_Collar": {"pos": {"lerp": ["rclavicle", "rhumerus", 0.3]}, "rot": "rclavicle"},
+  "Head": {"pos": "head", "rot": "head"},
+  "L_Shoulder": {"pos": "lhumerus", "rot": "lhumerus"}, "R_Shoulder": {"pos": "rhumerus", "rot": "rhumerus"},
+  "L_Elbow": {"pos": "lradius", "rot": "lradius"}, "R_Elbow": {"pos": "rradius", "rot": "rradius"},
+  "L_Wrist": {"pos": "lwrist", "rot": "lhand"}, "R_Wrist": {"pos": "rwrist", "rot": "rhand"}
+ }}

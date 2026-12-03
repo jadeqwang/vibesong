@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Vibesong: free mocap look test</title>
+<style>
+  :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+  header { position:sticky; top:0; z-index:60; background:rgba(246,241,230,.96); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:normal; letter-spacing:.02em; }
+  header .count { color:var(--mute); font-size:14px; }
+  header .ver { color:var(--gold); font:13px ui-monospace, Menlo, monospace; }
+  header button.primary { margin-left:auto; }
+  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--ink); background:#fffaf0; cursor:pointer; border-radius:3px; }
+  button.primary { background:var(--ink); color:var(--paper); }
+  button[aria-pressed=true] { background:var(--gold); border-color:var(--gold); color:#fff; }
+  main { max-width:1180px; margin:0 auto; padding:10px 28px 80px; }
+  h2 { font-weight:normal; font-size:24px; margin:40px 0 6px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .card { background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--gold); margin:16px 0; padding:16px 20px; border-radius:3px; }
+  .card.answered { border-left-color:var(--done); }
+  .card h3 { margin:0 0 6px; font-size:18px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .card h3 .t { color:var(--gold); font-size:15px; font-family:ui-monospace, Menlo, monospace; }
+  .card .ctx { color:var(--mute); font-size:15px; margin:0 0 10px; }
+  .stage { width:960px; max-width:100%; aspect-ratio:16/9; background:#000; position:relative; margin:8px 0 4px; }
+  .stage video { width:100%; height:100%; }
+  .bar { margin:6px 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .bar .lbl { color:var(--mute); font-size:13px; margin-right:2px; }
+  .bar button { font-size:13px; padding:4px 10px; }
+  .opts label { display:block; padding:3px 0; cursor:pointer; }
+  .opts .rec { color:var(--gold); font-size:13px; margin-left:6px; }
+  .opts .sub { margin-top:8px; padding-top:6px; border-top:1px dotted var(--line); }
+  textarea { width:100%; min-height:44px; font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); background:#fff; margin-top:6px; }
+  .note { color:var(--mute); font-size:14px; }
+  table { border-collapse:collapse; font-size:13px; font-family:ui-monospace, Menlo, monospace; margin:6px 0; }
+  td, th { border:1px solid var(--line); padding:3px 7px; text-align:right; } th { background:#efe7d6; font-weight:normal; }
+  td:first-child, th:first-child { text-align:left; }
+  img.sheet { width:100%; max-width:968px; display:block; margin:6px 0; border:1px solid var(--line); cursor:zoom-in; }
+  details.more { margin:10px 0 0; font-size:14px; } details.more summary { cursor:pointer; color:var(--mute); }
+  details.done { margin-top:50px; border-top:1px solid var(--line); padding-top:10px; color:var(--mute); font-size:14px; }
+  details.done summary { cursor:pointer; font-size:16px; color:var(--ink); }
+  details.done h4 { margin:16px 0 2px; font-weight:normal; color:var(--ink); }
+  details.done ul { margin:0; padding-left:20px; }
+  #zoom { position:fixed; inset:0; background:rgba(20,18,15,.92); display:none; align-items:center; justify-content:center; z-index:70; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:94vh; }
+  #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
+  #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
+  details.done .card { opacity:.85; }
+  pre.cmd { background:#2b2824; color:#f6f1e6; font:13px/1.45 ui-monospace, Menlo, monospace; padding:8px 10px; margin:4px 0; white-space:pre-wrap; word-break:break-all; border-radius:3px; }
+  .cmdrow { display:flex; gap:8px; align-items:flex-start; } .cmdrow pre { flex:1; } .cmdrow button { font-size:13px; padding:4px 10px; margin-top:4px; }
+  .card.todo { border-left-style:dashed; }
+  .kind { font:12px ui-monospace, Menlo, monospace; color:#fff; background:var(--gold); padding:1px 6px; border-radius:2px; }
+  td.l { text-align:left; }
+
+  .stage { width:1200px; aspect-ratio:auto; min-height:300px; } .stage video { width:100%; height:auto; }
+</style></head><body>
+<header>
+  <h1>Vibesong: free mocap, how does it look?</h1>
+  <span class="ver">page fm1-2026-12-03</span>
+  <span class="count" id="count"></span>
+  <button class="primary" onclick="exportAnswers()">Copy my answers</button>
+</header>
+<main>
+<p class="note">2026-12-03. You chose FREE mocap first. These are look tests: each clip puts our in-house motion (left) next to a free
+mocap take retargeted onto the same character with our pipeline (right), in a plain grey test room (Blender), not yet fitted into the
+Godot scene. Props, pencils, hair sway and hand IK come later in Godot. Click a video, then <b>V</b> = next version, <b>space</b> =
+play/pause. Pick an option or write a note, then "Copy my answers" and paste into the chat. Licence notes: docs/research/free_mocap_2026-12-03.md.</p>
+
+<div class="card" id="power_chord"><h3><span class="t">89.9-90.1</span> Max&#x27;s FUNCTIONS power chord: base it on a real guitarist?</h3><p class="ctx">Left: now (the lean-back you said reads weird). Middle and right: a REAL guitarist from Creative-Commons-BY concert footage (KRCL Radio, 'Cardinal Bloom - Waste Your Time, Live on KRCL'), turned into motion by video mocap (GVHMR) and put on Max with his strat (guitar here simply rides on his torso). Middle: planted stance, 4 cm knee dip, torso into the guitar, head nod on the hit at 5.0 s. Right: bent into the guitar, then straightens. Two honest catches: (1) no free mocap DATASET has rock guitar for commercial use (the good ones are non-commercial), and no clean CC BY clip had a big wind-up power-chord hit; the strumming hand barely moves in real footage, so the hard downstroke would be a layer. (2) GVHMR's own licence is research / non-profit only: shipping this needs a (free) permission email to its authors at Zhejiang University (xwzhou@zju.edu.cn), which only you can send. Without it, this is a look test.</p><div class="bar"><span class="lbl">version</span><button data-v="0">now | real: dip + nod | real: bent into guitar</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="stage"></div><div class="opts"><label><input type="radio" name="power_chord" value="0"> Yes: real-guitarist body (middle) + a strum-arm downstroke layer; I&#x27;ll email ZJU for GVHMR permission<span class="rec">suggested</span></label><label><input type="radio" name="power_chord" value="1"> Better: I (or a friend) film a real power chord on a phone, then the same pipeline (still needs the ZJU permission)</label><label><input type="radio" name="power_chord" value="2"> Skip video mocap: keep Max planted with an in-house hit pose for now</label><label><input type="radio" name="power_chord" value="3"> Buy a guitar pack after all</label></div><textarea placeholder="Notes (optional)" data-id="power_chord"></textarea></div><div class="card" id="poke"><h3><span class="t">95.9-96.6</span> Jade&#x27;s poke at the cog: switch to the free CMU lean-over reach?</h3><p class="ctx">Left: what she does now (in-house keyed poke on the old engine body: she arches back, then hinges stiffly). Right: CMU 69_73, a real person walking up and leaning over to reach a low object. The orange ball marks the cog top (left only). In the scene we would fit the CMU reach onto her mark and finish the last few cm with hand IK (graphite tip onto the cog), as you asked. Licence: CMU, free for commercial use, credit line, no AI clause.</p><div class="bar"><span class="lbl">version</span><button data-v="0">now | free CMU 69_73</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="stage"></div><div class="opts"><label><input type="radio" name="poke" value="0"> Use the CMU reach (fit onto her mark, hand IK for the last cm)<span class="rec">suggested</span></label><label><input type="radio" name="poke" value="1"> Keep the current poke</label><label><input type="radio" name="poke" value="2"> Neither: look for another take</label></div><textarea placeholder="Notes (optional)" data-id="poke"></textarea></div><div class="card" id="tripod"><h3><span class="t">102.8-106.0</span> Jade carries and plants the tripod: switch to the free CMU carry + squat set-down?</h3><p class="ctx">Left: now (in-house pick-up, carry and plant on the old engine body). Right: CMU 69_70, a real person carrying an object and squatting to set it down (no tripod drawn: the hands show where it would be). In the scene: fit onto her marks, tripod legs held by hand IK. Licence: CMU (OK). Honest caveat: the CMU person squats to put a small object on the floor; a tall tripod is usually planted half-standing. If the squat reads wrong with the tripod, CMU 69_72 (set down without squatting) is the next take to try.</p><div class="bar"><span class="lbl">version</span><button data-v="0">now | free CMU 69_70</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="stage"></div><div class="opts"><label><input type="radio" name="tripod" value="0"> Use the CMU carry + set-down<span class="rec">suggested</span></label><label><input type="radio" name="tripod" value="1"> Keep the current motion</label><label><input type="radio" name="tripod" value="2"> Neither: look for another take</label></div><textarea placeholder="Notes (optional)" data-id="tripod"></textarea></div><div class="card" id="dance_take"><h3><span class="t">battle</span> Bug dance battle: which free dance flavour?</h3><p class="ctx">Free CMU dance takes on our cast, no music sync yet (in the scene each would be beat-locked like the walks). Version 1 'bug': dancing ant (Jade), dancing animal (Max), Mickey dance (Charlie). Version 2 'party': Macarena (Jade), fancy Charleston (Max), the Twist (Charlie). Mix and match is fine (write it in the note). Max's guitar is not drawn here.</p><div class="bar"><span class="lbl">version</span><button data-v="0">1: bug / animal pantomime</button><button data-v="1">2: party dances</button><span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div><div class="stage"></div><div class="opts"><label><input type="radio" name="dance_take" value="0"> Bug / animal pantomime (1)</label><label><input type="radio" name="dance_take" value="1"> Party dances (2)</label><label><input type="radio" name="dance_take" value="2"> A mix (say which in the note)<span class="rec">suggested</span></label><label><input type="radio" name="dance_take" value="3"> None reads right: look at Mixamo / Rokoko (needs an account)</label></div><textarea placeholder="Notes (optional)" data-id="dance_take"></textarea></div><div class="card" id="dance_pack"><h3><span class="t">licence</span> Which dance sources may we use beyond CMU?</h3><p class="ctx">Read from the actual licence texts (table in docs/research/free_mocap_2026-12-03.md). OK now, no account: CMU (credit), 100STYLE (credit, for the victory dance-walks), ACCAD Open Motion (CC BY 3.0, a few clips). OK but needs an account YOU create: Mixamo (Adobe ID; free commercial use, only forbids using it to TRAIN AI; renders as video-model guides are not training, but keep provider settings that don't train on uploads) and Rokoko free packs (sign-up form; same training-only clause). NOT usable: AIST / AIST++, Motorica Dance, FineDance, Bandai Namco, LaFAN1, ChoreoMaster, Motion-X (all non-commercial or paid licence), Unity Asset Store and MoCap Online free packs (their AI clauses cover our use), ActorCore (ambiguous, leans no).</p><div class="opts"><label><input type="radio" name="dance_pack" value="0"> CMU + 100STYLE (+ ACCAD) only<span class="rec">suggested</span></label><label><input type="radio" name="dance_pack" value="1"> Also Mixamo: I&#x27;ll make an Adobe ID</label><label><input type="radio" name="dance_pack" value="2"> Also Mixamo and Rokoko: I&#x27;ll sign up to both</label></div><textarea placeholder="Notes (optional)" data-id="dance_pack"></textarea></div><div class="card" id="other_picks"><h3><span class="t">rest of act 3</span> Go ahead with the other free CMU picks?</h3><p class="ctx">Picked from stick-figure previews (not rendered yet): plug-in = 62_24 'putting bolt in'; vault = 127_25 'run jump over' (no hand-plant vault in CMU: hand contact layered); cap throw / catch = 141_10 'toss and catch'; trampoline = 49_02 'jump up and down'; glide landing = 82_02 'jump off ledge'; typing = 79_85 'typing on a laptop'. Each would be fitted into its scene with the swap recipe and shown to you before it replaces anything.</p><div class="opts"><label><input type="radio" name="other_picks" value="0"> Yes, build them into the scenes and show me<span class="rec">suggested</span></label><label><input type="radio" name="other_picks" value="1"> Only some (say which)</label><label><input type="radio" name="other_picks" value="2"> Not yet</label></div><textarea placeholder="Notes (optional)" data-id="other_picks"></textarea></div>
+</main>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
+<div id="out"><b>Paste this into the chat:</b><textarea id="outText"></textarea><div><button onclick="copyOut()">Copy</button> <span id="copied" class="note"></span> <button onclick="document.getElementById('out').style.display='none'">Close</button></div></div>
+<script src="../_lib/abswitch.js?v=fm1-2026-12-03"></script>
+<script>
+const V='fm1-2026-12-03';
+const Q={"power_chord": {"title": "Max's FUNCTIONS power chord: base it on a real guitarist?", "opts": ["Yes: real-guitarist body (middle) + a strum-arm downstroke layer; I'll email ZJU for GVHMR permission", "Better: I (or a friend) film a real power chord on a phone, then the same pipeline (still needs the ZJU permission)", "Skip video mocap: keep Max planted with an in-house hit pose for now", "Buy a guitar pack after all"], "vids": [["pc", "now | real: dip + nod | real: bent into guitar"]]}, "poke": {"title": "Jade's poke at the cog: switch to the free CMU lean-over reach?", "opts": ["Use the CMU reach (fit onto her mark, hand IK for the last cm)", "Keep the current poke", "Neither: look for another take"], "vids": [["poke", "now | free CMU 69_73"]]}, "tripod": {"title": "Jade carries and plants the tripod: switch to the free CMU carry + squat set-down?", "opts": ["Use the CMU carry + set-down", "Keep the current motion", "Neither: look for another take"], "vids": [["tripod", "now | free CMU 69_70"]]}, "dance_take": {"title": "Bug dance battle: which free dance flavour?", "opts": ["Bug / animal pantomime (1)", "Party dances (2)", "A mix (say which in the note)", "None reads right: look at Mixamo / Rokoko (needs an account)"], "vids": [["dance_bug", "1: bug / animal pantomime"], ["dance_party", "2: party dances"]]}, "dance_pack": {"title": "Which dance sources may we use beyond CMU?", "opts": ["CMU + 100STYLE (+ ACCAD) only", "Also Mixamo: I'll make an Adobe ID", "Also Mixamo and Rokoko: I'll sign up to both"], "vids": []}, "other_picks": {"title": "Go ahead with the other free CMU picks?", "opts": ["Yes, build them into the scenes and show me", "Only some (say which)", "Not yet"], "vids": []}};
+const ids=Object.keys(Q);
+let active=null;
+for(const id of ids){
+  const card=document.getElementById(id), q=Q[id]; if(!q.vids.length)continue;
+  const ab=ABSwitch.create({stage:card.querySelector('.stage'),version:V}); const vs=[]; let ia=0, rate=1;
+  const ctl={next:()=>go((ia+1)%vs.length),toggle:()=>ab.toggle()};
+  q.vids.forEach(([k,l])=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.muted=true; v.setAttribute('src','media/'+k+'.mp4?v='+V); ab.add(v,l); vs.push(v);
+    v.addEventListener('play',()=>{if(v.playbackRate!==rate)v.playbackRate=rate; active=ctl;});});
+  ab.start(vs[0]);
+  const btn=card.querySelectorAll('button[data-v]');
+  function go(i){ia=i; ab.show(vs[i],{keep:false,play:true}); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); active=ctl;}
+  btn.forEach((b,i)=>b.onclick=()=>go(i)); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===0));
+  const rb=card.querySelectorAll('button[data-r]');
+  rb.forEach(b=>b.onclick=()=>{rate=+b.dataset.r; for(const v of vs)v.playbackRate=rate; rb.forEach(x=>x.setAttribute('aria-pressed',x===b));}); rb[0].setAttribute('aria-pressed',true);
+  card.querySelector('.stage').addEventListener('click',()=>{active=ctl;});
+  if(!active)active=ctl;
+}
+document.addEventListener('keydown',e=>{if(!active||e.repeat||e.ctrlKey||e.metaKey||e.altKey||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key==='v'||e.key==='V'){active.next(); e.preventDefault();} else if(e.key===' '&&!/BUTTON|VIDEO/.test(e.target.tagName)){active.toggle(); e.preventDefault();}});
+const KEY='vibesong-mocap-free-'+V;
+let state=JSON.parse(localStorage.getItem(KEY)||'{}');
+for(const k of Object.keys(state))if(!Q[k])delete state[k];
+const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
+const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state)); mark();};
+for(const id of ids){const card=document.getElementById(id), s=state[id]||{};
+  if(s.choice!==undefined){const r=card.querySelector('input[type=radio][value="'+s.choice+'"]'); if(r)r.checked=true;}
+  card.querySelector('textarea[data-id]').value=s.note||'';
+  card.addEventListener('change',e=>{if(e.target.type==='radio'){(state[id]||={}).choice=+e.target.value; save();}});
+  card.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state[id]||={}).note=e.target.value; save();}});}
+mark();
+function copyText(t,done){const fb=()=>{const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb); else fb();}
+function exportAnswers(){
+  const lines=['Decisions (docs/pages/mocap_free_local, page '+V+'):'];
+  for(const id of ids){const s=state[id]||{}, note=(s.note||'').trim();
+    const ans=s.choice!==undefined?Q[id].opts[s.choice]:(note?'(no option picked)':'(not answered)');
+    lines.push('- '+Q[id].title+': '+ans+(note?' — '+note.replace(/\n+/g,' / '):''));}
+  document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
+}
+function copyOut(){const t=document.getElementById('outText'); t.select(); copyText(t.value,()=>document.getElementById('copied').textContent='Copied.');}
+</script></body></html>

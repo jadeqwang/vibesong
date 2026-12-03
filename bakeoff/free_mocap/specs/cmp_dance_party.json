@@ -1,0 +1,5 @@
+{"id": "dance_party", "fps": 30, "panels": [
+ {"label": "Jade: CMU 143_35 Macarena", "char": "jade_down", "take": "takes/cmu_143_35.take.json", "t": [1.0, 9.5], "cam": {"yaw": 20}},
+ {"label": "Max: CMU 93_08 fancy Charleston", "char": "max", "take": "takes/cmu_93_08.take.json", "t": [0.2, 4.6], "cam": {"yaw": 20}},
+ {"label": "Charlie: CMU 141_12 Twist", "char": "charlie", "take": "takes/cmu_141_12.take.json", "t": [0.2, 4.6], "cam": {"yaw": 20}}
+]}

@@ -1,0 +1,5 @@
+{"id": "poke", "fps": 30, "panels": [
+ {"label": "NOW: in-house keyed poke (dump)", "char": "jade_down", "take": "../act3_cast/takes/v2_room2_jade.json", "t": [95.5, 97.3], "place": "world",
+  "props": [{"kind": "ball", "pos": [15.05352, 1.40169, 7.41408], "r": 0.06, "color": [0.85, 0.55, 0.1]}], "cam": {"yaw": 70}},
+ {"label": "FREE: CMU 69_73 lean over + reach", "char": "jade_down", "take": "takes/cmu_69_73.take.json", "t": [2.0, 4.6], "cam": {"yaw": 70}}
+]}

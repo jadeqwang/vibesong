@@ -1,0 +1,14 @@
+# free_mocap checkpoint (free-mocap agent, 2026-12-03)
+- [start] read handoff round10, decisions tail, swap.py, credits_models.md
+- 14:10 research subagent (licences, web) launched in bg; CMU AMC download -> ~/.cache/playthru/mocap/cmu_amc_fm1 (48 trials); work dir bakeoff/free_mocap (takes/anim/out/render gitignored)
+- 14:13 tools/amc2skel.py + specs/cmu_smplmap.json: CMU AMC -> skel -> skel2take -> retarget works (69_70 on jade_down). Power-chord GVHMR subagent launched (CC BY YouTube -> takes/pc_*.take.json, PROGRESS engine/out/dev/free_mocap_pc/PROGRESS.md)
+- 14:16 licence research DONE (notes copied to bakeoff/free_mocap/out/licence_research_raw.md): OK = CMU, 100STYLE, Quaternius UAL, ACCAD (CC BY 3.0), Rokoko free (account), Mixamo (Adobe ID; training-only clause); NOT OK = AIST/AIST++, Motorica, FineDance, Bandai, LaFAN1, Unity store, MoCap Online; ActorCore ambiguous->no; no free commercial guitar mocap (MMIP NC-SA, ask by email). 48 CMU takes converted; render_cmp.py works (EEVEE, --factory-startup).
+- 14:22 compare.py + specs cmp_poke/tripod/dance_bug/dance_party written; poke render queued behind the battle agent's Godot render (GPU lock). Candidate picks by strips: poke 69_73, tripod 69_70, plug 62_24, vault 127_25, throw/catch 141_10, trampoline 49_02 (4.5-7.5), glide landing 82_02 (10-12.5), typing 79_85; dance 55_27/55_25/120_05/143_35/93_08/141_12
+- 14:27 FINDING: GVHMR LICENSE = educational/research/non-profit only; commercial needs permission (xwzhou@zju.edu.cn). Power-chord GVHMR take = look test only. Also affects any shipped GVHMR motion (walk mocapB knee-lift dance-walk 81.4-86.4?) -> flag to coordinator. research doc drafted docs/research/free_mocap_2026-12-03.md; page builder tools/build_page.py
+- 14:30 poke.mp4 rendered (OK: CMU lean-over reads natural; dump poke is the stiff backward-arched lean). Running tripod, dance_bug, dance_party.
+- 14:51 cards.json drafted (poke, tripod, dance_take, dance_pack, other_picks; power chord card pending GVHMR subagent). tripod render in progress.
+- 14:58 power-chord subagent DONE: pc_cb_dip (hit 5.0 s) + pc_cb_bend from KRCL 'Cardinal Bloom' CC BY; no true wind-up hit; strums barely register; GVHMR non-commercial. Rec: film our own hit (still GVHMR licence issue).
+- 15:02 tripod.mp4 done (CMU squat reads natural; caveat tall tripod). pc compare queued; dance renders running.
+- 15:39 pc.mp4 done (3 panels: now / pc_cb_dip / pc_cb_bend, strat prop on Spine)
+- 15:48 dance_bug.mp4 done; dance_party rendering
+- 16:06 ALL DONE: page docs/pages/mocap_free_local fm1-2026-12-03 (6 cards: power_chord, poke, tripod, dance_take, dance_pack, other_picks), JS OK, mp4 hard links gitignored. Doc docs/research/free_mocap_2026-12-03.md. retarget.py NOT changed. Nothing committed.
