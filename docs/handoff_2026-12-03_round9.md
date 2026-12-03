@@ -79,6 +79,13 @@ render/export; init_retargeting's UI-redraw error is harmless. Default expressio
 pulls the lid off the iris): tune per expression. Load PHONEMES + TONGUE too for singing. Main risk: MediaPipe on the stylised cute
 face; fallback = Jade nudges landmarks in a prepared GUI session (~5-10 min/character), then agents rerun headless.
 
+## ARP Remap spike (2026-12-03; engine/checkpoints/arp_remap_spike.md, bakeoff/arp_spike/)
+Verdict: KEEP our retarget.py for mocap; don't adopt ARP Remap (feet slide ~6x the mocap, no contact locks or leg-ratio scaling, no
+per-character calibration, would need a take->BVH writer). Max's arm twist came from instrument.gd IK, not the retarget. ARP's one win
+shows OUR debt: retarget.py over-bends knees (heel-strike knee 14-21 deg vs mocap 3-5) and flattens foot pitch (10-18 vs 24-27 deg):
+fix those in playthru retarget.py (TODO, small). ARP stays useful for rigging NEW characters (clean game rigs, Godot export). Bone map
+for 100STYLE -> our Mixamo-named cast: bakeoff/arp_spike/bonemap_100style_mixamo.{json,bmap}.
+
 ## Open for Jade
 - (DECIDED, queued, not started) **Face route B** (Jade 2026-12-03, page face_quality_local face-r1): rebuild the head as a clean
   retopologised game head with full face shapes (ARKit-style set incl. visemes for singing, real eyeballs + lids, jaw), 8-12 agent-days,

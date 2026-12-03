@@ -1,0 +1,7 @@
+out/
+stills/*.png
+!stills/sheet_*.png
+takes/
+*.blend
+*.blend1
+*.glb

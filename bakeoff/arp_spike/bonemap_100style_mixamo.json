@@ -1,0 +1,15 @@
+{
+ "format": "arp-spike-bonemap-v1",
+ "_doc": "ARP Remap bone map: 100STYLE BVH (SMPL-ish, CMU-style names) -> playthru Mixamo-named glTF cast. source -> target. Chest3 deliberately unmapped (target has 3 spine bones; ARP targets follow source WORLD rotations, so a skipped source bone costs nothing). Exported as ARP .bmap by tools/arp_remap.py --bmap_out (target-centric; load with ARP Remap > Import Preset).",
+ "root": "Hips",
+ "map": {
+  "Hips": "Hips", "Chest": "Spine", "Chest2": "Spine1", "Chest4": "Spine2", "Neck": "Neck", "Head": "Head",
+  "LeftCollar": "LeftShoulder", "LeftShoulder": "LeftArm", "LeftElbow": "LeftForeArm", "LeftWrist": "LeftHand",
+  "RightCollar": "RightShoulder", "RightShoulder": "RightArm", "RightElbow": "RightForeArm", "RightWrist": "RightHand",
+  "LeftHip": "LeftUpLeg", "LeftKnee": "LeftLeg", "LeftAnkle": "LeftFoot", "LeftToe": "LeftToeBase",
+  "RightHip": "RightUpLeg", "RightKnee": "RightLeg", "RightAnkle": "RightFoot", "RightToe": "RightToeBase"
+ },
+ "copy_rest": ["LeftCollar", "LeftShoulder", "LeftElbow", "LeftWrist", "RightCollar", "RightShoulder", "RightElbow", "RightWrist",
+               "LeftHip", "LeftKnee", "LeftAnkle", "LeftToe", "RightHip", "RightKnee", "RightAnkle", "RightToe"],
+ "ik_feet": {"LeftAnkle": "LeftFoot", "RightAnkle": "RightFoot"}
+}
