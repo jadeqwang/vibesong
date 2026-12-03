@@ -1,4 +1,7 @@
-# Resume runbook (V4 2026-10-18 is current; ROUND 9 handoff is current; older blocks below are history)
+# Resume runbook (V4 2026-10-18 is current; ROUND 10 handoff is current; older blocks below are history)
+
+## 2026-12-03 ROUND 10 HANDOFF: READ docs/handoff_2026-12-03_round10.md FIRST
+Act 3 in Godot through 112.43 (stage + first battle turn awaiting Jade). ALL open questions on docs/pages/godot_drop_local (open-2026-12-03). Face route B (Jade first) queued with Faceit proven headless. Nothing running; both repos pushed.
 
 ## 2026-12-03 ROUND 9 HANDOFF: READ docs/handoff_2026-12-03_round9.md FIRST
 Drop + verse 2 (81.4-107.15) approved natively in Godot with the smooth band and fixed cast. Motion swap (canonical sets) and stage units were in flight; face route page open for Jade. The handoff says how to take in Jade's pasted decisions.
