@@ -38,3 +38,21 @@ beyond CC0 (credit MakeHuman anyway, docs/credits_models.md).
   as a crescent patch on the cheek.
 - Teeth/tongue: scale + translate only (no rotation), then shrunk/pushed until nothing is in front of the skin.
 - `symmetry_fill`: where the target is missing on one side (cheek under a hair lock), mirror the snapped side.
+
+## r4: clean face paint + jaw/lip/eye fixes (works on the Faceit-baked head, no refit)
+All plain Python except the dump and the render (one lock hold each). Outputs in out/<name>_r4/.
+| tool | what |
+|--|--|
+| r4_dump.py (Blender) | s06_baked.blend -> npz per mesh: verts, loops, face_uv, all shape keys, vertex-group weights; rig bones |
+| r4_jawdiag.py | fits the hinge jawOpen really uses, draws the midline slice (Jade: Faceit jaw pivot sat 1 cm behind the face) |
+| r4_jaw.py | re-hinges every jaw-moving key about a TMJ-like virtual hinge (per-vertex follow weight from jawOpen, angle per key, harmonic weight under the chin) |
+| r4_mouthfix.py | basis delta: closes parted lips (seam-band compression), pushes folded nostril / eye-socket tris back, smooths crumples |
+| r4_keys.py, r4_blink.py | final keys = re-hinged + basis delta on every key; blink scaled 1.4 + delta smoothing (closes fully, no corner notch) |
+| r4_guides.py | plain shaded head renders at ortho yaw cameras (r4_lib.Cam) for image-model painters |
+| r4_decalA.py | route A: face art as vector shapes from the geometry (lash lines on the eye-opening edges, canon brows, lip line, nose, blush) + eyeball iris texture |
+| r4_uvmaps.py, r4_project.py | per-texel position/normal in face_uv; projects paintings (route B, multi-view, eye warp to the real openings, delight) or a decal (route A) into the UVs |
+| r4_cleanup.py | lid-margin ink/skin, lower-lid specks, lip seam line, mouth bag colour |
+| r4_preview.py | lock-free textured preview (lambert or toon) with any shape key |
+| r4_render.py (Blender) | one lock hold: variants (skin, eye texture, pbr/toon, replaced keys) -> close-ups, jaw, expression sheet, turntable; toon = Cycles emission cel ramp on sphere-blended normals |
+| make_page_r4.py | face_quality_local page for r4 |
+Paintings: gpt-image through Codex (tmux, `codex exec -s workspace-write`, job file out/<name>_r4/codex/job_paint.md). Only renders/drawings go to the model.
