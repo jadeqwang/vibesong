@@ -1,0 +1,13 @@
+head_front top=20 scale=0.984
+head_q34_l top=45 scale=1.044
+head_q34_r top=40 scale=1.073
+head_profile_l top=32 scale=1.093
+head_profile_r top=19 scale=1.05
+head_back top=24 scale=1.0
+head_q34_high top=56 scale=1.036
+head_q34_low top=45 scale=1.05
+head_front_smile top=30 scale=1.0
+head_q34_smile top=60 scale=1.048
+head_front_sing top=20 scale=1.0
+head_q34_sing top=44 scale=1.03
+head_front_blink top=16 scale=0.977

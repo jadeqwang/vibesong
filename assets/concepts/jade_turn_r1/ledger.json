@@ -1,0 +1,435 @@
+{
+ "runs": [
+  {
+   "name": "t_front_gpt2",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:03:20",
+   "refs": [
+    "refs/ref_chart_head_4x.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png"
+   ],
+   "prompt_file": "head_front.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 35.2,
+   "price_note": "estimate: fal bills gpt-image-2 by tokens (medium 1024x1024 out ~$0.053 + 3 input images); key cannot read usage API"
+  },
+  {
+   "name": "t_front_sd45",
+   "endpoint": "fal-ai/bytedance/seedream/v4.5/edit",
+   "price_usd": 0.04,
+   "status": "done",
+   "at": "2026-12-04 13:03:20",
+   "refs": [
+    "refs/ref_chart_head_4x.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png"
+   ],
+   "prompt_file": "head_front.txt",
+   "extra": {
+    "image_size": {
+     "width": 2048,
+     "height": 2048
+    }
+   },
+   "seconds": 28.8
+  },
+  {
+   "name": "t_front_nbp",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "price_usd": 0.15,
+   "status": "done",
+   "at": "2026-12-04 13:03:20",
+   "refs": [
+    "refs/ref_chart_head_4x.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png"
+   ],
+   "prompt_file": "head_front.txt",
+   "extra": {
+    "aspect_ratio": "1:1",
+    "resolution": "1K"
+   },
+   "seconds": 22.5
+  },
+  {
+   "name": "t_front_nb2",
+   "endpoint": "fal-ai/nano-banana-2/edit",
+   "price_usd": 0.08,
+   "status": "done",
+   "at": "2026-12-04 13:03:20",
+   "refs": [
+    "refs/ref_chart_head_4x.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png"
+   ],
+   "prompt_file": "head_front.txt",
+   "extra": {
+    "aspect_ratio": "1:1",
+    "resolution": "1K"
+   },
+   "seconds": 21.0
+  },
+  {
+   "name": "head_profile_r_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_profile_r.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 36.6
+  },
+  {
+   "name": "head_front_smile_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_front_smile.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 36.2
+  },
+  {
+   "name": "head_q34_high_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_q34_high.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 35.1
+  },
+  {
+   "name": "head_q34_r_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_q34_r.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 35.4
+  },
+  {
+   "name": "head_q34_low_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_q34_low.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 36.6
+  },
+  {
+   "name": "head_q34_smile_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_q34_smile.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 36.9
+  },
+  {
+   "name": "head_q34_l_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_q34_l.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 33.8
+  },
+  {
+   "name": "head_q34_sing_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_q34_sing.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 35.8
+  },
+  {
+   "name": "head_front_sing_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_front_sing.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 36.0
+  },
+  {
+   "name": "head_profile_l_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_profile_l.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 36.3
+  },
+  {
+   "name": "head_front_blink_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_front_blink.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 35.2
+  },
+  {
+   "name": "head_back_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:04:42",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_back.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 34.2
+  },
+  {
+   "name": "body_turn_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.3,
+   "status": "done",
+   "at": "2026-12-04 13:05:45",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_chart_body.png",
+    "refs/ref_jade_sheet.png",
+    "refs/ref_h2_face_battle.png"
+   ],
+   "prompt_file": "body_turn.txt",
+   "extra": {
+    "image_size": {
+     "width": 1536,
+     "height": 1024
+    },
+    "quality": "high"
+   },
+   "seconds": 142.2
+  },
+  {
+   "name": "head_q34_r_b",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:05:45",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_q34_r2.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 33.9
+  },
+  {
+   "name": "head_top_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:08:37",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_top.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 35.3
+  },
+  {
+   "name": "head_front_canon_a",
+   "endpoint": "openai/gpt-image-2/edit",
+   "price_usd": 0.09,
+   "status": "done",
+   "at": "2026-12-04 13:08:37",
+   "refs": [
+    "refs/master_front.png",
+    "refs/ref_h2_face_battle.png",
+    "refs/ref_h2_face_bugs.png",
+    "refs/ref_chart_head_4x.png"
+   ],
+   "prompt_file": "head_front_canon.txt",
+   "extra": {
+    "image_size": {
+     "width": 1024,
+     "height": 1024
+    },
+    "quality": "medium"
+   },
+   "seconds": 36.9
+  }
+ ],
+ "total_usd": 2.01
+}

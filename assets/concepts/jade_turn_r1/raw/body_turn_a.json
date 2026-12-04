@@ -1,0 +1,31 @@
+{
+ "request": {
+  "endpoint": "openai/gpt-image-2/edit",
+  "prompt": "The reference images all show ONE character, JADE, from an animated film: a smooth stylised 3D animated-film character. Draw this exact same character in the exact same rendering style; do not redesign her, do not make her more realistic, older or younger. Her face: soft round face with full cheeks, soft round jaw and a short rounded chin; large, very dark brown-black eyes with strong upper lashes; short dark eyebrows; small soft nose; small mouth; a light dusting of freckles across the nose and cheeks; warm light skin. Her hair: long, straight, black, parted in the centre, falling close beside the face and down in front of both shoulders, tucked behind the ears so both ears are visible, with full healthy volume on top of the head. Her forehead is slightly taller than in the references, with the hairline staying full and dense (never thin or receding). No glasses, no fringe, no hair accessories, no earrings.\nThe FIRST reference image is the approved front view of her on the model sheet: match its face, proportions, hair, colours, rendering style, lighting, background and framing scale exactly (same head size in the frame, eyes at the same height). The other references show her in film stills at other angles and with expressions.\nTASK: a full-body character TURNAROUND model sheet of JADE for a 3D modeller, orthographic style (no perspective, long lens, camera at mid-body height). One wide image with FOUR full-body views of her standing in a row, evenly spaced, all the same height, feet on the same ground line, heads at the same height, left to right: (1) FRONT view, (2) THREE-QUARTER view turned toward image-left, (3) exact SIDE profile facing image-left, (4) exact BACK view. Same neutral pose in all four: standing straight, feet shoulder-width apart, arms held slightly away from the body in a relaxed A-pose, hands empty and open, neutral face with closed mouth. Whole body in frame from top of hair to shoe soles in every view, nothing cropped.\nOUTFIT (follow the drawn outfit sheet reference for the garment design, but render it in the smooth 3D animated-film style of the first reference): long loose black hair worn down; black headphones with orange rims resting around her neck; cropped white racer jacket, open at the front, with a band collar, ONE horizontal orange band across the chest and ONE horizontal orange band around each upper arm, one small pale-blue dot on the chest, and a small round black-and-white patch reading \"1420 MHz\" on HER LEFT upper arm centred on top of the orange sleeve band; black high-neck crop top ending above the waist, with a strip of bare midriff above a black belt; full-length wide-leg baggy navy cargo trousers with thigh pockets, pooling over chunky white sneakers, with long orange straps hanging from the belt to the knee and on the thigh pockets. BACK of the jacket: plain white with one big pale-blue dot and the small words \"RARE EARTH\" under it, and NO orange stripe across the back.\nPlain flat light-grey background (#d9d9d9), even soft studio lighting, only a faint contact shadow under the shoes. No labels, no captions, no other text, no props, nothing in her hands.",
+  "refs": [
+   "refs/master_front.png",
+   "refs/ref_chart_body.png",
+   "refs/ref_jade_sheet.png",
+   "refs/ref_h2_face_battle.png"
+  ],
+  "extra": {
+   "image_size": {
+    "width": 1536,
+    "height": 1024
+   },
+   "quality": "high"
+  }
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab51b1a/ZGJZX8j1smbkWeQ5w9Ubn_tttzxPNX.png",
+    "content_type": "image/png",
+    "file_name": "ZGJZX8j1smbkWeQ5w9Ubn_tttzxPNX.png",
+    "file_size": null,
+    "width": null,
+    "height": null
+   }
+  ]
+ }
+}

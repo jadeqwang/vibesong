@@ -1,0 +1,82 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Jade concept turnaround</title>
+<script>const V='jade-turn-2026-12-04a'; /* bump when media or text change: header label, ?v= on media, saved-answers key */</script>
+<style>
+:root{--paper:#f6f1e6;--ink:#2b2824;--mute:#6f675c;--gold:#b48a2c;--line:#d9cfbd;--done:#5a7a4a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}
+header{position:sticky;top:0;z-index:60;background:rgba(246,241,230,.96);border-bottom:1px solid var(--line);padding:12px 28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:normal}.ver{color:var(--gold);font:13px ui-monospace,Menlo,monospace}.count{color:var(--mute);font-size:14px}
+button{font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--ink);background:#fffaf0;cursor:pointer;border-radius:3px}
+button.primary{background:var(--ink);color:var(--paper);margin-left:auto}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:10px 28px 80px}
+.card{background:#fffdf7;border:1px solid var(--line);border-left:4px solid var(--gold);margin:16px 0;padding:16px 20px;border-radius:3px}
+.card h3{margin:0 0 6px;font-size:18px}.ctx{color:var(--mute);font-size:15px;margin:0 0 10px}
+h4{margin:16px 0 4px;font-size:15px;font-weight:normal;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(4,1fr);margin:6px 0}
+figure{margin:0;position:relative}figure img{width:100%;display:block;border:1px solid var(--line);cursor:zoom-in;aspect-ratio:1/1;object-fit:cover}
+figure.ref img{border:2px solid var(--gold)}
+figcaption{font-size:13px;color:var(--mute);line-height:1.3;padding:2px 0 4px}figcaption label{display:block;color:var(--ink);cursor:pointer}
+img.wide{width:100%;display:block;border:1px solid var(--line);cursor:zoom-in}
+.cmp{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.stage{position:relative;width:512px;max-width:100%;aspect-ratio:1/1;background:#d9d9d9;border:1px solid var(--line)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.stage img.on{visibility:visible}
+.stage .lab{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.7);color:#fff;font:12px ui-monospace,Menlo,monospace;padding:2px 6px;z-index:2}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;max-width:520px}.bar button{font-size:13px;padding:4px 10px}
+.opts label{display:block;padding:3px 0;cursor:pointer}textarea{width:100%;min-height:48px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);margin-top:6px}
+.note{color:var(--mute);font-size:14px}
+#zoom{position:fixed;inset:0;background:rgba(20,18,15,.92);display:none;align-items:center;justify-content:center;z-index:70;cursor:zoom-out}#zoom img{max-width:96vw;max-height:94vh}
+#out{position:fixed;inset:5vh 10vw;background:#fffdf7;border:1px solid var(--ink);z-index:71;display:none;padding:16px;flex-direction:column;gap:8px}#out textarea{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+</style></head><body>
+<header><h1>Jade concept turnaround</h1><span class="count">1 open decision</span><span class="ver" id="ver"></span><button class="primary" id="exp">Copy my answers</button></header>
+<main>
+<div class="card" id="d1">
+<h3>Are these the same Jade as the concept? Pick the best ones.</h3>
+<p class="ctx">New concept-art views of the half-2 Jade you liked, drawn at the angles the 3D modeller needs (model: gpt-image-2 edit, conditioned on the concept crops). Your correction is in: forehead a little taller, full hair volume. The modeller will match the head to whichever views you tick. Click any image to enlarge.</p>
+
+<h4>Flip between the concept and the new views (same frame)</h4>
+<div class="cmp"><div><div class="stage" id="stage"><span class="lab" id="lab"></span></div><div class="bar" id="bar"></div>
+<p class="note">Keys: V flips between the concept and the last view you picked.</p></div>
+<div style="flex:1;min-width:260px"><p class="note">Gold border = the original concept crops (the film stills are warmer and lit by sunset; compare shapes, not colour).</p>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)" id="refs"></div></div></div>
+
+<h4>Modelling views (neutral, even light). Tick the ones that are her.</h4>
+<div class="grid" id="g1"></div>
+<h4>Expressions</h4>
+<div class="grid" id="g2"></div>
+<h4>Full-body turnaround in the outfit</h4>
+<img class="wide" data-src="media/body_turn.jpg" alt="body turnaround">
+<label><input type="checkbox" data-k="body_turn"> body turnaround is her (face, proportions, outfit)</label>
+
+<div class="opts" style="margin-top:14px"><b>Overall</b>
+<label><input type="radio" name="overall" value="yes"> Yes, same Jade: the modeller can use the ticked views</label>
+<label><input type="radio" name="overall" value="mostly"> Mostly: use the ticked views, fix what I note below</label>
+<label><input type="radio" name="overall" value="no"> No, she drifted: redo (say what is off)</label></div>
+<textarea id="notes" placeholder="Notes: what is off (forehead, eyes, hair, age, outfit...)"></textarea>
+</div>
+</main>
+<div id="zoom"><img></div>
+<div id="out"><textarea readonly></textarea><div><button id="cp">Copy</button> <button id="cl">Close</button></div></div>
+<script>
+const q=s=>s+'?v='+V, $=id=>document.getElementById(id);
+$('ver').textContent=V;
+const VIEWS1=[['head_front','front (master)'],['head_q34_l','3/4 left'],['head_q34_r','3/4 right'],['head_profile_l','profile left'],['head_profile_r','profile right'],['head_back','back'],['head_q34_high','3/4 high angle'],['head_q34_low','3/4 low angle'],['head_high_front','from above (parting, hairline)'],['head_front_blink','eyes closed']];
+const VIEWS2=[['head_front_smile','smile front'],['head_q34_smile','smile 3/4'],['head_front_sing','singing front'],['head_q34_sing','singing 3/4'],['head_front_smile_headphones','smile + headphones']];
+const REFS=[['ref_concept_front','concept: size chart'],['ref_concept_battle','concept: battle'],['ref_concept_bugs','concept: bugs']];
+function fig(k,cap,ref){const f=document.createElement('figure');if(ref)f.className='ref';f.innerHTML=`<img data-src="media/${k}.jpg" alt="${cap}"><figcaption>`+(ref?cap:`<label><input type="checkbox" data-k="${k}"> ${cap}</label>`)+`</figcaption>`;return f}
+VIEWS1.forEach(v=>$('g1').append(fig(...v)));VIEWS2.forEach(v=>$('g2').append(fig(...v)));REFS.forEach(v=>$('refs').append(fig(v[0],v[1],true)));
+document.querySelectorAll('img[data-src]').forEach(i=>{i.src=q(i.dataset.src);i.onclick=()=>{$('zoom').firstElementChild.src=i.src;$('zoom').style.display='flex'}});
+$('zoom').onclick=()=>$('zoom').style.display='none';
+/* image flip stage, abswitch.js conventions: all layers stay laid out (visibility, never display:none), ?v= cache-buster,
+   corner label names what is really showing, V key flips, key repeat ignored. (abswitch.js itself drives <video> only.) */
+const FL=[['ref_concept_front','CONCEPT'],['head_front','front'],['head_front_smile','smile'],['head_front_smile_headphones','smile + headphones'],['head_q34_l','3/4 left'],['head_q34_r','3/4 right'],['head_profile_l','profile left']];
+let cur=null,last='head_front_smile_headphones';const imgs={},btns={};
+FL.forEach(([k,t])=>{const i=new Image();i.src=q('media/'+k+'.jpg');i.alt=t;$('stage').append(i);imgs[k]=i;const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(k);$('bar').append(b);btns[k]=b});
+function show(k){const go=()=>{for(const j in imgs){imgs[j].classList.toggle('on',j===k);btns[j].setAttribute('aria-pressed',j===k)}if(k!=='ref_concept_front')last=k;cur=k;$('lab').textContent=FL.find(f=>f[0]===k)[1]+' · '+V};imgs[k].complete?go():imgs[k].addEventListener('load',go,{once:true})}
+show('ref_concept_front');
+addEventListener('keydown',e=>{if(e.repeat||/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==='v'||e.key==='V')show(cur==='ref_concept_front'?last:'ref_concept_front')});
+/* answers */
+const KEY='answers:'+V;let A={};try{A=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){A={ticks:[...document.querySelectorAll('input[data-k]:checked')].map(c=>c.dataset.k),overall:(document.querySelector('input[name=overall]:checked')||{}).value||null,notes:$('notes').value};try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
+(A.ticks||[]).forEach(k=>{const c=document.querySelector(`input[data-k="${k}"]`);if(c)c.checked=true});if(A.overall){const r=document.querySelector(`input[name=overall][value=${A.overall}]`);if(r)r.checked=true}$('notes').value=A.notes||'';
+document.addEventListener('change',save);$('notes').addEventListener('input',save);
+$('exp').onclick=()=>{save();$('out').firstElementChild.value=`[${V}] Jade concept turnaround\noverall: ${A.overall||'(not answered)'}\nsame Jade (ticked): ${A.ticks.join(', ')||'(none)'}\nnotes: ${A.notes||''}`;$('out').style.display='flex'};
+$('cp').onclick=()=>{$('out').firstElementChild.select();navigator.clipboard&&navigator.clipboard.writeText($('out').firstElementChild.value)};$('cl').onclick=()=>$('out').style.display='none';
+</script></body></html>
