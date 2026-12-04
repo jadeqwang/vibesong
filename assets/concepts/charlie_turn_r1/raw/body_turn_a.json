@@ -1,0 +1,31 @@
+{
+ "request": {
+  "endpoint": "openai/gpt-image-2/edit",
+  "prompt": "The first references show ONE character, CHARLIE, in stills from an animated film: a smooth stylised 3D animated-film character. Draw this exact same character, same face, same hair, same rendering style; do not redesign him, do not make him photorealistic, older or younger. The hand-drawn pencil sheet reference shows the same character's design in another medium: use it only for design details, NOT for its drawing style. \nCHARLIE: a gentle, quiet, slender young man with a soft half-smile character. Dark brown-black loose CURLS showing all round under a soft beige NEWSBOY cap (eight-panel flat cap with a short brim and a small button on top), worn in every view unless stated. Slim face with a gently defined jaw, warm light-olive skin, dark eyes, thick dark eyebrows, straight nose. Clothing: plain charcoal crew-neck T-shirt. No glasses, no facial hair, no guitar strap in this view.\nSTYLISATION: match the level of stylisation of the film stills and of the girl on the model sheet, so he clearly belongs to the same cast: a slightly larger head, eyes a little larger and rounder with clear dark irises and a highlight, simplified soft features, smooth skin; a cartoon film character, not a realistic portrait. Keep him recognisably the same person as in the film stills.\nThe LAST reference is another cast member's finished turnaround model sheet: copy ONLY its layout, rendering style, lighting, background and level of stylisation, so the cast reads as one film; do not copy her face, body or clothes.\nTASK: a full-body character TURNAROUND model sheet of CHARLIE for a 3D modeller, orthographic style (no perspective, long lens, camera at mid-body height). One wide image with FOUR full-body views of him standing in a row, evenly spaced, all the same height, feet on the same ground line, heads at the same height, left to right: (1) FRONT view, (2) THREE-QUARTER view turned toward image-left, (3) exact SIDE profile facing image-left, (4) exact BACK view. Same neutral pose in all four: standing straight, feet shoulder-width apart, arms held slightly away from the body in a relaxed A-pose, hands empty and open, calm neutral face with closed mouth. Whole body in frame from the top of the head to the shoe soles in every view, nothing cropped. He is slender, with a slim gentle build, about half a head taller than the girl.\nOUTFIT: the soft beige newsboy cap over dark curls; a plain charcoal crew-neck T-shirt; straight-leg mid-blue jeans; brown leather lace-up ankle boots. No guitar and no strap on this sheet.\nPlain flat light-grey background (#d9d9d9), even soft studio lighting, only a faint contact shadow under the shoes. No labels, no captions, no other text, no props.",
+  "refs": [
+   "refs/master_front.png",
+   "refs/ref_chart_body.png",
+   "refs/ref_drawn_sheet.png",
+   "refs/jade_r1_body_turn.png"
+  ],
+  "extra": {
+   "image_size": {
+    "width": 1536,
+    "height": 1024
+   },
+   "quality": "high"
+  }
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab51b8c/gR-fp5hylxS-H1FnrCUrs_lf6TYL5Z.png",
+    "content_type": "image/png",
+    "file_name": "gR-fp5hylxS-H1FnrCUrs_lf6TYL5Z.png",
+    "file_size": null,
+    "width": null,
+    "height": null
+   }
+  ]
+ }
+}

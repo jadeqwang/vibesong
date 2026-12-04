@@ -1,0 +1,31 @@
+{
+ "request": {
+  "endpoint": "openai/gpt-image-2/edit",
+  "prompt": "The SECOND reference is the approved full-body turnaround model sheet of JADE (four views: front, three-quarter, side, back), a smooth stylised 3D animated-film character. Redraw this exact sheet: same character, same four views in the same order and poses (relaxed A-pose, hands empty), same proportions, same rendering style, same layout, same outfit, same background. Change ONLY these three things:\n1. JACKET COLLAR AND SHOULDERS: the white cropped racer jacket has a short stand-up BAND collar (a low mandarin-style band round the neck; no fold-down collar, no lapels, no collar points) with ONE small throat-latch tab carrying dark round snap buttons at the throat, and a narrow flat EPAULET strap on top of each shoulder fastened near the collar with one dark round snap button, exactly as in the first and third references (her new head views). The epaulets are visible in the front, three-quarter, side and back views.\n2. SLEEVE PATCH: the small round black-and-white \"1420 MHz\" patch on HER LEFT upper arm sits a little LOWER than before: its centre is exactly on the centre line of the orange sleeve band, so the orange band passes behind the middle of the patch and shows equally above and below it. This matters most in the SIDE view. The patch is only on her left arm (image-right in the front view), never on her right arm.\n3. FOREHEAD: her forehead is slightly taller, with the hairline a little higher and the hair on top keeping its full dense volume, exactly as in the first reference.\nKeep everything else: long loose black hair, black headphones with orange rims round her neck, ONE horizontal orange band across the chest and ONE round each upper arm, one small pale-blue dot on the chest, black high-neck crop top with a strip of bare midriff above a black belt, full-length baggy navy cargo trousers with thigh pockets and long hanging orange straps, chunky white sneakers. BACK of the jacket: plain white with one big pale-blue dot and the small words \"RARE EARTH\" under it, and NO orange stripe across the back (orange only on the two sleeves).\nPlain flat light-grey background (#d9d9d9), even soft studio lighting, only a faint contact shadow under the shoes. No labels, no captions, no other text, no props.",
+  "refs": [
+   "refs/master_front.png",
+   "refs/jade_r1_body_turn.png",
+   "refs/r2_head_profile_l.png",
+   "refs/ref_jade_sheet.png"
+  ],
+  "extra": {
+   "image_size": {
+    "width": 1536,
+    "height": 1024
+   },
+   "quality": "high"
+  }
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab51b8c/5OKOZvhp3AVL6jBkkf2En_sAGRjS8S.png",
+    "content_type": "image/png",
+    "file_name": "5OKOZvhp3AVL6jBkkf2En_sAGRjS8S.png",
+    "file_size": null,
+    "width": null,
+    "height": null
+   }
+  ]
+ }
+}

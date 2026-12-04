@@ -1,0 +1,14 @@
+head_front <- raw/head_front_b.png anchor_y=410 scale=1.012 -> y=404
+head_q34_l <- raw/head_q34_l_a.png anchor_y=414 scale=1.083 -> y=404
+head_q34_r <- raw/head_q34_r_a.png anchor_y=400 scale=1.16 -> y=404
+head_profile_l <- raw/head_profile_l_a.png anchor_y=405 scale=1.135 -> y=404
+head_profile_r <- raw/head_profile_r_a.png anchor_y=408 scale=1.135 -> y=404
+head_back <- raw/head_back_a.png anchor_y=98 scale=1.09 -> y=40
+head_q34_high <- raw/head_q34_high_a.png anchor_y=434 scale=1.115 -> y=404
+head_q34_low <- raw/head_q34_low_a.png anchor_y=392 scale=1.06 -> y=404
+head_high_front <- raw/head_high_front_b.png (not normalised)
+head_front_blink <- raw/head_front_blink_a.png anchor_y=410 scale=1.012 -> y=404
+head_front_smile <- raw/head_front_smile_a.png anchor_y=394 scale=1.083 -> y=404
+head_q34_smile <- raw/head_q34_smile_a.png anchor_y=424 scale=1.083 -> y=404
+head_front_sing <- raw/head_front_sing_a.png anchor_y=394 scale=1.036 -> y=404
+head_q34_sing <- raw/head_q34_sing_a.png anchor_y=438 scale=1.06 -> y=404

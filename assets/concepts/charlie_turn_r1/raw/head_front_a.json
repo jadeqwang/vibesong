@@ -1,0 +1,32 @@
+{
+ "request": {
+  "endpoint": "openai/gpt-image-2/edit",
+  "prompt": "The first references show ONE character, CHARLIE, in stills from an animated film: a smooth stylised 3D animated-film character. Draw this exact same character, same face, same hair, same rendering style; do not redesign him, do not make him photorealistic, older or younger. The hand-drawn pencil sheet reference shows the same character's design in another medium: use it only for design details, NOT for its drawing style. The LAST reference shows a different cast member (a girl) on the finished model sheet: copy ONLY its rendering style, skin shading, lighting, plain grey background, framing and head scale in the frame, so the cast reads as one film; do not copy her face, hair or clothes.\nCHARLIE: a gentle, quiet, slender young man with a soft half-smile character. Dark brown-black loose CURLS showing all round under a soft beige NEWSBOY cap (eight-panel flat cap with a short brim and a small button on top), worn in every view unless stated. Slim face with a gently defined jaw, warm light-olive skin, dark eyes, thick dark eyebrows, straight nose. Clothing: plain charcoal crew-neck T-shirt. No glasses, no facial hair, no guitar strap in this view.\nVIEW: straight front view, head perfectly upright and symmetrical, looking directly at the camera. Expression NEUTRAL: relaxed face, mouth closed, no smile, eyes open normally.\nPurpose: a character model sheet view for a 3D modeller. Square image. Head and shoulders only, cropped at the upper chest, the head centred, the whole head and everything on top of it inside the frame with a margin above, eyes at the vertical middle of the image. Camera at eye level unless stated, long lens, no perspective distortion. Plain flat light-grey background (#d9d9d9), even soft frontal studio lighting with no strong shadows, no rim light, no colour cast. No text, no labels, no border, one figure only.",
+  "refs": [
+   "refs/ref_chart_head_4x.png",
+   "refs/ref_sync_head_4x.png",
+   "refs/ref_before_head_4x.png",
+   "refs/ref_drawn_sheet.png",
+   "refs/jade_r1_head_front.png"
+  ],
+  "extra": {
+   "image_size": {
+    "width": 1024,
+    "height": 1024
+   },
+   "quality": "medium"
+  }
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab51b6e/RlEtElRWy9sel42-Xj-RQ_3XZuU3sG.png",
+    "content_type": "image/png",
+    "file_name": "RlEtElRWy9sel42-Xj-RQ_3XZuU3sG.png",
+    "file_size": null,
+    "width": null,
+    "height": null
+   }
+  ]
+ }
+}

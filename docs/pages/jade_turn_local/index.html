@@ -1,5 +1,5 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Jade concept turnaround</title>
-<script>const V='jade-turn-2026-12-04a'; /* bump when media or text change: header label, ?v= on media, saved-answers key */</script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Jade, Max, Charlie concept turnarounds</title>
+<script>const V='jade-turn-2026-12-04b'; /* bump when media or text change: header label, ?v= on media, saved-answers key */</script>
 <style>
 :root{--paper:#f6f1e6;--ink:#2b2824;--mute:#6f675c;--gold:#b48a2c;--line:#d9cfbd;--done:#5a7a4a}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}
@@ -24,59 +24,102 @@ img.wide{width:100%;display:block;border:1px solid var(--line);cursor:zoom-in}
 .note{color:var(--mute);font-size:14px}
 #zoom{position:fixed;inset:0;background:rgba(20,18,15,.92);display:none;align-items:center;justify-content:center;z-index:70;cursor:zoom-out}#zoom img{max-width:96vw;max-height:94vh}
 #out{position:fixed;inset:5vh 10vw;background:#fffdf7;border:1px solid var(--ink);z-index:71;display:none;padding:16px;flex-direction:column;gap:8px}#out textarea{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+
+.stage.wide{width:960px;aspect-ratio:3/2}.card.done{border-left-color:var(--done);opacity:.85}
+details.decided{margin:24px 0}details.decided summary{cursor:pointer;color:var(--mute)}
+.fix label{display:block;padding:2px 0;cursor:pointer}
 </style></head><body>
-<header><h1>Jade concept turnaround</h1><span class="count">1 open decision</span><span class="ver" id="ver"></span><button class="primary" id="exp">Copy my answers</button></header>
+<header><h1>Concept turnarounds: Jade r2, Max, Charlie</h1><span class="count">3 open decisions</span><span class="ver" id="ver"></span><button class="primary" id="exp">Copy my answers</button></header>
 <main>
-<div class="card" id="d1">
-<h3>Are these the same Jade as the concept? Pick the best ones.</h3>
-<p class="ctx">New concept-art views of the half-2 Jade you liked, drawn at the angles the 3D modeller needs (model: gpt-image-2 edit, conditioned on the concept crops). Your correction is in: forehead a little taller, full hair volume. The modeller will match the head to whichever views you tick. Click any image to enlarge.</p>
 
-<h4>Flip between the concept and the new views (same frame)</h4>
-<div class="cmp"><div><div class="stage" id="stage"><span class="lab" id="lab"></span></div><div class="bar" id="bar"></div>
-<p class="note">Keys: V flips between the concept and the last view you picked.</p></div>
-<div style="flex:1;min-width:260px"><p class="note">Gold border = the original concept crops (the film stills are warmer and lit by sunset; compare shapes, not colour).</p>
-<div class="grid" style="grid-template-columns:repeat(3,1fr)" id="refs"></div></div></div>
-
-<h4>Modelling views (neutral, even light). Tick the ones that are her.</h4>
-<div class="grid" id="g1"></div>
-<h4>Expressions</h4>
-<div class="grid" id="g2"></div>
-<h4>Full-body turnaround in the outfit</h4>
-<img class="wide" data-src="media/body_turn.jpg" alt="body turnaround">
-<label><input type="checkbox" data-k="body_turn"> body turnaround is her (face, proportions, outfit)</label>
-
-<div class="opts" style="margin-top:14px"><b>Overall</b>
-<label><input type="radio" name="overall" value="yes"> Yes, same Jade: the modeller can use the ticked views</label>
-<label><input type="radio" name="overall" value="mostly"> Mostly: use the ticked views, fix what I note below</label>
-<label><input type="radio" name="overall" value="no"> No, she drifted: redo (say what is off)</label></div>
-<textarea id="notes" placeholder="Notes: what is off (forehead, eyes, hair, age, outfit...)"></textarea>
+<div class="card" id="jade">
+<h3>1. Jade r2: are your four fixes right?</h3>
+<p class="ctx">Same views as the set you approved, redrawn with: band collar + snap throat tab + snap epaulets; 1420 MHz patch centred on the left sleeve band; forehead slightly taller (new surprised view shows what is left with the brows raised); earlobes a little larger and free-hanging. The jacket was described in words: jacket-base.png is a photo, so it was not sent. Click any image to enlarge.</p>
+<h4>Flip r1 / r2 (same frame, eye line and chin aligned)</h4>
+<div class="cmp"><div><div class="stage" id="jst"><span class="lab" id="jlab"></span></div>
+<div class="bar"><button id="jr1">r1</button><button id="jr2">r2</button><span class="note">V flips</span></div><div class="bar" id="jviews"></div></div>
+<div style="flex:1;min-width:260px" class="fix"><b>Fixed?</b>
+<label><input type="checkbox" data-k="jade:collar_epaulets_ok"> collar, throat tab and epaulets are right</label>
+<label><input type="checkbox" data-k="jade:forehead_ok"> forehead height is right (hair still full)</label>
+<label><input type="checkbox" data-k="jade:earlobe_ok"> earlobes are right (check the profiles)</label>
+<label><input type="checkbox" data-k="jade:patch_ok"> patch sits centred on the sleeve band (body sheet below)</label>
+<label><input type="checkbox" data-k="jade:still_her"> still the same Jade</label>
+<p class="note">Known: the throat tab is not identical in every view (one snap or two, left or right side). The modeller will build one tab with two snaps, as in the profiles, unless you say otherwise.</p></div></div>
+<h4>r2 head views. Tick the ones that are right.</h4><div class="grid" id="jg"></div>
+<h4>Body turnaround: flip r1 / r2</h4>
+<div class="stage wide" id="jbst"><span class="lab" id="jblab"></span></div><div class="bar"><button id="jb1">r1</button><button id="jb2">r2</button></div>
+<p class="note">The r2 body sheet was made before your earlobe note; ears are only a few pixels there.</p>
+<label><input type="checkbox" data-k="jade:body_turn"> r2 body turnaround is right</label>
+<textarea data-n="jade" placeholder="Notes on Jade r2"></textarea>
 </div>
+
+<div class="card" id="max">
+<h3>2. Max: same character as the concept? Pick the best.</h3>
+<p class="ctx">Max from the half-2 concept art, at the same angles and framing as Jade's set. Gold border = the concept crops. Eyes were made a little larger than in the size-chart concept so the three read as one cast.</p>
+<div class="grid" id="mrefs" style="grid-template-columns:repeat(4,1fr)"></div>
+<h4>Head views</h4><div class="grid" id="mg"></div>
+<h4>Body turnaround and guitar</h4><img class="wide" data-src="media/max/body_turn.jpg" alt="Max body turnaround">
+<label><input type="checkbox" data-k="max:body_turn"> body turnaround is him</label>
+<img class="wide" data-src="media/max/body_guitar.jpg" alt="Max with guitar" style="margin-top:8px">
+<label><input type="checkbox" data-k="max:body_guitar"> guitar view is him, guitar held right</label>
+<div class="opts" style="margin-top:12px"><b>Overall</b>
+<label><input type="radio" name="max" value="yes"> Yes, that is Max</label><label><input type="radio" name="max" value="mostly"> Mostly: fix what I note</label><label><input type="radio" name="max" value="no"> No: redo</label></div>
+<textarea data-n="max" placeholder="Notes on Max"></textarea>
+</div>
+
+<div class="card" id="charlie">
+<h3>3. Charlie: same character as the concept? Pick the best.</h3>
+<p class="ctx">Charlie from the half-2 concept art, same angles and framing. Gold border = the concept crops. One extra view without the cap is for the hair modeller only (the hair under the cap is invented).</p>
+<div class="grid" id="crefs" style="grid-template-columns:repeat(4,1fr)"></div>
+<h4>Head views</h4><div class="grid" id="cg"></div>
+<h4>Body turnaround and guitar</h4><img class="wide" data-src="media/charlie/body_turn.jpg" alt="Charlie body turnaround">
+<label><input type="checkbox" data-k="charlie:body_turn"> body turnaround is him</label>
+<img class="wide" data-src="media/charlie/body_guitar.jpg" alt="Charlie with guitar" style="margin-top:8px">
+<label><input type="checkbox" data-k="charlie:body_guitar"> guitar view is him, guitar held right</label>
+<div class="opts" style="margin-top:12px"><b>Overall</b>
+<label><input type="radio" name="charlie" value="yes"> Yes, that is Charlie</label><label><input type="radio" name="charlie" value="mostly"> Mostly: fix what I note</label><label><input type="radio" name="charlie" value="no"> No: redo</label></div>
+<textarea data-n="charlie" placeholder="Notes on Charlie"></textarea>
+</div>
+
+<details class="decided"><summary>Decided (1)</summary>
+<div class="card done"><h3>Jade r1: same Jade as the concept?</h3><p class="ctx">Decided 2026-12-04 (jade-turn-2026-12-04a): "These are all really good!" Every view accepted; adjustments went into r2 above. Files: assets/concepts/jade_turn_r1/.</p></div></details>
 </main>
 <div id="zoom"><img></div>
 <div id="out"><textarea readonly></textarea><div><button id="cp">Copy</button> <button id="cl">Close</button></div></div>
 <script>
 const q=s=>s+'?v='+V, $=id=>document.getElementById(id);
 $('ver').textContent=V;
-const VIEWS1=[['head_front','front (master)'],['head_q34_l','3/4 left'],['head_q34_r','3/4 right'],['head_profile_l','profile left'],['head_profile_r','profile right'],['head_back','back'],['head_q34_high','3/4 high angle'],['head_q34_low','3/4 low angle'],['head_high_front','from above (parting, hairline)'],['head_front_blink','eyes closed']];
-const VIEWS2=[['head_front_smile','smile front'],['head_q34_smile','smile 3/4'],['head_front_sing','singing front'],['head_q34_sing','singing 3/4'],['head_front_smile_headphones','smile + headphones']];
-const REFS=[['ref_concept_front','concept: size chart'],['ref_concept_battle','concept: battle'],['ref_concept_bugs','concept: bugs']];
-function fig(k,cap,ref){const f=document.createElement('figure');if(ref)f.className='ref';f.innerHTML=`<img data-src="media/${k}.jpg" alt="${cap}"><figcaption>`+(ref?cap:`<label><input type="checkbox" data-k="${k}"> ${cap}</label>`)+`</figcaption>`;return f}
-VIEWS1.forEach(v=>$('g1').append(fig(...v)));VIEWS2.forEach(v=>$('g2').append(fig(...v)));REFS.forEach(v=>$('refs').append(fig(v[0],v[1],true)));
+const HV=[['head_front','front'],['head_q34_l','3/4 left'],['head_q34_r','3/4 right'],['head_profile_l','profile left'],['head_profile_r','profile right'],['head_back','back'],['head_q34_high','3/4 high'],['head_q34_low','3/4 low'],['head_high_front','from above'],['head_front_blink','eyes closed'],['head_front_smile','smile front'],['head_q34_smile','smile 3/4'],['head_front_sing','singing front'],['head_q34_sing','singing 3/4']];
+function fig(dir,pre,k,cap,ref){const f=document.createElement('figure');if(ref)f.className='ref';f.innerHTML=`<img data-src="media/${dir}/${k}.jpg" alt="${cap}"><figcaption>`+(ref?cap:`<label><input type="checkbox" data-k="${pre}:${k}"> ${cap}</label>`)+`</figcaption>`;return f}
+HV.concat([['head_front_surprised','surprised (new)'],['head_front_smile_headphones','smile + headphones']]).forEach(v=>$('jg').append(fig('r2','jade',...v)));
+HV.forEach(v=>$('mg').append(fig('max','max',...v)));
+HV.concat([['head_front_nocap','no cap (hair only)']]).forEach(v=>$('cg').append(fig('charlie','charlie',...v)));
+[['ref_concept_chart','concept: size chart'],['ref_concept_sync','concept: battle sync'],['ref_concept_before','concept: battle before']].forEach(v=>{$('mrefs').append(fig('max','',v[0],v[1],true));$('crefs').append(fig('charlie','',v[0],v[1],true))});
+$('mrefs').append(fig('max','max','head_front','front (new)'));$('crefs').append(fig('charlie','charlie','head_front','front (new)'));
 document.querySelectorAll('img[data-src]').forEach(i=>{i.src=q(i.dataset.src);i.onclick=()=>{$('zoom').firstElementChild.src=i.src;$('zoom').style.display='flex'}});
 $('zoom').onclick=()=>$('zoom').style.display='none';
-/* image flip stage, abswitch.js conventions: all layers stay laid out (visibility, never display:none), ?v= cache-buster,
-   corner label names what is really showing, V key flips, key repeat ignored. (abswitch.js itself drives <video> only.) */
-const FL=[['ref_concept_front','CONCEPT'],['head_front','front'],['head_front_smile','smile'],['head_front_smile_headphones','smile + headphones'],['head_q34_l','3/4 left'],['head_q34_r','3/4 right'],['head_profile_l','profile left']];
-let cur=null,last='head_front_smile_headphones';const imgs={},btns={};
-FL.forEach(([k,t])=>{const i=new Image();i.src=q('media/'+k+'.jpg');i.alt=t;$('stage').append(i);imgs[k]=i;const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(k);$('bar').append(b);btns[k]=b});
-function show(k){const go=()=>{for(const j in imgs){imgs[j].classList.toggle('on',j===k);btns[j].setAttribute('aria-pressed',j===k)}if(k!=='ref_concept_front')last=k;cur=k;$('lab').textContent=FL.find(f=>f[0]===k)[1]+' · '+V};imgs[k].complete?go():imgs[k].addEventListener('load',go,{once:true})}
-show('ref_concept_front');
-addEventListener('keydown',e=>{if(e.repeat||/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==='v'||e.key==='V')show(cur==='ref_concept_front'?last:'ref_concept_front')});
+/* image flip stages, abswitch.js conventions: every layer stays laid out (visibility, never display:none), ?v= cache-buster,
+   a swap waits for the image to load, the corner label names what is really showing, V flips, key repeat ignored.
+   (abswitch.js itself drives <video> only.) */
+function flip(stage,lab,b1,b2,src1,src2){const a=new Image(),b=new Image();stage.append(a,b);let cur='r2',tok=0;
+  function show(w){const el=w==='r1'?a:b,t=++tok;const go=()=>{if(t!==tok)return;a.classList.toggle('on',w==='r1');b.classList.toggle('on',w==='r2');b1.setAttribute('aria-pressed',w==='r1');b2.setAttribute('aria-pressed',w==='r2');cur=w;lab.textContent=w+' · '+el.dataset.name+' · '+V};el.complete&&el.naturalWidth?go():el.addEventListener('load',go,{once:true})}
+  function set(n1,n2,name){a.dataset.name=b.dataset.name=name;a.src=q(n1);b.src=q(n2);show(cur)}
+  b1.onclick=()=>show('r1');b2.onclick=()=>show('r2');return{set,toggle:()=>show(cur==='r1'?'r2':'r1')}}
+const JF=flip($('jst'),$('jlab'),$('jr1'),$('jr2'));
+const JV=HV.concat([['head_front_smile_headphones','smile + headphones']]);const vb={};
+JV.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(k);$('jviews').append(b);vb[k]=b});
+function pick(k){for(const j in vb)vb[j].setAttribute('aria-pressed',j===k);JF.set('media/'+k+'.jpg','media/r2/'+k+'.jpg',JV.find(v=>v[0]===k)[1])}
+pick('head_front');
+const JB=flip($('jbst'),$('jblab'),$('jb1'),$('jb2'));JB.set('media/body_turn.jpg','media/r2/body_turn.jpg','body turnaround');
+addEventListener('keydown',e=>{if(e.repeat||/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==='v'||e.key==='V')JF.toggle()});
 /* answers */
 const KEY='answers:'+V;let A={};try{A=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-function save(){A={ticks:[...document.querySelectorAll('input[data-k]:checked')].map(c=>c.dataset.k),overall:(document.querySelector('input[name=overall]:checked')||{}).value||null,notes:$('notes').value};try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
-(A.ticks||[]).forEach(k=>{const c=document.querySelector(`input[data-k="${k}"]`);if(c)c.checked=true});if(A.overall){const r=document.querySelector(`input[name=overall][value=${A.overall}]`);if(r)r.checked=true}$('notes').value=A.notes||'';
-document.addEventListener('change',save);$('notes').addEventListener('input',save);
-$('exp').onclick=()=>{save();$('out').firstElementChild.value=`[${V}] Jade concept turnaround\noverall: ${A.overall||'(not answered)'}\nsame Jade (ticked): ${A.ticks.join(', ')||'(none)'}\nnotes: ${A.notes||''}`;$('out').style.display='flex'};
+function save(){A={ticks:[...document.querySelectorAll('input[data-k]:checked')].map(c=>c.dataset.k),overall:{},notes:{}};['max','charlie'].forEach(n=>A.overall[n]=(document.querySelector(`input[name=${n}]:checked`)||{}).value||null);document.querySelectorAll('textarea[data-n]').forEach(t=>A.notes[t.dataset.n]=t.value);try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
+(A.ticks||[]).forEach(k=>{const c=document.querySelector(`input[data-k="${k}"]`);if(c)c.checked=true});
+for(const n in (A.overall||{}))if(A.overall[n]){const r=document.querySelector(`input[name=${n}][value=${A.overall[n]}]`);if(r)r.checked=true}
+document.querySelectorAll('textarea[data-n]').forEach(t=>t.value=(A.notes||{})[t.dataset.n]||'');
+document.addEventListener('change',save);document.addEventListener('input',e=>{if(e.target.matches('textarea[data-n]'))save()});
+$('exp').onclick=()=>{save();const by=p=>A.ticks.filter(k=>k.startsWith(p+':')).map(k=>k.slice(p.length+1)).join(', ')||'(none)';
+$('out').firstElementChild.value=`[${V}]\nJADE r2 ticked: ${by('jade')}\nJADE notes: ${A.notes.jade||''}\nMAX overall: ${A.overall.max||'(not answered)'}; ticked: ${by('max')}\nMAX notes: ${A.notes.max||''}\nCHARLIE overall: ${A.overall.charlie||'(not answered)'}; ticked: ${by('charlie')}\nCHARLIE notes: ${A.notes.charlie||''}`;$('out').style.display='flex'};
 $('cp').onclick=()=>{$('out').firstElementChild.select();navigator.clipboard&&navigator.clipboard.writeText($('out').firstElementChild.value)};$('cl').onclick=()=>$('out').style.display='none';
 </script></body></html>

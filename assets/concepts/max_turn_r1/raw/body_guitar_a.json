@@ -1,0 +1,31 @@
+{
+ "request": {
+  "endpoint": "openai/gpt-image-2/edit",
+  "prompt": "The first references show ONE character, MAX, in stills from an animated film: a smooth stylised 3D animated-film character. Draw this exact same character, same face, same hair, same rendering style; do not redesign him, do not make him photorealistic, older or younger. The hand-drawn pencil sheet reference shows the same character's design in another medium: use it only for design details, NOT for its drawing style. \nMAX: a gentle, calm, quiet, slender young East Asian man. Short straight SPIKY black hair, the fringe in short separate spikes over the forehead, sides short, both ears visible. Slim oval face, dark brown-black eyes, straight dark eyebrows, slim nose, soft mouth. Clothing: a blue-and-white vertically striped button-up shirt with a soft open collar, top button undone, over nothing else. No glasses, no facial hair, no guitar strap in this view.\nSTYLISATION: match the level of stylisation of the film stills and of the girl on the model sheet, so he clearly belongs to the same cast: a slightly larger head, eyes a little larger and rounder with clear dark irises and a highlight, simplified soft features, smooth skin; a cartoon film character, not a realistic portrait. Keep him recognisably the same person as in the film stills.\nThe LAST reference is another cast member's finished model sheet: copy ONLY its rendering style, lighting, background and level of stylisation; do not copy her face, body or clothes.\nTASK: a model sheet of MAX PLAYING HIS GUITAR, for a 3D modeller and animator. One wide image with TWO full-body views of him standing, same height, feet on the same ground line: on the left a FRONT view, on the right a THREE-QUARTER view turned toward image-left. Whole body in frame from the top of the head to the shoe soles, nothing cropped. He is slender, with a slim gentle build.\nOUTFIT: a blue-and-white vertically striped button-up shirt, worn untucked with the collar open and the sleeves rolled to the forearms; straight-leg mid-blue jeans; white low-top canvas sneakers; short straight spiky black hair.\nGUITAR: a natural light-wood solid-body electric guitar with a double-cutaway body, white pickguard, three pickups, a light maple neck and six tuners in a row on the headstock, with NO brand name or logo anywhere; a dark navy fabric strap. He plays right-handed, as in the drawn sheet: the guitar hangs from the strap, which runs over HIS LEFT shoulder and across his back; the guitar body rests against his right hip and stomach and the neck points up toward his left (image-right in the front view). His LEFT hand holds the neck near the headstock end, thumb behind the neck and four fingers curled over the fretboard pressing a simple chord; his RIGHT hand rests over the strings above the body, mid-strum, wrist relaxed. Both hands have five fingers, natural wrists, and clearly touch the instrument; the strap visibly carries the guitar's weight. He looks down toward his fretting hand with a calm, absorbed expression.\nPlain flat light-grey background (#d9d9d9), even soft studio lighting, only a faint contact shadow under the shoes. No labels, no captions, no other text, no props.",
+  "refs": [
+   "refs/master_front.png",
+   "refs/ref_chart_body.png",
+   "refs/ref_drawn_sheet.png",
+   "refs/jade_r1_body_turn.png"
+  ],
+  "extra": {
+   "image_size": {
+    "width": 1536,
+    "height": 1024
+   },
+   "quality": "high"
+  }
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab51b8c/3vKOnARrrtiatFpePCVTR_kbC5BE62.png",
+    "content_type": "image/png",
+    "file_name": "3vKOnARrrtiatFpePCVTR_kbC5BE62.png",
+    "file_size": null,
+    "width": null,
+    "height": null
+   }
+  ]
+ }
+}

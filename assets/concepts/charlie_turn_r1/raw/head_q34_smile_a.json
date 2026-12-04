@@ -1,0 +1,32 @@
+{
+ "request": {
+  "endpoint": "openai/gpt-image-2/edit",
+  "prompt": "The FIRST reference is his approved model-sheet front view: match its face, hair, proportions, colours, rendering style, lighting, background and head scale exactly. It and the next references show ONE character, CHARLIE, in stills from an animated film: a smooth stylised 3D animated-film character. Draw this exact same character, same face, same hair, same rendering style; do not redesign him, do not make him photorealistic, older or younger. The hand-drawn pencil sheet reference shows the same character's design in another medium: use it only for design details, NOT for its drawing style. The LAST reference shows a different cast member (a girl) in this same view on the finished model sheet: copy ONLY its pose, head angle, camera angle, framing and head scale; do not copy her face, hair, expression details or clothes.\nCHARLIE: a gentle, quiet, slender young man with a soft half-smile character. Dark brown-black loose CURLS showing all round under a soft beige NEWSBOY cap (eight-panel flat cap with a short brim and a small button on top), worn in every view unless stated. Slim face with a gently defined jaw, warm light-olive skin, dark eyes, thick dark eyebrows, straight nose. Clothing: plain charcoal crew-neck T-shirt. No glasses, no facial hair, no guitar strap in this view.\nSTYLISATION: match the level of stylisation of the film stills and of the girl on the model sheet, so he clearly belongs to the same cast: a slightly larger head, eyes a little larger and rounder with clear dark irises and a highlight, simplified soft features, smooth skin; a cartoon film character, not a realistic portrait. Keep him recognisably the same person as in the film stills.\nVIEW: three-quarter view: head turned 45 degrees so the nose points toward the LEFT edge of the image, both eyes visible, near ear visible. Expression: his soft, gentle HALF-smile, mouth closed, one corner of the mouth a little higher, kind eyes.\nPurpose: a character model sheet view for a 3D modeller. Square image. Head and shoulders only, cropped at the upper chest, the head centred, the whole head and everything on top of it inside the frame with a margin above, eyes at the vertical middle of the image. Camera at eye level unless stated, long lens, no perspective distortion. Plain flat light-grey background (#d9d9d9), even soft frontal studio lighting with no strong shadows, no rim light, no colour cast. No text, no labels, no border, one figure only.",
+  "refs": [
+   "refs/master_front.png",
+   "refs/ref_sync_head_4x.png",
+   "refs/ref_before_head_4x.png",
+   "refs/ref_chart_head_4x.png",
+   "refs/jade_r1_head_q34_smile.png"
+  ],
+  "extra": {
+   "image_size": {
+    "width": 1024,
+    "height": 1024
+   },
+   "quality": "medium"
+  }
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab51b7c/dyjBznaeAIRej1ZJZ2uGb_Ws8QAvKQ.png",
+    "content_type": "image/png",
+    "file_name": "dyjBznaeAIRej1ZJZ2uGb_Ws8QAvKQ.png",
+    "file_size": null,
+    "width": null,
+    "height": null
+   }
+  ]
+ }
+}

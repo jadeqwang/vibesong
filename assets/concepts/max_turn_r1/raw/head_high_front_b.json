@@ -1,0 +1,31 @@
+{
+ "request": {
+  "endpoint": "openai/gpt-image-2/edit",
+  "prompt": "The FIRST reference is his approved front view; it and the next references show ONE character, MAX, in stills from an animated film: a smooth stylised 3D animated-film character. Draw this exact same character, same face, same hair, same rendering style; do not redesign him, do not make him photorealistic, older or younger. The hand-drawn pencil sheet reference shows the same character's design in another medium: use it only for design details, NOT for its drawing style. The LAST reference shows a different cast member (a girl) on the finished model sheet: copy ONLY its rendering style, skin shading, lighting, plain grey background, framing and head scale in the frame, so the cast reads as one film; do not copy her face, hair or clothes.\nMAX: a gentle, calm, quiet, slender young East Asian man. Short straight SPIKY black hair, the fringe in short separate spikes over the forehead, sides short, both ears visible. Slim oval face, dark brown-black eyes, straight dark eyebrows, slim nose, soft mouth. Clothing: a blue-and-white vertically striped button-up shirt with a soft open collar, top button undone, over nothing else. No glasses, no facial hair, no guitar strap in this view.\nSTYLISATION: match the level of stylisation of the film stills and of the girl on the model sheet, so he clearly belongs to the same cast: a slightly larger head, eyes a little larger and rounder with clear dark irises and a highlight, simplified soft features, smooth skin; a cartoon film character, not a realistic portrait. Keep him recognisably the same person as in the film stills.\nVIEW: BIRD'S-EYE view of his head for a hair modeller: the camera is high ABOVE him, looking steeply DOWN about 50 degrees onto the top of his head. The spiky crown and the whorl of the hair fill the upper half of the picture; the forehead is strongly foreshortened; his face is seen from above, the nose tip, eyelashes and a small chin below; the shoulders small beneath. Head upright, eyes looking forward (not at the camera). Neutral expression.\nPurpose: a character model sheet view for a 3D modeller. Square image. Head and shoulders only, cropped at the upper chest, the head centred, the whole head and everything on top of it inside the frame with a margin above, the head centred. Camera at eye level unless stated, long lens, no perspective distortion. Plain flat light-grey background (#d9d9d9), even soft frontal studio lighting with no strong shadows, no rim light, no colour cast. No text, no labels, no border, one figure only.",
+  "refs": [
+   "refs/master_front.png",
+   "refs/ref_sync_head_4x.png",
+   "refs/ref_before_head_4x.png",
+   "refs/jade_r1_head_high_front.png"
+  ],
+  "extra": {
+   "image_size": {
+    "width": 1024,
+    "height": 1024
+   },
+   "quality": "medium"
+  }
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab51b8c/ObaDlnAQ-xUQspt-drQey_vmPPA9mj.png",
+    "content_type": "image/png",
+    "file_name": "ObaDlnAQ-xUQspt-drQey_vmPPA9mj.png",
+    "file_size": null,
+    "width": null,
+    "height": null
+   }
+  ]
+ }
+}

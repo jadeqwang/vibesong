@@ -370,3 +370,11 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Desk in the world: edges only: the two books, plus the stage readable as a tape roll on second viewing.
 - (Jade, same time) The concept art's Jade is "pretty good": handed to the r12 character Fable as a likeness reference; only change:
   Jade's forehead a little bigger.
+
+## 2026-12-04 (Jade, page jade_turn_local jade-turn-2026-12-04a)
+- Concept turnaround: all views are the same Jade ("all really good"); ticked every view except head_front_blink (not mentioned).
+- Adjust for Jade: jacket collar + shoulders must match inputs/jacket-base.png; 1420 MHz patch nudged down to sit centred on the
+  orange sleeve band (off in profile); forehead slightly taller: "when she has a surprised expression, what's left of her forehead is
+  what a default forehead looks like."
+- Repeat the turnaround for Max and Charlie.
+- (Jade, same day) Earlobes: slightly larger than average, clearly defined free-hanging lobule, "like a textbook illustration where the lobule is labelled". Applies to concept art + 3D.

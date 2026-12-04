@@ -5,7 +5,7 @@ FAL_KEY from env (never printed). Only drawings/renders are sent. Output -> raw/
 import json, os, sys, time, urllib.request, fcntl
 from pathlib import Path
 import fal_client
-D = Path('/home/jade/Documents/vibesong/assets/concepts/jade_turn_r1')
+D = Path('/home/jade/Documents/vibesong/assets/concepts') / os.environ.get('TURN_DIR', 'jade_turn_r1')
 ep, name, price, pf, refs = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4], sys.argv[5].split(',')
 extra = json.loads(sys.argv[6]) if len(sys.argv) > 6 else {}
 out = D / 'raw' / f'{name}.png'

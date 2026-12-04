@@ -1,0 +1,29 @@
+{
+ "request": {
+  "endpoint": "openai/gpt-image-2/edit",
+  "prompt": "Redraw the FIRST reference image exactly: the same character (JADE, a smooth stylised 3D animated-film character), same pose, head angle, camera angle, expression, hair, taller forehead, white racer jacket with stand-up band collar, snap throat tab and snap epaulets, same framing, scale, lighting and plain light-grey background. Change ONLY her EARS, wherever an ear is visible: the earlobe (lobule) is clearly defined, soft, rounded and FREE-HANGING (a detached lobe with a small notch where it meets the jaw), and slightly larger than average, like the ear in a classic textbook anatomy illustration where the lobule is labelled. Keep it subtle and natural, not exaggerated: the ear stays the same overall size and position, with a simple clear helix, antihelix, tragus and concha; only the lobe is a little fuller and longer. No earrings. Hair stays tucked behind the ears so the whole ear including the lobe is visible. No text, no labels.\nThe SECOND reference shows her approved ear design in profile: give her that same ear (same lobe size and shape), seen from this view's angle. Take nothing else from the second reference.",
+  "refs": [
+   "refs/r2_pre_ear_head_front_blink.png",
+   "refs/r2_ear_profile_l.png"
+  ],
+  "extra": {
+   "image_size": {
+    "width": 1024,
+    "height": 1024
+   },
+   "quality": "medium"
+  }
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab51b96/Mqx93ZJvwqU9c3yY0Dl8T_9UWgZ3ex.png",
+    "content_type": "image/png",
+    "file_name": "Mqx93ZJvwqU9c3yY0Dl8T_9UWgZ3ex.png",
+    "file_size": null,
+    "width": null,
+    "height": null
+   }
+  ]
+ }
+}
