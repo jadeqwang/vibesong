@@ -25,6 +25,7 @@ DANCES = {
     'db_d_charlie': ('charlie', '143_35', 0.5, 10.0, D0 - 0.08, 119.1, 1.0, [0.8, 1.3]),
 }
 TRAVEL = {'db_c_charlie'}   # dances whose travel IS the move (moonwalk): hips pinned to the spot at the start only, not mid / end
+TRAVEL_START = {'db_c_charlie': (0.0, -0.45)}   # (db2 12-04) start mark offset (dx, dz m): the moonwalk drifts ~0.9 m downstage (+z) toward the C2 lens; start 0.45 m upstage so it centres on the spot
 
 
 def run(c):
@@ -79,7 +80,8 @@ def build(did):
     yaw = SPOTS['heading_c' if did.startswith('db_c') else 'heading_d'] - heading(T)
     x, z = SPOTS[h]
     mk = ((t0 + 0.08, 4.0),) if did in TRAVEL else ((t0 + 0.08, 4.0), (0.5 * (t0 + t1), 1.0), (t1 - 0.1, 1.0))
-    marks = sum([['--mark', tm, x, z, w] for tm, w in mk], [])
+    ox, oz = TRAVEL_START.get(did, (0.0, 0.0))
+    marks = sum([['--mark', tm, x + (ox if k == 0 else 0.0), z + (oz if k == 0 else 0.0), w] for k, (tm, w) in enumerate(mk)], [])
     print(run([PY, f'{PT}/take_fit.py', '--take', f'{tmp}.tempo.json', '--out', f'{R}/takes/{did}.json', '--scale', s, '--hipmid', '--fix-yaw', '--yaw', yaw,
                '--ground-ref', f'{R}/takes/st_t1_{h}.json', '--report', f'{tmp}.fit.report.json'] + marks)[-400:])
     print('RECONTACT', recontact(f'{R}/takes/{did}.json'))

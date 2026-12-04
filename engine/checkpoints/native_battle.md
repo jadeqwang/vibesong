@@ -74,3 +74,33 @@ Deliverable: 540p clips + sbs on a NEW version of docs/pages/godot_drop_local (o
 ## 16:02 RESUMED by coordinator: FXP done (crowd registered, no DB_FXMAPS; sync tables out/db_fxp/sync_notrip{0,1}.json). Open: crowd not seen in C shots.
 ## 16:02 W reported (C1 re-aimed, spots follow spots.json). Integration render started: out/bt_coord/render_db1.sh (db1 main + db1_notrip s320-s356), log out/bt_coord/render_db1.log. Plan: check C2 for seats/crowd + dusk strength on the result, re-render only affected ranges.
 ## 16:02 HANDBACK forced again mid-render (render_db1.sh running in bg via nohup; finishes on its own). Next: tools/db_assemble.sh db1 st2 ms_v2_2 (OVL_REBUILD=1 + ANCHORS out/db/bug_anchors.json), check C2 seats/crowd + dusk, page version with dance card.
+## 2026-12-04 RESUME (finish agent: new dances M3 Running Man / CM4 Moonwalk)
+- 12-04 cast_db2 built (DB=1 ST_REF=stage CAST_OUT=cast_db2 make_cast.py): jade/charlie/max.json byte-identical to cast_db1; tm_drop_jade/charlie
+  contacts differ only inside 113.65-116.885 (dance C) -> band re-render needed only s196-s292 (C1+C2, cut-bounded).
+- 12-04 FOUND db1 is BLOWN OUT to white/gold in every shot (cdb1 stills w/o bugs fine, cdb2 w/ --db_rig_bugs already blown): cause = the
+  firefly glb's KHR point light "LampLight" (RIG). FIX native_main.gd smooth_bugs loader (# (db)): Light3D off unless --db_bug_lights 1.
+  => the WHOLE window has to be re-rendered (all shots), not just C. Stills check out/db2s/stills.sh s1 (idx 10,70,95,125,180) running.
+- 12-04 stills s1 (out/db2s, lamp off): blowout GONE; bugs now read dark (proxy colours very desaturated by the act-3 colour script; caterpillar grey-green).
+  C2 (s255/s285) DOES show the seat steps behind-left of the bug row with a few gold firefly points -> no C2 re-aim. Dusk read cool-grey, not blue.
+- 12-04 dusk push in db_bhv.gd (# (db2); backup out/db2s/db_bhv.gd.pre_db2): exposure end .5->.44, sunGain .25->.12, hemi .75->.7, skyGain .35->.3,
+  warm .05->0, pair light end f0b060 -> b8c4ee, dark 2c3482 -> 1f2c78, pairAmt .9->.92. Stills s2: darker + cooler but still GREY, not blue:
+  the pair grade only rotates/desaturates hue and the colour script (look_k8 _cs_at sat3d / tint) + TOD preset sky drive the colour; a real
+  blue hour needs a TOD 'bluehour' preset lerp in look_k8 (not done; open).
+- 12-04 FULL re-render started: out/bt_coord/render_db2.sh (db2 main s100-s356 + db2_notrip s320-s356), log out/bt_coord/render_db2.log.
+- 12-04 foot_orient (playthru qa/tools, profile dance) on dance C takes: db_c_jade PASS (retarget L splay 44, flutter 8.6), db_c_charlie PASS
+  (retarget L outward swing 242 deg/0.5 s = moonwalk pivots; splay 51/62), db_c_max (Charleston, unchanged) FAIL flutter 18/28 (source).
+- 01:47 page generator drafted: bakeoff/godot_native/out/bt_coord/page/make_page_db2.py (version dance-2026-12-04; dance card on top, stage/drop cards kept open, answers carry over from groove-2026-12-03; backup index_groove-2026-12-03_backup.html). Cast QA db2c (113.5-117, playthru qa/run.py): pairs PASS/WARN charlie-max 2.1 cm (as db1), guitar_max vs Max forearm FAIL 3 cm (Charleston, as db1), pops only at the C/D switches, Charlie geometry 'det 82' FAIL (look at frames).
+- 12-04 db2 main render DONE (1678 s, 0 errors; GPU free). Looked: blowout gone; A/B fine; C1 Jade Running Man reads, feet mostly under her wide
+  trousers, Charlie's moonwalk feet flat (no splay/flutter seen); C1 Charlie stands close behind Jade's shoulder (partial overlap from the lens).
+  PROBLEM C2: Charlie's moonwalk drifts 0.9 m DOWNSTAGE (+z) toward the C2 lens + a full spin at ~115.5: he looms, head cropped, blocks Max.
+  FIX db_dance.py TRAVEL_START {'db_c_charlie': (0, -0.45 m)} (backup out/db2s/db_dance.py.pre_db2): starts 0.45 m upstage, ends 0.45 m
+  downstage of his spot (hips z 10.27 -> 11.17). Rebuilt db_c_charlie + cast_db2; re-render C s196-s292 queued: out/bt_coord/render_db2c.sh (log render_db2c.log).
+- 12-04 C re-render DONE (633 s, 0 errors): C2 fixed (Charlie stays mid-frame, head in); side effect C1: Charlie now mostly hidden behind Jade's
+  shoulder (open: nudge C1 camera / Charlie's x). No-trip db2_notrip s320-s356 done (263 s, 0 errors).
+- 12-04 ASSEMBLED: OVL_REBUILD=1 ANCHORS=out/db/bug_anchors.json ANCHORS_NOTRIP=out/db/bug_anchors_notrip.json tools/db_assemble.sh db2 st2 ms_v2_2
+  -> out/db2/review/ db2_godot_110.467-119.000_540p.mp4 (257 fr), db2_master_vs_godot_..., engine_..., db2_godot_94.200-119.000_540p.mp4 (745 fr).
+  Viewed final frames: menu bar, SYNC meter 12 -> 99 %, pops, REWIND badge s330-335, ALL PERFECT, subs all present.
+- 12-04 PAGE docs/pages/godot_drop_local = dance-2026-12-04 (generator out/bt_coord/page/make_page_db2.py + nums.json 'db'; backup of the
+  groove version index_groove-2026-12-03_backup.html). Cards: dance_battle (NEW, top; godot_db2 / sbs_db2 / engine_db + continuity godot_db2cont),
+  stage_groove_look + drop_rerender kept open (answers carry over). abswitch ?v=, version label, JS node --check OK, media hard links (gitignored).
+  Card says the bug/string-light look upgrade waits on Jade's answer on concepts_half2_local r3. Nothing committed.

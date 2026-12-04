@@ -560,6 +560,9 @@ func _build_smooth_heroes() -> void:
 			var Sb = load("res://addons/playthru/character/character.gd").new(); Sb.name = "smooth_" + str(bid)
 			hero_parent.add_child(Sb); Sb.load_config(bdir.path_join(str(bid) + ".json")); Sb.visible = false; smooth_heroes.append(Sb)
 			for mi in Sb.find_children("*", "MeshInstance3D", true, false): _hero_look(mi, false)
+			# (db) the firefly glb's KHR point light "LampLight" (RIG) blew the whole battle out to white/gold (db1, cdb2): off unless --db_bug_lights 1
+			if A.get("db_bug_lights", "0") != "1":
+				for lt in Sb.find_children("*", "Light3D", true, false): lt.visible = false; lt.light_energy = 0.0
 	print("[smooth] act-3 smooth cast from %s: %d heroes" % [dir, smooth_heroes.size()])
 
 func _hero_look(mi: MeshInstance3D, hero: bool) -> void:

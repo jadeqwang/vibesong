@@ -50,15 +50,30 @@
 </style></head><body>
 <header>
   <h1>Vibesong: everything waiting on you</h1>
-  <span class="ver">page groove-2026-12-03</span>
+  <span class="ver">page dance-2026-12-04</span>
   <span class="count" id="count"></span>
   <button class="primary" onclick="exportAnswers()">Copy my answers</button>
 </header>
 <main>
-  <p class="note">2026-12-03, after your answers on the open-2026-12-03 version. Two checks, newest first: the stage with the groove you asked for,
-  then the drop re-rendered so it matches everything that changed since its clip was made. The dance battle you picked (110.45-119.0, replacing the menu battle) is being built; it comes on the next version of this page. The stage clip below still ends with the old battle-line shots after 110.45; those get replaced by the dance battle.
+  <p class="note">2026-12-04. Newest first: the dance battle you picked, now assembled end to end with the dances you chose on the
+  free-mocap page (you: Mixamo Running Man; Charlie: Mixamo Moonwalk). Below it, the stage + drop checks from the groove-2026-12-03
+  version are still open (any answers you typed there carry over).
   Click a card's video, then <b>V</b> = next version, <b>space</b> = play/pause. Pick an option or write a note, then "Copy my answers" and paste into the chat.
   Local page, nothing published.</p>
+
+
+  <div class="card" id="dance_battle" data-off="110.4667" data-start="0">
+    <h3><span class="t">110.47-119.0</span> NEW: the dance battle, assembled for the first time</h3>
+    <p class="ctx">The dance battle you picked (scored as SYNC, menu bookends), rendered and cut together end to end for the first time: menu bar (FIGHT greys out, DANCE), the bugs' glitchy round, the band answers (you: Mixamo Running Man; Charlie: Mixamo Moonwalk; Max: the Charleston), then everyone together, the caterpillar trips, REWIND, and they land it (ALL PERFECT). The firefly crowd on the seats flashes into sync on the beat. Dusk darkens over the 8.5 s. The bugs are still the stand-in proxies: the look upgrade (stationery bugs, string lights) is waiting on your answer on the concepts_half2_local page (r3), so their look is not up for review here. Suggested answer: first pass reads, carry on.</p>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">Godot dance battle (db2)</button><button data-v="1">side by side: old menu-battle master | Godot</button><button data-v="2">old master (menu battle)</button></div>
+    <div class="stage"></div>
+    <div class="bar"><span class="lbl">jump</span><button data-t="110.47">110.47 menu (DANCE)</button><button data-t="112.07">112.07 bugs' round</button><button data-t="113.67">113.67 band answers</button><button data-t="115.3">115.3 wider + seats</button><button data-t="116.9">116.9 all together</button><button data-t="117.6">117.6 trip + rewind</button>
+      <span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div>
+    <details class="more"><summary>Watch it run on from verse 2 (94.2-119.0, Godot only)</summary>
+      <video controls preload="none" style="width:960px;max-width:100%" src="media/godot_db2cont.mp4?v=dance-2026-12-04"></video></details>
+    <div class="opts"><label><input type="radio" name="dance_battle" value="0"> First pass reads: carry on<span class="rec">suggested</span></label><label><input type="radio" name="dance_battle" value="1"> Dances right, but the shots / timing need work (say where)</label><label><input type="radio" name="dance_battle" value="2"> Something looks off (say what / when)</label></div><textarea placeholder="Notes (optional)" data-id="dance_battle"></textarea>
+    <details class="more"><summary>Checks, numbers and known issues</summary><p class="note">Fixed in this pass: the first render came out washed white and gold in every shot. The cause was a lamp light in the firefly model; it is now off. Charlie's moonwalk drifted 0.9 m toward the camera in the wider shot (115.3) and filled the frame. He now starts 0.45 m further back, so the drift is centred on his spot. Checks: the wider shot at 115.3 shows the seat steps behind the bug row, with the firefly points on them. The fireflies are small there and read best in the final wide (116.9+). Feet: your Running Man and Charlie's moonwalk pass the foot-turnout/flutter check, and in the frames the soles stay flat (no splay or rattle). Max's Charleston (unchanged) still fails it on flutter (from the source capture). Contact: no band members pass through each other (closest 2 cm hand brush, Charlie and Max, 116.45). Max's guitar still goes 3 cm into his forearm in the Charleston (known). Known open: dusk reads as a cool grey evening, not yet a blue hour; a real blue hour needs a sky/colour-script change, not just darker light. In the front-on shot (113.67) Charlie is mostly hidden behind your shoulder. The bugs read almost black (proxy colours). Bug heads pitch down. No footstep flowers yet. The band jumps a few cm at the two cuts where dances switch (on the cut, by design).</p></details>
+  </div>
 
   <div class="card" id="stage_groove_look" data-off="107.1667" data-start="2">
     <h3><span class="t">107.15-112.43</span> The stage again, now with the groove and the approved motion</h3>
@@ -73,7 +88,7 @@
     <div class="bar"><span class="lbl">jump</span><button data-t="107.1667">107.17 end of verse 2</button><button data-t="109.64">109.63 band on stage</button><button data-t="110.47">110.47 battle line</button><button data-t="111.24">111.24 typing</button><button data-t="111.67">111.67 front-on</button>
       <span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div>
     <details class="more"><summary>Watch it run on from verse 2 (94.2-112.4, Godot only)</summary>
-      <video controls preload="none" style="width:960px;max-width:100%" src="media/godot_v2st2.mp4?v=groove-2026-12-03"></video></details>
+      <video controls preload="none" style="width:960px;max-width:100%" src="media/godot_v2st2.mp4?v=dance-2026-12-04"></video></details>
     <div class="opts"><label><input type="radio" name="stage_groove_look" value="0"> Looks right: keep this groove<span class="rec">suggested</span></label><label><input type="radio" name="stage_groove_look" value="1"> Groove a bit bigger on the stage (performer bounce), subtle on the battle line</label><label><input type="radio" name="stage_groove_look" value="2"> No groove after all</label><label><input type="radio" name="stage_groove_look" value="3"> Something else looks off</label></div><textarea placeholder="Notes (optional)" data-id="stage_groove_look"></textarea>
     <details class="more"><summary>Numbers and known issues</summary>
       <table><tr><th>shot</th><th>time</th><th>world dE now</th><th>before</th></tr>
@@ -103,9 +118,11 @@
   </div>
 
   <details class="done" id="done"><summary>Decided (click to show)</summary>
+    <h4>Decided 2026-12-03 (free-mocap pages fm2 / fm3)</h4>
+    <ul><li>Dance battle (bars 67-72) scored as SYNC with menu bookends; party dances: your Running Man (M3), Charlie's Moonwalk (CM4), Max's Charleston.</li></ul>
     <h4>Decided 2026-12-03 (page open-2026-12-03)</h4>
     <ul>
-      <li>Stage + first battle turn 107.15-112.43 in Godot: looks right; carry on. Battle: the dance battle scored as SYNC with two menu bookends (being built).</li>
+      <li>Stage + first battle turn 107.15-112.43 in Godot: looks right; carry on into the battle.</li>
       <li>Band groove: subtle on-beat hip dip + head nod on the stage and the battle line (this version).</li>
       <li>Paint run: fine as it is. Mocap: free only for now. QuadWild: you ran both commands. Scratch cleanup: done.</li>
     </ul>
@@ -116,15 +133,15 @@
       <li>Drop and verse 2 with canonical motion: keep; bridge run at natural speed; paint + camera follow your Skip.</li>
       <li>Whole drop in Godot; gate lamps lit; smooth band; hair down + pencils (graphite right, blue left, 1.3x, drummer grip); Max's hand on his guitar while walking; Charlie's guitar on his back.</li>
     </ul>
-    <p class="note">Previous version of this page: bakeoff/godot_native/out/bt_coord/page/index_open-2026-12-03_backup.html (its clips stay in media/).</p>
+    <p class="note">Previous versions of this page: bakeoff/godot_native/out/bt_coord/page/index_groove-2026-12-03_backup.html, index_open-2026-12-03_backup.html (its clips stay in media/).</p>
   </details>
 </main>
 <div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
 <div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
-<script src="../_lib/abswitch.js?v=groove-2026-12-03"></script>
+<script src="../_lib/abswitch.js?v=dance-2026-12-04"></script>
 <script>
-const V='groove-2026-12-03';
-const Q={"stage_groove_look": {"title": "Stage 107.15-112.43 re-rendered with the groove + canonical motion", "opts": ["Looks right: keep this groove", "Groove a bit bigger on the stage (performer bounce), subtle on the battle line", "No groove after all", "Something else looks off"], "vids": [["engine_st", "engine (master v4.8b)"], ["godot_st1", "Godot before (st1, no groove)"], ["godot_st2", "Godot now (st2, groove)"], ["sbs_st2", "side by side: master | Godot now"]]}, "drop_rerender": {"title": "Drop 81.4-94.2 re-rendered with the approved motion and all later fixes", "opts": ["Looks right: this is the drop", "Something looks off"], "vids": [["engine_drop3", "engine (master v4.8b)"], ["godot_drop3", "Godot before (drop3, old motion)"], ["godot_dr5", "Godot now (dr5)"], ["sbs_dr5", "side by side: master | Godot now"]]}};
+const V='dance-2026-12-04';
+const Q={"dance_battle": {"title": "Dance battle 110.47-119.0, first full pass (new dances: you Running Man, Charlie Moonwalk)", "opts": ["First pass reads: carry on", "Dances right, but the shots / timing need work (say where)", "Something looks off (say what / when)"], "vids": [["godot_db2", "Godot dance battle (db2)"], ["sbs_db2", "side by side: old menu-battle master | Godot"], ["engine_db", "old master (menu battle)"]]}, "stage_groove_look": {"title": "Stage 107.15-112.43 re-rendered with the groove + canonical motion", "opts": ["Looks right: keep this groove", "Groove a bit bigger on the stage (performer bounce), subtle on the battle line", "No groove after all", "Something else looks off"], "vids": [["engine_st", "engine (master v4.8b)"], ["godot_st1", "Godot before (st1, no groove)"], ["godot_st2", "Godot now (st2, groove)"], ["sbs_st2", "side by side: master | Godot now"]]}, "drop_rerender": {"title": "Drop 81.4-94.2 re-rendered with the approved motion and all later fixes", "opts": ["Looks right: this is the drop", "Something looks off"], "vids": [["engine_drop3", "engine (master v4.8b)"], ["godot_drop3", "Godot before (drop3, old motion)"], ["godot_dr5", "Godot now (dr5)"], ["sbs_dr5", "side by side: master | Godot now"]]}};
 const ids=Object.keys(Q);
 let active=null;
 for(const id of ids){
@@ -149,7 +166,7 @@ document.addEventListener('keydown',e=>{if(!active||e.repeat||e.ctrlKey||e.metaK
 const KEY='vibesong-open-decisions-'+V;
 let state=JSON.parse(localStorage.getItem(KEY)||'null');
 if(!state){state={}; // carry over anything typed on the old pages
-  for(const k of []){try{Object.assign(state,JSON.parse(localStorage.getItem(k)||'{}'));}catch(e){}}}
+  for(const k of ['vibesong-open-decisions-groove-2026-12-03']){try{Object.assign(state,JSON.parse(localStorage.getItem(k)||'{}'));}catch(e){}}}
 for(const k of Object.keys(state))if(!Q[k])delete state[k];
 const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
 const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};

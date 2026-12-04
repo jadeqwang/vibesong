@@ -114,10 +114,10 @@ static func shot_at(t: float) -> Dictionary:
 	sh["shot"] = s; sh["ext"] = 360.0
 	# the dusk grade (colour script: sunset -> blue hour, indigo / violet / gold points): the sun sinks and dims, sky + hemi cool down
 	var u := dusk(t); var lo: Dictionary = sh["look"]
-	lo.merge({"exposure": lerpf(0.73, 0.5, u), "sunGain": lerpf(1.15, 0.25, u), "sunWarm": lerpf(1.5, 2.0, u), "hemi": lerpf(1.15, 0.75, u)}, true)
+	lo.merge({"exposure": lerpf(0.73, 0.44, u), "sunGain": lerpf(1.15, 0.12, u), "sunWarm": lerpf(1.5, 2.0, u), "hemi": lerpf(1.15, 0.7, u)}, true)   # (db2) pushed: db1 still read grey, not blue hour
 	var r5: Dictionary = lo.get("r5", {})
-	r5.merge({"skyGain": lerpf(1.0, 0.35, u), "warm": lerpf(0.45, 0.05, u), "hemiGain": lerpf(0.9, 0.75, u),
-		"pair": [_hexlerp("f0cf9a", "f0b060", u), _hexlerp("7d6cb0", "2c3482", u)], "pairAmt": lerpf(0.7, 0.9, u)}, true)
+	r5.merge({"skyGain": lerpf(1.0, 0.3, u), "warm": lerpf(0.45, 0.0, u), "hemiGain": lerpf(0.9, 0.75, u),
+		"pair": [_hexlerp("f0cf9a", "b8c4ee", u), _hexlerp("7d6cb0", "1f2c78", u)], "pairAmt": lerpf(0.7, 0.92, u)}, true)   # (db2) light end cools to pale blue (was f0b060 gold)
 	lo["r5"] = r5
 	return sh
 
