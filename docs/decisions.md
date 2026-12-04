@@ -328,3 +328,13 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
 - Dance sources: CMU + 100STYLE (+ ACCAD) now; Jade is signing up for Mixamo and Rokoko (Claude recommends Mixamo first).
 - Other free CMU picks (plug, vault, cap throw/catch, trampoline, glide landing, typing): yes, build them into the scenes and show her.
 - (Jade, later 2026-12-03) Emailed Prof. Zhou (ZJU) for GVHMR commercial permission; awaiting reply. Signed up for Mixamo and Rokoko.
+
+## 2026-12-03 (Jade, page face_quality_local face-r3-mh-2026-12-03)
+- mh_likeness: picked "No: fall back to Instant Meshes -f 1500", but her notes say the SHAPE is OK; the problem is the texture:
+  "weird glitchy smeary artifacts that were remnants of when we turned the anime image into a voxel image". Wants an image model (or
+  another tool) to paint the face, OR the best model paints a default anime-protagonist face onto the MakeHuman skull. Jaw open looks
+  weird, "like her chin is missing"; asked whether that is mocap or homebrewed (answer: Faceit generates the shapes from landmarks;
+  not mocap; the missing chin is our fit/weights, fixable).
+  Read as: keep the MakeHuman head shape; repaint the face as clean anime (no voxel-bake remnants); fix the jaw. IM -f 1500 stays the
+  fallback mesh.
+- mh_cast (repeat for Max/Charlie): not yet.
