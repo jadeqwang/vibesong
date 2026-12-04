@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Jade r12 head viewer</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>body{margin:0;background:#cfd3db;font:14px sans-serif}model-viewer{width:100vw;height:100vh}
+#bar{position:fixed;top:10px;left:10px;z-index:9;background:#fff;padding:6px 10px;border-radius:6px}
+button{margin:0 3px}</style></head><body>
+<div id="bar">Jade r12 &middot; <button onclick="v('jade_04b')">04b (latest)</button><button onclick="v('jade_04a')">04a</button><button onclick="v('jade_r13mh')">r13 MakeHuman</button>
+&middot; <button onclick="cam('head')">head</button><button onclick="cam('body')">full body</button>
+&middot; drag to orbit, scroll to zoom. Plain PBR preview, not the Godot toon shader.</div>
+<model-viewer id="m" src="media/3d/jade_04b.glb?v=1" camera-controls interaction-prompt="none" shadow-intensity="0.4"
+ exposure="1.1" environment-image="neutral" camera-target="0m 1.45m 0m" camera-orbit="0deg 85deg 0.85m" field-of-view="30deg" min-camera-orbit="auto auto 0.2m"></model-viewer>
+<script>const m=document.getElementById('m');
+function v(n){m.src='media/3d/'+n+'.glb?v='+Date.now()}
+function cam(k){if(k=='head'){m.cameraTarget='0m 1.45m 0m';m.cameraOrbit='0deg 85deg 0.85m'}else{m.cameraTarget='0m 0.85m 0m';m.cameraOrbit='0deg 80deg 3.2m'}}</script>
+</body></html>

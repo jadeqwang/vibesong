@@ -119,3 +119,4 @@ bakeoff/drop_oracle/fx_bt/
 # concept stills (large PNGs, local only; page has jpg copies)
 /assets/concepts/**/*.png
 /work/concepts/refs/
+docs/pages/jade_char_local/media/3d/
