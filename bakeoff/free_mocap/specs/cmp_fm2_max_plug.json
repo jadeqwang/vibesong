@@ -1,0 +1,8 @@
+{"id": "fm2_max_plug_body", "fps": 30, "panels": [
+ {"label": "NOW: ms_v2rB1 lean (Room B plug 101.28)", "char": "max", "take": "../motion_swap/takes/ms_v2rB1_max.final.json", "t": [100.9, 101.9],
+  "cam": {"yaw": -70}, "retarget_args": ["--place", "world", "--world_ground", "0.0", "--ground", "0.0"],
+  "props": [{"kind": "ball", "pos": [21.45445, 0.69859, 9.41349], "r": 0.04, "color": [1, 0.2, 0.2]}]},
+ {"label": "NEW: CMU 62_24 bend (Room B plug 101.28)", "char": "max", "take": "takes/fm2_ms_v2rB1_max.final.json", "t": [100.9, 101.9],
+  "cam": {"yaw": -70}, "retarget_args": ["--place", "world", "--world_ground", "0.0", "--ground", "0.0"],
+  "props": [{"kind": "ball", "pos": [21.45445, 0.69859, 9.41349], "r": 0.04, "color": [1, 0.2, 0.2]}]}
+]}

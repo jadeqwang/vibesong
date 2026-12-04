@@ -1,0 +1,79 @@
+{
+ "id": "fm2_jade_vault",
+ "hero": "jade",
+ "take": "takes/cmu_88_02.take.json",
+ "scale": "auto",
+ "map": [
+  [
+   0.6,
+   94.21
+  ],
+  [
+   0.9,
+   94.36
+  ],
+  [
+   0.99,
+   94.44
+  ],
+  [
+   1.23,
+   94.92
+  ],
+  [
+   1.55,
+   95.2
+  ],
+  [
+   1.85,
+   95.62
+  ]
+ ],
+ "anchors": [
+  {
+   "src": 0.6,
+   "joint": "hipmid",
+   "xz": [
+    13.69,
+    7.87
+   ],
+   "w": 1.0,
+   "song": 94.21
+  },
+  {
+   "src": 1.55,
+   "joint": "hipmid",
+   "xz": [
+    15.18,
+    7.85
+   ],
+   "w": 1.0,
+   "song": 95.2
+  }
+ ],
+ "ground_ref": "/home/jade/Documents/vibesong/bakeoff/act3_cast/takes/v2_room2_jade.json",
+ "air": [
+  94.44,
+  94.92
+ ],
+ "lift": [
+  [
+   94.44,
+   0.0
+  ],
+  [
+   94.9,
+   0.09
+  ]
+ ],
+ "ground_steps": [
+  [
+   94.0,
+   0.23
+  ],
+  [
+   94.75,
+   0.99
+  ]
+ ]
+}

@@ -1,0 +1,6 @@
+{"id": "djade_mx_b", "fps": 30, "panels": [
+ {"label": "M5: Mixamo Around The World", "char": "jade_down", "take": "takes/mx_jade_around_the_world.take.json", "t": [0.0, 2.7], "cam": {"yaw": 15}},
+ {"label": "M6: Mixamo Northern Soul", "char": "jade_down", "take": "takes/mx_jade_northern_soul.take.json", "t": [1.0, 6.2], "cam": {"yaw": 15}},
+ {"label": "M7: Mixamo House Dance", "char": "jade_down", "take": "takes/mx_jade_house_dance_v2.take.json", "t": [2.0, 7.2], "cam": {"yaw": 15}},
+ {"label": "M8: Mixamo Rockette Kick", "char": "jade_down", "take": "takes/mx_jade_rockette_kick.take.json", "t": [0.0, 5.2], "cam": {"yaw": 15}}
+]}

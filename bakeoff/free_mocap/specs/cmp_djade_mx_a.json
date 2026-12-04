@@ -1,0 +1,6 @@
+{"id": "djade_mx_a", "fps": 30, "panels": [
+ {"label": "M1: Mixamo Raise The Roof", "char": "jade_down", "take": "takes/mx_jade_raise_the_roof.take.json", "t": [0.0, 4.1], "cam": {"yaw": 15}},
+ {"label": "M2: Mixamo Shimmy", "char": "jade_down", "take": "takes/mx_jade_shimmy.take.json", "t": [1.0, 6.2], "cam": {"yaw": 15}},
+ {"label": "M3: Mixamo Running Man", "char": "jade_down", "take": "takes/mx_jade_running_man.take.json", "t": [1.0, 6.2], "cam": {"yaw": 15}},
+ {"label": "M4: Mixamo Samba Pocoto", "char": "jade_down", "take": "takes/mx_jade_samba_funky_pocoto.take.json", "t": [2.0, 7.2], "cam": {"yaw": 15}}
+]}

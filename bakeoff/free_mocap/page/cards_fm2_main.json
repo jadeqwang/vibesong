@@ -1,0 +1,128 @@
+[
+ {
+  "id": "dance_jade",
+  "t": "battle dance",
+  "title": "Jade's party dance: pick from more free takes",
+  "ctx": "You picked the PARTY flavour and asked for more options for Jade. All on Jade, same grey room, 5 s each. J0 is what the battle cast uses now (CMU 55_27). Licences: CMU (free, credit), 100STYLE (CC BY 4.0, credit), ACCAD (CC BY 3.0, credit 'Open Motion Project by ACCAD / The Ohio State University'); none forbid AI use. Versions 3-4 (press V) are the Mixamo takes from your new account: female performers and clearly 'party' dances. Mixamo is free for commercial use with no credit; its only AI rule is no training of AI models, which a guide render is not. Any pick swaps into the battle cast as one line in the dance table; the battle cast itself is not touched. Version 5 is the Rokoko free dance pack you downloaded. Rokoko allows media productions and bans only AI training; the licence lasts while your Rokoko account exists, so keep the account. My pick: M1, Mixamo Raise The Roof: a big, readable party move by a female performer, and it stays on the spot.",
+  "vids": [
+   [
+    "djade_a",
+    "J0 now 55_27 | J1 CMU Joy | J2 CMU 113_04 | J3 CMU 111_05"
+   ],
+   [
+    "djade_b",
+    "J4 CMU Chicken | J5 100STYLE WiggleHips | J6 ACCAD RandomStuff2 | J7 100STYLE FairySteps"
+   ],
+   [
+    "djade_mx_a",
+    "M1 Raise The Roof | M2 Shimmy | M3 Running Man | M4 Samba"
+   ],
+   [
+    "djade_mx_b",
+    "M5 Around The World | M6 Northern Soul | M7 House | M8 Rockette Kick"
+   ],
+   [
+    "djade_rk",
+    "R1 Gentle Swaying | R2 Dancing Medium | R3 Dancing Party | R4 with Drink"
+   ]
+  ],
+  "opts": [
+   "J0 keep 55_27",
+   "J1 CMU 142_09 Joy",
+   "J2 CMU 113_04",
+   "J3 CMU 111_05",
+   "J4 CMU 143_34 Chicken",
+   "J5 100STYLE WiggleHips",
+   "J6 ACCAD RandomStuff2",
+   "J7 100STYLE FairySteps",
+   "M1 Mixamo Raise The Roof",
+   "M2 Mixamo Shimmy",
+   "M3 Mixamo Running Man",
+   "M4 Mixamo Samba Pocoto",
+   "M5 Mixamo Around The World",
+   "M6 Mixamo Northern Soul",
+   "M7 Mixamo House Dance",
+   "M8 Mixamo Rockette Kick",
+   "R1 Rokoko Gentle Swaying",
+   "R2 Rokoko Dancing Medium",
+   "R3 Rokoko Dancing Party",
+   "R4 Rokoko Dancing with Drink (no drink drawn)"
+  ],
+  "rec": 8
+ },
+ {
+  "id": "dance_charlie",
+  "t": "battle dance",
+  "title": "Charlie's dance: a couple of other options",
+  "ctx": "C0 is what the battle cast uses now (CMU 141_12). Same licences as Jade's options. Max stays on Fancy Charleston (93_08), as you said. Version 2 (press V) is four cool, low-effort Mixamo grooves that suit hands-in-pockets Charlie. Version 3: the CMU Twist he does now next to Rokoko's 'Do The Twist', plus two Rokoko grooves. (Rokoko's 'Do The Robot' is converted too, for the bugs: that is the battle agent's call.)",
+  "vids": [
+   [
+    "dcharlie",
+    "C0 now 141_12 | C1 CMU Happy | C2 ACCAD Victory | C3 100STYLE Robot"
+   ],
+   [
+    "dcharlie_mx",
+    "CM1 Just Listening | CM2 Side To Side | CM3 Slide | CM4 Moonwalk"
+   ],
+   [
+    "dcharlie_rk",
+    "C0 CMU Twist | CR1 Rokoko Twist | CR2 Gentle Swaying | CR3 Dancing Medium"
+   ]
+  ],
+  "opts": [
+   "C0 keep 141_12",
+   "C1 CMU 142_08 Happy",
+   "C2 ACCAD Victory1",
+   "C3 100STYLE Robot",
+   "CM1 Mixamo Just Listening (head-nod groove)",
+   "CM2 Mixamo Side To Side",
+   "CM3 Mixamo Slide",
+   "CM4 Mixamo Moonwalk",
+   "CR1 Rokoko Do The Twist",
+   "CR2 Rokoko Gentle Swaying",
+   "CR3 Rokoko Dancing Medium"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "tripod_diag",
+  "t": "102.8-106.0",
+  "title": "Why the tripod legs splay and glitch at the bottom (and a fix)",
+  "ctx": "You suspected the uneven starting stance. Half right: the glitch is in the CMU recording itself, not our retarget. The actor squats with his knees thrown 45-50 cm out to the sides, from a staggered stance (left foot about 20 cm ahead). The rear right knee swings out up to 112 degrees from forward, and his heels come up at the very bottom (7.2-7.4 s) with no foot planted, which is the glitch. Our retarget adds a little foot-pitch pop only when a foot lands. Fix: a new knee-in pass (knee_in.py) that keeps the same squat but holds the knees within 25 degrees of forward (knees 48 cm out becomes 27 cm). Left: raw 69_70; right: knee-in. Front view.",
+  "vids": [
+   [
+    "tripod_diag",
+    "raw CMU 69_70 | 69_70 knee-in fix"
+   ]
+  ],
+  "opts": [
+   "Use the knee-in fix",
+   "Still wrong: show me other takes (next card)"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "tripod_alt",
+  "t": "102.8-106.0",
+  "title": "Tripod set-down: the knee-in take vs other free carry / set-down takes",
+  "ctx": "A: CMU 69_70 with the knee-in fix (default; deep squat, knees now under her). B: CMU 69_72, a stoop set-down (its raw data bends the knees backwards on 47 frames, so it would need the same kind of cleanup). C: CMU 69_68, a bend-over set-down. D: CMU 115_06, a knees-bent lift (a pick-up rather than a plant). No tripod is drawn: the hands show where it would be. Version 2 (press V): A next to E, the Mixamo 'Putting Down An Object' take, which bends at the waist with straight legs: tidy, but it reads as stiff next to A.",
+  "vids": [
+   [
+    "tripod_alt",
+    "A 69_70 knee-in | B 69_72 | C 69_68 | D 115_06"
+   ],
+   [
+    "tripod_mx",
+    "A 69_70 knee-in | E Mixamo Putting Down"
+   ]
+  ],
+  "opts": [
+   "A: 69_70 knee-in",
+   "B: 69_72 stoop",
+   "C: 69_68 bend-over",
+   "D: 115_06 lift",
+   "E: Mixamo Putting Down"
+  ],
+  "rec": 0
+ }
+]

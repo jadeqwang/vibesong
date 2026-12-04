@@ -1,0 +1,6 @@
+{"id": "tripod_alt", "fps": 30, "panels": [
+ {"label": "A: 69_70 squat + knee-in fix", "char": "jade_down", "take": "takes/cmu_69_70_kin.take.json", "t": [5.2, 8.6], "cam": {"yaw": 50}},
+ {"label": "B: 69_72 stoop set-down", "char": "jade_down", "take": "takes/cmu_69_72.take.json", "t": [5.6, 9.0], "cam": {"yaw": 50}},
+ {"label": "C: 69_68 bend-over set-down", "char": "jade_down", "take": "takes/cmu_69_68.take.json", "t": [3.6, 7.0], "cam": {"yaw": 50}},
+ {"label": "D: 115_06 knees-bent lift", "char": "jade_down", "take": "takes/cmu_115_06.take.json", "t": [0.0, 2.7], "cam": {"yaw": 50}}
+]}

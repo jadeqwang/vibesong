@@ -1,0 +1,4 @@
+{"id": "tripod_diag", "fps": 30, "panels": [
+ {"label": "CMU 69_70 as is (front)", "char": "jade_down", "take": "takes/cmu_69_70.take.json", "t": [6.2, 8.4], "cam": {"yaw": 0}},
+ {"label": "CMU 69_70 + knee-in fix (front)", "char": "jade_down", "take": "takes/cmu_69_70_kin.take.json", "t": [6.2, 8.4], "cam": {"yaw": 0}}
+]}

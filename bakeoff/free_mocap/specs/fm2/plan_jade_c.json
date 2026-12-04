@@ -1,0 +1,37 @@
+{
+ "jade": [
+  {
+   "id": "fm2_vault",
+   "clip": "fm2_jade_vault",
+   "from": 94.21,
+   "blend_s": 0.05
+  },
+  {
+   "id": "fm2_poke",
+   "clip": "fm2_jade_poke",
+   "from": 95.6,
+   "blend_s": 0.2
+  },
+  {
+   "id": "ms_rb_tripod",
+   "drop": true
+  },
+  {
+   "id": "fm2_trip_a",
+   "clip": "fm2_jade_trip_a",
+   "from": 102.85,
+   "blend_s": 0.2
+  },
+  {
+   "id": "fm2_trip_bc",
+   "clip": "fm2_jade_trip_bc",
+   "from": 103.45,
+   "blend_s": 0.12
+  },
+  {
+   "id": "ms_v2rb2",
+   "from": 105.0,
+   "blend_s": 0.3
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "fm2_jade_trip_b",
+ "hero": "jade",
+ "take": "takes/cmu_69_70_kin.take.json",
+ "scale": "auto",
+ "spread": "warp",
+ "map": [
+  [
+   3.95,
+   103.45
+  ],
+  [
+   6.25,
+   104.6
+  ]
+ ],
+ "anchors": [
+  {
+   "src": 4.05,
+   "joint": "hipmid",
+   "xz": [
+    22.16,
+    11.81
+   ],
+   "w": 1.0,
+   "song": 103.5
+  },
+  {
+   "src": 6.15,
+   "joint": "hipmid",
+   "xz": [
+    22.18,
+    11.1
+   ],
+   "w": 1.0,
+   "song": 104.55
+  }
+ ],
+ "ground_ref": "/home/jade/Documents/vibesong/bakeoff/act3_cast/takes/v2_roomB_jade.json",
+ "yaw_deg": 135,
+ "mirror": true
+}

@@ -1,0 +1,6 @@
+{"id": "dcharlie_rk", "fps": 30, "panels": [
+ {"label": "C0 now: CMU 141_12 Twist", "char": "charlie", "take": "takes/cmu_141_12.take.json", "t": [0.6, 4.7], "cam": {"yaw": 15}},
+ {"label": "CR1: Rokoko Do The Twist", "char": "charlie", "take": "takes/rk_DoTheTwist.take.json", "t": [6.0, 11.2], "cam": {"yaw": 15}},
+ {"label": "CR2: Rokoko Gentle Swaying", "char": "charlie", "take": "takes/rk_GentleSwayingDancing.take.json", "t": [6.0, 11.2], "cam": {"yaw": 15}},
+ {"label": "CR3: Rokoko Dancing Medium", "char": "charlie", "take": "takes/rk_DancingMedium.take.json", "t": [6.0, 11.2], "cam": {"yaw": 15}}
+]}

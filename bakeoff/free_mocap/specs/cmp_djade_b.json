@@ -1,0 +1,6 @@
+{"id": "djade_b", "fps": 30, "panels": [
+ {"label": "J4: CMU 143_34 Chicken Dance", "char": "jade_down", "take": "takes/cmu_143_34.take.json", "t": [0.3, 5.5], "cam": {"yaw": 15}},
+ {"label": "J5: 100STYLE WiggleHips", "char": "jade_down", "take": "takes/s100_WiggleHips_FW.take.json", "t": [2.0, 7.2], "cam": {"yaw": 15}},
+ {"label": "J6: ACCAD arm-wave dance", "char": "jade_down", "take": "takes/accad_Female1_D5_RandomStuff2.take.json", "t": [9.6, 14.8], "cam": {"yaw": 15}},
+ {"label": "J7: 100STYLE FairySteps", "char": "jade_down", "take": "takes/s100_FairySteps_FW.take.json", "t": [2.0, 7.2], "cam": {"yaw": 15}}
+]}

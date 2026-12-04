@@ -1,0 +1,8 @@
+# free_mocap_max (MAX fork, round 2)
+- 16:20 start
+- 16:22 pc take built: tools/fm2_max.py pc (additive trunk/nod/dip from pc_cb_dip; take_layer rel. pelvis leaned him BACK -> dropped). base trunk at 89.7 = -14.7 deg (the lean-back = ms_drop_max plug 'lean' + Proud idle)
+- 16:24 cast_fm2_max built (CAST_OUT, MOTION_SOURCES=free_mocap/specs/ms_fm2_max.json: max drop_a1/a2 -> fm2_ms_drop_max, v2_roomB -> fm2_ms_v2rB1_max (CMU 62_24 plug bend)); post-edits in cast_fm2_max only: free_hands R ends 89.86 + keyed strum z 89.80-90.12. Drop plug NOT changed (jack is behind him at hip height; 62_24 is a forward waist bend).
+- 16:26 rendering drop world_a2 40:85 (fm2max_pc_world_a2, direct godot under flock; render_act3.sh REUSE=ms_drop4 failed: ms_drop4/show missing). Room B 'show' cam never frames the amp -> side camfile free_mocap/out/cam/v2b_plug_side.json, both casts to be rendered with it
+- 17:00 render/fm2_max_pc.mp4 (+_slow 1/3x) done: wind-up above strings + follow-through below body reads big; head nod deeper; trunk upright instead of leaning back. Compose: tools/fm2_max_sbs.sh. Room B plug renders (side cam, ms2 + fm2_max) running.
+- 17:44 Room B camfile rerun (absolute --camfile is joined onto res:// -> use relative). Coordinator extra: Mixamo guitar_playing -> takes/mx/guitar_playing.take.json (skel2take), fm2_max.py pc_mx -> fm2_mx_drop_max, cast_fm2_max_mx (+ cast_edit downstroke), render fm2max_pcmx_world_a2 queued. Props dumps (drop/rb, ms2 vs fm2_max) queued.
+- 18:15 render/fm2_max_pc_mixamo.mp4 (+_slow): Mixamo variant reads ~ same as GVHMR (nod 8 vs 18 deg, dip 1.8 vs 2.5 cm; bob repeats at 90.2). Shippable route.

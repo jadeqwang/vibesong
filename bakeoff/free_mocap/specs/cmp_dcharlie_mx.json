@@ -1,0 +1,6 @@
+{"id": "dcharlie_mx", "fps": 30, "panels": [
+ {"label": "CM1: Mixamo Just Listening", "char": "charlie", "take": "takes/mx_charlie_just_listening.take.json", "t": [1.0, 6.2], "cam": {"yaw": 15}},
+ {"label": "CM2: Mixamo Side To Side", "char": "charlie", "take": "takes/mx_charlie_side_to_side.take.json", "t": [1.0, 6.2], "cam": {"yaw": 15}},
+ {"label": "CM3: Mixamo Slide", "char": "charlie", "take": "takes/mx_charlie_slide_hiphop.take.json", "t": [1.0, 6.2], "cam": {"yaw": 15}},
+ {"label": "CM4: Mixamo Moonwalk", "char": "charlie", "take": "takes/mx_charlie_moonwalk_hiphop.take.json", "t": [1.0, 6.2], "cam": {"yaw": 15}}
+]}

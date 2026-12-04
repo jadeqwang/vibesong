@@ -1,0 +1,24 @@
+To: xwzhou@zju.edu.cn
+Subject: Commercial-use permission request: GVHMR output in an independent music video
+
+Dear Professor Zhou,
+
+I am an independent musician making an animated music video for my song "The Vibe Coding Song (一笔一画)", which will be posted
+on YouTube and Twitter/X (monetised). I would like to use GVHMR (github.com/zju3dv/GVHMR) to turn a few seconds of Creative Commons
+(CC BY) concert footage of a guitarist into motion for an animated character: about 2-8 seconds of motion in total, a guitarist's
+stance and power-chord hit, retargeted onto my own character models.
+
+Your licence allows educational, research and non-profit use and asks commercial users to write to you. May I have permission to use
+GVHMR's output (the estimated body motion) in this music video? Details:
+- Use: inference only, run locally; no redistribution of the software, weights or modified code.
+- The motion is retargeted onto my own 3D characters and rendered; renders may also be used as reference/guide frames for video
+  generation tools.
+- GVHMR would be credited in the video description and end credits, e.g. "Motion estimated with GVHMR (Shen et al., SIGGRAPH Asia
+  2024, Zhejiang University)", or any wording you prefer.
+- No SMPL / SMPL-X body-model files are used in my setup (a fixed joint skeleton stands in for the body model); if your permission
+  depends on the SMPL-X parameterisation as well, please let me know.
+
+If a fee or formal agreement is required, I would be grateful for the details. Thank you for making GVHMR available.
+
+Best regards,
+Jade Wang

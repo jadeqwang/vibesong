@@ -1,0 +1,74 @@
+[
+ {
+  "id": "fm2_jade_poke",
+  "t": "95.6-96.67",
+  "title": "Jade's poke: the real CMU lean-over reach (69_73)?",
+  "ctx": "Left: now (dump poke). Right: CMU 69_73, a real person leaning over to reach something low. It's retimed so the reach bottoms on 96.2, held for 0.1 s, then she comes back up. It's fitted to her mark, and hand IK puts the graphite tip onto the cog for the last few cm. Contact: tip to cog 0.0 cm (now 5.3 cm), tip 0.4 cm over the cog top (now 5.6). Feet slide 3 cm at the start of the blend (95.63). In this camera Charlie's foreground body hides part of her. Ends with a 0.5x replay.",
+  "vids": [
+   [
+    "fm2_jade_poke",
+    "now | CMU 69_73 reach + tip IK"
+   ]
+  ],
+  "opts": [
+   "Yes: use the CMU reach (right)",
+   "Keep the dump poke (left)",
+   "Yes, but with a bigger lean / dip (I'll tune it)"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "fm2_jade_vault",
+  "t": "94.21-95.6",
+  "title": "Jade's hop up onto the terrace: real jump-up instead of the flip?",
+  "ctx": "Left: now (the dump's somersault flip up onto the 0.76 m higher terrace). Right: CMU 88_02, a real two-foot jump UP onto a platform (tuck, land in a squat, stand). Same take-off and landing spots and beat. Why not the suggested 127_25 / 40_07: 127_25 is a run-and-jump OVER on flat ground (no rise), and 40_07 only climbs 0.43 m; neither lands on a higher level. The squat landing reads heavy, a weighted real jump, not a game flip. Option: the Mixamo one-hand vault is now converted (commercial-OK, no credit). It's an over-the-obstacle vault, so it would need the same ground-step fitting. Not rendered (GPU queue).",
+  "vids": [
+   [
+    "fm2_jade_vault",
+    "now: flip | CMU 88_02 jump-up"
+   ]
+  ],
+  "opts": [
+   "Keep the flip (it's a game world, and the flip is more fun)",
+   "Use the real jump-up (right)",
+   "Try the Mixamo one-hand vault next round"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "fm2_jade_tripod",
+  "t": "102.85-105.0",
+  "title": "Jade's tripod pick-up / carry / plant: CMU 69_70 (knee-in fixed)?",
+  "ctx": "Left: now (dump). Right: CMU 69_70 with the main agent's knee-in fix (the squat-leg glitch came from the source: the actor's knees splay ~45 cm). It's split into a pick-up piece and a carry + set-down piece (mirrored to her hands), and palm IK keeps both palms on the tripod legs. Palms on legs, carry: right median 0.0 cm (now 7.2), left 7.2 (now 8.9). Plant: right 3.1 (now 4.9), left 0.0 (now 1.2; worst 7.5 vs 37.6). BUT one real defect: most of this stretch is her first-person camera. That camera follows the OLD body's head, so the new body walks into it around 104.33 (a frame of hair fills the screen). The feet also slide 20 cm at the hand-back to the dump at 105.0. Not shippable as is: it needs the head pinned to the first-person camera (one more pass).",
+  "vids": [
+   [
+    "fm2_jade_tripod",
+    "now | CMU 69_70 knee-in (FP camera clips at 104.33)"
+   ]
+  ],
+  "opts": [
+   "Do the extra pass: pin her head to the first-person camera, then show again",
+   "Keep the dump tripod (left)",
+   "Use CMU only for the third-person pick-up (102.85-103.58), dump for the first-person carry"
+  ],
+  "rec": 2
+ },
+ {
+  "id": "fm2_jade_typing",
+  "t": "111.24-111.705",
+  "title": "Jade typing with the pencils: add real typing arms (CMU 79_85)?",
+  "ctx": "Left: now (her hands hold still, plus 2.5 cm taps on the 16ths, alternating). Right: CMU 79_85 'typing on a laptop' as an arm layer, plus the same taps. Honest finding: real typing barely moves the wrists (under 1 cm). The fingers do it, and her hands are fists around pencils. The only visible mocap motion is one right-hand reach across the keys (7.7 cm). Pencil tip path in the 0.34 s: pink (right) 21 cm (now 8), blue (left) 14 (now 13). Also: the old '29-40 cm strokes' were the hands moving into place, not strokes (battle agent's finding).",
+  "vids": [
+   [
+    "fm2_jade_typing",
+    "now: taps | CMU 79_85 + taps"
+   ]
+  ],
+  "opts": [
+   "Keep the taps (left)",
+   "Use the CMU arms + taps (right)",
+   "Bigger 'drumming' taps (4-5 cm), since it's pencils, not fingers"
+  ],
+  "rec": 0
+ }
+]

@@ -1,0 +1,4 @@
+{"id": "tripod_mx", "fps": 30, "panels": [
+ {"label": "A: CMU 69_70 knee-in", "char": "jade_down", "take": "takes/cmu_69_70_kin.take.json", "t": [5.2, 8.6], "cam": {"yaw": 50}},
+ {"label": "E: Mixamo Putting Down", "char": "jade_down", "take": "takes/mx_obj_put_down.take.json", "t": [2.8, 7.8], "cam": {"yaw": 50}}
+]}

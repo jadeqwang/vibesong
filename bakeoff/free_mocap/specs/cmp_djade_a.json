@@ -1,0 +1,6 @@
+{"id": "djade_a", "fps": 30, "panels": [
+ {"label": "J0 now: CMU 55_27 ant", "char": "jade_down", "take": "takes/cmu_55_27.take.json", "t": [6.8, 12.0], "cam": {"yaw": 15}},
+ {"label": "J1: CMU 142_09 Joy", "char": "jade_down", "take": "takes/cmu_142_09.take.json", "t": [2.0, 7.2], "cam": {"yaw": 15}},
+ {"label": "J2: CMU 113_04 Dance", "char": "jade_down", "take": "takes/cmu_113_04.take.json", "t": [0.0, 5.2], "cam": {"yaw": 15}},
+ {"label": "J3: CMU 111_05 Dance", "char": "jade_down", "take": "takes/cmu_111_05.take.json", "t": [0.0, 5.2], "cam": {"yaw": 15}}
+]}

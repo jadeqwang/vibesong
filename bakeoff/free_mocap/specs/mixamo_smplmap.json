@@ -1,0 +1,9 @@
+{"format": "playthru-skelmap-v1", "_doc": "Mixamo skeleton (prefix stripped by tools/fbx2skel.py) -> SMPL-22",
+ "map": {"Pelvis": {"pos": "Hips", "rot": "Hips"}, "L_Hip": {"pos": "LeftUpLeg", "rot": "LeftUpLeg"}, "R_Hip": {"pos": "RightUpLeg", "rot": "RightUpLeg"},
+  "Spine1": {"pos": "Spine", "rot": "Spine"}, "L_Knee": {"pos": "LeftLeg", "rot": "LeftLeg"}, "R_Knee": {"pos": "RightLeg", "rot": "RightLeg"},
+  "Spine2": {"pos": "Spine1", "rot": "Spine1"}, "L_Ankle": {"pos": "LeftFoot", "rot": "LeftFoot"}, "R_Ankle": {"pos": "RightFoot", "rot": "RightFoot"},
+  "Spine3": {"pos": "Spine2", "rot": "Spine2"}, "L_Foot": {"pos": "LeftToeBase", "rot": "LeftToeBase"}, "R_Foot": {"pos": "RightToeBase", "rot": "RightToeBase"},
+  "Neck": {"pos": "Neck", "rot": "Neck"}, "L_Collar": {"pos": "LeftShoulder", "rot": "LeftShoulder"}, "R_Collar": {"pos": "RightShoulder", "rot": "RightShoulder"},
+  "Head": {"pos": "Head", "rot": "Head"}, "L_Shoulder": {"pos": "LeftArm", "rot": "LeftArm"}, "R_Shoulder": {"pos": "RightArm", "rot": "RightArm"},
+  "L_Elbow": {"pos": "LeftForeArm", "rot": "LeftForeArm"}, "R_Elbow": {"pos": "RightForeArm", "rot": "RightForeArm"},
+  "L_Wrist": {"pos": "LeftHand", "rot": "LeftHand"}, "R_Wrist": {"pos": "RightHand", "rot": "RightHand"}}}

@@ -1,0 +1,47 @@
+{
+ "id": "fm2_jade_poke",
+ "hero": "jade",
+ "take": "takes/cmu_69_73.take.json",
+ "scale": "auto",
+ "map": [
+  [
+   1.85,
+   95.6
+  ],
+  [
+   2.55,
+   96.2
+  ],
+  [
+   2.55,
+   96.3
+  ],
+  [
+   2.15,
+   96.7
+  ]
+ ],
+ "anchors": [
+  {
+   "src": 1.85,
+   "joint": "hipmid",
+   "xz": [
+    15.22,
+    7.855
+   ],
+   "w": 1.0
+  },
+  {
+   "src": 2.55,
+   "joint": "R_Wrist",
+   "xz": [
+    15.06,
+    7.44
+   ],
+   "w": 2.0,
+   "song": 96.2
+  }
+ ],
+ "ground_ref": "/home/jade/Documents/vibesong/bakeoff/act3_cast/takes/v2_room2_jade.json",
+ "spread": true
+}

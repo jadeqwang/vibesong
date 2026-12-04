@@ -1,0 +1,51 @@
+[
+ {
+  "id": "charlie_cap",
+  "t": "94.8-96.3",
+  "title": "Charlie's cap throw + bounce + catch (Room 2): real jump mocap?",
+  "ctx": "Left: now (the engine's motion). Right: built in the real Godot scene (review cast act3_cast/cast_fm2_charlie2). The body is CMU 49_02 'jump up and down', time-fitted to his marks: a deep squat on the cap spot, take-off 95.30, landing on the terrace 95.65, then a wide crouched landing that settles into the same stance as now. The flight path and height are still the engine's trampoline boost, because no real jump goes that high. The toss arm (94.8-95.08) and the catch arm (95.62-96.25) are CMU 141_10 'toss and catch'. At the two hand-offs the right arm is aimed with arm IK at today's hand, so the flying cap's path still starts and ends at the palm. Hand vs where the cap expects it: 2.9 cm at the release (94.97), 9.8 cm at the catch (95.8), so the cap snaps about 10 cm in one frame when caught. Feet after landing: left 3.6 cm / right 1.3 cm of slide (now: 0.1 / 5.3). To get there, both feet are moved with leg IK onto the next segment's foot spots; before that, the left foot slid 18 cm. Honest catches: (1) in this camera the catch happens with his head and hand mostly out of frame, in both versions. (2) The throw is a lower, forward toss than the engine's. A quarter-speed copy is under 'more'. Mixamo takes (Throw Standing, Catch Pop Fly, Jump In Place) are converted too if this reads weak; they're untried here.",
+  "vids": [
+   [
+    "fm2_charlie_cap",
+    "now | new: CMU squat-jump + toss/catch arms"
+   ]
+  ],
+  "more": [
+   [
+    "fm2_charlie_cap_slow",
+    "same, quarter speed, no sound"
+   ]
+  ],
+  "opts": [
+   "Keep the new one (CMU squat-jump + toss/catch arms)",
+   "Keep the new body, but keep today's arms for the throw/catch (no snap at all)",
+   "Try the Mixamo takes instead (Throw Standing / Catch Pop Fly / Jump In Place)",
+   "Keep now"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "charlie_glide",
+  "t": "88.75-89.45",
+  "title": "Charlie's cap-canopy glide landing (drop): real landing mocap?",
+  "ctx": "This is in the DROP, our window, not the battle agent's (>= 112.47), so it's built in the real scene. Left: now (the engine's float-down: he touches down nearly upright). Right: CMU 82_02 'jump off ledge'. Its landing (take 10.3-11.9 s) takes over in the air at 88.78 and touches down at 88.90 with a knee bend and arms out for balance. The hand-off to the next segment (ms_drop2) moves from 89.15 to 89.45. The canopy arms above 88.98 are kept from now (layered back), so the cap stays in his hands. Foot slide after touchdown: left 7.2 cm (now 11.7). Honest catch: he is small and far away in this shot, and the camera cuts to Max at about 89.0, so only ~0.3 s of the landing is on screen. The difference is subtle. A quarter-speed copy is under 'more'. Alternatives (untried): CMU 82_03, 141_04, or the Mixamo 'Landing From Jump' / 'Hard Landing'.",
+  "vids": [
+   [
+    "fm2_charlie_glide",
+    "now | new: CMU 82_02 landing"
+   ]
+  ],
+  "more": [
+   [
+    "fm2_charlie_glide_slow",
+    "same, quarter speed, no sound"
+   ]
+  ],
+  "opts": [
+   "Keep the new landing (CMU 82_02)",
+   "Try Mixamo 'Landing From Jump' instead",
+   "Keep now: barely on screen, not worth it"
+  ],
+  "rec": 0
+ }
+]

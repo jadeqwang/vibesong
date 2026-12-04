@@ -1,0 +1,6 @@
+{"id": "dcharlie", "fps": 30, "panels": [
+ {"label": "C0 now: CMU 141_12 Twist", "char": "charlie", "take": "takes/cmu_141_12.take.json", "t": [0.6, 4.7], "cam": {"yaw": 15}},
+ {"label": "C1: CMU 142_08 Happy", "char": "charlie", "take": "takes/cmu_142_08.take.json", "t": [6.0, 11.2], "cam": {"yaw": 15}},
+ {"label": "C2: ACCAD Victory cheer", "char": "charlie", "take": "takes/accad_Male2_D9_Victory1.take.json", "t": [0.6, 5.8], "cam": {"yaw": 15}},
+ {"label": "C3: 100STYLE Robot", "char": "charlie", "take": "takes/s100_Robot_FW.take.json", "t": [2.0, 7.2], "cam": {"yaw": 15}}
+]}

@@ -1,0 +1,4 @@
+{"id": "fm2_jade_trip_a", "hero": "jade", "take": "takes/cmu_69_70_kin.take.json", "scale": "auto", "spread": true,
+ "map": [[1.5, 102.85], [2.3, 103.44], [2.3, 103.62]],
+ "anchors": [{"src": 1.5, "joint": "hipmid", "xz": [22.03, 11.875], "w": 1.0}, {"src": 2.3, "joint": "wristmid", "xz": [22.29, 11.78], "w": 2.0, "song": 103.44}],
+ "ground_ref": "/home/jade/Documents/vibesong/bakeoff/act3_cast/takes/v2_roomB_jade.json"}

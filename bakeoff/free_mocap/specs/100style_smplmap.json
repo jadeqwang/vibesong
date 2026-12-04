@@ -1,0 +1,9 @@
+{"format": "playthru-skelmap-v1", "_doc": "100STYLE BVH -> SMPL-22 (tools/bvh2skel.py)",
+ "map": {"Pelvis": {"pos": "Hips", "rot": "Hips"}, "L_Hip": {"pos": "LeftHip", "rot": "LeftHip"}, "R_Hip": {"pos": "RightHip", "rot": "RightHip"},
+  "Spine1": {"pos": "Chest2", "rot": "Chest2"}, "L_Knee": {"pos": "LeftKnee", "rot": "LeftKnee"}, "R_Knee": {"pos": "RightKnee", "rot": "RightKnee"},
+  "Spine2": {"pos": "Chest3", "rot": "Chest3"}, "L_Ankle": {"pos": "LeftAnkle", "rot": "LeftAnkle"}, "R_Ankle": {"pos": "RightAnkle", "rot": "RightAnkle"},
+  "Spine3": {"pos": "Chest4", "rot": "Chest4"}, "L_Foot": {"pos": "LeftToe", "rot": "LeftToe"}, "R_Foot": {"pos": "RightToe", "rot": "RightToe"},
+  "Neck": {"pos": "Neck", "rot": "Neck"}, "L_Collar": {"pos": "LeftCollar", "rot": "LeftCollar"}, "R_Collar": {"pos": "RightCollar", "rot": "RightCollar"},
+  "Head": {"pos": "Head", "rot": "Head"}, "L_Shoulder": {"pos": "LeftShoulder", "rot": "LeftShoulder"}, "R_Shoulder": {"pos": "RightShoulder", "rot": "RightShoulder"},
+  "L_Elbow": {"pos": "LeftElbow", "rot": "LeftElbow"}, "R_Elbow": {"pos": "RightElbow", "rot": "RightElbow"},
+  "L_Wrist": {"pos": "LeftWrist", "rot": "LeftWrist"}, "R_Wrist": {"pos": "RightWrist", "rot": "RightWrist"}}}

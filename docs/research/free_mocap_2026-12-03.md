@@ -93,7 +93,75 @@ throw/catch, trampoline, glide landing, typing) were picked from stick-figure st
 ## Credits to add at picture lock (docs/credits_models.md "Motion sources")
 - CMU: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 - 100STYLE (already there). Each CC BY YouTube guitarist used for the power chord: uploader + video title + URL.
+- ACCAD (CC BY 3.0), if an ACCAD take is picked: "Open Motion Project by ACCAD / The Ohio State University".
+- Mixamo: no credit required (optional courtesy line "Some animations from Mixamo (Adobe)").
+- Rokoko (free "6 dance animations" pack): no credit required; optional courtesy line "Some animations from Rokoko". The licence lasts only while Jade's Rokoko account exists, so keep the account.
 
 ## Retarget debt (handoff item 4)
 NOT changed in this round: playthru motion/retarget.py is untouched (knee over-bend at heel strike / flattened foot pitch remain).
 The look tests here are mostly standing actions, where the debt shows least.
+
+## Round 2 (fm2, 2026-12-03 evening)
+
+### Do our routes depend on SMPL / SMPL-X body-model files? (Max Planck licence, non-commercial)
+- **CMU route: no.** `amc2skel.py` reads only CMU's own ASF skeleton + AMC angles. `specs/cmu_smplmap.json` maps CMU bones to the
+  22 SMPL joint NAMES / topology that the playthru take format uses; no SMPL number, mesh, template or regressor is involved. The same
+  holds for the new `bvh2skel.py` + ACCAD / 100STYLE maps.
+- **GVHMR route: no model FILES, but two indirect dependencies.** (1) `run_gvhmr.py` stubs GVHMR's SMPL-X layer: no SMPL / SMPL-X
+  file is on disk or loaded. (2) But the stub's fixed 22-joint rest skeleton (`engine/out/dev/mocap_r12/work/rest22.json`) was read off
+  the HY-Motion glb, whose skeleton is the SMPL-H neutral rest pose: those 22 joint positions are SMPL-H-derived numbers (no mesh,
+  shapes or regressor). post_smpl.py FKs GVHMR's predicted SMPL-X joint ROTATIONS on that skeleton, so the take's joint positions come
+  from those numbers. retarget.py then uses only rotations / directions on our own characters' bone lengths. (3) GVHMR's network
+  outputs SMPL-X pose parameters (it was trained on SMPL-X-fitted data); the weights are covered by GVHMR's own non-commercial licence.
+  Cheap fix for (2): replace rest22.json with a skeleton measured from our own character or CMU (retarget only needs directions), so
+  no SMPL-derived numbers remain. Shipping still needs ZJU's permission for GVHMR itself; whether ZJU's licence also covers its
+  SMPL-X parameterisation is worth asking in the same email.
+
+### Tripod squat glitch (Jade: legs go out at the bottom; her hunch: the asymmetrical starting legs)
+- It is in the SOURCE, not our retarget. In CMU 69_70 the actor squats with the knees splayed 45-50 cm sideways (checked with two
+  independent converters), and the REAR (right) leg of the staggered stance (left foot ~20 cm ahead) swings past sideways: up to 112 deg
+  off forward about the hip-ankle axis. The raw data already fails retarget's own knee-back check on 53 frames (2.85-7.4 s). At the
+  bottom the heels lift (no foot contacts 7.2-7.4 s), so the feet are free there. So Jade's hunch is half right: the asymmetry matters
+  (it is the rear leg that opens), but the main cause is the actor's wide knees-out squat.
+- Fix: NEW `tools/knee_in.py` (limits knee splay about the hip->ankle axis; hips, ankles and feet untouched) -> `takes/cmu_69_70_kin`
+  (knees 0.48 -> 0.27 m out). Alternatives rendered: 69_72 stoop set-down, 69_68 bend-over set-down, 115_06 knees-bent lift.
+- Retarget debt (knee / foot pitch): not the cause here. It shows at the contact transitions in and out of the squat (flat-foot
+  slerp forces the feet flat while the actor's heels are up). Still not changed in playthru retarget.py.
+
+### Dance options (party flavour)
+- New sources: ACCAD Open Motion (CC BY 3.0: credit "Open Motion Project by ACCAD/The Ohio State University"; only Female1/Male2 BVH
+  clips are skeleton data; "Break Dancer 1" / "Dance Motion 1" are marker-only c3d) and 100STYLE stylised walks fetched by HTTP range
+  (WiggleHips, Robot, Penguin, Chicken, HighKnees, FairySteps, Swimming, Kick). Converter `tools/bvh2skel.py` + maps.
+- Swapping into the battle cast: `bakeoff/act3_cast/tools/db_dance.py` (battle agent's file) reads `bakeoff/free_mocap/takes/cmu_<trial>`
+  by trial id; CMU options swap by changing the trial string. ACCAD / 100STYLE takes are `accad_<clip>` / `s100_<style>_FW` in the same
+  folder: db_dance.py needs a one-line change to accept a full take name (left to the battle agent).
+
+### Mixamo vs Rokoko
+Agree: Mixamo first. Bigger free library (many dances), plain FBX export, our cast already uses Mixamo bone names, licence not tied to
+keeping an account. Rokoko's Studio terms 5.1 tie the asset licence to "the period in which you have an Account": a long-lived YouTube
+video would depend on keeping that account alive. Mixamo's caveat: Adobe General Terms 17(C) (no use to train / improve AI, even
+indirectly): keep video-model settings that don't train on our uploads.
+
+### Mixamo takes folded in (download agent's batch, `bakeoff/free_mocap/dl/manifest.json`)
+- 42 Mixamo FBX (X Bot, 30 fps, root motion kept, no skin). Rokoko: 0 downloaded. The free packs need a sign-up form with personal data and a marketing-consent box, or the Rokoko Studio desktop app, so Jade has to do it herself.
+- New converter `bakeoff/free_mocap/tools/fbx2skel.py` (Blender 4.5, `--factory-startup`, under the GPU lock). It turns any FBX armature into playthru-skel-v1, with rotations relative to the rest pose and Z-up converted to Y-up. Then `skel2take.py --char fbx --map bakeoff/free_mocap/specs/mixamo_smplmap.json`. All 42 converted (`takes/mx_<slug>.take.json`, gitignored). Like the other routes it uses bone names only: no SMPL files involved.
+- Extra candidates on the fm2 page:
+  - Jade party dances M1-M8 (raise the roof, shimmy, running man, samba, around the world, northern soul, house, rockette kick).
+  - Charlie grooves CM1-CM4 (just listening, side to side, slide, moonwalk).
+  - Tripod option E (Putting Down An Object).
+  - Max power chord on Mixamo "Guitar Playing": a GVHMR-free body, so no ZJU permission is needed. The Max fork does this one.
+- Also converted and ready:
+  - one-hand vault: Jade's scene vault is a jump up onto a 0.76 m terrace, so this is only an option
+  - seated typing, throw, pop-fly catch, landings, jump in place
+  - unison candidates: twist, shim sham, maraschino, shopping cart, hokey pokey
+  - bug dances and stumbles: cabbage patch, robot, tut, locking, chicken, timid, trips and slips
+  - victory walks and jump
+- Licence: commercial use OK, no credit required, no redistribution of the raw files (dl/ is gitignored). The only AI clause bans ML training, testing or improving (Adobe General Terms 17(C)). Using a take as motion for a guide render is not training.
+
+### Rokoko "6 free dance animations" pack (Jade's account, `bakeoff/free_mocap/dl/rokoko/dance6/Dancing/`)
+- DancingMedium, DancingwithDrink, DoTheRobot, DoTheTwist, GentleSwayingDancing, NPC_DancingParty (`*_mixamo.fbx`: Mixamo skeleton, 30 fps, with fingers). Same converter: `fbx2skel.py` + `mixamo_smplmap.json` -> `takes/rk_<name>.take.json`.
+- Licence (Rokoko terms): media productions OK; s.5.4 bans only ML/AI training; the licence lasts as long as the account exists. Raw files are not redistributed (dl/ is gitignored).
+- Candidates on the fm2 page:
+  - GentleSwaying / DancingMedium / NPC_DancingParty as Jade and Charlie dance options
+  - DoTheTwist vs CMU Twist for Charlie
+  - DoTheRobot for the bugs (noted for the battle agent; not rendered on the bug cast here)

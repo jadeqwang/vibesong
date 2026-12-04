@@ -1,0 +1,6 @@
+{"id": "djade_rk", "fps": 30, "panels": [
+ {"label": "R1: Rokoko Gentle Swaying", "char": "jade_down", "take": "takes/rk_GentleSwayingDancing.take.json", "t": [6.0, 11.2], "cam": {"yaw": 15}},
+ {"label": "R2: Rokoko Dancing Medium", "char": "jade_down", "take": "takes/rk_DancingMedium.take.json", "t": [6.0, 11.2], "cam": {"yaw": 15}},
+ {"label": "R3: Rokoko Dancing Party", "char": "jade_down", "take": "takes/rk_NPC_DancingParty.take.json", "t": [6.0, 11.2], "cam": {"yaw": 15}},
+ {"label": "R4: Rokoko Dancing w/ Drink", "char": "jade_down", "take": "takes/rk_DancingwithDrink.take.json", "t": [6.0, 11.2], "cam": {"yaw": 15}}
+]}
