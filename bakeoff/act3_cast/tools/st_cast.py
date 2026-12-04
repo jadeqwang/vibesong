@@ -152,7 +152,7 @@ def apply(h, c, tm, R, tt):
             dict(window=list(BAND), blend_in_s=0.001, blend_out_s=0.001, target=tgt, max_wrist_deg=60, lean_deg=0),
             dict(window=[ENTER + 0.3, 112.6], blend_in_s=0.15, blend_out_s=0.001, target=tgt, max_wrist_deg=60, lean_deg=0)]})
         st['mic'] = {'tip_in_head_m': MIC_TIP, 'windows': [list(BAND), [ENTER + 0.3, 112.6]]}
-        tp = f'{R}/out/st/typing_track.json'
+        tp = os.environ.get('ST_TYPING_TRACK') or f'{R}/out/st/typing_track.json'   # (fm2) gated: a review cast's own typing track (free_mocap clip)
         if os.environ.get('ST_REF') == 'stage' and os.path.exists(tp):
             # (bt) typing taps on the 16ths (tools/st_typing.py): the dumped hold + 2.5 cm taps, hands alternating; palm only (the hand keeps
             # its clip orientation, the pencils ride along). Inserted before the hand props so the pencils follow the tapping hand.

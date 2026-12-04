@@ -1,5 +1,46 @@
 [
  {
+  "id": "fm2_max_pc",
+  "t": "89.4-90.9",
+  "title": "Max's FUNCTIONS power chord, in the real scene: real-guitarist body + big downstroke",
+  "ctx": "Left: now (leans back ~15 deg after the plug, small 12 cm strum). Right: in the real Godot drop scene: the trunk is lifted upright and the guitarist's own changes are added on the hit (89.933): trunk into the guitar (+4-5 deg), head nod (+15 deg), 2.5 cm pelvis dip. The strum arm is keyed: wind-up ~18 cm above the strings at 89.88, downstroke through to below the body at 89.95-89.99 (strum table, not the body take). Two sources for the body, which look almost the same: GVHMR from CC BY concert footage (LOOK TEST, not shippable until ZJU grants permission) and Mixamo 'Guitar Playing' (commercial OK, no credit needed; smaller nod of 8 deg, and its rock bob repeats once at 90.2). The *_slow files play at 1/3 speed.",
+  "vids": [
+   [
+    "fm2_max_pc",
+    "now | GVHMR body + downstroke (LOOK TEST)"
+   ],
+   [
+    "fm2_max_pc_mixamo",
+    "now | Mixamo body + downstroke (shippable)"
+   ]
+  ],
+  "opts": [
+   "Mixamo body + keyed downstroke (shippable now)",
+   "GVHMR body + downstroke, once ZJU says yes",
+   "Keep the downstroke only, no body change",
+   "Keep it as it is"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "fm2_max_plug",
+  "t": "100.9-101.9",
+  "title": "Max's Room B plug-in: bend from CMU 'putting bolt in'?",
+  "ctx": "Body only (Blender, no amp; red ball = the jack). Left: now. Right: the trunk bend and head of CMU 62_24, timed onto the plug: bends 36 deg (now 22) and rises by 101.55. In the scene the runtime hand reach still does the last few cm: plug tip to jack at 101.28 goes from 5.5 cm to 2.0 cm. Catch: in the current cut the camera is on Jade's close-up from 101.0 to 101.955, so this plug-in is never on screen. The drop plug at 89.69 is unchanged: that jack is at hip height just beside him, so a waist bend doesn't fit (tip to jack stays 4.6 cm).",
+  "vids": [
+   [
+    "fm2_max_plug",
+    "now | CMU 62_24 bend (body only)"
+   ]
+  ],
+  "opts": [
+   "Take it (better contact, off-screen anyway)",
+   "Leave Room B as is (not on screen)",
+   "Also re-frame Room B so the plug is seen"
+  ],
+  "rec": 0
+ },
+ {
   "id": "fm2_jade_poke",
   "t": "95.6-96.67",
   "title": "Jade's poke: the real CMU lean-over reach (69_73)?",
@@ -52,6 +93,24 @@
    "Use CMU only for the third-person pick-up (102.85-103.58), dump for the first-person carry"
   ],
   "rec": 2
+ },
+ {
+  "id": "fm2_jade_typing",
+  "t": "111.24-111.705",
+  "title": "Jade typing with the pencils: add real typing arms (CMU 79_85)?",
+  "ctx": "Left: now (her hands hold still, plus 2.5 cm taps on the 16ths, alternating). Right: CMU 79_85 'typing on a laptop' as an arm layer, plus the same taps. Honest finding: real typing barely moves the wrists (under 1 cm). The fingers do it, and her hands are fists around pencils. The only visible mocap motion is one right-hand reach across the keys (7.7 cm). Pencil tip path in the 0.34 s: pink (right) 21 cm (now 8), blue (left) 14 (now 13). Also: the old '29-40 cm strokes' were the hands moving into place, not strokes (battle agent's finding). In this wide stage shot her hands are small: the two versions look almost the same on screen.",
+  "vids": [
+   [
+    "fm2_jade_typing",
+    "now: taps | CMU 79_85 + taps"
+   ]
+  ],
+  "opts": [
+   "Keep the taps (left)",
+   "Use the CMU arms + taps (right)",
+   "Bigger 'drumming' taps (4-5 cm), since it's pencils, not fingers"
+  ],
+  "rec": 0
  },
  {
   "id": "dance_jade",
