@@ -489,4 +489,5 @@ def main():
     json.dump(spec, open(pj, 'w'), indent=1)
     print('[bugs] proportions ->', pj)
 
-main()
+if __name__ == "__main__":   # Blender --python runs this as __main__; importable for stationery/build/build_stationery.py
+    main()

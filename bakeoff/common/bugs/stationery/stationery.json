@@ -1,0 +1,410 @@
+{
+ "frame": "glTF metres, +Y up, faces +Z, left = +X, soles y = 0, root node Armature; skeleton = proxy (build_bugs.py)",
+ "cast": {
+  "pin": {
+   "proxy": "ladybug",
+   "height": 0.7
+  },
+  "clip": {
+   "proxy": "beetle",
+   "height": 0.9
+  },
+  "nib": {
+   "proxy": "moth",
+   "height": 0.9
+  },
+  "link": {
+   "proxy": "caterpillar",
+   "height": 0.9
+  },
+  "bulb": {
+   "proxy": "firefly",
+   "height": 0.9
+  }
+ },
+ "files": {
+  "pin.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "pupil_L",
+    "pupil_R"
+   ],
+   "verts": 9228,
+   "y": [
+    -0.0,
+    0.7
+   ],
+   "materials": [
+    "cap_eraser",
+    "cap_eraser_inner",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "mappin_chrome",
+    "mouth",
+    "pin_dot",
+    "pin_red",
+    "pin_wire",
+    "steel",
+    "tongue"
+   ],
+   "note": "dome push-pin; rigid body Spine2; no neck; steel point out of the back. Fault (drawer): fault_dot_slid (a black dot one slot over), fault_dot_trail (the clean streak it left in the dust), fault_reinforcement_ring (white paper ring stuck crooked one slot off dot 1)."
+  },
+  "pin_drawer.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "fault_dot_slid",
+    "fault_dot_trail",
+    "fault_reinforcement_ring",
+    "pupil_L",
+    "pupil_R"
+   ],
+   "verts": 9724,
+   "y": [
+    -0.0,
+    0.7
+   ],
+   "materials": [
+    "cap_eraser",
+    "cap_eraser_inner",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "mappin_chrome",
+    "mouth",
+    "paper_ring",
+    "pin_dot",
+    "pin_red",
+    "pin_red_clean",
+    "pin_wire",
+    "steel",
+    "tongue"
+   ],
+   "note": "dome push-pin; rigid body Spine2; no neck; steel point out of the back. Fault (drawer): fault_dot_slid (a black dot one slot over), fault_dot_trail (the clean streak it left in the dust), fault_reinforcement_ring (white paper ring stuck crooked one slot off dot 1)."
+  },
+  "clip.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "handle_L",
+    "handle_R",
+    "pupil_L",
+    "pupil_R"
+   ],
+   "verts": 15908,
+   "y": [
+    -0.0,
+    1.1514
+   ],
+   "materials": [
+    "cap_eraser",
+    "cap_eraser_inner",
+    "chrome",
+    "clip_black",
+    "clip_wire",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "mappin_brass",
+    "mouth",
+    "steel",
+    "tongue"
+   ],
+   "note": "black binder clip on end; rigid body Spine2; handles = handle_L (Spring_AntennaL1/2) and handle_R (Spring_AntennaR1/2), base of each handle stays on Spine2 so the wire flexes like sprung steel. Fault: handles jammed crossed (27 deg each) + fault_rubber_band."
+  },
+  "clip_drawer.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "fault_rubber_band",
+    "handle_L",
+    "handle_R",
+    "pupil_L",
+    "pupil_R"
+   ],
+   "verts": 17988,
+   "y": [
+    -0.0,
+    1.121
+   ],
+   "materials": [
+    "cap_eraser",
+    "cap_eraser_inner",
+    "chrome",
+    "clip_black",
+    "clip_wire",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "mappin_brass",
+    "mouth",
+    "rubber_band",
+    "steel",
+    "tongue"
+   ],
+   "note": "black binder clip on end; rigid body Spine2; handles = handle_L (Spring_AntennaL1/2) and handle_R (Spring_AntennaR1/2), base of each handle stays on Spine2 so the wire flexes like sprung steel. Fault: handles jammed crossed (27 deg each) + fault_rubber_band."
+  },
+  "nib.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "pupil_L",
+    "pupil_R",
+    "wing_L",
+    "wing_R"
+   ],
+   "verts": 16598,
+   "y": [
+    -0.0,
+    1.0588
+   ],
+   "materials": [
+    "cap_eraser",
+    "cap_eraser_inner",
+    "ferrule_alu",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "graphite",
+    "mappin_brass",
+    "mouth",
+    "nib_antenna",
+    "nib_wire",
+    "pencil_eraser",
+    "pencil_wood",
+    "pencil_yellow",
+    "shaving_rim",
+    "shaving_rim_yellow",
+    "shaving_wood",
+    "shaving_wood_ring",
+    "steel",
+    "tongue"
+   ],
+   "note": "yellow hex pencil stub, point up (the head end), eraser down; rigid Spine2; wings = pencil shavings on Spring_Wing*1/2; antennae on Spring_Antenna*. Fault: no graphite point, splintered top (fault_splinters) + fault_lead_fragment stuck at an angle; wings limp + grey."
+  },
+  "nib_drawer.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "fault_lead_fragment",
+    "fault_splinters",
+    "pupil_L",
+    "pupil_R",
+    "wing_L",
+    "wing_R"
+   ],
+   "verts": 15441,
+   "y": [
+    -0.0,
+    1.0588
+   ],
+   "materials": [
+    "cap_eraser",
+    "cap_eraser_inner",
+    "ferrule_alu",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "graphite",
+    "mappin_brass",
+    "mouth",
+    "nib_antenna",
+    "nib_wire",
+    "pencil_eraser",
+    "pencil_wood",
+    "pencil_yellow",
+    "shaving_rim",
+    "shaving_rim_yellow",
+    "shaving_wood",
+    "shaving_wood_ring",
+    "steel",
+    "tongue"
+   ],
+   "note": "yellow hex pencil stub, point up (the head end), eraser down; rigid Spine2; wings = pencil shavings on Spring_Wing*1/2; antennae on Spring_Antenna*. Fault: no graphite point, splintered top (fault_splinters) + fault_lead_fragment stuck at an angle; wings limp + grey."
+  },
+  "link.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "pupil_L",
+    "pupil_R"
+   ],
+   "verts": 10702,
+   "y": [
+    -0.0,
+    0.925
+   ],
+   "materials": [
+    "cap_eraser",
+    "cap_eraser_inner",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "link_vinyl",
+    "mappin_green",
+    "mouth",
+    "steel",
+    "tongue"
+   ],
+   "note": "lead Gem clip standing up, eyes + arms; rigid Spine2; followers = link_seg_*.glb. Drawer: plain steel + fault_clip_* (extra steel clips hooked on the bottom and round the shins; fault_clip_tangle spans both shins, halves on LeftLeg/RightLeg)."
+  },
+  "link_drawer.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "fault_clip_ankleL",
+    "fault_clip_hook_0",
+    "fault_clip_hook_1",
+    "fault_clip_shinL",
+    "fault_clip_shinR",
+    "fault_clip_tangle",
+    "pupil_L",
+    "pupil_R"
+   ],
+   "verts": 19504,
+   "y": [
+    -0.0,
+    0.925
+   ],
+   "materials": [
+    "cap_eraser",
+    "cap_eraser_inner",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "link_steel",
+    "mappin_green",
+    "mouth",
+    "steel",
+    "steel_clip",
+    "tongue"
+   ],
+   "note": "lead Gem clip standing up, eyes + arms; rigid Spine2; followers = link_seg_*.glb. Drawer: plain steel + fault_clip_* (extra steel clips hooked on the bottom and round the shins; fault_clip_tangle spans both shins, halves on LeftLeg/RightLeg)."
+  },
+  "bulb.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "pupil_L",
+    "pupil_R",
+    "tail",
+    "wing_L",
+    "wing_R"
+   ],
+   "verts": 23087,
+   "y": [
+    -0.0,
+    1.0925
+   ],
+   "materials": [
+    "brass",
+    "bulb_glass",
+    "bulb_wire",
+    "cable_green",
+    "cap_eraser",
+    "cap_eraser_inner",
+    "filament_wire",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "lamp",
+    "lamp_glow",
+    "mappin_green",
+    "mouth",
+    "socket_green",
+    "steel",
+    "tongue",
+    "tracing_paper",
+    "tracing_vein"
+   ],
+   "note": "fairy-light globe bulb in a green socket; rigid Spine2; wings (tracing paper) on Spring_Wing*1; cable tail on Spring_Tail1/2; material \"lamp\" (filament, emissive) + \"lamp_glow\" core + KHR point light LampLight on Spine2. Drawer: lamp emission 0, LampLight 0 W, the bulb is fault_loose_bulb (tilted 13 deg, lifted 14 mm in the socket), fault_frayed_copper at the cut cable end."
+  },
+  "bulb_drawer.glb": {
+   "objects": [
+    "body",
+    "eye_L",
+    "eye_R",
+    "fault_frayed_copper",
+    "fault_loose_bulb",
+    "pupil_L",
+    "pupil_R",
+    "tail",
+    "wing_L",
+    "wing_R"
+   ],
+   "verts": 23578,
+   "y": [
+    -0.0,
+    1.0307
+   ],
+   "materials": [
+    "brass",
+    "bulb_glass",
+    "bulb_wire",
+    "cable_green",
+    "cap_eraser",
+    "cap_eraser_inner",
+    "copper",
+    "filament_wire",
+    "googly_dome",
+    "googly_pupil",
+    "googly_white",
+    "lamp",
+    "mappin_green",
+    "mouth",
+    "socket_green",
+    "steel",
+    "tongue",
+    "tracing_paper",
+    "tracing_vein"
+   ],
+   "note": "fairy-light globe bulb in a green socket; rigid Spine2; wings (tracing paper) on Spring_Wing*1; cable tail on Spring_Tail1/2; material \"lamp\" (filament, emissive) + \"lamp_glow\" core + KHR point light LampLight on Spine2. Drawer: lamp emission 0, LampLight 0 W, the bulb is fault_loose_bulb (tilted 13 deg, lifted 14 mm in the socket), fault_frayed_copper at the cut cable end."
+  },
+  "link_seg_1.glb": {
+   "objects": [
+    "body"
+   ],
+   "verts": 5006,
+   "colour": "#f4c20d"
+  },
+  "link_seg_2.glb": {
+   "objects": [
+    "body"
+   ],
+   "verts": 5006,
+   "colour": "#f2661c"
+  },
+  "link_seg_3.glb": {
+   "objects": [
+    "body"
+   ],
+   "verts": 5006,
+   "colour": "#e93d93"
+  },
+  "link_seg_4.glb": {
+   "objects": [
+    "body"
+   ],
+   "verts": 5006,
+   "colour": "#8b3fc6"
+  },
+  "link_seg_drawer.glb": {
+   "objects": [
+    "body"
+   ],
+   "verts": 5006,
+   "colour": "steel"
+  }
+ }
+}

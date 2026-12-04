@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Half 2 concepts, round 2: completion rules, stationery cast, Eraser</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Half 2 concepts, round 3: the build (stationery bugs, Eraser, battle set, Room A rules)</title>
 <style>
   :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
   * { box-sizing:border-box; }
@@ -32,110 +32,145 @@
   #zoom img { max-width:96vw; max-height:94vh; }
   #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
   #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
+  details.more { margin-top:8px; color:var(--mute); font-size:14px; }
 </style></head><body>
 <header>
-  <h1>Half 2 concepts, round 2: completion rules, stationery cast, Eraser</h1>
-  <span class="ver">page concepts-r2-2026-12-03</span>
+  <h1>Half 2 concepts, round 3: the build</h1>
+  <span class="ver">page concepts-r3-build-2026-12-04</span>
   <span class="count" id="count"></span>
   <button class="primary" onclick="exportAnswers()">Copy my answers</button>
 </header>
 <main>
-  <p class="note">2026-12-03. Open questions only, newest first. Each card: switch between stills with the buttons (click a still to
-  enlarge), pick an option or write a note, then "Copy my answers" and paste into the chat. Local page, nothing published.
-  These are concept stills made with gpt-image through Codex ($0; no fal or Cloudflare spend). They are drawings of ideas, not engine
-  renders: costume details and hands in them are not canon-checked. Round-1 answers are logged in docs/decisions.md and are not asked again. Write-up: docs/art_direction_half2_world.md
-  (sections 9 and 10) and docs/art_direction_half2_brief.md (section 0 = decided / open). Prompts: assets/concepts/half2_r2/prompts.md.</p>
-<div class="card" id="completion_rules"><h3><span class="t">world</span> Vibecoded into completion: do these rules read?</h3>
-<p class="ctx">Your idea, made into one rule for the whole half: <b>nothing in the world advances unless one of the three does something on a
-  beat, and you see the change leave their body.</b> Each kind of action owns one job. <b>Solving a puzzle raises the world</b> off
-  the page (pop-up pieces stand up as a loose sketch). <b>Music cleans the lines</b> (a ring from Max's chord snaps the wobbly sketch
-  into a clean pencil drawing). <b>Dance brings colour and life</b> (footprints of coloured pencil; the patch grows with SYNC until it
-  is the flood). Your two pencils do the same by hand, one object at a time; Charlie's hat finishes one object outright. The Eraser
-  can only remove pencil, never colour. The world is finished at sunrise, in the gang vocal. Spec for the room test:
-  <code>docs/art_direction_half2_world.md</code> section 9.</p>
-<div class="ab" data-g="completion_rules"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
-<div class="bar"><span class="lbl">Show:</span><button data-g="completion_rules" data-i="0">All three rules in one frame (concept)</button><button data-g="completion_rules" data-i="1">The four looks: blank, sketch, fixture, function</button></div>
-<div class="opts"><label><input type="radio" name="completion_rules" value="0"> Yes: puzzles raise, music cleans, dance colours. Build the room test this way<span class="rec">suggested</span></label><label><input type="radio" name="completion_rules" value="1"> Yes to the idea, but simpler: any action just adds colour</label><label><input type="radio" name="completion_rules" value="2"> Different mapping (say in the notes)</label></div>
-<textarea placeholder="Notes (optional)" data-id="completion_rules"></textarea></div>
-<div class="card" id="cast"><h3><span class="t">bugs</span> The stationery cast: these five?</h3>
-<p class="ctx">Left to right: <b>Pin</b> (ladybug, a red push-pin, the leader), <b>Clip</b> (beetle, a binder clip whose handles are its
-  horns), <b>Nib</b> (moth, a pencil stub with pencil-shaving wings), <b>Link</b> (caterpillar, a paper-clip chain), <b>Bulb</b>
-  (firefly, one bulb off the jam room's string of lights). Shared kit so they read as one crew: paper-clip-wire limbs, map-pin hands,
-  pencil-cap-eraser shoes, googly eyes. All five fit the dancer skeleton the battle build already uses (the body is one stiff object,
-  so their dancing lives in arms, legs and bounce). "Drawer" state = dusty with graphite, the same grime as the Eraser.</p>
-<div class="ab" data-g="cast"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
-<div class="bar"><span class="lbl">Show:</span><button data-g="cast" data-i="0">Befriended</button><button data-g="cast" data-i="1">Left in the drawer (before)</button><button data-g="cast" data-i="2">Turnaround: Pin and Clip</button><button data-g="cast" data-i="3">Turnaround: Nib, Link, Bulb</button><button data-g="cast" data-i="4">Size against the band</button><button data-g="cast" data-i="5">Dance battle: before</button><button data-g="cast" data-i="6">Dance battle: in sync</button></div>
-<div class="opts"><label><input type="radio" name="cast" value="0"> Yes, model these five<span class="rec">suggested</span></label><label><input type="radio" name="cast" value="1"> Yes, but change one (say which in the notes)</label><label><input type="radio" name="cast" value="2"> Keep the objects, lose the googly eyes (drawn or painted eyes instead)</label><label><input type="radio" name="cast" value="3"> Not there yet</label></div>
-<textarea placeholder="Notes (optional)" data-id="cast"></textarea></div>
-<div class="card" id="identity"><h3><span class="t">bugs</span> Each bug&#x27;s fault is a real stuck object (and a classic software bug)?</h3>
-<p class="ctx">The card you skipped last round, now built into the bodies so nobody has to know programming: <b>Pin</b> always lands one
-  hole over (off-by-one: dances one count late, which becomes the echo). <b>Clip</b>'s handles are loops and it gets stuck in one
-  (infinite loop: becomes the hook and the backspin). <b>Nib</b> is a pencil with no point (null: freezes, becomes the freeze on
-  the stutter stops; you fix it by sharpening it, and the fresh shaving is its new wing). <b>Link</b> keeps hooking on more clips and
-  tangles (overflow: becomes the wave down the chain). <b>Bulb</b> is a loose bulb (flaky: its blink becomes the clap). No text labels
-  needed; rating pops could still name them.</p>
-<div class="ab" data-g="identity"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
-<div class="bar"><span class="lbl">Show:</span><button data-g="identity" data-i="0">The faults (before)</button><button data-g="identity" data-i="1">Fixed (after)</button><button data-g="identity" data-i="2">On the stage, out of time</button></div>
-<div class="opts"><label><input type="radio" name="identity" value="0"> Yes, physical faults only, no labels<span class="rec">suggested</span></label><label><input type="radio" name="identity" value="1"> Yes, and name them in the rating pops (OFF BY ONE, LOOP, NULL...)</label><label><input type="radio" name="identity" value="2"> No software-bug layer; they are just stationery that dances badly</label></div>
-<textarea placeholder="Notes (optional)" data-id="identity"></textarea></div>
-<div class="card" id="crowd"><h3><span class="t">world</span> The crowd: the rest of the string of lights?</h3>
-<p class="ctx">Instead of an anonymous firefly swarm in the seats, the crowd is the string of fairy lights that hangs over the three of you
-  in the 2011 jam-room drawing: hundreds of bulbs on their wire along the stone rows, flickering at random, then all pulsing together
-  when the dancers sync. Bulb is one that came loose.</p>
-<div class="ab" data-g="crowd"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
-<div class="bar"><span class="lbl">Show:</span><button data-g="crowd" data-i="0">Before: dark, random flicker</button><button data-g="crowd" data-i="1">In sync: every bulb lit</button></div>
-<div class="opts"><label><input type="radio" name="crowd" value="0"> Yes, string lights as the crowd<span class="rec">suggested</span></label><label><input type="radio" name="crowd" value="1"> Keep free-flying fireflies</label><label><input type="radio" name="crowd" value="2"> Both: strings on the seats, fireflies in the air</label></div>
-<textarea placeholder="Notes (optional)" data-id="crowd"></textarea></div>
-<div class="card" id="materials"><h3><span class="t">look</span> Stationery and Eraser stay real objects in the drawn world?</h3>
-<p class="ctx">The world is a pencil drawing; the bugs and the Eraser are real things that fell onto it (glossy plastic, steel, wood, rubber,
-  glass). The contrast is the charm and the rhyme with rewind-take-two. The other choice is to draw them too.</p>
-<div class="ab" data-g="materials"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
-<div class="bar"><span class="lbl">Show:</span><button data-g="materials" data-i="0">Real objects on a drawn stage</button><button data-g="materials" data-i="1">Eraser, grey and pink</button><button data-g="materials" data-i="2">Sizes</button></div>
-<div class="opts"><label><input type="radio" name="materials" value="0"> Real materials against the drawn world<span class="rec">suggested</span></label><label><input type="radio" name="materials" value="1"> Drawn like the world (pencil and coloured pencil)</label></div>
-<textarea placeholder="Notes (optional)" data-id="materials"></textarea></div>
-<div class="card" id="eraser_r2"><h3><span class="t">eraser</span> Eraser, refined: block shape, sleeve, size?</h3>
-<p class="ctx">No date or lettering. It stays a block at every size (last round's small pink one had turned into a pebble). Paper sleeve
-  with one plain band and a pencil star, flat drawn face, ghost drawings in the grime, waist-to-chest on the band once it has worn
-  down. Implied to be Charlie's by putting the same pink eraser on the desk in the 2011 jam-room drawing in the outro.</p>
-<div class="ab" data-g="eraser_r2"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
-<div class="bar"><span class="lbl">Show:</span><button data-g="eraser_r2" data-i="0">Turnaround, grey and pink</button><button data-g="eraser_r2" data-i="1">Size against the band</button></div>
-<div class="opts"><label><input type="radio" name="eraser_r2" value="0"> Yes, model this<span class="rec">suggested</span></label><label><input type="radio" name="eraser_r2" value="1"> Smaller (waist-high, like the bugs)</label><label><input type="radio" name="eraser_r2" value="2"> Changes (say in the notes)</label></div>
-<textarea placeholder="Notes (optional)" data-id="eraser_r2"></textarea></div>
-<div class="card" id="desk_arch"><h3><span class="t">world</span> How much desk shows in the world?</h3>
-<p class="ctx">The world stays the drawn Mediterranean draft you approved. The question is how many real desk objects appear at building
-  scale, as in rewind's giant books: the SYNTAX and MANUAL books in the rap as real giant books; the stage as a roll of tape; sticky
-  notes as steps; the giant pencil as a tower.</p>
-<div class="ab" data-g="desk_arch"><img class="sheet" onclick="zoom(this)" alt=""><span class="lab"></span></div>
-<div class="opts"><label><input type="radio" name="desk_arch" value="0"> Edges only: the two books, plus the stage readable as a tape roll on second viewing<span class="rec">suggested</span></label><label><input type="radio" name="desk_arch" value="1"> None: only the bugs and the Eraser are real objects</label><label><input type="radio" name="desk_arch" value="2"> More: desk objects throughout</label></div>
-<textarea placeholder="Notes (optional)" data-id="desk_arch"></textarea></div>
-<div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
+  <p class="note">2026-12-04. Everything you said yes to on concepts r2, built: the stationery bugs and the Eraser as real 3D models, the battle on a
+  test stage with the string-light crowd and the desk at the edges, and Room A rebuilt on the three rules. Open questions only, newest first.
+  Click a video, then <b>V</b> = next version, <b>space</b> = play/pause. Pick an option or write a note, then "Copy my answers" and paste into the
+  chat. Local page; the r2 page is kept as index_r2.html.</p>
+
+  <div class="card" id="set" data-off="110.15" data-start="0">
+    <h3><span class="t">110.15-119.0</span> The dance battle on a test stage, with everything you approved on concepts r2</h3>
+    <p class="ctx">A standalone Godot set (not the production battle world yet) on the playthru runner, with the db1 battle motion.
+    <b>Bugs:</b> the five stationery bugs, real materials, no pencil lines on them, dancing the same retargeted takes as the proxies (identical skeleton).
+    Each starts in its <b>drawer state</b> (graphite dust + its stuck fault) and swaps to <b>befriended</b> the moment it locks onto the beat
+    (113.7-116.3, one by one: Bulb, Clip, Nib, Pin, Link), with a burst of its colour at its feet.
+    <b>Crowd:</b> the rest of the string of lights draped along the rows (766 bulbs): flaky random flicker, then more and more of them pulse
+    on 2 and 4 as the bugs lock in. <b>Desk at the edges only:</b> the stage is a giant masking-tape roll (deck = paper); the SYNTAX and MANUAL
+    books stand at the ends of the cavea (first shot). <b>Dance colours:</b> every foot that lands on a beat leaves a coloured-pencil print
+    (band from the start, each bug once it is in time); at the unison (116.9) one colour wave goes out over the set.
+    Lighting is a late-afternoon stand-in, not the blue-hour colour script yet.</p>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">battle set lookdev</button></div>
+    <div class="stage"></div>
+    <div class="bar"><span class="lbl">jump</span><button data-t="110.2">110.2 the set</button><button data-t="112.07">112.07 bugs' round</button><button data-t="113.68">113.68 locking in</button><button data-t="115.3">115.3 the lights</button><button data-t="116.9">116.9 unison wave</button>
+      <span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div>
+    <img class="sheet" src="media/r3_set_111.0.jpg?v=concepts-r3-build-2026-12-04" alt="r3_set_111.0.jpg"><img class="sheet" src="media/r3_set_114.8.jpg?v=concepts-r3-build-2026-12-04" alt="r3_set_114.8.jpg"><img class="sheet" src="media/r3_set_117.6.jpg?v=concepts-r3-build-2026-12-04" alt="r3_set_117.6.jpg"><img class="sheet" src="media/r3_set_eraser_grimy.jpg?v=concepts-r3-build-2026-12-04" alt="r3_set_eraser_grimy.jpg"><img class="sheet" src="media/r3_set_eraser_clean.jpg?v=concepts-r3-build-2026-12-04" alt="r3_set_eraser_clean.jpg">
+    <div class="opts"><label><input type="radio" name="set" value="0"> Right direction: build it into the real battle (110.4-123.2) next<span class="rec">suggested</span></label><label><input type="radio" name="set" value="1"> Right direction, but change things first (say what in the note)</label><label><input type="radio" name="set" value="2"> Not yet: rethink the stage / crowd / desk edges</label></div><textarea placeholder="Notes (optional)" data-id="set"></textarea>
+    <details class="more"><summary>Known issues</summary><ul>
+      <li>This is a lookdev set: the real battle world (world_bt) is not drawn yet and still has the proxies; porting = swap the cast configs + add the crowd / desk pieces there.</li>
+      <li>Bugs: arms raised above the shoulder pass through Pin's and Clip's bodies (shared skeleton's shoulder sits inside the body); their head motion is dropped (no neck).</li>
+      <li>Drawer to befriended is a cut swap, not yet the "clean from the feet up" wipe.</li>
+      <li>Bugs mostly stand in place in these takes, so their prints are few; most colour comes from the band and the unison wave.</li>
+    </ul></details>
+  </div>
+  <div class="card" id="bugs" data-off="0" data-start="0">
+    <h3><span class="t">cast</span> Pin, Clip, Nib, Link, Bulb: built</h3>
+    <p class="ctx">Hand-modelled at real stationery proportions (library candidates were rejected: their textures print brand text). Shared kit:
+    vinyl-wire limbs, map-pin hands, pink pencil-cap eraser shoes, googly eyes with loose pupils. Drawer faults, no labels:
+    <b>Pin</b> (off-by-one) a dot slid one place over + a reinforcement ring stuck one hole off; <b>Clip</b> (infinite loop) handles jammed crossed
+    in a rubber band; <b>Nib</b> (null pointer) snapped point, lead fragment stuck in the splinters; <b>Link</b> (overflow) extra steel clips tangled
+    round its legs; <b>Bulb</b> (flaky) loose tilted bulb, frayed cut cable, dark. Befriended: clean colour, each Link follower its own colour, Bulb lit.</p>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">turntable</button></div>
+    <div class="stage"></div>
+    <img class="sheet" src="media/r3_bugs_lineup_friend_34.jpg?v=concepts-r3-build-2026-12-04" alt="r3_bugs_lineup_friend_34.jpg"><img class="sheet" src="media/r3_bugs_lineup_drawer_34.jpg?v=concepts-r3-build-2026-12-04" alt="r3_bugs_lineup_drawer_34.jpg"><img class="sheet" src="media/r3_bugs_close_pin.jpg?v=concepts-r3-build-2026-12-04" alt="r3_bugs_close_pin.jpg"><img class="sheet" src="media/r3_bugs_close_clip.jpg?v=concepts-r3-build-2026-12-04" alt="r3_bugs_close_clip.jpg"><img class="sheet" src="media/r3_bugs_close_nib.jpg?v=concepts-r3-build-2026-12-04" alt="r3_bugs_close_nib.jpg"><img class="sheet" src="media/r3_bugs_close_link.jpg?v=concepts-r3-build-2026-12-04" alt="r3_bugs_close_link.jpg"><img class="sheet" src="media/r3_bugs_close_bulb.jpg?v=concepts-r3-build-2026-12-04" alt="r3_bugs_close_bulb.jpg">
+    <div class="opts"><label><input type="radio" name="bugs" value="0"> Yes: these are the bugs<span class="rec">suggested</span></label><label><input type="radio" name="bugs" value="1"> Yes, with fixes (say which bug and what)</label><label><input type="radio" name="bugs" value="2"> Redo a bug (say which)</label></div><textarea placeholder="Notes (optional)" data-id="bugs"></textarea>
+    <details class="more"><summary>Known issues</summary><ul>
+      <li>Pin's slid dot reads mainly from the front; the reinforcement ring is the stronger cue.</li>
+      <li>Link's tangle clip stretches when its legs split wide. Clip's sides are open like a real binder clip.</li>
+      <li>A small smiling mouth was added on each (as in the concept stills); easy to remove.</li>
+    </ul></details>
+  </div>
+  <div class="card" id="eraser" data-off="0" data-start="0">
+    <h3><span class="t">cast</span> The Eraser: built</h3>
+    <p class="ctx">A vinyl block 1.6x taller than wide (1.30 m: chest-high on the band), real rubber, a cream paper sleeve under half its height
+    with one blue band and a pencil star, two torn flaps on bones. The face is a flat graphite drawing (sleepy-grumpy in the drawer, awake once
+    befriended; swappable decals). The grime is a separate layer that can be wiped: graphite smears with ghost drawings all over (level tiles,
+    staircases, columns, a round stage, letter shapes, no readable words). No lettering or date anywhere. Shape keys: squash, wear.</p>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">turntable</button></div>
+    <div class="stage"></div>
+    <img class="sheet" src="media/r3_eraser_grimy_q34.jpg?v=concepts-r3-build-2026-12-04" alt="r3_eraser_grimy_q34.jpg"><img class="sheet" src="media/r3_eraser_clean_q34.jpg?v=concepts-r3-build-2026-12-04" alt="r3_eraser_clean_q34.jpg"><img class="sheet" src="media/r3_eraser_grimy_close.jpg?v=concepts-r3-build-2026-12-04" alt="r3_eraser_grimy_close.jpg"><img class="sheet" src="media/r3_desk_sheet.jpg?v=concepts-r3-build-2026-12-04" alt="r3_desk_sheet.jpg">
+    <div class="opts"><label><input type="radio" name="eraser" value="0"> Yes: this is the Eraser<span class="rec">suggested</span></label><label><input type="radio" name="eraser" value="1"> Yes, with fixes (say what)</label><label><input type="radio" name="eraser" value="2"> Redo it (say what)</label></div><textarea placeholder="Notes (optional)" data-id="eraser"></textarea>
+    <details class="more"><summary>Known issues</summary><ul>
+      <li>The grime reads a little mauve over the pink (greyer in the concept). Flaps hang straighter than in the concept (pose them).</li>
+      <li>Not built yet: the face smudge, the grime wipe animation, rubber translucency.</li>
+    </ul></details>
+  </div>
+  <div class="card" id="roomA" data-off="86.4" data-start="1">
+    <h3><span class="t">86.4-94.2</span> Room A rebuilt on the three rules</h3>
+    <p class="ctx"><b>Puzzles raise:</b> everything 19-160 m from the band now lies flat on the page (BLANK) until the receiver solve (89.68) sends
+    a wave that hinges the pieces upright with a spring (watch the far ruins and the island on the sea). <b>Music cleans:</b> unchanged, Max's chord
+    ring (89.95) snaps the loose sketch lines clean. <b>Dance colours:</b> the bridge colour now comes only from on-beat footfalls (Jade's steps
+    at 92.57 / 92.98 / 94.2), not from her walking path. Same render flags as r1 (<code>--look drawn</code>).</p>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">r1 (before)</button><button data-v="1">r3 rules build</button><button data-v="2">side by side</button></div>
+    <div class="stage"></div>
+    <div class="bar"><span class="lbl">jump</span><button data-t="86.4">86.4 room flat beyond 19 m</button><button data-t="89.6">89.68 raise wave</button><button data-t="89.9">89.95 chord cleans</button><button data-t="92.5">92.56 on-beat steps</button>
+      <span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div>
+    <img class="sheet" src="media/r3_roomA_190.jpg?v=concepts-r3-build-2026-12-04" alt="r3_roomA_190.jpg"><img class="sheet" src="media/r3_roomA_262.jpg?v=concepts-r3-build-2026-12-04" alt="r3_roomA_262.jpg"><img class="sheet" src="media/r3_roomA_330.jpg?v=concepts-r3-build-2026-12-04" alt="r3_roomA_330.jpg">
+    <div class="opts"><label><input type="radio" name="roomA" value="0"> Reads: keep these rules and this tuning<span class="rec">suggested</span></label><label><input type="radio" name="roomA" value="1"> Rules read, but push the raise wave harder (more pieces in shot)</label><label><input type="radio" name="roomA" value="2"> Too subtle: make each rule bigger</label><label><input type="radio" name="roomA" value="3"> Something else (note)</label></div><textarea placeholder="Notes (optional)" data-id="roomA"></textarea>
+    <details class="more"><summary>Known issues (from r1, not fixed this round)</summary><ul>
+      <li>Grassy ground still reads as heavy stipple; near walls blurred by depth of field read as blank paper.</li>
+      <li>Room A has little dancing, so dance colour here is three prints; the battle set shows the rule at scale.</li>
+    </ul></details>
+  </div>
 </main>
-<script src="../_lib/abswitch.js?v=concepts-r2-2026-12-03"></script>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
+<div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
+<script src="../_lib/abswitch.js?v=concepts-r3-build-2026-12-04"></script>
 <script>
-const V='concepts-r2-2026-12-03'; const Q={"completion_rules": {"title": "Vibecoded into completion: do these rules read?", "opts": ["Yes: puzzles raise, music cleans, dance colours. Build the room test this way", "Yes to the idea, but simpler: any action just adds colour", "Different mapping (say in the notes)"]}, "cast": {"title": "The stationery cast: these five?", "opts": ["Yes, model these five", "Yes, but change one (say which in the notes)", "Keep the objects, lose the googly eyes (drawn or painted eyes instead)", "Not there yet"]}, "identity": {"title": "Each bug's fault is a real stuck object (and a classic software bug)?", "opts": ["Yes, physical faults only, no labels", "Yes, and name them in the rating pops (OFF BY ONE, LOOP, NULL...)", "No software-bug layer; they are just stationery that dances badly"]}, "crowd": {"title": "The crowd: the rest of the string of lights?", "opts": ["Yes, string lights as the crowd", "Keep free-flying fireflies", "Both: strings on the seats, fireflies in the air"]}, "materials": {"title": "Stationery and Eraser stay real objects in the drawn world?", "opts": ["Real materials against the drawn world", "Drawn like the world (pencil and coloured pencil)"]}, "eraser_r2": {"title": "Eraser, refined: block shape, sleeve, size?", "opts": ["Yes, model this", "Smaller (waist-high, like the bugs)", "Changes (say in the notes)"]}, "desk_arch": {"title": "How much desk shows in the world?", "opts": ["Edges only: the two books, plus the stage readable as a tape roll on second viewing", "None: only the bugs and the Eraser are real objects", "More: desk objects throughout"]}}; const G={"completion_rules": [["media/world_completion_action.jpg", "All three rules in one frame (concept)"], ["media/world_completion_states.jpg", "The four looks: blank, sketch, fixture, function"]], "cast": [["media/stationery_lineup_friends.jpg", "Befriended"], ["media/stationery_lineup_drawer.jpg", "Left in the drawer (before)"], ["media/stationery_turn_pin_clip.jpg", "Turnaround: Pin and Clip"], ["media/stationery_turn_nib_link_bulb.jpg", "Turnaround: Nib, Link, Bulb"], ["media/size_chart.jpg", "Size against the band"], ["media/battle_stationery_before.jpg", "Dance battle: before"], ["media/battle_stationery_sync.jpg", "Dance battle: in sync"]], "identity": [["media/stationery_lineup_drawer.jpg", "The faults (before)"], ["media/stationery_lineup_friends.jpg", "Fixed (after)"], ["media/battle_stationery_before.jpg", "On the stage, out of time"]], "crowd": [["media/battle_stationery_before.jpg", "Before: dark, random flicker"], ["media/battle_stationery_sync.jpg", "In sync: every bulb lit"]], "materials": [["media/battle_stationery_before.jpg", "Real objects on a drawn stage"], ["media/eraser_r2_turnaround.jpg", "Eraser, grey and pink"], ["media/size_chart.jpg", "Sizes"]], "eraser_r2": [["media/eraser_r2_turnaround.jpg", "Turnaround, grey and pink"], ["media/size_chart.jpg", "Size against the band"]], "desk_arch": [["media/size_chart.jpg", "Scale: the band are a few centimetres tall"]]};
-// still switcher per card (same cache-buster + "SHOWING" label convention as abswitch.js, which handles videos only)
-for(const g in G){const box=document.querySelector('.ab[data-g="'+g+'"]'), img=box.querySelector('img'), lab=box.querySelector('.lab');
-  const btn=document.querySelectorAll('button[data-g="'+g+'"]');
-  const show=i=>{img.src=G[g][i][0]+'?v='+V; lab.textContent='SHOWING: '+G[g][i][1]; btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));};
-  btn.forEach(b=>b.onclick=()=>show(+b.dataset.i)); G[g].forEach(a=>{const im=new Image(); im.src=a[0]+'?v='+V;}); show(0);}
-const KEY='concepts-half2-decisions-'+V; const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+const V='concepts-r3-build-2026-12-04';
+const Q={"set": {"title": "Battle set lookdev: stationery bugs, string-light crowd, tape-roll stage, books at the edges, dance colours", "opts": ["Right direction: build it into the real battle (110.4-123.2) next", "Right direction, but change things first (say what in the note)", "Not yet: rethink the stage / crowd / desk edges"], "vids": [["r3_set", "battle set lookdev (Godot)"]], "off": 110.15}, "bugs": {"title": "The five stationery bugs as built (befriended + drawer state, faults)", "opts": ["Yes: these are the bugs", "Yes, with fixes (say which bug and what)", "Redo a bug (say which)"], "vids": [["r3_bugs_turn", "lineup turntable (Blender)"]], "off": 0}, "eraser": {"title": "The Eraser as built (grimy / clean, flat drawn face, sleeve)", "opts": ["Yes: this is the Eraser", "Yes, with fixes (say what)", "Redo it (say what)"], "vids": [["r3_eraser_turn", "grimy turntable (Blender)"]], "off": 0}, "roomA": {"title": "Room A with the three rules: puzzles raise, music cleans, dance colours", "opts": ["Reads: keep these rules and this tuning", "Rules read, but push the raise wave harder (more pieces in shot)", "Too subtle: make each rule bigger", "Something else (note)"], "vids": [["r3_roomA_v1", "r1 (before)"], ["r3_roomA_v2", "r3 rules build"], ["r3_roomA_sbs", "side by side: r1 | r3"]], "off": 86.4}};
 const ids=Object.keys(Q);
+let active=null;
+for(const id of ids){
+  const card=document.getElementById(id), q=Q[id]; if(!q.vids.length)continue;
+  const off=+(card.dataset.off||0), st=+(card.dataset.start||0);
+  const ab=ABSwitch.create({stage:card.querySelector('.stage'),version:V}); const vs=[]; let ia=st, rate=1;
+  const ctl={next:()=>go((ia+1)%vs.length),toggle:()=>ab.toggle()};
+  q.vids.forEach(([k,l])=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+k+'.mp4?v='+V); ab.add(v,l); vs.push(v);
+    v.addEventListener('play',()=>{if(v.playbackRate!==rate)v.playbackRate=rate; active=ctl;});});
+  ab.start(vs[st]);
+  const btn=card.querySelectorAll('button[data-v]');
+  function go(i){ia=i; ab.show(vs[i]); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); active=ctl;}
+  btn.forEach((b,i)=>b.onclick=()=>go(i)); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===st));
+  card.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{active=ctl; ab.jump(+b.dataset.t-off);});
+  const rb=card.querySelectorAll('button[data-r]');
+  rb.forEach(b=>b.onclick=()=>{rate=+b.dataset.r; for(const v of vs)v.playbackRate=rate; rb.forEach(x=>x.setAttribute('aria-pressed',x===b));}); rb[0].setAttribute('aria-pressed',true);
+  card.querySelector('.stage').addEventListener('click',()=>{active=ctl;});
+  if(!active)active=ctl;
+}
+document.addEventListener('keydown',e=>{if(!active||e.repeat||e.ctrlKey||e.metaKey||e.altKey||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key==='v'||e.key==='V'){active.next(); e.preventDefault();} else if(e.key===' '&&!/BUTTON|VIDEO/.test(e.target.tagName)){active.toggle(); e.preventDefault();}});
+const KEY='vibesong-open-decisions-'+V;
+let state=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!state){state={}; // carry over anything typed on the old pages
+  for(const k of []){try{Object.assign(state,JSON.parse(localStorage.getItem(k)||'{}'));}catch(e){}}}
+for(const k of Object.keys(state))if(!Q[k])delete state[k];
 const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
 const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(state)); mark();};
 for(const id of ids){const card=document.getElementById(id), s=state[id]||{};
-  if(s.choice!==undefined)card.querySelector('input[type=radio][value="'+s.choice+'"]').checked=true;
-  card.querySelector('textarea').value=s.note||'';
+  if(s.choice!==undefined){const r=card.querySelector('input[type=radio][value="'+s.choice+'"]'); if(r)r.checked=true;}
+  card.querySelector('textarea[data-id]').value=s.note||'';
   card.addEventListener('change',e=>{if(e.target.type==='radio'){(state[id]||={}).choice=+e.target.value; save();}});
   card.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state[id]||={}).note=e.target.value; save();}});}
 mark();
+document.querySelectorAll('img.sheet').forEach(im=>im.onclick=()=>{const z=document.getElementById('zoom'); z.querySelector('img').src=im.src; z.style.display='flex';});
+function copyText(t,done){const fb=()=>{const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb); else fb();}
+document.querySelectorAll('button.cp').forEach(b=>b.onclick=()=>copyText(b.parentNode.querySelector('pre').textContent,()=>{b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1500);}));
 function exportAnswers(){
-  const lines=['Decisions (docs/pages/concepts_half2_local, page '+V+'):']; let any=false;
-  for(const id of ids){if(!answered(id))continue; any=true; const s=state[id];
-    lines.push('- '+Q[id].title+': '+(s.choice!==undefined?Q[id].opts[s.choice]:'(no option picked)')+((s.note||'').trim()?' — '+s.note.trim().replace(/\n+/g,' / '):''));}
-  if(!any)lines.push('(nothing answered yet)');
+  const lines=['Decisions (docs/pages/concepts_half2_local, page '+V+'):'];
+  for(const id of ids){const s=state[id]||{}, note=(s.note||'').trim();
+    const ans=s.choice!==undefined?Q[id].opts[s.choice]:(note?'(no option picked)':'(not answered)');
+    lines.push('- '+Q[id].title+': '+ans+(note?' — '+note.replace(/\n+/g,' / '):''));}
   document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
 }
-function copyOut(){const t=document.getElementById('outText'); t.select(); navigator.clipboard?.writeText(t.value).then(()=>document.getElementById('copied').textContent='Copied.',()=>{document.execCommand('copy'); document.getElementById('copied').textContent='Copied.';});}
-function zoom(i){const z=document.getElementById('zoom'); z.querySelector('img').src=i.src; z.style.display='flex';}
-</script><div id="zoom" onclick="this.style.display='none'"><img></div></body></html>
+function copyOut(){const t=document.getElementById('outText'); t.select(); copyText(t.value,()=>document.getElementById('copied').textContent='Copied.');}
+</script></body></html>

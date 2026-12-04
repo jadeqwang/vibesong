@@ -1,0 +1,10 @@
+- 2026-12-03 23:26:03 start: dirs made bakeoff/common/desk/{build,out,_dl}
+- 2026-12-03 23:28:24 codex faces landed (sleepy/awake good); grime tiles pending. Library: PH book_encyclopedia_set_01 (shape) + rough_linen (cloth) CC0 downloaded
+- 2026-12-03 23:34:10 eraser.glb v1 built (build_eraser.py); textures via prep_textures.py; preview renders next
+- 2026-12-03 23:35:26 eraser v2: grime lighter grey, bigger flaps (plain paper UV); next tape stage + books
+- 2026-12-03 23:41:23 books + tape_stage v1 built; previewing
+- 2026-12-03 23:44:37 all 4 glbs rebuilt (books spine fix + pages material fix, tape side less blotchy); CPU preview all
+- 2026-12-03 23:49:41 LICENCES.md written, credits_models.md line appended (PH book_encyclopedia_set_01). Final EEVEE render under lock running
+- 2026-12-03 23:59:40 final EEVEE renders done (one lock hold); contact sheet + turntable mp4
+- 2026-12-04 00:01:46 fixes after EEVEE pass 1: tape top/core annulus faced down (culled) -> fixed; face decals sorted under grime in EEVEE -> dithered in renders, Godot: render_priority; grime alpha up; flaps flare more. Second lock hold running
+- 2026-12-04 00:12:04 DONE: pass-2 EEVEE renders good (face over grime, tape top present). Sheet out/desk_contact_sheet.jpg, out/eraser_turntable.mp4. Known: grime reads slightly mauve in EEVEE; Godot needs face render_priority > grime

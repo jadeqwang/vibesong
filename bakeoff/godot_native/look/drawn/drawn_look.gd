@@ -23,6 +23,7 @@ extends RefCounted
 
 const Completion = preload("res://addons/playthru/drawn/completion.gd")
 const Cypress = preload("res://addons/playthru/drawn/props_cypress.gd")
+const Footsteps = preload("res://addons/playthru/drawn/footsteps.gd")   # (r12) dance COLOURS: on-beat footprints
 const INC := "res://addons/playthru/drawn/shaders/drawn.gdshaderinc"
 const DL := "../drawn_dl"   # relative to bakeoff/godot_native: downloads (gitignored): hdri/<stem>.hdr, paper/P001/...
 const UU := 44.375
@@ -44,6 +45,9 @@ var groups := []             # [{nodes: [GeometryInstance3D], hinge, centre, ste
 var ev_t := {}               # field-event tag -> [t0, origin, speed] (for object steps "after")
 var static_fg := Vector2(-1, -1)
 var k8_patched := false
+var steps = null             # (r12) PlaythruDrawnFootsteps (events json "steps"), built on the first update (the cast exists then)
+var raise_nodes := []        # (r12) world pieces that lie flat (BLANK) until a solve wave raises them (events json "raise")
+var raise_done := false
 
 func setup(main) -> void:
 	M = main; A = main.A
@@ -313,6 +317,15 @@ func _replace_voxels() -> void:
 
 # ------------------------------------------------------------------ per (sub-)frame, after the world / look / heroes are set
 func update(t: float) -> void:
+	if steps == null and cfg.has("steps") and static_fg.x < 0.0:   # (r12)
+		var sc: Dictionary = cfg["steps"].duplicate(true); var T := {}
+		for k in sc.get("tints", {}):
+			var v = sc["tints"][k]; T[k] = v if v is String else Color(v[0], v[1], v[2])
+		sc["tints"] = T
+		steps = Footsteps.new(); steps.setup(C, M.smooth_heroes, sc)
+		print("[drawn] steps on: %d characters, window %s-%s, %d beats, %d prints" % [M.smooth_heroes.size(), sc.get("from"), sc.get("to"), steps.beats.size(), steps.prints.size()])
+		for pr in steps.prints: print("[drawn] step print %s" % [pr])
+	if not raise_done and cfg.has("raise") and static_fg.x < 0.0: _raise_setup()
 	C.update(t)
 	_groups(t)
 	_solve_yaw()
@@ -330,6 +343,28 @@ func update(t: float) -> void:
 		sky_mat.set_shader_parameter("u_complete", c)
 	outline_mat.set_shader_parameter("u_time", t)
 	if (t >= 86.385 and not k8_patched) or M.step % 32 == 0: k8_patched = k8_patched or t >= 86.385; _patch_all()   # materials swapped after setup (texture swaps, k8 carve variants)
+
+# (r12) puzzles RAISE the world: pieces in a ring round the room lie flat on the page (BLANK) until the solve wave reaches them
+# (the wave is an ordinary f event with "spring": true in the events list). json "raise": {"centre": [x, y, z] m | "centre_of": [ids],
+# "r0", "r1" (ring, m), "min_h" (m: only pieces at least this tall), "max_w" (m: skip huge ground / sea pieces)}
+func _raise_setup() -> void:
+	raise_done = true
+	var R: Dictionary = cfg["raise"]
+	var c: Vector3
+	if R.has("centre_of"): c = _box(R["centre_of"]).get_center()
+	else: c = Vector3(R["centre"][0], R["centre"][1], R["centre"][2])
+	var grouped := {}
+	for G in groups:
+		for n in G["nodes"]: grouped[n] = true
+	for n in M.root3d.find_children("*", "GeometryInstance3D", true, false):
+		if n.layers & 1 == 0 or grouped.has(n) or not (n.material_override is ShaderMaterial) or not mats.has(n.material_override): continue
+		var bb: AABB = n.global_transform * n.get_aabb()
+		var d := Vector2(bb.get_center().x - c.x, bb.get_center().z - c.z).length()
+		if d < float(R.get("r0", 20.0)) or d > float(R.get("r1", 60.0)): continue
+		if bb.size.y < float(R.get("min_h", 1.0)) or maxf(bb.size.x, bb.size.z) > float(R.get("max_w", 40.0)): continue
+		n.set_instance_shader_parameter("drawn_hinge", bb.position.y)
+		raise_nodes.append(n)
+	print("[drawn] raise: %d pieces lie flat in the ring %.0f-%.0f m round %s" % [raise_nodes.size(), float(R.get("r0", 20.0)), float(R.get("r1", 60.0)), c])
 
 # exposure: a multiplier on whatever the shot sets (paper albedo is much lighter than the voxel beige)
 var _exp_set := -1.0

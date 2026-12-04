@@ -18,7 +18,7 @@ Cues (song seconds; beat 0.411 s):
   92.56-94.20     colour: Jade colours the slab bridge as she crosses, g 0.5 following her feet (rainbow)
   94.20           solve: the gate pops up (the climb terraces are past this test)
 """
-import colorsys, json
+import colorsys, json, sys
 from pathlib import Path
 
 U = 44.375
@@ -30,7 +30,10 @@ def rainbow(i, n=7):
     return [round(x, 3) for x in colorsys.hsv_to_rgb((i % n) / n, 0.85, 1.0)]
 
 
-def main(out=ROOT / "look/drawn/events_rooma.json"):
+def main(out=ROOT / "look/drawn/events_rooma.json", v2=False):
+    """v2 (r12, Jade 2026-12-03 "puzzles raise, music cleans, dance colours"): the receiver solve sends a RAISE wave that pops the
+    flat (BLANK) pieces round the room upright one after another; the bridge colour comes from the trio's ON-BEAT footfalls (runtime
+    footprints, "steps") instead of Jade's hip path; everything else as v1."""
     ev, obj = [], []
     # 86.40 state: SKETCH round the trio (t0 far back = already true when the room appears)
     ev.append({"t0": -100.0, "pos": [17.3, 0.6, 1.5], "radius": 20.0, "speed": 1e4, "target": 0.5, "chan": "f", "tag": "state:sketch"})
@@ -55,10 +58,14 @@ def main(out=ROOT / "look/drawn/events_rooma.json"):
     obj.append({"ids": working, "tag": "beam path", "steps": [{"after": "chord", "g": 0.5}]})
     for t in [92.56, 92.90, 93.20]:
         ev.append({"t0": t, "pos_of": amp, "radius": 5.0, "speed": 12.0, "target": 1.0, "chan": "f", "tint": CYAN, "tag": "chord:hey"})
+    if v2:
+        # puzzles RAISE: the receiver's solve pops the BLANK pieces in a ring round the room, one after another (spring)
+        ev.append({"t0": 89.68, "pos_of": recv, "radius": 170.0, "speed": 45.0, "target": 0.5, "chan": "f", "spring": True, "tint": rainbow(1),
+                   "tag": "solve:raise"})
     # colour: Jade's feet across the slab bridge 92.56-94.2
     J = json.load(open(ROOT / "data/drop_live_jade.json")); hz = J["hz"]; t0 = J["from"]
     k = 0; t = 92.56
-    while t <= 94.2 and round((t - t0) * hz) < len(J["hips"]):
+    while not v2 and t <= 94.2 and round((t - t0) * hz) < len(J["hips"]):
         h = J["hips"][round((t - t0) * hz)]
         ev.append({"t0": round(t, 3), "pos": [h[0] / U, h[1] / U - 0.8, h[2] / U], "radius": 1.4, "speed": 4.0, "target": 0.5, "chan": "g",
                    "tint": rainbow(k), "tag": "colour:jade"})
@@ -67,12 +74,20 @@ def main(out=ROOT / "look/drawn/events_rooma.json"):
     gate = ["rooma_gate_postL", "rooma_gate_postR", "rooma_gate_lintel", "rooma_gate_lamp0", "rooma_gate_lamp1", "rooma_gate_lamp2", "rooma_gate_field"]
     obj.append({"ids": gate, "tag": "gate", "pop": 94.20, "hold_f": True})
     ev.sort(key=lambda e: e["t0"])
-    J = {"about": "Room A 86.4-94.2 world-completion cues (Fable world doc 9.6)", "base_f": 0.0, "base_g": 0.0,
+    J = {"about": "Room A 86.4-94.2 world-completion cues (Fable world doc 9.6)" + (" v2 r12: raise / clean / colour" if v2 else ""),
+         "base_f": 0.0, "base_g": 0.0,
          "sky": {"t": [86.4, 86.5], "complete": [1.0, 1.0]},
          "replace": ["avenue_%d" % i for i in range(9)], "events": ev, "objects": obj}
+    if v2:
+        TJ = json.load(open(ROOT.parents[1] / "analysis/timing.json"))["beat_grid"]["beats"]
+        beats = [round(b["t"] if isinstance(b, dict) else b, 4) for b in TJ]
+        J["steps"] = {"from": 92.45, "to": 94.25, "beats": [b for b in beats if 92.0 <= b <= 94.6], "tol": 0.11, "radius": 1.3, "beat_s": 0.411,
+                      "target": 0.55, "tints": {"max": CYAN, "charlie": AMBER, "jade": "rainbow"}}
+        J["raise"] = {"centre": [17.3, 0.6, 1.5], "r0": 19.0, "r1": 160.0, "min_h": 0.8, "max_w": 80.0}
     json.dump(J, open(out, "w"), indent=1)
     print(out, len(ev), "field events,", len(obj), "object groups")
 
 
 if __name__ == "__main__":
-    main()
+    if "--v2" in sys.argv: main(ROOT / "look/drawn/events_rooma_v2.json", v2=True)
+    else: main()
