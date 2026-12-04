@@ -1,0 +1,315 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Jade 3D character — r12 rebuild</title>
+<script>
+/* THE version label. Defined once: shown in the header, used as ?v= on every media URL, and as the saved-answers key.
+   Bump it whenever media or text change. */
+const V='jade-char-2026-12-04a';
+</script>
+<style>
+  :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+  header { position:sticky; top:0; z-index:60; background:rgba(246,241,230,.96); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:normal; letter-spacing:.02em; }
+  header .count { color:var(--mute); font-size:14px; }
+  header .ver { color:var(--gold); font:13px ui-monospace, Menlo, monospace; }
+  header button.primary { margin-left:auto; }
+  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--ink); background:#fffaf0; cursor:pointer; border-radius:3px; }
+  button.primary { background:var(--ink); color:var(--paper); }
+  button[aria-pressed=true] { background:var(--gold); border-color:var(--gold); color:#fff; }
+  main { max-width:1180px; margin:0 auto; padding:10px 28px 80px; }
+  .card { background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--gold); margin:16px 0; padding:16px 20px; border-radius:3px; }
+  .card.answered { border-left-color:var(--done); }
+  .card h3 { margin:0 0 6px; font-size:18px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .card h3 .t { color:var(--gold); font-size:15px; font-family:ui-monospace, Menlo, monospace; }
+  .card h4 { margin:16px 0 4px; font-size:15px; font-weight:normal; color:var(--mute); text-transform:uppercase; letter-spacing:.06em; }
+  .card .ctx { color:var(--mute); font-size:15px; margin:0 0 10px; }
+  .card ul { margin:4px 0 8px; padding-left:22px; }
+  .stage { width:960px; max-width:100%; aspect-ratio:16/9; background:#000; position:relative; margin:8px 0 4px; }
+  .stage video { width:100%; height:100%; }
+  .bar { margin:6px 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .bar .lbl { color:var(--mute); font-size:13px; margin-right:2px; }
+  .bar button { font-size:13px; padding:4px 10px; }
+  .q { margin-top:12px; padding-top:8px; border-top:1px dotted var(--line); }
+  .q .qt { font-weight:bold; margin-bottom:2px; }
+  .opts label { display:block; padding:3px 0; cursor:pointer; }
+  .opts .rec { color:var(--gold); font-size:13px; margin-left:6px; }
+  .checks label { display:block; padding:2px 0; cursor:pointer; font-size:15px; }
+  textarea { width:100%; min-height:44px; font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); background:#fff; margin-top:6px; }
+  .note { color:var(--mute); font-size:14px; }
+  .open { background:#fbf3df; border:1px solid var(--line); padding:8px 14px; margin:12px 0 4px; }
+  .open b { font-weight:normal; text-transform:uppercase; letter-spacing:.06em; font-size:13px; color:var(--mute); }
+  /* image rows: every cell in a row has the same height */
+  .grid { display:grid; gap:6px; margin:6px 0; max-width:1100px; }
+  .grid.c4 { grid-template-columns:repeat(4,1fr); } .grid.c5 { grid-template-columns:repeat(5,1fr); } .grid.c3 { grid-template-columns:repeat(3,1fr); max-width:830px; }
+  .grid .hd { font-size:13px; color:var(--mute); text-align:center; align-self:end; line-height:1.25; padding-bottom:2px; }
+  .grid .hd b { color:var(--ink); font-weight:normal; font-size:14px; display:block; }
+  figure { margin:0; position:relative; }
+  figure img, figure .missing { width:100%; display:block; border:1px solid var(--line); background:#fff; }
+  figure.sq img, figure.sq .missing { aspect-ratio:1/1; object-fit:cover; }
+  figure.tall img, figure.tall .missing, figure.tall video { aspect-ratio:2/3; object-fit:cover; width:100%; display:block; border:1px solid var(--line); background:#c9cdd6; }
+  figure img { cursor:zoom-in; }
+  figcaption { font-size:12.5px; color:var(--mute); text-align:center; line-height:1.3; padding:2px 0 4px; }
+  .missing { display:flex; align-items:center; justify-content:center; text-align:center; color:var(--mute); font:12.5px ui-monospace, Menlo, monospace; background:repeating-linear-gradient(45deg,#f3ecdc,#f3ecdc 10px,#ece3cf 10px,#ece3cf 20px) !important; padding:10px; min-height:70px; }
+  img.sheet { width:100%; max-width:968px; display:block; margin:6px 0; border:1px solid var(--line); cursor:zoom-in; }
+  .missing.sheet { max-width:968px; margin:6px 0; border:1px solid var(--line); }
+  video.turn, .missing.turn { display:block; background:#c9cdd6; border:1px solid var(--line); margin:6px 0; max-width:100%; }
+  video.turn.face, .missing.turn.face { width:540px; aspect-ratio:1/1; }
+  #zoom { position:fixed; inset:0; background:rgba(20,18,15,.92); display:none; align-items:center; justify-content:center; z-index:70; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:94vh; }
+  #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
+  #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
+  pre.cmd { background:#2b2824; color:#f6f1e6; padding:8px 10px; font-size:12.5px; white-space:pre-wrap; word-break:break-all; }
+  footer { margin-top:50px; border-top:1px solid var(--line); padding-top:10px; color:var(--mute); font-size:14px; }
+  footer code, .card code { font:13px ui-monospace, Menlo, monospace; }
+</style></head><body>
+<header><h1>Jade 3D character — r12 rebuild</h1><span class="ver" id="ver"></span><span class="count" id="count"></span>
+<button class="primary" onclick="exportAnswers()">Copy my answers</button></header>
+<main>
+<p class="note" id="summary">2026-12-04, round r12. Open questions only, most important first. The previous face routes painted anime features over a realistic human skull (MakeHuman), which is why they never looked like her: the brow ridge, eye sockets, nose bridge and lips of a real head stayed underneath the paint. This round starts again from purpose-built anime topology (a VRoid-style base with 125 face shapes), reshapes the head to her proportions, paints her features as drawn textures, and renders with a toon shader in Godot. Cost so far: $0. Everything on this page is rendered in Godot (not Blender, not AI-painted); the reference drawings are marked as references. Pick an option or write a note, then "Copy my answers" and paste into the chat. Local page, nothing published, no game model swapped.</p>
+
+<!-- ============ CARD 1: face ============ -->
+<div class="card" id="c_face"><h3><span class="t">r12</span> Do you see Jade?</h3>
+<p class="ctx">Left column is the new 3D head in Godot. The other columns are the references it is judged against: the anime still (small in the original, so these crops are enlarged and soft), the half-2 concept art you called "pretty good", and the pencil drawings (those show the bun; the 3D model has the hair loose). Click any image to enlarge.</p>
+<div class="grid c4">
+  <div class="hd"><b>3D model, Godot</b>this round</div><div class="hd"><b>Anime still</b>inputs/jade_anime.png, enlarged crop</div><div class="hd"><b>Half-2 concept art</b>face crops</div><div class="hd"><b>Pencil drawing</b>v11 paper sheets (bun variant)</div>
+  <figure class="sq"><img data-m="face_front.jpg" alt="3D front"><figcaption>front</figcaption></figure>
+  <figure class="sq"><img data-m="ref_anime_face_front.jpg" alt="anime front"><figcaption>front</figcaption></figure>
+  <figure class="sq"><img data-m="ref_h2_face_front.jpg" alt="half-2 front"><figcaption>front (size chart)</figcaption></figure>
+  <figure class="sq"><img data-m="ref_pencil_face_front.jpg" alt="pencil front"><figcaption>front</figcaption></figure>
+  <figure class="sq"><img data-m="face_q34.jpg" alt="3D three-quarter"><figcaption>three-quarter</figcaption></figure>
+  <figure class="sq"><img data-m="ref_anime_face_q34.jpg" alt="anime three-quarter"><figcaption>three-quarter</figcaption></figure>
+  <figure class="sq"><img data-m="ref_h2_face_q34.jpg" alt="half-2 three-quarter"><figcaption>three-quarter (battle)</figcaption></figure>
+  <figure class="sq"><img data-m="ref_pencil_face_q34.jpg" alt="pencil three-quarter"><figcaption>three-quarter, smiling</figcaption></figure>
+  <figure class="sq"><img data-m="face_side.jpg" alt="3D side"><figcaption>side</figcaption></figure>
+  <figure class="sq"><img data-m="ref_anime_face_side.jpg" alt="anime side"><figcaption>side</figcaption></figure>
+  <figure class="sq"><img data-m="ref_h2_face_down.jpg" alt="half-2 looking down"><figcaption>looking down (the concept art has no true side view)</figcaption></figure>
+  <figure class="sq"><img data-m="ref_pencil_face_side.jpg" alt="pencil side"><figcaption>side (small in the sheet, enlarged)</figcaption></figure>
+</div>
+<details class="note"><summary style="cursor:pointer">The full reference sheets, uncropped</summary>
+  <img class="sheet" data-m="ref_anime.jpg" alt="anime still"><img class="sheet" data-m="ref_h2_faces.jpg" alt="half-2 face crops"><img class="sheet" data-m="ref_pencil_expr.jpg" alt="pencil expressions"><img class="sheet" data-m="ref_pencil_turn.jpg" alt="pencil turnaround">
+</details>
+
+<h4>Expressions (face shapes driven in Godot)</h4>
+<div class="grid c4">
+  <figure class="sq"><img data-m="expr_smile.jpg" alt="smile"><figcaption>smile</figcaption></figure>
+  <figure class="sq"><img data-m="expr_sing.jpg" alt="singing mouth"><figcaption>singing mouth ("ah")</figcaption></figure>
+  <figure class="sq"><img data-m="expr_sing_front.jpg" alt="singing mouth, front"><figcaption>singing mouth, front</figcaption></figure>
+  <figure class="sq"><img data-m="expr_blink.jpg" alt="blink"><figcaption>blink</figcaption></figure>
+</div>
+<img class="sheet" data-m="vis_strip.jpg" alt="mouth shapes A I U E O" style="max-width:1100px">
+<p class="note" style="margin-top:0">Mouth shapes for singing, left to right: A, I, U, E, O.</p>
+
+<h4>Turntable</h4>
+<video class="turn face" data-m="turn_face.mp4" muted loop playsinline autoplay controls></video>
+
+<h4>For contrast: the previous route (r4, rejected)</h4>
+<img class="sheet" data-m="ref_r4_rejected.jpg" alt="previous route r4">
+<p class="note" style="margin-top:0">Realistic MakeHuman skull with anime paint on top. Shown only so the change of method is visible.</p>
+
+<div class="open"><b>What I think is still off</b>
+<ul id="face-open">
+  <li>She reads as a cute anime girl with Jade's colouring, round face, big forehead and dark eyes, and is closest to the half-2 concept art. I am not certain she reads as <i>Jade specifically</i>; that is the question for you.</li>
+  <li>The face is rounder and more childlike than the anime still, which has a longer face, a fuller smile and more modelling in the cheeks. I followed the half-2 art because you called it pretty good. If you want her older or longer-faced, say so; it is a small change to one script.</li>
+  <li>The two brows differ only slightly (one straighter, one arched). It may be too subtle to notice.</li>
+  <li>Open mouths show a dark cavity and tongue but almost no upper teeth, and in the three-quarter singing shot one tooth corner shows like a small fang.</li>
+  <li>The side profile is a plain anime profile with a small pointed nose; the pencil side view has a little more nose.</li>
+  <li>The freckles are faint on purpose (the anime still has them, the half-2 art does not). Easy to remove or strengthen.</li>
+</ul></div>
+
+<div class="q" data-q="face"><div class="opts">
+  <label><input type="radio" name="face" value="0"> Yes, this is her. Carry on</label>
+  <label><input type="radio" name="face" value="1"> Close. Fix these things (write them below)</label>
+  <label><input type="radio" name="face" value="2"> No. Wrong direction</label>
+</div><textarea placeholder="What to fix, or what feels wrong (free text)"></textarea></div>
+</div>
+
+<!-- ============ CARD 2: hair ============ -->
+<div class="card" id="c_hair"><h3><span class="t">r12</span> Hair: curtain bangs</h3>
+<p class="ctx">Canon: long, loose, black, centre part, curtain bangs sweeping off a taller-than-usual forehead, with full volume on top (not balding). The hair is built as separate locks over a shell, with spring bones so it swings.</p>
+<div class="grid c3">
+  <figure class="sq"><img data-m="face_front.jpg" alt="hair front"><figcaption>front</figcaption></figure>
+  <figure class="sq"><img data-m="face_side.jpg" alt="hair side"><figcaption>side</figcaption></figure>
+  <figure class="sq"><img data-m="hair_back.jpg" alt="hair back"><figcaption>back (cropped from the full-body view, so lower resolution)</figcaption></figure>
+</div>
+<div class="open"><b>Where the hair stands</b>
+<div id="hair-open"><p style="margin:6px 0">This is the third hair build. The first two were bundles of thin outlined strands that read as slicked-back hair with ropes; this one is a smooth cap with a centre part, three broad curtain clumps per side that cross the forehead corners and frame the face, and long side and back hair. What is still off: the curtains are straight-edged and board-like, without the soft wispy S-curve of the drawings; there is a small V notch where they leave the part; the ears are now hidden from the front (the half-2 art shows them peeking out); the highlight band is a mechanical zigzag; the back is smooth but flat. Hair is long and loose only; the bun with two crossed pencils is not built yet.</p></div></div>
+<div class="q" data-q="hair"><div class="opts">
+  <label><input type="radio" name="hair" value="0"> Reads as her curtain bangs</label>
+  <label><input type="radio" name="hair" value="1"> Right idea, needs work (say what below)</label>
+  <label><input type="radio" name="hair" value="2"> Not her hair yet</label>
+</div><textarea placeholder="Notes (optional)"></textarea></div>
+</div>
+
+<!-- ============ CARD 3: body + outfit ============ -->
+<div class="card" id="c_outfit"><h3><span class="t">r12</span> Whole character and outfit</h3>
+<p class="ctx">All clothing is modelled and textured for this model (not painted by an image model). Arms are held down in an A-pose for these stills.</p>
+  <div class="grid c5">
+    <figure class="tall"><img data-m="body_front.jpg" alt="body front"><figcaption>front</figcaption></figure>
+    <figure class="tall"><img data-m="body_q34.jpg" alt="body three-quarter"><figcaption>three-quarter</figcaption></figure>
+    <figure class="tall"><img data-m="body_side.jpg" alt="body side"><figcaption>side</figcaption></figure>
+    <figure class="tall"><img data-m="body_back.jpg" alt="body back"><figcaption>back</figcaption></figure>
+    <figure class="tall"><video class="tv" data-m="turn_body.mp4" muted loop playsinline autoplay controls></video><figcaption>turntable</figcaption></figure>
+  </div>
+<p class="note" style="margin-bottom:0">Reference, the anime turnaround:</p>
+<img class="sheet" data-m="ref_anime.jpg" alt="anime turnaround">
+
+<div class="q" data-q="outfit"><div class="qt">Canon checklist. Tick anything that looks WRONG or missing:</div>
+<div class="checks">
+  <label><input type="checkbox" value="cropped white racer jacket"> Cropped white racer jacket</label>
+  <label><input type="checkbox" value="orange bands"> One horizontal orange band on the chest and on each upper arm</label>
+  <label><input type="checkbox" value="chest dot"> Pale-blue dot on the chest</label>
+  <label><input type="checkbox" value="1420 MHz patch"> 1420 MHz patch on her left upper arm</label>
+  <label><input type="checkbox" value="jacket back"> Back: big pale-blue dot + RARE EARTH, and no orange stripe</label>
+  <label><input type="checkbox" value="crop top"> Black high-neck crop top with a strip of midriff showing</label>
+  <label><input type="checkbox" value="cargo pants"> Baggy navy cargo pants pooling over the shoes</label>
+  <label><input type="checkbox" value="sneakers"> White chunky sneakers</label>
+  <label><input type="checkbox" value="orange straps"> Long orange straps</label>
+  <label><input type="checkbox" value="headphones"> Headphones around the neck with orange rims</label>
+  <label><input type="checkbox" value="hair long and loose"> Hair long and loose</label>
+</div><textarea placeholder="Notes on the outfit or proportions (optional)"></textarea></div>
+
+<div class="q" data-q="strap"><div class="qt">Small question: which side is the long hip strap on?</div>
+<p class="ctx" style="margin:0">It is built on HER LEFT, following the drawings. The written brief said front-right. Which is right?</p>
+<div class="opts">
+  <label><input type="radio" name="strap" value="0"> Her left, as in the drawings (as built)</label>
+  <label><input type="radio" name="strap" value="1"> Her right, as the brief said (move it)</label>
+  <label><input type="radio" name="strap" value="2"> Either is fine</label>
+</div><textarea placeholder="Notes (optional)"></textarea></div>
+
+<div class="q" data-q="sneakers"><div class="qt">Small question: sneakers</div>
+<p class="ctx" style="margin:0">They are hand-built and of middling quality: fine for wide shots, plain in close-ups.</p>
+<div class="opts">
+  <label><input type="radio" name="sneakers" value="0"> Keep them as they are</label>
+  <label><input type="radio" name="sneakers" value="1"> Make a better pair from a drawing with image-to-3D on fal (under $1)</label>
+  <label><input type="radio" name="sneakers" value="2"> Use a free CC0 library sneaker (free; licence checked and credited)</label>
+</div><textarea placeholder="Notes (optional)"></textarea></div>
+</div>
+
+<!-- ============ CARD 4: motion ============ -->
+<div class="card" id="c_moves"><h3><span class="t">r12</span> It moves</h3>
+<p class="ctx">Two existing mocap takes played on the new model in Godot. The existing mocap retarget tool runs on the new model unmodified. Hair and straps are spring-simulated in Godot. No face animation in these clips.</p>
+<div class="stage" id="stage"></div>
+<div class="bar" id="bar"><span class="lbl">clip</span><span class="note" style="margin-left:10px">press <b>V</b> to step through, space to play/pause</span></div>
+<div class="open"><b>Known defects in these clips</b><ul id="moves-open">
+  <li>Hands are flat and open: the mocap takes carry no finger data, and no finger curl has been added yet.</li>
+  <li>In the dance, the baggy seat and thigh still swell into a ball on deep knee bends and high knee lifts. Skin weights were improved once; a proper fix needs a helper bone or slimmer thighs.</li>
+  <li>On the Elated walk a hand passes through the cheek and hair: the anime head is larger than the head the take was recorded for.</li>
+  <li>With the arms down, the orange sleeve bands sit a little higher than the chest band, so they do not line up into one stripe.</li>
+  <li>Hair and strap spring settings are a first pass; hair has only been checked on sampled frames, not every frame.</li>
+</ul></div>
+<div class="q" data-q="moves"><textarea placeholder="Anything about the motion that bothers you (optional)"></textarea></div>
+</div>
+
+<!-- ============ CARD 5: licence ============ -->
+<div class="card" id="c_licence"><h3><span class="t">r12</span> Base mesh licence</h3>
+<p class="ctx">The head and body topology, skeleton and face shapes come from hinzka's free base model, which was made in VRoid Studio. Its README (kept at <code>work/jade_r12/dl/hinzka/README.md</code>) grants personal and commercial use, modification and redistribution, with no credit required; a credit is added anyway in <code>docs/credits_models.md</code>. All textures, hair and clothing are our own. What is not verified: the VRoid Studio terms that sit underneath any VRoid-made model. They are reported to allow commercial use and editing in other software, but I could not read them first-hand (the site blocked the fetch).</p>
+<div class="q" data-q="licence"><div class="opts">
+  <label><input type="radio" name="licence" value="0"> Keep the hinzka base</label>
+  <label><input type="radio" name="licence" value="1"> I will make an equivalent base myself in VRoid Studio, for a clean chain of title (free; runs on Linux through Steam Proton; about 15 minutes of clicking in its GUI; the same reshaping script is then re-applied to it)</label>
+</div><textarea placeholder="Notes (optional)"></textarea></div>
+</div>
+
+<!-- ============ CARD 6: tools ============ -->
+<div class="card" id="c_tools"><h3><span class="t">r12</span> Tools to buy</h3>
+<p class="ctx"><b>Nothing is required.</b> Spent so far: $0.</p>
+<ul>
+  <li><b>Optional, only if we want them later:</b> Hair Tool for Blender, $52 (faster hair-card authoring). FaceShadow add-on, $12.99 (anime face shadow maps). QRemeshify, $7. Auto-Rig Pro, $25 or $50 depending on edition.</li>
+  <li><b>Already owned:</b> Faceit.</li>
+  <li><b>Free:</b> VRoid Studio, the VRM add-on for Blender, godot-vrm.</li>
+  <li><b>Skipped as not worth it:</b> Character Creator 5 ($299), Marvelous Designer ($39 a month), AI image-to-VRM services.</li>
+</ul>
+<div class="q" data-q="tools"><div class="opts">
+  <label><input type="radio" name="tools" value="0"> Buy nothing now</label>
+  <label><input type="radio" name="tools" value="1"> Buy something from the optional list (say which below)</label>
+</div><textarea placeholder="Notes (optional)"></textarea></div>
+</div>
+
+<!-- ============ CARD 7: next ============ -->
+<div class="card" id="c_next"><h3><span class="t">r12</span> Next steps if the face is approved</h3>
+<ul id="next-steps">
+  <li>Hair variant: bun with two crossed pencils.</li>
+  <li>Port into the Godot game scenes with the face driven: mouth shapes from the vocal, blinks.</li>
+  <li>Max and Charlie through the same route.</li>
+  <li>Finger curl for the hands.</li>
+  <li>Spring colliders tuned (hair against shoulders and headphones, straps against thighs).</li>
+</ul>
+<div class="q" data-q="next"><textarea placeholder="Change the order, add or drop something (optional)"></textarea></div>
+</div>
+
+<footer>
+<p><b>Files</b> (all under <code>/home/jade/Documents/vibesong/</code>)</p>
+<ul>
+  <li>Model: <code>work/jade_r12/build/*.glb</code> (current: <code>jade_r12.glb</code>, with <code>jade_r12.blend</code>)</li>
+  <li>Build tools: <code>work/jade_r12/tools/</code> (<code>warp.py</code> head reshaping, <code>paint_face.py</code> face textures, <code>assemble.py</code> builds the glb, <code>quick_face.py</code> fast preview)</li>
+  <li>Hair and outfit sources: <code>work/jade_r12/hair/</code>, <code>work/jade_r12/outfit/</code>; animation test: <code>work/jade_r12/animtest/</code></li>
+  <li>Godot viewer project: <code>work/jade_r12/godot/</code> (<code>viewer.gd</code>, <code>anim_viewer.gd</code>, toon and outline shaders in <code>shaders/</code>)</li>
+  <li>Log: <code>engine/checkpoints/jade_char_r12.md</code>; brief: <code>docs/briefs/jade_character_r12_fable.md</code></li>
+</ul>
+<p><b>To re-render and refresh this page</b></p>
+<pre class="cmd">cd /home/jade/Documents/vibesong
+work/jade_r12/godot/render.sh work/jade_r12/build/jade_r12.glb work/jade_r12/godot/shots_final.json work/jade_r12/godot/out/NAME
+work/jade_r12/tools/publish_media.sh work/jade_r12/godot/out/NAME        # optional 2nd argument: animation clip folder
+# then bump the version constant V at the top of docs/pages/jade_char_local/index.html</pre>
+</footer>
+
+<div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
+</main>
+<div id="zoom" onclick="this.style.display='none'"><img></div>
+<script>
+const M=n=>'media/'+n+'?v='+encodeURIComponent(V);
+document.getElementById('ver').textContent='page '+V;
+
+/* media: every <img data-m> / <video data-m> gets media/<name>?v=V; a missing file becomes a labelled placeholder */
+function missing(el,name){const d=document.createElement('div'); d.className='missing '+el.className; d.textContent='not rendered yet: '+name; if(el.getAttribute('style'))d.setAttribute('style',el.getAttribute('style')); el.replaceWith(d);}
+document.querySelectorAll('img[data-m]').forEach(i=>{const n=i.dataset.m; i.onerror=()=>missing(i,n); i.onclick=()=>zoom(i); i.src=M(n);});
+document.querySelectorAll('video[data-m]').forEach(v=>{const n=v.dataset.m; v.onerror=()=>missing(v,n); v.src=M(n);});
+
+/* card 4: switchable animation clips (ABSwitch, ../_lib/abswitch.js) */
+const CLIPS=[['elated_full.mp4','Elated walk, full body'],['elated_head.mp4','Elated walk, head'],['dance_full.mp4','Dance, full body'],['dance_head.mp4','Dance, head']];
+function initClips(){
+  const stage=document.getElementById('stage'), bar=document.getElementById('bar'), tail=bar.querySelector('.note');
+  const ab=ABSwitch.create({stage:stage,version:V}); const vs=[], bs=[];
+  CLIPS.forEach(([f,label])=>{const v=document.createElement('video'); v.muted=true; v.loop=true; v.controls=true; v.setAttribute('playsinline',''); v.setAttribute('src',M(f));
+    const b=document.createElement('button'); b.textContent=label; bar.insertBefore(b,tail);
+    v.addEventListener('error',()=>{b.textContent=label+' (not rendered yet)'; b.disabled=true;});
+    ab.add(v,label); vs.push(v); bs.push(b); b.onclick=()=>ab.show(v,{keep:false,play:true});});
+  ab.onchange=el=>bs.forEach((b,i)=>b.setAttribute('aria-pressed',vs[i]===el));
+  ab.start(vs[0]); ab.bindKeys(()=>ab.show(vs[(vs.indexOf(ab.cur)+1)%vs.length],{keep:false,play:true})); vs[0].play().catch(()=>{});
+}
+{const s=document.createElement('script'); s.src='../_lib/abswitch.js?v='+encodeURIComponent(V); s.onload=initClips;
+ s.onerror=()=>{document.getElementById('stage').innerHTML='<div class="missing" style="height:100%">could not load ../_lib/abswitch.js</div>';}; document.body.appendChild(s);}
+
+/* answers: one entry per .q block; saved in this browser under the page version; exported as plain text */
+const Q={face:'Do you see Jade?',hair:'Hair: curtain bangs',outfit:'Whole character and outfit (canon checklist)',strap:'Hip strap side',sneakers:'Sneakers',moves:'It moves',licence:'Base mesh licence',tools:'Tools to buy',next:'Next steps'};
+const KEY='jade-char-decisions-'+V; let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+const ids=Object.keys(Q), blk=id=>document.querySelector('.q[data-q="'+id+'"]');
+const optText=(id,i)=>blk(id).querySelector('input[type=radio][value="'+i+'"]').parentNode.textContent.trim();
+const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.wrong||[]).length>0||(s.note||'').trim()!=='';};
+const mark=()=>{let n=0; for(const id of ids)n+=answered(id)?1:0; document.getElementById('count').textContent=n+' of '+ids.length+' answered';
+  document.querySelectorAll('.card').forEach(c=>{const qs=[...c.querySelectorAll('.q')].map(q=>q.dataset.q); c.classList.toggle('answered',qs.length>0&&qs.every(answered));});};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} mark();};
+for(const id of ids){const b=blk(id), s=state[id]||{};
+  if(s.choice!==undefined){const r=b.querySelector('input[type=radio][value="'+s.choice+'"]'); if(r)r.checked=true;}
+  b.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=(s.wrong||[]).includes(c.value));
+  b.querySelector('textarea').value=s.note||'';
+  b.addEventListener('change',e=>{const st=(state[id]||={});
+    if(e.target.type==='radio')st.choice=+e.target.value;
+    if(e.target.type==='checkbox')st.wrong=[...b.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);
+    save();});
+  b.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state[id]||={}).note=e.target.value; save();}});}
+mark();
+function exportAnswers(){
+  const lines=['Decisions (docs/pages/jade_char_local, page '+V+'):']; let any=false;
+  for(const id of ids){if(!answered(id))continue; any=true; const s=state[id], parts=[];
+    if(s.choice!==undefined)parts.push(optText(id,s.choice));
+    if((s.wrong||[]).length)parts.push('looks wrong: '+s.wrong.join(', '));
+    if((s.note||'').trim())parts.push('note: '+s.note.trim().replace(/\n+/g,' / '));
+    lines.push('- '+id+' ('+Q[id]+'): '+parts.join(' | '));}
+  if(!any)lines.push('(nothing answered yet)');
+  document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
+}
+function copyOut(){const t=document.getElementById('outText'); t.select(); const done=()=>document.getElementById('copied').textContent='Copied.';
+  const fb=()=>{try{document.execCommand('copy'); done();}catch(e){document.getElementById('copied').textContent='Select the text and press Ctrl+C.';}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done,fb); else fb();}
+function zoom(i){const z=document.getElementById('zoom'); z.querySelector('img').src=i.src; z.style.display='flex';}
+</script></body></html>
