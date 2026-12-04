@@ -62,8 +62,22 @@ def merge_group(ob,src,dst):
 
 # ---- face
 warp_obj(face)
+# teeth: upper row 3.5 mm down so it shows in open mouths, lower row 2.5 mm down, both narrowed (corner tooth read as a fang)
+def fix_teeth(ob):
+    me=ob.data; mi=[i for i,m in enumerate(me.materials) if 'FaceMouth' in m.name][0]; uvl=me.uv_layers.active.data; up=set(); lo=set()
+    for pl in me.polygons:
+        if pl.material_index!=mi: continue
+        for li in pl.loop_indices:
+            u,v=uvl[li].uv
+            if u<0.5 and v>0.5: (up if v>=0.75 else lo).add(me.loops[li].vertex_index)
+    n=len(me.vertices)
+    for kb in me.shape_keys.key_blocks:
+        a=np.empty(n*3,'f'); kb.data.foreach_get('co',a); a=a.reshape(-1,3)
+        for ids,dz,sx,dy in ((list(up),-0.005,0.82,0.0),(list(lo),-0.003,0.55,0.014)): a[ids,2]+=dz; a[ids,0]*=sx; a[ids,1]+=dy   # lower row hidden in the jaw: its ends read as fangs
+        kb.data.foreach_set('co',a.ravel())
+fix_teeth(face)
 # bake a slightly lowered upper lid into the rest face (round staring eyes -> relaxed); blink/joy keys keep their absolute shape
-LID=0.12
+LID=0.05
 def _co(kb,n):
     a=np.empty(n*3,'f'); kb.data.foreach_get('co',a); return a
 _kb=face.data.shape_keys.key_blocks; _n=len(face.data.vertices); _d=LID*(_co(_kb['Fcl_EYE_Close'],_n)-_co(_kb[0],_n))
@@ -71,7 +85,7 @@ for kb in _kb:
     if any(t in kb.name for t in ('EYE_Close','eyeBlink','EYE_Joy')): continue
     kb.data.foreach_set('co',_co(kb,_n)+_d)
 face.data.vertices.foreach_set('co',_co(_kb[0],_n)); face.data.update()
-shift_mat(face,'FaceBrow',-0.0125)
+shift_mat(face,'FaceBrow',-0.0095)
 texdir=f'{R}/face/tex'
 for m in bpy.data.materials:
     if not m.node_tree: continue

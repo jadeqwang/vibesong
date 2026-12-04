@@ -1,18 +1,18 @@
 # Spatial warp F(x,y,z) applied to every shape key of Face (and Body neck) so expressions stay consistent.
 import numpy as np
 P=dict(
- jaw_fill=0.005,   # m, radial fill of the jaw corners (rounder lower face)
+ jaw_fill=0.0,   # m, radial fill of the jaw corners (rounder lower face)
  jaw_ang=38.0,      # deg from straight-down where the fill peaks
  jaw_sig=20.0,
- chin_up=0.008,     # raise chin tip (shorter, rounder chin)
+ chin_up=0.007, chin_tip=0.005, heart=0.10,     # raise chin tip (shorter, rounder chin)
  chin_wide=0.0,
  cheek=0.0,       # widen cheeks at mouth-nose level
- eye_sy=1.27, eye_sx=1.06, eye_r=0.042,  # eye opening scale about each eye centre
+ eye_sy=1.38, eye_sx=1.13, eye_r=0.042,  # eye opening scale about each eye centre
  eye_cx=0.0312, eye_cz=1.4445,
- eye_dz=0.0015, eye_in=0.0035,
- low_len=1.154,    # lengthen the lower face (below the eyes)
- ear_in=0.55,
- mouth_w=1.42,
+ eye_dz=0.004, eye_in=0.0035,
+ low_len=1.18,    # lengthen the lower face (below the eyes)
+ ear_in=0.42,
+ mouth_w=1.55,
  face_narrow=0.95,     # widen the mouth     # move eyes down a touch (bigger forehead)
 )
 WT_Z=[1.300,1.340,1.343,1.350,1.360,1.375,1.390,1.410,1.430,1.460,1.60]
@@ -47,9 +47,12 @@ def F(co,p=P):
     # narrower lower face
     nw=smooth((1.50-z)/0.10)*smooth((0.04-y)/0.08)*smooth((z-1.33)/0.03)
     co[:,0]*=1+(p['face_narrow']-1)*nw
+    # heart shape: taper lower cheeks and jaw towards the chin (04b)
+    hw=np.exp(-((co[:,2]-1.392)/0.030)**2)*smooth((0.045-co[:,1])/0.07)*smooth((co[:,2]-1.325)/0.02)
+    co[:,0]*=1-p.get('heart',0)*hw
     x=co[:,0]
     # mouth wider
-    mw=np.exp(-0.5*((z-1.378)/0.012)**2)*np.exp(-0.5*(x/0.03)**2)*smooth((-0.03-y)/0.02)
+    mw=np.exp(-0.5*((z-1.378)/0.012)**2)*smooth((0.055-np.abs(x))/0.040)*smooth((-0.03-y)/0.02)
     co[:,0]+=mw*(p['mouth_w']-1)*x
     # eyes: scale about each eye centre
     for s in (-1,1):

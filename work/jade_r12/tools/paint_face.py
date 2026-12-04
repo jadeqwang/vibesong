@@ -13,13 +13,13 @@ def ell(d,cx,cy,rx,ry,fill=255): d.ellipse([(cx-rx)*SS,(cy-ry)*SS,(cx+rx)*SS,(cy
 
 # ---------- iris (2048x1024; centres (512,496),(1536,496), radius 222) ----------
 W,H=2048,1024
-def iris_tile(r=258):
+def iris_tile(r=284):
     n=r*2*SS; y,x=np.mgrid[0:n,0:n].astype('f'); c=n/2; dx=(x-c)/(r*SS); dy=(y-c)/(r*SS); d=np.hypot(dx,dy)
-    top=np.array([12,8,8],'f'); mid=np.array([28,16,13],'f'); bot=np.array([66,38,24],'f')
+    top=np.array([14,9,9],'f'); mid=np.array([40,22,15],'f'); bot=np.array([106,60,32],'f')
     t=np.clip((dy+1)/2,0,1)[...,None]
     col=np.where(t<0.55, top+(mid-top)*(t/0.55), mid+(bot-mid)*((t-0.55)/0.45))
     # lighter lower crescent (reflected light)
-    cres=np.exp(-((d-0.62)/0.16)**2)*np.clip(dy,0,1)[...]; col+=cres[...,None]*np.array([40,24,12],'f')
+    cres=np.exp(-((d-0.62)/0.16)**2)*np.clip(dy,0,1)[...]; col+=cres[...,None]*np.array([70,44,20],'f')
     # radial fibres, subtle
     ang=np.arctan2(dy,dx); fib=(np.sin(ang*46)+np.sin(ang*19+1.3))*0.5; col*= (1+0.05*fib*np.clip((d-0.4)/0.5,0,1))[...,None]
     # upper lid shadow
@@ -31,16 +31,16 @@ def iris_tile(r=258):
     a=np.clip((1.0-d)/0.012,0,1)
     return Image.fromarray(np.dstack([np.clip(col,0,255),a*255]).astype('u1'),'RGBA')
 ir=canvas(W,H); t=iris_tile()
-for cx in (512,1536): ir.alpha_composite(t,((cx-258)*SS,(496-258)*SS))
+for cx in (512,1536): ir.alpha_composite(t,((cx-284)*SS,(496-284)*SS))
 fin(ir,W,H).save(f'{O}/000_00_EyeIris_00_EYE.png')
 # ---------- highlight ----------
 hl=canvas(W,H)
 for cx in (512,1536):
-    m=soft_shape(hl.size,lambda d:(ell(d,cx-92,496-104,62,50),ell(d,cx+100,496+108,20,20)),1.2); paint(hl,m,(255,255,255))
+    m=soft_shape(hl.size,lambda d:(ell(d,cx-98,496-112,74,60),ell(d,cx+108,496+116,32,30)),1.2); paint(hl,m,(255,255,255))
 fin(hl,W,H).save(f'{O}/000_00_EyeHighlight_00_EYE.png')
 # ---------- brows (2048x512). cards: x 100-925 and 1125-1950; inner ends near the centre ----------
 bw=canvas(2048,512)
-BROW=(32,25,27)
+BROW=(24,18,20)
 def brow(d,x_in,x_out,y_in,y_mid,y_out,th_in,th_mid,th_out,sgn):
     # polygon along a quadratic centre-line with varying thickness
     pts_u=[];pts_l=[]
@@ -52,8 +52,8 @@ def brow(d,x_in,x_out,y_in,y_mid,y_out,th_in,th_mid,th_out,sgn):
     d.polygon(pts_u+pts_l[::-1],fill=255)
     d.ellipse([(x_in-th_in/2)*SS,(y_in-th_in/2)*SS,(x_in+th_in/2)*SS,(y_in+th_in/2)*SS],fill=255)
 # image-left card (viewer's left): straighter. image-right card: slight arch.
-mL=soft_shape(bw.size,lambda d:brow(d,880,470,384,366,384,86,80,22,-1),2.0)
-mR=soft_shape(bw.size,lambda d:brow(d,1170,1580,384,346,388,86,80,22,1),2.0)
+mL=soft_shape(bw.size,lambda d:brow(d,880,470,386,380,384,136,126,34,-1),2.0)
+mR=soft_shape(bw.size,lambda d:brow(d,1170,1580,392,322,396,136,126,34,1),2.0)
 paint(bw,ImageChops.lighter(mL,mR),BROW,1.0)
 fin(bw,2048,512).save(f'{O}/000_00_FaceBrow_00_FACE.png')
 # ---------- eyeline: recolour the base one near-black, stronger alpha ----------
@@ -61,7 +61,7 @@ el=Image.open(f'{B}/000_00_FaceEyeline_00_FACE.png').convert('RGBA').resize((204
 a=np.asarray(el).astype('f'); rgb=a[...,:3]; al=a[...,3]/255
 lum=rgb.mean(-1); dark=(lum<150)[...,None]
 rgb2=np.where(dark,np.array([26,19,21],'f'),rgb); al2=np.where(dark[...,0],np.clip(al*1.6,0,1),al*0.0)
-al2=np.asarray(Image.fromarray((al2*255).astype('u1')).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1.2))).astype('f')/255; rgb2=np.broadcast_to(np.array([26,19,21],'f'),rgb.shape)
+al2=np.asarray(Image.fromarray((al2*255).astype('u1')).filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(1.2))).astype('f')/255; rgb2=np.broadcast_to(np.array([26,19,21],'f'),rgb.shape)
 Image.fromarray(np.dstack([rgb2,al2*255]).astype('u1'),'RGBA').save(f'{O}/000_00_FaceEyeline_00_FACE.png')
 # ---------- skin (2048x2048 from 1024 base) ----------
 sk=Image.open(f'{B}/000_00_Face_00_SKIN.png').convert('RGB').resize((2048,2048),Image.LANCZOS)
@@ -73,11 +73,11 @@ m=soft_shape(sk.size,lambda d:(ell(d,520,1330,150,85),ell(d,1528,1330,150,85)),5
 def upper(d):
     d.polygon([(x*SS,y*SS) for x,y in [(MX-112,MY+2),(MX-70,MY-20),(MX-26,MY-44),(MX,MY-35),(MX+26,MY-44),(MX+70,MY-20),(MX+112,MY+2),(MX+60,MY+6),(MX,MY+8),(MX-60,MY+6)]],fill=255)
 def lower(d):
-    d.polygon([(x*SS,y*SS) for x,y in [(MX-100,MY+2),(MX-50,MY+6),(MX,MY+8),(MX+50,MY+6),(MX+100,MY+2),(MX+74,MY+42),(MX+36,MY+64),(MX,MY+70),(MX-36,MY+64),(MX-74,MY+42)]],fill=255)
-paint(sk,soft_shape(sk.size,upper,7),(214,124,118),0.32)
-paint(sk,soft_shape(sk.size,lower,9),(226,138,130),0.40)
-paint(sk,soft_shape(sk.size,lambda d:ell(d,MX,MY+36,36,11),7),(250,190,180),0.5)   # lower-lip light
-paint(sk,soft_shape(sk.size,lambda d:d.line([((MX-132)*SS,(MY-11)*SS),((MX-100)*SS,(MY-1)*SS),((MX-55)*SS,(MY+6)*SS),(MX*SS,(MY+9)*SS),((MX+55)*SS,(MY+6)*SS),((MX+100)*SS,(MY-1)*SS),((MX+132)*SS,(MY-11)*SS)],fill=255,width=5*SS),1.5),(120,52,56),0.9)
+    d.polygon([(x*SS,y*SS) for x,y in [(MX-100,MY+2),(MX-50,MY+6),(MX,MY+8),(MX+50,MY+6),(MX+100,MY+2),(MX+78,MY+34),(MX+38,MY+50),(MX,MY+54),(MX-38,MY+50),(MX-78,MY+34)]],fill=255)
+paint(sk,soft_shape(sk.size,upper,7),(210,116,112),0.45)
+paint(sk,soft_shape(sk.size,lower,9),(224,132,126),0.50)
+paint(sk,soft_shape(sk.size,lambda d:ell(d,MX,MY+28,40,9),7),(250,190,180),0.5)   # lower-lip light
+paint(sk,soft_shape(sk.size,lambda d:d.line([((MX-150)*SS,(MY-9)*SS),((MX-128)*SS,(MY-3)*SS),((MX-95)*SS,(MY+2)*SS),((MX-50)*SS,(MY+6)*SS),(MX*SS,(MY+8)*SS),((MX+50)*SS,(MY+6)*SS),((MX+95)*SS,(MY+2)*SS),((MX+128)*SS,(MY-3)*SS),((MX+150)*SS,(MY-9)*SS)],fill=255,width=5*SS),1.5),(120,52,56),0.9)
 # faint freckles across nose bridge and cheeks
 import random; rnd=random.Random(7)
 def freck(d):
@@ -86,7 +86,7 @@ def freck(d):
         if abs(x-NX0)>420: continue
         r=rnd.uniform(3.0,5.5); ell(d,x,y,r,r)
 NX0=1023
-paint(sk,soft_shape(sk.size,freck,1.6),(200,136,112),0.22)
+paint(sk,soft_shape(sk.size,freck,1.6),(200,136,112),0.14)
 # nose: soft under-tip shadow + tiny side shade
 NX,NY=1023,1356
 paint(sk,soft_shape(sk.size,lambda d:ell(d,NX,NY+18,34,11),7),(200,120,108),0.72)
@@ -97,7 +97,7 @@ paint(sk,soft_shape(sk.size,lambda d:ell(d,NX,NY-14,10,14),7),(255,236,226),0.5)
 def crease(d):
     for cx in (700,1348):
         d.arc([(cx-150)*SS,(1108-98)*SS,(cx+150)*SS,(1108+98)*SS],205,335,fill=255,width=5*SS)
-paint(sk,soft_shape(sk.size,crease,1.5),(176,104,92),0.75)
+paint(sk,soft_shape(sk.size,crease,1.5),(160,92,84),0.9)
 # nostril wings (soft)
 paint(sk,soft_shape(sk.size,lambda d:(d.arc([(NX-40)*SS,(NY-12)*SS,(NX-8)*SS,(NY+26)*SS],100,230,fill=255,width=4*SS),d.arc([(NX+8)*SS,(NY-12)*SS,(NX+40)*SS,(NY+26)*SS],310,80,fill=255,width=4*SS)),2.5),(190,118,104),0.45)
 # soft warm shade over the upper lids / socket
@@ -111,6 +111,6 @@ Image.fromarray(np.clip(mo,0,255).astype('u1')).save(f'{O}/000_00_FaceMouth_00_F
 pp=f'{R}/outfit/JadeBodySkin_patched.png'; b=Image.open(pp if os.path.exists(pp) else f'{B}/000_00_Body_00_SKIN.png').convert('RGBA'); a=np.asarray(b).astype('f'); a[...,:3]*=np.array([1.0,0.955,0.915]); Image.fromarray(np.clip(a,0,255).astype('u1'),'RGBA').save(f'{O}/000_00_Body_00_SKIN.png')
 hp=f'{R}/hair/hair_tex.png'
 if os.path.exists(hp):
-    h=np.asarray(Image.open(hp).convert('RGB')).astype('f'); base=np.median(h.reshape(-1,3),axis=0); h2=base+(h-base)*np.where((h-base).sum(-1,keepdims=True)>0,0.5,1.0)
+    h=np.asarray(Image.open(hp).convert('RGB')).astype('f'); base=np.median(h.reshape(-1,3),axis=0); h2=base+(h-base)*1.0
     Image.fromarray(np.clip(h2,0,255).astype('u1')).save(f'{O}/JadeHair.png')
 print('painted')

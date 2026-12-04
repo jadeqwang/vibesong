@@ -2,7 +2,7 @@
 <script>
 /* THE version label. Defined once: shown in the header, used as ?v= on every media URL, and as the saved-answers key.
    Bump it whenever media or text change. */
-const V='jade-char-2026-12-04a';
+const V='jade-char-2026-12-04b';
 </script>
 <style>
   :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
@@ -67,8 +67,31 @@ const V='jade-char-2026-12-04a';
 <main>
 <p class="note" id="summary">2026-12-04, round r12. Open questions only, most important first. The previous face routes painted anime features over a realistic human skull (MakeHuman), which is why they never looked like her: the brow ridge, eye sockets, nose bridge and lips of a real head stayed underneath the paint. This round starts again from purpose-built anime topology (a VRoid-style base with 125 face shapes), reshapes the head to her proportions, paints her features as drawn textures, and renders with a toon shader in Godot. Cost so far: $0. Everything on this page is rendered in Godot (not Blender, not AI-painted); the reference drawings are marked as references. Pick an option or write a note, then "Copy my answers" and paste into the chat. Local page, nothing published, no game model swapped.</p>
 
+<!-- ============ CARD 0: before/after (04b) ============ -->
+<div class="card" id="c_ba"><h3><span class="t">r12 b</span> Face revision: before and after</h3>
+<p class="ctx">Second pass the same night, after an internal review said the first face read as a round-faced child rather than Jade. Top row is the first version (04a), bottom row is now (04b). Changed: heart-shaped face (narrower jaw and lower cheeks, slightly longer chin), larger eyes placed a little higher with a heavier lash line, layered brown iris and two catchlights, fuller and darker brows (her right brow straighter, her left with a slight arch; in the image that is left straight, right arched), wider closed-lip smile, upper teeth visible in open mouths, softer freckles, and hair rebuilt twice more (centre part, thin curtain strands crossing the forehead corners, wave and layers on the lengths, soft ring highlight instead of the zigzag).</p>
+<div class="grid c5">
+  <div class="hd"><b>front</b></div><div class="hd"><b>three-quarter</b></div><div class="hd"><b>side</b></div><div class="hd"><b>smile</b></div><div class="hd"><b>singing</b></div>
+  <figure class="sq"><img data-m="face_front_04a.jpg" alt="before front"><figcaption>before (04a)</figcaption></figure>
+  <figure class="sq"><img data-m="face_q34_04a.jpg" alt="before 3/4"><figcaption>before (04a)</figcaption></figure>
+  <figure class="sq"><img data-m="face_side_04a.jpg" alt="before side"><figcaption>before (04a)</figcaption></figure>
+  <figure class="sq"><img data-m="expr_smile_04a.jpg" alt="before smile"><figcaption>before (04a)</figcaption></figure>
+  <figure class="sq"><img data-m="expr_sing_04a.jpg" alt="before sing"><figcaption>before (04a)</figcaption></figure>
+  <figure class="sq"><img data-m="face_front.jpg" alt="after front"><figcaption>now (04b)</figcaption></figure>
+  <figure class="sq"><img data-m="face_q34.jpg" alt="after 3/4"><figcaption>now (04b)</figcaption></figure>
+  <figure class="sq"><img data-m="face_side.jpg" alt="after side"><figcaption>now (04b)</figcaption></figure>
+  <figure class="sq"><img data-m="expr_smile.jpg" alt="after smile"><figcaption>now (04b)</figcaption></figure>
+  <figure class="sq"><img data-m="expr_sing.jpg" alt="after sing"><figcaption>now (04b)</figcaption></figure>
+</div>
+<div class="q" data-q="ba"><div class="opts">
+  <label><input type="radio" name="ba" value="0"> Now (04b) is better. Keep going from it</label>
+  <label><input type="radio" name="ba" value="1"> Before (04a) was closer</label>
+  <label><input type="radio" name="ba" value="2"> Somewhere between (say what to keep from each)</label>
+</div><textarea placeholder="Notes (optional)"></textarea></div>
+</div>
+
 <!-- ============ CARD 1: face ============ -->
-<div class="card" id="c_face"><h3><span class="t">r12</span> Do you see Jade?</h3>
+<div class="card" id="c_face"><h3><span class="t">r12 b</span> Do you see Jade?</h3>
 <p class="ctx">Left column is the new 3D head in Godot. The other columns are the references it is judged against: the anime still (small in the original, so these crops are enlarged and soft), the half-2 concept art you called "pretty good", and the pencil drawings (those show the bun; the 3D model has the hair loose). Click any image to enlarge.</p>
 <div class="grid c4">
   <div class="hd"><b>3D model, Godot</b>this round</div><div class="hd"><b>Anime still</b>inputs/jade_anime.png, enlarged crop</div><div class="hd"><b>Half-2 concept art</b>face crops</div><div class="hd"><b>Pencil drawing</b>v11 paper sheets (bun variant)</div>
@@ -108,12 +131,13 @@ const V='jade-char-2026-12-04a';
 
 <div class="open"><b>What I think is still off</b>
 <ul id="face-open">
-  <li>She reads as a cute anime girl with Jade's colouring, round face, big forehead and dark eyes, and is closest to the half-2 concept art. I am not certain she reads as <i>Jade specifically</i>; that is the question for you.</li>
-  <li>The face is rounder and more childlike than the anime still, which has a longer face, a fuller smile and more modelling in the cheeks. I followed the half-2 art because you called it pretty good. If you want her older or longer-faced, say so; it is a small change to one script.</li>
-  <li>The two brows differ only slightly (one straighter, one arched). It may be too subtle to notice.</li>
-  <li>Open mouths show a dark cavity and tongue but almost no upper teeth, and in the three-quarter singing shot one tooth corner shows like a small fang.</li>
+  <li>After the revision she is closer to the anime still than before: heart-shaped face, big forehead, large dark-brown eyes. I still cannot promise she reads as <i>Jade specifically</i>; that is the question for you.</li>
+  <li>She still reads younger and simpler than the references. The drawings have more modelling in the cheeks, a fuller smile and softer line work than a flat toon shader gives.</li>
+  <li>The iris is a warm dark brown with visible layers; the half-2 art has almost black eyes. Easy to darken.</li>
+  <li>The brow difference (straight versus slight arch) is now visible but still mild.</li>
+  <li>Open mouths show an upper tooth row and tongue; the mouth shapes are the base's stock shapes and have not been tuned to her.</li>
   <li>The side profile is a plain anime profile with a small pointed nose; the pencil side view has a little more nose.</li>
-  <li>The freckles are faint on purpose (the anime still has them, the half-2 art does not). Easy to remove or strengthen.</li>
+  <li>Freckles are very faint on purpose. Easy to remove or strengthen.</li>
 </ul></div>
 
 <div class="q" data-q="face"><div class="opts">
@@ -132,7 +156,7 @@ const V='jade-char-2026-12-04a';
   <figure class="sq"><img data-m="hair_back.jpg" alt="hair back"><figcaption>back (cropped from the full-body view, so lower resolution)</figcaption></figure>
 </div>
 <div class="open"><b>Where the hair stands</b>
-<div id="hair-open"><p style="margin:6px 0">This is the third hair build. The first two were bundles of thin outlined strands that read as slicked-back hair with ropes; this one is a smooth cap with a centre part, three broad curtain clumps per side that cross the forehead corners and frame the face, and long side and back hair. What is still off: the curtains are straight-edged and board-like, without the soft wispy S-curve of the drawings; there is a small V notch where they leave the part; the ears are now hidden from the front (the half-2 art shows them peeking out); the highlight band is a mechanical zigzag; the back is smooth but flat. Hair is long and loose only; the bun with two crossed pencils is not built yet.</p></div></div>
+<div id="hair-open"><p style="margin:6px 0">This is the fifth hair build. It has a centre part, thin curtain strands that leave the part, cross the forehead corners and the tails of the brows and curl in on the cheeks, a tall pointed-arch forehead with volume above it, wavy layered lengths and a soft ring highlight. What is still off: the strands are clean hard-edged ribbons, tidy rather than soft and wispy like the drawings; the side strands look a little stringy on the chest; the ears show bare between the curtain and the side hair; the hair has not been checked in motion since the rebuild beyond the clips on this page. Hair is long and loose only; the bun with two crossed pencils is not built yet. A paid hair add-on would not fix this (see the tools card); softer strand edges in the shader, or styling the hair by hand in VRoid Studio (free), would.</p></div></div>
 <div class="q" data-q="hair"><div class="opts">
   <label><input type="radio" name="hair" value="0"> Reads as her curtain bangs</label>
   <label><input type="radio" name="hair" value="1"> Right idea, needs work (say what below)</label>
@@ -213,7 +237,7 @@ const V='jade-char-2026-12-04a';
 <div class="card" id="c_tools"><h3><span class="t">r12</span> Tools to buy</h3>
 <p class="ctx"><b>Nothing is required.</b> Spent so far: $0.</p>
 <ul>
-  <li><b>Optional, only if we want them later:</b> Hair Tool for Blender, $52 (faster hair-card authoring). FaceShadow add-on, $12.99 (anime face shadow maps). QRemeshify, $7. Auto-Rig Pro, $25 or $50 depending on edition.</li>
+  <li><b>Optional, only if we want them later:</b> Hair Tool for Blender, $52: looked at again for the hair and not recommended; it is a hand tool for alpha hair cards, and our hair is opaque toon clumps built by script, so it would not change the result. FaceShadow add-on, $12.99 (anime face shadow maps). QRemeshify, $7. Auto-Rig Pro, $25 or $50 depending on edition.</li>
   <li><b>Already owned:</b> Faceit.</li>
   <li><b>Free:</b> VRoid Studio, the VRM add-on for Blender, godot-vrm.</li>
   <li><b>Skipped as not worth it:</b> Character Creator 5 ($299), Marvelous Designer ($39 a month), AI image-to-VRM services.</li>
