@@ -2,6 +2,18 @@
 Running: (1) Fable r12 Jade character from scratch, TOP PRIORITY (docs/briefs/jade_character_r12_fable.md, engine/checkpoints/jade_char_r12.md);
 (2) Opus mocap fm3 (yields GPU; engine/checkpoints/free_mocap.md). Queued: concepts build r12 (docs/briefs/concepts_build_r12.md) starts
 when mocap finishes. Decisions logged at the bottom of docs/decisions.md. Then commit + push both repos.
+- MOCAP fm3 DONE + committed: page docs/pages/mocap_free_local fm3-2026-12-03b (6 cards). Foot QA in playthru qa/tools/foot_orient.py
+  (old tripod A fails: source splay 56deg + retarget flat-snap; retarget.py fixed w/ flat gate). Recs: tripod C, Max power chord V2
+  (plugs in beside amp; lean-back WAS the plug), Mixamo vault, Jade M3 Running Man + Charlie CM4 Moonwalk wired into db_dance.py
+  (battle NOT re-rendered yet).
+- CONCEPTS r12 DONE + committed: page docs/pages/concepts_half2_local concepts-r3-build-2026-12-04 (battle set lookdev w/ 5 stationery
+  bugs, string-light crowd, tape-roll stage, books, Eraser; Room A rules). Open problems: engine/checkpoints/concepts_build_r12.md.
+- FACE r12 round 1: page docs/pages/jade_char_local jade-char-2026-12-04a (VRoid-made base hinzka reshaped, drawn face textures, Godot
+  toon, 125 shapes, retarget works). Body/outfit good; coordinator judged the face too wide/childlike, small plain eyes, stiff hair, forehead
+  not raised -> round 2 DONE: jade-char-2026-12-04b (heart face, bigger eyes, raised hairline, wavier hair; still younger/simpler than drawings, hair ribbons tidy). Waiting on Jade. Build binaries (work/jade_r12, 709 MB) are local only; tools committed.
+- DANCE BATTLE db2 DONE + committed: page docs/pages/godot_drop_local dance-2026-12-04; clip bakeoff/godot_native/out/db2/review/.
+  Open: dusk not blue hour (needs blue-hour sky preset in look_k8.gd), Charlie hidden behind Jade in C1, bug proxies read black.
+NIGHT DONE. All 4 pages await Jade: jade_char_local 04b (face first!), mocap_free_local fm3b, concepts_half2_local r3, godot_drop_local dance.
 
 # Resume runbook (V4 2026-10-18 is current; ROUND 10 handoff is current; older blocks below are history)
 
