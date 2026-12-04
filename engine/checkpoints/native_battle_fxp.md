@@ -52,3 +52,12 @@ Scope: every non-bug effect prop 112.4667-119.0 (s160-s356): caps/hats/shield, b
   s306, s330, s354): crowd reads in the D wide (left seats glow on the beats); barely in frame in A/B (a few gold points, top right of B); not
   in frame in C1/C2 (cameras face away from the seats). In D the 9 u halos merged into one haze cloud -> halo 5.5 u, core 1.8 u, halo gain .75.
   Re-check dbfx2_bt (s306 on-beat, s310 off-beat, s400? no: idx 240 out of range -> ignored) queued.
+## 16:01 re-check dbfx2_bt (s306 on the beat 117.317 / s310 between beats; crop sheet bakeoff/godot_native/out/db_fxp/sheet2.jpg):
+  with the smaller halos the crowd reads as separate gold points over the seat steps, all lit on the beat, almost dark between beats.
+  The 1 SCRIPT ERROR in that log is native_main _build_plan from my bad frame index 240 (world_bt has 0-196), not a module error.
+  Raised the idle glow .07 -> .14 (unrendered) so the crowd still shows between flashes in daylight.
+## DONE (FXP DANCE first pass). Modules: dbfx_w (act3_world, after db_w) + db_fx_bhv (act3_bhv, after db_bugs_bhv, before k8ground_bhv),
+  registered # (db). No new flags: --db_notrip 1 (ctx db_notrip) already wired by W; ctx db_crowd_n optional. render_db.sh picks it up as is.
+  Open: crowd is out of frame in C1/C2 (patches in C are only seen if a camera sees the seats: W could tilt C2 / add the seats behind);
+  barely in A/B; flowers under landed steps NOT done (needs CAST's foot-contact times); sync(t) exposed for OVL's meter if wanted
+  (out/db_fxp/sync_notrip{0,1}.json per frame: the crowd's real order parameter, vs OVL's scripted 12 -> 99 %).

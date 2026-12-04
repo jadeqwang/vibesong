@@ -136,7 +136,7 @@ func update(t: float, S) -> void:
 	for i in n:
 		var p: Array = pos[i]; var fr := fposmod(phase(i, t), 1.0)
 		var fl := exp(-fr / 0.09) + 0.35 * exp(-(1.0 - fr) / 0.03)   # flash just after the wrap (+ a short rise before it)
-		var bri := (0.07 + 0.93 * minf(1.0, fl)) * dusk * (acc if fl > 0.3 else 1.0)
+		var bri := (0.14 + 0.86 * minf(1.0, fl)) * dusk * (acc if fl > 0.3 else 1.0)
 		sum += bri
 		var x: float = p[0] + 0.8 * sin(t * 0.9 + p[3] * 2.0); var y: float = p[1] + 1.2 * sin(t * 1.7 + p[3]); var z: float = p[2] + 0.8 * cos(t * 0.8 + p[3])
 		var hs := HALO_S * (0.8 + 0.4 * bri); var cs := CORE_S * (0.7 + 0.5 * minf(1.0, bri))

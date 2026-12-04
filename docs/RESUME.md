@@ -1,5 +1,8 @@
 # Resume runbook (V4 2026-10-18 is current; ROUND 10 handoff is current; older blocks below are history)
 
+## 2026-12-03 ROUND 11 HANDOFF: READ docs/handoff_2026-12-03_round11.md FIRST
+Art direction reset (Fable briefs), dance battle RENDERED but not assembled (command in the handoff), drawn look on Room A, free mocap + Mixamo/Rokoko, anime face r4. Five review pages open for Jade. Nothing running; both repos pushed.
+
 ## 2026-12-03 ROUND 10 HANDOFF: READ docs/handoff_2026-12-03_round10.md FIRST
 UPDATE ~late 12-03: concepts-r1 answered (stationery bugs, kept-everything Eraser, drawn look, one night). Running: battle (dance + menu bookends; native_battle.md), face MakeHuman wrap (face_mh_wrap.md), free mocap (free_mocap.md), Fable round 2 (vibecoded-completion system + stationery bug cast, page concepts_half2_local), drawn-look room test (drawn_look.md, page drawn_look_local). Queued after: the turn as one shot, handwriting bridge, voxel removal near cast, CC BY credits.
 UPDATE ~14:30: Jade answered all 6 cards (docs/decisions.md). Scratch deleted. Agents running: remesh (engine/checkpoints/remesh_qw.md, page face_quality_local), stage re-render + battle to 119.02 (engine/checkpoints/native_battle.md, page godot_drop_local), free mocap + AI-OK dance packs (engine/checkpoints/free_mocap.md, page mocap_free_local), Fable art direction for half 2 (docs/art_direction_half2_fable.md). If interrupted, relaunch each with "resume from your checkpoint". ~15:00: Fable brief done (docs/art_direction_half2_brief.md; battle style dance-vs-menu awaits Jade, battle agent told to hold after the stage re-render). Remesh done (face-r2); Jade chose MakeHuman head shaped to Jade -> face agent running (engine/checkpoints/face_mh_wrap.md).

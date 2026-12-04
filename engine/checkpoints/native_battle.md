@@ -71,3 +71,6 @@ Deliverable: 540p clips + sbs on a NEW version of docs/pages/godot_drop_local (o
   cd bakeoff/godot_native; ./render_db.sh db1 --smooth_cast ../act3_cast/cast_db1 --smooth_bugs ../act3_cast/cast_db1_bugs --db_rig_bugs 1 [+ FXP's DB_FXMAPS]
   DB_PARTS="world_bt:160:197" ./render_db.sh db1_notrip --smooth_cast ../act3_cast/cast_db1 --smooth_bugs ../act3_cast/cast_db1_bugs_nt --db_rig_bugs 1 --db_notrip 1
   OVL_REBUILD=1 ANCHORS=... tools/db_assemble.sh db1 st2 ms_v2_2 -> page godot_drop_local new version (dance card) via out/bt_coord/page/make_page.py.
+## 16:02 RESUMED by coordinator: FXP done (crowd registered, no DB_FXMAPS; sync tables out/db_fxp/sync_notrip{0,1}.json). Open: crowd not seen in C shots.
+## 16:02 W reported (C1 re-aimed, spots follow spots.json). Integration render started: out/bt_coord/render_db1.sh (db1 main + db1_notrip s320-s356), log out/bt_coord/render_db1.log. Plan: check C2 for seats/crowd + dusk strength on the result, re-render only affected ranges.
+## 16:02 HANDBACK forced again mid-render (render_db1.sh running in bg via nohup; finishes on its own). Next: tools/db_assemble.sh db1 st2 ms_v2_2 (OVL_REBUILD=1 + ANCHORS out/db/bug_anchors.json), check C2 seats/crowd + dusk, page version with dance card.
