@@ -1,0 +1,36 @@
+{
+ "rest": {},
+ "smile": {
+  "u_mouth-corner-puller": 0.5,
+  "u_eye-left-slit": 0.5,
+  "u_eye-right-slit": 0.5
+ },
+ "A": {
+  "u_mouth-open": 0.5,
+  "u_mouth-corner-puller": 0.0
+ },
+ "I": {
+  "u_mouth-retraction": 0.8,
+  "u_mouth-parling": 0.6,
+  "u_mouth-open": 0.12
+ },
+ "U": {
+  "u_mouth-pursing": 0.8,
+  "u_mouth-protusion": 0.3,
+  "u_mouth-open": 0.12
+ },
+ "E": {
+  "u_mouth-open": 0.28,
+  "u_mouth-retraction": 0.6
+ },
+ "O": {
+  "u_mouth-open": 0.4,
+  "u_mouth-pursing": 0.5
+ },
+ "sing": {
+  "u_mouth-open": 0.55,
+  "u_mouth-corner-puller": 0.1,
+  "u_eyebrows-left-up": 0.5,
+  "u_eyebrows-right-up": 0.5
+ }
+}

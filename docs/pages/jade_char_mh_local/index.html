@@ -2,7 +2,7 @@
 <script>
 /* THE version label. Defined once: shown in the header, used as ?v= on every media URL, and as the saved-answers key.
    Bump it whenever media or text change. */
-const V='jade-char-mh-2026-12-04a';
+const V='jade-char-mh-2026-12-04c';
 </script>
 <style>
   :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
@@ -72,6 +72,25 @@ const V='jade-char-mh-2026-12-04a';
 <p class="note" id="summary">2026-12-04, round r13. Open questions only, most important first. r13 is a second build of the same character that starts from a MakeHuman base instead of r12's VRoid base. Both models were rendered from identical cameras, so the pictures can be compared directly. The concept art is marked as concept art; everything else is a render of a 3D model. Click any image to enlarge. Pick an option or write a note, then "Copy my answers" and paste into the chat. Local page, nothing published, no game model swapped.</p>
 
 <!-- ============ CARD 1: three-way ============ -->
+<div class="card" id="c_r13c"><h3><span class="t">r13c</span> Face reworked against the approved turnaround</h3>
+<p class="ctx">The first attempt at matching the face (r13b) went the wrong way: pointed chin, ears sticking out, bare triangle of forehead, small dark eyes. It is superseded and not shown. r13c starts again from the same MakeHuman head and is checked against both the original portrait and the turnaround you approved as "face is right". The pictures in the first row are lined up on the eye line and the distance between the eyes.</p>
+<div class="grid c4"><div class="hd"><b>Concept portrait</b></div><div class="hd"><b>Approved turnaround</b></div><div class="hd"><b>r13a (before)</b></div><div class="hd"><b>r13c (now)</b></div>
+<figure class="sq"><img data-m="c_ref_crop.jpg" alt="concept portrait"><figcaption>concept portrait</figcaption></figure><figure class="sq"><img data-m="c_ref2_crop.jpg" alt="turnaround front"><figcaption>turnaround front</figcaption></figure><figure class="sq"><img data-m="c_align_a.jpg" alt="r13a front"><figcaption>r13a front</figcaption></figure><figure class="sq"><img data-m="c_align_b.jpg" alt="r13c front"><figcaption>r13c front</figcaption></figure></div>
+<h4>r13c outline in red over each reference</h4>
+<div class="grid c4"><figure class="sq"><img data-m="c_x_edge.jpg" alt="outline over portrait"><figcaption>outline over portrait</figcaption></figure><figure class="sq"><img data-m="c_x2_edge.jpg" alt="outline over turnaround"><figcaption>outline over turnaround</figcaption></figure><figure class="sq"><img data-m="c_ref2_surp.jpg" alt="turnaround, surprised"><figcaption>turnaround, surprised</figcaption></figure><figure class="sq"><img data-m="c_expr_surprised.jpg" alt="r13c surprised: forehead left above raised brows"><figcaption>r13c surprised: forehead left above raised brows</figcaption></figure></div>
+<h4>Three-quarter and side</h4>
+<div class="grid c4"><figure class="sq"><img data-m="turn2_head_q34_r.jpg" alt="turnaround 3/4"><figcaption>turnaround 3/4</figcaption></figure><figure class="sq"><img data-m="c_face_q34.jpg" alt="r13c 3/4"><figcaption>r13c 3/4</figcaption></figure><figure class="sq"><img data-m="turn2_head_profile_r.jpg" alt="turnaround profile"><figcaption>turnaround profile</figcaption></figure><figure class="sq"><img data-m="c_face_side.jpg" alt="r13c side"><figcaption>r13c side</figcaption></figure></div>
+<h4>Expressions and body</h4>
+<div class="grid c4"><figure class="sq"><img data-m="c_expr_smile.jpg" alt="smile"><figcaption>smile</figcaption></figure><figure class="sq"><img data-m="c_expr_sing_front.jpg" alt="singing"><figcaption>singing</figcaption></figure><figure class="sq"><img data-m="c_expr_blink.jpg" alt="blink"><figcaption>blink</figcaption></figure><figure class="sq"><img data-m="c_body_front.jpg" alt="whole body"><figcaption>whole body</figcaption></figure></div>
+<p id="crit_r13c" style="white-space:pre-wrap">What changed from r13a: the lower face is a soft U with full cheeks and a short round chin (widths re-measured on the skin of the drawing, not the hair edge); eyes are as large as r13a with a brown iris that is lighter at the bottom, a bigger highlight and a heavier upper lash line; brows are shorter, softer and sit close above the eyes; no freckles; ears are smaller than r13b's and sit closer to the head, with a defined free earlobe; the hair now frames the forehead as a rounded arch with strands falling across the temples to the eyes, and lies against the cheeks; the face curves back towards the temples so the eyes read from the side.
+Still off, honestly: in three-quarter view the jaw and cheek are heavier than the drawing; the nose is softer and smaller in profile; the eyes show a thin ring of white all round rather than white at the sides only; the mouth sits a little higher and smiles more than the turnaround's neutral mouth; open-mouth shapes (singing, surprised) are still rough; the forehead is a little taller than the turnaround's. The jacket collar is still buttoned (you want it open with the tab unsnapped): that is the outfit, not changed here.</p>
+<div class="q" data-q="r13c"><div class="qt">Does r13c read as the same girl as the concept?</div><div class="opts">
+  <label><input type="radio" name="r13c" value="0"> Yes, close enough: move on to polish</label>
+  <label><input type="radio" name="r13c" value="1"> Closer, but still off (say where below)</label>
+  <label><input type="radio" name="r13c" value="2"> No better than r13a</label>
+</div><textarea placeholder="Notes (optional)"></textarea></div>
+</div>
+
 <div class="card" id="c_3way"><h3><span class="t">r13</span> Three-way: concept art, r12 (VRoid base), r13 (MakeHuman base)</h3>
 <p class="ctx">Each row uses the same framing in all three columns. The concept art only has a front and a three-quarter view, so the expression rows have no drawing to compare with.</p>
 <div class="grid c3w">
@@ -204,7 +223,7 @@ What I think is still off: the forehead is tall and the hair sits back from it, 
 
 <!-- ============ CARD 8: how ============ -->
 <div class="card" id="c_how"><h3><span class="t">r13</span> How it was built / rebuild commands</h3>
-<p class="ctx"><a href="../jade_char_local/viewer.html">Open the interactive 3D viewer</a> (drag to turn the model; it has a button for r13). The r12 page is <a href="../jade_char_local/index.html">here</a>.</p>
+<p class="ctx"><a href="../jade_char_local/viewer.html">Open the interactive 3D viewer</a> (drag to turn the model; buttons r13 MakeHuman and r13c). The r12 page is <a href="../jade_char_local/index.html">here</a>.</p>
 <pre class="cmd" id="how">cd work/jade_r13_mh
 ./final.sh            # MakeHuman base -> fit to r12 skeleton and outfit -> reshape + paint face -> hair -> glb -> Godot renders -> this page's media
 ./final.sh nobase     # same, skipping the first two steps

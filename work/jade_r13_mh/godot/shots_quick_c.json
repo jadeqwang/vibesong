@@ -1,0 +1,192 @@
+[
+{
+"name": "face_front",
+"yaw": 0,
+"ortho": 0.34,
+"shapes": {},
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+}
+},
+{
+"name": "face_q34",
+"yaw": -35,
+"ortho": 0.34,
+"shapes": {},
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+}
+},
+{
+"name": "face_side",
+"yaw": -90,
+"ortho": 0.34,
+"shapes": {},
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+}
+},
+{
+"name": "expr_sing",
+"yaw": -25,
+"ortho": 0.34,
+"shapes": {
+"u_mouth-open": 0.55,
+"u_mouth-corner-puller": 0.1,
+"u_eyebrows-left-up": 0.5,
+"u_eyebrows-right-up": 0.5
+},
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+}
+},
+{
+"name": "expr_smile",
+"yaw": 0,
+"ortho": 0.34,
+"shapes": {
+"u_mouth-corner-puller": 0.5,
+"u_eye-left-slit": 0.5,
+"u_eye-right-slit": 0.5
+},
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+}
+},
+{
+"name": "expr_blink",
+"yaw": -25,
+"ortho": 0.34,
+"shapes": {
+"u_eye-left-closure": 1.0,
+"u_eye-right-closure": 1.0
+},
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+}
+},
+{
+"name": "expr_sing_front",
+"yaw": 0,
+"ortho": 0.34,
+"shapes": {
+"u_mouth-open": 0.55,
+"u_mouth-corner-puller": 0.1,
+"u_eyebrows-left-up": 0.5,
+"u_eyebrows-right-up": 0.5
+},
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+}
+},
+{
+"name": "expr_O",
+"yaw": 25,
+"ortho": 0.34,
+"shapes": {
+"u_mouth-open": 0.4,
+"u_mouth-pursing": 0.5
+},
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+}
+},
+{
+"name": "expr_surprised",
+"yaw": 0,
+"ortho": 0.34,
+"shapes": {
+"u_eyebrows-left-up": 1.0,
+"u_eyebrows-right-up": 1.0,
+"u_eye-left-opened-up": 0.8,
+"u_eye-right-opened-up": 0.8,
+"u_mouth-open": 0.6,
+"u_mouth-pursing": 0.35,
+"u_mouth-corner-puller": -0.5
+},
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+}
+}
+]

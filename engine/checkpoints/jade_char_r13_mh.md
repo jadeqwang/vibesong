@@ -51,3 +51,37 @@ Brief: docs/briefs/jade_character_r13_mh_fable.md. Work dir: work/jade_r13_mh/. 
   page docs/pages/jade_char_mh_local/index.html V=jade-char-mh-2026-12-04a with critique text filled (only TODO_CRIT_MOVES left, waiting
   on the animtest agent: work/jade_r13_mh/animtest/). Credits line added to docs/credits_models.md. Nothing committed.
 - animtest agent done (work/jade_r13_mh/animtest, 4 clips linked into page media); page complete. Ready for handback.
+
+## r13b (2026-12-04, Jade: match the half-2 front concept portrait; face + neck; forehead slightly taller)
+- r13a kept intact (tools/, base/mh1.blend, base/fitted.blend, build/jade_r13mh.glb, godot/out/final). r13b = tools_b/ (fork), base/cfg_b.json ->
+  base/mh_b.blend -> base/fitted_b.blend, godot/expr_b.json, shots_*_b.json, hair_b/ (if present, else hair/).
+- Round script: ./b.sh TAG [nohair] [nooutfit] -> build/TAG.glb, godot/out/TAG/{face_front..,x_sbs.jpg,x_edge.jpg,x_ov.jpg} (tools_b/overlay.py aligns the
+  ortho front render to b/ref_crop.png on eye line + inter-eye distance). Landmarks: build/TAG_lm.json.
+- Measured on the concept (units of inter-eye distance IOD): eye-chin 1.38, eye-mouth 0.79, cheek width 1.86, jaw outline = superellipse
+  (a .93, b .966 below level .41, n 1.7), neck width 1.0, ears outer 2.2. r13a had eye-chin ~1.2 and a thin neck: lower face too SHORT and narrow for its eye spacing.
+- stylize_b additions: z remap below the eyes (d_chin 20 mm, d_mouth 11), SIL = automatic per-height x scale so the front silhouette equals the concept jaw curve,
+  PROF = midline profile fit to assets/concepts/jade_turn_r1/head_profile_r.png (rest-based weights), throat plane + neck front set back 50 mm, neck_x 1.5,
+  ears (ear_flat .65, ear_dn 14 mm), top_up 6 mm (taller forehead), chin_w, MH targets chin-width-incr .9 / head-round .6 / cheek-volume .45.
+- paint_b: neck/under-chin shadow from the same jaw curve (tex/TAG/jaw.json), bigger nose paint, fuller lips with bow + corner dimples, warmer skin
+  (0.975,0.815,0.715), shorter darker brows raised to 17.5 mm, hairline +10 mm. Face texture now reaches down to z 1.318 (Z0 1.31).
+- State: b19 (bald) matches the concept outline well in godot/out/b19/x_sbs.jpg. NEXT: hair_b with ears showing (agent), surprised/brows-up forehead check,
+  final_b build -> docs glb jade_r13b.glb + viewer button + page version b.
+- r13b published (interim hair from hair_b agent, still iterating): ./final_b.sh -> build/jade_r13b.glb, godot/out/final_b/, media b_* + turn_* on
+  docs/pages/jade_char_mh_local (V=jade-char-mh-2026-12-04b, new first card c_r13b), viewer glb jade_r13b.glb + button. Added: earlobe (lobe_dn/lobe_w),
+  surprised expr (godot/expr_b.json), cornea-anchored profile fit. When hair_b finishes: rerun ./final_b.sh. Pending: jade_turn_r2 forehead check.
+
+## r13c (started 12-04 13:30) - coordinator review: r13b moved away from concept
+- Fork: tools_c/, c.sh TAG [nohair], final_c.sh, godot/expr_c.json; base still base/fitted_b.blend (cfg_b). r13a/r13b untouched.
+- Re-measured concept skin silhouette (b/ref_skin.png, skin-colour mask of b/ref_crop.png): half-widths px at rows 540:268 620:258 700:236 740:220 780:190 820:145 860:88 880:49; r13b was too wide at cheek (328 vs 268) and far too wide at 860-880 (chin bottom too low/broad V).
+- c1-c4 so far: eye_s 1.34, eye_ball 1.74, jaw_a .915 jaw_b 1.105 jaw_lv .28 jaw_n 1.72, chin_w .20, mouth_wx .16, ear_flat .80 ear_sc 1.0, nose_s 1.12; paint: iris_lo lighter brown, hl_r .24, brows thinner/lower/shorter, freckles 46 @ .20, softer nose paint, lighter neck shadow.
+- Hair: agent aadf25cc755944c47 resumed for hair_c/ (rounded forehead frame, curtain strands, hair hugging cheeks); assemble prefers hair_c > hair_b > hair.
+- r2 turnaround landed (assets/concepts/jade_turn_r2/, has head_front_surprised).
+- TODO: more rounds, final_c.sh, page 04c (concept | r13a | r13c; r13b one line superseded), viewer button r13c, handback.
+- 13:40 coordinator: Jade approved r2 turnaround as 'face is right' -> main reference set with the portrait. NO freckles (freckles=0 in tools_c/paint.py). Jacket collar should be worn open/loose, throat tab unsnapped: outfit (r12) issue, note only.
+- r13c PUBLISHED (page jade-char-mh-2026-12-04c, card c_r13c replaces c_r13b; viewer button r13c; glb docs/pages/jade_char_local/media/3d/jade_r13c.glb). Not committed. $0.
+  - Rounds c1-c10 + final (godot/out/cN, final_c). Refs: portrait (b/ref_crop.png) and approved r2 turnaround (b/ref2_crop.png, b/ref2_surp.png, eye-aligned); c.sh writes x_ (portrait), x2_ (r2), xs_ (surprised) overlays.
+  - Final tools_c values: eye_s 1.34 eye_ball 1.74 eye_dn .009 eye_up .0155; jaw_a .915 jaw_b 1.105 jaw_lv .28 jaw_n 1.63; chin_w .12 mouth_wx .04; d_mouth .015 d_nose .001 d_chin .018; ear_flat .95 ear_sc 1.08 lobe_dn .004; nose_s 1.12; smile .14; wrap .015 (new: face curves back toward temples); nose prof clip +30 mm.
+    paint: freckles 0; iris_f .58 iris_lo [.33,.185,.105] pupil .60 hl_r .24; brow_t 6.6 brow_up 10.5 brow_in .52 brow_out .54; lips 6.0/11.5; hairline [1.581,1.579,1.570,1.546,1.510,1.470,1.445,1.40]; lashes thicker.
+  - BUG FOUND AND FIXED in tools_c only: r13b's z-remap/SIL x-scale also hit the T-pose hands (stretched spikes in body shots; r13b glb still has it). tools_c F() fades head warps beyond |x| .11-.15.
+  - Hair: hair_c/ (hc6, agent aadf25cc755944c47): BangF forehead-corner locks, PartPlug, NeckFill; 17,146 tris.
+  - Still off: 3/4 jaw heavy, nose small in profile, white ring round iris, mouth higher/smilier than r2 neutral, open-mouth shapes rough, forehead a bit taller than r2, collar should be open (outfit).
