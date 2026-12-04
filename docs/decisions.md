@@ -378,3 +378,10 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
   what a default forehead looks like."
 - Repeat the turnaround for Max and Charlie.
 - (Jade, same day) Earlobes: slightly larger than average, clearly defined free-hanging lobule, "like a textbook illustration where the lobule is labelled". Applies to concept art + 3D.
+
+## 2026-12-04 (Jade, page jade_turn_local jade-turn-2026-12-04b)
+- Jade r2: face is right. NO freckles. Jacket styling right, but the collar is NOT buttoned: throat tab unsnapped, collar open and
+  loose. Ticked all views except head_q34_high.
+- Max r1: approved (all views incl. body_turn, body_guitar). Charlie r1: approved (all views incl. head_front_nocap, body_turn,
+  body_guitar). The slightly larger cast eyes and youthful look are accepted (no note).
+- These turnarounds (assets/concepts/jade_turn_r2, max_turn_r1, charlie_turn_r1) are now the canonical 3D modelling references.
