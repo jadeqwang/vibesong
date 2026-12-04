@@ -61,6 +61,7 @@ var bhv_S = null
 var bhv_stats = {}
 var plates = null        # (bhv) native HUD-shatter plates 81.40-81.90 (builders/act3/plates_ui.gd); --plates engine = the oracle ui/u%04d.png
 var reticle = null       # (v2fx) first-person crosshair layer (playthru PlaythruReticleLayer), posed from v2_fx_bhv.cross_state()
+var drawn = null          # (drawn) --look drawn: the drawn look test (look/drawn/drawn_look.gd); off by default
 # (drop) act3.drop from 86.385 (engine/checkpoints/native_drop_a1.md): drop_r5's per-frame world culls (world/culls.json from
 # bakeoff/drop_oracle/tools/dump_culls.mjs: hidden while the frame renders, restored before the export's snapshot), and the heroes:
 # --drop_heroes oracle = the engine's r10 voxel figures replayed from the export (Godot cast hidden from 86.385),
@@ -104,6 +105,7 @@ func _ready() -> void:
 	_build_heroes()
 	_build_bhv()
 	_build_plan()
+	if A.get("look", "") == "drawn": drawn = load("res://look/drawn/drawn_look.gd").new(); drawn.setup(self)   # (drawn)
 	print("[look] ready in %d ms: %d objects, %d godot frames planned" % [Time.get_ticks_msec() - t0, objs.size(), plan.size()])
 
 # ------------------------------------------------------------------ viewports: 3D (HDR) -> accumulate (HDR) -> final (8-bit); mask pass
@@ -645,6 +647,7 @@ func _process(_dt: float) -> void:
 		_set_world(t, int(p["k"]), int(p["i"]))
 		for H in heroes: H.pose_at(t)
 	_st_dbg()
+	if drawn != null: drawn.update(t)   # (drawn) after world / look / heroes of this sub-frame
 	if t >= DROP_T0 - 1e-6 and drop_heroes != "godot":   # (drop) the Godot cast has no act3.drop motion yet
 		for H in heroes: H.visible = false
 	for S in smooth_heroes:   # (smooth) the act-3 smooth cast takes over at the drop

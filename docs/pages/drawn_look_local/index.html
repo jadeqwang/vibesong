@@ -1,0 +1,160 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Vibesong: drawn look, Room A</title>
+<style>
+  :root { --paper:#f6f1e6; --ink:#2b2824; --mute:#6f675c; --gold:#b48a2c; --line:#d9cfbd; --done:#5a7a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, "Iowan Old Style", serif; }
+  header { position:sticky; top:0; z-index:60; background:rgba(246,241,230,.96); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:normal; letter-spacing:.02em; }
+  header .count { color:var(--mute); font-size:14px; }
+  header .ver { color:var(--gold); font:13px ui-monospace, Menlo, monospace; }
+  header button.primary { margin-left:auto; }
+  button { font:inherit; font-size:14px; padding:6px 14px; border:1px solid var(--ink); background:#fffaf0; cursor:pointer; border-radius:3px; }
+  button.primary { background:var(--ink); color:var(--paper); }
+  button[aria-pressed=true] { background:var(--gold); border-color:var(--gold); color:#fff; }
+  main { max-width:1180px; margin:0 auto; padding:10px 28px 80px; }
+  h2 { font-weight:normal; font-size:24px; margin:40px 0 6px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .card { background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--gold); margin:16px 0; padding:16px 20px; border-radius:3px; }
+  .card.answered { border-left-color:var(--done); }
+  .card h3 { margin:0 0 6px; font-size:18px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .card h3 .t { color:var(--gold); font-size:15px; font-family:ui-monospace, Menlo, monospace; }
+  .card .ctx { color:var(--mute); font-size:15px; margin:0 0 10px; }
+  .stage { width:960px; max-width:100%; aspect-ratio:16/9; background:#000; position:relative; margin:8px 0 4px; }
+  .stage video { width:100%; height:100%; }
+  .bar { margin:6px 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .bar .lbl { color:var(--mute); font-size:13px; margin-right:2px; }
+  .bar button { font-size:13px; padding:4px 10px; }
+  .opts label { display:block; padding:3px 0; cursor:pointer; }
+  .opts .rec { color:var(--gold); font-size:13px; margin-left:6px; }
+  .opts .sub { margin-top:8px; padding-top:6px; border-top:1px dotted var(--line); }
+  textarea { width:100%; min-height:44px; font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); background:#fff; margin-top:6px; }
+  .note { color:var(--mute); font-size:14px; }
+  table { border-collapse:collapse; font-size:13px; font-family:ui-monospace, Menlo, monospace; margin:6px 0; }
+  td, th { border:1px solid var(--line); padding:3px 7px; text-align:right; } th { background:#efe7d6; font-weight:normal; }
+  td:first-child, th:first-child { text-align:left; }
+  img.sheet { width:100%; max-width:968px; display:block; margin:6px 0; border:1px solid var(--line); cursor:zoom-in; }
+  details.more { margin:10px 0 0; font-size:14px; } details.more summary { cursor:pointer; color:var(--mute); }
+  details.done { margin-top:50px; border-top:1px solid var(--line); padding-top:10px; color:var(--mute); font-size:14px; }
+  details.done summary { cursor:pointer; font-size:16px; color:var(--ink); }
+  details.done h4 { margin:16px 0 2px; font-weight:normal; color:var(--ink); }
+  details.done ul { margin:0; padding-left:20px; }
+  #zoom { position:fixed; inset:0; background:rgba(20,18,15,.92); display:none; align-items:center; justify-content:center; z-index:70; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:94vh; }
+  #out { position:fixed; inset:5vh 10vw; background:#fffdf7; border:1px solid var(--ink); z-index:71; display:none; padding:16px; flex-direction:column; gap:8px; }
+  #out textarea { flex:1; font-family:ui-monospace, Menlo, monospace; font-size:13px; }
+  details.done .card { opacity:.85; }
+  pre.cmd { background:#2b2824; color:#f6f1e6; font:13px/1.45 ui-monospace, Menlo, monospace; padding:8px 10px; margin:4px 0; white-space:pre-wrap; word-break:break-all; border-radius:3px; }
+  .cmdrow { display:flex; gap:8px; align-items:flex-start; } .cmdrow pre { flex:1; } .cmdrow button { font-size:13px; padding:4px 10px; margin-top:4px; }
+  .card.todo { border-left-style:dashed; }
+  .kind { font:12px ui-monospace, Menlo, monospace; color:#fff; background:var(--gold); padding:1px 6px; border-radius:2px; }
+  td.l { text-align:left; }
+</style></head><body>
+<header>
+  <h1>Vibesong: the drawn look, Room A</h1>
+  <span class="ver">page drawn-r1-2026-12-03</span>
+  <span class="count" id="count"></span>
+  <button class="primary" onclick="exportAnswers()">Copy my answers</button>
+</header>
+<main>
+  <p class="note">2026-12-03. First in-engine test of the second half's drawn look on one room (FIXTURES / FUNCTIONS, 86.4-94.2), with your idea
+  that the band's actions draw the world into completion. Click a card's video, then <b>V</b> = next version, <b>space</b> = play/pause.
+  Pick an option or write a note, then "Copy my answers" and paste into the chat. Local page, nothing published.</p>
+
+  <div class="card" id="drawn_look" data-off="86.4" data-start="2">
+    <h3><span class="t">86.4-94.2</span> Room A in the drawn look, rendered in Godot</h3>
+    <p class="ctx">Everything in shot is drawn: paper grain, pencil outline, hatching in the shadows, coloured-pencil tint where things are coloured.
+    The sky is a real sky photo (Poly Haven, CC0) redrawn as pencil on paper; the sea is cobalt pencil strokes; the voxel cypresses near the
+    band are swapped for smooth drawn ones. The band, the beam and the letters are unchanged. The current look is the drop as approved (dr5); its
+    last second (93.0-94.2) is a fresh Godot render, because the final cut uses the master dance insert there.
+    Everything sits behind one flag (<code>--look drawn</code>), so the normal renders are untouched.</p>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">current look (dr5)</button><button data-v="1">drawn look</button><button data-v="2">side by side</button></div>
+    <div class="stage"></div>
+    <div class="bar"><span class="lbl">jump</span><button data-t="86.4">86.40 room starts</button><button data-t="86.63">86.63 Jade draws the slab</button><button data-t="88.86">88.86 ship plate</button><button data-t="89.95">89.95 Max's chord</button><button data-t="92.56">92.56 Jade colours the bridge</button>
+      <span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div>
+    <img class="sheet" src="media/held_171.jpg?v=drawn-r1-2026-12-03" alt="87.1 current | drawn">
+    <div class="opts"><label><input type="radio" name="drawn_look" value="0"> Yes: this is the direction for the second half; carry it to the next room<span class="rec">suggested</span></label><label><input type="radio" name="drawn_look" value="1"> Direction is right but push it further toward the concept stills (stronger lines, more paper, less render)</label><label><input type="radio" name="drawn_look" value="2"> Direction is right but pull it back (keep more of the current shading and colour)</label><label><input type="radio" name="drawn_look" value="3"> Not this: keep the current look</label></div><textarea placeholder="Notes (optional)" data-id="drawn_look"></textarea>
+    <details class="more"><summary>Known issues in this first pass</summary><ul>
+      <li>The band are not drawn yet (they keep their current shading with a soft outline). Drawing them is the next step if you like the direction.</li>
+      <li>Grassy ground comes out as heavy stipple, and near walls blurred by depth of field lose their lines and read as blank paper.</li>
+      <li>Only the cypresses near the band are swapped; the voxel walls stay voxel shapes, now drawn.</li>
+      <li>Haze colour in the drop's second half is one fixed blue-grey, not yet tied to the colour script.</li>
+    </ul></details>
+  </div>
+  <div class="card" id="completion" data-off="86.4" data-start="1">
+    <h3><span class="t">86.4-94.2</span> Every band action draws the world into being</h3>
+    <p class="ctx">Fable's rules from the world doc (section 9; still a card on concepts r2): each surface has a structure value (pencil to clean
+    lines to hatching) and a colour value (paper to coloured pencil to full colour), and only a band action on a beat raises them.
+    In this room: the slab is drawn in three strokes on Jade's beats (86.63 / 86.87 / 87.10); the ship plate goes live amber (88.86);
+    the receiver post pops up (89.68); Max's chord sends a cyan ring out from the amp that cleans the room's lines in two beats and wakes the
+    beam's parts (89.95); three small rings on the "hey"s (92.56-93.20); Jade's footsteps colour the bridge as she dances (92.56-94.2);
+    the gate pops up on the solve (94.20). Watch the chord at 0.25x, then look at 90.4: unfinished sketch, clean fixture and working parts
+    should all be readable in one frame.</p>
+    <div class="bar"><span class="lbl">version</span><button data-v="0">current look (dr5)</button><button data-v="1">drawn look</button><button data-v="2">side by side</button></div>
+    <div class="stage"></div>
+    <div class="bar"><span class="lbl">jump</span><button data-t="86.6">86.6 draw x3</button><button data-t="88.8">88.86 plate</button><button data-t="89.6">89.68 receiver</button><button data-t="89.9">89.95 chord ring</button><button data-t="92.5">92.56 hey rings</button><button data-t="93.9">94.20 gate</button>
+      <span class="lbl" style="margin-left:14px">speed</span><button data-r="1">1x</button><button data-r="0.5">0.5x</button><button data-r="0.25">0.25x</button></div>
+    <img class="sheet" src="media/held_270.jpg?v=drawn-r1-2026-12-03" alt="90.4 current | drawn">
+    <img class="sheet" src="media/held_224.jpg?v=drawn-r1-2026-12-03" alt="88.86 current | drawn">
+    <div class="opts"><label><input type="radio" name="completion" value="0"> Reads: approve these rules (f/g, five looks) for the rest of the second half<span class="rec">suggested</span></label><label><input type="radio" name="completion" value="1"> Rules are right but the waves need to be bigger / brighter to read at a glance</label><label><input type="radio" name="completion" value="2"> Too busy: fewer events, only the big beats (draw x3, the chord, the solve)</label><label><input type="radio" name="completion" value="3"> Change the rules (say how in the note)</label></div><textarea placeholder="Notes (optional)" data-id="completion"></textarea>
+  </div>
+  <div class="card" id="sky">
+    <h3><span class="t">sky</span> Pencil sky over a real sky photo</h3>
+    <p class="ctx">The sky photo sets where the sun and clouds are and lights the scene; what you see is it redrawn as blue pencil on paper,
+    clouds left as paper. Three other free skies are downloaded and can be swapped with one flag.</p>
+    <img class="sheet" src="media/held_270.jpg?v=drawn-r1-2026-12-03" alt="sky at 90.4">
+    <div class="opts"><label><input type="radio" name="sky" value="0"> Keep this sky<span class="rec">suggested</span></label><label><input type="radio" name="sky" value="1"> Calmer: fewer, softer pencil clouds</label><label><input type="radio" name="sky" value="2"> Warmer late-afternoon sky (qwantani HDRI)</label><label><input type="radio" name="sky" value="3"> Something else</label></div><textarea placeholder="Notes (optional)" data-id="sky"></textarea>
+  </div>
+</main>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
+<div id="out"><b>Paste this into the chat:</b><textarea id="outText" readonly></textarea><div><button class="primary" onclick="copyOut()">Copy to clipboard</button> <button onclick="document.getElementById('out').style.display='none'">Close</button> <span id="copied" class="note"></span></div></div>
+<script src="../_lib/abswitch.js?v=drawn-r1-2026-12-03"></script>
+<script>
+const V='drawn-r1-2026-12-03';
+const Q={"drawn_look": {"title": "Room A 86.4-94.2 in the drawn look (in Godot)", "opts": ["Yes: this is the direction for the second half; carry it to the next room", "Direction is right but push it further toward the concept stills (stronger lines, more paper, less render)", "Direction is right but pull it back (keep more of the current shading and colour)", "Not this: keep the current look"], "vids": [["current", "current look (dr5)"], ["drawn", "drawn look + completion"], ["sbs", "side by side: current | drawn"]]}, "completion": {"title": "Completion effect: band actions draw the world (Fable's rules, Room A cues)", "opts": ["Reads: approve these rules (f/g, five looks) for the rest of the second half", "Rules are right but the waves need to be bigger / brighter to read at a glance", "Too busy: fewer events, only the big beats (draw x3, the chord, the solve)", "Change the rules (say how in the note)"], "vids": [["current", "current look (dr5)"], ["drawn", "drawn look + completion"], ["sbs", "side by side: current | drawn"]]}, "sky": {"title": "Sky: pencil clouds on paper over the Poly Haven HDRI (kloofendal, CC0)", "opts": ["Keep this sky", "Calmer: fewer, softer pencil clouds", "Warmer late-afternoon sky (qwantani HDRI)", "Something else"], "vids": []}};
+const ids=Object.keys(Q);
+let active=null;
+for(const id of ids){
+  const card=document.getElementById(id), q=Q[id]; if(!q.vids.length)continue;
+  const off=+(card.dataset.off||0), st=+(card.dataset.start||0);
+  const ab=ABSwitch.create({stage:card.querySelector('.stage'),version:V}); const vs=[]; let ia=st, rate=1;
+  const ctl={next:()=>go((ia+1)%vs.length),toggle:()=>ab.toggle()};
+  q.vids.forEach(([k,l])=>{const v=document.createElement('video'); v.controls=true; v.loop=true; v.setAttribute('src','media/'+k+'.mp4?v='+V); ab.add(v,l); vs.push(v);
+    v.addEventListener('play',()=>{if(v.playbackRate!==rate)v.playbackRate=rate; active=ctl;});});
+  ab.start(vs[st]);
+  const btn=card.querySelectorAll('button[data-v]');
+  function go(i){ia=i; ab.show(vs[i]); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); active=ctl;}
+  btn.forEach((b,i)=>b.onclick=()=>go(i)); btn.forEach((b,k)=>b.setAttribute('aria-pressed',k===st));
+  card.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{active=ctl; ab.jump(+b.dataset.t-off);});
+  const rb=card.querySelectorAll('button[data-r]');
+  rb.forEach(b=>b.onclick=()=>{rate=+b.dataset.r; for(const v of vs)v.playbackRate=rate; rb.forEach(x=>x.setAttribute('aria-pressed',x===b));}); rb[0].setAttribute('aria-pressed',true);
+  card.querySelector('.stage').addEventListener('click',()=>{active=ctl;});
+  if(!active)active=ctl;
+}
+document.addEventListener('keydown',e=>{if(!active||e.repeat||e.ctrlKey||e.metaKey||e.altKey||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key==='v'||e.key==='V'){active.next(); e.preventDefault();} else if(e.key===' '&&!/BUTTON|VIDEO/.test(e.target.tagName)){active.toggle(); e.preventDefault();}});
+const KEY='vibesong-open-decisions-'+V;
+let state=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!state){state={}; // carry over anything typed on the old pages
+  for(const k of []){try{Object.assign(state,JSON.parse(localStorage.getItem(k)||'{}'));}catch(e){}}}
+for(const k of Object.keys(state))if(!Q[k])delete state[k];
+const answered=id=>{const s=state[id]||{}; return s.choice!==undefined||(s.note||'').trim();};
+const mark=()=>{let n=0; for(const id of ids){const a=!!answered(id); document.getElementById(id).classList.toggle('answered',a); n+=a;} document.getElementById('count').textContent=n+' of '+ids.length+' answered';};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state)); mark();};
+for(const id of ids){const card=document.getElementById(id), s=state[id]||{};
+  if(s.choice!==undefined){const r=card.querySelector('input[type=radio][value="'+s.choice+'"]'); if(r)r.checked=true;}
+  card.querySelector('textarea[data-id]').value=s.note||'';
+  card.addEventListener('change',e=>{if(e.target.type==='radio'){(state[id]||={}).choice=+e.target.value; save();}});
+  card.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){(state[id]||={}).note=e.target.value; save();}});}
+mark();
+document.querySelectorAll('img.sheet').forEach(im=>im.onclick=()=>{const z=document.getElementById('zoom'); z.querySelector('img').src=im.src; z.style.display='flex';});
+function copyText(t,done){const fb=()=>{const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb); else fb();}
+document.querySelectorAll('button.cp').forEach(b=>b.onclick=()=>copyText(b.parentNode.querySelector('pre').textContent,()=>{b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1500);}));
+function exportAnswers(){
+  const lines=['Decisions (docs/pages/drawn_look_local, page '+V+'):'];
+  for(const id of ids){const s=state[id]||{}, note=(s.note||'').trim();
+    const ans=s.choice!==undefined?Q[id].opts[s.choice]:(note?'(no option picked)':'(not answered)');
+    lines.push('- '+Q[id].title+': '+ans+(note?' — '+note.replace(/\n+/g,' / '):''));}
+  document.getElementById('outText').value=lines.join('\n'); document.getElementById('out').style.display='flex'; document.getElementById('copied').textContent='';
+}
+function copyOut(){const t=document.getElementById('outText'); t.select(); copyText(t.value,()=>document.getElementById('copied').textContent='Copied.');}
+</script></body></html>

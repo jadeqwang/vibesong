@@ -1,0 +1,513 @@
+{
+ "about": "Room A 86.4-94.2 world-completion cues (Fable world doc 9.6)",
+ "base_f": 0.0,
+ "base_g": 0.0,
+ "sky": {
+  "t": [
+   86.4,
+   86.5
+  ],
+  "complete": [
+   1.0,
+   1.0
+  ]
+ },
+ "replace": [
+  "avenue_0",
+  "avenue_1",
+  "avenue_2",
+  "avenue_3",
+  "avenue_4",
+  "avenue_5",
+  "avenue_6",
+  "avenue_7",
+  "avenue_8"
+ ],
+ "events": [
+  {
+   "t0": -100.0,
+   "pos": [
+    17.3,
+    0.6,
+    1.5
+   ],
+   "radius": 20.0,
+   "speed": 10000.0,
+   "target": 0.5,
+   "chan": "f",
+   "tag": "state:sketch"
+  },
+  {
+   "t0": 86.63,
+   "pos_of": [
+    "rooma_carve_fixtures",
+    "rooma_carve_functions",
+    "rooma_carve_functions_floor"
+   ],
+   "radius": 2.2,
+   "speed": 14.0,
+   "target": 0.0,
+   "chan": "g",
+   "tint": [
+    1.0,
+    0.15,
+    0.15
+   ],
+   "tag": "draw:tint"
+  },
+  {
+   "t0": 86.87,
+   "pos_of": [
+    "rooma_carve_fixtures",
+    "rooma_carve_functions",
+    "rooma_carve_functions_floor"
+   ],
+   "radius": 2.2,
+   "speed": 14.0,
+   "target": 0.0,
+   "chan": "g",
+   "tint": [
+    0.393,
+    1.0,
+    0.15
+   ],
+   "tag": "draw:tint"
+  },
+  {
+   "t0": 87.1,
+   "pos_of": [
+    "rooma_carve_fixtures",
+    "rooma_carve_functions",
+    "rooma_carve_functions_floor"
+   ],
+   "radius": 2.2,
+   "speed": 14.0,
+   "target": 0.0,
+   "chan": "g",
+   "tint": [
+    0.15,
+    0.636,
+    1.0
+   ],
+   "tag": "draw:tint"
+  },
+  {
+   "t0": 88.86,
+   "pos_of": [
+    "rooma_plate_base",
+    "rooma_plate_slab",
+    "rooma_plate_edge0",
+    "rooma_plate_edge1",
+    "rooma_plate_edge2",
+    "rooma_plate_edge3"
+   ],
+   "radius": 1.6,
+   "speed": 4.0,
+   "target": 0.6,
+   "chan": "g",
+   "tint": [
+    1.0,
+    0.62,
+    0.15
+   ],
+   "tag": "ship"
+  },
+  {
+   "t0": 89.95,
+   "pos_of": [
+    "rooma_amp_cab"
+   ],
+   "radius": 14.0,
+   "speed": 17.0,
+   "target": 1.0,
+   "chan": "f",
+   "tint": [
+    0.15,
+    0.75,
+    1.0
+   ],
+   "tag": "chord"
+  },
+  {
+   "t0": 92.56,
+   "pos_of": [
+    "rooma_amp_cab"
+   ],
+   "radius": 5.0,
+   "speed": 12.0,
+   "target": 1.0,
+   "chan": "f",
+   "tint": [
+    0.15,
+    0.75,
+    1.0
+   ],
+   "tag": "chord:hey"
+  },
+  {
+   "t0": 92.56,
+   "pos": [
+    16.848428169014085,
+    -0.04955492957746477,
+    0.3191887323943662
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    1.0,
+    0.15,
+    0.15
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 92.697,
+   "pos": [
+    17.025735211267605,
+    0.02476619718309847,
+    0.46852957746478874
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    1.0,
+    0.879,
+    0.15
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 92.834,
+   "pos": [
+    17.17399436619718,
+    0.1327549295774647,
+    0.5770366197183099
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    0.393,
+    1.0,
+    0.15
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 92.9,
+   "pos_of": [
+    "rooma_amp_cab"
+   ],
+   "radius": 5.0,
+   "speed": 12.0,
+   "target": 1.0,
+   "chan": "f",
+   "tint": [
+    0.15,
+    0.75,
+    1.0
+   ],
+   "tag": "chord:hey"
+  },
+  {
+   "t0": 92.971,
+   "pos": [
+    17.352856338028168,
+    0.07885070422535212,
+    0.6911549295774648
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    0.15,
+    1.0,
+    0.636
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 93.108,
+   "pos": [
+    17.561622535211267,
+    -0.01859154929577478,
+    0.8150535211267605
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    0.15,
+    0.636,
+    1.0
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 93.2,
+   "pos_of": [
+    "rooma_amp_cab"
+   ],
+   "radius": 5.0,
+   "speed": 12.0,
+   "target": 1.0,
+   "chan": "f",
+   "tint": [
+    0.15,
+    0.75,
+    1.0
+   ],
+   "tag": "chord:hey"
+  },
+  {
+   "t0": 93.245,
+   "pos": [
+    17.739515492957747,
+    -0.026366197183098627,
+    0.9236281690140844
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    0.393,
+    0.15,
+    1.0
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 93.382,
+   "pos": [
+    17.835718309859157,
+    0.11136901408450706,
+    0.9987380281690141
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    1.0,
+    0.15,
+    0.879
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 93.519,
+   "pos": [
+    17.909430985915492,
+    0.15670985915492952,
+    1.0708957746478873
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    1.0,
+    0.15,
+    0.15
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 93.656,
+   "pos": [
+    17.95549295774648,
+    0.09110985915492953,
+    1.1211042253521126
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    1.0,
+    0.879,
+    0.15
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 93.793,
+   "pos": [
+    17.95549295774648,
+    0.09110985915492953,
+    1.1211042253521126
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    0.393,
+    1.0,
+    0.15
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 93.93,
+   "pos": [
+    17.95549295774648,
+    0.09110985915492953,
+    1.1211042253521126
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    0.15,
+    1.0,
+    0.636
+   ],
+   "tag": "colour:jade"
+  },
+  {
+   "t0": 94.067,
+   "pos": [
+    17.95549295774648,
+    0.09110985915492953,
+    1.1211042253521126
+   ],
+   "radius": 1.4,
+   "speed": 4.0,
+   "target": 0.5,
+   "chan": "g",
+   "tint": [
+    0.15,
+    0.636,
+    1.0
+   ],
+   "tag": "colour:jade"
+  }
+ ],
+ "objects": [
+  {
+   "ids": [
+    "rooma_carve_fixtures",
+    "rooma_carve_functions",
+    "rooma_carve_functions_floor"
+   ],
+   "tag": "slab",
+   "steps": [
+    {
+     "t": 86.63,
+     "f": 0.34
+    },
+    {
+     "t": 86.87,
+     "f": 0.67
+    },
+    {
+     "t": 87.1,
+     "f": 1.0
+    },
+    {
+     "after": "chord",
+     "g": 0.5
+    }
+   ],
+   "hold_f": true
+  },
+  {
+   "ids": [
+    "rooma_plate_base",
+    "rooma_plate_slab",
+    "rooma_plate_edge0",
+    "rooma_plate_edge1",
+    "rooma_plate_edge2",
+    "rooma_plate_edge3"
+   ],
+   "tag": "plate",
+   "steps": [
+    {
+     "t": 88.86,
+     "f": 1.0,
+     "g": 1.0
+    }
+   ]
+  },
+  {
+   "ids": [
+    "rooma_recv_base",
+    "rooma_recv_post",
+    "rooma_recv_ring",
+    "rooma_recv_gem",
+    "rooma_recv_fin",
+    "rooma_socket_ring",
+    "rooma_socket_box",
+    "rooma_socket_hole"
+   ],
+   "tag": "receiver",
+   "pop": 89.68,
+   "hold_f": true,
+   "steps": [
+    {
+     "after": "chord",
+     "f": 1.0,
+     "g": 0.5
+    }
+   ]
+  },
+  {
+   "ids": [
+    "rooma_strut_bar",
+    "rooma_strut_cup",
+    "rooma_strut_gem",
+    "rooma_strut_fin",
+    "rooma_amp_cab",
+    "rooma_amp_grille",
+    "rooma_amp_stripe",
+    "rooma_amp_lens",
+    "rooma_amp_knob",
+    "rooma_cable0",
+    "rooma_cable1",
+    "rooma_cable2",
+    "rooma_cable3",
+    "rooma_cable4",
+    "rooma_cable5",
+    "rooma_cable6",
+    "rooma_cable7",
+    "rooma_cable8",
+    "rooma_cable9",
+    "rooma_cable10",
+    "rooma_cable11",
+    "rooma_cable12",
+    "rooma_cable13"
+   ],
+   "tag": "beam path",
+   "steps": [
+    {
+     "after": "chord",
+     "g": 0.5
+    }
+   ]
+  },
+  {
+   "ids": [
+    "rooma_gate_postL",
+    "rooma_gate_postR",
+    "rooma_gate_lintel",
+    "rooma_gate_lamp0",
+    "rooma_gate_lamp1",
+    "rooma_gate_lamp2",
+    "rooma_gate_field"
+   ],
+   "tag": "gate",
+   "pop": 94.2,
+   "hold_f": true
+  }
+ ]
+}
