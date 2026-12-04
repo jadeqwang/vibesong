@@ -28,3 +28,4 @@ Animation: Opus 5.5 and a supporting cast of Veo 3.1, GPT Image 2.5, Nano Banana
 
 **Mesh sources:**
 - MakeHuman base mesh hands (via MPFB), CC0: Jade's grafted hands on jade.glb / jade_down.glb (2026-12-02, bakeoff/common/tools/hand_graft.py).
+- MakeHuman base mesh, eyes, teeth, tongue and shape targets (via MPFB2), CC0 1.0: base of Jade's rebuilt animatable head (bakeoff/face_mh, 2026-12-03; licence checked in base.obj / .mhclo headers, makehuman_system_assets.json, MakeHuman LICENSE.md; no credit required). MPFB2 (GPL-3) and Faceit (paid add-on) used as tools only.

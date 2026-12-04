@@ -1,0 +1,71 @@
+{
+ "name": "jade",
+ "macro": {
+  "gender": 0.0,
+  "age": 0.42,
+  "weight": 0.45,
+  "muscle": 0.35,
+  "race": {
+   "asian": 1.0,
+   "caucasian": 0.0,
+   "african": 0.0
+  }
+ },
+ "pre": {
+  "l-eye-scale-incr": 0.6,
+  "r-eye-scale-incr": 0.6,
+  "l-eye-height2-incr": 0.5,
+  "r-eye-height2-incr": 0.5,
+  "head-round": 0.5,
+  "head-age-decr": 0.8,
+  "chin-prominent-decr": 0.5,
+  "nose-scale-horiz-decr": 0.6,
+  "nose-scale-vert-decr": 0.6,
+  "nose-scale-depth-decr": 0.6,
+  "nose-flaring-decr": 0.8,
+  "mouth-scale-horiz-decr": 0.3,
+  "l-eye-bag-decr": 1.0,
+  "r-eye-bag-decr": 1.0
+ },
+ "neck_cut": 0.2,
+ "src_glb": "/home/jade/Documents/vibesong/bakeoff/common/characters/jade_down.glb",
+ "target_obj": "/home/jade/Documents/vibesong/bakeoff/remesh_spike/qw/jade/jade_clean.obj",
+ "char_front": [
+  0.0067,
+  1.418,
+  0.17
+ ],
+ "fit": {
+  "anchor_behind": 0.05,
+  "fade_r": 0.045,
+  "margin_tol": 0.003,
+  "soften": [
+   [
+    4,
+    0.014,
+    12
+   ]
+  ],
+  "target_smooth": 6,
+  "teeth_behind": 0.005,
+  "close_mouth": 0.0025,
+  "symmetry_fill": 1.0,
+  "interior_clear": 0.002
+ },
+ "assemble": {
+  "neck_keep": 0.045,
+  "eye_zone": 0.0025,
+  "brow_zone": 0.0035,
+  "brow_grow": 0.002,
+  "lip_zone": 0.006
+ },
+ "review": {
+  "turn_frames": 48
+ },
+ "texclean": {
+  "skin_tol": 0.085,
+  "lum_ratio": 0.86,
+  "delight": 1.0,
+  "fill_sigma": 40
+ }
+}
