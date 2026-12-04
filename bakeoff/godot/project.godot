@@ -5,6 +5,8 @@ config/name="bakeoff_82_86"
 run/main_scene="res://main.tscn"
 
 [display]
+
+window/size/no_focus=true
 window/size/viewport_width=960
 window/size/viewport_height=540
 

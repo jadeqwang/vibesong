@@ -5,6 +5,8 @@ config/name="godot_look"
 run/main_scene="res://look/main.tscn"
 
 [display]
+
+window/size/no_focus=true
 window/size/viewport_width=960
 window/size/viewport_height=540
 window/vsync/vsync_mode=0
