@@ -1,0 +1,34 @@
+{
+ "id": "fm3_jade_trip_C",
+ "hero": "jade",
+ "take": "takes/cmu_69_68.take.json",
+ "scale": "auto",
+ "map": [
+  [
+   4.2,
+   103.575
+  ],
+  [
+   5.6,
+   104.75
+  ],
+  [
+   6.3,
+   105.35
+  ]
+ ],
+ "yaw_deg": 136.8,
+ "anchors": [
+  {
+   "src": 5.6,
+   "joint": "hipmid",
+   "xz": [
+    22.168,
+    10.98
+   ],
+   "w": 1.0
+  }
+ ],
+ "ground_ref": "/home/jade/Documents/vibesong/bakeoff/act3_cast/takes/v2_roomB_jade.json",
+ "_note": "fm3: CMU 69_68 bend-over set-down (right hand plants). Standing hold 103.58-104.0 (FP), bend to bottom 104.75, rise to 105.35. rates 1.19 / 1.17"
+}

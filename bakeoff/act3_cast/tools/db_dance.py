@@ -14,13 +14,17 @@ SPOTS = json.load(open(f'{R}/db/spots.json'))
 C0, D0 = 113.65, 116.885             # hard switches between the frames around W's cuts s195|s196 (113.633|113.667) and s292|s293 (116.867|116.9) (bars 69 / 71)
 # id: (hero, cmu trial, src_from, src_to, song_from, song_to, per_beat, rate_range)
 DANCES = {
-    'db_c_jade':    ('jade',    '55_27', 6.8, 12.0, C0 - 0.08, D0 + 0.08, 1.0, [0.8, 1.35]),    # the 'ant' side-to-side, arms bent
+    # fm3 2026-12-03 (Jade: M3 Running Man + R2 both good; Charlie CM3 Slide + CM4 Moonwalk both good) -> Mixamo picks; was CMU 55_27 / 141_12
+    'db_c_jade':    ('jade',    'mx_jade_running_man', 1.0, 6.2, C0 - 0.08, D0 + 0.08, 1.0, [0.8, 1.35]),    # Mixamo Running Man (in place)
+    # 'db_c_jade':  ('jade',    '55_27', 6.8, 12.0, C0 - 0.08, D0 + 0.08, 1.0, [0.8, 1.35]),    # the 'ant' side-to-side, arms bent
     'db_c_max':     ('max',     '93_08', 0.3, 4.6, C0 - 0.08, D0 + 0.08, 0.5, [0.8, 1.3]),      # Charleston (kicks on the 8ths)
-    'db_c_charlie': ('charlie', '141_12', 0.6, 4.7, C0 - 0.08, D0 + 0.08, 1.0, [0.75, 1.25]),   # the Twist
+    'db_c_charlie': ('charlie', 'mx_charlie_moonwalk_hiphop', 1.0, 6.2, C0 - 0.08, D0 + 0.08, 1.0, [0.75, 1.25]),   # Mixamo Moonwalk (travels back)
+    # 'db_c_charlie': ('charlie', '141_12', 0.6, 4.7, C0 - 0.08, D0 + 0.08, 1.0, [0.75, 1.25]),   # the Twist
     'db_d_jade':    ('jade',    '143_35', 0.5, 10.0, D0 - 0.08, 119.1, 1.0, [0.8, 1.3]),        # UNISON: the Macarena, one move per beat
     'db_d_max':     ('max',     '143_35', 0.5, 10.0, D0 - 0.08, 119.1, 1.0, [0.8, 1.3]),
     'db_d_charlie': ('charlie', '143_35', 0.5, 10.0, D0 - 0.08, 119.1, 1.0, [0.8, 1.3]),
 }
+TRAVEL = {'db_c_charlie'}   # dances whose travel IS the move (moonwalk): hips pinned to the spot at the start only, not mid / end
 
 
 def run(c):
@@ -65,7 +69,7 @@ def recontact(path):
 def build(did):
     h, trial, s0, s1, t0, t1, pb, rr = DANCES[did]
     os.makedirs(f'{R}/out/db', exist_ok=True); tmp = f'{R}/out/db/{did}'
-    src = f'{FM}/cmu_{trial}.take.json'
+    src = f'{FM}/{trial}.take.json' if not trial[0].isdigit() else f'{FM}/cmu_{trial}.take.json'   # CMU trial number or a take name (mx_*, rk_*)
     print(run([PY, f'{PT}/take_tempo.py', '--take', src, '--out', f'{tmp}.tempo.json', '--src-from', s0, '--src-to', s1, '--song-from', t0, '--song-to', t1,
                '--beats', *[b for b in BEATS if t0 - 1 < b < t1 + 1], '--per-beat', pb, '--rate-range', *rr, '--snap', 0.06, '--report', f'{tmp}.tempo.report.json']))
     T = json.load(open(f'{tmp}.tempo.json'))
@@ -74,7 +78,8 @@ def build(did):
     s = s100 * l100 / leg(T)
     yaw = SPOTS['heading_c' if did.startswith('db_c') else 'heading_d'] - heading(T)
     x, z = SPOTS[h]
-    marks = sum([['--mark', tm, x, z, w] for tm, w in ((t0 + 0.08, 4.0), (0.5 * (t0 + t1), 1.0), (t1 - 0.1, 1.0))], [])
+    mk = ((t0 + 0.08, 4.0),) if did in TRAVEL else ((t0 + 0.08, 4.0), (0.5 * (t0 + t1), 1.0), (t1 - 0.1, 1.0))
+    marks = sum([['--mark', tm, x, z, w] for tm, w in mk], [])
     print(run([PY, f'{PT}/take_fit.py', '--take', f'{tmp}.tempo.json', '--out', f'{R}/takes/{did}.json', '--scale', s, '--hipmid', '--fix-yaw', '--yaw', yaw,
                '--ground-ref', f'{R}/takes/st_t1_{h}.json', '--report', f'{tmp}.fit.report.json'] + marks)[-400:])
     print('RECONTACT', recontact(f'{R}/takes/{did}.json'))

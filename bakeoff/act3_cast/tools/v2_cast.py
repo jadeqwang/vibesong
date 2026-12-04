@@ -185,8 +185,9 @@ def apply(h, c, tm, R):
                             'prefixes': ['Spring_'], 'meshes': ['hair']})
         # FP: her eyes onto W's eye camera (the engine eye rig floats ~0.27 m over the smooth head): a placement offset for the FP shot only
         # (hard cuts both sides; legs out of frame), measured by tools/v2_fp_offset.py -> cast/v2_fp_offset.json
-        if os.path.exists(f'{R}/cast/v2_fp_offset.json'):
-            FO = json.load(open(f'{R}/cast/v2_fp_offset.json'))
+        FOP = os.environ.get('FP_OFFSET_JSON', f'{R}/cast/v2_fp_offset.json')   # (fm3) a review cast's own per-frame eye track (free_mocap tools/fm3_fp_track.py)
+        if os.path.exists(FOP):
+            FO = json.load(open(FOP))
             if FO.get('windows') and os.environ.get('MS_OFF') != '1':   # (ms) piecewise eye track (motion_swap/tools/fp_track.py), cross-faded
                 for k_, (a_, b_, v_) in enumerate(FO['windows']):
                     c.setdefault('offsets', []).append({'vector': v_, 'window': [a_, b_], 'blend_s': 0.005 if k_ == 0 else FO.get('windows_blend_s', 0.08)})
@@ -194,7 +195,7 @@ def apply(h, c, tm, R):
             split_contacts(tm, RB['fp'])   # the feet re-lock at both snaps (cuts)
         # the plant in first person (104.58 -> the K cut 104.803): the eye rig dips onto the socket and her forearms swing through the lens
         # (a white sleeve filling the frame); the master shows no hands there either (only the tripod coming down) -> not drawn
-        c.setdefault('hidden', []).append([104.58, RB['fp'][1]])
+        c.setdefault('hidden', []).append([float(os.environ.get('FP_HIDE_FROM', 104.58)), RB['fp'][1]])   # (fm3) FP_HIDE_FROM: earlier for mocap set-downs that dip sooner
         c['anchors']['pencil_tip_r'] = {'palm': 'Right', 'offset': list(np.round(tip, 4))}
         if MS_POKE['dip_m']:   # (ms) motion swap: the canonical (upright Elated) body dips into the poke: a body offset down, the feet IK
             # keeps the soles on the terrace, so the knees bend (a real crouch) and the graphite tip reaches the cog (it stopped short)

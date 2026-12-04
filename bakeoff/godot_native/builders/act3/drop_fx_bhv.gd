@@ -59,6 +59,7 @@ var nodes := {}          # smooth cast nodes {jade|charlie|max: PlaythruCharacte
 var src := "auto"
 var lens := []
 var jack := []
+var plug_mode := "hand_r"
 var rig := []            # firefly parts [{name, parent, p, q, s, mesh}] in parent-first order
 var ids := []
 
@@ -76,6 +77,7 @@ func setup(c: Dictionary) -> void:
 	nodes = c.get("smooth_nodes", {})
 	if not nodes.is_empty(): print("[drop_fx_bhv] live anchors from the smooth cast: %s" % [nodes.keys()])
 	src = str(c.get("fx_src", "auto"))
+	plug_mode = str(c.get("max_plug", "hand_r"))   # (fm3) --max_plug hand_r (default) | hand_l (left hand plugs) | pre (cable already in the jack)
 	var fj = JSON.parse_string(FileAccess.get_file_as_string(FF_RIG))
 	rig = fj["parts"]
 	ids = []
@@ -311,8 +313,9 @@ func _cable(S, tc: float):
 	var gj = anchor("max", "strum", tc)
 	if gj == null: gj = anchor("max", "hand_r", tc)
 	var ab = null; var sag := 10.0
-	if tc >= LZ["plug"] and tc < CABLE_END: ab = [gj, jack]
-	elif tc >= PLUG_T0 and tc < LZ["plug"]: ab = [gj, anchor("max", "hand_r", tc)]; sag = 5.0
+	var t_in: float = PLUG_T0 if plug_mode == "pre" else float(LZ["plug"])
+	if tc >= t_in and tc < CABLE_END: ab = [gj, jack]
+	elif tc >= PLUG_T0 and tc < LZ["plug"]: ab = [gj, anchor("max", "hand_l" if plug_mode == "hand_l" else "hand_r", tc)]; sag = 5.0
 	if ab == null or ab[0] == null or ab[1] == null: return null
 	var segs := Beam.sag_segments(ab[0], ab[1], sag, 14, 0.3)   # = R.setCable (rooma_w.cable_xf)
 	for k in 14: S.set_visible("rooma_cable%d" % k, true); S.set_matrix("rooma_cable%d" % k, Beam.matrix(segs[k], 1.0))

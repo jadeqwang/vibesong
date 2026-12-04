@@ -1,0 +1,32 @@
+[
+ {
+  "id": "foot_qa",
+  "t": "tripod feet",
+  "title": "The tripod feet: yes, I can see it, and the computer now checks for it",
+  "ctx": "Yes, I can see it. In close-up frames at full rate, take A's rear foot rolls up onto its toe as she squats, turns out against her body, then wobbles from frame to frame at the bottom: the sole flashes dark, then white (about 6.9-7.4 s in the clip). Two causes, both real. (1) The recording itself: the actor squats on his toes and his foot turns out about 50 degrees; the other foot jitters about 10 degrees back and forth (marker noise). (2) Our retarget made it worse on every take: it snapped each foot flat and back whenever 'foot on the floor' flickered. <b>That is fixed for all takes</b> (in playthru's retarget). A still fails, because its problem is in the recording. B and C pass, and so do all the dances and other picks. <br><b>Automatic check</b> (reusable, in playthru: qa/tools/foot_orient.py): it measures how far each foot turns out against the hips, and repeated back-and-forth kinks of the foot (the flutter), both on the raw mocap and on the character, and rejects takes over the limit. The limits are set so that the take you flagged fails and B, C and the Mixamo put-down pass. Verdicts (PASS/WARN/FAIL; 'old blend' = before the retarget fix):<table class=\"qa\"><tr><th>take</th><th>mocap / on Jade or cast</th><th>old blend</th></tr><tr><td>Tripod A (CMU 69_70, what you flagged)</td><td>FAIL/FAIL</td><td>FAIL</td></tr><tr><td>Tripod B (CMU 69_72 stoop)</td><td>PASS/PASS</td><td>FAIL</td></tr><tr><td>Tripod C (CMU 69_68 bend-over)</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Tripod E (Mixamo Putting Down)</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Poke (CMU 69_73, used part)</td><td>PASS/PASS</td><td>WARN</td></tr><tr><td>Max power chord (Mixamo Guitar Playing)</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Max Room B plug (CMU 62_24, in scene)</td><td>PASS/PASS</td><td>FAIL</td></tr><tr><td>Jade dance M3 Running Man</td><td>PASS/PASS</td><td>FAIL</td></tr><tr><td>Jade dance R2</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Charlie CM3 Slide</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Charlie CM4 Moonwalk</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Battle: Jade Running Man, fitted</td><td>PASS/PASS</td><td>FAIL</td></tr><tr><td>Battle: Charlie Moonwalk, fitted</td><td>PASS/PASS</td><td>WARN</td></tr><tr><td>Max Charleston</td><td>WARN/WARN</td><td>WARN</td></tr><tr><td>Jade one-hand vault (Mixamo)</td><td>PASS/PASS</td><td>WARN</td></tr><tr><td>fm2 in-scene tripod carry (2.2x sped up)</td><td>FAIL/FAIL</td><td>FAIL</td></tr></table>Video: close-up of the feet: A with the old retarget (what you saw) | A fixed | B | C. Use the 0.25x button. The in-scene tripod with B and C is on the next card.",
+  "vids": [
+   [
+    "fm3_feet",
+    "A old | A fixed | B stoop | C bend-over (feet close-up)"
+   ]
+  ],
+  "opts": [
+   "Good: use the check on every take from now on",
+   "I still see flutter in B or C (say where)"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "dance_picks",
+  "t": "battle dance",
+  "title": "Dances: I picked Running Man for Jade and Moonwalk for Charlie (both already in the battle data)",
+  "ctx": "You liked two for each, so I picked one. <b>Jade: M3 Mixamo Running Man</b>: it stays on her spot (20 cm of drift) and reads as a party move from far away. R2 wanders about 35 cm and is less distinct. <b>Charlie: CM4 Moonwalk</b>: Slide travels 1.4 m sideways along the band line, into Max's space. The Moonwalk travels backwards (upstage), so I let it keep its travel instead of pinning him to the spot. Both pass the foot check (table above). They are built into the battle's dance data, segment 113.65-116.9 (the old CMU picks are kept as comments). The battle is NOT re-rendered yet: the GPU is busy with your character model tonight. It will show up the next time the battle renders. No video here: you have seen both moves on fm2.",
+  "vids": [],
+  "opts": [
+   "OK",
+   "Swap Jade to R2",
+   "Swap Charlie to Slide (pinned on his spot)"
+  ],
+  "rec": 0
+ }
+]

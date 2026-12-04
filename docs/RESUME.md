@@ -1,3 +1,8 @@
+## NIGHT 2026-12-03 -> 12-04 (coordinator)
+Running: (1) Fable r12 Jade character from scratch, TOP PRIORITY (docs/briefs/jade_character_r12_fable.md, engine/checkpoints/jade_char_r12.md);
+(2) Opus mocap fm3 (yields GPU; engine/checkpoints/free_mocap.md). Queued: concepts build r12 (docs/briefs/concepts_build_r12.md) starts
+when mocap finishes. Decisions logged at the bottom of docs/decisions.md. Then commit + push both repos.
+
 # Resume runbook (V4 2026-10-18 is current; ROUND 10 handoff is current; older blocks below are history)
 
 ## 2026-12-03 ROUND 11 HANDOFF: READ docs/handoff_2026-12-03_round11.md FIRST

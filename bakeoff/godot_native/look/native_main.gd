@@ -499,6 +499,7 @@ func _build_bhv() -> void:
 	for S in smooth_heroes: sn[str(S.id) if str(S.get("id")) != "" else str(S.name).trim_prefix("smooth_")] = S   # (dropfx) by character id (node names get de-duplicated)
 	ctx["smooth_nodes"] = sn
 	if A.has("fx_src"): ctx["fx_src"] = A["fx_src"]
+	if A.has("max_plug"): ctx["max_plug"] = A["max_plug"]   # (fm3) drop_fx_bhv cable: hand_r | hand_l | pre
 	bhv_mods = BHV.modules()
 	for m in bhv_mods: m.setup(ctx)
 	bhv_S = SState.new()

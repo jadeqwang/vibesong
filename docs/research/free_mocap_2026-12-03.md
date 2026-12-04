@@ -165,3 +165,25 @@ indirectly): keep video-model settings that don't train on our uploads.
   - GentleSwaying / DancingMedium / NPC_DancingParty as Jade and Charlie dance options
   - DoTheTwist vs CMU Twist for Charlie
   - DoTheRobot for the bugs (noted for the battle agent; not rendered on the bug cast here)
+
+## fm3 (2026-12-03 late): automatic foot splay / flutter QA, and what it found
+Jade (page fm2): on the tripod set-down the feet "rotate outward like a butterfly stretch" then "flutter like tissue paper in the wind".
+New reusable check in playthru: `qa/tools/foot_orient.py` (library `qa/playthru_qa/footorient.py`, thresholds `foot_orient` in
+`qa/thresholds.json`, self-test `qa/tests/test_footorient.py`). It runs on a take (source) and on the same take retargeted onto a cast glb,
+at the 30 fps render rate: SPLAY (foot vs pelvis heading), SWING (largest outward turn of a low foot within 1 s, world or vs pelvis),
+FLUTTER (3rd-largest kink = second-difference angle of the foot frame inside 0.34 s: one kink is a step, repeated kinks are a rattle),
+TWIST (foot vs bent knee). Profiles: `planted` (carry / set-down / plug: all graded) and `dance` (pivots are the move: flutter only, looser).
+Run over the picks: `bakeoff/free_mocap/tools/fm3_foot_qa.py specs/fm3/foot_qa.json out/fm3/foot_qa` -> out/fm3/foot_qa.md.
+
+Findings (both halves were real):
+1. SOURCE (CMU 69_70, tripod A): the rear foot turns out ~50 deg against the body as the actor squats on his toes (heel up, no contact),
+   and the other foot rattles +-10 deg at 600-1000 deg/s around 7.0-7.3 s (marker noise at the bottom of the squat). knee_in.py moved
+   the knees, not the feet, so it could not fix this. Verdict FAIL (swing 56, flutter 8.2). Other takes pass: B 69_72, C 69_68, D 115_06,
+   E Mixamo Putting Down.
+2. RETARGET (all takes): the flat-foot contact blend snapped each foot flat and back whenever the contact flag flickered (600-1500 deg/s
+   spikes in squats; a kicked-back foot in Mixamo Running Man spun 10000 deg/s when its yaw flipped). Fixed in playthru motion/retarget.py:
+   contact-flag hysteresis (clean_flags) + flat_gate (only feet the actor already has within 15-35 deg of flat are flattened);
+   `--flat_legacy` reproduces the old behaviour. The retarget now adds ~no flutter (69_72 7.3 -> 3.6, 69_68 4.7 -> 2.0, Running Man foot
+   kink 113 -> 11 deg). Side effect: heel-up / pointed feet keep their mocap pitch (part of the "retarget flattens foot pitch" debt).
+3. TIME-WARP: fitting a set-down 2.2x faster (fm2 in-scene trip_bc) multiplies per-frame kinks (in-scene take FAIL even with the fix):
+   keep warps gentle (<= ~1.3x).

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fm3_jade_tripod",
+  "t": "102.85-105.6",
+  "title": "Jade's tripod set-down in the scene: B (stoop) or C (bend-over)? Both pass the new foot check",
+  "ctx": "You liked B (CMU 69_72 stoop) and C (CMU 69_68 bend-over) in the grey room, and asked for a take whose feet don't turn out and flutter. Both are now in the real scene (version 1 = B, version 2 = C; left = now). Same pick-up as before (CMU 69_70's walk-in, which passes); the old carry + set-down piece is gone. It FAILED the check: the 69_70 actor's rear foot turns out 51-56 deg in a second (your 'butterfly'), his other foot rattles about 10 deg back and forth at the bottom (flutter 8.2 deg, limit 7), and we had sped it up 2.2x, which made it worse. The new pieces play at 1.2x (B) and 1.2x (C). Check results: B: PASS on the source, WARN on our retarget only at its first frame (103.58, hidden by the cut into first person); feet turn out at most 20 deg, swing 19 deg, flutter 4.0 deg. C: PASS everywhere; turn-out 6/32 deg (the right foot stands a little turned out the whole time, it doesn't swing), swing 18 deg, flutter 0.5 deg. I watched the frames after the cut at full rate (104.8-105.5, the part you see in third person): feet planted, pointing forward, no turn-out, no flutter, in both. Also fixed: the first-person camera no longer ends up inside her body (in the last version her body and big white sleeves filled the lens). While the camera is her eyes (103.58-104.80) she is not drawn at all, like an FPS view: the first-person frames now look the same as now. The set-down bottom itself (104.6-104.8) is inside that first-person shot, so the stoop vs bend-over difference shows mostly as she rises after the cut. My pick: C. It is the slowest and cleanest of the two (both feet stay planted, then one natural step as she hands over).",
+  "vids": [
+   [
+    "fm3_jade_tripod_B",
+    "now | B: CMU 69_72 stoop (foot check PASS)"
+   ],
+   [
+    "fm3_jade_tripod_C",
+    "now | C: CMU 69_68 bend-over (foot check PASS)"
+   ]
+  ],
+  "opts": [
+   "C: bend-over",
+   "B: stoop",
+   "Either is fine"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "fm3_jade_vault",
+  "t": "94.21-95.6",
+  "title": "Jade's hop up onto the terrace: the Mixamo one-hand vault, in the scene",
+  "ctx": "Left: now (the somersault flip). Right: Mixamo 'Vault One Hand' (commercial OK, no credit). It's a running side-vault over a waist-high wall, so to fit the terrace I (1) shortened its flight to about half the distance (its 3 m running flight becomes a 1.7 m hop), (2) raised it 0.76 m over the flight so she lands ON the terrace, and (3) landed her left foot exactly where the next piece (her walk to the poke) puts it. Her left hand plants on the terrace edge and she swings over sideways. Foot check: PASS (dance/athletic limits). Known: the landing foot skids about 10 cm as she lands into the walk; hands are not IK'd to the edge (the hand is a few cm above it).",
+  "vids": [
+   [
+    "fm3_jade_vault",
+    "now: flip | new: Mixamo one-hand vault"
+   ]
+  ],
+  "opts": [
+   "Use the Mixamo vault",
+   "Keep the flip",
+   "Use the CMU jump-up (fm2 option)"
+  ],
+  "rec": 0
+ }
+]

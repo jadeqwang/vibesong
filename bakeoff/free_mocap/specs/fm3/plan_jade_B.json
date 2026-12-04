@@ -1,0 +1,6 @@
+{"jade": [{"id": "fm3_vault", "clip": "fm3_jade_vault", "from": 94.35, "blend_s": 0.15},
+          {"id": "fm3_poke", "clip": "fm3_jade_poke", "from": 94.95, "blend_s": 0.1},
+          {"id": "ms_rb_tripod", "drop": true},
+          {"id": "fm3_trip_a", "clip": "fm3_jade_trip_a", "from": 102.85, "blend_s": 0.2},
+          {"id": "fm3_trip_B", "clip": "fm3_jade_trip_B", "from": 103.575, "blend_s": 0.005},
+          {"id": "ms_v2rb2", "from": 105.3, "blend_s": 0.3}]}

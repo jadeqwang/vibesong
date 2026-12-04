@@ -1,0 +1,35 @@
+{
+ "id": "fm3_jade_trip_B",
+ "hero": "jade",
+ "take": "takes/cmu_69_72.take.json",
+ "scale": "auto",
+ "mirror": true,
+ "map": [
+  [
+   6.2,
+   103.575
+  ],
+  [
+   7.62,
+   104.75
+  ],
+  [
+   8.4,
+   105.35
+  ]
+ ],
+ "yaw_deg": 103.4,
+ "anchors": [
+  {
+   "src": 7.62,
+   "joint": "hipmid",
+   "xz": [
+    22.168,
+    10.98
+   ],
+   "w": 1.0
+  }
+ ],
+ "ground_ref": "/home/jade/Documents/vibesong/bakeoff/act3_cast/takes/v2_roomB_jade.json",
+ "_note": "fm3: CMU 69_72 stoop set-down (mirrored: right hand plants). From the FP cut 103.581 (the FP eye track places her there), bottom 104.75 (plant 104.7), rise to 105.35, dump from 105.3. rates 1.38 / 1.3"
+}

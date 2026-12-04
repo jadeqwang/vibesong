@@ -25,11 +25,11 @@ def _pitch(T, P, a, b):
     return np.degrees(np.arctan2((v * f).sum(1), v[:, 1]))
 
 
-def pc(src='pc_cb_dip.take.json', src_hit=SRC_HIT, ref_s=(4.35, 4.55), nod_k=None, tag='fm2_ms_drop_max', label='GVHMR video mocap (pc_cb_dip, KRCL Radio CC BY), not shippable until ZJU permission'):
+def pc(src='pc_cb_dip.take.json', src_hit=SRC_HIT, ref_s=(4.35, 4.55), nod_k=None, tag='fm2_ms_drop_max', label='GVHMR video mocap (pc_cb_dip, KRCL Radio CC BY), not shippable until ZJU permission', base=None):
     """additive, from the real guitarist: trunk pitch change (Spine1..3 share it), head nod (Neck + Head), pelvis dip; plus the base's
     lean-BACK removed after the plug (the ms_drop_max 'lean' toward the jack + Proud idle leave the trunk 8-15 deg behind vertical)"""
     sys.path.insert(0, f'{MS}/tools'); import swap as SW
-    base = f'{MS}/takes/ms_drop_max.final.json'; s = json.load(open(f'{MS}/out/scale_max.json'))['scale']
+    base = base or f'{MS}/takes/ms_drop_max.final.json'; s = json.load(open(f'{MS}/out/scale_max.json'))['scale']   # (fm3) base= another drop take
     O = json.load(open(f'{H}/takes/{src}')); O['t0'] = HIT - src_hit; nod_k = NOD_K if nod_k is None else nod_k
     T = json.load(open(base)); P = np.array(T['P']); Q = np.array(T['Q']); t = T['t0'] + np.arange(len(P)) / T['fps']; names = T['names']; par = T['parents']
     Po = np.array(O['P']); to = O['t0'] + np.arange(len(Po)) / O['fps']
@@ -119,4 +119,7 @@ if __name__ == '__main__':
     if sys.argv[1] == 'cast_edit': cast_edit(sys.argv[2]); sys.exit()
     {'pc': pc, 'plug': plug,
      # Mixamo 'Guitar Playing' (rock, crouched bob; commercial OK, no credit): its dip + lowest strum hand at 0.50 s on the hit
-     'pc_mx': lambda: pc('mx/guitar_playing.take.json', 0.50, (0.30, 0.36), 1.0, 'fm2_mx_drop_max', 'Mixamo Guitar Playing (commercial OK, no credit needed)')}[sys.argv[1]]()
+     'pc_mx': lambda: pc('mx/guitar_playing.take.json', 0.50, (0.30, 0.36), 1.0, 'fm2_mx_drop_max', 'Mixamo Guitar Playing (commercial OK, no credit needed)'),
+     # (fm3) the same Mixamo body over the restaged drop takes: fm3_drop_max_noplug (cable already in) / fm3_drop_max_side (left-hand plug beside him)
+     'pc_mx_fm3': lambda: [pc('mx/guitar_playing.take.json', 0.50, (0.30, 0.36), 1.0, f'fm3_mx_{v}_max', 'Mixamo Guitar Playing (commercial OK, no credit needed)',
+                              f'{MS}/takes/fm3_drop_max_{v}.final.json') for v in ('noplug', 'side')]}[sys.argv[1]]()

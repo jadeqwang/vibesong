@@ -1,0 +1,222 @@
+{
+ "char_dir": "../common/characters",
+ "items": [
+  {
+   "id": "tripod_A",
+   "label": "Tripod A: CMU 69_70 (+knee-in)",
+   "take": "takes/cmu_69_70_kin.take.json",
+   "t": [
+    5.2,
+    8.6
+   ],
+   "char": "jade_down",
+   "profile": "planted"
+  },
+  {
+   "id": "tripod_B",
+   "label": "Tripod B: CMU 69_72 stoop",
+   "take": "takes/cmu_69_72.take.json",
+   "t": [
+    5.6,
+    9.0
+   ],
+   "char": "jade_down",
+   "profile": "planted"
+  },
+  {
+   "id": "tripod_C",
+   "label": "Tripod C: CMU 69_68 bend-over",
+   "take": "takes/cmu_69_68.take.json",
+   "t": [
+    3.6,
+    7.0
+   ],
+   "char": "jade_down",
+   "profile": "planted"
+  },
+  {
+   "id": "tripod_D",
+   "label": "Tripod D: CMU 115_06 lift",
+   "take": "takes/cmu_115_06.take.json",
+   "t": [
+    0.0,
+    2.7
+   ],
+   "char": "jade_down",
+   "profile": "planted"
+  },
+  {
+   "id": "tripod_E",
+   "label": "Tripod E: Mixamo Putting Down",
+   "take": "takes/mx_obj_put_down.take.json",
+   "t": [
+    2.8,
+    7.8
+   ],
+   "char": "jade_down",
+   "profile": "planted"
+  },
+  {
+   "id": "carry_69_71",
+   "label": "carry CMU 69_71",
+   "take": "takes/cmu_69_71.take.json",
+   "char": "jade_down",
+   "profile": "planted"
+  },
+  {
+   "id": "carry_69_74",
+   "label": "carry CMU 69_74",
+   "take": "takes/cmu_69_74.take.json",
+   "char": "jade_down",
+   "profile": "planted"
+  },
+  {
+   "id": "carry_69_75",
+   "label": "carry CMU 69_75",
+   "take": "takes/cmu_69_75.take.json",
+   "char": "jade_down",
+   "profile": "planted"
+  },
+  {
+   "id": "carry_69_69",
+   "label": "carry CMU 69_69",
+   "take": "takes/cmu_69_69.take.json",
+   "char": "jade_down",
+   "profile": "planted"
+  },
+  {
+   "id": "poke",
+   "label": "Poke CMU 69_73 (used reach)",
+   "take": "takes/cmu_69_73.take.json",
+   "char": "jade_down",
+   "profile": "planted",
+   "t": [
+    1.85,
+    2.55
+   ]
+  },
+  {
+   "id": "jade_M3",
+   "label": "Jade dance M3 Mixamo Running Man",
+   "take": "takes/mx_jade_running_man.take.json",
+   "t": [
+    1.0,
+    6.2
+   ],
+   "char": "jade_down",
+   "profile": "dance"
+  },
+  {
+   "id": "jade_R2",
+   "label": "Jade dance R2 Rokoko Dancing Medium",
+   "take": "takes/rk_DancingMedium.take.json",
+   "t": [
+    6.0,
+    11.2
+   ],
+   "char": "jade_down",
+   "profile": "dance"
+  },
+  {
+   "id": "charlie_CM3",
+   "label": "Charlie dance CM3 Mixamo Slide",
+   "take": "takes/mx_charlie_slide_hiphop.take.json",
+   "t": [
+    1.0,
+    6.2
+   ],
+   "char": "charlie",
+   "profile": "dance"
+  },
+  {
+   "id": "charlie_CM4",
+   "label": "Charlie dance CM4 Mixamo Moonwalk",
+   "take": "takes/mx_charlie_moonwalk_hiphop.take.json",
+   "t": [
+    1.0,
+    6.2
+   ],
+   "char": "charlie",
+   "profile": "dance"
+  },
+  {
+   "id": "max_charleston",
+   "label": "Max dance CMU 93_08 Charleston",
+   "take": "takes/cmu_93_08.take.json",
+   "char": "max",
+   "profile": "dance",
+   "t": [
+    0.3,
+    4.6
+   ]
+  },
+  {
+   "id": "max_pc",
+   "label": "Max power chord Mixamo Guitar Playing",
+   "take": "takes/mx_guitar_playing.take.json",
+   "char": "max",
+   "profile": "planted"
+  },
+  {
+   "id": "max_plug",
+   "label": "Max Room B plug CMU 62_24 (in scene)",
+   "take": "takes/fm2_ms_v2rB1_max.final.json",
+   "char": "max",
+   "profile": "planted",
+   "t": [
+    100.9,
+    101.9
+   ]
+  },
+  {
+   "id": "jade_vault",
+   "label": "Jade vault Mixamo one-hand",
+   "take": "takes/mx_obj_vault_one_hand.take.json",
+   "char": "jade_down",
+   "profile": "dance"
+  },
+  {
+   "id": "charlie_cap",
+   "label": "Charlie cap jump CMU 49_02",
+   "take": "takes/cmu_49_02.take.json",
+   "t": [
+    4.5,
+    7.5
+   ],
+   "char": "charlie",
+   "profile": "dance"
+  },
+  {
+   "id": "charlie_glide",
+   "label": "Charlie glide landing CMU 82_02",
+   "take": "takes/cmu_82_02.take.json",
+   "t": [
+    10.0,
+    12.5
+   ],
+   "char": "charlie",
+   "profile": "dance"
+  },
+  {
+   "id": "battle_jade",
+   "label": "Battle C: Jade Running Man (fitted, in scene)",
+   "take": "../act3_cast/takes/db_c_jade.json",
+   "char": "jade_down",
+   "profile": "dance"
+  },
+  {
+   "id": "battle_charlie",
+   "label": "Battle C: Charlie Moonwalk (fitted, in scene)",
+   "take": "../act3_cast/takes/db_c_charlie.json",
+   "char": "charlie",
+   "profile": "dance"
+  },
+  {
+   "id": "tripod_inscene_fm2",
+   "label": "fm2 in-scene carry+set-down (69_70 kin, 2.2x warp)",
+   "take": "takes/fm2_jade_trip_bc.final.json",
+   "char": "jade_down",
+   "profile": "planted"
+  }
+ ]
+}

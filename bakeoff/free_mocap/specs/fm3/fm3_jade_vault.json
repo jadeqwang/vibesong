@@ -1,0 +1,72 @@
+{
+ "id": "fm3_jade_vault",
+ "hero": "jade",
+ "take": "takes/mx_vault_fm3.take.json",
+ "scale": "auto",
+ "map": [
+  [
+   0.2,
+   94.35
+  ],
+  [
+   0.87,
+   94.89
+  ],
+  [
+   0.97,
+   95.0
+  ],
+  [
+   1.1,
+   95.12
+  ]
+ ],
+ "anchors": [
+  {
+   "src": 0.2,
+   "joint": "hipmid",
+   "xz": [
+    13.72,
+    7.87
+   ],
+   "w": 1.0,
+   "song": 94.35
+  },
+  {
+   "src": 0.97,
+   "joint": "hipmid",
+   "xz": [
+    15.6,
+    8.45
+   ],
+   "w": 1.0,
+   "song": 95.0
+  }
+ ],
+ "ground_ref": "/home/jade/Documents/vibesong/bakeoff/act3_cast/takes/v2_room2_jade.json",
+ "air": [
+  94.45,
+  94.89
+ ],
+ "lift": [
+  [
+   94.45,
+   0.0
+  ],
+  [
+   94.89,
+   0.76
+  ]
+ ],
+ "ground_steps": [
+  [
+   94.0,
+   0.23
+  ],
+  [
+   94.75,
+   0.99
+  ]
+ ],
+ "_note": "fm3: Mixamo one-hand vault, flight travel x0.52 (tools/take_travel_scale.py: its 3 m running flight -> a 1.7 m hop), lifted 0.76 m onto the terrace over the flight, lands into the fm3 poke walk (94.95, blend)"
+}

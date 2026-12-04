@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fm3_max_pc",
+  "t": "89.4-90.9",
+  "title": "Max's FUNCTIONS power chord: is the lean-back just the plug? Yes. Two ways to stage it",
+  "ctx": "Your question first: yes, the backward lean is the plug-in. The amp's jack sits 0.64 m BEHIND him (behind his left shoulder, 135 degrees off the way he faces), so reaching it bends him back about 11 degrees (the trunk goes to -14.7 degrees at 89.7; with the plug taken out it is -2.7, just his Proud stance). The Mixamo guitar body and the big downstroke don't lean him back at all: they tip him 2-6 degrees forward on the hit. Why not 'plug in in front of him': the camera in this shot is in front of him and the amp is behind him, so to plug in front he would have to turn his back to the camera 0.24 s before the hit (I built that too: he ends up facing away from the camera on the hit, so it was dropped), or the amp would have to move (it's part of the approved drop). So two staged versions, both with the Mixamo body + big downstroke (shippable): V2 'beside him' (press V): he stops 25 cm sooner, so the jack is right beside his left hip (any closer and he stands in Jade's landing spot at 90.2); his LEFT hand drops to his side and plugs it in (no lean back), then goes back to the neck for the hit. V1 'already plugged': no plug-in in this beat at all: the cable already runs into the amp, he stands upright and just winds up and hits. Left side of each clip = what you saw last round (Mixamo body, leaning back to plug). Foot check (new automatic turn-out / flutter check): V2 passes; V1 has one small foot-kink WARN at 89.73 that last round's version has too. Known: V2's left hand jumps back to the neck in ~0.15 s; in the wide shot after the cut (90.1-90.5) V2 walks 0.3 m back to his old spot right past Jade as she lands (about 25 cm apart, no contact, but it looks crowded next to last round); if you pick V2, the next pass keeps him put and nudges his post-hit path behind her. The *_slow files are 1/3 speed. My pick: V2 for the close shot (the plug is a story beat: the amp lights up at 89.69), with that wide-shot path fixed; V1 if you'd rather keep the wide shot exactly as it was.",
+  "vids": [
+   [
+    "fm3_max_pc_noplug",
+    "last round | V1 already plugged, upright"
+   ],
+   [
+    "fm3_max_pc_side",
+    "last round | V2 stops beside the amp, left hand plugs"
+   ]
+  ],
+  "opts": [
+   "V2: stop beside the amp, left hand plugs it in (no lean back)",
+   "V1: already plugged, no plug-in in this beat",
+   "Move the amp so he can plug in front (changes the approved drop set)",
+   "Keep last round's version"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "fm3_max_plug",
+  "t": "100.9-101.9",
+  "title": "Max's Room B plug-in: CMU 'putting bolt in' bend adopted (no decision needed)",
+  "ctx": "Done as you said: the CMU 62_24 bend is wired into the fm3 review casts (rebuilt with the fixed retarget). Foot check PASS (no turn-out, no flutter). It is still off screen in the current cut (the camera is on Jade's close-up 101.0-101.955). To make it canonical is one entry in act3_cast/cast/motion_sources.json (max.v2_roomB -> free_mocap/anim/fm2_ms_v2rB1_max.glb) plus a make_cast run; that happens with the next cast commit.",
+  "vids": [
+   [
+    "fm2_max_plug",
+    "now | CMU 62_24 bend (body only, from last round)"
+   ]
+  ],
+  "opts": [
+   "OK"
+  ],
+  "rec": 0,
+  "info": true
+ }
+]

@@ -1,290 +1,112 @@
 [
  {
-  "id": "fm2_max_pc",
-  "t": "89.4-90.9",
-  "title": "Max's FUNCTIONS power chord, in the real scene: real-guitarist body + big downstroke",
-  "ctx": "Left: now (leans back ~15 deg after the plug, small 12 cm strum). Right: in the real Godot drop scene: the trunk is lifted upright and the guitarist's own changes are added on the hit (89.933): trunk into the guitar (+4-5 deg), head nod (+15 deg), 2.5 cm pelvis dip. The strum arm is keyed: wind-up ~18 cm above the strings at 89.88, downstroke through to below the body at 89.95-89.99 (strum table, not the body take). Two sources for the body, which look almost the same: GVHMR from CC BY concert footage (LOOK TEST, not shippable until ZJU grants permission) and Mixamo 'Guitar Playing' (commercial OK, no credit needed; smaller nod of 8 deg, and its rock bob repeats once at 90.2). The *_slow files play at 1/3 speed.",
+  "id": "fm3_jade_tripod",
+  "t": "102.85-105.6",
+  "title": "Jade's tripod set-down in the scene: B (stoop) or C (bend-over)? Both pass the new foot check",
+  "ctx": "You liked B (CMU 69_72 stoop) and C (CMU 69_68 bend-over) in the grey room, and asked for a take whose feet don't turn out and flutter. Both are now in the real scene (version 1 = B, version 2 = C; left = now). Same pick-up as before (CMU 69_70's walk-in, which passes); the old carry + set-down piece is gone. It FAILED the check: the 69_70 actor's rear foot turns out 51-56 deg in a second (your 'butterfly'), his other foot rattles about 10 deg back and forth at the bottom (flutter 8.2 deg, limit 7), and we had sped it up 2.2x, which made it worse. The new pieces play at 1.2x (B) and 1.2x (C). Check results: B: PASS on the source, WARN on our retarget only at its first frame (103.58, hidden by the cut into first person); feet turn out at most 20 deg, swing 19 deg, flutter 4.0 deg. C: PASS everywhere; turn-out 6/32 deg (the right foot stands a little turned out the whole time, it doesn't swing), swing 18 deg, flutter 0.5 deg. I watched the frames after the cut at full rate (104.8-105.5, the part you see in third person): feet planted, pointing forward, no turn-out, no flutter, in both. Also fixed: the first-person camera no longer ends up inside her body (in the last version her body and big white sleeves filled the lens). While the camera is her eyes (103.58-104.80) she is not drawn at all, like an FPS view: the first-person frames now look the same as now. The set-down bottom itself (104.6-104.8) is inside that first-person shot, so the stoop vs bend-over difference shows mostly as she rises after the cut. My pick: C. It is the slowest and cleanest of the two (both feet stay planted, then one natural step as she hands over).",
   "vids": [
    [
-    "fm2_max_pc",
-    "now | GVHMR body + downstroke (LOOK TEST)"
+    "fm3_jade_tripod_B",
+    "now | B: CMU 69_72 stoop (foot check PASS)"
    ],
    [
-    "fm2_max_pc_mixamo",
-    "now | Mixamo body + downstroke (shippable)"
+    "fm3_jade_tripod_C",
+    "now | C: CMU 69_68 bend-over (foot check PASS)"
    ]
   ],
   "opts": [
-   "Mixamo body + keyed downstroke (shippable now)",
-   "GVHMR body + downstroke, once ZJU says yes",
-   "Keep the downstroke only, no body change",
-   "Keep it as it is"
+   "C: bend-over",
+   "B: stoop",
+   "Either is fine"
   ],
   "rec": 0
  },
  {
-  "id": "fm2_max_plug",
+  "id": "fm3_max_pc",
+  "t": "89.4-90.9",
+  "title": "Max's FUNCTIONS power chord: is the lean-back just the plug? Yes. Two ways to stage it",
+  "ctx": "Your question first: yes, the backward lean is the plug-in. The amp's jack sits 0.64 m BEHIND him (behind his left shoulder, 135 degrees off the way he faces), so reaching it bends him back about 11 degrees (the trunk goes to -14.7 degrees at 89.7; with the plug taken out it is -2.7, just his Proud stance). The Mixamo guitar body and the big downstroke don't lean him back at all: they tip him 2-6 degrees forward on the hit. Why not 'plug in in front of him': the camera in this shot is in front of him and the amp is behind him, so to plug in front he would have to turn his back to the camera 0.24 s before the hit (I built that too: he ends up facing away from the camera on the hit, so it was dropped), or the amp would have to move (it's part of the approved drop). So two staged versions, both with the Mixamo body + big downstroke (shippable): V2 'beside him' (press V): he stops 25 cm sooner, so the jack is right beside his left hip (any closer and he stands in Jade's landing spot at 90.2); his LEFT hand drops to his side and plugs it in (no lean back), then goes back to the neck for the hit. V1 'already plugged': no plug-in in this beat at all: the cable already runs into the amp, he stands upright and just winds up and hits. Left side of each clip = what you saw last round (Mixamo body, leaning back to plug). Foot check (new automatic turn-out / flutter check): V2 passes; V1 has one small foot-kink WARN at 89.73 that last round's version has too. Known: V2's left hand jumps back to the neck in ~0.15 s; in the wide shot after the cut (90.1-90.5) V2 walks 0.3 m back to his old spot right past Jade as she lands (about 25 cm apart, no contact, but it looks crowded next to last round); if you pick V2, the next pass keeps him put and nudges his post-hit path behind her. The *_slow files are 1/3 speed. My pick: V2 for the close shot (the plug is a story beat: the amp lights up at 89.69), with that wide-shot path fixed; V1 if you'd rather keep the wide shot exactly as it was.",
+  "vids": [
+   [
+    "fm3_max_pc_noplug",
+    "last round | V1 already plugged, upright"
+   ],
+   [
+    "fm3_max_pc_side",
+    "last round | V2 stops beside the amp, left hand plugs"
+   ]
+  ],
+  "opts": [
+   "V2: stop beside the amp, left hand plugs it in (no lean back)",
+   "V1: already plugged, no plug-in in this beat",
+   "Move the amp so he can plug in front (changes the approved drop set)",
+   "Keep last round's version"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "fm3_jade_vault",
+  "t": "94.21-95.6",
+  "title": "Jade's hop up onto the terrace: the Mixamo one-hand vault, in the scene",
+  "ctx": "Left: now (the somersault flip). Right: Mixamo 'Vault One Hand' (commercial OK, no credit). It's a running side-vault over a waist-high wall, so to fit the terrace I (1) shortened its flight to about half the distance (its 3 m running flight becomes a 1.7 m hop), (2) raised it 0.76 m over the flight so she lands ON the terrace, and (3) landed her left foot exactly where the next piece (her walk to the poke) puts it. Her left hand plants on the terrace edge and she swings over sideways. Foot check: PASS (dance/athletic limits). Known: the landing foot skids about 10 cm as she lands into the walk; hands are not IK'd to the edge (the hand is a few cm above it).",
+  "vids": [
+   [
+    "fm3_jade_vault",
+    "now: flip | new: Mixamo one-hand vault"
+   ]
+  ],
+  "opts": [
+   "Use the Mixamo vault",
+   "Keep the flip",
+   "Use the CMU jump-up (fm2 option)"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "foot_qa",
+  "t": "tripod feet",
+  "title": "The tripod feet: yes, I can see it, and the computer now checks for it",
+  "ctx": "Yes, I can see it. In close-up frames at full rate, take A's rear foot rolls up onto its toe as she squats, turns out against her body, then wobbles from frame to frame at the bottom: the sole flashes dark, then white (about 6.9-7.4 s in the clip). Two causes, both real. (1) The recording itself: the actor squats on his toes and his foot turns out about 50 degrees; the other foot jitters about 10 degrees back and forth (marker noise). (2) Our retarget made it worse on every take: it snapped each foot flat and back whenever 'foot on the floor' flickered. <b>That is fixed for all takes</b> (in playthru's retarget). A still fails, because its problem is in the recording. B and C pass, and so do all the dances and other picks. <br><b>Automatic check</b> (reusable, in playthru: qa/tools/foot_orient.py): it measures how far each foot turns out against the hips, and repeated back-and-forth kinks of the foot (the flutter), both on the raw mocap and on the character, and rejects takes over the limit. The limits are set so that the take you flagged fails and B, C and the Mixamo put-down pass. Verdicts (PASS/WARN/FAIL; 'old blend' = before the retarget fix):<table class=\"qa\"><tr><th>take</th><th>mocap / on Jade or cast</th><th>old blend</th></tr><tr><td>Tripod A (CMU 69_70, what you flagged)</td><td>FAIL/FAIL</td><td>FAIL</td></tr><tr><td>Tripod B (CMU 69_72 stoop)</td><td>PASS/PASS</td><td>FAIL</td></tr><tr><td>Tripod C (CMU 69_68 bend-over)</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Tripod E (Mixamo Putting Down)</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Poke (CMU 69_73, used part)</td><td>PASS/PASS</td><td>WARN</td></tr><tr><td>Max power chord (Mixamo Guitar Playing)</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Max Room B plug (CMU 62_24, in scene)</td><td>PASS/PASS</td><td>FAIL</td></tr><tr><td>Jade dance M3 Running Man</td><td>PASS/PASS</td><td>FAIL</td></tr><tr><td>Jade dance R2</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Charlie CM3 Slide</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Charlie CM4 Moonwalk</td><td>PASS/PASS</td><td>PASS</td></tr><tr><td>Battle: Jade Running Man, fitted</td><td>PASS/PASS</td><td>FAIL</td></tr><tr><td>Battle: Charlie Moonwalk, fitted</td><td>PASS/PASS</td><td>WARN</td></tr><tr><td>Max Charleston</td><td>WARN/WARN</td><td>WARN</td></tr><tr><td>Jade one-hand vault (Mixamo)</td><td>PASS/PASS</td><td>WARN</td></tr><tr><td>fm2 in-scene tripod carry (2.2x sped up)</td><td>FAIL/FAIL</td><td>FAIL</td></tr></table>Video: close-up of the feet: A with the old retarget (what you saw) | A fixed | B | C. Use the 0.25x button. The in-scene tripod with B and C is on the next card.",
+  "vids": [
+   [
+    "fm3_feet",
+    "A old | A fixed | B stoop | C bend-over (feet close-up)"
+   ]
+  ],
+  "opts": [
+   "Good: use the check on every take from now on",
+   "I still see flutter in B or C (say where)"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "dance_picks",
+  "t": "battle dance",
+  "title": "Dances: I picked Running Man for Jade and Moonwalk for Charlie (both already in the battle data)",
+  "ctx": "You liked two for each, so I picked one. <b>Jade: M3 Mixamo Running Man</b>: it stays on her spot (20 cm of drift) and reads as a party move from far away. R2 wanders about 35 cm and is less distinct. <b>Charlie: CM4 Moonwalk</b>: Slide travels 1.4 m sideways along the band line, into Max's space. The Moonwalk travels backwards (upstage), so I let it keep its travel instead of pinning him to the spot. Both pass the foot check (table above). They are built into the battle's dance data, segment 113.65-116.9 (the old CMU picks are kept as comments). The battle is NOT re-rendered yet: the GPU is busy with your character model tonight. It will show up the next time the battle renders. No video here: you have seen both moves on fm2.",
+  "vids": [],
+  "opts": [
+   "OK",
+   "Swap Jade to R2",
+   "Swap Charlie to Slide (pinned on his spot)"
+  ],
+  "rec": 0
+ },
+ {
+  "id": "fm3_max_plug",
   "t": "100.9-101.9",
-  "title": "Max's Room B plug-in: bend from CMU 'putting bolt in'?",
-  "ctx": "Body only (Blender, no amp; red ball = the jack). Left: now. Right: the trunk bend and head of CMU 62_24, timed onto the plug: bends 36 deg (now 22) and rises by 101.55. In the scene the runtime hand reach still does the last few cm: plug tip to jack at 101.28 goes from 5.5 cm to 2.0 cm. Catch: in the current cut the camera is on Jade's close-up from 101.0 to 101.955, so this plug-in is never on screen. The drop plug at 89.69 is unchanged: that jack is at hip height just beside him, so a waist bend doesn't fit (tip to jack stays 4.6 cm).",
+  "title": "Max's Room B plug-in: CMU 'putting bolt in' bend adopted (no decision needed)",
+  "ctx": "Done as you said: the CMU 62_24 bend is wired into the fm3 review casts (rebuilt with the fixed retarget). Foot check PASS (no turn-out, no flutter). It is still off screen in the current cut (the camera is on Jade's close-up 101.0-101.955). To make it canonical is one entry in act3_cast/cast/motion_sources.json (max.v2_roomB -> free_mocap/anim/fm2_ms_v2rB1_max.glb) plus a make_cast run; that happens with the next cast commit.",
   "vids": [
    [
     "fm2_max_plug",
-    "now | CMU 62_24 bend (body only)"
+    "now | CMU 62_24 bend (body only, from last round)"
    ]
   ],
   "opts": [
-   "Take it (better contact, off-screen anyway)",
-   "Leave Room B as is (not on screen)",
-   "Also re-frame Room B so the plug is seen"
+   "OK"
   ],
-  "rec": 0
- },
- {
-  "id": "fm2_jade_poke",
-  "t": "95.6-96.67",
-  "title": "Jade's poke: the real CMU lean-over reach (69_73)?",
-  "ctx": "Left: now (dump poke). Right: CMU 69_73, a real person leaning over to reach something low. It's retimed so the reach bottoms on 96.2, held for 0.1 s, then she comes back up. It's fitted to her mark, and hand IK puts the graphite tip onto the cog for the last few cm. Contact: tip to cog 0.0 cm (now 5.3 cm), tip 0.4 cm over the cog top (now 5.6). Feet slide 3 cm at the start of the blend (95.63). In this camera Charlie's foreground body hides part of her. Ends with a 0.5x replay.",
-  "vids": [
-   [
-    "fm2_jade_poke",
-    "now | CMU 69_73 reach + tip IK"
-   ]
-  ],
-  "opts": [
-   "Yes: use the CMU reach (right)",
-   "Keep the dump poke (left)",
-   "Yes, but with a bigger lean / dip (I'll tune it)"
-  ],
-  "rec": 0
- },
- {
-  "id": "fm2_jade_vault",
-  "t": "94.21-95.6",
-  "title": "Jade's hop up onto the terrace: real jump-up instead of the flip?",
-  "ctx": "Left: now (the dump's somersault flip up onto the 0.76 m higher terrace). Right: CMU 88_02, a real two-foot jump UP onto a platform (tuck, land in a squat, stand). Same take-off and landing spots and beat. Why not the suggested 127_25 / 40_07: 127_25 is a run-and-jump OVER on flat ground (no rise), and 40_07 only climbs 0.43 m; neither lands on a higher level. The squat landing reads heavy, a weighted real jump, not a game flip. Option: the Mixamo one-hand vault is now converted (commercial-OK, no credit). It's an over-the-obstacle vault, so it would need the same ground-step fitting. Not rendered (GPU queue).",
-  "vids": [
-   [
-    "fm2_jade_vault",
-    "now: flip | CMU 88_02 jump-up"
-   ]
-  ],
-  "opts": [
-   "Keep the flip (it's a game world, and the flip is more fun)",
-   "Use the real jump-up (right)",
-   "Try the Mixamo one-hand vault next round"
-  ],
-  "rec": 0
- },
- {
-  "id": "fm2_jade_tripod",
-  "t": "102.85-105.0",
-  "title": "Jade's tripod pick-up / carry / plant: CMU 69_70 (knee-in fixed)?",
-  "ctx": "Left: now (dump). Right: CMU 69_70 with the main agent's knee-in fix (the squat-leg glitch came from the source: the actor's knees splay ~45 cm). It's split into a pick-up piece and a carry + set-down piece (mirrored to her hands), and palm IK keeps both palms on the tripod legs. Palms on legs, carry: right median 0.0 cm (now 7.2), left 7.2 (now 8.9). Plant: right 3.1 (now 4.9), left 0.0 (now 1.2; worst 7.5 vs 37.6). BUT one real defect: most of this stretch is her first-person camera. That camera follows the OLD body's head, so the new body walks into it around 104.33 (a frame of hair fills the screen). The feet also slide 20 cm at the hand-back to the dump at 105.0. Not shippable as is: it needs the head pinned to the first-person camera (one more pass).",
-  "vids": [
-   [
-    "fm2_jade_tripod",
-    "now | CMU 69_70 knee-in (FP camera clips at 104.33)"
-   ]
-  ],
-  "opts": [
-   "Do the extra pass: pin her head to the first-person camera, then show again",
-   "Keep the dump tripod (left)",
-   "Use CMU only for the third-person pick-up (102.85-103.58), dump for the first-person carry"
-  ],
-  "rec": 2
- },
- {
-  "id": "fm2_jade_typing",
-  "t": "111.24-111.705",
-  "title": "Jade typing with the pencils: add real typing arms (CMU 79_85)?",
-  "ctx": "Left: now (her hands hold still, plus 2.5 cm taps on the 16ths, alternating). Right: CMU 79_85 'typing on a laptop' as an arm layer, plus the same taps. Honest finding: real typing barely moves the wrists (under 1 cm). The fingers do it, and her hands are fists around pencils. The only visible mocap motion is one right-hand reach across the keys (7.7 cm). Pencil tip path in the 0.34 s: pink (right) 21 cm (now 8), blue (left) 14 (now 13). Also: the old '29-40 cm strokes' were the hands moving into place, not strokes (battle agent's finding). In this wide stage shot her hands are small: the two versions look almost the same on screen.",
-  "vids": [
-   [
-    "fm2_jade_typing",
-    "now: taps | CMU 79_85 + taps"
-   ]
-  ],
-  "opts": [
-   "Keep the taps (left)",
-   "Use the CMU arms + taps (right)",
-   "Bigger 'drumming' taps (4-5 cm), since it's pencils, not fingers"
-  ],
-  "rec": 0
- },
- {
-  "id": "dance_jade",
-  "t": "battle dance",
-  "title": "Jade's party dance: pick from more free takes",
-  "ctx": "You picked the PARTY flavour and asked for more options for Jade. All on Jade, same grey room, 5 s each. J0 is what the battle cast uses now (CMU 55_27). Licences: CMU (free, credit), 100STYLE (CC BY 4.0, credit), ACCAD (CC BY 3.0, credit 'Open Motion Project by ACCAD / The Ohio State University'); none forbid AI use. Versions 3-4 (press V) are the Mixamo takes from your new account: female performers and clearly 'party' dances. Mixamo is free for commercial use with no credit; its only AI rule is no training of AI models, which a guide render is not. Any pick swaps into the battle cast as one line in the dance table; the battle cast itself is not touched. Version 5 is the Rokoko free dance pack you downloaded. Rokoko allows media productions and bans only AI training; the licence lasts while your Rokoko account exists, so keep the account. My pick: M1, Mixamo Raise The Roof: a big, readable party move by a female performer, and it stays on the spot.",
-  "vids": [
-   [
-    "djade_a",
-    "J0 now 55_27 | J1 CMU Joy | J2 CMU 113_04 | J3 CMU 111_05"
-   ],
-   [
-    "djade_b",
-    "J4 CMU Chicken | J5 100STYLE WiggleHips | J6 ACCAD RandomStuff2 | J7 100STYLE FairySteps"
-   ],
-   [
-    "djade_mx_a",
-    "M1 Raise The Roof | M2 Shimmy | M3 Running Man | M4 Samba"
-   ],
-   [
-    "djade_mx_b",
-    "M5 Around The World | M6 Northern Soul | M7 House | M8 Rockette Kick"
-   ],
-   [
-    "djade_rk",
-    "R1 Gentle Swaying | R2 Dancing Medium | R3 Dancing Party | R4 with Drink"
-   ]
-  ],
-  "opts": [
-   "J0 keep 55_27",
-   "J1 CMU 142_09 Joy",
-   "J2 CMU 113_04",
-   "J3 CMU 111_05",
-   "J4 CMU 143_34 Chicken",
-   "J5 100STYLE WiggleHips",
-   "J6 ACCAD RandomStuff2",
-   "J7 100STYLE FairySteps",
-   "M1 Mixamo Raise The Roof",
-   "M2 Mixamo Shimmy",
-   "M3 Mixamo Running Man",
-   "M4 Mixamo Samba Pocoto",
-   "M5 Mixamo Around The World",
-   "M6 Mixamo Northern Soul",
-   "M7 Mixamo House Dance",
-   "M8 Mixamo Rockette Kick",
-   "R1 Rokoko Gentle Swaying",
-   "R2 Rokoko Dancing Medium",
-   "R3 Rokoko Dancing Party",
-   "R4 Rokoko Dancing with Drink (no drink drawn)"
-  ],
-  "rec": 8
- },
- {
-  "id": "dance_charlie",
-  "t": "battle dance",
-  "title": "Charlie's dance: a couple of other options",
-  "ctx": "C0 is what the battle cast uses now (CMU 141_12). Same licences as Jade's options. Max stays on Fancy Charleston (93_08), as you said. Version 2 (press V) is four cool, low-effort Mixamo grooves that suit hands-in-pockets Charlie. Version 3: the CMU Twist he does now next to Rokoko's 'Do The Twist', plus two Rokoko grooves. (Rokoko's 'Do The Robot' is converted too, for the bugs: that is the battle agent's call.)",
-  "vids": [
-   [
-    "dcharlie",
-    "C0 now 141_12 | C1 CMU Happy | C2 ACCAD Victory | C3 100STYLE Robot"
-   ],
-   [
-    "dcharlie_mx",
-    "CM1 Just Listening | CM2 Side To Side | CM3 Slide | CM4 Moonwalk"
-   ],
-   [
-    "dcharlie_rk",
-    "C0 CMU Twist | CR1 Rokoko Twist | CR2 Gentle Swaying | CR3 Dancing Medium"
-   ]
-  ],
-  "opts": [
-   "C0 keep 141_12",
-   "C1 CMU 142_08 Happy",
-   "C2 ACCAD Victory1",
-   "C3 100STYLE Robot",
-   "CM1 Mixamo Just Listening (head-nod groove)",
-   "CM2 Mixamo Side To Side",
-   "CM3 Mixamo Slide",
-   "CM4 Mixamo Moonwalk",
-   "CR1 Rokoko Do The Twist",
-   "CR2 Rokoko Gentle Swaying",
-   "CR3 Rokoko Dancing Medium"
-  ],
-  "rec": 0
- },
- {
-  "id": "tripod_diag",
-  "t": "102.8-106.0",
-  "title": "Why the tripod legs splay and glitch at the bottom (and a fix)",
-  "ctx": "You suspected the uneven starting stance. Half right: the glitch is in the CMU recording itself, not our retarget. The actor squats with his knees thrown 45-50 cm out to the sides, from a staggered stance (left foot about 20 cm ahead). The rear right knee swings out up to 112 degrees from forward, and his heels come up at the very bottom (7.2-7.4 s) with no foot planted, which is the glitch. Our retarget adds a little foot-pitch pop only when a foot lands. Fix: a new knee-in pass (knee_in.py) that keeps the same squat but holds the knees within 25 degrees of forward (knees 48 cm out becomes 27 cm). Left: raw 69_70; right: knee-in. Front view.",
-  "vids": [
-   [
-    "tripod_diag",
-    "raw CMU 69_70 | 69_70 knee-in fix"
-   ]
-  ],
-  "opts": [
-   "Use the knee-in fix",
-   "Still wrong: show me other takes (next card)"
-  ],
-  "rec": 0
- },
- {
-  "id": "tripod_alt",
-  "t": "102.8-106.0",
-  "title": "Tripod set-down: the knee-in take vs other free carry / set-down takes",
-  "ctx": "A: CMU 69_70 with the knee-in fix (default; deep squat, knees now under her). B: CMU 69_72, a stoop set-down (its raw data bends the knees backwards on 47 frames, so it would need the same kind of cleanup). C: CMU 69_68, a bend-over set-down. D: CMU 115_06, a knees-bent lift (a pick-up rather than a plant). No tripod is drawn: the hands show where it would be. Version 2 (press V): A next to E, the Mixamo 'Putting Down An Object' take, which bends at the waist with straight legs: tidy, but it reads as stiff next to A.",
-  "vids": [
-   [
-    "tripod_alt",
-    "A 69_70 knee-in | B 69_72 | C 69_68 | D 115_06"
-   ],
-   [
-    "tripod_mx",
-    "A 69_70 knee-in | E Mixamo Putting Down"
-   ]
-  ],
-  "opts": [
-   "A: 69_70 knee-in",
-   "B: 69_72 stoop",
-   "C: 69_68 bend-over",
-   "D: 115_06 lift",
-   "E: Mixamo Putting Down"
-  ],
-  "rec": 0
- },
- {
-  "id": "charlie_cap",
-  "t": "94.8-96.3",
-  "title": "Charlie's cap throw + bounce + catch (Room 2): real jump mocap?",
-  "ctx": "Left: now (the engine's motion). Right: built in the real Godot scene (review cast act3_cast/cast_fm2_charlie2). The body is CMU 49_02 'jump up and down', time-fitted to his marks: a deep squat on the cap spot, take-off 95.30, landing on the terrace 95.65, then a wide crouched landing that settles into the same stance as now. The flight path and height are still the engine's trampoline boost, because no real jump goes that high. The toss arm (94.8-95.08) and the catch arm (95.62-96.25) are CMU 141_10 'toss and catch'. At the two hand-offs the right arm is aimed with arm IK at today's hand, so the flying cap's path still starts and ends at the palm. Hand vs where the cap expects it: 2.9 cm at the release (94.97), 9.8 cm at the catch (95.8), so the cap snaps about 10 cm in one frame when caught. Feet after landing: left 3.6 cm / right 1.3 cm of slide (now: 0.1 / 5.3). To get there, both feet are moved with leg IK onto the next segment's foot spots; before that, the left foot slid 18 cm. Honest catches: (1) in this camera the catch happens with his head and hand mostly out of frame, in both versions. (2) The throw is a lower, forward toss than the engine's. A quarter-speed copy is under 'more'. Mixamo takes (Throw Standing, Catch Pop Fly, Jump In Place) are converted too if this reads weak; they're untried here.",
-  "vids": [
-   [
-    "fm2_charlie_cap",
-    "now | new: CMU squat-jump + toss/catch arms"
-   ]
-  ],
-  "more": [
-   [
-    "fm2_charlie_cap_slow",
-    "same, quarter speed, no sound"
-   ]
-  ],
-  "opts": [
-   "Keep the new one (CMU squat-jump + toss/catch arms)",
-   "Keep the new body, but keep today's arms for the throw/catch (no snap at all)",
-   "Try the Mixamo takes instead (Throw Standing / Catch Pop Fly / Jump In Place)",
-   "Keep now"
-  ],
-  "rec": 0
- },
- {
-  "id": "charlie_glide",
-  "t": "88.75-89.45",
-  "title": "Charlie's cap-canopy glide landing (drop): real landing mocap?",
-  "ctx": "This is in the DROP, our window, not the battle agent's (>= 112.47), so it's built in the real scene. Left: now (the engine's float-down: he touches down nearly upright). Right: CMU 82_02 'jump off ledge'. Its landing (take 10.3-11.9 s) takes over in the air at 88.78 and touches down at 88.90 with a knee bend and arms out for balance. The hand-off to the next segment (ms_drop2) moves from 89.15 to 89.45. The canopy arms above 88.98 are kept from now (layered back), so the cap stays in his hands. Foot slide after touchdown: left 7.2 cm (now 11.7). Honest catch: he is small and far away in this shot, and the camera cuts to Max at about 89.0, so only ~0.3 s of the landing is on screen. The difference is subtle. A quarter-speed copy is under 'more'. Alternatives (untried): CMU 82_03, 141_04, or the Mixamo 'Landing From Jump' / 'Hard Landing'.",
-  "vids": [
-   [
-    "fm2_charlie_glide",
-    "now | new: CMU 82_02 landing"
-   ]
-  ],
-  "more": [
-   [
-    "fm2_charlie_glide_slow",
-    "same, quarter speed, no sound"
-   ]
-  ],
-  "opts": [
-   "Keep the new landing (CMU 82_02)",
-   "Try Mixamo 'Landing From Jump' instead",
-   "Keep now: barely on screen, not worth it"
-  ],
-  "rec": 0
+  "rec": 0,
+  "info": true
  }
 ]

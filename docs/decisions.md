@@ -338,3 +338,35 @@ Jade's notes on half2_v1: smoother gameplay that makes sense (esp. the Talos par
   Read as: keep the MakeHuman head shape; repaint the face as clean anime (no voxel-bake remnants); fix the jaw. IM -f 1500 stays the
   fallback mesh.
 - mh_cast (repeat for Max/Charlie): not yet.
+
+## 2026-12-03 (Jade, page face_quality_local face-r4-paint-2026-12-03)
+- Not impressed with any face route (A / B / B+toon). Reset: a brand-new Fable builds a video-game character model of Jade from
+  inputs/jade_anime.png AND the pencil/paper drawings of Jade in this video; "when we look at the 3D face, we should see Jade."
+  No obligation to reuse voxels or earlier imports. Anime character: curtain bangs, long hair, larger-than-typical forehead; baggy
+  pants, RARE EARTH jacket, black mock-neck crop top. Any tool (VRoid Studio, Cloudflare, fal, others: tell Jade what to buy/install).
+  Brief: docs/briefs/jade_character_r12_fable.md.
+
+## 2026-12-03 (Jade, page mocap_free_local fm2-2026-12-03)
+- Jade's party dance: M3 Mixamo Running Man and R2 both good.
+- Charlie's dance: CM3 and CM4 (Mixamo Moonwalk) both good.
+- Tripod splay/glitch: still wrong. She sees the feet rotate outward (butterfly-stretch) then flutter "like tissue paper in the wind".
+  She doesn't need the cause; wants a mocap that doesn't do it, and wants Claude to SEE it itself and auto-reject takes that do it
+  (if the model/retarget causes it, fix the model). -> automated foot-splay/flutter QA check.
+- Tripod set-down: B (69_72 stoop) and C both good.
+
+## 2026-12-03 (Jade, page mocap_free_local fm2-2026-12-03b)
+- Max's FUNCTIONS power chord: no pick. Asks whether the backward-reading motion is only because he plugs something in; if so, stage
+  it naturally (step back, plug in in front of him).
+- Max's Room B plug-in: take the CMU 'putting bolt in' bend (better contact; off-screen anyway).
+- Jade's hop up onto the terrace: try the Mixamo one-hand vault next round.
+
+## 2026-12-03 (Jade, page concepts_half2_local concepts-r2-2026-12-03)
+- Vibecoded into completion: rules read. Puzzles raise, music cleans, dance colours. Build the room test this way.
+- Stationery cast: yes, model these five (Pin, Clip, Nib, Link, Bulb).
+- Faults: physical stuck objects only (each a classic software bug), no labels.
+- Crowd: the rest of the string of lights.
+- Stationery + Eraser: real materials against the drawn world.
+- Eraser refined (block shape, sleeve, size): yes, model this.
+- Desk in the world: edges only: the two books, plus the stage readable as a tape roll on second viewing.
+- (Jade, same time) The concept art's Jade is "pretty good": handed to the r12 character Fable as a likeness reference; only change:
+  Jade's forehead a little bigger.

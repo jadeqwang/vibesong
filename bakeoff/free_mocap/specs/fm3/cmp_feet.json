@@ -1,0 +1,6 @@
+{"id": "fm3_feet", "fps": 30, "panels": [
+ {"label": "A 69_70 knee-in, OLD retarget (what you saw)", "char": "jade_down", "take": "takes/cmu_69_70_kin.take.json", "t": [5.6, 8.4], "retarget_args": ["--flat_legacy"], "cam": {"yaw": 20, "h": 0.55, "tgt_h": 0.2, "lens": 45, "dist": 2.0}},
+ {"label": "A 69_70 knee-in, FIXED retarget", "char": "jade_down", "take": "takes/cmu_69_70_kin.take.json", "t": [5.6, 8.4], "cam": {"yaw": 20, "h": 0.55, "tgt_h": 0.2, "lens": 45, "dist": 2.0}},
+ {"label": "B 69_72 stoop, FIXED retarget", "char": "jade_down", "take": "takes/cmu_69_72.take.json", "t": [5.6, 8.4], "cam": {"yaw": 20, "h": 0.55, "tgt_h": 0.2, "lens": 45, "dist": 2.0}},
+ {"label": "C 69_68 bend-over, FIXED retarget", "char": "jade_down", "take": "takes/cmu_69_68.take.json", "t": [3.8, 6.6], "cam": {"yaw": 20, "h": 0.55, "tgt_h": 0.2, "lens": 45, "dist": 2.0}}
+]}
