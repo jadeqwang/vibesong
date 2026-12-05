@@ -1,38 +1,38 @@
 {
- "verdict": "Not at the bar. Round 18 is part-way: only the baseline re-judge, the neck paint and the new whole-head silhouette column are done. Baseline blind judges on the round-17 build picked the render in every pair: full face 24 of 24, and all nine zoomed regions (eye, other eye, nose, chin, profile eye, profile nose-lips-chin, profile ear, ear, hairline). The neck is now painted clean from the front and profile drawings; with that the front view passes every cell including LPIPS (.057 against .06), 3/4 is .072/.077, profile .030/.046. The build shown here (i1) has not been re-judged. Ear placement, lid rim thickness, nostril underside and the blink layer are not started.",
+ "verdict": "Not at the bar yet, but closer. Round 18 final build j6: the front view passes every measured cell (LPIPS .056, bar .06) and the blink now passes too (.058 with the fitted blink key; it was .105). The two 3/4 views pass shape, landmarks and colour but not LPIPS (.082 and .080 against .06), and the white of the eye in the right 3/4 is off (10.5 against 8). Blind judges still picked the render in every pair: full face 24 of 24, and all nine zoomed regions.",
  "differs": [
-  "Eyes in 3/4: a dark wedge of the lash card crosses the inner side of the iris, a small flap sits at the tear duct, a grey chip at the outer lash corner; the highlight is one flat dot where the drawing has two. Front eye crops are close (region LPIPS .072/.076, was .217).",
-  "Hair: the hairline and the hair behind the ear now follow the drawings, but the edge is a crisp cut-out, the masses beside the cheeks are crumpled, there is no forelock in front of the forehead in profile and no sideburn wisp. In profile left the hair now hides more of the face than the drawing does (cover .81 against the .85 bar).",
-  "Ear: the mesh ear is small and about 15 mm further forward than the drawn ear; the profile shows the drawn ear painted on the skull behind it. Moving the ear onto the drawn outline was tried three ways and not adopted.",
-  "Profile nose and mouth at zoom: the nostril underside reads as a hole with shards, a dark sliver above the upper lip, straight polygon segments on chin and jaw.",
-  "Blink: the closed eye is still built from the open-eye texture (LPIPS .108). Closed-eye cards were built but stay hidden behind the lids in Godot; cause not found.",
-  "Open mouths (sing, surprised) are still too small; lip colour error about 7.5.",
-  "Neck and jaw: the garbled block under the chin is gone, but the neck reads darker and flatter than the drawing, the jaw underside is still faceted, the chin bottom is still a V in front, and the outfit differs (white collar slab instead of the black turtleneck), which the chin crops are judged on too (chin region LPIPS .31-.36)."
+  "Nose base: nostrils are hard angular holes where the drawing has soft shadows; a pale streak runs down the philtrum; a white line shows in the lip parting. Three fixes were tried this round and rejected because they scored worse.",
+  "Eyes in 3/4: the iris is clipped by the lash band and a dark wedge sits beside it; small flaps at the tear duct and outer corner. Cause found: the eyeball pokes through the lids at the corners, and lash and skin colour baked into the eyeball texture hide it from the front only. Needs lid-rim geometry, not paint.",
+  "Jaw and chin: the V chin is gone and the underside is clean, but the jaw outline is still faceted at 4x and a crease runs from the mouth corner to the chin.",
+  "Ears: clean plain paint now (no shards), but flat inside, and the outline is angular. The ear was not moved: the two profile drawings want it 26 mm and 12 mm further back, the front and 3/4 drawings fit it where it is, and every move failed the front shape score.",
+  "Hairline and temple: hard edge, a few stray wires, smeared band on the temple (hair is the hair agent's build c10).",
+  "Skin: flatter and slightly more orange than the drawing, no fine grain.",
+  "Blink: a faint darker patch under each lash line remains."
  ],
  "made": [
-  "Eye and brow patch of the skin texture painted by projecting the front drawing; rim and lash cards cut from the drawing, bound to the head bone (they were on the eye bone before and swung with the gaze).",
-  "Side-facing skin and the ears painted from the two profile drawings; the drawn profile eye is a card the shader shows only near pure profile (the usual anime-game cheat), while the front cards fade out side-on.",
-  "Hair reworked by a sub-agent: shell reshaped to the drawn outlines, a scalp cap with an alpha hairline baked from the drawings, pale back-face shards fixed in a new hair shader (48.6k tris, one extra texture).",
-  "Still one rigged game model rendered in Godot; the four fitted expressions still work.",
-  "Round 18 so far: neck skin painted from the front and profile drawings, with clean skin filled in wherever the drawing shows collar or hair; whole-head silhouette IoU added to the score table as a reported column (no bar)."
+  "Jaw underside, chin and neck: removed the tongue root that hung below the chin (the 'shards'), rounded the chin bottom, moved the neck onto the drawn profile outline, repainted neck and jaw underside as a smooth colour field.",
+  "Ears: authored plain ear paint (cheek colour carried in, hollows darker), ear UV islands padded. Position unchanged.",
+  "Eyes: rim and lash cards sit 0.5 mm off the surface (was 1 mm) with a narrower skin band: front eye crops .065 -> .056.",
+  "Blink: closed-eye cards cut from the blink drawing now show in Godot. They had been clamped by Godot's vertex quantisation (positions outside the mesh's base bounding box); one transparent triangle widens the box. They work with both the fitted blink key and the MakeHuman lid-closure keys.",
+  "Hair: the hair agent's round-3 build c10 plugged in."
  ],
  "next": [
-  "Eyes in 3/4: give the lids real thickness (rim geometry) instead of a floating card, so the lash line cannot slide over the iris.",
-  "Ear: re-place and scale the mesh ear onto the drawn ear by hand in Blender, then repaint it; add the sideburn wisp once the ear is out of its way.",
-  "Hair edge: soft alpha ramp at the cap edge, forelock strands as separate cards, rebuild the crumpled side masses.",
-  "Nostril underside and jaw/neck: close the nostril interior with painted geometry; smooth the jaw-neck line and repaint the neck.",
-  "Find why the closed-eye cards are depth-hidden in Godot, or paint the closed lid into a second texture layer blended by the blink value."
+  "Lid rim geometry with real thickness so the eyeball sits fully behind the lids; then a clean eyeball texture (tools/eyetex.py is ready for that).",
+  "Nose base: rebuild the nostril sills and columella by hand (the fold is in the base topology), then paint nostril shadows with a per-pixel mask in view space.",
+  "Jaw: subdivide and smooth the jaw line; remove the mouth-corner crease.",
+  "Ear: sculpt inner relief; decide with Jade which drawing the ear position should follow.",
+  "Lip parting: close the white line (inner-lip texels)."
  ],
  "regions_note": "Each entry is one region in one view at 4x the pixels of the full-face shot: the reference crop enlarged, and the Godot render from a zoomed camera. The region score is LPIPS on that crop at reference scale.",
  "region_judges": {
-  "eye": "18 of 18 (round-17 build h9). Tells: ridge at the tear duct, lash wedge over the iris, card chip at the outer corner, torn temple hair.",
-  "eye2": "18 of 18 (h9). Same tells as the right eye.",
-  "nose": "18 of 18 (h9). Tells: nostrils are hard dark slits, pale seam down the philtrum, dark ticks at the mouth corners.",
-  "chin": "18 of 18 (h9, before the neck paint). Tells: smeared neck under the chin, wrong flat collar, faceted jaw.",
-  "peye": "12 of 12 (h9). Tells: torn hair sheets over brow and temple, hard hair edge, seam at the inner eye corner.",
-  "pface": "12 of 12 (h9). Tells: hole and flap under the nose, faceted chin and jaw, seam down the nose bridge.",
-  "pear": "12 of 12 (h9). Tells: ear in shards and floating patches, crack lines on the cheek, faceted hair.",
-  "ear": "18 of 18 (h9). Tells: shard-like hair with gaps, torn ear detached from the head.",
-  "hairline": "18 of 18 (h9). Tells: hard cut-out hairline, skin slits through the hair at the temple, flat banded hair."
+  "eye": "18 of 18 (j6). Tells: raised ridge with a pale fleck at the tear duct; in 3/4 the iris outline is clipped with a black wedge at the lid; jagged temple hair.",
+  "eye2": "18 of 18. Dark crease from the inner corner; pale bead on the lower lid; clipped iris edge and a grey patch through the outer lashes in 3/4.",
+  "nose": "18 of 18. Hard angular nostril slits; pale streaks down the philtrum; ragged upper lip edge and white line between the lips.",
+  "chin": "18 of 18. Faceted jaw outline with a hard shadow line; flat neck with a pale patch under the chin; collar and clothing differ.",
+  "ear": "18 of 18. Angular ear outline, no inner relief; flat hair behind the ear with stepped seams.",
+  "hairline": "18 of 18. Stray speck below the hairline; straight comb-tooth hairline edge; hard thin wires; smeared band on the temple.",
+  "pface": "12 of 12. Nostril reads as a torn hole with pale shards; rough lip seam; faceted jaw underside.",
+  "peye": "12 of 12. Hair is a flat sheet with a hard lower edge; ghost strokes between brow and lid; visible rim around the eyeball at the inner corner.",
+  "pear": "12 of 12. Angular ear outline with saw-tooth where it meets hair; blurry inner ear; lobe reads as a separate pale blob; dotted seam in front of the ear."
  }
 }

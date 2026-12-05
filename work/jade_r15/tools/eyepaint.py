@@ -84,7 +84,7 @@ for e in EYES:
         upd = (~sk) & (dn > 0); z[upd] = num[upd] / dn[upd]; known = known | upd
     zsm = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.2); skd = cv2.dilate(np.where(sk, zs, -9).astype(np.float32), np.ones((3, 3), np.uint8)); eyd = np.where(ey, zs, -9).astype(np.float32)
     # the card hugs the eyeball across the opening (little parallax against the iris in 3/4 views) and rides 1 mm above the skin elsewhere
-    lo = np.maximum(np.where(skd > -1, skd + 0.0010, -9), np.where(eyd > -1, eyd + 0.0012, -9)); lo = np.where(lo > -1, lo, zsm + 0.0010)
+    lo = np.maximum(np.where(skd > -1, skd + 0.0005, -9), np.where(eyd > -1, eyd + 0.0007, -9)); lo = np.where(lo > -1, lo, zsm + 0.0005)   # r18: 0.5 mm off the surface (was 1.0: parallax chips at the corners in 3/4)
     zc = np.maximum(cv2.GaussianBlur(lo.astype(np.float32), (0, 0), 0.7), lo)
     Pg = (Pg0 + T(zc.reshape(-1, 1)) * B[2][None]).cpu().numpy()
     # texture: reference crop x4 with alpha
@@ -93,8 +93,8 @@ for e in EYES:
     dist = cv2.distanceTransform(1 - eye1, cv2.DIST_L2, 5); gray = cv2.cvtColor(clean, cv2.COLOR_BGR2GRAY).astype(np.float32)
     skl = cv2.GaussianBlur(cv2.morphologyEx(gray, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (27, 27))), (0, 0), 4)
     matte = sstep(0.07, 0.22, (skl - gray) / (skl + 1e-3)) * sstep(19.0, 14.0, dist) * np.maximum(1 - cv2.dilate(t['other'].astype(np.uint8), np.ones((3, 3), np.uint8)), (dist < 11).astype(np.float32))
-    band = sstep(9.0, 4.0, dist); inner_ = cv2.erode(eye1, np.ones((3, 3), np.uint8)).astype(np.float32)
-    alpha = np.maximum(matte, band) * (1 - cv2.GaussianBlur(inner_, (0, 0), 0.6))
+    band = sstep(6.0, 3.0, dist); inner_ = cv2.erode(eye1, np.ones((9, 9), np.uint8)).astype(np.float32)   # r18: narrower skin band (corner chips in 3/4), and the card reaches 4 px into the opening: the drawn lid shadow / rim sits on the card now that the eyeball texture is clean
+    alpha = np.maximum(matte, band) * (1 - cv2.GaussianBlur(inner_, (0, 0), 1.5))
     crop = clean[y0:y1, x0:x1]; ac = alpha[y0:y1, x0:x1].astype(np.float32); Z = 4
     rgb4 = cv2.resize(crop, None, fx=Z, fy=Z, interpolation=cv2.INTER_LANCZOS4); a4 = np.clip(cv2.GaussianBlur(cv2.resize(ac, None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC), (0, 0), 1.5), 0, 1)
     uv = np.stack([(pgn[:, 0] - x0) / (x1 - x0), 1 - (pgn[:, 1] - y0) / (y1 - y0)], 1)
@@ -109,22 +109,22 @@ for e in EYES:
 # (behind the eyeball surface) in every other shape; only x_blink brings them out, while the open-eye cards sink.
 import json as _json
 xk = f'{W15}/build/{TAG}_xkeys.npz'
-if os.path.exists(xk) and 'closedcards' in sys.argv:   # r17: built but OFF. In Godot these cards come out ~5 mm short of their blink position and stay behind the lids (not understood; the same data is correct in Blender and when the object is rendered alone)
+if os.path.exists(xk) and 'closedcards' in sys.argv:   # r18: ON (build17.sh passes closedcards). They only show with the fitted x_blink key.
     shb = [x for x in _json.load(open(f'{W15}/build/{TAG}_expr_shots.json')) if x['name'] == 'head_front_blink'][0]; camb = shot_to_cam(shb); Bq = cam_basis(camb['yaw'], camb['pitch'], camb['roll']); tgb = camb['target']
     Vk = Vb + T(np.load(xk)['x_blink'].astype(np.float32)); tb_ = target('head_front_blink'); cleanb = defreckle(tb_['raw'], tb_['masks'])[0]; hairb = cv2.dilate(tb_['other'].astype(np.uint8), np.ones((5, 5), np.uint8))
     fnb = torch.cross(Vk[tri[:, 1]] - Vk[tri[:, 0]], Vk[tri[:, 2]] - Vk[tri[:, 0]], dim=1); tsel = tri[((fnb @ Bq.T)[:, 2] > 0)].int()   # all front faces, bags included: in the blink the eye bag pokes out under the lash line
     clipb, _, _ = project(Vk, camb, RZ); cb_ = clipb.clone(); cb_[:, 1] = -cb_[:, 1]; rb, _ = dr.rasterize(ctx(), cb_[None], tsel, (RZ, RZ)); qzb = ((Vk - tgb) @ Bq.T)[:, 2:3].contiguous(); zbb, _ = dr.interpolate(qzb[None], rb, tsel)
     zbb = zbb[0, ..., 0].cpu().numpy(); cvb = (rb[0, ..., 3] > 0).cpu().numpy()
     for e in EYES:
-        ce = T(ec[e]) + T([0.0, -0.002, 0.0]); qc = ((ce - tgb) @ Bq.T).cpu().numpy(); A = np.arange(-0.030, 0.0301, 0.0015); Bb = np.arange(-0.017, 0.0146, 0.0015); ga, gb = np.meshgrid(A, Bb)
+        ce = T(ec[e]) + T([0.0, -0.002, 0.0]); qc = ((ce - tgb) @ Bq.T).cpu().numpy(); A = np.arange(-0.036, 0.0361, 0.0015); Bb = np.arange(-0.0245, 0.0206, 0.0015); ga, gb = np.meshgrid(A, Bb)
         Pg0 = tgb[None] + T((qc[0] + ga).reshape(-1, 1)) * Bq[0][None] + T((qc[1] + gb).reshape(-1, 1)) * Bq[1][None]; _, pg, _ = project(Pg0, camb, 1024); pgn = pg.cpu().numpy()
         jx = np.clip((pgn[:, 0] * (RZ / 1024)).astype(int), 0, RZ - 1); jy = np.clip((pgn[:, 1] * (RZ / 1024)).astype(int), 0, RZ - 1); sk = cvb[jy, jx].reshape(ga.shape); zs = np.where(sk, zbb[jy, jx].reshape(ga.shape), 0.0)
         zf = cv2.inpaint(((zs - zs[sk].min()) / (np.ptp(zs[sk]) + 1e-9) * 255).astype(np.uint8), (~sk).astype(np.uint8), 3, cv2.INPAINT_TELEA).astype(np.float32) / 255 * np.ptp(zs[sk]) + zs[sk].min() if (~sk).any() else zs
-        zc = cv2.dilate(np.where(sk, zs, zf).astype(np.float32), np.ones((3, 3), np.uint8)) + 0.0035
+        zc = cv2.dilate(np.where(sk, zs, zf).astype(np.float32), np.ones((5, 5), np.uint8)) + 0.0055
         Pg = (Pg0 + T(zc.reshape(-1, 1)) * Bq[2][None]).cpu().numpy(); back = (-0.018 * Bq[2]).cpu().numpy()
         x0 = int(np.floor(pgn[:, 0].min())) - 2; x1 = int(np.ceil(pgn[:, 0].max())) + 3; y0 = int(np.floor(pgn[:, 1].min())) - 2; y1 = int(np.ceil(pgn[:, 1].max())) + 3
         yy, xx = np.mgrid[y0:y1, x0:x1]; _, pc_, _ = project(ce[None], camb, 1024); pc_ = pc_[0].cpu().numpy(); ppm = 1024 / float(camb['size'])   # px per metre
-        el = np.sqrt(((xx - pc_[0]) / (0.028 * ppm)) ** 2 + ((yy - pc_[1]) / (0.0135 * ppm)) ** 2); ac = (sstep(1.0, 0.62, el) * (1 - hairb[y0:y1, x0:x1])).astype(np.float32)
+        el = np.sqrt(((xx - pc_[0]) / (0.034 * ppm)) ** 2 + ((yy - pc_[1]) / (0.0195 * ppm)) ** 2); ac = (sstep(1.0, 0.70, el) * (1 - hairb[y0:y1, x0:x1] * (el > 0.62))).astype(np.float32)   # the hair mask only cuts the rim of the card (bang tips): inside, the 'other' class is lash shadow and cut holes under the lash line
         Z = 4; rgb4 = cv2.resize(cleanb[y0:y1, x0:x1], None, fx=Z, fy=Z, interpolation=cv2.INTER_LANCZOS4); a4 = np.clip(cv2.GaussianBlur(cv2.resize(ac, None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC), (0, 0), 2), 0, 1)
         uv = np.stack([(pgn[:, 0] - x0) / (x1 - x0), 1 - (pgn[:, 1] - y0) / (y1 - y0)], 1); nr_, nc_ = ga.shape; tris = []
         for r in range(nr_ - 1):
@@ -134,6 +134,11 @@ if os.path.exists(xk) and 'closedcards' in sys.argv:   # r17: built but OFF. In 
         HIDE = np.array([0.0, 1.50, 0.0]); Ph = (Pg.mean(0) + (-0.030 * Bq[2]).cpu().numpy())[None] + 0.3 * (Pg - Pg.mean(0));   # hidden 3 cm straight behind its blink position, inside the head (Godot shows long blend-shape travels ~5 % short)
         cards[10 + e] = dict(P=Ph, uv=uv, tri=np.array(tris, np.int32), rgba=np.dstack([rgb4, (a4 * 255).astype(np.uint8)]), xb=Pg - Ph)   # shrunk to 5 % (not fully collapsed: importers drop zero-area triangles)   # collapsed to a point inside the skull in every shape but x_blink
         print('eye', e, 'closed-eye card tris', len(tris), flush=True)
+if any(k >= 10 for k in cards):
+    # r18: Godot stores vertex positions quantised inside the mesh's BASE bounding box, so a blend shape that carries vertices outside it is clamped (the r17 "cards stay
+    # ~5 mm behind the lids" mystery). One fully transparent triangle in front of the face widens the box so the blink positions fit.
+    allb = np.concatenate([c_['P'] + c_['xb'] for k, c_ in cards.items() if k >= 10]); lo3 = allb.min(0) - 0.01; hi3 = allb.max(0) + 0.01
+    cards[99] = dict(P=np.array([[lo3[0], lo3[1], hi3[2]], [hi3[0], lo3[1], hi3[2]], [0.5 * (lo3[0] + hi3[0]), hi3[1], hi3[2]]]), uv=np.array([[0.2, 0.2], [0.8, 0.2], [0.5, 0.8]]), tri=np.array([[0, 1, 2]], np.int32), rgba=np.zeros((8, 8, 4), np.uint8), xb=np.zeros((3, 3)))
 # white-ish texels on skin (sclera or background white that the fit baked into the skin: specks, tear-duct flaps) -> inpainted from their surroundings
 t8 = (tex * 255).clip(0, 255).astype(np.uint8); bb_, gg_, rr_ = [t8[..., i].astype(np.float32) for i in range(3)]
 wm = ((bb_ > 0.74 * rr_) & (rr_ > 150)).astype(np.uint8); wm[int(0.80 * H):] = 0; wm = cv2.dilate(wm, np.ones((5, 5), np.uint8))
