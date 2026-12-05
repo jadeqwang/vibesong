@@ -9,6 +9,7 @@ TAG = sys.argv[1]; Aa = dict(a.split('=') for a in sys.argv[2:] if '=' in a); NV
 RW = [float(x) for x in Aa.get('rw', '1,1,1,1,1,1,1,1').split(',')]   # weight of loops H,G,F,E,D,C,B,A
 st = dict(np.load(f'{W15}/build/{TAG}_fit.npz')); S = Scene(f'{W15}/build/r13d_base.npz'); Vb = T(st['Vb']); tri = S.btri.long(); nT = len(tri); nrm = vnormals(Vb, S.ntri); sh = T(st['sh'])
 R = np.load(f'{W15}/build/{TAG}_rim21.npz'); vb = st['Vb']; fa = lambda k, d: float(Aa.get(k, d)); rr = np.sqrt(((vb[:, 0] - fa('cx', 0)) / fa('rx', 0.025)) ** 2 + ((vb[:, 1] - fa('cy', 1.396)) / fa('ry', 0.0145)) ** 2); IN = fa('in', 0.6); wv = np.clip((1 - rr) / (1 - IN), 0, 1); wv = (wv * wv * (3 - 2 * wv) * (vb[:, 2] > fa('zmin', 0.075)) * np.clip((fa('ytop', 1.4095) - vb[:, 1]) / 0.002, 0, 1)).astype(np.float32); inz = rr < 1.15
+if 'side' in Aa: sa_, sb_ = [float(x) for x in Aa['side'].split(',')]; wv = (wv * np.clip((nrm[:, 2].cpu().numpy() - sa_) / (sb_ - sa_), 0, 1)).astype(np.float32)   # side-facing texels keep the old (profile-calibrated) paint
 trn = tri.cpu().numpy(); skin = (S.tri_inner.cpu().numpy() < 0.5); selm = skin & inz[trn].all(1) & ~R['gum']; sel = torch.nonzero(T(selm, torch.bool))[:, 0]
 pt = f'{W15}/build/{TAG}_tex_final.png'; bk = pt.replace('.png', '_prelip22.png')
 if not os.path.exists(bk): cv2.imwrite(bk, cv2.imread(pt))
@@ -44,6 +45,11 @@ painted = np.where(src[..., None] > 0.5, newc, fill)
 # pad 3 texels beyond the covered texels (bilinear / mip neighbours), then blend by the ring weight
 from scipy import ndimage as _ndi
 dist_, idx_ = _ndi.distance_transform_edt(cvm < 0.5, return_indices=True); pad = (cvm < 0.5) & (dist_ < 3); wpad = wim.copy(); wpad[pad] = wim[idx_[0][pad], idx_[1][pad]]; painted[pad] = painted[idx_[0][pad], idx_[1][pad]]
+if float(Aa.get('tone', 0)) > 0:   # the drawings disagree on the lip colour (front / 3-4 paler than the profiles); the old texels were a cross-view compromise: keep the new structure, pull the lip tone to the old mean
+    zz = (cvm > 0.5) & (wim > 0.5); la_n = cv2.cvtColor(painted.astype(np.float32), cv2.COLOR_BGR2Lab); la_o = cv2.cvtColor(tex, cv2.COLOR_BGR2Lab); an = la_n[..., 1]; a0_, a1_ = np.percentile(an[zz], 25), np.percentile(an[zz], 92)
+    lipn = np.clip((an - a0_) / max(a1_ - a0_, 1e-3), 0, 1); ao = la_o[..., 1]; b0_, b1_ = np.percentile(ao[zz], 25), np.percentile(ao[zz], 92); lipo = np.clip((ao - b0_) / max(b1_ - b0_, 1e-3), 0, 1)
+    gn = (painted * lipn[..., None])[zz].sum(0) / lipn[zz].sum(); go = (tex * lipo[..., None])[zz].sum(0) / lipo[zz].sum(); g_ = 1 + float(Aa['tone']) * (go / gn - 1); print('LIPPAINT22 tone gain BGR', g_.round(3), flush=True)
+    painted = np.clip(painted * (1 + lipn[..., None] * (g_ - 1)), 0, 1)
 m = cv2.GaussianBlur(wpad * (den > 0), (0, 0), 0.8)[..., None]; out = tex * (1 - m) + painted * m
 cv2.imwrite(pt, (out * 255).clip(0, 255).astype(np.uint8))
 ys, xs = np.nonzero(cvm > 0); y0, y1, x0, x1 = ys.min() - 20, ys.max() + 20, xs.min() - 20, xs.max() + 20

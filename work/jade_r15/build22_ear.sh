@@ -35,6 +35,7 @@ $L .venv/bin/python tools/sidecard.py $T 2>&1 | grep -E "^SIDECARD.*total|Error|
 [ -z "$M21_NOLIPPAINT" ] && [ -f build/${T}_rim21.npz ] && $L .venv/bin/python tools/lippaint21.py $T $M21_LIPPAINT 2>&1 | grep -E "^LIPPAINT21|Error|line [0-9]"   # r21 mouth: rim texels repainted on the rebuilt rim
 [ -n "$OM20" ] && .venv/bin/python tools/mouth20.py $T look $OM20LOOK 2>&1 | grep -E "^MOUTH20|Error|line [0-9]"
 [ -n "$OM20" ] && [ -z "$NOLIPBAKE" ] && .venv/bin/python tools/mouth20_bake.py $T $LIPBAKE 2>&1 | grep -E "^MOUTH20BAKE|Error|line [0-9]"
+[ -z "$S22_NOEARPAINT" ] && [ -f ${S22_EARGAIN:-build/ear22_gain.npz} ] && .venv/bin/python tools/earpaint22.py apply $T $S22_EARPAINT_ARGS 2>&1 | grep -E "^EARPAINT22|Error|line [0-9]"   # r21 ear: drawn low-frequency tone on the ear (frozen gain file)
 [ -f build/${T}_neckmask.png ] && .venv/bin/python tools/neckalpha21.py $T 2>&1 | grep -E "^NECKALPHA|Error|line [0-9]"   # r21 skin: neck mask -> texture alpha; must stay the LAST texture step
 $BL -b ../jade_r13_mh/build/jade_r13d.blend -P tools/apply_fit.py -- $T 2>&1 | grep -E "^APPLIED|^LASH|Error|line [0-9]" | grep -v "$F" | cut -c1-400
 [ -f build/${T}_xkeys.npz ] && $BL -b build/$T.blend -P tools/add_xkeys.py -- $T 2>&1 | grep -E "^XKEYS|Error|line [0-9]" | grep -v "$F" | cut -c1-300
