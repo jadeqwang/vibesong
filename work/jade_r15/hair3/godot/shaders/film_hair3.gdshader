@@ -47,7 +47,14 @@ uniform float cap_pow = 1.25;         // r5: scalp cap root-gradient exponent (h
 uniform float cap_in = 0.0;           // r5: 1 = the solid interior of the scalp cap is shaded like hair (no flat black void where it shows under a hem, e.g. above the ear)
 uniform float part_var = 0.0;         // r5: part line alpha irregularity along its length (0 = uniform)
 uniform float ring_side = 0.0;        // r6: 0..1 weakens the ring band on the SIDES of the head (model-space normal x): the band covered the whole side dome in profile (hair V 46 vs drawing 38); 0 = round-5 behaviour
+uniform float fine_aa = 0.0;         // r10: > 0 = strand noise built from metric octaves only, each faded by its own pixel footprint ACROSS the strand (1 = fade as a cell nears 1 px). 0 = round-9 behaviour (its 'mid' / 'clump' terms were 0.1 / 0.5 mm wide on the hair3 UVs: sub-pixel noise = the weave / moire in wide shots)
+uniform float clump_amount = 0.0;    // r10: lock-scale tone (dark valleys between clumps, on albedo, rim AND sheen): smooth 2D noise in the strand UV (u assumed metric across, as on hair3 meshes). 0 = off
+uniform float clump_f = 5.0;         // r10: clumps per UV unit across (hair3: 1 UV unit = 64 mm, so 5 = 13 mm clumps)
+uniform float clump_len = 6.0;       // r10: clump changes per metre along the strand
+uniform float clump_bias = 0.6;      // r10: 0..1, higher = darker on average
+uniform float mid_gain = 1.0;        // r10: weight of the 3-strand-wide streaks (needs fine_aa > 0)
 varying vec3 tv;
+varying float cv;
 varying float av;
 varying float sn;
 varying float spk;
@@ -64,6 +71,20 @@ float vnl(float i, float y, float lvl) { // value noise along y for strand cell 
 float nested(vec2 uv, float lvl) { // each strand inherits most of its parent strand's value: octave changes do not show as bands
 	float i = floor(uv.x * exp2(lvl)); float y = uv.y * strand_stretch;
 	return 0.5 * vnl(floor(i * 0.5), y, lvl - 1.0) + 0.3 * vnl(floor(i * 0.25), y, lvl - 2.0) + 0.2 * vnl(i, y, lvl);
+}
+float sm2(vec2 p) { // r10: smooth 2D value noise
+	vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h1(i.x * 1.37 + i.y * 57.0), h1((i.x + 1.0) * 1.37 + i.y * 57.0), f.x), mix(h1(i.x * 1.37 + (i.y + 1.0) * 57.0), h1((i.x + 1.0) * 1.37 + (i.y + 1.0) * 57.0), f.x), f.y);
+}
+float octn(vec2 uv, float lt, float l, float st, float seed, float cpp) { // r10: one metric noise octave at level lt (cross-faded between integer levels), faded to 0.5 by its footprint (cpp = cells per pixel at level l)
+	float a = floor(lt); float f = smoothstep(0.2, 0.8, lt - a); float y = uv.y * strand_stretch * st; float c0 = cpp * exp2(a - l);
+	float v0 = mix(vnl(floor(uv.x * exp2(a)) + seed, y, a + seed), 0.5, smoothstep(0.35, 0.8, c0));
+	float v1 = mix(vnl(floor(uv.x * exp2(a + 1.0)) + seed, y, a + 1.0 + seed), 0.5, smoothstep(0.35, 0.8, c0 * 2.0));
+	return mix(v0, v1, f);
+}
+float nested_aa(vec2 uv, float lvl, float c) { // r10: nested() with each generation faded by its own footprint (c = cells per pixel at lvl)
+	float i = floor(uv.x * exp2(lvl)); float y = uv.y * strand_stretch;
+	return 0.5 * mix(vnl(floor(i * 0.5), y, lvl - 1.0), 0.5, smoothstep(0.35, 0.8, c * 0.5)) + 0.3 * mix(vnl(floor(i * 0.25), y, lvl - 2.0), 0.5, smoothstep(0.35, 0.8, c * 0.25)) + 0.2 * mix(vnl(i, y, lvl), 0.5, smoothstep(0.35, 0.8, c));
 }
 float strands(vec2 uv, float dens, float fade) {
 	float fine = vn(vec2(uv.x * dens, uv.y * strand_stretch));
@@ -89,7 +110,7 @@ void fragment() {
 	if (use_tangents) t = uv_along_u ? TANGENT : BINORMAL;
 	t = normalize(t - n * dot(t, n) + vec3(1e-6));
 	// strand noise: fine + coarse clumps
-	float s;
+	float s; float cvv = 1.0;
 	if (adapt_spm > 0.0) {
 		// r13d generated hair: the across-strand UV is not metric (strands fan out from the part), so pick the noise octave from the
 		// local UV-per-metre and cross-fade between octaves: constant strands per metre, strands split as the hair fans out.
@@ -102,13 +123,21 @@ void fragment() {
 		float mid = vn(vec2(uv.x * adapt_spm * 0.31 + 11.0, uv.y * strand_stretch * 0.6 + 3.0));
 		float clump = vn(vec2(uv.x * adapt_spm * 0.07 + 5.0, uv.y * strand_stretch * 0.3 + 7.0));
 		s = clamp(pow(fine, strand_sharp) * 0.55 * (1.0 + strand_sharp) * 0.5 + mid * 0.27 + clump * 0.18, 0.0, 1.5);
+		if (fine_aa > 0.0) {
+			float cpp = fwidth(uv.x) * exp2(l) * fine_aa;
+			fine = mix(nested_aa(uv, l0, cpp * exp2(l0 - l)), nested_aa(uv, l0 + 1.0, cpp * exp2(l0 + 1.0 - l)), f);
+			mid = octn(uv, l - 1.7, l, 0.6, 11.0, cpp); clump = octn(uv, l - 3.8, l, 0.3, 5.0, cpp);
+			s = clamp(pow(fine, strand_sharp) * 0.55 * (1.0 + strand_sharp) * 0.5 + (0.5 + (mid - 0.5) * mid_gain) * 0.27 + clump * 0.18, 0.0, 1.5);
+		}
 	} else {
 		float fw = fwidth(uv.x) * strand_density;
 		s = strands(uv, strand_density, smoothstep(0.6, 1.6, fw));
 	}
+	if (clump_amount > 0.0) cvv = max(1.0 + clump_amount * (smoothstep(0.2, 0.8, 0.65 * sm2(vec2(uv.x * clump_f + 31.0, uv.y * clump_len)) + 0.35 * sm2(vec2(uv.x * clump_f * 2.3 + 7.0, uv.y * clump_len * 1.7 + 3.0))) - clump_bias), 0.0);
 	sn = s;
 	tv = t;
-	float dd = 1.0;
+	cv = cvv;
+	float dd = cvv;
 	ALBEDO = base_color * (1.0 + strand_albedo * (s - 0.5) * 2.0) * dd;
 	ROUGHNESS = 0.9; SPECULAR = 0.05;
 	float fres = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), rim_power);
@@ -152,5 +181,5 @@ void light() {
 	vec3 sp = spec1_color * kk(t1, h, spec1_gloss) * brk + spec2_color * kk(t2, h, spec2_gloss) * (0.5 + sn);
 	float rd = (dot(NORMAL, normalize(cam_dir)) - ring_c) / ring_w;
 	sp += ring_amount * (1.0 - ring_side * clamp(nxm * nxm, 0.0, 1.0)) * ring_color * exp(-rd * rd) * (1.0 + ring_strand * (sn - 0.5) * 2.0);
-	SPECULAR_LIGHT += spk * sp * smoothstep(-0.5, 0.4, mix(ndl, dot(NORMAL, ls), cam_spec)) * att * LIGHT_COLOR / PI;
+	SPECULAR_LIGHT += spk * cv * sp * smoothstep(-0.5, 0.4, mix(ndl, dot(NORMAL, ls), cam_spec)) * att * LIGHT_COLOR / PI;
 }

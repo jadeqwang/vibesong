@@ -88,9 +88,9 @@
   "strand_shift": 0.07,
   "spec1_gloss": 40.0,
   "base_color": [
-   0.085,
-   0.075,
-   0.071
+   0.06,
+   0.054,
+   0.052
   ],
   "spec1_color": [
    0.004,
@@ -112,13 +112,14 @@
    0.78,
    0.62
   ],
-  "ring_amount": 0.45,
+  "ring_amount": 0.8,
   "ring_c": 0.9,
   "ring_w": 0.14,
   "part_var": 0.6,
   "cap_pow": 2.6,
   "ring_strand": 0.6,
   "cap_in": 1.0,
-  "ring_side": 0.6
+  "ring_side": 0.5,
+  "fine_aa": 1
  }
 }
