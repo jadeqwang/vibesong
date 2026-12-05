@@ -1,5 +1,4 @@
 #!/bin/bash
-# build22.sh TAG eyes=1,0 closedcards : r21 FINAL MERGE build = build21.sh (brow gain .9) + wave two: mouth M22_LOWLIP (lippaint22 before lippaint21), ear earpaint22 apply (S22_EARGAIN frozen gain; S22_NOEARPAINT=1 off) before neckalpha21 (LAST texture step)
 #   + eyes   (NOEYES=1 off): tools/eyeauth20.py (clean eyeball, SKINOUT) + tools/eyepaint20.py (per-view eye cards front + both 3/4)
 #   + mouth  (NOMOUTH=1 off): MOUTH20=1 muzzle uv island / interior swatch / seam match (fitlib.new_uvs, nosepaint), zone sets $MZ20
 #   + open mouths (NOOM=1 off): OM20=1 cavity swatch ramp, [NOLIPBAKE=1 off] inner-lip bake, teeth + tongue placement (mouth20_bl)
@@ -32,8 +31,8 @@ $L .venv/bin/python tools/sidecard.py $T 2>&1 | grep -E "^SIDECARD.*total|Error|
 [ -z "$NOTONE" ] && $L .venv/bin/python tools/tonefix.py $T $TONEARGS 2>&1 | grep -E "^TONEFIX.*done|Error|line [0-9]" | cut -c1-80
 [ -z "$NONOSE" ] && $L .venv/bin/python tools/nosepaint.py $T 2>&1 | grep -E "^NOSEPAINT|Error|line [0-9]"
 [ -z "$NOSKINCLEAN" ] && $L .venv/bin/python tools/skinclean.py $T $SKINCLEAN hairnpz=$SKCNPZ 2>&1 | grep -E "^SKINCLEAN|Error|line [0-9]"
-[ -n "$M22_LOWLIP" ] && rm -f build/${T}_tex_final_prelip.png && [ -z "$M22_ITER" ] && rm -f build/${T}_tex_final_prelip22.png   # stale backups would be taken as the start state
-[ -n "$M22_LOWLIP" ] && $L .venv/bin/python tools/lippaint22.py $T $M22_LOWLIP_ARGS 2>&1 | grep -E "^LIPPAINT22 [a-z]+[0-9]|Error|line [0-9]"   # r21 wave 2: lower lip / mentolabial texels re-projected (V under the lower lip)
+[ -z "$M22_OFF" ] && rm -f build/${T}_tex_final_prelip.png && [ -z "$M22_ITER" ] && rm -f build/${T}_tex_final_prelip22.png   # stale backups would be taken as the start state
+[ -z "$M22_OFF" ] && $L .venv/bin/python tools/lippaint22.py $T ${M22_LOWLIP_ARGS:-blend=1 cy=1.403 rx=0.036 ry=0.024 in=0.65 ytop=9} 2>&1 | grep -E "^LIPPAINT22 [a-z]+[0-9]|LIPPAINT22 tone|Error|line [0-9]"   # r21 wave 2: lower lip / mentolabial texels re-projected (V under the lower lip)
 [ -z "$M21_NOLIPPAINT" ] && [ -f build/${T}_rim21.npz ] && $L .venv/bin/python tools/lippaint21.py $T $M21_LIPPAINT 2>&1 | grep -E "^LIPPAINT21|Error|line [0-9]"   # r21 mouth: rim texels repainted on the rebuilt rim
 [ -n "$OM20" ] && .venv/bin/python tools/mouth20.py $T look $OM20LOOK 2>&1 | grep -E "^MOUTH20|Error|line [0-9]"
 [ -n "$OM20" ] && [ -z "$NOLIPBAKE" ] && .venv/bin/python tools/mouth20_bake.py $T $LIPBAKE 2>&1 | grep -E "^MOUTH20BAKE|Error|line [0-9]"

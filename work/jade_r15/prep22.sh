@@ -12,7 +12,7 @@ rm -f build/${T}_fit_prehang22.npz build/${T}_fit_preneck.npz build/${T}_fit_pre
 [ -z "$NOSKIN21" ] && [ -z "$NOLOBE" ] && .venv/bin/python tools/earlobe21.py $T ${S21_LOBE_ARGS:-mode=1 it=4 z1=0.20 z0=0.06} 2>&1 | grep -E "^EARLOBE21|Error|line [0-9]"
 [ -n "$S22_HANG" ] && .venv/bin/python tools/earhang22.py $T $S22_HANG_ARGS 2>&1 | grep -E "^EARHANG22|Error|line [0-9]"   # r21 ear: hanging lobe (front-plane field)
 [ -z "$NOMOUTH" ] && .venv/bin/python tools/mouthpoke.py $T $MOUTHPOKE 2>&1 | grep -E "^MOUTHPOKE|Error|line [0-9]"
-[ -z "$M21_NORIM" ] && export M21_RIM=1
+[ -z "$M21_NORIM" ] && export M21_RIM=1; [ -z "$M22_OFF" ] && [ -z "$M22_NOMISSFIX" ] && export M22_MISSFIX=1   # r21 wave 2 mouth: rim rows with a ray miss collapse onto the rim (M22_OFF=1 = prep21)
 [ -n "$M21_RIM" ] && .venv/bin/python tools/liprim21.py $T $M21_RIMARGS 2>&1 | grep -E "^LIPRIM21|Error|line [0-9]"
 [ -z "$NOOM" ] && .venv/bin/python tools/mouth20.py $T $OM20PREP 2>&1 | grep -E "^MOUTH20|Error|line [0-9]"
 [ -z "$NOEYES" ] && NOPREP19=1 ./prep20_eyes.sh $T
