@@ -1,0 +1,41 @@
+{
+  "head_front": {
+    "silhouette_y_lt_650": 0.9212748620319271,
+    "cap_iou": 0.7794528802120994
+  },
+  "head_front_nocap": {
+    "silhouette_y_lt_650": 0.9039924310941987
+  },
+  "head_q34_l": {
+    "silhouette_y_lt_650": 0.9266527531175694,
+    "cap_iou": 0.7424920602492432
+  },
+  "head_q34_r": {
+    "silhouette_y_lt_650": 0.9324818016689201,
+    "cap_iou": 0.7266461199129552
+  },
+  "head_profile_l": {
+    "silhouette_y_lt_650": 0.8796616954623728,
+    "cap_iou": 0.6867153831740679
+  },
+  "head_profile_r": {
+    "silhouette_y_lt_650": 0.8950249741334352,
+    "cap_iou": 0.7070975279466822
+  },
+  "head_q34_high": {
+    "silhouette_y_lt_650": 0.9233361469616036,
+    "cap_iou": 0.8265255185472071
+  },
+  "head_q34_low": {
+    "silhouette_y_lt_650": 0.9280147449238036,
+    "cap_iou": 0.7316413615163243
+  },
+  "head_high_front": {
+    "silhouette_y_lt_650": 0.9059845137414632,
+    "cap_iou": 0.8596195311956597
+  },
+  "head_front_blink": {
+    "silhouette_y_lt_650": 0.9208830120849067,
+    "cap_iou": 0.7899730540058446
+  }
+}
