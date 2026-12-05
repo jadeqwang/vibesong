@@ -8,7 +8,7 @@ from r15lib import *
 from fitlib import defreckle
 from refprep import masks as _cm
 from score import lpips_d
-TAG, REG = sys.argv[1], sys.argv[2]; ZOOM = 4; out = f'{W15}/metric/out/{TAG}/region'; os.makedirs(out, exist_ok=True)
+TAG, REG = sys.argv[1], sys.argv[2]; ZOOM = int(os.environ.get('REGZOOM', 4)); out = f'{W15}/metric/out/{TAG}/region' + ('' if ZOOM == 4 else f'_z{ZOOM}'); os.makedirs(out, exist_ok=True)
 st = np.load(f'{W15}/build/{TAG}_fit.npz'); ec = st['ec']
 REGIONS = {   # centre (Godot coords, m), views. Frame = full-face ortho size / ZOOM (about 10.8 cm)
     'eye':  (ec[1] + np.array([0.0, 0.004, 0.0]), ['head_front', 'head_q34_l', 'head_q34_r']),       # character's right eye (image left in the front view)
@@ -19,6 +19,7 @@ REGIONS = {   # centre (Godot coords, m), views. Frame = full-face ortho size / 
     'hairline2': (np.array([0.045, 1.545, 0.07]), ['head_front', 'head_q34_l', 'head_q34_r']),
     'chin': (np.array([0.0, 1.375, 0.08]), ['head_front', 'head_q34_l', 'head_q34_r']),
     'nose': (np.array([0.0, 1.435, 0.11]), ['head_front', 'head_q34_l', 'head_q34_r']),
+    'mouth': (np.array([0.0, 1.412, 0.105]), ['head_front', 'head_q34_l', 'head_q34_r']),   # r20: philtrum / lips / under-lip (use REGZOOM=8 for defect hunting)
     # profile regions (r17): profile_l shows the character's left side (x > 0), profile_r the right side
     'pface': (np.array([0.0, 1.425, 0.085]), ['head_profile_l', 'head_profile_r']),        # nose / lips / chin line
     'peye':  (np.array([0.0, 1.490, 0.070]), ['head_profile_l', 'head_profile_r']),        # the side-on eye and brow

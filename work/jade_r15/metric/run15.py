@@ -10,10 +10,12 @@ def ref_img(v):
     im = cv2.imread(f'{R2}/{v}.png'); return defreckle(im, _cm(im))[0]
 tag = sys.argv[1]; out = f'{W15}/metric/out/{tag}'; os.makedirs(out, exist_ok=True)
 Model.PARTS = ['Body', 'Eyes', 'JadeHair', 'JadeJacket', 'JadeTop', 'Teeth', 'Tongue']
+_SCR = f'{W15}/tmp/_m15_%d.npz' % os.getpid(); os.makedirs(f'{W15}/tmp', exist_ok=True)   # r20: scratch on disk (/tmp tmpfs is full), per process, removed at exit
+import atexit; atexit.register(lambda: os.path.exists(_SCR) and os.remove(_SCR))
 class M15(Model):
     def __init__(s, path):
         D = load(path); D['Body']['mats'] = np.array(['MH_Skin', 'MH_Face', 'MH_Inner', 'MH_EyeBag']); D['Body']['tri_mat'] = np.zeros(len(D['Body']['tri']), np.int32)
-        np.savez('/tmp/claude-1000/s/254031599280/scratchpad/_m15.npz', **{f'{o}/{k}': v for o, d in D.items() for k, v in d.items()}); super().__init__('/tmp/claude-1000/s/254031599280/scratchpad/_m15.npz')
+        np.savez(_SCR, **{f'{o}/{k}': v for o, d in D.items() for k, v in d.items()}); super().__init__(_SCR); os.remove(_SCR)   # r20: /tmp is a 16 GB tmpfs and filled up with these (22 MB per run)
 M = M15(f'{W15}/build/{tag}_base.npz')
 shots = json.load(open(f'{W15}/build/{tag}_shots.json')) if len(sys.argv) < 3 or not sys.argv[2].endswith('.json') else json.load(open(sys.argv[2]))
 def main():

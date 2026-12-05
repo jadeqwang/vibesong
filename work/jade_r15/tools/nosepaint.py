@@ -14,6 +14,8 @@ zb = torch.where(rast[0, ..., 3] > 0, zb[0, ..., 0], torch.full_like(zb[0, ..., 
 pt = f'{W15}/build/{TAG}_tex_final.png'; tex = cv2.imread(pt).astype(np.float32) / 255.0; H, W = tex.shape[:2]
 def sstep(a, b_, x): tt = np.clip((x - a) / (b_ - a), 0, 1); return tt * tt * (3 - 2 * tt)
 cen = Vb[tri].mean(1); sel = torch.nonzero(skin_t & (cen[:, 0].abs() < 0.034) & (cen[:, 1] > 1.392) & (cen[:, 1] < 1.458) & (cen[:, 2] > 0.07))[:, 0]
+if os.environ.get('NOSEUV') and os.environ.get('MOUTH20'): sel = torch.unique(torch.cat([sel, torch.nonzero(T(np.load(f'{W15}/build/mouth20_zone.npz')['muzzle'], torch.bool))[:, 0]]))   # r20: every island triangle is painted (spikes beyond |x| .034 stayed unpainted = pale / dark wedges)
+if os.environ.get('NOSEUV') and os.environ.get('MOUTH20'): _mz = T(np.load(f'{W15}/build/mouth20_zone.npz')['muzzle'], torch.bool); sel = sel[front_t[sel] | _mz[sel]]   # r20: back-facing (hidden inner-lip / fold) triangles overlap visible ones in the spherical uv and stole their texels in the uv raster (texel 'not visible' -> blur fill = pale wedges beside the lip corners)
 cuv = S.buv.reshape(nT, 3, 2)[sel].reshape(-1, 2); cl = torch.cat([cuv * 2 - 1, torch.zeros_like(cuv[:, :1]), torch.ones_like(cuv[:, :1])], 1); ti = torch.arange(len(sel) * 3, device=DEV).reshape(-1, 3).int()
 r2, _ = dr.rasterize(ctx(), cl[None], ti, (H, W)); cov = r2[0, ..., 3] > 0
 P, _ = dr.interpolate(Vb[tri[sel]].reshape(-1, 3).contiguous()[None], r2, ti); N, _ = dr.interpolate(nrm[tri[sel]].reshape(-1, 3).contiguous()[None], r2, ti); P = P[0][cov]; N = F.normalize(N[0][cov], dim=-1)
@@ -28,6 +30,8 @@ alb = srgb(np.clip(lin(refc[:, ::-1]) / shade, 0, 1))[:, ::-1]; Pn = P.cpu().num
 # authored zone: nose base + philtrum + the lip parting line; fades out sideways and towards the nose tip / the lips proper
 wz = sstep(0.030, 0.020, np.abs(Pn[:, 0])) * sstep(1.452, 1.444, Pn[:, 1]) * sstep(float(Aa.get('y0', 1.413)), float(Aa.get('y0', 1.413)) + 0.006, Pn[:, 1])   # stops above the lips: front-projected lip paint cost the 3/4 lip cells (lips contour 1.02 %, dE 3.4)
 valid = vis.cpu().numpy() & (wz > 0); yv, xv = np.nonzero(cov.cpu().numpy()); yi = H - 1 - yv
+if os.environ.get('NOSEUV') and os.environ.get('MOUTH20'):   # r20: every front-visible texel of the (larger) muzzle island takes the projection, also outside the authored zone (they got a flat blur fill = pale wedges)
+    valid = valid | (vis.cpu().numpy() & (nview[:, 2].cpu().numpy() > float(Aa.get('nv2', 0.15))) & (yi >= int(H * 0.85)) & (xv >= int(W * 0.69)) & (xv < int(W * 0.96)))
 if 'fix' in sys.argv:
     # CLOSED LOOP (second pass, after a first build + render): albedo *= drawing / Godot render at front-visible zone texels. The open-loop projection above left the nose-base
     # island pale (shade model of steep, down-facing texels does not match Godot exactly); the ratio needs no shade model. Hidden island texels are filled from visible ones.
@@ -99,10 +103,39 @@ if nl > 1:
 
 if os.environ.get('NOSEUV') and nl > 1:   # swatch of the lip-contact triangles (fitlib.lip_line_tris): the drawn parting-line colour
     lc = np.median((clean.astype(np.float32) / 255.0)[line > 0.6], 0) if (line > 0.6).any() else np.array([0.2, 0.25, 0.45]); tex[int(H * 0.95):int(H * 0.99), int(W * 0.96):] = lc; print('NOSEPAINT lip line colour', (lc[::-1] * 255).round(), flush=True)
+if os.environ.get('NOSEUV') and os.environ.get('MOUTH20'):
+    # r20 SEAM MATCH: the island (projected paint, never tone-fixed) met the surrounding texture with a tone step = hairlines along its border. Per channel a log gain
+    # (outside colour / island colour) at the island's border vertices, harmonic on the mesh inside, multiplies the island: continuous across the border, detail kept.
+    import scipy.sparse as _sp, scipy.sparse.linalg as _spl
+    b_ = S.D['Body']; trn = b_['tri']; mzz = np.load(f'{W15}/build/mouth20_zone.npz'); muz = mzz['muzzle']; uvn = S.buv.reshape(nT, 3, 2).cpu().numpy(); nV = len(st['Vb']); zv = np.zeros(nV, bool); zv[trn[muz]] = True
+    outs = (S.tri_inner.cpu().numpy() < 0.5) & ~muz & ~mzz['interior'] & zv[trn].any(1); tb = cv2.GaussianBlur(tex, (0, 0), 1.5)
+    def vcol(mask):
+        acc = [[] for _ in range(nV)]
+        for ti_ in np.nonzero(mask)[0]:
+            cu = uvn[ti_].mean(0)
+            for k_ in range(3):
+                v_ = trn[ti_, k_]
+                if zv[v_]: u_ = 0.55 * uvn[ti_, k_] + 0.45 * cu; acc[v_].append(tb[int(np.clip((1 - u_[1]) * H, 0, H - 1)), int(np.clip(u_[0] * W, 0, W - 1))])
+        return acc
+    ao, ai = vcol(outs), vcol(muz & zv[trn].any(1)); bd = np.array([len(ao[v_]) > 0 and len(ai[v_]) > 0 for v_ in range(nV)]); G_ = np.zeros((nV, 3))
+    for v_ in np.nonzero(bd)[0]: G_[v_] = np.clip(np.log(np.clip(np.median(ao[v_], 0), 0.02, 1)) - np.log(np.clip(np.median(ai[v_], 0), 0.02, 1)), -0.35, 0.35)
+    e_ = np.concatenate([trn[muz][:, [0, 1]], trn[muz][:, [1, 2]], trn[muz][:, [2, 0]]]); A_ = _sp.coo_matrix((np.ones(len(e_) * 2), (np.r_[e_[:, 0], e_[:, 1]], np.r_[e_[:, 1], e_[:, 0]])), shape=(nV, nV)).tocsr(); A_.data[:] = 1
+    for _ in range(2):   # border gains low-passed along the border first (one bad outside texel must not streak into the island)
+        nb_ = A_[bd][:, bd]; G_[bd] = 0.5 * G_[bd] + 0.5 * (nb_ @ G_[bd]) / np.maximum(np.asarray(nb_.sum(1)), 1)
+    L_ = _sp.diags(np.asarray(A_.sum(1)).ravel()) - A_; ii = np.nonzero(zv & ~bd)[0]; bb = np.nonzero(bd)[0]
+    G_[ii] = np.stack([_spl.spsolve(L_[ii][:, ii].tocsc(), -(L_[ii][:, bb] @ G_[bb, c_])) for c_ in range(3)], 1)
+    mi = np.nonzero(muz)[0]; cuv2 = T(uvn[mi].reshape(-1, 2)); cl2 = torch.cat([cuv2 * 2 - 1, torch.zeros_like(cuv2[:, :1]), torch.ones_like(cuv2[:, :1])], 1); ti2 = torch.arange(len(mi) * 3, device=DEV).reshape(-1, 3).int()
+    r3, _ = dr.rasterize(ctx(), cl2[None], ti2, (H, W)); gi, _ = dr.interpolate(T(G_[trn[mi]].reshape(-1, 3).astype(np.float32))[None], r3, ti2); c3 = (r3[0, ..., 3] > 0).cpu().numpy()[::-1]; gim = gi[0].cpu().numpy()[::-1]
+    if not os.environ.get('NOSEAM'): tex[c3] = np.clip(tex[c3] * np.exp(gim[c3]), 0, 1)
+    cvm = np.maximum(cvm, c3.astype(np.float32)); print('NOSEPAINT seam match: border verts', int(bd.sum()), 'inner', len(ii), 'log gain p5 p50 p95', np.percentile(G_[bd], [5, 50, 95]).round(3), flush=True)
 if os.environ.get('NOSEUV'):   # pad the whole island rectangle with the nearest island colour (mip levels and sliver triangles on the island rim sampled the background: brown specks)
     from scipy import ndimage as _ndi
     R0, C0, C1 = int(H * 0.85), int(W * 0.69), int(W * 0.955); icp = (cvm[R0:, C0:C1] > 0); icp = cv2.erode(icp.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; sub = tex[R0:, C0:C1]
     if icp.any(): _, ix_ = _ndi.distance_transform_edt(~icp, return_indices=True); sub[~icp] = sub[ix_[0][~icp], ix_[1][~icp]]
+if os.environ.get('MOUTH20'):   # the mouth-interior triangles now sample the 'inner' swatch: it must be dark. Since r19 export_fit left it skin-tan (its sw(SW['inner'], ...) call
+    # sits behind a '#'); only a tan swatch is repainted here, so a later fix in export_fit / by the open-mouth work wins.
+    xs_, ys_ = int(SW['inner'][0] * W), int((1 - SW['inner'][1]) * H)
+    if tex[ys_, xs_, 2] > 0.5: tex[ys_ - 40:ys_ + 40, xs_ - 40:xs_ + 40] = np.array([30, 38, 74], np.float32) / 255; print('NOSEPAINT inner swatch was tan -> dark', flush=True)
 cv2.imwrite(pt, (tex * 255).clip(0, 255).astype(np.uint8))
 ys, xs = np.nonzero(kn > 0); y0, y1, x0, x1 = ys.min() - 20, ys.max() + 20, xs.min() - 20, xs.max() + 20
 cv2.imwrite(f'{W15}/log/nosepaint_{TAG}.jpg', (np.hstack([before[y0:y1, x0:x1], tex[y0:y1, x0:x1]]) * 255).clip(0, 255).astype(np.uint8))

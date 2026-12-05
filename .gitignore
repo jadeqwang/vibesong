@@ -126,3 +126,4 @@ work/jade_r15/cuda/
 work/jade_r15/.venv/
 docs/pages/faces_local/img/
 docs/pages/faces_local/faces.js
+work/*/tmp/

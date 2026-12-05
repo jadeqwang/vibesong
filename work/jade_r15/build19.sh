@@ -1,6 +1,7 @@
 #!/bin/bash
 # r19 build: NOEAR=1 ./prep18.sh TAG && .venv/bin/python tools/sculpt19.py TAG && HAIRLOOK=$PWD/build/hair3_look_snap_g20.json HAIRBLEND=$PWD/build/hair3_snap_g20.blend ./build19.sh TAG eyes=1,0 closedcards
 # = build17 + eyebake19 (clean sphere eyeball, lid-shadow layer, gaze re-solve) after export_fit; optional steps appear below as they are adopted
+export TMPDIR=/home/jade/Documents/vibesong/work/jade_r15/tmp; mkdir -p $TMPDIR   # r20: /tmp tmpfs is full, scratch on disk
 cd /home/jade/Documents/vibesong/work/jade_r15; T=$1; shift
 export HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_g20.json} HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_g20.blend}   # current hair snapshot (round 5, f13)
 export NOSEUV=1   # r19: nose-base uv island (fitlib.new_uvs), painted by tools/nosepaint.py

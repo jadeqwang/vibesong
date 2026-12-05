@@ -1,0 +1,202 @@
+# eyepaint20.py : r20 (Jade) = Max r2's eyepaint (per-view eye cards CARDVIEWS, EYEHOLE=mp card hole from the mediapipe-drawn opening, EYEREACH) with Jade's r18 closed-card depth.
+# eyepaint.py TAG [eyes=1,0] : r17 authored eye region. (A) periocular skin texels repainted by single-view projection of the front turnaround
+# (albedo = reference / SH shade; texels the front view cannot see are filled with clean lid skin). (B) overlay card per eye draped over the lid surface:
+# RGBA cut from the turnaround (opaque rim band around the eye opening + lash matte with the fan, hole at the opening).
+# Edits build/TAG_tex_final.png in place (backup TAG_tex_final_pre17.png) and writes build/TAG_lash.npz / TAG_lash.png for apply_fit.py (object "Lash").
+import sys, shutil, os; sys.path.insert(0, '/home/jade/Documents/vibesong/work/jade_r15/tools')
+from fitlib import *
+import nvdiffrast.torch as dr
+TAG = sys.argv[1]; EYES = [1, 0]; REACH = int(os.environ.get('EYEREACH', '9'))   # r2: how far the card reaches into the opening (erode px; 1 = not at all)
+for a in sys.argv[2:]:
+    if a.startswith('eyes='): EYES = [int(x) for x in a[5:].split(',')]
+st = dict(np.load(f'{W15}/build/{TAG}_fit.npz')); S = Scene(f'{W15}/build/r13d_base.npz'); b = S.D['Body']
+Vb = T(st['Vb']); tri = S.btri.long(); nT = len(tri); skin_t = S.tri_inner < 0.5; nrm = vnormals(Vb, S.ntri); sh = T(st['sh']); ec = st['ec']
+def view_setup(v):
+    global paint_all, t, raw, clean, eye_all, hair, Ve, p, B, tgt, cam, fn, front_t, Vall, tri_all, clip, c, rast, qz_all, zb, covz, n_front_skin, is_skin_px, skin_px_t, eye_px
+    p = T(st['cam_' + v]); B = cam_basis(p[0], p[1], p[2]); tgt = T(st['camt_' + v]) + p[4] * B[0] + p[5] * B[1]; cam = dict(yaw=p[0], pitch=p[1], roll=p[2], size=torch.exp(p[3]), target=tgt)
+    t = target(v); raw = t['raw']; clean = defreckle(raw, t['masks'])[0]; eye_all = cv2.dilate(t['eye_in'].astype(np.uint8), np.ones((5, 5), np.uint8)); hair = cv2.dilate(t['other'].astype(np.uint8), np.ones((5, 5), np.uint8)); paint_all = cv2.dilate(eye_all, np.ones((3, 3), np.uint8))
+    if os.environ.get('EYEHOLE') != 'none' and (v != 'head_front' or os.environ.get('EYEHOLE') == 'mp') and os.path.exists(f'{W15}/metric/ref/{v}_mp.npy'):   # r2: card hole = the drawn opening (mediapipe eye contour grown onto sclera/iris pixels), not eye_in (iris only): the card never shows a drawn iris
+        lm_ = np.load(f'{W15}/metric/ref/{v}_mp.npy'); hsv_ = cv2.cvtColor(raw, cv2.COLOR_BGR2HSV).astype(np.float32); ns_ = (((hsv_[..., 1] < 70) & (hsv_[..., 2] > 150)) | (hsv_[..., 2] < 95)).astype(np.uint8); eye_all = np.zeros(raw.shape[:2], np.uint8)
+        for ids_ in ([33, 246, 161, 160, 159, 158, 157, 173, 133, 155, 154, 153, 145, 144, 163, 7], [263, 466, 388, 387, 386, 385, 384, 398, 362, 382, 381, 380, 374, 373, 390, 249]):
+            m_ = np.zeros(raw.shape[:2], np.uint8); cv2.fillPoly(m_, [np.round(lm_[ids_, :2]).astype(np.int32)], 1); m2_ = m_ | (cv2.dilate(m_, np.ones((7, 7), np.uint8)) & ns_)
+            n__, lab_ = cv2.connectedComponents(m2_); eye_all |= (lab_ == lab_[int(lm_[ids_, 1].mean()), int(lm_[ids_, 0].mean())]).astype(np.uint8)
+        if os.environ.get('HOLEGROW', '1') == '1':   # r20: mediapipe's 3/4 eye contours miss up to 8 px of the drawn opening (a static slab of drawn sclera stayed on the card). Grow the hole over connected PALE sclera pixels, and add the drawn iris disc where it lies within 6 px of that
+            import eyelib20 as _el; pale_ = ((hsv_[..., 1] < 70) & (hsv_[..., 2] > 150)).astype(np.uint8); g_ = eye_all.copy()
+            for _ in range(14): g_ = g_ | (cv2.dilate(g_, np.ones((3, 3), np.uint8)) & pale_)
+            ir_ = np.zeros_like(g_)
+            for (cx_, cy_, r_) in _el.drawn_iris(raw, lm_): cv2.circle(ir_, (int(round(cx_)), int(round(cy_))), int(round(r_ - 1)), 1, -1)
+            eye_all = g_ | (ir_ & cv2.dilate(g_, np.ones((13, 13), np.uint8)) & (hsv_[..., 2] < 120).astype(np.uint8) & (cv2.dilate(eye_all, np.ones((17, 17), np.uint8))))
+            eye_all = cv2.morphologyEx(eye_all, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); cv2.imwrite(f'{W15}/tmp/eyes/hole_{TAG}_{v}.png', np.where(eye_all[..., None] > 0, raw // 2 + np.array([0, 100, 0], np.uint8), raw))
+        ke_ = int(os.environ.get('EYEHOLEERODE', '0'))
+        paint_all = cv2.dilate(eye_all | cv2.dilate(t['eye_in'].astype(np.uint8), np.ones((5, 5), np.uint8)), np.ones((3, 3), np.uint8))   # r20: the SKIN paint keeps off the whole drawn opening (the eroded card hole let sclera/lash pixels onto the lid-rim skin: flakes)
+        if ke_ > 0: eye_all = cv2.erode(eye_all, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ke_ + 1, 2 * ke_ + 1)))   # r2: hole a little inside the drawn opening, so the whole drawn lash line stays on the card
+    Ve = S.eyes(T(st['ec']), T(st['es']), T(st['gaze_' + v]))
+    fn = torch.cross(Vb[tri[:, 1]] - Vb[tri[:, 0]], Vb[tri[:, 2]] - Vb[tri[:, 0]], dim=1); front_t = ((fn @ B.T)[:, 2] > 0)
+    Vall = torch.cat([Vb, Ve]); tri_all = torch.cat([tri[front_t], S.etri.long() + len(Vb)]).int(); clip, _, _ = project(Vall, cam, RZ); c = clip.clone(); c[:, 1] = -c[:, 1]
+    rast, _ = dr.rasterize(ctx(), c[None], tri_all, (RZ, RZ)); qz_all = qcoord(Vall)[:, 2:3].contiguous(); zb, _ = dr.interpolate(qz_all[None], rast, tri_all); zb = zb[0, ..., 0]; covz = rast[0, ..., 3] > 0
+    zb = torch.where(covz, zb, torch.full_like(zb, -9.0))   # rows are image rows already (clip y negated)
+    n_front_skin = int((front_t & skin_t).sum()); is_skin_px = ((rast[0, ..., 3].long() - 1) < int(front_t.sum())) & covz
+    skin_px_t = (skin_t[front_t])[(rast[0, ..., 3].long() - 1).clamp(min=0, max=int(front_t.sum()) - 1)] & is_skin_px     # visible pixel is real skin (not bag)
+    eye_px = (~is_skin_px) & covz
+    return dict(paint_all=paint_all, t=t, raw=raw, clean=clean, eye_all=eye_all, hair=hair, B=B, tgt=tgt, cam=cam, zb=zb, skin_px_t=skin_px_t, eye_px=eye_px, eyepx_v=v)
+def use_view(d):
+    global t, raw, clean, eye_all, hair, B, tgt, cam, zb, skin_px_t, eye_px
+    t, raw, clean, eye_all, hair, B, tgt, cam, zb, skin_px_t, eye_px = [d[k] for k in ('t', 'raw', 'clean', 'eye_all', 'hair', 'B', 'tgt', 'cam', 'zb', 'skin_px_t', 'eye_px')]
+RZ = 2048
+def qcoord(P): return (P - tgt) @ B.T
+Q34AX = float(os.environ.get('Q34AX', '40')); CARDVIEWS = os.environ.get('CARDVIEWS', 'head_front').split(',')   # r2: eye cards cut from each of these drawings; the shader cross-fades them by horizontal view angle
+VS = {cv_: view_setup(cv_) for cv_ in dict.fromkeys(['head_front'] + CARDVIEWS)}; use_view(VS['head_front']); v = 'head_front'; paint_all = VS['head_front']['paint_all']
+# r20: the skin under the cards carries NO lashes or hair strands (the per-view cards draw them): dark pixels within LASHZ px of the opening, thin dark lines anywhere (stray strands near the sideburn) and the hair mask are not painted; those texels get clean skin fill
+_g = cv2.cvtColor(clean, cv2.COLOR_BGR2GRAY).astype(np.float32); _sk = cv2.GaussianBlur(cv2.morphologyEx(_g, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (27, 27))), (0, 0), 4); _dk = ((_sk - _g) / (_sk + 1e-3) > float(os.environ.get('STRANDTHR', '0.10'))).astype(np.uint8)
+_thick = cv2.dilate(cv2.morphologyEx(_dk, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))), np.ones((5, 5), np.uint8)); _dist = cv2.distanceTransform(1 - paint_all, cv2.DIST_L2, 5)
+BAD = cv2.dilate(((_dk > 0) & ((_dist < float(os.environ.get('LASHZ', '34'))) | (_thick == 0))).astype(np.uint8), np.ones((3, 3), np.uint8)) | cv2.dilate(t['other'].astype(np.uint8), np.ones((9, 9), np.uint8))
+_lm = np.load(f'{W15}/metric/ref/head_front_mp.npy'); _bp = np.zeros(raw.shape[:2], np.uint8)   # brows are kept (their thin tails counted as 'thin dark lines': front forehead lpips .027 -> .052)
+for _ids in ([70, 63, 105, 66, 107, 55, 65, 52, 53, 46], [300, 293, 334, 296, 336, 285, 295, 282, 283, 276]): cv2.fillConvexPoly(_bp, cv2.convexHull(np.round(_lm[_ids, :2]).astype(np.int32)), 1)
+_bp = cv2.dilate(_bp, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))); _n, _lab = cv2.connectedComponents(_dk); _keep = np.isin(_lab, np.unique(_lab[(_bp > 0) & (_dk > 0) & (_thick > 0)])) & (_lab > 0) & (cv2.dilate(_bp, np.ones((31, 31), np.uint8)) > 0)
+BAD = (BAD & ~cv2.dilate(_keep.astype(np.uint8), np.ones((5, 5), np.uint8)) & ~((_bp > 0) & (t['other'] == 0)).astype(np.uint8)).astype(np.uint8); cv2.imwrite(f'{W15}/tmp/eyes/bad_{TAG}.png', BAD * 255)
+# ---------- (A) texture
+pt = f'{W15}/build/{TAG}_tex_final.png'; bk = f'{W15}/build/{TAG}_tex_final_pre17.png'
+if not os.path.exists(bk) or 'fresh' in sys.argv: shutil.copy(pt, bk)
+tex = cv2.imread(bk).astype(np.float32) / 255.0; H, W = tex.shape[:2]
+def sstep(a, b_, x): tt = np.clip((x - a) / (b_ - a), 0, 1); return tt * tt * (3 - 2 * tt)
+cards = {}
+for e in EYES:
+    ce = T(ec[e]) + T([0.0, 0.002, 0.0]); sel = torch.nonzero(skin_t & front_t & ((Vb[tri].mean(1) - ce).norm(dim=1) < 0.055))[:, 0]
+    cuv = S.buv.reshape(nT, 3, 2)[sel].reshape(-1, 2); cl = torch.cat([cuv * 2 - 1, torch.zeros_like(cuv[:, :1]), torch.ones_like(cuv[:, :1])], 1); ti = torch.arange(len(sel) * 3, device=DEV).reshape(-1, 3).int()
+    r2, _ = dr.rasterize(ctx(), cl[None], ti, (H, W)); cov = (r2[0, ..., 3] > 0)
+    Pc = Vb[tri[sel]].reshape(-1, 3).contiguous(); Nc = nrm[tri[sel]].reshape(-1, 3).contiguous()
+    P, _ = dr.interpolate(Pc[None], r2, ti); N, _ = dr.interpolate(Nc[None], r2, ti); P = P[0][cov]; N = F.normalize(N[0][cov], dim=-1)
+    _, pix, _ = project(P, cam, 1024); q = qcoord(P); nview = N @ B.T
+    ix = (pix[:, 0] * (RZ / 1024)).long().clamp(0, RZ - 1); iy = (pix[:, 1] * (RZ / 1024)).long().clamp(0, RZ - 1)
+    _, pv3, _ = project(Vb, cam, 1024); tp = pv3[tri[sel]]; sa = ((tp[:, 1, 0] - tp[:, 0, 0]) * (tp[:, 2, 1] - tp[:, 0, 1]) - (tp[:, 2, 0] - tp[:, 0, 0]) * (tp[:, 1, 1] - tp[:, 0, 1])).abs()
+    tu = S.buv.reshape(nT, 3, 2)[sel]; ua = ((tu[:, 1, 0] - tu[:, 0, 0]) * (tu[:, 2, 1] - tu[:, 0, 1]) - (tu[:, 2, 0] - tu[:, 0, 0]) * (tu[:, 1, 1] - tu[:, 0, 1])).abs() + 1e-12
+    ratio = sa / ua; okt = ratio > 0.4 * ratio.median(); tid2 = (r2[0, ..., 3].long() - 1)[cov]
+    vis = (q[:, 2] >= zb[iy, ix] - 0.0006) & (nview[:, 2] > 0.30) & okt[tid2]
+    mx = pix[:, 0].cpu().numpy().astype(np.float32)[None]; my = pix[:, 1].cpu().numpy().astype(np.float32)[None]
+    def samp(img, interp):
+        n_ = mx.shape[1]; k_ = (-n_) % 2048; ax = np.pad(mx[0], (0, k_)).reshape(-1, 2048); ay = np.pad(my[0], (0, k_)).reshape(-1, 2048); o_ = cv2.remap(img, ax, ay, interp)
+        return o_.reshape(-1, *o_.shape[2:])[:n_]
+    refc = samp(clean, cv2.INTER_CUBIC).astype(np.float32) / 255.0; badm = samp(BAD.astype(np.float32), cv2.INTER_LINEAR); eyem = samp(paint_all.astype(np.float32), cv2.INTER_LINEAR); hm = samp(hair.astype(np.float32), cv2.INTER_LINEAR)
+    shade = (sh9(nview)[:, :, None] * sh[None]).sum(1).clamp(min=0.2).cpu().numpy()   # RGB
+    lin = lambda x: np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4); srgb = lambda x: np.where(x <= 0.0031308, x * 12.92, 1.055 * np.clip(x, 1e-6, None) ** (1 / 2.4) - 0.055)
+    alb = srgb(np.clip(lin(refc[:, ::-1]) / shade, 0, 1))[:, ::-1]   # BGR
+    valid = vis.cpu().numpy() & (eyem < 0.3) & (hm < 0.3) & (badm < 0.2); wantfill = ((vis.cpu().numpy() & (eyem < 0.3)) | (~okt[tid2]).cpu().numpy()) & ~valid   # visible but lash / strand / hair: clean fill
+    d3 = (P - ce).cpu().numpy(); dd = np.sqrt((d3[:, 0] / np.where(d3[:, 0] * np.sign(float(ce[0])) > 0, float(os.environ.get('PAINTOUT', '0.046')), 0.037)) ** 2 + ((d3[:, 1] - 0.005) / 0.027) ** 2); wgt = sstep(1.0, 0.72, dd)   # r20: wider on the temple side (texels the eyeball used to hide)
+    yv, xv = np.nonzero(cov.cpu().numpy()); yi = H - 1 - yv   # image row of each covered texel, same order as P
+    newc = np.zeros((H, W, 3), np.float32); kn = np.zeros((H, W), np.float32); wim = np.zeros((H, W), np.float32); reg = np.zeros((H, W), np.float32)
+    newc[yi, xv] = alb; kn[yi, xv] = valid.astype(np.float32); wim[yi, xv] = wgt; reg[yi, xv] = 1.0
+    # fill for texels the front view cannot see: normalised convolution from painted texels that are skin-bright (no lash) 
+    lum = newc @ np.array([0.114, 0.587, 0.299], np.float32); src = kn * (lum > 0.55 * np.median(lum[kn > 0]))
+    fill = np.zeros_like(newc); den = np.zeros((H, W), np.float32)
+    for sg in (6, 14, 30):
+        a_ = cv2.GaussianBlur(newc * src[..., None], (0, 0), sg); d_ = cv2.GaussianBlur(src, (0, 0), sg); use = (den < 1e-3) & (d_ > 1e-3); fill[use] = a_[use] / d_[use][:, None]; den[use] = 1
+    wf = np.zeros((H, W), np.float32); wf[yi, xv] = wantfill.astype(np.float32)
+    painted = np.where(kn[..., None] > 0.5, newc, fill); m = (wim * reg * ((np.maximum(kn, den) > 0) if 'fillhidden' in sys.argv else ((kn > 0.5) | ((wf > 0.5) & (den > 0)))))[..., None]   # r17: texels the front view cannot see keep the fitted texture (the unfolded lids of the blink)
+    m = cv2.GaussianBlur(m, (0, 0), 1.0)[..., None] if m.ndim == 2 else m
+    tex = tex * (1 - m) + painted * m
+    # closed-eye lash line: texels within ~1.2 mm of the UPPER lid rim are lash-dark (hidden under the card when the eye is open; they are the lash line of the blink)
+    tm_ = b['tri_mat']; mats_ = list(b['mats']); tnp = b['tri']; Vn_ = st['Vb']
+    def edges(tt): ee = np.concatenate([tt[:, [0, 1]], tt[:, [1, 2]], tt[:, [2, 0]]]); ee.sort(1); return set(map(tuple, ee))
+    side = np.sign(ec[e][0]); bt = tnp[(tm_ == mats_.index('MH_EyeBag'))]; bt = bt[np.sign(Vn_[bt].mean(1)[:, 0]) == side]; sk_t = tnp[S.tri_inner.cpu().numpy() < 0.5]; sk_t = sk_t[np.linalg.norm(Vn_[sk_t].mean(1) - ec[e], axis=1) < 0.04]
+    re = np.array(sorted(edges(bt) & edges(sk_t))); rv = np.unique(re); ax_ = np.abs(Vn_[rv, 0]); i_in = rv[ax_.argmin()]; i_out = rv[ax_.argmax()]
+    def is_up(pp): tq = (np.abs(pp[:, 0]) - ax_.min()) / (ax_.max() - ax_.min()); return pp[:, 1] >= Vn_[i_in, 1] + tq * (Vn_[i_out, 1] - Vn_[i_in, 1]) + 0.0005
+    ts = np.linspace(0, 1, 9)[None, :, None]; smp = (Vn_[re[:, 0]][:, None] * (1 - ts) + Vn_[re[:, 1]][:, None] * ts).reshape(-1, 3); smp = smp[is_up(smp)]
+    dmin = torch.cat([torch.cdist(P[i:i + 20000], T(smp.astype(np.float32))).min(1).values for i in range(0, len(P), 20000)]).cpu().numpy()
+    wl = np.zeros((H, W), np.float32); wl[yi, xv] = sstep(0.0014, 0.0007, dmin); pass   # r17: not applied (the lid UVs overlap: the dark texels also landed on visible skin under the eyes); the blink lash line is the closed-eye card below
+    print('eye', e, 'texels', int(reg.sum()), 'front-painted', int(kn.sum()), 'rim-lash texels', int((wl > 0.5).sum()), flush=True)
+    for cv_ in CARDVIEWS:
+        use_view(VS[cv_])
+        # ---------- (B) card
+        qc = qcoord(ce[None])[0].cpu().numpy(); A = np.arange(-0.031, 0.0311, 0.001); Bb = np.arange(-0.016, 0.0191, 0.001); ga, gb = np.meshgrid(A, Bb); gx = qc[0] + ga; gy = qc[1] + gb
+        Pg0 = tgt[None] + T(gx.reshape(-1, 1)) * B[0][None] + T(gy.reshape(-1, 1)) * B[1][None]; _, pg, _ = project(Pg0, cam, 1024); pgn = pg.cpu().numpy()
+        jx = np.clip((pgn[:, 0] * (RZ / 1024)).astype(int), 0, RZ - 1); jy = np.clip((pgn[:, 1] * (RZ / 1024)).astype(int), 0, RZ - 1)
+        zs = zb.cpu().numpy()[jy, jx].reshape(ga.shape); sk = skin_px_t.cpu().numpy()[jy, jx].reshape(ga.shape); ey = eye_px.cpu().numpy()[jy, jx].reshape(ga.shape)
+        z = np.where(sk, zs, 0.0); known = sk.copy()
+        for _ in range(600):   # harmonic fill across the opening
+            zp = np.pad(z, 1, mode='edge'); kp = np.pad(known.astype(np.float32), 1, mode='edge')
+            num = zp[:-2, 1:-1] * kp[:-2, 1:-1] + zp[2:, 1:-1] * kp[2:, 1:-1] + zp[1:-1, :-2] * kp[1:-1, :-2] + zp[1:-1, 2:] * kp[1:-1, 2:]; dn = kp[:-2, 1:-1] + kp[2:, 1:-1] + kp[1:-1, :-2] + kp[1:-1, 2:]
+            upd = (~sk) & (dn > 0); z[upd] = num[upd] / dn[upd]; known = known | upd
+        zsm = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.2); skd = cv2.dilate(np.where(sk, zs, -9).astype(np.float32), np.ones((3, 3), np.uint8)); eyd = np.where(ey, zs, -9).astype(np.float32)
+        # the card hugs the eyeball across the opening (little parallax against the iris in 3/4 views) and rides 1 mm above the skin elsewhere
+        lo = np.maximum(np.where(skd > -1, skd + 0.0005, -9), np.where(eyd > -1, eyd + 0.0007, -9)); lo = np.where(lo > -1, lo, zsm + 0.0005)   # r18: 0.5 mm off the surface (was 1.0: parallax chips at the corners in 3/4)
+        zc = np.maximum(cv2.GaussianBlur(lo.astype(np.float32), (0, 0), 0.7), lo)
+        Pg = (Pg0 + T(zc.reshape(-1, 1)) * B[2][None]).cpu().numpy()
+        # texture: reference crop x4 with alpha
+        x0 = int(np.floor(pgn[:, 0].min())) - 2; x1 = int(np.ceil(pgn[:, 0].max())) + 3; y0 = int(np.floor(pgn[:, 1].min())) - 2; y1 = int(np.ceil(pgn[:, 1].max())) + 3
+        lab_n, lab = cv2.connectedComponents(eye_all); _, pe, _ = project(T(ec[e][None]), cam, 1024); pe = pe[0].cpu().numpy(); ys_, xs_ = np.nonzero(eye_all); k = np.argmin((xs_ - pe[0]) ** 2 + (ys_ - pe[1]) ** 2); eye1 = (lab == lab[ys_[k], xs_[k]]).astype(np.uint8); eye1 = (cv2.GaussianBlur(cv2.morphologyEx(eye1, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))).astype(np.float32), (0, 0), 1.5) > 0.5).astype(np.uint8)
+        dist = cv2.distanceTransform(1 - eye1, cv2.DIST_L2, 5); gray = cv2.cvtColor(clean, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        skl = cv2.GaussianBlur(cv2.morphologyEx(gray, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (27, 27))), (0, 0), 4)
+        matte = sstep(0.07, 0.22, (skl - gray) / (skl + 1e-3)) * sstep(float(os.environ.get('LASHR', '32')), float(os.environ.get('LASHR', '32')) - 7.0, dist) * np.maximum(1 - cv2.dilate(t['other'].astype(np.uint8), np.ones((3, 3), np.uint8)), (dist < float(os.environ.get('LASHOTHER', '18'))).astype(np.float32))
+        band = sstep(6.0, 3.0, dist); inner_ = cv2.erode(eye1, np.ones((REACH, REACH), np.uint8)).astype(np.float32)   # r18: narrower skin band (corner chips in 3/4), and the card reaches 4 px into the opening: the drawn lid shadow / rim sits on the card now that the eyeball texture is clean
+        alpha = np.maximum(matte, band) * (1 - cv2.GaussianBlur(inner_, (0, 0), 1.5))
+        if os.environ.get('CARDCOVER', '1') == '1':   # r20: wherever this view sees EYEBALL outside its drawn opening (mesh opening wider than drawn / eyeball poking past the corner), the card is opaque and shows the drawing
+            ev_ = cv2.resize(eye_px.cpu().numpy().astype(np.uint8) * 255, (1024, 1024), interpolation=cv2.INTER_AREA) > 40; cov_ = cv2.dilate((ev_ & (eye1 == 0)).astype(np.uint8), np.ones((7, 7), np.uint8)) * (dist > 1.5) * (dist < 40)
+            alpha = np.maximum(alpha, cv2.GaussianBlur(cov_.astype(np.float32), (0, 0), 1.2) * (1 - cv2.GaussianBlur(inner_, (0, 0), 1.5)))
+        crop = clean[y0:y1, x0:x1]; ac = alpha[y0:y1, x0:x1].astype(np.float32); Z = 4
+        rgb4 = cv2.resize(crop, None, fx=Z, fy=Z, interpolation=cv2.INTER_LANCZOS4); a4 = np.clip(cv2.GaussianBlur(cv2.resize(ac, None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC), (0, 0), 1.5), 0, 1)
+        uv = np.stack([(pgn[:, 0] - x0) / (x1 - x0), 1 - (pgn[:, 1] - y0) / (y1 - y0)], 1)
+        nr_, nc_ = ga.shape; tris = []; aq = cv2.dilate(ac, np.ones((5, 5), np.uint8))
+        for r in range(nr_ - 1):
+            for cc in range(nc_ - 1):
+                i0 = r * nc_ + cc; i1 = i0 + 1; i2 = i0 + nc_; i3 = i2 + 1; cx = int(round(pgn[[i0, i1, i2, i3], 0].mean() - x0)); cy = int(round(pgn[[i0, i1, i2, i3], 1].mean() - y0))
+                if aq[np.clip(cy, 0, aq.shape[0] - 1), np.clip(cx, 0, aq.shape[1] - 1)] > 0.02: tris += [[i0, i1, i2], [i1, i3, i2]]
+        cards[(cv_, e)] = dict(P=Pg, uv=uv, tri=np.array(tris, np.int32), rgba=np.dstack([rgb4, (a4 * 255).astype(np.uint8)]), n=(B[2].cpu().numpy() if cv_ == 'head_front' else np.array([np.sign(float(B[2][0])) * np.sin(np.radians(Q34AX)), 0.0, np.cos(np.radians(Q34AX))])), kind=(0 if len(CARDVIEWS) == 1 else 3) if cv_ == 'head_front' else 2)   # r20: 3/4 cards carry a normal pushed out to Q34AX deg (shader paint_lash: single hand-over half-way to the front card, long hold towards profile)
+        print('eye', e, 'card tris', len(tris), 'crop', (x0, y0, x1, y1), flush=True)
+    use_view(VS['head_front'])
+# ---------- (C) closed-eye cards: lid skin + lash arc cut from the BLINK drawing, placed on the closed lids of the x_blink shape. They sit 8 mm inside the head
+# (behind the eyeball surface) in every other shape; only x_blink brings them out, while the open-eye cards sink.
+import json as _json
+xk = f'{W15}/build/{TAG}_xkeys.npz'
+CLOSED = 'closedcards' in sys.argv or os.environ.get('CLOSEDCARDS') == '1'
+if CLOSED:   # r3 (Max): no fitted x_blink -> the blink geometry is the rest shape + both MakeHuman closure keys at 1.0 (the cards ride those keys in apply_fit)
+    xsp = f'{W15}/build/{TAG}_expr_shots.json'; xsp = xsp
+    shb = [x for x in _json.load(open(xsp)) if x['name'] == 'head_front_blink'][0]; camb = shot_to_cam(shb); Bq = cam_basis(camb['yaw'], camb['pitch'], camb['roll']); tgb = camb['target']
+    if os.path.exists(xk): Vk = Vb + T(np.load(xk)['x_blink'].astype(np.float32))
+    else:
+        kn_ = list(b['key_names']); Vk = Vb + T((b['keys'][kn_.index('u_eye-left-closure')] - b['keys'][0]) + (b['keys'][kn_.index('u_eye-right-closure')] - b['keys'][0]))
+    tb_ = target('head_front_blink'); cleanb = defreckle(tb_['raw'], tb_['masks'])[0]; hairb = cv2.dilate(tb_['other'].astype(np.uint8), np.ones((5, 5), np.uint8))
+    fnb = torch.cross(Vk[tri[:, 1]] - Vk[tri[:, 0]], Vk[tri[:, 2]] - Vk[tri[:, 0]], dim=1); tsel = tri[((fnb @ Bq.T)[:, 2] > 0)].int()
+    clipb, _, _ = project(Vk, camb, RZ); cb_ = clipb.clone(); cb_[:, 1] = -cb_[:, 1]; rb, _ = dr.rasterize(ctx(), cb_[None], tsel.contiguous(), (RZ, RZ)); qzb = ((Vk - tgb) @ Bq.T)[:, 2:3].contiguous(); zbb, _ = dr.interpolate(qzb[None], rb, tsel.contiguous())
+    zbb = zbb[0, ..., 0].cpu().numpy(); cvb = (rb[0, ..., 3] > 0).cpu().numpy()
+    CLW = float(os.environ.get('CLW', '0.034')); CLH = float(os.environ.get('CLH', '0.0195')); CLDY = float(os.environ.get('CLDY', '-0.002')); CLOFF = float(os.environ.get('CLOFF', '0.0008'))
+    for e in EYES:
+        ce = T(ec[e]) + T([0.0, CLDY, 0.0]); qc = ((ce - tgb) @ Bq.T).cpu().numpy(); A = np.arange(-CLW - 0.002, CLW + 0.0021, 0.0015); Bb = np.arange(-CLH - 0.005, CLH + 0.0011, 0.0015); ga, gb = np.meshgrid(A, Bb)
+        Pg0 = tgb[None] + T((qc[0] + ga).reshape(-1, 1)) * Bq[0][None] + T((qc[1] + gb).reshape(-1, 1)) * Bq[1][None]; _, pg, _ = project(Pg0, camb, 1024); pgn = pg.cpu().numpy()
+        jx = np.clip((pgn[:, 0] * (RZ / 1024)).astype(int), 0, RZ - 1); jy = np.clip((pgn[:, 1] * (RZ / 1024)).astype(int), 0, RZ - 1); sk = cvb[jy, jx].reshape(ga.shape); zs = np.where(sk, zbb[jy, jx].reshape(ga.shape), 0.0)
+        zf = cv2.inpaint(((zs - zs[sk].min()) / (np.ptp(zs[sk]) + 1e-9) * 255).astype(np.uint8), (~sk).astype(np.uint8), 3, cv2.INPAINT_TELEA).astype(np.float32) / 255 * np.ptp(zs[sk]) + zs[sk].min() if (~sk).any() else zs
+        zc = cv2.dilate(np.where(sk, zs, zf).astype(np.float32), np.ones((5, 5), np.uint8)) + 0.0055   # Jade r18 closed-card depth
+        Pg = (Pg0 + T(zc.reshape(-1, 1)) * Bq[2][None]).cpu().numpy()
+        x0 = int(np.floor(pgn[:, 0].min())) - 2; x1 = int(np.ceil(pgn[:, 0].max())) + 3; y0 = int(np.floor(pgn[:, 1].min())) - 2; y1 = int(np.ceil(pgn[:, 1].max())) + 3
+        yy, xx = np.mgrid[y0:y1, x0:x1]; _, pc_, _ = project(ce[None], camb, 1024); pc_ = pc_[0].cpu().numpy(); ppm = 1024 / float(camb['size'])   # px per metre
+        el = np.sqrt(((xx - pc_[0]) / (CLW * ppm)) ** 2 + ((yy - pc_[1]) / (CLH * ppm)) ** 2); ac = (sstep(1.0, 0.70, el) * (1 - hairb[y0:y1, x0:x1] * (el > 0.62))).astype(np.float32)
+        Z = 4; rgb4 = cv2.resize(cleanb[y0:y1, x0:x1], None, fx=Z, fy=Z, interpolation=cv2.INTER_LANCZOS4); a4 = np.clip(cv2.GaussianBlur(cv2.resize(ac, None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC), (0, 0), 2), 0, 1)
+        uv = np.stack([(pgn[:, 0] - x0) / (x1 - x0), 1 - (pgn[:, 1] - y0) / (y1 - y0)], 1); nr_, nc_ = ga.shape; tris = []
+        for r in range(nr_ - 1):
+            for cc in range(nc_ - 1):
+                i0 = r * nc_ + cc; i1 = i0 + 1; i2 = i0 + nc_; i3 = i2 + 1; cx = int(round(pgn[[i0, i1, i2, i3], 0].mean() - x0)); cy = int(round(pgn[[i0, i1, i2, i3], 1].mean() - y0))
+                if ac[np.clip(cy, 0, ac.shape[0] - 1), np.clip(cx, 0, ac.shape[1] - 1)] > 0.02: tris += [[i0, i1, i2], [i1, i3, i2]]
+        Ph = (Pg.mean(0) + (-0.030 * Bq[2]).cpu().numpy())[None] + 0.3 * (Pg - Pg.mean(0))   # hidden 3 cm behind its blink position, shrunk to 30 %
+        cards[10 + e] = dict(P=Ph, uv=uv, tri=np.array(tris, np.int32), rgba=np.dstack([rgb4, (a4 * 255).astype(np.uint8)]), xb=Pg - Ph)
+        print('eye', e, 'closed-eye card tris', len(tris), flush=True)
+    # r18 (Jade): Godot quantises vertex positions inside the mesh's BASE bounding box; blend-shape positions outside it are clamped. One transparent triangle widens the box.
+    allb = np.concatenate([c_['P'] + c_['xb'] for k, c_ in cards.items() if k in (10, 11)]); lo3 = allb.min(0) - 0.01; hi3 = allb.max(0) + 0.01
+    cards[99] = dict(P=np.array([[lo3[0], lo3[1], hi3[2]], [hi3[0], lo3[1], hi3[2]], [0.5 * (lo3[0] + hi3[0]), hi3[1], hi3[2]]]), uv=np.array([[0.2, 0.2], [0.8, 0.2], [0.5, 0.8]]), tri=np.array([[0, 1, 2]], np.int32), rgba=np.zeros((8, 8, 4), np.uint8), xb=np.zeros((3, 3)))
+# white-ish texels on skin (sclera or background white that the fit baked into the skin: specks, tear-duct flaps) -> inpainted from their surroundings
+t8 = (tex * 255).clip(0, 255).astype(np.uint8); bb_, gg_, rr_ = [t8[..., i].astype(np.float32) for i in range(3)]
+wm = ((bb_ > 0.74 * rr_) & (rr_ > 150)).astype(np.uint8); wm[int(0.80 * H):] = 0; wm = cv2.dilate(wm, np.ones((5, 5), np.uint8))
+print('despeckle texels', int(wm.sum()), flush=True); cv2.imwrite(f'{W15}/build/{TAG}_despeckle_mask.jpg', cv2.resize(wm * 255, (1024, 1024)))
+t8 = cv2.inpaint(t8, wm, 5, cv2.INPAINT_TELEA); tex = t8.astype(np.float32) / 255.0
+cv2.imwrite(pt, t8)
+# pack cards
+Hc = max(c_['rgba'].shape[0] for c_ in cards.values()); Wc = max(c_['rgba'].shape[1] for c_ in cards.values()); atlas = np.zeros((Hc, Wc * len(cards), 4), np.uint8); Vs = []; Ts = []; UVs = []; XB = []; FOL = []; NRM = []; o = 0
+skinv = np.unique(b['tri'][S.tri_inner.cpu().numpy() < 0.5]); Vnp = st['Vb']
+for i, (e, c_) in enumerate(cards.items()):
+    h_, w_ = c_['rgba'].shape[:2]; atlas[:h_, i * Wc:i * Wc + w_] = c_['rgba']; used = np.unique(c_['tri']); remap = -np.ones(len(c_['P']), np.int64); remap[used] = np.arange(len(used))
+    uvp = c_['uv'][used].copy(); uvp[:, 0] = (i * Wc + uvp[:, 0] * w_) / (Wc * len(cards)); uvp[:, 1] = 1 - ((1 - uvp[:, 1]) * h_) / Hc; uvp[:, 0] = np.clip(uvp[:, 0], 0, 0.9995) + c_.get('kind', 0); NRM.append(np.tile(c_.get('n', np.array([0.0, 0.0, 1.0]))[None], (len(used), 1)))
+    Vs.append(c_['P'][used]); UVs.append(uvp); Ts.append(remap[c_['tri']] + o); o += len(used); XB.append(c_['xb'][used] if 'xb' in c_ else np.zeros((len(used), 3))); FOL.append(np.full(len(used), 0.0 if 'xb' in c_ else 1.0))
+LV = np.concatenate(Vs); LT = np.concatenate(Ts).astype(np.int32); LUV = np.concatenate(UVs)
+# the cards follow the LID RIM only (2 nearest rim vertices, 2 repeated): in a blink the band and lashes ride down with the lid edge as a piece instead of stretching over the unfolding lid
+mats_ = list(b['mats']); bagv = np.unique(b['tri'][b['tri_mat'] == mats_.index('MH_EyeBag')]); cand = np.intersect1d(bagv, skinv)
+D_ = np.linalg.norm(LV[:, None] - Vnp[cand][None], axis=2); oi = np.argsort(D_, axis=1)[:, :2]; oi = np.concatenate([oi, oi], 1); FI = cand[oi]; FW = 1 / (np.take_along_axis(D_, oi, 1) + 1e-4); FW /= FW.sum(1, keepdims=True)
+cv2.imwrite(f'{W15}/build/{TAG}_lash.png', atlas); np.savez(f'{W15}/build/{TAG}_lash.npz', V=LV, tri=LT, uv=LUV, fi=FI, fw=FW, xb=np.concatenate(XB), follow=np.concatenate(FOL), nrm=np.concatenate(NRM))
+print('EYEPAINT', TAG, 'card verts', len(LV), 'tris', len(LT), 'atlas', atlas.shape)

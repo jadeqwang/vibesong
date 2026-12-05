@@ -57,7 +57,8 @@ for name, k, f0, f1 in (('Teeth', 8, None, None), ('Tongue', 8, None, None), ('L
     o = bpy.data.objects.get(name)
     if o is None: continue
     m2 = o.data; c = np.zeros(len(m2.vertices) * 3); m2.vertices.foreach_get('co', c); c = c.reshape(-1, 3); dd = field(c, k, f0, f1)
-    if name in ('Teeth', 'Tongue'):   # teeth must not poke through the closed lips: 3 mm back (Blender +y) and 12 % narrower about the midline
+    if name in ('Teeth', 'Tongue') and os.environ.get('OM20'): dd[:] = 0.0   # r20 openmouth: keep the r13d rest shape; tools/mouth20_bl.py places teeth + tongue against the lips (the follower field would drag them with the hidden mouth-sock vertices)
+    elif name in ('Teeth', 'Tongue'):   # teeth must not poke through the closed lips: 3 mm back (Blender +y) and 12 % narrower about the midline
         dd[:, 1] += float(os.environ.get('TEETHBACK', 0.003)); dd[:, 0] += -0.12 * (c[:, 0] + dd[:, 0])
     if m2.shape_keys:
         for kb in m2.shape_keys.key_blocks:

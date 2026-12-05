@@ -115,10 +115,30 @@ def new_uvs(D):
     body = (mat == mats.index('MH_Skin')) & ~ear
     nostril = (mat == mats.index('MH_Inner')) & (b['V'][tri][:, :, 1].min(1) > 1.42)   # nostril interiors keep the skin UV (textured by the fit, soft shading instead of a flat dark slit)
     uv[body] = SW['body']; uv[mat == mats.index('MH_EyeBag')] = SW['eyebag']; uv[mat == mats.index('MH_Inner')] = SW['inner']   # r17: nostril-interior texturing reverted (it also textured the tear-duct lining: pale flaps and white specks at the eyes, ragged nose base)
+    if os.environ.get('OM20'):   # r20 openmouth (tools/mouth20.py): the mouth bag samples a RAMP on the inner swatch: corners on the lip border (vertices of the main skin component) -> lip-line colour end, all other corners -> cavity-dark end; the two nostril remnants keep the untouched left third
+        import scipy.sparse as _sp; from scipy.sparse.csgraph import connected_components as _cc
+        n_ = len(b['V']); S_ = tri[np.isin(mat, [mats.index('MH_Skin'), mats.index('MH_Face')])]; _, sl_ = _cc(_sp.coo_matrix((np.ones(3 * len(S_)), (S_.reshape(-1), np.roll(S_, -1, 1).reshape(-1))), shape=(n_, n_)), directed=False)
+        sv_ = np.unique(S_); main_ = np.zeros(n_, bool); main_[sv_] = sl_[sv_] == np.bincount(sl_[sv_]).argmax()
+        it_ = mat == mats.index('MH_Inner'); T_ = tri[it_]; _, il_ = _cc(_sp.coo_matrix((np.ones(3 * len(T_)), (T_.reshape(-1), np.roll(T_, -1, 1).reshape(-1))), shape=(n_, n_)), directed=False)
+        bigt_ = it_ & (il_[tri[:, 0]] == np.bincount(il_[np.unique(T_)]).argmax())
+        main_ &= (b['V'][:, 2] > 0.085) & (np.abs(b['V'][:, 1] - 1.41) < 0.017)   # lip border only (not the chin stitch)
+        uv[bigt_] = np.stack([SW['inner'][0] + np.where(main_[tri[bigt_]], -0.006, 0.016), np.full((int(bigt_.sum()), 3), SW['inner'][1])], -1); uv[it_ & ~bigt_] = (SW['inner'][0] - 0.0146, SW['inner'][1])
     if os.environ.get('NOSEUV'):   # r19: the nose base (nostril openings + 3 rings below the wing line: the membrane of sculpt19 'nose') gets its OWN uv island
         # (u .70-.94, v .02-.13; planar, seen from 35 deg below). In the spherical layout its folded sill triangles shared texels with visible skin (pale shards under the nostrils).
         nz = nose_zone_tris(b); uv[nz] = tutte_uv(b['V'], tri[nz], (0.70, 0.02), 0.105)
-        uv[lip_line_tris(b)] = np.array([0.975, 0.03])   # r19: the lip-contact triangles (first ring round the mouth bag) all sample ONE swatch = the drawn parting-line colour (their folded texels overlapped lip highlights: white line in the parting)
+        if os.environ.get('MOUTH20') and len(tri) == 15772:   # r20 mouth agent (sets from tools/mouthzone.py, base topology): ONE muzzle island (nose base + philtrum + cupid's bow: the
+            # r19 island's border ran down the philtrum = hairlines nostril->lip; the lip-peak triangles overlapped 3-deep in the spherical uv = pale nub), mouth-interior
+            # skin-class triangles on the 'inner' swatch (they showed chin texels through the lip parting = white dashes, and tan in open mouths), nostril-pit triangles on
+            # the island uv of their nearest island vertex (they sampled the inner swatch = dark specks under the nostrils)
+            mz = np.load(f'{W15}/build/mouth20_zone.npz'); muz = mz['muzzle']; uv[nz] = np.stack([u, v], -1)[nz]; uv[muz] = tutte_uv(b['V'], tri[muz], (0.70, 0.02), 0.125); uv[mz['interior']] = SW['inner']
+            if 'camo' in mz.files and mz['camo'].any():   # contact-ring triangles lying under the lower lip: uv of the nearest true outer vertex (tools/mouthzone.py)
+                sph = np.stack([u, v], -1); vs_ = np.zeros((len(b['V']), 2)); om_ = ~np.isin(mat, [mats.index('MH_Inner'), mats.index('MH_EyeBag')]) & ~muz & ~mz['interior'] & ~mz['camo'] & ~lip_line_tris(b)
+                vs_[tri[om_].reshape(-1)] = sph[om_].reshape(-1, 2); camo_uv = vs_[mz['camo_src']]
+            from scipy.spatial import cKDTree as _KD
+            zvi = np.unique(tri[muz]); vuv = np.zeros((len(b['V']), 2)); vuv[tri[muz].reshape(-1)] = uv[muz].reshape(-1, 2); pk = np.nonzero((mat == mats.index('MH_Inner')) & np.isin(tri, zvi).any(1) & (b['V'][tri][:, :, 1].min(1) > 1.42))[0]
+            if len(pk): uv[pk] = vuv[zvi[_KD(b['V'][zvi]).query(b['V'][tri[pk]].reshape(-1, 3))[1]]].reshape(-1, 3, 2)
+        uv[lip_line_tris(b)] = np.array([0.975, 0.03])
+        if os.environ.get('MOUTH20') and len(tri) == 15772 and 'camo' in mz.files and mz['camo'].any(): uv[mz['camo']] = camo_uv   # r19: the lip-contact triangles (first ring round the mouth bag) all sample ONE swatch = the drawn parting-line colour (their folded texels overlapped lip highlights: white line in the parting)
     e = D['Eyes']; E = e['V']; et = e['tri']; euv = np.zeros((len(et), 3, 2))
     for s, u0 in ((1, 0.25), (-1, 0.75)):
         vm = E[:, 0] * s > 0; c = E[vm].mean(0); d = E - c; r = np.linalg.norm(d, axis=1) + 1e-9
