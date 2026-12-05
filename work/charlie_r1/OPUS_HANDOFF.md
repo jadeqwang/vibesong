@@ -1,3 +1,106 @@
+# Opus cover 3 (Charlie r1, 2026-12-05 04:16 -> 09:00)
+
+Third Opus 5.5 cover for Astra (usage limit 04:15, Astra resumes 09:15). FINAL BEST = c96 (supersedes c64 below), DELIVERED:
+build/charlie_r1.glb, docs/pages/jade_char_local/media/3d/charlie_r1.glb, page charlie-char-r1-2026-12-05c (publish.py c96; 35/39 cells).
+
+## Late update: c96 (05:15-05:56)
+| with hair | c64 | c96 |
+|---|---|---|
+| front / q34_l / q34_r LPIPS | .048 / .069 / .072 | .048 / .068 / .061 |
+| q34_high / q34_low / high_front | | .083 / .073 / .088 |
+| blink / smile / sing (expr shots) | .067 / .064 / .089 | .066 / .063 / .088 |
+| mouth zoom (region2, 6x) | .076 / .100 / .094 | .080 / .108 / .097 (smoother lip line than the drawing's; visibly cleaner) |
+| whole-head IoU / hair LPIPS | = | = (.921/.927/.935; .314/.330/.339) |
+| full-face blind judge (Sonnet) | 18/23 (seed 71) | 23/23 (seed 83, c79/c90/c93 same pairs: all 23/23) |
+Fixes, in order (each region A/B'd against the previous build, same minute):
+1. ROOT CAUSE of the 'hair-like streaks under the nose' + 'ragged/dashed lip line': Astra's nose/lip UV-tile atlases have NO GUTTER,
+   so filtering at every quad edge samples the neighbouring, unrelated tile. Probes: flat main texture keeps them, flat everything
+   = clean geometry, per-tile blur/plane fit keep them, flat-per-tile kills them. tools/atlasgutter.py: tile content shrunk to
+   24 px + 4 px replicated gutter (img mode) and the quads' UVs scaled .75 about the tile centre (blender mode). ANY future
+   UV-tile atlas (Max/Jade too) needs a gutter.
+2. tools/philnormals.py: custom normals under the nose replaced by a smoothed field (verts unmoved): 3/4 philtrum crease fainter.
+3. tools/normsmooth.py z0=1.28 z1=1.355: neck custom normals smoothed (tendon/seam lines gone). Band up to 1.41 reaches the mouth:
+   rejected (c78 front .054).
+4. tools/necksmooth.py (dump faces under the jaw z 1.27-1.40, |x|<.11, y -.085..+.06; sigma 24 normalised-conv blur of the main
+   texture over their UV footprint): hard-edged projection pieces under the jaw gone; q34_r .071 -> .061. y0 -.105 (c92) also
+   blurred the chin's shadow (front mouth zoom .080 -> .095): use y0 -.085.
+5. tools/scleraedge.py tcut=.55 on the eyeball texture: the pale sclera rim that showed beyond the far eye's outer corner in q34_r
+   is cut back. That patch is the EYEBALL showing through beyond the outer lid corner (magenta-eyeball probe); pushing the skin
+   out over it (tools/eyepoke.py) did not cover it (rejected).
+Rejected late: c68 per-tile median, c70 skin-tile blur, c69 philtrum box paint (all no effect: the gutter was the cause), c80
+jawband paint (paler under-jaw + specks), c97 inner-corner box paint (no effect: pale ticks at the inner canthus stay).
+Recipe c96: blender -b build/c52.blend -P tools/philnormals.py -- c75p; normsmooth.py c75p -> c79p z0=1.28 z1=1.355;
+  atlasgutter.py -- c90q (from c79p); atlasgutter.py img build/c51_nose.png tex_opus3/nose_g4.png (+ build/c52_lip.png ->
+  lip_g4.png); skin: necksmooth dump (x=.11 z1=1.40 y1=.06 z0=1.27 y0=-.085) on c52.blend, then necksmooth.py c61 c93 sigma=24;
+  scleraedge.py tex_opus3/etex_c64.png tex_opus3/etex_se55.png; then
+  blender -b build/c90q.blend -P tools/add_hair.py -- c96 skintex=c93 eyetex=tex_opus3/etex_se55.png nosetex=tex_opus3/nose_g4.png
+    liptex=tex_opus3/lip_g4.png $(cat tex_opus3/HAIROPTS.txt)
+Remaining full-face tells (judge on c93): no freckle/pore grain (biggest, every crop), pale ticks at the inner eye corners (skin
+geometry/texels at the inner canthus, not the cards), flat skin patch where the eyeball shows beyond the far outer corner in q34_r
+(real fix: close the outer canthus geometry or pull the eyeball in), faint chin-underside line, dark nostril creases.
+Next: a subtle grain/freckle detail layer in the skin shader or texture (Jade canon says no freckles for Jade; check Charlie's
+canon first), outer-canthus geometry, then hair (below).
+
+(Earlier in this cover:) BEST was c64, DELIVERED: build/charlie_r1.glb,
+docs/pages/jade_char_local/media/3d/charlie_r1.glb, page charlie-char-r1-2026-12-05c (publish.py c64). No Astra/interim script
+edited: new tools are tools/add_hair.py, hairsheet.py, hairjudge.py, forefill.py, foreheadpaint.py (mvpaint2 copy + regions
+nocapfore/ear/box), captone.py; textures in tex_opus3/. Checkpoint lines: engine/checkpoints/charlie_char_r1.md ("Opus cover 3").
+
+## Best build c64 (face + cap + curls)
+| | c44 (same minute, no hair) | c52 face (no hair) | c59 face (no hair) | c64 delivered (WITH hair) |
+|---|---|---|---|---|
+| front LPIPS | .039 | .042 | .046 | .048 |
+| 3/4 L / R LPIPS | .056 / .062 | .057 / .063 | .057 / .063 | .069 / .072 |
+| whole-head IoU f / L / R | .647 / .629 / .639 (no hair) | | | .925 / .932 / .936 |
+| mouth zoom (region2 mouth, 6x) | .082 / .097 / .129 | .076 / .100 / .094 | | .076 / .100 / .094 |
+| blink / smile / sing | .044 / .059 / .083 | .046 / .061 / .084 | | .054 / .064 / .089 (hair) |
+Hair (tools/hairsheet.py metric/out/c64_hair: head IoU / cap IoU / hair-crop LPIPS): front .921/.42/.314, hat-off .910/-/.284,
+q34 .927/.49/.330 and .935/.48/.339, profiles .882/.60/.492 and .898/.60/.475.
+LPIPS with hair is higher because the curls cover the face edge differently from the drawing (secondary profiles .26/.30: the
+profile drawings' cap is taller and lower over the brow and the hair sits behind the ear; known profile/front disagreement).
+
+## Recipe (from Astra's c52.blend; ~1 min CPU + renders)
+  blender -b build/c52.blend --python-exit-code 2 -P tools/add_hair.py -- TAG skintex=c61 eyetex=tex_opus3/etex_c64.png \
+     clipcap=1.54 cap=0.6 capdrop=14 dropy0=-0.12 captex=tex_opus3/cap_t1.png fringetex=tex_opus3/fringe_t2.png crowntex=tex_opus3/crown_t2.png
+  (hair options also in tex_opus3/HAIROPTS.txt). Skin c61 = build/c49_tex_final.png -> tools/forefill.py c49 c57 (forehead strip)
+  -> tools/foreheadpaint.py c59 ear views=front,q34_l,q34_r,profile_l,profile_r protect=0.95 -> foreheadpaint.py c61 box
+  views=head_q34_r box=450,345,530,415 protect=0.8 (each step copies the previous TAG_tex_final.png + c52 fit/shots/look).
+  Eval: copy c52 fit/look/shots/expr_shots/xkeys/base (+ build/c64_hat_shots.json = nocap + back) to TAG; ./eval.sh TAG;
+  ./eval.sh TAG build/TAG_expr_shots.json; godot/render.sh build/TAG.glb build/TAG_hat_shots.json metric/out/TAG build/TAG_look.json;
+  tmp/hrender.sh TAG LOOK (hair/qc_shots.json -> metric/out/TAG_hair) + tools/hairsheet.py; then page/publish.py TAG VERSION.
+
+## What I did
+1. Astra's in-flight work: c52's eval had died with Astra's exit; re-ran it. c51/c52 full face = c44 within noise, expressions =,
+   mouth zoom much better and by eye the torn nostril outline, doubled lip line and philtrum strokes are gone: c52 ADOPTED
+   (c49's 9 mm nose moves included; no regressions seen in Godot).
+2. Hair/cap integrated with tools/add_hair.py (runs hair/install.py inside a finished build blend, exports glb):
+   - clipcap: 232 under-cap curl verts poked out past the brim (the thin threads past the brim tip in profile): pulled back in xy
+     (pull, not delete: deleting left holes).
+   - capdrop 14 mm on the cap rim, per-azimuth rim height, back and sides (dropy0=-.12): closes the background gap between cap and
+     back curls in both profiles and the brim-side gaps in front/3/4 (hair LPIPS front .336 -> .320).
+   - cap decimated 10k -> 6k (no visible change). Curls kept at 56k: decimating them to .5 visibly thins the hat-off crown.
+     62k accessory triangles; at any one time ~30k are visible (fringe in hat-on, crown in hat-off; the other is collapsed).
+   - Textures (tools/captone.py): cap local contrast 1.6, sat 1.15, dark seam gashes lifted .8, warm .03; curls contrast 1.4,
+     sat 1.35, warm .08 (render hair was grey and flat: 10-90 % tone 21..52 vs drawing 11..71).
+   - Rejected: lit cap (Charlie_TwillLit: blown out), curls as film_hair (glossy black plastic) or lit soft (grey plastic), cap tilt
+     6/10 deg (curls poke through), scalp shell (hard black polygons at the temples), stronger cap tone (orange).
+3. Face tells: forehead-centre scab (fit ghosts between the flat fill and the brows) smoothed with forefill.py (normalised-conv
+   blur, real brows protected; profiles never see the strip). Ears: ear-class texels painted from all five drawings (skin pixels
+   only): speckled checker gone. Pale blotch beside the far eye in q34_r = the EYEBALL's unlit skin band showing through the outer
+   corner (not skin texels: box paint and eyebag swatch changed nothing); band recoloured 115,158,226 -> 91,132,204.
+4. Hair blind judge (Sonnet, 15 zoomed hair/cap/ear crops, metric/out/c59h_hair/judge_hair/result.json): 12/15 by letter, and
+   pair 00's own tell names the render, so effectively all. Tells: flat near-black ribbon curls with hard cut tips (no wisps), cap
+   paler/smoother with seam gashes (since toned), card-like ears with blotchy skin, helmet-like hair slab over the ears in profile.
+
+## Next steps
+1. Hair is now the main tell: hard-edged curl tips need alpha wisp cards (Jade hair3 film_hair3 shader: alpha-to-coverage) or a
+   hair specialist pass; the profile 'helmet' (hair hangs as a slab over the ear; drawing has it behind the ear).
+2. Viewer: model-viewer has no morph UI, so Jade can't toggle HatOff in viewer.html (Godot viewer can via shapes {HatOff:1}).
+3. Remaining face tells: dark crease lines inside the ears (projected from mis-registered drawings), the grey streak above the far
+   eye's outer corner in q34_r (not eyeball band, not eye card: unidentified), forehead ghost brow fragments above both brows
+   (profile-visible: forefill box deliberately excludes them), under-jaw crease lines in 3/4, white sliver between ear and hair (q34_l).
+4. Profiles: cap/hair silhouette disagrees with the profile drawings (taller cap, brim at brow); decide which view rules.
+
 # Opus interim 2 (Charlie r1, 2026-12-05 02:39 -> 03:55)
 
 Second Opus 5.5 cover for Astra. BEST = c44 (delivered: build/charlie_r1.glb, viewer media, page charlie-char-r1-2026-12-05b).

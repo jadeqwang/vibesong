@@ -106,6 +106,9 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
   displacement. Decide shape fixes that are neutral full-face but worse zoomed by a judged A/B on the merged build.
 - Trial-merge each branch as it reports; keep every branch step behind an env switch; freeze shared data files.
 - Judges at 100% still give signal: track mean confidence and which tells disappear.
+- Per-quad texture atlases (one tile per face quad, e.g. nostril/lip tiles) need a gutter of a few px between tiles with
+  UVs rescaled to match; without it every quad edge samples the neighbouring tile and shows as hair-like streaks that no
+  texture repaint can fix (Charlie c96, tools/atlasgutter.py).
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 
 - Merging region branches (Jade r20): give every branch its own env switch and freeze shared data files per merge (a branch kept rewriting a zone file the others read).

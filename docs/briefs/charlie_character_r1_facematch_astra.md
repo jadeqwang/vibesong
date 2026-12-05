@@ -131,5 +131,8 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
   displacement. Decide shape fixes that are neutral full-face but worse zoomed by a judged A/B on the merged build.
 - Trial-merge each branch as it reports; keep every branch step behind an env switch; freeze shared data files.
 - Judges at 100% still give signal: track mean confidence and which tells disappear.
+- Per-quad texture atlases (one tile per face quad, e.g. nostril/lip tiles) need a gutter of a few px between tiles with
+  UVs rescaled to match; without it every quad edge samples the neighbouring tile and shows as hair-like streaks that no
+  texture repaint can fix (Charlie c96, tools/atlasgutter.py).
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.
