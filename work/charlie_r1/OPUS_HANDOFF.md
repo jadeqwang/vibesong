@@ -1,3 +1,78 @@
+# Opus cover 6 (Charlie r1, 2026-12-05 09:37 -> 10:15)
+
+Sixth Opus 5.5 cover for Astra (usage limit at 09:37, resumes 14:15). FINAL BEST = **o615**, DELIVERED: build/charlie_r1.glb,
+docs/pages/jade_char_local/media/3d/charlie_r1.glb (clips HatOff/Blink/BlinkBare), page charlie-char-r1-2026-12-05f
+(page/publish.py o615; notes.json updated, pre-cover copy tmp/o6/notes_pre_opus6.json). Previous glb (o510) kept: tmp/o6/charlie_r1_pre_o6.glb.
+No Astra script edited: everything new is under tmp/o6/ (scripts) and tex_opus6/; builds are tags o6NN; Astra's profile/*.npy/png inputs reused read-only.
+
+## Scores (same-minute NVIDIA Godot renders, CPU scoring via profile/cpu_score.py; all with hair)
+Baseline o6b = o510 glb + Astra's actual-mesh base (= a60sw; the old o510 sidecar predates the hair/last sculpt, which is why
+o510's archived profile LPIPS read .25/.28).
+| | o6b (o510) | o615 (delivered) |
+|---|---|---|
+| front / q34_l / q34_r LPIPS | .0370/.0472/.0395 | .0379/.0438/.0381 |
+| profile l / r LPIPS | .0928/.1033 | .0958/.1058 |
+| profile skin IoU | .900/.897 | .917/.911 |
+| profile chin/jaw/throat outline distance (Astra's probe metric) | 9.23/8.41 px | 3.76/3.63 px |
+| 3/4 skin IoU (bar .97) | .957/.964 | .969/.971 |
+| primary cells | 37/39 | **38/39** (only q34_l IoU .9686 fails) |
+| blink/smile/sing, q34 smile/sing | .047/.055/.081, .092/.130 | .044/.054/.081, .090/.128 |
+| q34_high / q34_low skin IoU (secondary, no bar) | .961/.970 | .951/.962 (trade-off, see below) |
+| full-face blind judge (Sonnet, seed 97 = same crops as o510) | 23/23 conf 79 | **17/23, mean conf 61** (bar <= 15/23) |
+
+## What was done, in order (each A/B'd, region judges = fresh Sonnet subagents on blind A/B crops, tmp/o6/abpairs.py)
+1. Scored Astra's a64/a67/a68/a69 against o6b (tmp/o6/nv.sh = hardlinked tag + one blocking flock Godot render + CPU scoring).
+   a64+ chin/jaw is a clear eye win in both profiles. a68's lip/philtrum fairing (profile/lateral_lip.py) zone reaches y 1.456 =
+   nose underside and GREYS THE NOSE TIP (front + 3/4); a69 'planes' normals were solved on a68 so they carry the same grey nose
+   into any build. Astra's upper/lower lip-rim ribbons ('seam') double the smile lip line and add a skin 'V' over the teeth in sing.
+2. o605 = o510 + jaw_protected.npy + ear_lobule.npy + tone + pinna + tmp/o6/lip_o6.npy (Astra's lip_profile.npy x smoothstep fade
+   to 0 between y 1.425-1.432, i.e. lips/philtrum only, nose untouched). No seam, no planes. Nose colour back; lip judge vs o604
+   (same without lip fairing): 3 wins, 2 ties, 1 loss (conf 55).
+3. o606 = o605 + tmp/o6/earfit_o6.py: ear rim silhouette fit to the front + both 3/4 drawings (48-centre Gaussian RBF on ear verts,
+   zero at the ear root, robust two-way contour distance, min-norm along the view axis; <=4 mm). Rim distance 4.6/4.8 -> 3.0/3.4 px.
+   Blind jaw judge o606 vs o6b: 7/9 for o606 (losses at conf 55) -> Astra's profile chin/jaw ADOPTED.
+4. o614 = o606 + ear-top rounding: tools/unfold_o5.py box=.066,.0965,-.005,.025,1.478,1.497 ang=50 it=5 (max 5 mm). Ear judge
+   vs o606: 5 wins + 1 tie (rounder helix top, less elf-like).
+5. o615 = o614 + tmp/o6/cheekfit_o6.py (far-cheek face edge per metric-band row fitted to both 3/4 drawings, front face edge held
+   with weight 2; side-of-face RBF, no ears/midline; max 14 mm at the jaw angle behind the cheek). 3/4 IoU .957/.967 -> .969/.971.
+   Face-shape judge o615 vs o614: 5/7 for o615 (q34 l/r, front, both profiles), o614 preferred in q34_high/low.
+   Where the 3/4 gap was: tmp/o6/ioumap.py (red = drawing skin only, blue = model skin only): far-cheek strip + skin under the
+   drawn sideburn and nape hair (~1500 px per 3/4 view; the hairless model has skin there). The remaining q34_l cell (.9686) is
+   mostly that hair-covered skin, which geometry cannot remove without cutting skin.
+Rejected (all evaluated): o601/o602/o603 (planes: grey nose, front +.002), o604 (no lip fairing), o607 pinna drawing/render ratio
+repaint through a pinna UV probe (tmp/o6/atlasproj_o6.py; speckled), o608 whole-ear crease smoothing (ear shrinks, IoU .953/.961;
+the 3/4 vertical ear 'fin' line is NOT a dihedral crease), o609/o610 chin unfold (blink +.003, no visible gain), o611/o612 neck
+pleat unfold, o613 = o510 skin texture on the new jaw (everything worse: Astra's 'tone' texture is required with the new jaw),
+o616 (cheek fit, jaw kept, 37/39), o617 (cheek fit incl. q34_high/low: 38/39 but front LPIPS .0405 + pale temple patch),
+o618 nose/lip atlas re-projection on the new geometry (noise level), o619 flatten sill/philtrum atlas tiles (tmp/o6/flattiles.py:
+tiles hold nostril interiors, disaster), o620 neck normsmooth (front +.001, no visible gain), o621/o622 neck unfold (o621 18 mm
+moves, IoU/LPIPS worse; o622 invisible).
+
+## Recipe (CPU Blender + one Godot render per eval; ~1.5 min per build)
+  bash tmp/o6/build_o6.sh o510 o605 jaw_protected.npy ear_lobule.npy tone pinna tmp/o6/lip_o6.npy   (tmp/o6/apply_o6.py = Astra's
+     profile/apply.py + skips the rim offset when there is no seam + accepts paths relative to work/charlie_r1)
+  .venv/bin/python tmp/o6/earfit_o6.py o605 tmp/o6/earfit2.npy views=head_front,head_q34_l,head_q34_r it=8   (o606 used earfit1 = 3/4 only;
+     delivered chain:) bash tmp/o6/build_o6.sh o510 o606 jaw_protected.npy ear_lobule.npy tone pinna tmp/o6/lip_o6.npy tmp/o6/earfit1.npy
+  tmp/o6/geovar.sh o606 o614 box=.066,.0965,-.005,.025,1.478,1.497 ang=50 it=5
+  .venv/bin/python profile/cpu_score.py $PWD/tmp/o6/ioumap.py o614      (writes tmp/o6/dface_/dband_ masks the cheek fit needs)
+  .venv/bin/python tmp/o6/cheekfit_o6.py o614 tmp/o6/cheek1.npy ; bash tmp/o6/build_o6.sh o614 o615 tmp/o6/cheek1.npy
+  Eval any tag: tmp/o6/nv.sh TAG TAG (o510 neutral shots + build/matched_{expr,extra}_shots.json). Compare: tmp/o6/cmp.py, cells:
+  tmp/o6/cells.py, profile outline: tmp/o6/outline.py, crops: tmp/o6/sheet.py, blind A/B: tmp/o6/abpairs.py, full-face judge:
+  profile/cpu_score.py judge_pairs.py TAG 97 + tools/judge_sheet.py (result metric/out/o615/judge/result.json).
+
+## Remaining tells and next steps (for Astra / Jade)
+1. Full-face judge tells (confident picks): smeared philtrum streak + frayed nostril-sill wisps + ragged lip line (sub-pixel sliver
+   quads with their own atlas tiles; texture-only fixes all failed: needs a retopo of the sill/philtrum/parting or one parting card);
+   faceted/banded NECK (flat-texture probe tmp/o6/nk3.jpg: the vertical neck bands are geometry facets, not texture; smoothing
+   moves the throat outline Astra fitted, so this wants a denser neck re-fit with the profile outline as a constraint).
+2. Ears: still a low-poly MakeHuman pinna: pointed lobe tip and a vertical 'fin' line down the front of the ear in 3/4. A real
+   ear mesh (library CC0/CC-BY ear, registered at the current position) is the fix. Profile drawings put the ear ~30 mm further back
+   than the 3/4 drawings; the current position follows the 3/4 drawings (primary).
+3. Throat into collar: the shirt is a tall dark stand-up collar with a jagged top; the drawings show a low crew-neck T-shirt.
+   Biggest remaining profile mismatch after the chin/jaw (outline now 3.7/3.6 px).
+4. q34_l skin IoU .9686: the rest is hairless-model skin under the drawn sideburn/nape hair. Secondary q34_high/low want a fuller
+   far cheek than the primary 3/4 drawings (drawings disagree slightly).
+5. Sing mouth interior (all builds): glassy interior, small teeth 'V', pink tongue blob - the largest expression tell (sing .081).
 # Opus cover 5 (Charlie r1, 2026-12-05 07:28 -> 09:00)
 
 Fifth Opus 5.5 cover for Astra. FINAL BEST = o510 (supersedes o428), DELIVERED: build/charlie_r1.glb,
