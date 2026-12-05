@@ -1,0 +1,1 @@
+- 2026-12-04 22:16:46 coordinator: Opus experiment launched (Jade asked: same process as Jade's face on Max, Opus 5.5 artists). Brief docs/briefs/max_character_r1_facematch_opus.md. GPU: Jade first; fal Hunyuan calls first; fal cap $5.
