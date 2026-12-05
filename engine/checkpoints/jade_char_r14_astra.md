@@ -1,0 +1,3 @@
+2026-12-04 12:47:50 CST — Read both briefs and both canon records. Building against the half-2 art using the r13 fitted body and existing Mixamo rig. Facial sculpture/expressions, loose hair, and engine rendering underway in independent working directories.
+2026-12-04 17:50:42 CST — Resumed at pass01. Its 90-bone GLB loaded in Godot on llvmpipe. Inspected quick views against chart and paper. Reworking the wide gaze, faceted crown, dark equipment shading, and hip webbing. Verified [display] window/size/no_focus=true in the only r14 project before restarting renders.
+2026-12-04T18:22:57-06:00 PAUSED by Jade request (coordinator sent Ctrl-C). Resume with: codex exec resume 01a24261-99ff-7612-9795-54cece54c0bb
