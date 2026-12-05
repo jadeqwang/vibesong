@@ -37,7 +37,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Running now
 | Who | What | Notes |
 |---|---|---|
-| Jade hair r14 (Fable) | work/jade_r15/hair3 | Silhouette loose locks, curtain hourglass, sideburn, crown band, parting. Delivers hm10 (tags h14*). hm9 done (r13) and being merged by r26. |
+| Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
 | Jade r26 face lead (Fable) | work/jade_r15 | Outer eye corner patches, open-pose mouth albedo, under-chin shadow, ear. Ships jade-char-r15-2026-12-05n (tags r26*). Merge hm9 after. |
 | Max hair r4 | DONE | h4E1 adopted in hair2/hair.blend (picked up by next finish.sh). Crown key h4KE on decision page (max_crown_key). |
 | Charlie | Opus cover 8 DONE (v810, 39/39) | Astra resumes 18:15 from OPUS_HANDOFF "Opus cover 8". |
