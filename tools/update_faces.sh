@@ -6,7 +6,9 @@ V="head_front head_q34_l head_q34_r head_profile_l head_profile_r head_q34_high 
 JS="window.FACES=["
 for spec in "jade:Jade:work/jade_r15/metric/out:assets/concepts/jade_turn_r2" "max:Max:work/max_r1/metric/out:assets/concepts/max_turn_r1" "charlie:Charlie:work/charlie_r1/metric/out:assets/concepts/charlie_turn_r1"; do
   IFS=: read c name out ref <<<"$spec"
-  f=$(ls -t $out/*/head_front.png 2>/dev/null | head -1); [ -z "$f" ] && continue
+  pin=$(cat docs/pages/faces_local/pin_$c.txt 2>/dev/null)   # optional pinned tag (final build of the last round)
+  if [ -n "$pin" ] && [ -f $out/$pin/head_front.png ]; then f=$out/$pin/head_front.png; else f=$(ls -t $out/*/head_front.png 2>/dev/null | head -1); fi
+  [ -z "$f" ] && continue
   d=$(dirname "$f"); tag=$(basename "$d"); when=$(date -r "$f" '+%b %d %H:%M')
   for v in $V; do
     [ -f $P/img/${c}_ref_$v.jpg ] || ffmpeg -v error -y -i $ref/$v.png -q:v 3 $P/img/${c}_ref_$v.jpg
