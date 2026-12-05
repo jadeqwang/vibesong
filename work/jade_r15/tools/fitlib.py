@@ -16,7 +16,7 @@ LM_GEO = np.array([61,146,91,181,84,17,314,405,321,375,291,308,324,318,402,317,1
           1,2,98,327,4,5,195,197,6,168,94,19,20,242,141,370,462,250,48,278,64,294,129,358,152,175,199,200,18])
 BROW = [70,63,105,66,107,55,65,52,53,46,300,293,334,296,336,285,295,282,283,276]
 EYE_L = [33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246]; EYE_R = [263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466]
-def tutte_uv(V, t, org, size):
+def tutte_uv(V, t, org, size, flat=False):
     """overlap-free uv for a small patch (r19 nose base): per connected component a Tutte embedding (longest boundary loop on a circle by arc length, every other vertex at
     the mean of its neighbours; inner holes are closed with a virtual hub). Components side by side from org, each in a size x size square. Returns (len(t), 3, 2)."""
     import scipy.sparse as sp, scipy.sparse.linalg as spl; from scipy.sparse.csgraph import connected_components
@@ -44,6 +44,8 @@ def tutte_uv(V, t, org, size):
             ed += [(li[v], m + nh) for v in l]; nh += 1
         ed = np.array(ed); A = sp.coo_matrix((np.ones(len(ed) * 2), (np.r_[ed[:, 0], ed[:, 1]], np.r_[ed[:, 1], ed[:, 0]])), shape=(m + nh, m + nh)).tocsr(); L = sp.diags(np.asarray(A.sum(1)).ravel()) - A
         seg = np.linalg.norm(np.diff(P[outer + outer[:1]], axis=0), axis=1); th = 2 * np.pi * np.r_[0, np.cumsum(seg)[:-1]] / seg.sum(); X = np.zeros((m + nh, 2)); bi = np.array([li[v] for v in outer]); X[bi] = np.stack([np.cos(th), np.sin(th)], 1)
+        if flat:   # r20: border = its own front (x, y) projection, scaled into the unit disc (a circle turns border spikes into zero-area slivers); caller checks for flips
+            q_ = P[outer][:, :2] - P[outer][:, :2].mean(0); X[bi] = q_ / np.abs(q_).max() * np.array([-1.0, 1.0]) if False else q_ / np.linalg.norm(q_, axis=1).max()
         fr = np.setdiff1d(np.arange(m + nh), bi)
         if len(fr): X[fr] = np.stack([spl.spsolve(L[fr][:, fr].tocsc(), -(L[fr][:, bi] @ X[bi, k])) for k in range(2)], 1)
         out[vs] = (X[:m] * 0.5 + 0.5) * size + np.array([org[0] + slot * size * 1.15, org[1]])
@@ -130,7 +132,7 @@ def new_uvs(D):
             # r19 island's border ran down the philtrum = hairlines nostril->lip; the lip-peak triangles overlapped 3-deep in the spherical uv = pale nub), mouth-interior
             # skin-class triangles on the 'inner' swatch (they showed chin texels through the lip parting = white dashes, and tan in open mouths), nostril-pit triangles on
             # the island uv of their nearest island vertex (they sampled the inner swatch = dark specks under the nostrils)
-            mz = np.load(f'{W15}/build/mouth20_zone.npz'); muz = mz['muzzle']; uv[nz] = np.stack([u, v], -1)[nz]; uv[muz] = tutte_uv(b['V'], tri[muz], (0.70, 0.02), 0.125); uv[mz['interior']] = SW['inner']
+            mz = np.load(os.environ.get('MZ20') or f'{W15}/build/mouth20_zone.npz'); muz = mz['muzzle']; uv[nz] = np.stack([u, v], -1)[nz]; uv[muz] = tutte_uv(b['V'], tri[muz], (0.70, 0.02), 0.125, flat=bool(os.environ.get('MOUTHFLAT'))); uv[mz['interior']] = SW['inner']
             if 'camo' in mz.files and mz['camo'].any():   # contact-ring triangles lying under the lower lip: uv of the nearest true outer vertex (tools/mouthzone.py)
                 sph = np.stack([u, v], -1); vs_ = np.zeros((len(b['V']), 2)); om_ = ~np.isin(mat, [mats.index('MH_Inner'), mats.index('MH_EyeBag')]) & ~muz & ~mz['interior'] & ~mz['camo'] & ~lip_line_tris(b)
                 vs_[tri[om_].reshape(-1)] = sph[om_].reshape(-1, 2); camo_uv = vs_[mz['camo_src']]

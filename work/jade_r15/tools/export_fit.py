@@ -42,7 +42,8 @@ filled = filled * (1 - hm) + np.array([24, 22, 24], np.float32) * hm
 def sw(c, col):
     x, y = int(c[0] * W), int((1 - c[1]) * H); filled[y - 40:y + 40, x - 40:x + 40] = col
 neck = tex[int(H * (1 - 0.30)):int(H * (1 - 0.24)), int(W * 0.47):int(W * 0.53)].reshape(-1, 3); neck_col = np.median(neck, 0)
-sw(SW['body'], neck_col); sw(SW['eyebag'], (208, 208, 224) if 'eye_sph' not in st and not (st['es'] < 0).any() else (72, 82, 122))   # r19 sphere eyes: the bag is only the lid thickness -> lid-shadow colour, not sclera white; sw(SW['inner'], (30, 38, 74))   # r18: dark warm brown (was a saturated red that read as a hole in the nostrils)
+sw(SW['body'], neck_col); sw(SW['eyebag'], (208, 208, 224) if 'eye_sph' not in st and not (st['es'] < 0).any() else (72, 82, 122))   # r19 sphere eyes: the bag is only the lid thickness -> lid-shadow colour, not sclera white
+if os.environ.get('INNERDARK'): sw(SW['inner'], (30, 38, 74))   # r18: dark warm brown (was a saturated red that read as a hole in the nostrils). r19 left this call behind a '#' by accident (tan mouth bag in j7); r20 merge: back on with INNERDARK=1 (build20.sh sets it; unset = j7 recipe for baselines)
 # r16 hand retouch in UV space (image coords, v from the top): lid-fold blotch on the left lid, sclera-white baked into the skin at the right outer corner, smear above it
 RETOUCH = [(.4127, .2911, .0152, .0173), (.6168, .3216, .0091, .0264), (.5914, .2911, .0091, .0152)]
 f8 = filled.clip(0, 255).astype(np.uint8); rm = np.zeros((H, W), np.uint8)

@@ -5,7 +5,7 @@ import sys, os; os.environ['NOSEUV'] = '1'; sys.path.insert(0, '/home/jade/Docum
 from fitlib import *
 TAG = sys.argv[1]; Aa = dict(a.split('=') for a in sys.argv[2:] if '=' in a); GAP = float(Aa.get('gap', 0.0025))
 st = dict(np.load(f'{W15}/build/{TAG}_fit.npz')); S = Scene(f'{W15}/build/r13d_base.npz'); b = S.D['Body']; Vb = st['Vb'].copy(); tri = b['tri']; mats = list(b['mats']); tm = b['tri_mat']; n = len(Vb)
-mz = np.load(f'{W15}/build/mouth20_zone.npz'); skin = np.isin(tm, [mats.index('MH_Skin'), mats.index('MH_Face')]); outer = skin & ~mz['interior'] & ~lip_line_tris(b)
+mz = np.load(os.environ.get('MZ20') or f'{W15}/build/mouth20_zone.npz'); skin = np.isin(tm, [mats.index('MH_Skin'), mats.index('MH_Face')]); outer = skin & ~mz['interior'] & ~lip_line_tris(b)
 ov = np.zeros(n, bool); ov[tri[outer]] = True; cand = ~ov & (np.abs(Vb[:, 0]) < 0.05) & (Vb[:, 1] > 1.35) & (Vb[:, 1] < 1.45) & (Vb[:, 2] > 0.03); used = np.zeros(n, bool); used[tri] = True; cand &= used; ci = np.nonzero(cand)[0]
 cen = Vb[tri].mean(1); fn = np.cross(Vb[tri[:, 1]] - Vb[tri[:, 0]], Vb[tri[:, 2]] - Vb[tri[:, 0]]); ot = np.nonzero(outer & (np.abs(cen[:, 0]) < 0.06) & (cen[:, 1] > 1.33) & (cen[:, 1] < 1.47) & (cen[:, 2] > 0.03) & (fn[:, 2] > 0))[0]
 from scipy.spatial import cKDTree as _KD
@@ -13,7 +13,7 @@ vn = np.zeros((n, 3)); [np.add.at(vn, tri[ot][:, k], fn[ot]) for k in range(3)];
 T3 = Vb[tri[ot]]; bw = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, 0], [0, .5, .5], [.5, 0, .5], [1 / 3, 1 / 3, 1 / 3]]); SP = np.einsum('sk,tkc->tsc', bw, T3).reshape(-1, 3); SN = np.einsum('sk,tkc->tsc', bw, vn[tri[ot]]).reshape(-1, 3)
 SN /= np.linalg.norm(SN, axis=1, keepdims=True) + 1e-12; SL = np.einsum('sk,tk->ts', bw, b['w_lips'][tri[ot]]).reshape(-1)
 dist, j = _KD(SP).query(Vb[ci]); sd = ((Vb[ci] - SP[j]) * SN[j]).sum(1); LIPW = float(Aa.get('lipw', 2.0))
-mv = (sd > -0.0015) & (dist < 0.004) & (SL[j] < LIPW); dz = np.where(mv, -(sd + GAP), 0.0); Vb[ci] += dz[:, None] * SN[j]; hit = dist < 0.004
+mv = (sd > -0.0015) & (dist < 0.004) & (SL[j] < LIPW) & bool(int(Aa.get('poke', 1))); dz = np.where(mv, -(sd + GAP), 0.0); Vb[ci] += dz[:, None] * SN[j]; hit = dist < 0.004
 # SEAL: the closed lips left a slit up to 0.5 mm high over the middle 20 mm; the white TEETH showed through it (white dashes in the parting). Both lip rims move towards
 # each other by half the slit + OVER each (falloff 3 mm away from the rim), until the front view shows no slit.
 from mouthlib import lip_gap

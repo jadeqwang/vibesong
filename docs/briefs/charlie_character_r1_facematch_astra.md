@@ -113,5 +113,13 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
 - No fitted blink shape: ride the MakeHuman eye-closure keys with closed-eye cards; mid-blink tears, so snap the blink.
 - The drawing's hair mask can include the lip parting line: check masks around the mouth.
 - Don't edit a shell script while it runs (bash reads as it goes); `pkill -f` can match its own shell.
+- A fitted eyeball texture bakes in lash band, lid shadow and skin (3/4 lash blobs, iris notches): project a clean
+  synthesised eye at the fitted front gaze instead (Jade r20 eyeauth20.py). Make per-view cards opaque where their view sees
+  eyeball outside the drawn opening; depth-test cards a few mm nearer the camera so gaze turns don't push the eyeball through.
+- Godot shader: once POSITION is written in any branch, write it for every vertex. Hand cards over once, half-way between
+  drawings (a tent cross-fade ghosts two drawings).
+- Mediapipe 3/4 irises are 2-4 px off and ~18% small: search the limbus circle in the drawing.
+- Always score expressions on the final pair: neutral views can hide an eyeball poke completely.
+- White dashes in a closed mouth can be teeth through a sub-mm slit: measure (mouthlib.lip_gap) and seal both rims together.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.

@@ -14,8 +14,8 @@ zb = torch.where(rast[0, ..., 3] > 0, zb[0, ..., 0], torch.full_like(zb[0, ..., 
 pt = f'{W15}/build/{TAG}_tex_final.png'; tex = cv2.imread(pt).astype(np.float32) / 255.0; H, W = tex.shape[:2]
 def sstep(a, b_, x): tt = np.clip((x - a) / (b_ - a), 0, 1); return tt * tt * (3 - 2 * tt)
 cen = Vb[tri].mean(1); sel = torch.nonzero(skin_t & (cen[:, 0].abs() < 0.034) & (cen[:, 1] > 1.392) & (cen[:, 1] < 1.458) & (cen[:, 2] > 0.07))[:, 0]
-if os.environ.get('NOSEUV') and os.environ.get('MOUTH20'): sel = torch.unique(torch.cat([sel, torch.nonzero(T(np.load(f'{W15}/build/mouth20_zone.npz')['muzzle'], torch.bool))[:, 0]]))   # r20: every island triangle is painted (spikes beyond |x| .034 stayed unpainted = pale / dark wedges)
-if os.environ.get('NOSEUV') and os.environ.get('MOUTH20'): _mz = T(np.load(f'{W15}/build/mouth20_zone.npz')['muzzle'], torch.bool); sel = sel[front_t[sel] | _mz[sel]]   # r20: back-facing (hidden inner-lip / fold) triangles overlap visible ones in the spherical uv and stole their texels in the uv raster (texel 'not visible' -> blur fill = pale wedges beside the lip corners)
+if os.environ.get('NOSEUV') and os.environ.get('MOUTH20'): sel = torch.unique(torch.cat([sel, torch.nonzero(T(np.load(os.environ.get('MZ20') or f'{W15}/build/mouth20_zone.npz')['muzzle'], torch.bool))[:, 0]]))   # r20: every island triangle is painted (spikes beyond |x| .034 stayed unpainted = pale / dark wedges)
+if os.environ.get('NOSEUV') and os.environ.get('MOUTH20'): _mz = T(np.load(os.environ.get('MZ20') or f'{W15}/build/mouth20_zone.npz')['muzzle'], torch.bool); sel = sel[front_t[sel] | _mz[sel]]   # r20: back-facing (hidden inner-lip / fold) triangles overlap visible ones in the spherical uv and stole their texels in the uv raster (texel 'not visible' -> blur fill = pale wedges beside the lip corners)
 cuv = S.buv.reshape(nT, 3, 2)[sel].reshape(-1, 2); cl = torch.cat([cuv * 2 - 1, torch.zeros_like(cuv[:, :1]), torch.ones_like(cuv[:, :1])], 1); ti = torch.arange(len(sel) * 3, device=DEV).reshape(-1, 3).int()
 r2, _ = dr.rasterize(ctx(), cl[None], ti, (H, W)); cov = r2[0, ..., 3] > 0
 P, _ = dr.interpolate(Vb[tri[sel]].reshape(-1, 3).contiguous()[None], r2, ti); N, _ = dr.interpolate(nrm[tri[sel]].reshape(-1, 3).contiguous()[None], r2, ti); P = P[0][cov]; N = F.normalize(N[0][cov], dim=-1)
@@ -107,8 +107,9 @@ if os.environ.get('NOSEUV') and os.environ.get('MOUTH20'):
     # r20 SEAM MATCH: the island (projected paint, never tone-fixed) met the surrounding texture with a tone step = hairlines along its border. Per channel a log gain
     # (outside colour / island colour) at the island's border vertices, harmonic on the mesh inside, multiplies the island: continuous across the border, detail kept.
     import scipy.sparse as _sp, scipy.sparse.linalg as _spl
-    b_ = S.D['Body']; trn = b_['tri']; mzz = np.load(f'{W15}/build/mouth20_zone.npz'); muz = mzz['muzzle']; uvn = S.buv.reshape(nT, 3, 2).cpu().numpy(); nV = len(st['Vb']); zv = np.zeros(nV, bool); zv[trn[muz]] = True
-    outs = (S.tri_inner.cpu().numpy() < 0.5) & ~muz & ~mzz['interior'] & zv[trn].any(1); tb = cv2.GaussianBlur(tex, (0, 0), 1.5)
+    b_ = S.D['Body']; trn = b_['tri']; mzz = np.load(os.environ.get('MZ20') or f'{W15}/build/mouth20_zone.npz'); muz = mzz['muzzle']; uvn = S.buv.reshape(nT, 3, 2).cpu().numpy(); nV = len(st['Vb']); zv = np.zeros(nV, bool); zv[trn[muz]] = True
+    outs = (S.tri_inner.cpu().numpy() < 0.5) & ~muz & ~mzz['interior'] & zv[trn].any(1) & ~mzz['overlap'] & front_t.cpu().numpy() & ~lip_line_tris(b_);   # outside reference only from clean triangles (overlapping fold texels are junk: they made whole border triangles pale); border vertices without one are solved like inner ones
+    tb = cv2.GaussianBlur(tex, (0, 0), 1.5)
     def vcol(mask):
         acc = [[] for _ in range(nV)]
         for ti_ in np.nonzero(mask)[0]:
@@ -135,7 +136,7 @@ if os.environ.get('NOSEUV'):   # pad the whole island rectangle with the nearest
 if os.environ.get('MOUTH20'):   # the mouth-interior triangles now sample the 'inner' swatch: it must be dark. Since r19 export_fit left it skin-tan (its sw(SW['inner'], ...) call
     # sits behind a '#'); only a tan swatch is repainted here, so a later fix in export_fit / by the open-mouth work wins.
     xs_, ys_ = int(SW['inner'][0] * W), int((1 - SW['inner'][1]) * H)
-    if tex[ys_, xs_, 2] > 0.5: tex[ys_ - 40:ys_ + 40, xs_ - 40:xs_ + 40] = np.array([30, 38, 74], np.float32) / 255; print('NOSEPAINT inner swatch was tan -> dark', flush=True)
+    if tex[ys_, xs_, 2] > 0.5 and not os.environ.get('MOUTHTAN'): tex[ys_ - 40:ys_ + 40, xs_ - 40:xs_ + 40] = np.array([30, 38, 74], np.float32) / 255; print('NOSEPAINT inner swatch was tan -> dark', flush=True)
 cv2.imwrite(pt, (tex * 255).clip(0, 255).astype(np.uint8))
 ys, xs = np.nonzero(kn > 0); y0, y1, x0, x1 = ys.min() - 20, ys.max() + 20, xs.min() - 20, xs.max() + 20
 cv2.imwrite(f'{W15}/log/nosepaint_{TAG}.jpg', (np.hstack([before[y0:y1, x0:x1], tex[y0:y1, x0:x1]]) * 255).clip(0, 255).astype(np.uint8))

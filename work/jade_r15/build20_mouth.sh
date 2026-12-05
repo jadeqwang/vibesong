@@ -4,7 +4,7 @@
 export TMPDIR=/home/jade/Documents/vibesong/work/jade_r15/tmp; mkdir -p $TMPDIR   # r20: /tmp tmpfs is full, scratch on disk
 cd /home/jade/Documents/vibesong/work/jade_r15; T=$1; shift
 export HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_g20.json} HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_g20.blend}   # current hair snapshot (round 5, f13)
-export NOSEUV=1 MOUTH20=1   # r20 mouth agent: muzzle island + interior swatch (tools/mouthzone.py -> build/mouth20_zone.npz), seam match in nosepaint
+export NOSEUV=1 MOUTH20=1 MOUTHFLAT=1   # r20 mouth agent: muzzle island + interior swatch (tools/mouthzone.py -> build/mouth20_zone.npz), seam match in nosepaint
 F='handlers\|faceit\|arp_\|uvpack'; G='^W0|^I0|^INFO|^WARNING|^E0|^===|third_party|Warn|warn|hair surface'
 flock /tmp/vibesong-gpu.lock .venv/bin/python tools/export_fit.py $T 2>&1 | grep -E "^EXPORT|Error|line [0-9]"
 [ -n "$EYEBAKE" ] && flock /tmp/vibesong-gpu.lock .venv/bin/python tools/eyebake19.py $T 2>&1 | grep -E "^EYEBAKE|Error|line [0-9]"

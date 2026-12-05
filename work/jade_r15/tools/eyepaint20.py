@@ -20,7 +20,7 @@ def view_setup(v):
         for ids_ in ([33, 246, 161, 160, 159, 158, 157, 173, 133, 155, 154, 153, 145, 144, 163, 7], [263, 466, 388, 387, 386, 385, 384, 398, 362, 382, 381, 380, 374, 373, 390, 249]):
             m_ = np.zeros(raw.shape[:2], np.uint8); cv2.fillPoly(m_, [np.round(lm_[ids_, :2]).astype(np.int32)], 1); m2_ = m_ | (cv2.dilate(m_, np.ones((7, 7), np.uint8)) & ns_)
             n__, lab_ = cv2.connectedComponents(m2_); eye_all |= (lab_ == lab_[int(lm_[ids_, 1].mean()), int(lm_[ids_, 0].mean())]).astype(np.uint8)
-        if os.environ.get('HOLEGROW', '1') == '1':   # r20: mediapipe's 3/4 eye contours miss up to 8 px of the drawn opening (a static slab of drawn sclera stayed on the card). Grow the hole over connected PALE sclera pixels, and add the drawn iris disc where it lies within 6 px of that
+        if os.environ.get('HOLEGROW', '0') == '1':   # r20: mediapipe's 3/4 eye contours miss up to 8 px of the drawn opening (a static slab of drawn sclera stayed on the card). Grow the hole over connected PALE sclera pixels, and add the drawn iris disc where it lies within 6 px of that
             import eyelib20 as _el; pale_ = ((hsv_[..., 1] < 70) & (hsv_[..., 2] > 150)).astype(np.uint8); g_ = eye_all.copy()
             for _ in range(14): g_ = g_ | (cv2.dilate(g_, np.ones((3, 3), np.uint8)) & pale_)
             ir_ = np.zeros_like(g_)
@@ -52,7 +52,7 @@ _thick = cv2.dilate(cv2.morphologyEx(_dk, cv2.MORPH_OPEN, cv2.getStructuringElem
 BAD = cv2.dilate(((_dk > 0) & ((_dist < float(os.environ.get('LASHZ', '34'))) | (_thick == 0))).astype(np.uint8), np.ones((3, 3), np.uint8)) | cv2.dilate(t['other'].astype(np.uint8), np.ones((9, 9), np.uint8))
 _lm = np.load(f'{W15}/metric/ref/head_front_mp.npy'); _bp = np.zeros(raw.shape[:2], np.uint8)   # brows are kept (their thin tails counted as 'thin dark lines': front forehead lpips .027 -> .052)
 for _ids in ([70, 63, 105, 66, 107, 55, 65, 52, 53, 46], [300, 293, 334, 296, 336, 285, 295, 282, 283, 276]): cv2.fillConvexPoly(_bp, cv2.convexHull(np.round(_lm[_ids, :2]).astype(np.int32)), 1)
-_bp = cv2.dilate(_bp, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))); _n, _lab = cv2.connectedComponents(_dk); _keep = np.isin(_lab, np.unique(_lab[(_bp > 0) & (_dk > 0) & (_thick > 0)])) & (_lab > 0) & (cv2.dilate(_bp, np.ones((31, 31), np.uint8)) > 0)
+_bp = cv2.dilate(_bp, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))); _n, _lab = cv2.connectedComponents(_dk); _keep = np.isin(_lab, np.unique(_lab[(_bp > 0) & (_dk > 0) & (_thick > 0)])) & (_lab > 0) & (cv2.dilate(_bp, np.ones((int(os.environ.get('KEEPGROW', '31')),) * 2, np.uint8)) > 0)
 BAD = (BAD & ~cv2.dilate(_keep.astype(np.uint8), np.ones((5, 5), np.uint8)) & ~((_bp > 0) & (t['other'] == 0)).astype(np.uint8)).astype(np.uint8); cv2.imwrite(f'{W15}/tmp/eyes/bad_{TAG}.png', BAD * 255)
 # ---------- (A) texture
 pt = f'{W15}/build/{TAG}_tex_final.png'; bk = f'{W15}/build/{TAG}_tex_final_pre17.png'
@@ -130,7 +130,7 @@ for e in EYES:
         band = sstep(6.0, 3.0, dist); inner_ = cv2.erode(eye1, np.ones((REACH, REACH), np.uint8)).astype(np.float32)   # r18: narrower skin band (corner chips in 3/4), and the card reaches 4 px into the opening: the drawn lid shadow / rim sits on the card now that the eyeball texture is clean
         alpha = np.maximum(matte, band) * (1 - cv2.GaussianBlur(inner_, (0, 0), 1.5))
         if os.environ.get('CARDCOVER', '1') == '1':   # r20: wherever this view sees EYEBALL outside its drawn opening (mesh opening wider than drawn / eyeball poking past the corner), the card is opaque and shows the drawing
-            ev_ = cv2.resize(eye_px.cpu().numpy().astype(np.uint8) * 255, (1024, 1024), interpolation=cv2.INTER_AREA) > 40; cov_ = cv2.dilate((ev_ & (eye1 == 0)).astype(np.uint8), np.ones((7, 7), np.uint8)) * (dist > 1.5) * (dist < 40)
+            ev_ = cv2.resize(eye_px.cpu().numpy().astype(np.uint8) * 255, (1024, 1024), interpolation=cv2.INTER_AREA) > 40; cov_ = cv2.dilate((ev_ & (eye1 == 0)).astype(np.uint8), np.ones((7, 7), np.uint8)) * (dist > 1.5) * (dist < 40); cov_ = np.maximum(cov_, ((dist > 1.5) & (dist < float(os.environ.get('COVERRING', '0')))).astype(cov_.dtype))   # COVERRING px: opaque drawing ring round the opening, so small pokes exposed when expressions move the lids stay hidden
             alpha = np.maximum(alpha, cv2.GaussianBlur(cov_.astype(np.float32), (0, 0), 1.2) * (1 - cv2.GaussianBlur(inner_, (0, 0), 1.5)))
         crop = clean[y0:y1, x0:x1]; ac = alpha[y0:y1, x0:x1].astype(np.float32); Z = 4
         rgb4 = cv2.resize(crop, None, fx=Z, fy=Z, interpolation=cv2.INTER_LANCZOS4); a4 = np.clip(cv2.GaussianBlur(cv2.resize(ac, None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC), (0, 0), 1.5), 0, 1)

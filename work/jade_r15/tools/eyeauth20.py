@@ -33,7 +33,7 @@ for i in range(2):   # image-left, image-right
         g_ = cv2.cvtColor(raw, cv2.COLOR_BGR2GRAY).astype(np.float32); sk_ = cv2.GaussianBlur(cv2.morphologyEx(g_, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (27, 27))), (0, 0), 4)
         bad_ = (((sk_ - g_) / (sk_ + 1e-3) > 0.08).astype(np.uint8) | cv2.dilate(od, np.ones((9, 9), np.uint8))); bad_[:y0] = 0; bad_[y1:] = 0; bad_[:, :x0] = 0; bad_[:, x1:] = 0
         skin_ = cv2.GaussianBlur(cv2.inpaint(raw, cv2.dilate(bad_, np.ones((5, 5), np.uint8)), 7, cv2.INPAINT_TELEA), (0, 0), 1.5).astype(np.float32)
-        ins = cv2.GaussianBlur(cv2.dilate(od, np.ones((2 * int(os.environ.get('SKINGROW', '3')) + 1,) * 2, np.uint8)).astype(np.float32), (0, 0), 1.2)
+        ins = cv2.GaussianBlur(cv2.dilate(od, np.ones((2 * int(os.environ.get('SKINGROW', '8')) + 1,) * 2, np.uint8)).astype(np.float32), (0, 0), 1.2)
         insz = cv2.remap(ins, X, Y, cv2.INTER_LINEAR)[..., None]; eyeim = eyeim * insz + cv2.remap(skin_, X, Y, cv2.INTER_LINEAR) * (1 - insz)
     clean[y0 * Z:y1 * Z, x0 * Z:x1 * Z] = eyeim; cmask[y0 * Z:y1 * Z, x0 * Z:x1 * Z] = 1; dbg.append(cv2.resize(np.clip(clean[y0 * Z:y1 * Z, x0 * Z:x1 * Z], 0, 255).astype(np.uint8), (416, 352)))
     print('EYEAUTH20', TAG, 'image eye', i, 'limbus', np.round([cx, cy, r], 1), 'sclera', scl0.round(0), flush=True)

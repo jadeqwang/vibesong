@@ -132,7 +132,9 @@ func _build_materials():
 			match cls:
 				"paint": m = _mat("paint_skin", tex)
 				"painteye": m = _mat("paint_eye", tex)
-				"paintlash": m = _mat("paint_lash", tex)
+				"paintlash":
+					m = _mat("paint_lash", tex)
+					if E.get("hide_lash", false): mi.visible = false   # r20 debug (from Max r2): look _env.hide_lash hides the eye cards
 				"skin": m = _mat("film_skin", tex, {"base_tint": Color.WHITE if has_tex else col})
 				"eye": m = _mat("film_eye", eye_tex if eye_tex else tex)
 				"flat": m = _mat("film_flat", null, {"tint": col})
@@ -148,7 +150,7 @@ func _build_materials():
 					m.set_meta("uv_per_m", _uv_per_metre(mi.mesh, s))
 					if mi.mesh is ArrayMesh and (mi.mesh.surface_get_format(s) & Mesh.ARRAY_FORMAT_TEX_UV2) != 0:
 						m.set_shader_parameter("depth_dark", 0.5)
-				_: m = _mat("film_soft", tex, {"base_tint": Color.WHITE if has_tex else col})
+				_: m = _mat(str(L.get(n, {}).get("shader", "film_soft")), tex, {"base_tint": Color.WHITE if has_tex else col})   # r20: look {"<material>": {"shader": "paint_mouth"}} (teeth / tongue); default unchanged
 			var bp := {}
 			for u in m.shader.get_shader_uniform_list():
 				var val = m.get_shader_parameter(u["name"])
@@ -223,7 +225,7 @@ func _apply_uniforms():
 						v = Color(v[0], v[1], v[2]) if v.size() == 3 else Color(v[0], v[1], v[2], v[3])
 						# non-colour vec3 uniforms take Vector3
 						if u in ["scatter", "spec1_color", "spec2_color"]: v = Vector3(v.r, v.g, v.b)
-					if u == "strands_per_metre": continue
+					if u == "strands_per_metre" or u == "shader": continue
 					m.set_shader_parameter(u, v)
 		if e[1] == "hair" and m.has_meta("uv_per_m"):
 			# strand noise frequency in real units, whatever the UV scale of the hair mesh
