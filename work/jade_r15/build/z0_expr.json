@@ -1,0 +1,346 @@
+{
+ "head_front_smile": {
+  "shapes": {
+   "u_eye-left-closure": 0.051,
+   "u_eye-right-closure": 0.051,
+   "u_mouth-compression": 0.072,
+   "u_mouth-corner-puller": 0.477,
+   "u_mouth-depression": 0.169,
+   "u_mouth-elevation": 0.312,
+   "u_mouth-eversion": 0.081,
+   "u_mouth-retraction": 0.698,
+   "u_nose-compression": 0.702,
+   "u_nose-left-elevation": 0.305,
+   "u_nose-right-elevation": 0.617
+  },
+  "shot": {
+   "name": "head_front_smile",
+   "yaw": -0.2665286022875896,
+   "pitch": -0.759035507368932,
+   "roll": 0.1106951416506777,
+   "target": [
+    -0.0033837032970041037,
+    1.4309724569320679,
+    0.14841420948505402
+   ],
+   "res": [
+    1024,
+    1024
+   ],
+   "pose": {
+    "LeftArm": [
+     0,
+     0,
+     -68
+    ],
+    "RightArm": [
+     0,
+     0,
+     68
+    ]
+   },
+   "shapes": {
+    "u_eye-left-closure": 0.051,
+    "u_eye-right-closure": 0.051,
+    "u_mouth-compression": 0.072,
+    "u_mouth-corner-puller": 0.477,
+    "u_mouth-depression": 0.169,
+    "u_mouth-elevation": 0.312,
+    "u_mouth-eversion": 0.081,
+    "u_mouth-retraction": 0.698,
+    "u_nose-compression": 0.702,
+    "u_nose-left-elevation": 0.305,
+    "u_nose-right-elevation": 0.617
+   },
+   "ortho": 0.41913357377052307,
+   "gaze": [
+    1.7923386096954346,
+    6.5860395431518555
+   ]
+  }
+ },
+ "head_front_sing": {
+  "shapes": {
+   "u_eye-right-closure": 0.057,
+   "u_mouth-compression": 0.343,
+   "u_mouth-corner-puller": 0.187,
+   "u_mouth-depression": 0.262,
+   "u_mouth-eversion": 0.409,
+   "u_mouth-open": 0.48,
+   "u_mouth-parling": 0.913,
+   "u_mouth-part-later": 0.089,
+   "u_mouth-retraction": 0.855,
+   "u_mouth-upward-retraction": 0.084
+  },
+  "shot": {
+   "name": "head_front_sing",
+   "yaw": -0.10021424304971958,
+   "pitch": -1.0348459098517457,
+   "roll": 0.1953724785869769,
+   "target": [
+    -0.001088830642402172,
+    1.4275397062301636,
+    0.14835065603256226
+   ],
+   "res": [
+    1024,
+    1024
+   ],
+   "pose": {
+    "LeftArm": [
+     0,
+     0,
+     -68
+    ],
+    "RightArm": [
+     0,
+     0,
+     68
+    ]
+   },
+   "shapes": {
+    "u_eye-right-closure": 0.057,
+    "u_mouth-compression": 0.343,
+    "u_mouth-corner-puller": 0.187,
+    "u_mouth-depression": 0.262,
+    "u_mouth-eversion": 0.409,
+    "u_mouth-open": 0.48,
+    "u_mouth-parling": 0.913,
+    "u_mouth-part-later": 0.089,
+    "u_mouth-retraction": 0.855,
+    "u_mouth-upward-retraction": 0.084
+   },
+   "ortho": 0.4515201151371002,
+   "gaze": [
+    4.521818161010742,
+    6.5680012702941895
+   ]
+  }
+ },
+ "head_front_surprised": {
+  "shapes": {
+   "u_mouth-compression": 0.422,
+   "u_mouth-corner-puller": 0.092,
+   "u_mouth-depression": 0.056,
+   "u_mouth-eversion": 0.185,
+   "u_mouth-open": 0.402,
+   "u_mouth-parling": 0.148,
+   "u_mouth-protusion": 0.072,
+   "u_mouth-retraction": 0.371,
+   "u_nose-compression": 0.37
+  },
+  "shot": {
+   "name": "head_front_surprised",
+   "yaw": -0.059188324933854536,
+   "pitch": -1.0055590191860833,
+   "roll": 0.02915023018635619,
+   "target": [
+    -0.00022000647732056677,
+    1.4270070791244507,
+    0.14834535121917725
+   ],
+   "res": [
+    1024,
+    1024
+   ],
+   "pose": {
+    "LeftArm": [
+     0,
+     0,
+     -68
+    ],
+    "RightArm": [
+     0,
+     0,
+     68
+    ]
+   },
+   "shapes": {
+    "u_mouth-compression": 0.422,
+    "u_mouth-corner-puller": 0.092,
+    "u_mouth-depression": 0.056,
+    "u_mouth-eversion": 0.185,
+    "u_mouth-open": 0.402,
+    "u_mouth-parling": 0.148,
+    "u_mouth-protusion": 0.072,
+    "u_mouth-retraction": 0.371,
+    "u_nose-compression": 0.37
+   },
+   "ortho": 0.46099039912223816,
+   "gaze": [
+    -0.9925755262374878,
+    5.567821025848389
+   ]
+  }
+ },
+ "head_front_blink": {
+  "shapes": {
+   "u_eye-left-closure": 0.743,
+   "u_eye-left-opened-up": 0.234,
+   "u_eye-right-closure": 0.81,
+   "u_mouth-compression": 0.134,
+   "u_mouth-elevation": 0.206,
+   "u_mouth-eversion": 0.033,
+   "u_nose-compression": 1.237
+  },
+  "shot": {
+   "name": "head_front_blink",
+   "yaw": -0.14312475976797925,
+   "pitch": -3.2481410694725805,
+   "roll": -0.0004744480704281688,
+   "target": [
+    0.00011837608326459303,
+    1.433788776397705,
+    0.1484742909669876
+   ],
+   "res": [
+    1024,
+    1024
+   ],
+   "pose": {
+    "LeftArm": [
+     0,
+     0,
+     -68
+    ],
+    "RightArm": [
+     0,
+     0,
+     68
+    ]
+   },
+   "shapes": {
+    "u_eye-left-closure": 0.743,
+    "u_eye-left-opened-up": 0.234,
+    "u_eye-right-closure": 0.81,
+    "u_mouth-compression": 0.134,
+    "u_mouth-elevation": 0.206,
+    "u_mouth-eversion": 0.033,
+    "u_nose-compression": 1.237
+   },
+   "ortho": 0.4449443221092224,
+   "gaze": [
+    -14.518146514892578,
+    8.11522388458252
+   ]
+  }
+ },
+ "head_q34_smile": {
+  "shapes": {
+   "u_eye-left-opened-up": 0.04,
+   "u_eye-right-opened-up": 0.724,
+   "u_eye-right-slit": 0.228,
+   "u_mouth-corner-puller": 0.059,
+   "u_mouth-depression": 0.115,
+   "u_mouth-elevation": 0.285,
+   "u_mouth-eversion": 0.09,
+   "u_mouth-retraction": 1.205,
+   "u_mouth-upward-retraction": 0.04,
+   "u_neck-platysma": 0.093,
+   "u_nose-left-elevation": 0.041,
+   "u_nose-right-elevation": 0.956
+  },
+  "shot": {
+   "name": "head_q34_smile",
+   "yaw": 6.827621018884826,
+   "pitch": -0.32479715954037996,
+   "roll": -5.612650320736856,
+   "target": [
+    0.03197502717375755,
+    1.4316693544387817,
+    0.09173767268657684
+   ],
+   "res": [
+    1024,
+    1024
+   ],
+   "pose": {
+    "LeftArm": [
+     0,
+     0,
+     -68
+    ],
+    "RightArm": [
+     0,
+     0,
+     68
+    ]
+   },
+   "shapes": {
+    "u_eye-left-opened-up": 0.04,
+    "u_eye-right-opened-up": 0.724,
+    "u_eye-right-slit": 0.228,
+    "u_mouth-corner-puller": 0.059,
+    "u_mouth-depression": 0.115,
+    "u_mouth-elevation": 0.285,
+    "u_mouth-eversion": 0.09,
+    "u_mouth-retraction": 1.205,
+    "u_mouth-upward-retraction": 0.04,
+    "u_neck-platysma": 0.093,
+    "u_nose-left-elevation": 0.041,
+    "u_nose-right-elevation": 0.956
+   },
+   "ortho": 0.4387184977531433,
+   "gaze": [
+    19.489925384521484,
+    5.698745250701904
+   ]
+  }
+ },
+ "head_q34_sing": {
+  "shapes": {
+   "u_eye-right-opened-up": 0.28,
+   "u_mouth-compression": 0.842,
+   "u_mouth-corner-puller": 0.124,
+   "u_mouth-depression": 0.641,
+   "u_mouth-eversion": 0.652,
+   "u_mouth-open": 0.766,
+   "u_mouth-retraction": 1.3,
+   "u_mouth-upward-retraction": 0.176,
+   "u_nose-compression": 0.174
+  },
+  "shot": {
+   "name": "head_q34_sing",
+   "yaw": 6.900622507620746,
+   "pitch": -0.9950778804612871,
+   "roll": -2.3078150526151733,
+   "target": [
+    0.02546689473092556,
+    1.426741361618042,
+    0.09241320937871933
+   ],
+   "res": [
+    1024,
+    1024
+   ],
+   "pose": {
+    "LeftArm": [
+     0,
+     0,
+     -68
+    ],
+    "RightArm": [
+     0,
+     0,
+     68
+    ]
+   },
+   "shapes": {
+    "u_eye-right-opened-up": 0.28,
+    "u_mouth-compression": 0.842,
+    "u_mouth-corner-puller": 0.124,
+    "u_mouth-depression": 0.641,
+    "u_mouth-eversion": 0.652,
+    "u_mouth-open": 0.766,
+    "u_mouth-retraction": 1.3,
+    "u_mouth-upward-retraction": 0.176,
+    "u_nose-compression": 0.174
+   },
+   "ortho": 0.4629632830619812,
+   "gaze": [
+    -6.653110980987549,
+    8.856424331665039
+   ]
+  }
+ }
+}

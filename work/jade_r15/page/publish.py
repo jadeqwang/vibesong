@@ -20,7 +20,7 @@ REF = ROOT / 'assets/concepts/jade_turn_r2'
 PAGE = ROOT / 'docs/pages/jade_char_r15_local'
 MEDIA = PAGE / 'media'
 BASE_TAG = 'r13d'
-MODEL_LABEL = 'r17'  # what a person sees for the current build; file names and keys keep 'r15'
+MODEL_LABEL = 'r20'  # what a person sees for the current build; file names and keys keep 'r15'
 ROUND = MODEL_LABEL[1:] if MODEL_LABEL[:1] == 'r' and MODEL_LABEL[1:].isdigit() else MODEL_LABEL
 VERSION = 'jade-char-r15-2026-12-04a'
 SIZE = 720          # px of every exported square
@@ -488,7 +488,7 @@ const VIEWS={json.dumps(views)}, EXPRS={json.dumps(exprs)}, ZOOMS={json.dumps(zo
 <header><h1>Jade 3D character: face match, round {e(ROUND)}</h1><span class="ver" id="ver"></span>
 <button class="primary" onclick="exportAnswers()">Copy my answer</button></header>
 <main>
-<p class="note">2026-12-04, round {ML}. One open question. Each 3D render uses the camera solved for that turnaround drawing, so reference and render sit at identical framing. Face only: hair and outfit are still the old ones and are not being judged. Local page, nothing published.</p>
+<p class="note">2026-12-05, round {ML}. One open question. Each 3D render uses the camera solved for that turnaround drawing, so reference and render sit at identical framing. Face only: hair and outfit are still the old ones and are not being judged. Local page, nothing published.</p>
 
 <div class="card" id="c_decide"><h3><span class="t">{ML}</span> Is the {ML} face close enough to the turnaround to move on?</h3>
 <p class="ctx">Next would be hair, outfit and expressions. Pick a view, then flip between the approved turnaround drawing, the new {ML} model and the previous r13d model.</p>

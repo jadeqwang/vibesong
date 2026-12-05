@@ -1,0 +1,30 @@
+{
+ "verdict": "Not at the bar yet, and closer again. Round 19 final build j7: the front view passes every measured cell with LPIPS .046 (round 18: .056; bar .06). The 3/4 views are .064 and .076 (were .082 and .080), blink .054. 36 of 39 primary cells pass; the three misses are the two 3/4 LPIPS cells and the eye white in the right 3/4 view. The blind judge still picks the render every time (24 of 24), but now mostly on small mouth and eye-corner defects, not on the nose, jaw or skin tone.",
+ "differs": [
+  "Mouth: a pale nick on the cupid's bow, white dashes in the lip parting, faint lines from the nostril wings down the philtrum, a dark tick under the lower lip.",
+  "Eyes (unchanged from round 18): iris clipped at the lid in 3/4, smeared outer-corner lashes, a ridge at the tear duct, eye white too dark in the right 3/4 view. A clean spherical eyeball was built and tested this round but did not beat the old eye in front, so it is switched off.",
+  "Neck: vertical light streaks and a hard jaw shadow; hair shadow baked into the skin at the 3/4 temples.",
+  "Ear: lobe still pointed, inner form weak when seen from the front.",
+  "Open mouths (sing, surprised): mouth interior is skin-coloured, no teeth, mouth too small.",
+  "Costume differs from the drawing (collar), which decides every chin crop."
+ ],
+ "made": [
+  "Nose base: nostril openings closed with a smooth membrane and painted as soft nostril shadows from the drawing; the black diamond holes and pale shards are gone (nose region front .103 -> .064).",
+  "Jaw, chin and ear outline: subdivided once with curved placement, so the faceted outline is now a continuous curve.",
+  "Ear: relief sculpted (concha bowl, helix groove) with baked occlusion shading; position unchanged, by Jade's ruling that the ear matches the front drawing.",
+  "Skin: per-region tone correction, fit noise removed, fine grain added, and the sides of the head shaded as in the front and 3/4 drawings.",
+  "New hair (round 6, g20) plugged in."
+ ],
+ "next": [
+  "Eyes: reshape the lid opening onto the drawn opening, hand-made eyeball texture, eye cards cut from the front and both 3/4 drawings (the method that worked on Max).",
+  "Mouth: find and repaint the triangles behind the cupid's-bow nick and the white lip dashes; then open mouths with teeth.",
+  "Clean hair shadow and paint seams out of the face texture (temples, mouth corner to chin, neck)."
+ ],
+ "regions_note": "Each entry is one region in one view at 4x the pixels of the full-face shot: the reference crop enlarged, and the Godot render from a zoomed camera. The region score is LPIPS on that crop at reference scale.",
+ "region_judges": {
+  "nose": "18 of 18 (j7). The nose shape itself reads close; decided by the philtrum line, cupid's-bow nick, lip dashes, and two hard nostrils in 3/4.",
+  "eye": "18 of 18 (j7), lowest confidence 72. Tells: iris notch, lash blob over the iris in 3/4, specks at the outer corner, ridge at the inner corner.",
+  "chin": "18 of 18 (j7). Decided by the collar (costume), neck streaks; chin still reads a little boxy.",
+  "ear": "18 of 18 (j7). Flat ear with a pointed lobe; hair card edges."
+ }
+}

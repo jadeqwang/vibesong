@@ -54,7 +54,30 @@
     -0.026056932285428047,
     -0.091898612678051
    ]
-  ]
+  ],
+  "grain_amount": 0.0085,
+  "grain_freq": 1400.0,
+  "grain_chroma": 0.6,
+  "grain_low": 0.9,
+  "grain_aa": 2.5,
+  "sheen_amount": 0.0,
+  "sheen_power": 24.0,
+  "sheen_x": 0.0,
+  "sheen_y": 0.0,
+  "sheen_vmin": 0.47,
+  "sheen_vmax": 0.7,
+  "edge_az0": 0.1,
+  "edge_az1": 0.145,
+  "edge_nz0": 0.5,
+  "edge_nz1": 0.78,
+  "edge_vmin": 0.38,
+  "edge_out": 0.3,
+  "edge_dn0": 0.6,
+  "edge_dn1": 0.9,
+  "edge_amount": 0.32518,
+  "edge_r": 1.0,
+  "edge_g": 0.88261,
+  "edge_b": 0.7592
  },
  "hair": {
   "adapt_spm": 2000.0,

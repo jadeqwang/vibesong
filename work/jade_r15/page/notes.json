@@ -1,30 +1,34 @@
 {
- "verdict": "Not at the bar yet, and closer again. Round 19 final build j7: the front view passes every measured cell with LPIPS .046 (round 18: .056; bar .06). The 3/4 views are .064 and .076 (were .082 and .080), blink .054. 36 of 39 primary cells pass; the three misses are the two 3/4 LPIPS cells and the eye white in the right 3/4 view. The blind judge still picks the render every time (24 of 24), but now mostly on small mouth and eye-corner defects, not on the nose, jaw or skin tone.",
+ "verdict": "Not at the bar yet, and closer again. Round 20 final build b1 merges four region branches (eyes, closed mouth, skin, open mouths) on hair h12. Front LPIPS .046 with every front cell passing (round 19: .046); 3/4 views .059 and .066 (were .064 and .076; bar .06, so 3/4 left now passes); eye white in the right 3/4 view 5.0 (was 10.5, bar 8, passes). 37 of 39 primary cells pass (round 19: 36); the two misses are 3/4 right LPIPS (.066) and 3/4 left brow colour (5.2, bar 5). Blink .061. Open mouths now have teeth, tongue and a dark interior: sing .083 -> .073, surprised .078 -> .073; smile .068 -> .072. The blind judge still picks the render every time (24 of 24 full face, 142 of 142 on regions).",
  "differs": [
-  "Mouth: a pale nick on the cupid's bow, white dashes in the lip parting, faint lines from the nostril wings down the philtrum, a dark tick under the lower lip.",
-  "Eyes (unchanged from round 18): iris clipped at the lid in 3/4, smeared outer-corner lashes, a ridge at the tear duct, eye white too dark in the right 3/4 view. A clean spherical eyeball was built and tested this round but did not beat the old eye in front, so it is switched off.",
-  "Neck: vertical light streaks and a hard jaw shadow; hair shadow baked into the skin at the 3/4 temples.",
-  "Ear: lobe still pointed, inner form weak when seen from the front.",
-  "Open mouths (sing, surprised): mouth interior is skin-coloured, no teeth, mouth too small.",
-  "Costume differs from the drawing (collar), which decides every chin crop."
+  "Lips: the parting line is a dark, slightly ragged seam (the white dashes are gone); a small tick under the lower lip in 3/4; lower lip a little lopsided.",
+  "Eyes in 3/4: a white notch at the iris edge and a dark blob beside the iris in the right 3/4 view, flat grey eye white with a pink blotch, a pale patch on the upper lid, thin crease lines at the eye corners. Front eyes are close (judge confidence 65 to 76 on tight eye crops).",
+  "The eyes are now real eyeballs seen through a hole in the drawn eye card. If the eye turns more than about 8 degrees from its fitted direction the eyeball can show through the lash card; from above and below the 3/4 iris colour is off (6.7 and 5.7, bar 5).",
+  "Neck and jaw: streaks are reduced, not gone; under-jaw shadow still reads faceted; jaw outline has straight segments in 3/4.",
+  "Ear: flat, with a pointed lobe (not fixed this round). Temple: strand bits and a seam near the brow tail where the drawing has hair over the skin.",
+  "Open mouths: ragged pale lip rim, blocky teeth, flat tongue, torn smile corners; a black sliver under the lip in the 3/4 sing pose.",
+  "Hair shadow was cleaned out of the skin (canon: skin carries no hair). This costs a little: with the shadow left in, the same build scores front .044, 3/4 .057/.064 (profiles .065/.095 instead of .070/.100)."
  ],
  "made": [
-  "Nose base: nostril openings closed with a smooth membrane and painted as soft nostril shadows from the drawing; the black diamond holes and pale shards are gone (nose region front .103 -> .064).",
-  "Jaw, chin and ear outline: subdivided once with curved placement, so the faceted outline is now a continuous curve.",
-  "Ear: relief sculpted (concha bowl, helix groove) with baked occlusion shading; position unchanged, by Jade's ruling that the ear matches the front drawing.",
-  "Skin: per-region tone correction, fit noise removed, fine grain added, and the sides of the head shaded as in the front and 3/4 drawings.",
-  "New hair (round 6, g20) plugged in."
+  "Eyes: clean authored eyeball texture, eye cards cut from the front and both 3/4 drawings and handed over by view angle; 3/4 irises are no longer clipped and the lash blob over the iris is gone (eye region 3/4: .143/.201 -> .096/.138).",
+  "Closed mouth: one overlap-free UV island for nose base, philtrum and cupid's bow; lips sealed. The cupid's-bow nick, the lines from nostril to lip, the nostril specks and the white dashes in the lip parting are gone.",
+  "Open mouths: mouth interior rebuilt, teeth and tongue placed against the lips, lip opening warped onto the drawn opening (sing lip colour 7.8 -> 4.1, surprised 7.5 -> 1.8).",
+  "Skin: neck streaks reduced with a soft under-chin shadow, chin ridges smoothed, hair shadow and baked strands removed from temples and in front of the ear.",
+  "Expressions keep the neutral eye: smile and sing no longer move the lids, and they use the neutral gaze."
  ],
  "next": [
-  "Eyes: reshape the lid opening onto the drawn opening, hand-made eyeball texture, eye cards cut from the front and both 3/4 drawings (the method that worked on Max).",
-  "Mouth: find and repaint the triangles behind the cupid's-bow nick and the white lip dashes; then open mouths with teeth.",
-  "Clean hair shadow and paint seams out of the face texture (temples, mouth corner to chin, neck)."
+  "Lips: rebuild the lip contact rim (eight vertex rings packed in 1.5 mm) so the parting and the open-mouth rim are clean; fix the tick under the lower lip.",
+  "Eyes: reshape the lid opening onto the drawn opening so the eyeball can turn freely; clean the 3/4 iris edge and eye white.",
+  "Ear relief and lobe, jaw outline in 3/4, a view-dependent neck shadow; hair that covers the temple as drawn."
  ],
  "regions_note": "Each entry is one region in one view at 4x the pixels of the full-face shot: the reference crop enlarged, and the Godot render from a zoomed camera. The region score is LPIPS on that crop at reference scale.",
  "region_judges": {
-  "nose": "18 of 18 (j7). The nose shape itself reads close; decided by the philtrum line, cupid's-bow nick, lip dashes, and two hard nostrils in 3/4.",
-  "eye": "18 of 18 (j7), lowest confidence 72. Tells: iris notch, lash blob over the iris in 3/4, specks at the outer corner, ridge at the inner corner.",
-  "chin": "18 of 18 (j7). Decided by the collar (costume), neck streaks; chin still reads a little boxy.",
-  "ear": "18 of 18 (j7). Flat ear with a pointed lobe; hair card edges."
+  "eye": "36 of 36 (b1, both eyes). Front and straight-gaze pairs decided by a pale lid patch and corner crease lines (confidence 68 to 90); 3/4 pairs by the torn iris edge and grey eye white (96 to 97).",
+  "nose": "18 of 18 (b1). Decided mostly by the lip seam in the crop, then scratch lines at the nostril wing in 3/4.",
+  "mouth": "18 of 18 (b1). Ragged dark lip seam, dent in the lower lip, tick under the lip; also neck and collar in frame.",
+  "chin": "18 of 18 (b1). Collar (costume) first; then streaky neck, faceted under-jaw shadow, lip seam.",
+  "ear": "18 of 18 (b1). Flat ear with a pointed lobe, hair card edges, orange specks at the temple.",
+  "hairline": "18 of 18 (b1). Hair edge and parting (hair work), strand fragments over the brow tail, a seam on the temple.",
+  "open mouths": "16 of 16 (b1; smile, sing, surprised, 3/4 sing). Flat tongue, blocky teeth, ragged lip rim, torn smile corners."
  }
 }

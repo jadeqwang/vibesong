@@ -98,6 +98,16 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
 - White dashes in a closed mouth can be teeth through a sub-mm slit: measure (mouthlib.lip_gap) and seal both rims together.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 
+- Merging region branches (Jade r20): give every branch its own env switch and freeze shared data files per merge (a branch kept rewriting a zone file the others read).
+  A reported clash may already be gone: re-test it on the branches' final recipes before fixing it.
+- Shared shaders are live for every agent's renders: one agent's shader experiment broke another's final scores for five minutes (Godot: a vertex() that writes POSITION
+  must write it for every vertex). Re-render baseline and candidate after any shared shader change; keep a known-good copy.
+- An opaque eye card hides the eyeball, so every gaze solved under it is unconstrained (Jade's expression shots: yaw 10-17 deg off the neutral gaze). Once real eyeballs
+  show through the cards, re-use the neutral gaze for expressions and damp fitted lid motion in expression keys (tools/eyekeys20.py), or the eyeball pokes through the card.
+- Old finish scripts rot: Jade's finish.sh still ran a pre-r16 solve that overwrote the expression shots (looked like a broken blink to two agents). Score expressions
+  with the shots the current keys were built for.
+- Jade r20 FINAL b1 (merge of eyes, mouth, skin, open mouths; hair h12): front LPIPS .046, 3/4 .059/.066, 37/39 cells, judges 166/166 still pick the render.
+
 ## Briefing agents
 - Hand art-judgement-heavy face/hair rounds to Fable, told they are an expert professional character artist (hair:
   expert stylised game-hair artist). One owner per area; face and hair agents never edit each other's files.
