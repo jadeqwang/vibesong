@@ -254,7 +254,7 @@ class Scene:
         if _pv and os.path.exists(_pv):
             _z = np.load(_pv); R0 = rot_xy(*T(_z['grest'])); piv = T(_z['piv'])
             for i, m in enumerate((s.eye_side > 0.5, s.eye_side < 0.5)):
-                X0 = (s.E0 - s.ec0[i]) * es[i] @ R0.T + ec[i]; out = torch.where(m[:, None], ((X0 - piv[i]) * (T(_z['rad'])[:, None] if 'rad' in _z else 1.0)) @ R.T + piv[i], out)   # rad = per-vertex radial taper of the cap far outside the lid opening
+                X0 = (s.E0 - s.ec0[i]) * es[i] @ R0.T + ec[i] + (T(_z['dcap']) if 'dcap' in _z else 0.0); out = torch.where(m[:, None], ((X0 - piv[i]) * (T(_z['rad'])[:, None] if 'rad' in _z else 1.0)) @ R.T + piv[i], out)   # rad = per-vertex radial taper of the cap far outside the lid opening; dcap (r23 eyes, tools/eyecap24.py; absent = n5) = rest-pose offset of the iris zone (tilted iris plane)
             return out
         for i, m in enumerate((s.eye_side > 0.5, s.eye_side < 0.5)):
             if es[i] < 0:   # r19 SPHERE MODE (flag = negative scale): a true sphere of radius |es| * R0 that turns about its own centre ec (the lids can wrap it; gaze slides, never pokes)

@@ -1,36 +1,31 @@
 {
- "verdict": "Not at the bar yet on the blind judge; every measured cell still passes. Round 22 final build merges four region branches on the round 21 build (hair h12 unchanged): nose, eyes in 3/4, open mouths, neck and ear seam. 39 of 39 primary cells. Front LPIPS .028 (round 21: .028), 3/4 views .051 and .051 (were .053 and .055), profiles .071/.094, high and low 3/4 .056/.062 (.059/.064), blink .047. Expressions: blink .040, smile .057, sing .054, surprised .053 (round 21: .041, .058, .061, .061). The blind judge still picks the render on the full face (24 of 24) and on 208 of 208 region and open-mouth pairs of the merged build. A second judge on the final build's nose at 8x got 12 of 18 (mean confidence 67): it took the drawing for the render in all six right 3/4 nose pairs, the first wrong calls of the project. That is one judge and one group that flipped together, not chance-level yet. Confidence fell on the eyes (76 and 74, were 85 and 82), on open mouths (93, were 97 to 99) and on the nose at 8x in front (66 to 70); it is about the same on the full face (80, was 81).",
+ "verdict": "Not at the bar yet on the blind judge; every measured cell still passes (39 of 39). Round 23 interim build q4 (first wave merged: closed mouth, open mouths, eyes, skin; a second wave was still running when this was published): front .028, three-quarter .050/.051. Judges still tell the two apart everywhere, but at the closed mouth at 8x three of three judges now take the DRAWING for the render (0 of 54), and on the right three-quarter nose the label is a coin flip.",
  "differs": [
-  "Eyes in 3/4: the broken iris, the grey-pink eye white and the blotch are gone. New, smaller: a thin pale crescent or dark second arc at the edge of the iris of the near eye, and the iris reads darker with less radial texture than drawn. Front eyes are the closest part of the face (confidence 58 to 68): a nick above the lid crease, a pale tear-duct outline, a red speck on the cheek. The high and low 3/4 views pay for the 3/4 fix (iris colour 6.9 and 6.4, bar 5; not primary cells).",
-  "Nose: the philtrum seam and the ticks under the wings are gone. Left: a dashed dark tick on the far wing edge in the left 3/4 view (decides those crops), nostril slits crisper than drawn in the right 3/4 view, no glossy streak on the bridge.",
-  "Open mouths: even tooth band, domed tongue, corner shards gone in sing and surprised. Left: the dark cavity shows flat facets, the tongue has a straight centre crease, teeth are greyer than drawn with no tooth separation, the upper lip is darker than drawn; small shards at the smile corners.",
-  "Closed mouth: the lip line is still slightly ragged with flecks running past the corners at 8x; no bright cupid's-bow rim; lower-lip highlights are blobs, not fine vertical lines. Seen from the side the lips are paler than drawn (lip colour 3.9 and 5.0 in the profiles, bar 3).",
-  "Neck and jaw: the neck is browner and lighter low down as drawn, but still reads flat and saturated with a tone step from the face; the crease under the chin and the straight jaw segments in 3/4 are geometry and were not reached this round.",
-  "Ears: the yellow seam at the tragus is gone. Left: an angular notch where the lobe meets the jaw (pointed lobe), a shallow bowl, a crease line at the ear root.",
-  "Hair and costume (not this round's scope) decide every hairline, chin and ear close-up at 94 to 99: sideburn hair card, pale double line along the hair edge, strand slabs over the brow tail, flat hair without sheen, the collar and undershirt.",
-  "Skin is smoother than the drawing's painted grain everywhere."
+  "Skin reads smoother than the painting: less pore grain and gloss (first full-face tell, all 24 pairs).",
+  "Eyes: dark tick and pale crease patch above the upper lid, jagged lower iris rim with a thin arc, pale tear-duct outline; three-quarter high/low iris colour error 7.6/6.7 (bar 5); the three-quarter smile shot has a broken eye.",
+  "Lips softer than the painting (no specular flecks, fainter philtrum highlight); profile lips colour error 4.5/4.9 (bar 3).",
+  "Nose: small tick and kink on the nostril-wing outline.",
+  "Open mouths: angular cavity outline, flat inner-lip band, greyish teeth.",
+  "Jaw kink under the chin in three-quarter, orange neck, pointed lobe; hair cards and collar decide every wide crop (hair paused)."
  ],
  "made": [
-  "Nose: the trench down the philtrum (4 mm deep in the mesh) and the collapsed nostril-pit fans were faired; the alar creases got their own UV islands and were re-projected from the drawings. The seam and ticks were geometry, not texture; island borders were checked for bleed and were not the cause.",
-  "Eyes in 3/4: the eye cards carried the whole drawn eye white and a third of the iris. Now the card hole follows the drawn iris edge and the eyeball texture is warped by view angle so its iris lands on the drawn one at each 3/4 view (no change at the front). Eye white colour in the right 3/4 view 6.0 -> 3.2.",
-  "Open mouths: teeth, gums and tongue replaced by a CC0 library model (Blender Studio Human Base Meshes, 'Jaw - Stylized', credited in docs/credits_models.md), lip rim rolled and subdivided in the open poses, corner texels cleaned. Mouth close-up score: sing .272 -> .211, surprised .246 -> .206.",
-  "Skin: neck tone taken from the drawings (browner, lighter towards the collar) with a frozen mask; yellow streak at the tragus removed."
+  "Closed mouth: lip-corner flaps and flecks removed (the parting curve ran outside the lip loop at the corners); lip texture blended across views.",
+  "Open mouths: smooth cavity, separate teeth against a gum, tongue and open-pose lip tone nearer the drawing; surprised lips colour error 1.6 (was 3.6, bar 3).",
+  "Eyes: the three-quarter iris is now a tilted iris plane in the eyeball itself plus re-solved gazes; the Godot-only warp is a third of its former size.",
+  "Skin: under-chin crease softened with normals, neck tone on the drawing (colour error about 1, was 3 to 4)."
  ],
  "next": [
-  "Eyes: take eye white and iris off the cards completely (hole = whole drawn opening, eyeball white raised to the drawn white, lid shadow as a translucent band), then build and score the 3/4 smile shot; tear duct; brow tail under the hair.",
-  "Nose: reject per-view outliers at the far wing edge in the projection; soften the nostril slits in 3/4; bridge gloss.",
-  "Open mouths: smooth-shaded dark cavity (no facets), tooth separation and whiter teeth, pose-driven upper-lip tone; smile corners.",
-  "Jaw and chin: sculpt the under-jaw pad (chin crease, 3/4 jaw segments); lobe-to-jaw notch by a local silhouette fit; blend normals across the ear root.",
-  "Detail layer: skin grain, lip lines, cupid's-bow rim. Hair at the temple and sideburn and the collar remain the largest tells around the face (hair work is paused)."
+  "Merge the second wave (eye cards and skin texels round the eye, lip crispness, nostril-wing outline, lobe and pore grain) after judged A/Bs.",
+  "Judge the remaining five packs on the final build."
  ],
  "regions_note": "Each entry is one region in one view at 4x the pixels of the full-face shot: the reference crop enlarged, and the Godot render from a zoomed camera. The region score is LPIPS on that crop at reference scale.",
  "region_judges": {
-  "eye": "36 of 36 (two framings). Mean confidence 76 and 74 (round 21: 85 and 82). Front pairs 58 to 68: a nick above the lid crease, pale tear-duct outline, hair slabs at the temple. 3/4 pairs 70 to 90: a thin crescent or arc at the iris edge, darker iris with less radial texture. The grey-pink eye white decided one pair.",
-  "nose": "First judge (merged build, 4x and 8x): 36 of 36, mean 87 and 83; front at 8x 66 to 70; left 3/4 decided by a dashed dark tick on the far wing; right 3/4 by crisp nostril slits. Second judge on the final build at 8x (after the tick was reduced): 12 of 18, mean confidence 67; all six right 3/4 pairs wrong (it took the drawing's soft smudged nostrils for the render); front and left 3/4 still right at 60 to 74 (small tick and thin crease at the wing edge, jagged lip line at the crop edge). The philtrum seam and under-wing ticks are no longer named.",
-  "mouth": "36 of 36 (4x and 8x). Mean 89 and 81. At 8x: ragged flecked lip line running past the corners, no cupid's-bow highlight; right 3/4 pairs 70 to 72. Wider crops are decided by jaw facets, neck and collar.",
-  "chin": "18 of 18, mean 98. Collar and undershirt (costume) decide 12; flat saturated neck with a tone step and the under-chin crease decide the rest. Face and lips alone: about 65 to 70.",
-  "ear": "48 of 48 (two framings and the profile ear), mean 94 to 99. Sideburn hair card, flat hair, hard ear edge with an angular lobe-to-jaw notch, temple smear, shallow bowl. The yellow tragus seam is no longer named.",
-  "hairline": "18 of 18, mean 99. Pale double line along the hair-card edge, temple speck and gap, brow-tail smear (hair work).",
-  "open mouths": "16 of 16, mean 93 (round 21: 97 to 99). Smile pairs 72 to 90. Sing and surprised still about 97: faceted dark cavity, tongue with a straight crease, grey scalloped teeth. Sawtooth teeth and corner shards in the open poses are no longer named."
+  "full face": "24 of 24, mean confidence 83",
+  "eye": "18 of 18 (84) and 17 of 18 (81)",
+  "nose 8x": "12 of 18 (72): front and left three-quarter 6 of 6 each, right three-quarter 0 of 6 on a label guess",
+  "mouth 8x": "0 of 54 over three judges (70 to 81): the drawing is taken for the render",
+  "open mouths": "16 of 16 (90)",
+  "chin": "18 of 18 (99), decided by collar and neck",
+  "ear": "18 of 18 (96), decided by hair cards"
  }
 }

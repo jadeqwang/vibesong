@@ -15,6 +15,18 @@ fi
 # r22 nose (na7): philtrum fairing + alar uv islands + nosepaint23 (N23_OFF=1 skips)
 [ -z "$N23_OFF" ] && export N23=1 N23_FAIR=1 N23_ALARUV=$PWD/build/alar23_zone_n4.npz
 export N23_PAINT_ARGS="${N23_PAINT_ARGS-ucx=0.0125 frontw=2 med=7}"   # r22 lead (n5): median on the alar island texels (far-wing dashed tick in q34_l)
+# r23 open mouths (O24_OFF=1 = n5 recipe exactly): sock24 (constant bag normal, per-tooth uv, gum flag fix, lip masks as vertex colour) + look24 + teeth show per key / tongue tilt
+if [ -z "$O24_OFF" ]; then
+export O24=1 O24_ARGS="${O24_ARGS-gumfix=1}" O24_BL="${O24_BL-osurp=0.75 libtilt=0.33}"
+[ -z "${O24_LOOK+x}" ] && export O24_LOOK="{'MH_Teeth': {'sep_amount': 0.25, 'sep_w': 0.7, 'depth0': 0.1, 'depth1': 0.75, 'gum_col': [0.68, 0.32, 0.26]}, 'MH_Tongue': {'col': [0.81, 0.38, 0.34]}, 'paint': {'o24_lip_r': 0.22, 'o24_lip_g': 0.42, 'o24_lip_b': 0.55, 'o24_low_r': -0.03, 'o24_low_g': -0.12, 'o24_low_b': -0.10}, '_o24': {'lipopen_keys': {'x_sing': 1.0, 'x_surprised': 1.0, 'u_mouth-open': 1.0}}}"
+fi
+# r23 closed mouth (pa3; M24_OFF=1 skips): commissure parting clamped inside the outer lip loop (liprim21 M24_CORNER), blended lip projection (lippaint24), rimclean without the texel transplant
+[ -z "$M24_OFF" ] && export M24_CORNER=${M24_CORNER-1} M24_LIPBLEND=${M24_LIPBLEND-1} M24_LIPBLEND_ARGS="${M24_LIPBLEND_ARGS-pw=3 fw=4}" M23_RIMCLEAN_ARGS="${M23_RIMCLEAN_ARGS-mix=0 sig=0.6}"
+# r23 skin (pd10): under-chin / ear-root custom-normal diffusion + neck albedo share (S24_NORM= S24_NECKALB= give back n5)
+export S24_NORM=${S24_NORM-1} S24_NECKALB=${S24_NECKALB--1.0}
+# r23 eyes (pc7; E24_OFF=1 skips): tilted iris plane in the eyeball + 3/4 gazes on the drawn limbus (prep, eyecap24), limbus-ellipse card holes, shader warp reduced to a top-up (E24_NOWARP=1 drops it)
+if [ -z "$E24_OFF" ] && [ -z "$E23_OFF" ]; then export E24_CAP=1 E24_ELL=1 E23_HOLEIN=${E24_HOLEIN:-5} E23_HOLESOFT=${E23_HOLESOFT-1.5} E23_WARP_ARGS="${E23_WARP_ARGS-grow=1.0}"; [ -n "$E24_NOWARP" ] && unset E23_WARP; fi
 (./prep23.sh $T && ./build23.sh $T eyes=1,0 closedcards) > log/build23_$T.log 2>&1
+[ -z "$E24_NOQSMILE" ] && tools/qsmile24.sh $T > log/qsmile24_$T.log 2>&1   # r23 eyes: 3/4 smile shot (own score file; before expr.sh)
 E21_PIV=$PWD/build/${T}_eyepiv.npz merge20/expr.sh $T > log/expr23_$T.log 2>&1
 echo FINALDONE $T   # standalone tools that pose the eyes (region.py, eyediag, gazesweep) need E21_PIV=build/TAG_eyepiv.npz E21_TUCK=1 E21_FILL=1

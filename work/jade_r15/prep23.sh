@@ -19,6 +19,7 @@ rm -f build/${T}_fit_prenosefair23.npz build/${T}_fit_prelid21.npz build/${T}_fi
 export E21_PIV=$PWD/build/${T}_eyepiv.npz
 [ -z "$NOEYES" ] && [ -n "$E21_MIRZ" ] && .venv/bin/python tools/lidmirror21.py $T 2>&1 | grep -E "^LIDMIRROR21|Error|line [0-9]"
 [ -z "$NOEYES" ] && [ -z "$E21_NOPIV" ] && .venv/bin/python tools/eyepiv21.py $T 2>&1 | grep -E "^EYEPIV21|Error|line [0-9]"
+[ -z "$NOEYES" ] && [ -n "$E24_CAP" ] && flock /tmp/vibesong-gpu.lock .venv/bin/python tools/eyecap24.py $T $E24_CAP_ARGS 2>&1 | grep -E "^EYECAP24 $T|^EYECAP24 tilt|Error|line [0-9]" | cut -c1-240   # r23 eyes: tilted iris plane in the eyeball (dcap in T_eyepiv.npz) + 3/4 gazes on the drawn limbus; unset = n5
 g21() { flock /tmp/vibesong-gpu.lock .venv/bin/python tools/$1.py $T $2 2>&1 | grep -E "^LIDFIT final|^LIDCOVER|^LIDWRAP|^LID21|^LIDMEMB|Error|line [0-9]" | cut -c1-240; }
 if [ -n "$E21_LID" ]; then cp build/${T}_fit.npz build/${T}_fit_prelid21.npz; for i in $(seq ${E21_LIDROUNDS:-2}); do [ -z "$E21_NOLIDFIT" ] && LIDITERS=2 g21 lidfit; g21 lidcover; done; [ -z "$E22_NOWRAP" ] && g21 lidwrap; [ -n "$E22_MEMB" ] && g21 lidmemb22 "$E22_MEMB_ARGS"; fi
 [ -z "$NOEYES" ] && [ -z "$NOEYEKEYS" ] && .venv/bin/python tools/eyekeys20.py $T $EYEKEYS 2>&1 | grep -E "^EYEKEYS20|Error|line [0-9]"   # r20 merge: smile / sing keys keep the neutral eye (see the tool)

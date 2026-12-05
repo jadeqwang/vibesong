@@ -13,7 +13,7 @@ TL, TT, TK = g('tlen', 0.5), g('tthick', 0.32), g('ttilt', 0.45); TY0, TY1, TZ0,
 anc = np.load(f'{W}/build/{TAG}_mouth20.npz'); iU, iL = int(anc['U']), int(anc['Lo'])
 body = bpy.data.objects['Body']; bk = body.data.shape_keys.key_blocks
 def bpos(k, i): return np.array(bk[k].data[i].co[:]) if k in bk else np.array(bk[0].data[i].co[:])
-OPEN = {'x_sing': 1.0, 'x_surprised': 1.0, 'u_mouth-open': 1.0}   # how far the 'shown' pose is used per key
+OPEN = {'x_sing': g('osing', 1.0), 'x_surprised': g('osurp', 1.0), 'u_mouth-open': 1.0}   # how far the 'shown' pose is used per key
 def islands(me):
     bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); seen = set(); out = []
     for v in bm.verts:

@@ -55,6 +55,9 @@ for k, v in enumerate(VW[:2]):
     facing = facing.cpu().numpy(); cov = cov.cpu().numpy(); sd = sd.cpu().numpy(); off = np.zeros((HT, WT, 2), np.float32)
     for e, m in enumerate((sd, ~sd)):   # e = 0: side True
         cF = np.array(DIF[iF[e]][:2]); rF = DIF[iF[e]][2]; el = DE[iV[e]] if ELL else (*DI[iV[e]], DI[iV[e]][2]); cV = np.array(el[:2]); rV = np.array(el[2:4]); ells.append((v, e, el, cF, rF))
+        if os.environ.get('E24_ELL'):   # r23 eyes: residual top-up on the tilted iris plane (tools/eyecap24.py): front and view limbus = dark-iris boundary ellipses (tools/eyelimb24.py); horizontal scale + shift and vertical shift only (the top of the iris is under the lid: ry is not trusted, the bottom edge is)
+            import eyelimb24; _EF = eyelimb24.limbus(rawF, np.load(f'{W15}/metric/ref/{vF}_mp.npy'))[iF[e]]; _EV = eyelimb24.limbus(raw, _lm)[iV[e]]
+            cF = np.array(_EF[:2]); rF = np.array(_EF[2:4]); el = (_EV[0], _EV[1] + _EV[3] - _EF[3], _EV[2], _EF[3]); cV = np.array(el[:2]); rV = np.array(el[2:4]); ells[-1] = (v, e, el, cF, float(rF[0]))
         q = (px - cV) / (rV * GROW); rq = np.linalg.norm(q, axis=-1); tgt = cF + rF * q   # front-drawing pixel the 3/4 drawing shows here
         mx = ((tgt[..., 0] + 0.5) * Z - 0.5).astype(np.float32); my = ((tgt[..., 1] + 0.5) * Z - 0.5).astype(np.float32)
         u2 = cv2.remap(uvF, mx, my, cv2.INTER_LINEAR); ok2 = cv2.remap(cv2.erode(okF.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32), mx, my, cv2.INTER_LINEAR)
@@ -63,7 +66,7 @@ for k, v in enumerate(VW[:2]):
         off += (u2 - uv0) * w[..., None] * AMT
         # report: where the eyeball's own (unwarped) limbus lands in this view
         sel = (m & cov) & (facing > 0.1); mag = np.linalg.norm(off[sel], axis=-1)
-        print(f'IRISWARP23 {TAG} {v} eye{e}: drawn limbus {np.round(cV, 1)} rx ry {np.round(rV, 1)} circle r {DI[iV[e]][2]:.1f} (front r {rF:.1f}); offset uv max {mag.max():.4f} mean-in-iris {np.linalg.norm(off[sel & (rq < 1)], axis=-1).mean():.4f}', flush=True)
+        print(f'IRISWARP23 {TAG} {v} eye{e}: drawn limbus {np.round(cV, 1)} rx ry {np.round(rV, 1)} circle r {DI[iV[e]][2]:.1f} (front r {np.round(rF, 1)}); offset uv max {mag.max():.4f} mean-in-iris {np.linalg.norm(off[sel & (rq < 1)], axis=-1).mean():.4f}', flush=True)
     pxs[v] = px; fcs[v] = (facing > 0.05) & cov
     off = cv2.GaussianBlur(off, (0, 0), 1.0); print('IRISWARP23 clip', float(np.abs(off).max()), 'of', SCALE)
     out[..., 2 * k:2 * k + 2] = 0.5 + np.clip(off / (2 * SCALE), -0.5, 0.5); yaws.append(float(np.degrees(yaw)))

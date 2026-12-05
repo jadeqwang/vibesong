@@ -1,0 +1,22 @@
+#!/bin/bash
+# final23.sh TAG : r22 MERGE recipe = final22 (m5) + r22 branch steps as they are adopted (prep23.sh + build23.sh; every step env-gated, unset = m5); then expressions.
+cd /home/jade/Documents/vibesong/work/jade_r15; export TMPDIR=$PWD/tmp; T=$1
+export S22_EARGAIN=$PWD/build/ear22_gain_m1.npz E21_LID=1 E21_MIRZ=1 E21_TUCK=1 E21_FILL=1 COVSKIP=0.004 E22_MEMB=1 E22_MEMB_ARGS=d1=60 KEEPGROW=9 SKINGROW=24
+# r22 skin (nd6): drawn neck tone (frozen mask) + tragus yellow streak
+export S23_NECK=${S23_NECK-1} S23_NECKMASK=$PWD/build/neck23_mask_n1merge.npz S23_NECK_ARGS=${S23_NECK_ARGS-alb=0.5} S23_TRAGUS=${S23_TRAGUS-1} S23_TRAGUS_ARGS="${S23_TRAGUS_ARGS-g0=0.692 tg=0.004}"
+# r22 eyes (nb5): limbus-hole 3/4 cards + view-dependent iris warp (E23_OFF=1 skips)
+[ -z "$E23_OFF" ] && export E23_WARP=${E23_WARP:-1} E23_IRISCARD=${E23_IRISCARD:-q34} E23_HOLEIN=${E23_HOLEIN:-2.5}
+# r22 open mouths (M23_OFF=1 = m5 recipe exactly): rim roll + side widening (liprim21), rim subdivision (lipsub23), corner texel clean (rimclean23), CC0 library teeth/gums/tongue (mouth23_lib); the m5 sock ramp stays (a fully dark sock, OM20LOOK="r0=-0.45 rspan=0.3", shows as a dark speck at the neutral 3/4 mouth corners)
+if [ -z "$M23_OFF" ]; then
+export M23_ROLL=1 M23_WIDE=0.6 M23_LIPSUB=1 M23_RIMCLEAN=1 M21_RIMARGS="cornit=8"
+export M23_LIB=$PWD/dl/blender_hbm/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend M23_LIB_ARGS="gdepth=0.022 libtilt=0.26 libtw=1.25 libdome=0.004 show=0.0065"
+export M23_LOOK="{'MH_Teeth': {'gum_amount': 1.0, 'col': [0.85, 0.76, 0.73], 'gum_col': [0.30, 0.10, 0.08]}, 'MH_Tongue': {'col': [0.84, 0.42, 0.40], 'depth_amount': 0.95, 'sheen': 0.05, 'form': 0.4}}"
+fi
+# r22 nose (na7): philtrum fairing + alar uv islands + nosepaint23 (N23_OFF=1 skips)
+[ -z "$N23_OFF" ] && export N23=1 N23_FAIR=1 N23_ALARUV=$PWD/build/alar23_zone_n4.npz
+export N23_PAINT_ARGS="${N23_PAINT_ARGS-ucx=0.0125 frontw=2 med=7}"   # r22 lead (n5): median on the alar island texels (far-wing dashed tick in q34_l)
+# r23 skin (pd9): under-chin custom-normal diffusion + neck albedo share (S24_NORM= S24_NECKALB= give back n5)
+export S24_NORM=${S24_NORM-1} S24_NECKALB=${S24_NECKALB--1.0}
+(./prep24_skin.sh $T && ./build24_skin.sh $T eyes=1,0 closedcards) > log/build24_$T.log 2>&1
+E21_PIV=$PWD/build/${T}_eyepiv.npz merge20/expr.sh $T > log/expr24_$T.log 2>&1
+echo FINALDONE $T   # standalone tools that pose the eyes (region.py, eyediag, gazesweep) need E21_PIV=build/TAG_eyepiv.npz E21_TUCK=1 E21_FILL=1

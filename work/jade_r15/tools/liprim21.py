@@ -104,6 +104,28 @@ def rebuild(P, name):
     if opened:   # the commissure: in the warped open keys the H loop zig-zags outside the real corner of the opening (holes, gum showing on the cheek): relax it along the closed loop
         wc = (1 - scx)[:, None]
         for _ in range(int(A_.get('cornit', 12))): Hn = Hn + 0.6 * wc * (0.5 * (np.roll(Hn, 1, 0) + np.roll(Hn, -1, 0)) - Hn)
+    M24C = (not opened) and bool(os.environ.get('M24_CORNER'))
+    if M24C:   # r23 closed mouth (unset = n5): at the commissures the one-curve H lay 0.3-0.9 mm OUTSIDE the A loop (below its lower side), so the ring columns crossed: folded / back-facing
+        # sliver triangles = the pale flaps and flecks on the parting line near the corners. H is clamped INSIDE the A loop (at least _f of the local A-loop height away from either side),
+        # z eased onto the A loop's mid surface at the corners, and the fitted (tangled) commissure is no longer blended back in (cblend off).
+        # v2 (pose-following): corner column ic = x-extreme of the A loop in the BASE pose; chords j = A[ic+j] -> A[ic-j] (opposite columns), their midpoints = the medial line of the
+        # loop. Each H near a corner is projected on the medial line (arc s, never closer to the loop end than _smin chords), then clamped on the local chord to [_f, 1 - _f].
+        _f = float(os.environ.get('M24_CORNER_F', 0.3)); _smin = float(os.environ.get('M24_CORNER_SMIN', 3.0)); _J = int(os.environ.get('M24_CORNER_J', 9)); _Ab = V0[OUT[:, 6], 0]; _H0 = Hn.copy()
+        for _ic in (int(np.argmin(_Ab)), int(np.argmax(_Ab))):
+            _L = np.stack([A[(_ic + j) % NC] for j in range(_J + 1)]); _U = np.stack([A[(_ic - j) % NC] for j in range(_J + 1)])
+            if _L[2:6, 1].mean() > _U[2:6, 1].mean(): _L, _U = _U, _L
+            _M = 0.5 * (_L + _U)
+            for c_ in sorted({(_ic + j) % NC for j in range(-_J + 1, _J)}):
+                h_ = _H0[c_]; best = (1e9, 0.0)
+                for j in range(_J):
+                    d_ = _M[j + 1] - _M[j]; tau = float(np.clip(((h_ - _M[j]) * d_).sum() / max((d_ * d_).sum(), 1e-12), 0, 1)); dist = float(np.linalg.norm(h_ - (_M[j] + tau * d_)))
+                    if dist < best[0]: best = (dist, j + tau)
+                s_ = max(best[1], _smin); j = min(int(s_), _J - 1); tau = s_ - j; Lc = _L[j] + tau * (_L[j + 1] - _L[j]); Uc = _U[j] + tau * (_U[j + 1] - _U[j]); d_ = Uc - Lc
+                t_ = float(np.clip(((h_ - Lc) * d_).sum() / max((d_ * d_).sum(), 1e-12), _f, 1 - _f)); tg = Lc + t_ * d_
+                w_ = float(np.clip((_J - 1 - s_) / 2.0, 0, 1)); w_ = w_ * w_ * (3 - 2 * w_); wz = float(np.clip((5.0 - s_) / 2.0, 0, 1)); wz = wz * wz * (3 - 2 * wz)
+                Hn[c_, :2] = h_[:2] + w_ * (tg[:2] - h_[:2]); Hn[c_, 2] = h_[2] + wz * (tg[2] - 0.0002 - h_[2])
+        yy = _H0[:, 1]; zz = _H0[:, 2]; _y = Hn[:, 1]
+        print(f'LIPRIM21 {TAG} {name} M24_CORNER: H moved mm max {np.linalg.norm(Hn - _H0, axis=1).max() * 1000:.2f} cols clamped {int((np.abs(_y - yy) > 1e-5).sum())}', flush=True)
     e = unit(A - Hn); n_ = unit(n_ - (n_ * e).sum(1, keepdims=True) * e)
     G = Hn + (DEPTH * n_ + HALF * e) * scx[:, None]
     ch = A - G; h = np.linalg.norm(ch, axis=1, keepdims=True)
@@ -128,7 +150,7 @@ def rebuild(P, name):
             ff = f / _f0; sh = ff * ((1 - ff) ** sk); smax = (1.0 / (1.0 + sk)) * ((sk / (1.0 + sk)) ** sk); P[OUT[:, r + 2]] = A + (_R - A) * ff + n_ * (beta * _h * sh / smax)[:, None]
         G = _R + scx[:, None] * (-0.7 * _rb * n_ + 0.25 * _rb * e); Hn = _R + scx[:, None] * (-1.6 * _rb * n_ + 0.5 * _rb * e); P[OUT[:, 0]] = G; P[HL] = Hn
     dl = np.minimum(Hc[:, 0] - Hc[:, 0].min(), Hc[:, 0].max() - Hc[:, 0]) / CORN; wb = np.clip((dl - 0.15) / 0.35, 0, 1); wb = wb * wb * (3 - 2 * wb)
-    if not opened and float(A_.get('cblend', 1)) > 0:   # closed poses: at the commissure (last 4 mm) the fitted geometry stays: the one-curve H there crossed the A loop (folded rim, hole, gum triangle showing under the corner)
+    if not opened and float(A_.get('cblend', 1)) > 0 and not M24C:   # closed poses: at the commissure (last 4 mm) the fitted geometry stays: the one-curve H there crossed the A loop (folded rim, hole, gum triangle showing under the corner)
         dl = np.minimum(Hc[:, 0] - Hc[:, 0].min(), Hc[:, 0].max() - Hc[:, 0]) / CORN; wb = np.clip((dl - 0.15) / 0.35, 0, 1); wb = wb * wb * (3 - 2 * wb)
         for arr in (np.array(HL)[:, None], OUT[:, :6]):   # the inner rows are NOT blended: hidden geometry is always re-placed behind the skin (col 16 row L stayed 1.5 mm in front of the rim: grey shard)
             for c_ in range(NC):
@@ -141,7 +163,17 @@ def rebuild(P, name):
         if not m.any(): continue
         sc = (0.3 + 0.7 * scx[m])[:, None]; sct = ((0.6 + 0.4 * scx[m]) if k <= 1 else (0.3 + 0.7 * scx[m]))[:, None]; q = Hn[m] + e[m] * d_k * sc; lam = ray_hit(P, ot, q, n_[m]); bad = np.isnan(lam); nfail += int(bad.sum()); lam = np.where(bad, 0.0, lam)
         P[INN[m, k]] = Hn[m] + wb[m, None] * (q + n_[m] * (lam[:, None] - t_k * THICK * sct) - Hn[m])   # in the last 4 mm of the corners the inner rows shrink onto the rim itself (zero-area, cannot show): neither the fitted positions (grey shard, col 16) nor a full-depth sheet (sliver through the thin corner lip) stay hidden there   # at the corners the sheet still sits a full millimetre under the skin (a gum triangle showed at the corner)
-        if os.environ.get('M22_MISSFIX') and bad.any(): P[INN[m, k][bad]] = Hn[m][bad]   # r21 wave 2: a ray miss left the row at q - thickness = IN FRONT of the lip skin (col 16: grey shard at the mouth corner in 3/4); collapse it onto the rim instead
+        if os.environ.get('M22_MISSFIX') and bad.any(): P[INN[m, k][bad]] = Hn[m][bad]
+        if M24C and os.environ.get('M24_GUARD'):   # r23 closed mouth: a placed inner-row vertex with no outer skin in front of it (ray along the column normal AND along +z) shows through
+            # the lip (smile: pale gum triangle in the lower lip beside the corner, cols 22 rows J, K); such vertices collapse onto the rim like the ray misses
+            vi = INN[m, k]; q2 = P[vi]; T0_ = P[tri[ot, 0]]; E1_ = P[tri[ot, 1]] - T0_; E2_ = P[tri[ot, 2]] - T0_; own = np.isin(tri[ot], vi).any(1); exp_ = np.zeros(len(vi), bool)
+            for i_ in range(len(vi)):
+                cov_ = []
+                for d_ in (n_[m][i_], np.array([0.0, 0.0, 1.0])):
+                    pv = np.cross(d_, E2_); det = (E1_ * pv).sum(1); ok_ = np.abs(det) > 1e-14; inv = np.where(ok_, 1.0 / np.where(ok_, det, 1.0), 0.0); tv = q2[i_] - T0_; u_ = (tv * pv).sum(1) * inv; qv = np.cross(tv, E1_); v_ = (qv * d_).sum(1) * inv; lam_ = (E2_ * qv).sum(1) * inv
+                    cov_.append(bool((ok_ & ~own & (u_ >= -1e-6) & (v_ >= -1e-6) & (u_ + v_ <= 1 + 1e-6) & (lam_ > 2e-5) & (lam_ < 0.02)).any()))
+                exp_[i_] = not all(cov_)
+            if exp_.any(): P[vi[exp_]] = Hn[m][exp_]; nfail += int(exp_.sum())   # r21 wave 2: a ray miss left the row at q - thickness = IN FRONT of the lip skin (col 16: grey shard at the mouth corner in 3/4); collapse it onto the rim instead
     print(f'LIPRIM21 {TAG} {"post" if POST else "pre"} {name:12s} {"OPEN" if opened else "closed"} mid gap mm {np.mean(gap) * 1000:.2f} | lip height mm lower {h[lowc, 0].max() * 1000:.1f} upper {h[up, 0].max() * 1000:.1f} | bulge share upper p50 {np.median(meas[up]):.2f} | ray misses {nfail}', flush=True)
     return P
 fp = f'{W15}/build/{TAG}_fit.npz'; xp = f'{W15}/build/{TAG}_xkeys.npz'; sfx = '_prerim2' if POST else '_prerim'

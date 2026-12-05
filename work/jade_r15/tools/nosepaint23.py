@@ -30,6 +30,8 @@ r2, ti = rast_uv(sel); cov = r2[0, ..., 3] > 0
 P, _ = dr.interpolate(Vb[tri[sel]].reshape(-1, 3).contiguous()[None], r2, ti); N, _ = dr.interpolate(nrm[tri[sel]].reshape(-1, 3).contiguous()[None], r2, ti); P = P[0][cov]; N = F.normalize(N[0][cov], dim=-1)
 Wt, _ = dr.interpolate(T(wv)[tri[sel]].reshape(-1, 1).contiguous()[None], r2, ti); wz = Wt[0][cov][:, 0].cpu().numpy()
 isl_t = T(alar, torch.bool)[sel][(r2[0, ..., 3][cov] - 1).long()].cpu().numpy()   # texel belongs to an island triangle
+FACEN = fa('facen', 0)   # r23 nose2 (default 0 = q4): 1 = the facing test / blend weight also use the triangle's GEOMETRIC normal (min with the interpolated one): a steep sliver next to well-facing triangles borrowed their vertex normals, counted as well seen and took the wing-edge shading of a grazing view (hard dark wedge = the 'tick' beside the ala)
+if FACEN > 0: _fn = torch.cross(Vb[tri[:, 1]] - Vb[tri[:, 0]], Vb[tri[:, 2]] - Vb[tri[:, 0]], dim=1); FN = F.normalize(_fn[sel][(r2[0, ..., 3][cov] - 1).long()], dim=-1)
 lin = lambda x: np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4); srgb = lambda x: np.where(x <= 0.0031308, x * 12.92, 1.055 * np.clip(x, 1e-6, None) ** (1 / 2.4) - 0.055)
 RZ = 2048; best = np.zeros(len(P), np.float32); BLEND = fa('blend', 2); asum = np.zeros((len(P), 3), np.float32); wsum = np.zeros(len(P), np.float32)
 for v in VIEWS:
@@ -43,11 +45,13 @@ for v in VIEWS:
     vis_t = (q[:, 2] >= zb[iy, ix] - zbias) & (nview[:, 2] > NV)
     if fa('occ', 0) > 0:   # (default OFF: na8 = orange blotches, it rejects good views too) occlusion-boundary guard: a texel within 3 px of a NEARER surface (the wing in front of the crease) took that surface's colour through the slope bias (orange saw-tooth specks)
         zmx = F.max_pool2d(zb[None, None], 7, 1, 3)[0, 0]; tanv = torch.sqrt((1 - nview[:, 2] ** 2).clamp(min=0)) / nview[:, 2].clamp(min=0.05); vis_t = vis_t & (q[:, 2] >= zmx[iy, ix] - (0.0008 + 1.2 * 3.5 * (torch.exp(p[3]) / RZ) * tanv))
+    nzf_ = (FN @ B.T)[:, 2] if FACEN > 0 else None
+    if FACEN > 1: vis_t = vis_t & (nzf_ > NV)
     vis = vis_t.cpu().numpy(); nz = nview[:, 2].cpu().numpy() * (fa('frontw', 1.15) if v == 'head_front' else 1.0)
     mx = pix[:, 0].cpu().numpy().astype(np.float32); my = pix[:, 1].cpu().numpy().astype(np.float32); n_ = len(mx); k_ = (-n_) % 2048
     o_ = cv2.remap(clean, np.pad(mx, (0, k_)).reshape(-1, 2048), np.pad(my, (0, k_)).reshape(-1, 2048), cv2.INTER_CUBIC); refc = o_.reshape(-1, 3)[:n_].astype(np.float32) / 255.0
     shade = (sh9(nview)[:, :, None] * sh[None]).sum(1).clamp(min=SHMIN).cpu().numpy(); a_ = srgb(np.clip(lin(refc[:, ::-1]) / shade, 0, 1))[:, ::-1]
-    w_ = np.where(vis, np.clip(nz, 0, None) ** BLEND, 0).astype(np.float32); asum += a_ * w_[:, None]; wsum += w_; best = np.maximum(best, np.where(vis, nz, 0))
+    w_ = np.where(vis, np.clip(nz, 0, None) ** BLEND, 0).astype(np.float32); asum += a_ * w_[:, None]; wsum += w_; best = np.maximum(best, np.where(vis, nz if nzf_ is None else np.minimum(nz, nzf_.cpu().numpy()), 0))   # facen: 'well seen' needs the geometric facing too; the blend weights stay smooth (interpolated normals)
     print('NOSEPAINT23', v, 'texels seen', int(vis.sum()), 'island texels seen', int((vis & isl_t).sum()), flush=True)
 alb = asum / np.maximum(wsum, 1e-6)[:, None]
 yv, xv = np.nonzero(cov.cpu().numpy()); yi = H - 1 - yv
@@ -55,7 +59,7 @@ newc = np.zeros((H, W, 3), np.float32); kn = np.zeros((H, W), np.float32); wim =
 # texels no view sees better than 'nvhi' (grazing: stretched drawing pixels = hatching, de-lit pale / dark streaks) take the neighbouring well-seencolour
 newc[yi, xv] = alb; kn[yi, xv] = best > fa('nvhi', 0.4);  wim[yi, xv] = wz; cvm[yi, xv] = 1.0; ism[yi, xv] = isl_t; wim = np.maximum(wim, ism)
 src = kn.copy(); fill = np.zeros_like(newc); den = np.zeros((H, W), np.float32)
-for sg in (2, 4, 9, 20, 45):   # unseen texels: nearest seen colour (in uv space; on the island that is the neighbouring crease skin)
+for sg in [g_ for g_ in (2, 4, 9, 20, 45) if g_ >= fa('fsg', 0)]:   # (fsg: r23 nose2, smallest fill sigma; default 0 = all) unseen texels: nearest seen colour (in uv space; on the island that is the neighbouring crease skin)
     a_ = cv2.GaussianBlur(newc * src[..., None], (0, 0), sg); d_ = cv2.GaussianBlur(src, (0, 0), sg); use = (den < 1e-3) & (d_ > 1e-3); fill[use] = a_[use] / d_[use][:, None]; den[use] = 1
 painted = np.where(src[..., None] > 0.5, newc, fill)
 from scipy import ndimage as _ndi

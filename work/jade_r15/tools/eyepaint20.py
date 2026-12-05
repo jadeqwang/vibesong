@@ -168,13 +168,22 @@ for e in EYES:
             # hole = drawn limbus ellipse (eyelib23, shrunk E23_HOLEIN px) where the drawing shows iris (not lid skin; upper half only inside the drawn opening, so the lash line stays
             # drawn) and where this view sees the eyeball; the eyeball's iris is warped onto the same ellipse by tools/iriswarp23.py (paint_eye warp) and shows through it.
             import eyelib23; _full, _lm = E23FULL[cv_]; _hsv = cv2.cvtColor(raw, cv2.COLOR_BGR2HSV).astype(np.float32); _skin = (_hsv[..., 1] >= 70) & (_hsv[..., 2] > 135); _hin = float(os.environ.get('E23_HOLEIN', '1.5'))
-            _els = eyelib23.drawn_ellipse(raw, _lm); _el = _els[int(np.argmin([np.hypot(q_[0] - pe[0], q_[1] - pe[1]) for q_ in _els]))]; _yy, _xx = np.mgrid[0:raw.shape[0], 0:raw.shape[1]].astype(np.float32)
+            _els = eyelib23.drawn_ellipse(raw, _lm)
+            if os.environ.get('E24_ELL'): import eyelimb24; _els = eyelimb24.limbus(raw, _lm)   # r23 eyes: hole on the dark-iris boundary ELLIPSE (far eye is narrower than tall; the r20 circle was too small and low there); use with E23_HOLEIN ~0.5 and the tilted iris plane (E24_CAP)
+            _el = _els[int(np.argmin([np.hypot(q_[0] - pe[0], q_[1] - pe[1]) for q_ in _els]))]; _yy, _xx = np.mgrid[0:raw.shape[0], 0:raw.shape[1]].astype(np.float32)
             _in = (((_xx - _el[0]) / (_el[2] - _hin)) ** 2 + ((_yy - _el[1]) / (_el[3] - _hin)) ** 2) < 1.0; _up = cv2.dilate(_full, np.ones((3, 3), np.uint8)) > 0; _near = cv2.dilate(_full, np.ones((25, 25), np.uint8)) > 0
             _sk = cv2.morphologyEx(_skin.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
             _hole = _in & np.where(_yy < _el[1], _up, _near & ~_sk) & (cv2.erode(ev_.astype(np.uint8), np.ones((int(os.environ.get('E23_EVERODE', '5')),) * 2, np.uint8)) > 0 if 'ev_' in locals() else True)   # only where this view really sees the eyeball (2 px in from the mesh lids): where the mesh lid stands inside the drawn iris the card keeps the drawn iris (it lines up with the warped eyeball iris)
             _hole = cv2.morphologyEx(_hole.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); _n, _lb, _stt, _ = cv2.connectedComponentsWithStats(_hole)
             if _n > 1: _hole = (_lb == 1 + int(np.argmax(_stt[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
             _a0 = np.maximum(np.maximum(matte, band), cv2.GaussianBlur(cov_.astype(np.float32), (0, 0), 1.2) if 'cov_' in locals() else 0); _a0 = np.maximum(_a0, (cv2.dilate(eye1, np.ones((5, 5), np.uint8)) > 0).astype(np.float32))
+            if os.environ.get('E25_OPEN'):   # r23 eyes2: gaze-proof 3/4 cards: no drawn sclera / iris on the card at all, only the drawn rim (E25_RIM px inside the drawn opening, E25_TOP px under the upper lid = lash line + lid shadow); the eyeball shows through the whole opening, so a turned gaze (high / low 3/4, q34_smile) is not hidden under drawn sclera
+                _op = ((_full > 0) | (eye1 > 0)).astype(np.uint8) if os.environ.get('E25_FULL', '1') == '1' else eye1; _din = cv2.distanceTransform(_op, cv2.DIST_L2, 5);   # E25_FULL: the whole drawn opening (E23FULL stash), eye1 alone misses half the sclera
+                _wt = float(os.environ.get('E25_TOP', '4')); _wr = float(os.environ.get('E25_RIM', '2')); _tt = np.clip((_el[1] + 0.3 * _el[3] - _yy) / (0.6 * _el[3]), 0, 1); _tt = _tt * _tt * (3 - 2 * _tt)
+                _open = (_din > _wr + (_wt - _wr) * _tt) & (cv2.erode(ev_.astype(np.uint8), np.ones((int(os.environ.get('E25_EVERODE', '3')),) * 2, np.uint8)) > 0 if 'ev_' in locals() else True)
+                if os.environ.get('E25_OPEN') == 'only': _hole = _open.astype(np.uint8)
+                else: _hole = np.maximum(_hole, _open.astype(np.uint8))
+                print('EYEPAINT E25_OPEN', cv_, 'eye', e, 'hole px', int(_hole.sum()), 'opening px', int(_op.sum()), flush=True)
             alpha = _a0 * (1 - cv2.GaussianBlur(_hole.astype(np.float32), (0, 0), float(os.environ.get('E23_HOLESOFT', '0.8'))))
             print('EYEPAINT E23_IRISCARD', cv_, 'eye', e, 'limbus ellipse', np.round(_el, 1), 'hole px', int(_hole.sum()), flush=True)
         crop = clean[y0:y1, x0:x1]; ac = alpha[y0:y1, x0:x1].astype(np.float32); Z = 4
