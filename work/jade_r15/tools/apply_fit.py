@@ -103,6 +103,7 @@ lash = bpy.data.objects.get('LashLine')
 if lash and not KEEPLASH: bpy.data.objects.remove(lash)
 arm = bpy.data.objects['Armature']; bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT')
 ec = B(z['ec'])
+if os.environ.get('E21_PIV') and os.path.exists(os.environ['E21_PIV']): ec = B(np.load(os.environ['E21_PIV'])['piv']); print('APPLIED eye bones at the E21 sphere pivots')   # r21 eyes, off by default
 for nm, c in (('LeftEye', ec[0]), ('RightEye', ec[1])):
     eb = arm.data.edit_bones[nm]; L = (eb.tail - eb.head).length; eb.head = Vector(c); eb.tail = Vector(c) + Vector((0, -L, 0))
 bpy.ops.object.mode_set(mode='OBJECT')

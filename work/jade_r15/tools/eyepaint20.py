@@ -29,7 +29,12 @@ def view_setup(v):
             eye_all = cv2.morphologyEx(eye_all, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); cv2.imwrite(f'{W15}/tmp/eyes/hole_{TAG}_{v}.png', np.where(eye_all[..., None] > 0, raw // 2 + np.array([0, 100, 0], np.uint8), raw))
         ke_ = int(os.environ.get('EYEHOLEERODE', '0'))
         paint_all = cv2.dilate(eye_all | cv2.dilate(t['eye_in'].astype(np.uint8), np.ones((5, 5), np.uint8)), np.ones((3, 3), np.uint8))   # r20: the SKIN paint keeps off the whole drawn opening (the eroded card hole let sclera/lash pixels onto the lid-rim skin: flakes)
-        if ke_ > 0: eye_all = cv2.erode(eye_all, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ke_ + 1, 2 * ke_ + 1)))   # r2: hole a little inside the drawn opening, so the whole drawn lash line stays on the card
+        _full = eye_all.copy()
+        if ke_ > 0: eye_all = cv2.erode(eye_all, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ke_ + 1, 2 * ke_ + 1)))
+        if os.environ.get('E21_IRISHOLE') == '1':   # r21: the eroded hole left a band of DRAWN iris rim on the card (lower crescent, side arcs: a ghost iris when the gaze turns, the 3/4 blob / torn iris edge). The hole takes back the drawn iris disc inside the un-eroded opening
+            import eyelib20 as _el; ir_ = np.zeros_like(eye_all)
+            for (cx_, cy_, r_) in _el.drawn_iris(raw, lm_): cv2.circle(ir_, (int(round(cx_)), int(round(cy_))), int(round(r_ + float(os.environ.get('E21_IRISGROW', '1')))), 1, -1)
+            eye_all = eye_all | (ir_ & cv2.dilate(_full, np.ones((3, 3), np.uint8)))   # r2: hole a little inside the drawn opening, so the whole drawn lash line stays on the card
     Ve = S.eyes(T(st['ec']), T(st['es']), T(st['gaze_' + v]))
     fn = torch.cross(Vb[tri[:, 1]] - Vb[tri[:, 0]], Vb[tri[:, 2]] - Vb[tri[:, 0]], dim=1); front_t = ((fn @ B.T)[:, 2] > 0)
     Vall = torch.cat([Vb, Ve]); tri_all = torch.cat([tri[front_t], S.etri.long() + len(Vb)]).int(); clip, _, _ = project(Vall, cam, RZ); c = clip.clone(); c[:, 1] = -c[:, 1]
@@ -38,6 +43,11 @@ def view_setup(v):
     n_front_skin = int((front_t & skin_t).sum()); is_skin_px = ((rast[0, ..., 3].long() - 1) < int(front_t.sum())) & covz
     skin_px_t = (skin_t[front_t])[(rast[0, ..., 3].long() - 1).clamp(min=0, max=int(front_t.sum()) - 1)] & is_skin_px     # visible pixel is real skin (not bag)
     eye_px = (~is_skin_px) & covz
+    if os.environ.get('E21_HOLE') == 'geo':   # r21 (use with the lid sculpt, EYEHOLEERODE=0 EYEREACH=1): card hole = where THIS view sees the eyeball through the sculpted lids, within 6 px of the drawn opening: no drawn iris/sclera copy stays on the card (ghost iris when the gaze turns)
+        g_ = (cv2.resize(eye_px.cpu().numpy().astype(np.uint8) * 255, (1024, 1024), interpolation=cv2.INTER_AREA) > 127).astype(np.uint8); ke2_ = int(os.environ.get('E21_HOLEERODE', '0'))
+        eye_all = g_ & cv2.dilate(eye_all, np.ones((13, 13), np.uint8))
+        if ke2_ > 0: eye_all = cv2.erode(eye_all, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ke2_ + 1, 2 * ke2_ + 1)))
+        if eye_all.sum() < 200: print('EYEPAINT E21_HOLE geo: empty hole in', v)
     return dict(paint_all=paint_all, t=t, raw=raw, clean=clean, eye_all=eye_all, hair=hair, B=B, tgt=tgt, cam=cam, zb=zb, skin_px_t=skin_px_t, eye_px=eye_px, eyepx_v=v)
 def use_view(d):
     global t, raw, clean, eye_all, hair, B, tgt, cam, zb, skin_px_t, eye_px
@@ -54,6 +64,8 @@ _lm = np.load(f'{W15}/metric/ref/head_front_mp.npy'); _bp = np.zeros(raw.shape[:
 for _ids in ([70, 63, 105, 66, 107, 55, 65, 52, 53, 46], [300, 293, 334, 296, 336, 285, 295, 282, 283, 276]): cv2.fillConvexPoly(_bp, cv2.convexHull(np.round(_lm[_ids, :2]).astype(np.int32)), 1)
 _bp = cv2.dilate(_bp, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))); _n, _lab = cv2.connectedComponents(_dk); _keep = np.isin(_lab, np.unique(_lab[(_bp > 0) & (_dk > 0) & (_thick > 0)])) & (_lab > 0) & (cv2.dilate(_bp, np.ones((int(os.environ.get('KEEPGROW', '31')),) * 2, np.uint8)) > 0)
 BAD = (BAD & ~cv2.dilate(_keep.astype(np.uint8), np.ones((5, 5), np.uint8)) & ~((_bp > 0) & (t['other'] == 0)).astype(np.uint8)).astype(np.uint8); cv2.imwrite(f'{W15}/tmp/eyes/bad_{TAG}.png', BAD * 255)
+if float(os.environ.get('E21_BROWGAIN', '1')) < 1:   # r21: rendered brows are lighter than drawn in every view (L 22 vs 17 front, 22/26 vs 15/16.5 in 3/4: thin dark feature + texture filtering): darken the brow pixels of the source drawing before projection
+    _bw = cv2.GaussianBlur(((_dk > 0) & (_bp > 0) & (t['other'] == 0)).astype(np.float32), (0, 0), float(os.environ.get('E21_BROWSIG', '1.2'))); clean[:] = np.clip(clean.astype(np.float32) * (1 - _bw[..., None] * (1 - float(os.environ['E21_BROWGAIN']))), 0, 255).astype(np.uint8); print('EYEPAINT E21_BROWGAIN brow px', int((_bw > 0.5).sum()))
 # ---------- (A) texture
 pt = f'{W15}/build/{TAG}_tex_final.png'; bk = f'{W15}/build/{TAG}_tex_final_pre17.png'
 if not os.path.exists(bk) or 'fresh' in sys.argv: shutil.copy(pt, bk)
@@ -61,7 +73,10 @@ tex = cv2.imread(bk).astype(np.float32) / 255.0; H, W = tex.shape[:2]
 def sstep(a, b_, x): tt = np.clip((x - a) / (b_ - a), 0, 1); return tt * tt * (3 - 2 * tt)
 cards = {}
 for e in EYES:
-    ce = T(ec[e]) + T([0.0, 0.002, 0.0]); sel = torch.nonzero(skin_t & front_t & ((Vb[tri].mean(1) - ce).norm(dim=1) < 0.055))[:, 0]
+    _mvt = torch.zeros_like(front_t)   # r21 E21_FILL=1: triangles the lid sculpt moved (> E21_FILLMM, default .4 mm, vs build/TAG_fit_prelid21.npz) were hidden behind the eyeball in the fit: where the front view cannot see them they get clean skin fill instead of keeping the fitted (garbage) texels = the pale streak fans beside the eye
+    if os.environ.get('E21_FILL') == '1' and os.path.exists(f'{W15}/build/{TAG}_fit_prelid21.npz'):
+        _mv = (Vb - T(np.load(f'{W15}/build/{TAG}_fit_prelid21.npz')['Vb'])).norm(dim=1) > float(os.environ.get('E21_FILLMM', '0.4')) / 1000; _mvt = _mv[tri].any(1)
+    ce = T(ec[e]) + T([0.0, 0.002, 0.0]); sel = torch.nonzero(skin_t & (front_t | _mvt) & ((Vb[tri].mean(1) - ce).norm(dim=1) < 0.055))[:, 0]
     cuv = S.buv.reshape(nT, 3, 2)[sel].reshape(-1, 2); cl = torch.cat([cuv * 2 - 1, torch.zeros_like(cuv[:, :1]), torch.ones_like(cuv[:, :1])], 1); ti = torch.arange(len(sel) * 3, device=DEV).reshape(-1, 3).int()
     r2, _ = dr.rasterize(ctx(), cl[None], ti, (H, W)); cov = (r2[0, ..., 3] > 0)
     Pc = Vb[tri[sel]].reshape(-1, 3).contiguous(); Nc = nrm[tri[sel]].reshape(-1, 3).contiguous()
@@ -81,7 +96,9 @@ for e in EYES:
     lin = lambda x: np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4); srgb = lambda x: np.where(x <= 0.0031308, x * 12.92, 1.055 * np.clip(x, 1e-6, None) ** (1 / 2.4) - 0.055)
     alb = srgb(np.clip(lin(refc[:, ::-1]) / shade, 0, 1))[:, ::-1]   # BGR
     valid = vis.cpu().numpy() & (eyem < 0.3) & (hm < 0.3) & (badm < 0.2); wantfill = ((vis.cpu().numpy() & (eyem < 0.3)) | (~okt[tid2]).cpu().numpy()) & ~valid   # visible but lash / strand / hair: clean fill
+    if bool(_mvt.any()): wantfill = wantfill | (_mvt[sel][tid2].cpu().numpy() & ~valid & (eyem < 0.3)); print('EYEPAINT E21_FILL eye', e, 'moved-triangle texels filled', int((_mvt[sel][tid2].cpu().numpy() & ~valid).sum()))
     d3 = (P - ce).cpu().numpy(); dd = np.sqrt((d3[:, 0] / np.where(d3[:, 0] * np.sign(float(ce[0])) > 0, float(os.environ.get('PAINTOUT', '0.046')), 0.037)) ** 2 + ((d3[:, 1] - 0.005) / 0.027) ** 2); wgt = sstep(1.0, 0.72, dd)   # r20: wider on the temple side (texels the eyeball used to hide)
+    if bool(_mvt.any()): wgt = np.maximum(wgt, _mvt[sel][tid2].cpu().numpy().astype(wgt.dtype))   # r21 E21_FILL: sculpt-moved triangles are repainted wherever they lie (also outside the patch ellipse: formerly hidden texels dragged into view = the stripe fan)
     yv, xv = np.nonzero(cov.cpu().numpy()); yi = H - 1 - yv   # image row of each covered texel, same order as P
     newc = np.zeros((H, W, 3), np.float32); kn = np.zeros((H, W), np.float32); wim = np.zeros((H, W), np.float32); reg = np.zeros((H, W), np.float32)
     newc[yi, xv] = alb; kn[yi, xv] = valid.astype(np.float32); wim[yi, xv] = wgt; reg[yi, xv] = 1.0

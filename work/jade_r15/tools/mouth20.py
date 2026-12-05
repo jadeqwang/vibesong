@@ -13,6 +13,7 @@ from r15lib import *
 TAG = sys.argv[1]; A = dict(a.split('=') for a in sys.argv[2:] if '=' in a)
 BACK = float(A.get('back', 0.045)); TOP = float(A.get('top', 4.0)); R_FALL = float(A.get('fall', 60)); SM_IT = int(A.get('smooth', 8)); ITERS = int(A.get('iters', 3)); GROW = float(A.get('grow', 1.0))
 if 'look' in sys.argv:   # build stage (after the texture steps, before apply_fit): dark cavity swatch for the mouth bag + paint_mouth shader for teeth / tongue
+    if os.environ.get('M21_MOUTHLOOK'): A.setdefault('r0', '-0.10'); A.setdefault('rspan', '0.30')   # r21: the sock starts mostly dark at the lip border (its big first-ring triangles read as lit brown facets); the gum sheet starts further left on the ramp (fitlib M21_GUMUV)
     tp = f'{W15}/build/{TAG}_tex_final.png'; tex = cv2.imread(tp); H_, W_ = tex.shape[:2]; from fitlib import SW
     x, y = int(SW['inner'][0] * W_), int((1 - SW['inner'][1]) * H_); sc = W_ / 2048.0
     lipc = np.array([int(v) for v in A.get('lipc', '78,100,178').split(',')], np.float32); cav = np.array([int(v) for v in A.get('cav', '6,12,45').split(',')], np.float32)   # BGR
@@ -23,6 +24,8 @@ if 'look' in sys.argv:   # build stage (after the texture steps, before apply_fi
     lp = f'{W15}/build/{TAG}_look.json'; L = json.load(open(lp))
     L['MH_Teeth'] = dict(shader='paint_mouth', col=[0.86, 0.80, 0.76], dark=[0.17, 0.05, 0.03], form=0.22, form_pow=1.5, depth0=0.15, depth1=1.0, depth_amount=0.9)
     L['MH_Tongue'] = dict(shader='paint_mouth', col=[0.74, 0.39, 0.36], dark=[0.20, 0.06, 0.04], form=0.30, form_pow=1.0, depth0=0.0, depth1=1.0, depth_amount=0.85)
+    if os.environ.get('M21_MOUTHLOOK'):   # r21 mouth: whiter teeth with less form shade (the drawing shows one bright band), tongue with median groove + soft sheen
+        L['MH_Teeth'].update(col=[0.93, 0.90, 0.88], form=0.12); L['MH_Tongue'].update(col=[0.84, 0.47, 0.46], depth_amount=0.75, groove=float(A.get('groove', 0.22)), groove_w=0.07, sheen=float(A.get('sheen', 0.10)))
     json.dump(L, open(lp, 'w'), indent=1); print('MOUTH20 look', TAG, 'cavity swatch + teeth/tongue look written'); sys.exit(0)
 fp = f'{W15}/build/{TAG}_fit.npz'; xp = f'{W15}/build/{TAG}_xkeys.npz'; fb = fp.replace('_fit.npz', '_fit_premouth.npz'); xb = xp.replace('_xkeys.npz', '_xkeys_premouth.npz')
 if not os.path.exists(fb): shutil.copy(fp, fb); shutil.copy(xp, xb)
@@ -96,6 +99,8 @@ def harmonic(d, it=80):
         s_ = np.zeros_like(d); np.add.at(s_, Ein[:, 0], d[Ein[:, 1]]); d[inr] = (s_ / np.maximum(degin, 1))[inr]
     return d
 ztri = tri[skin_t]; ztri = ztri[zone_v[ztri].all(1)]
+GUM21 = np.zeros((0, 3), tri.dtype)   # r21 (env M21_RIM, tools/liprim21.py): the rebuilt inner lip sheet is visible inside the opening: it counts as opening, not as lip
+if os.environ.get('M21_RIM') and os.path.exists(f'{W15}/build/{TAG}_rim21.npz'): _g = np.load(f'{W15}/build/{TAG}_rim21.npz')['gum']; _z = skin_t & zone_v[tri].all(1); ztri = tri[_z & ~_g]; GUM21 = tri[_z & _g]
 INLIP = [78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308, 415, 310, 311, 312, 13, 82, 81, 80, 191]
 SS = 4; HW = 160; TH = np.radians(np.arange(360))
 def radii(mask, c):
@@ -120,7 +125,7 @@ for xn, view in (('x_sing', 'head_front_sing'), ('x_surprised', 'head_front_surp
     dm = np.zeros((2 * HW * SS, 2 * HW * SS), np.uint8); cv2.fillPoly(dm, [np.round((poly - org) * SS).astype(np.int32)], 1)
     def hole(V):
         """lip opening = pixels whose front-most front-facing surface is the mouth bag (painter's z-buffer over skin + bag triangles, like Godot's cull_back)"""
-        V = bag_place(V); p = (proj(V) - org) * SS; lab_ = np.zeros((2 * HW * SS, 2 * HW * SS), np.uint8); bt = tri[inner_t]; bt = bt[np.isin(bt, bag).all(1)]
+        V = bag_place(V); p = (proj(V) - org) * SS; lab_ = np.zeros((2 * HW * SS, 2 * HW * SS), np.uint8); bt = tri[inner_t]; bt = bt[np.isin(bt, bag).all(1)]; bt = np.concatenate([bt, GUM21])
         allt = np.concatenate([ztri, bt]); kind = np.concatenate([np.ones(len(ztri), np.uint8), np.full(len(bt), 2, np.uint8)])
         a_, b_, c_ = p[allt[:, 0]], p[allt[:, 1]], p[allt[:, 2]]; sa = (b_[:, 0] - a_[:, 0]) * (c_[:, 1] - a_[:, 1]) - (b_[:, 1] - a_[:, 1]) * (c_[:, 0] - a_[:, 0])
         front = sa * np.sign(np.median(sa[:len(ztri)])) > 0; dep = V[allt][:, :, 2].mean(1); o_ = np.argsort(dep)

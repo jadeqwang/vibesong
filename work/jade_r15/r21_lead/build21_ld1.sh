@@ -1,0 +1,44 @@
+#!/bin/bash
+# build21.sh TAG eyes=1,0 closedcards : r21 MERGED build (after ./prep21.sh TAG) = build20 + mouth M21_ (rim uv island, lippaint21, teeth/tongue) + eyes E21_PIV (+ brow gain) + skin (view-gated neck shadow: skinclean neckgate, neckalpha21 LAST texture step)
+#   + eyes   (NOEYES=1 off): tools/eyeauth20.py (clean eyeball, SKINOUT) + tools/eyepaint20.py (per-view eye cards front + both 3/4)
+#   + mouth  (NOMOUTH=1 off): MOUTH20=1 muzzle uv island / interior swatch / seam match (fitlib.new_uvs, nosepaint), zone sets $MZ20
+#   + open mouths (NOOM=1 off): OM20=1 cavity swatch ramp, [NOLIPBAKE=1 off] inner-lip bake, teeth + tongue placement (mouth20_bl)
+#   + skin   (NOSKINCLEAN=1 off): tools/skinclean.py $SKINCLEAN (default do=neck,lines; do=hair,neck,lines = hair shadow out of the skin)
+#   + INNERDARK=1: export_fit paints the mouth-bag swatch dark again (commented out by accident since r19)
+export TMPDIR=/home/jade/Documents/vibesong/work/jade_r15/tmp; mkdir -p $TMPDIR
+cd /home/jade/Documents/vibesong/work/jade_r15; T=$1; shift
+export HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_h12.json} HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_h12.blend}
+export NOSEUV=1 INNERDARK=1 MZ20=${MZ20:-$PWD/build/mouth20_zone_b.npz}
+[ -z "$NOMOUTH" ] && export MOUTH20=1 MOUTHFLAT=1
+[ -z "$NOOM" ] && export OM20=1
+if [ -z "$NOEYES" ]; then export EYEHOLE=${EYEHOLE:-mp} EYEHOLEERODE=${EYEHOLEERODE:-4} EYEREACH=${EYEREACH:-5} SKINOUT=${SKINOUT:-1} CARDVIEWS=${CARDVIEWS:-head_front,head_q34_l,head_q34_r}; fi
+export E21_PIV=$PWD/build/${T}_eyepiv.npz HOLEGROW=${HOLEGROW:-0} SKINGROW=${SKINGROW:-8}; [ -z "$NOBROW21" ] && export E21_BROWGAIN=${E21_BROWGAIN:-0.8} E21_BROWSIG=${E21_BROWSIG:-0.6}
+rm -f build/${T}_neckmask.png
+SKINCLEAN=${SKINCLEAN:-do=hair,neck,lines neckgate=0.3 neckkeep=1 neckshc=0.5 neckamt=0.8 neckyaw0=8 neckyaw1=32}; SKCNPZ=${SKCNPZ:-build/n1_base.npz}
+F='handlers\|faceit\|arp_\|uvpack'; G='^W0|^I0|^INFO|^WARNING|^E0|^===|third_party|Warn|warn|hair surface'
+[ -z "$M21_NORIMUV" ] && [ -f build/${T}_rim21.npz ] && export M21_RIMUV=$PWD/build/${T}_rim21.npz M21_GUMUV=1 NOLIPBAKE=1   # r21 mouth: rim grid uv island + gum on the swatch ramp; the r20 lip bake is replaced by lippaint21
+[ -z "$M21_NOTEETH" ] && export M21_MOUTHLOOK=1 && OM20BL="tflat=1 tgap=1.12 tround=1 lscale=0.5 lback=0.021 $OM20BL"   # r21 mouth: even tooth band, rounded tongue, whiter teeth / pinker tongue look
+BL=~/opt/blender-4.5.17-linux-x64/blender; L="flock /tmp/vibesong-gpu.lock"
+$L .venv/bin/python tools/export_fit.py $T 2>&1 | grep -E "^EXPORT|Error|line [0-9]"
+[ -n "$SKINFIRST" ] && [ -z "$NOSKINCLEAN" ] && $L .venv/bin/python tools/skinclean.py $T $SKINFIRST hairnpz=$SKCNPZ 2>&1 | grep -E "^SKINCLEAN|Error|line [0-9]"   # order B test: hair cleanup BEFORE the eye paint
+if [ -z "$NOEYES" ]; then
+$L .venv/bin/python tools/${EYEAUTHTOOL:-eyeauth20}.py $T 2>&1 | grep -E "^EYEAUTH.*done|Error|line [0-9]"
+$L .venv/bin/python tools/eyepaint20.py $T fresh "$@" 2>&1 | grep -E "^EYEPAINT|Error|line [0-9]"
+else
+$L .venv/bin/python tools/eyepaint.py $T fresh "$@" 2>&1 | grep -E "^EYEPAINT|Error|line [0-9]"
+fi
+$L .venv/bin/python tools/viewpaint.py $T 2>&1 | grep -E "^VIEWPAINT neck|Error|line [0-9]"
+$L .venv/bin/python tools/sidecard.py $T 2>&1 | grep -E "^SIDECARD.*total|Error|line [0-9]"
+[ -z "$NOTONE" ] && $L .venv/bin/python tools/tonefix.py $T $TONEARGS 2>&1 | grep -E "^TONEFIX.*done|Error|line [0-9]" | cut -c1-80
+[ -z "$NONOSE" ] && $L .venv/bin/python tools/nosepaint.py $T 2>&1 | grep -E "^NOSEPAINT|Error|line [0-9]"
+[ -z "$NOSKINCLEAN" ] && $L .venv/bin/python tools/skinclean.py $T $SKINCLEAN hairnpz=$SKCNPZ 2>&1 | grep -E "^SKINCLEAN|Error|line [0-9]"
+[ -z "$M21_NOLIPPAINT" ] && [ -f build/${T}_rim21.npz ] && $L .venv/bin/python tools/lippaint21.py $T $M21_LIPPAINT 2>&1 | grep -E "^LIPPAINT21|Error|line [0-9]"   # r21 mouth: rim texels repainted on the rebuilt rim
+[ -n "$OM20" ] && .venv/bin/python tools/mouth20.py $T look $OM20LOOK 2>&1 | grep -E "^MOUTH20|Error|line [0-9]"
+[ -n "$OM20" ] && [ -z "$NOLIPBAKE" ] && .venv/bin/python tools/mouth20_bake.py $T $LIPBAKE 2>&1 | grep -E "^MOUTH20BAKE|Error|line [0-9]"
+[ -f build/${T}_neckmask.png ] && .venv/bin/python tools/neckalpha21.py $T 2>&1 | grep -E "^NECKALPHA|Error|line [0-9]"   # r21 skin: neck mask -> texture alpha; must stay the LAST texture step
+$BL -b ../jade_r13_mh/build/jade_r13d.blend -P tools/apply_fit.py -- $T 2>&1 | grep -E "^APPLIED|^LASH|Error|line [0-9]" | grep -v "$F" | cut -c1-400
+[ -f build/${T}_xkeys.npz ] && $BL -b build/$T.blend -P tools/add_xkeys.py -- $T 2>&1 | grep -E "^XKEYS|Error|line [0-9]" | grep -v "$F" | cut -c1-300
+[ -n "$OM20" ] && $BL -b build/$T.blend -P tools/mouth20_bl.py -- $T $OM20BL 2>&1 | grep -E "^MOUTH20BL|Error|line [0-9]" | grep -v "$F" | cut -c1-300
+[ -z "$NOJAWSUB" ] && $BL -b build/$T.blend -P tools/jawsub.py -- $T $JAWSUB 2>&1 | grep -E "^JAWSUB exported|Error|line [0-9]" | grep -v "$F" | cut -c1-400
+$BL -b build/$T.blend -P tools/export_base.py -- $PWD/build/${T}_base.npz 2>&1 | grep -E "Error|line [0-9]" | grep -v "$F" | cut -c1-300
+.venv/bin/python metric/run15.py $T 2>&1 | grep -v -E "$G"

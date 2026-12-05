@@ -141,6 +141,21 @@ def new_uvs(D):
             if len(pk): uv[pk] = vuv[zvi[_KD(b['V'][zvi]).query(b['V'][tri[pk]].reshape(-1, 3))[1]]].reshape(-1, 3, 2)
         uv[lip_line_tris(b)] = np.array([0.975, 0.03])
         if os.environ.get('MOUTH20') and len(tri) == 15772 and 'camo' in mz.files and mz['camo'].any(): uv[mz['camo']] = camo_uv   # r19: the lip-contact triangles (first ring round the mouth bag) all sample ONE swatch = the drawn parting-line colour (their folded texels overlapped lip highlights: white line in the parting)
+    if os.environ.get('M21_RIMUV') and os.path.exists(os.environ['M21_RIMUV']) and len(tri) == 15772:   # r21 mouth (tools/liprim21.py grid): the lip rim rings H..A overlap each other in the
+        # spherical uv (43 % of the rim texels are shared by 2+ triangles: stamps, pale strips, ragged seam). They get their own GRID island (u = column along the loop,
+        # v = ring; lower lip band and upper lip band, cut at the two mouth corners) in the free strip u .195-.34, v .025-.175. Painted by tools/lippaint21.py.
+        # M21_GUMUV: the rebuilt lower inner-lip sheet samples the inner swatch ramp (lip-line colour at the rim -> cavity dark), by row.
+        _R = np.load(os.environ['M21_RIMUV']); _HL, _OUT, _INN = _R['HL'], _R['OUT'], _R['INN']; _nv = len(b['V']); _col = np.full(_nv, -1); _rng = np.full(_nv, -1)
+        _col[_HL] = np.arange(38); _rng[_HL] = 0
+        for _r in range(7): _col[_OUT[:, _r]] = np.arange(38); _rng[_OUT[:, _r]] = _r + 1
+        _sk = np.isin(mat, [mats.index('MH_Skin'), mats.index('MH_Face')]); _rim = _sk & (_col[tri] >= 0).all(1) & ~_R['gum']; _C0 = int(os.environ.get('M21_RIMC0', 13)); _C1 = int(os.environ.get('M21_RIMC1', 12))
+        _s = (_col[tri[_rim]] - _C0) % 38; _wr = (_s.max(1) - _s.min(1)) > 19; _s = np.where(_wr[:, None] & (_s < 19), _s + 38, _s); _lowb = _s.max(1) <= _C1; _s = _s.astype(np.float64); _rg = _rng[tri[_rim]] / 7.0
+        _u = np.where(_lowb[:, None], _s / _C1, (_s - _C1) / (38.0 - _C1)); uv[_rim] = np.stack([0.197 + 0.141 * _u, np.where(_lowb[:, None], 0.027, 0.107) + 0.066 * _rg], -1)
+        if os.environ.get('M21_GUMUV'):
+            _row = np.full(_nv, 0.0); _tt = [0.15, 0.4, 0.65, 0.85, 1.0]
+            for _k in range(5): _row[_INN[:, _k]] = _tt[_k]
+            _row[_HL] = 0.0; _g = _R['gum'] & ~lip_line_tris(b)
+            uv[_g] = np.stack([SW['inner'][0] - 0.009 + 0.028 * _row[tri[_g]], np.full((int(_g.sum()), 3), SW['inner'][1])], -1)
     e = D['Eyes']; E = e['V']; et = e['tri']; euv = np.zeros((len(et), 3, 2))
     for s, u0 in ((1, 0.25), (-1, 0.75)):
         vm = E[:, 0] * s > 0; c = E[vm].mean(0); d = E - c; r = np.linalg.norm(d, axis=1) + 1e-9
@@ -231,6 +246,12 @@ class Scene:
     def eyes(s, ec, es, gaze):
         """ec (2,3) centres, es (2,) scale, gaze (2,) pitch,yaw (rad) shared by both eyes"""
         R = rot_xy(gaze[0], gaze[1]); out = torch.zeros_like(s.E0)
+        _pv = os.environ.get('E21_PIV')   # r21 eyes (off unless set AND the file exists): the eyeball turns about its SPHERE centre (piv) from a rest pose that has the fitted front gaze baked in
+        if _pv and os.path.exists(_pv):
+            _z = np.load(_pv); R0 = rot_xy(*T(_z['grest'])); piv = T(_z['piv'])
+            for i, m in enumerate((s.eye_side > 0.5, s.eye_side < 0.5)):
+                X0 = (s.E0 - s.ec0[i]) * es[i] @ R0.T + ec[i]; out = torch.where(m[:, None], ((X0 - piv[i]) * (T(_z['rad'])[:, None] if 'rad' in _z else 1.0)) @ R.T + piv[i], out)   # rad = per-vertex radial taper of the cap far outside the lid opening
+            return out
         for i, m in enumerate((s.eye_side > 0.5, s.eye_side < 0.5)):
             if es[i] < 0:   # r19 SPHERE MODE (flag = negative scale): a true sphere of radius |es| * R0 that turns about its own centre ec (the lids can wrap it; gaze slides, never pokes)
                 d = F.normalize(s.E0 - s.sc0[i], dim=1) * (s.sR0[i] * -es[i]); out = torch.where(m[:, None], d @ R.T + ec[i], out)

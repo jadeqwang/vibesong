@@ -167,7 +167,42 @@ if 'neck' in DO:
     zc = float(np.median(Vn[(wz > 0.8) & (Vn[:, 1] < 1.33)][:, 2])); az = np.degrees(np.arctan2(np.abs(Pi[..., 0]), Pi[..., 2] - zc)); frontness = sstep(fa('neckaz1', 55), fa('neckaz0', 20), az); kaz = fa('neckside', 0.10) + (1 - fa('neckside', 0.10)) * frontness
     model = srgb(base[None, None] * np.exp(-(np.clip(g1, 0, 1.0 * gA_top)[..., None] ** PW * cA)))[..., ::-1].astype(np.float32)   # BGR
     side = nblur(tex, zf, fa('sideblur', 14.0))[0]; fr_ = (fa('neckside', 0.10) + (1 - fa('neckside', 0.10)) * frontness)[..., None]; fr_ = fr_ * fa('neckmodel', 0.3); model = side * (1 - fr_) + model * fr_   # sides: what the profile drawings painted, low-passed (streak-free)
+    NG = fa('neckgate', -1.0)
+    model_r20 = model
+    if NG >= 0:   # r21 skin: VIEW-GATED neck shadow. The albedo carries only the share NG of the authored shadow at every azimuth (= the lit neck of the profile drawings); the rest
+        # is a shader term (paint_skin.gdshader neck_*): exp(-gate(camera yaw) * mask * neck_rgb), mask = build/TAG_neckmask.png -> alpha of the skin texture (tools/neckalpha21.py)
+        import json as _json
+        if fa('neckvert', 1) > 0:   # occlusion per VERTEX (smoothed over the mesh), interpolated: the per-texel bake leaves vertical streaks where the neck uv is stretched
+            gv = 1 - lvA
+            for _ in range(int(fa('necksm', 3))): gv = 0.5 * gv + 0.5 * (_A @ gv) / deg
+            sg2 = fa('neckblur2', 24.0); g1 = np.clip(cv2.GaussianBlur(fl(interp(gv[:, None].astype(np.float32)))[..., 0] * zf, (0, 0), sg2) / np.maximum(cv2.GaussianBlur(zf, (0, 0), sg2), 1e-6) - fAo, 0, None)   # wide blur: the neck triangles are long fans, linear interpolation alone shows them
+        gg = np.clip(g1, 0, 1.0 * gA_top) ** PW
+        if fa('neckshc', 1) > 0:   # the SH light already darkens skin that faces down (chin underside): take that off the authored amount or the chin rim gets a dark line
+            shn = st['sh'].astype(np.float64); n_ = Ni.astype(np.float64); bas = np.stack([np.ones_like(n_[..., 0]), n_[..., 1], n_[..., 2], n_[..., 0], n_[..., 0] * n_[..., 1], n_[..., 1] * n_[..., 2], 3 * n_[..., 2] ** 2 - 1, n_[..., 0] * n_[..., 2], n_[..., 0] ** 2 - n_[..., 1] ** 2], -1)
+            lum = np.clip((bas @ shn).mean(-1), 1e-3, None); nr_ = np.array([1, 0, 1.0, 0, 0, 0, 2.0, 0, 0]); lref = float((nr_ @ shn).mean()); ext = np.clip(-np.log(lum / lref), 0, None) * fa('neckshc', 1) * zf
+            ext = cv2.GaussianBlur(ext, (0, 0), sgb); tot = float(t_top.mean()) * gg / max(gA_top, 1e-3) ** PW; gg = gg * np.clip(tot - ext, 0, None) / np.maximum(tot, 1e-4)
+        model = srgb(base[None, None] * np.exp(-NG * gg[..., None] * cA))[..., ::-1].astype(np.float32)
+        if fa('neckprof', 1) > 0: model = side * (1 - kaz[..., None]) + model * kaz[..., None]   # sides of the neck keep what the profile drawings painted (low-passed)
+        KEEP = fa('neckkeep', 0) > 0; model = model_r20 if KEEP else model   # neckkeep=1: the albedo stays the r20 compromise (authored share neckmodel at the front, profile paint at the sides); the shader adds the rest
+        mk = np.clip(wzt, 0, 1) * fa('neckk', 1.0) * gg / max(gA_top, 1e-3) ** PW; mk = mk * (1 - fa('neckmodel', 0.3) * kaz) if KEEP else mk; cv2.imwrite(f'{W15}/build/{TAG}_neckmask.png', (255 * (1 - np.clip(mk, 0, 1))).round().astype(np.uint8))
+        pl_ = f'{W15}/build/{TAG}_look.json'; look = _json.load(open(pl_)); amt = (fa('neckamt', 1.0) if KEEP else (1 - NG)) * t_top
+        # the lower neck / body (class 'body', below the face island) samples one flat swatch: give it the shadow amount and the lit colour of the island's lower rim,
+        # so the neck does not step where the island ends
+        bt_ = S.cls['body'] & skin_t.cpu().numpy(); tn = tri.cpu().numpy(); vb_ = np.zeros(nV, bool); vb_[tn[bt_].ravel()] = True; vf_ = np.zeros(nV, bool); vf_[tn[sph].ravel()] = True; from scipy.spatial import cKDTree as _KD; vbo = vb_ & ~vf_; rim = vf_ & (Vn[:, 2] > -0.02) & (Vn[:, 1] < 1.36); rim[rim] = _KD(Vn[vbo]).query(Vn[rim])[0] < 0.004; print('SKINCLEAN', TAG, 'neck gate: rim verts', int(rim.sum()), 'body tris', int(bt_.sum()), flush=True)
+        if rim.any() and fa('neckswatch', 1) > 0:
+            uvr = S.buv.reshape(nT, 3, 2).cpu().numpy()[sph].reshape(-1, 2)[np.isin(tn[sph].ravel(), np.nonzero(rim)[0])]; rr = ((1 - uvr[:, 1]) * H).astype(int).clip(4, H - 1) - 3; cc = (uvr[:, 0] * W).astype(int).clip(0, W - 1)
+            mk_r = float(np.median(mk[rr, cc])); col_r = np.median(model[rr, cc], 0); x0_ = int((SW['body'][0] - 0.025) * W); x1_ = int((SW['body'][0] + 0.025) * W); y0_ = int((1 - SW['body'][1] - 0.025) * H); y1_ = int((1 - SW['body'][1] + 0.025) * H)
+            mkim = cv2.imread(f'{W15}/build/{TAG}_neckmask.png', 0); mkim[y0_:y1_, max(x0_, 0):x1_] = int(round(255 * (1 - mk_r))); cv2.imwrite(f'{W15}/build/{TAG}_neckmask.png', mkim); _swatch_fix = (y0_, y1_, max(x0_, 0), x1_, col_r)
+            print('SKINCLEAN', TAG, 'neck gate: body swatch mask %.2f colour' % mk_r, (col_r[::-1] * 255).round(0).tolist(), 'rim verts', int(rim.sum()), flush=True)
+        look['paint'].update(dict(grain_iso=fa('grainiso', 1.0), neck_amount=1.0, neck_r=round(float(amt[0]), 4), neck_g=round(float(amt[1]), 4), neck_b=round(float(amt[2]), 4), neck_yaw0=fa('neckyaw0', 35.0), neck_yaw1=fa('neckyaw1', 65.0))); _json.dump(look, open(pl_, 'w'), indent=1)
+        print('SKINCLEAN', TAG, 'neck gate: albedo share %.2f, shader log amounts' % NG, amt.round(3).tolist(), flush=True)
     m = (np.clip(wzt, 0, 1) * fa('neckk', 1.0))[..., None]; tex = tex * (1 - m) + model * m
+    if NG >= 0 and fa('neckpad', 1) > 0:   # r21: the texels just outside the island's lower border carry collar-black from the drawings (a black line): bilinear / mip sampling
+        # pulled it into the rim triangles as dark vertical streaks at the base of the neck. Pad the border with the neck colour.
+        padz = (cv2.dilate((wzt > 0.5).astype(np.uint8), np.ones((41, 41), np.uint8)) > 0) & ~cov; fp_ = fillfrom(tex, cf * (wzt > 0.5), (4, 10, 24)); tex[padz] = fp_[padz]
+        mkim = cv2.imread(f'{W15}/build/{TAG}_neckmask.png', 0).astype(np.float32); fm_ = fillfrom(np.dstack([mkim] * 3), cf * (wzt > 0.5), (4, 10, 24))[..., 0]; mkim[padz] = fm_[padz]; cv2.imwrite(f'{W15}/build/{TAG}_neckmask.png', mkim.round().astype(np.uint8))
+        print('SKINCLEAN', TAG, 'neck gate: padded border texels', int(padz.sum()), flush=True)
+    if '_swatch_fix' in globals(): tex[_swatch_fix[0]:_swatch_fix[1], _swatch_fix[2]:_swatch_fix[3]] = _swatch_fix[4]
     dbg += [x_[..., None].repeat(3, -1) for x_ in (aot, lvt, wzt)]
     print('SKINCLEAN', TAG, 'neck: texels', int(zm_.sum()), 'domeA p5/50/95 %.2f %.2f %.2f lobeB %.2f %.2f %.2f' % (*np.percentile(aot[zm_], [5, 50, 95]), *np.percentile(lvt[zm_], [5, 50, 95])), flush=True)
 if 'lines' in DO:
@@ -177,6 +212,23 @@ if 'lines' in DO:
     sm, _ = nblur(tex, cf * (1 - lm_), fa('linesig', 9.0)); wl = cv2.GaussianBlur(wl, (0, 0), 3) * fa('linek', 1.0); tex = tex * (1 - wl[..., None]) + sm * wl[..., None]
     dbg += [wl[..., None].repeat(3, -1)]
     print('SKINCLEAN', TAG, 'lines: texels smoothed', int((wl > 0.5).sum()), 'lip bottom y %.3f' % lipy, flush=True)
+if 'alar' in DO:
+    # r21: nostril-wing scratch lines seen in 3/4 = thin pale / dark slivers in the albedo at the alar crease (steep fold triangles of the muzzle uv island and its rim).
+    # Despeckle only: inside a 3D box round each wing, texels that differ from a median-smoothed copy are replaced by it; smooth form shading stays.
+    sel2 = torch.nonzero(T(nzm & skin_t.cpu().numpy(), torch.bool))[:, 0]; Pi2 = np.zeros_like(Pi); cov2 = np.zeros_like(cov)
+    if len(sel2):
+        cuv2 = S.buv.reshape(nT, 3, 2)[sel2].reshape(-1, 2); cl2 = torch.cat([cuv2 * 2 - 1, torch.zeros_like(cuv2[:, :1]), torch.ones_like(cuv2[:, :1])], 1); ti2 = torch.arange(len(sel2) * 3, device=DEV).reshape(-1, 3).int()
+        r2, _ = dr.rasterize(ctx(), cl2[None], ti2, (H, W)); a2, _ = dr.interpolate(Vb[tri[sel2]].reshape(-1, 3).contiguous()[None], r2, ti2); cov2 = fl(r2[0, ..., 3] > 0); Pi2 = fl(a2[0])
+    Pa = np.where(cov2[..., None], Pi2, Pi); ca = cov | cov2; ax = np.abs(Pa[..., 0])
+    box = ca * sstep(fa('alarx0', 0.009), fa('alarx0', 0.009) + 0.003, ax) * sstep(fa('alarx1', 0.032), fa('alarx1', 0.032) - 0.004, ax) * sstep(fa('alary0', 1.418), fa('alary0', 1.418) + 0.003, Pa[..., 1]) * sstep(fa('alary1', 1.452), fa('alary1', 1.452) - 0.004, Pa[..., 1]) * (Pa[..., 2] > fa('alarz', 0.080))
+    t8 = (tex * 255).clip(0, 255).astype(np.uint8); med = cv2.GaussianBlur(cv2.medianBlur(t8, int(fa('alarmed', 13))), (0, 0), 1.5).astype(np.float32) / 255.0
+    dE_ = np.linalg.norm(lab(tex) - lab(med), axis=-1); wa = cv2.GaussianBlur(sstep(fa('alarthr', 1.5), fa('alarthr', 1.5) * 2.5, dE_) * box, (0, 0), 1.0) * fa('alark', 1.0); tex = tex * (1 - wa[..., None]) + med * wa[..., None]
+    if fa('alarsm', 8.0) > 0:   # magenta probe (alarmag=1): the scratches are sphere-island triangles standing steep to the uv sphere at the alar crease (sliver uvs, a few texels
+        # smeared over millimetres). A smeared sample of a smooth field is smooth: low-pass the sphere-island texels of the box (uncovered sliver texels included).
+        bs = cv2.dilate(((box > 0.3) & ~cov2).astype(np.float32), np.ones((9, 9), np.uint8)) * (~cov2); w2 = cv2.GaussianBlur(bs, (0, 0), 3.0) * (~cov2); sm2, _ = nblur(tex, (~cov2).astype(np.float32), fa('alarsm', 8.0)); tex = tex * (1 - w2[..., None]) + sm2 * w2[..., None]
+    if fa('alarmag', 0) > 0: tex[(box > 0.5) & cov2] = (1.0, 0.0, 1.0); tex[(box > 0.5) & cov & ~cov2] = (1.0, 1.0, 0.0)   # probe: nose-island texels magenta, sphere-island texels cyan
+    dbg += [box[..., None].repeat(3, -1), wa[..., None].repeat(3, -1)]
+    print('SKINCLEAN', TAG, 'alar: box texels', int((box > 0.5).sum()), 'despeckled', int((wa > 0.5).sum()), 'nose-island texels in box', int(((box > 0.5) & cov2).sum()), flush=True)
 cv2.imwrite(pt, (tex * 255).clip(0, 255).astype(np.uint8))
 post_ims = preview(tex, 'post'); o = f'{W15}/log/skinclean_{TAG}'
 cv2.imwrite(f'{o}/sheet.jpg', (np.vstack([np.hstack(pre_ims[:3]), np.hstack(post_ims[:3])]) * 255).clip(0, 255).astype(np.uint8))

@@ -43,6 +43,18 @@ def teeth(k, a):
     U, L = bpos(k, iU), bpos(k, iL); out = np.zeros_like(P)
     Cu = np.array([0.0, U[1] + BACK0 + (BACK1 - BACK0) * a, U[2] + HIDE + (-SHOW - HIDE) * a]); Cl = np.array([0.0, L[1] + g('lback', 0.016), L[2] - LOW])
     out[up] = Cu + S * (P[up] - C0u); out[~up] = Cl + S * g('lscale', 0.6) * (P[~up] - C0l); return out   # lower teeth small + tucked: full size, the lower gum arch cut through the chin groove (dark V under the lip)
+TFLAT, TGAP, TRISE = g('tflat', 0.0), g('tgap', 1.0), g('trise', 0.0015)   # r21 mouth (default off): every upper tooth's edge on one smile curve (MakeHuman canines hang lower = fangs), teeth widened to close the black gaps
+_teeth0 = teeth
+def teeth(k, a):
+    out = _teeth0(k, a)
+    if TFLAT <= 0 and TGAP == 1.0: return out
+    U = bpos(k, iU); zin = min(out[c, 2].min() for c in inc)
+    for c in parts:
+        if not (50 <= len(c) <= 70): continue
+        cx = out[c, 0].mean()
+        if TGAP != 1.0: out[c, 0] = cx + (out[c, 0] - cx) * TGAP; cy = out[c, 1].mean(); out[c, 1] = cy + (out[c, 1] - cy) * (1 + 0.5 * (TGAP - 1))
+        if TFLAT > 0: out[c, 2] += TFLAT * ((zin + TRISE * (cx / 0.02) ** 2) - out[c, 2].min())
+    return out
 B0 = teeth('Basis', 0.0)
 for kb in kbs: kb.data.foreach_set('co', (B0 if kb == kbs[0] else teeth(kb.name, OPEN.get(kb.name, 0.0))).reshape(-1))
 me.vertices.foreach_set('co', B0.reshape(-1)); yf = B0[up, 1].min(); setuv(me, np.clip((B0[:, 1] - yf) / g('tdepth', 0.022), 0, 1)); me.update()
@@ -52,9 +64,20 @@ y0 = P[:, 1].min(); z0 = P[P[:, 1] < y0 + 0.008, 2].max(); T0 = np.array([0.0, y
 def tongue(k, a):
     L = bpos(k, iL); C = np.array([0.0, L[1] + TY0 + (TY1 - TY0) * a, L[2] - TZ0 + (TZ0 - TZ1) * a]); q = P - T0
     return C + np.stack([q[:, 0] * g('twide', 1.7), q[:, 1] * TL, q[:, 2] * TT + TK * a * q[:, 1] * TL], 1)
+TROUND = g('tround', 0.0)   # r21 mouth (default off): the tongue was a flat slab: round tip outline, domed top with drooping edges, median groove; uv.y = across (shader groove shade)
+_tongue0 = tongue; _q = P - T0; _hw = np.abs(_q[:, 0]).max() + 1e-9; _top = _q[:, 2] > np.median(_q[:, 2]); _xn = _q[:, 0] / _hw
+def tongue(k, a):
+    out = _tongue0(k, a)
+    if TROUND <= 0: return out
+    Y = _q[:, 1] * TL; t_ = np.clip(Y / g('ttipr', 0.010), 0, 1); sx = np.maximum(np.sqrt(t_ * (2 - t_)), 0.3); cx = 0.0
+    out[:, 0] = cx + (out[:, 0] - cx) * (1 + TROUND * (sx - 1))
+    out[:, 2] += TROUND * (np.where(_top, g('tdome', 0.0025) * (1 - _xn ** 2), 0.0) - g('tdroop', 0.0018) * _xn ** 2 - np.where(_top, g('tgroove', 0.0008) * np.exp(-(_q[:, 0] * g('twide', 1.7) / 0.002) ** 2) * np.clip(Y / 0.006, 0, 1), 0.0))
+    return out
 B0 = tongue('Basis', 0.0)
 for kb in kbs: kb.data.foreach_set('co', (B0 if kb == kbs[0] else tongue(kb.name, OPEN.get(kb.name, 0.0))).reshape(-1))
 me.vertices.foreach_set('co', B0.reshape(-1)); setuv(me, np.clip((B0[:, 1] - B0[:, 1].min()) / g('gdepth', 0.03), 0, 1)); me.update()
+if TROUND > 0:
+    uvl = np.zeros(len(me.loops) * 2); me.uv_layers[0].data.foreach_get('uv', uvl); uvl = uvl.reshape(-1, 2); lv2 = np.zeros(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv2); uvl[:, 1] = 0.5 + 0.5 * _xn[lv2]; me.uv_layers[0].data.foreach_set('uv', uvl.reshape(-1)); me.update()
 print('MOUTH20BL tongue tip', T0.round(4), 'len mm', round(float(np.ptp(B0[:, 1]) * 1000), 1))
 bpy.ops.wm.save_mainfile()
 for ob in bpy.data.objects: ob.select_set(ob.type in ('MESH', 'ARMATURE'))
