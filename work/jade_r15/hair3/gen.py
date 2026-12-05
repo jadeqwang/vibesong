@@ -378,18 +378,51 @@ def sheet_strand(bw, inset=0.0):
     lo = byz(Kl) * (1 - w) + byz(Sl) * w; lo = lo + nout(lo) * bel
     return ear_clear(lap(np.concatenate([up, lo]), 5))
 
+# r12 per-side curtain edge: the solid mass edge RETREATS from the face over the temple (kretL / kretR metres at K index kr_c, zero outside kr_a..kr_b) so a skin crescent opens between the mass and the
+# side-bang lock, which stays on the pre-retreat edge frame (K0u / Ko0). Drawings: on the character's left the gap is wide, on the right the mass comes in to the lock.
+def kframe(Ku):
+    Kt_ = np.gradient(Ku, axis=0); Kt_ /= np.linalg.norm(Kt_, axis=1, keepdims=True)
+    Kn_ = np.array([np.array(bvh_skin.find_nearest(Vector(p))[1]) for p in Ku]); Kn_ = lap(Kn_, 3); Ko_ = np.cross(Kn_, Kt_); Ko_ /= np.maximum(np.linalg.norm(Ko_, axis=1, keepdims=True), 1e-9)
+    Ko_ *= np.sign(Ko_ @ np.array([-0.6, 0.0, -1.0]))[:, None]; Ko_ = lap(Ko_, 2); Ko_ /= np.linalg.norm(Ko_, axis=1, keepdims=True)   # in the skin plane, out of the hair onto the face (towards the midline / down)
+    return Kt_, Kn_, Ko_, np.array([bvh_skin.find_nearest(Vector(p))[3] for p in Ku])
+K0u = sheet_strand(0.0)[:40]; Kt0, Kn0, Ko0, Kd0 = kframe(K0u); KSIDE = {}
 for side in (1, -1):
+    amt = P.get('kretL' if side > 0 else 'kretR', P.get('kret', 0.0)); KBs, KFs = KB.copy(), KF.copy()
+    if amt:
+        ii = np.arange(40); bump = sstep(P.get('kr_a', 9.0), P.get('kr_a', 9.0) + P.get('kr_r', 5.0), ii) * sstep(P.get('kr_b', 25.0), P.get('kr_b', 25.0) - P.get('kr_f', 5.0), ii)
+        for K_ in (KBs, KFs):   # smooth displacement in the skin plane, then a smooth height correction along the SMOOTHED normals (per-point nearest-face snapping left a stair-stepped hem)
+            Kq = K_[:40] - Ko0 * (amt * bump)[:, None]; dh = np.zeros(40)
+            for i_ in range(40):
+                if bump[i_] <= 0: continue
+                loc, nr, _, dist = bvh_skin.find_nearest(Vector(Kq[i_])); dh[i_] = max(Kd0[i_], 0.0012) - float((Kq[i_] - np.array(loc)) @ Kn0[i_])
+            dh = lap(dh[:, None], int(P.get('kr_sm', 3)))[:, 0]; K_[:40] = Kq + Kn0 * dh[:, None]
+    if P.get('k12sm', 0):   # the guide has a kink at index 20-21 (hug's fixed end point; height over the skin .5 -> 2 mm): a notch in the hem once the edge is solid
+        ht = lap(np.maximum(Kd0, 0.0014)[:, None], 4)[:, 0]   # smooth target height over the skin
+        for K_ in (KBs, KFs):
+            K_[14:29] = lap(K_[14:29], int(P['k12sm']), keep=[0, 14])
+            for it_ in range(2):
+                dh = np.zeros(40)
+                for i_ in range(13, 30):
+                    loc, nr, _, dist = bvh_skin.find_nearest(Vector(K_[i_])); dh[i_] = ht[i_] - float((K_[i_] - np.array(loc)) @ Kn0[i_])
+                K_[:40] += Kn0 * lap(dh[:, None], 1)[:, 0][:, None]
+    if P.get('kdump', 0): print('K12', side, 'bend mm', np.round(np.linalg.norm(KBs[:38] - 2 * KBs[1:39] + KBs[2:40], axis=1) * 1000, 1).tolist(), 'base', np.round(np.linalg.norm(KB[:38] - 2 * KB[1:39] + KB[2:40], axis=1) * 1000, 1).tolist())
+    KSIDE[side] = (KBs, KFs)
+KB0_, KF0_ = KB, KF
+
+for side in (1, -1):
+    KB, KF = KSIDE[side]
     # shell (inset under the locks)
     sh = [strand(q, P['shell_in'], sway=0.0, n=NR, **(dict(tipz=P['tipz'] + 0.055 * float(np.modf(np.sin(iq_ * 12.9898) * 43758.5453)[0] % 1.0)) if TP else {})) for iq_, q in enumerate(qs)]   # r11 tips: ragged shell end (was one level cut at tipz)
     rs_ = P.get('rootsink', 0.0028); sh = [s_ - nout(s_) * (rs_ * (1 - sstep(0.0, 0.06, arclen(s_))))[:, None] for s_ in sh]   # r5: under the lock roots at the part (the shell was level with them there: z-fight dashes once the hair is lit)
     add_sheet(sh, side, tag=1, u0=3.0 if side > 0 else 11.0, **(dict(fade=0.07, lo=0.0) if TP else {}))
     # curtain sheet
-    cs = [resample(curt_cut(sheet_strand(b, P['shell_in'] * b), 1.425 - CUTDZ + (P.get('c9', 0) * [0.0, 0.014, 0.004, 0.018, 0.008, 0.016, 0.002, 0.012, 0.006][kb_])), 36) for kb_, b in enumerate(np.linspace(0, 1, 9))]   # r9 c9: the tucked sheet ended in one level cut (a dark rectangle behind the ear from the front): ragged end heights + full alpha fade
+    cs = [resample(curt_cut(sheet_strand(b, P['shell_in'] * b), 1.425 - CUTDZ + (P.get('c9', 0) * [0.0, 0.014, 0.004, 0.018, 0.008, 0.016, 0.002, 0.012, 0.006][kb_])), int(P.get('sheet_rows', 36))) for kb_, b in enumerate(np.linspace(0, 1, 9))]   # r9 c9: the tucked sheet ended in one level cut (a dark rectangle behind the ear from the front): ragged end heights + full alpha fade
     cs = [c_ - nout(c_) * (rs_ * sstep(0.0, 0.3, b_) * (1 - sstep(0.0, 0.06, arclen(c_))))[:, None] for c_, b_ in zip(cs, np.linspace(0, 1, 9))]
     add_sheet(cs, side, tag=2, u0=0.0 if side > 0 else 8.0, edge_lo=P.get('shelo', 0.06), **(dict(fade=0.05, lo=0.0) if P.get('c9', 0) else {}))
 
 if P['locks']:
     for side in (1, -1):
+        KB, KF = KSIDE[side]
         r = np.random.default_rng(int(P['seed']) * 10 + (side > 0)); r4 = np.random.default_rng(int(P['seed']) * 131 + (side > 0)); RT11 = globals().setdefault('RT11', {}); RT11[side] = np.random.default_rng(int(P['seed']) * 1213 + (side > 0))
         # locks over the shell
         nl = int(P['lock_n']); base = (np.arange(nl) + 0.5) / nl
@@ -412,8 +445,9 @@ if P['locks']:
             pl = CP[j + 1]
             # r4 fan: where the curtain locks converge on the part their width follows the local spacing (no stacked full-width roots z-fighting into card rectangles)
             sp = 0.5 * (np.linalg.norm(CP[j + 1] - CP[j], axis=1) + np.linalg.norm(CP[j + 2] - CP[j + 1], axis=1)); kk_ = len(curt_cut(pl, [1.452, 1.44, 1.432, 1.425, 1.418, 1.41, 1.405][j] - CUTDZ, sink=0.009, Ls=0.06))
-            d_ = arclen(pl[:kk_]); sp = np.interp(np.linspace(0, d_[-1], 30), d_, sp[:kk_]); wv_ = np.minimum(CW[j], P.get('fan', 1.9) * sp + 0.0015); tv_ = CT[j] * np.clip(wv_ / CW[j], 0.3, 1)
-            pl = resample(curt_cut(pl, [1.452, 1.44, 1.432, 1.425, 1.418, 1.41, 1.405][j] - CUTDZ, sink=0.009, Ls=0.06), 30)
+            NJ12 = int(P.get('edge_rows', 30)) if j == 0 else 30   # r12 edge_rows: the face-edge lock had 1 cm rows = a polygonal temple edge
+            d_ = arclen(pl[:kk_]); sp = np.interp(np.linspace(0, d_[-1], NJ12), d_, sp[:kk_]); wv_ = np.minimum(CW[j], P.get('fan', 1.9) * sp + 0.0015); tv_ = CT[j] * np.clip(wv_ / CW[j], 0.3, 1)
+            pl = resample(curt_cut(pl, [1.452, 1.44, 1.432, 1.425, 1.418, 1.41, 1.405][j] - CUTDZ, sink=0.009, Ls=0.06), NJ12)
             if j == 0: tv_ = tv_ * (1 - P.get('lipflat', 0.6) * sstep(-0.085, -0.055, pl[:, 1]))   # r7: the face-edge lock was a round tube above the ear (a lit lip with a hard lower edge)
             add_lock(pl, wv_, tv_, side, tag=4,
                      taper=0.30, root_taper=0.10, lift=0.0005 + 0.001 * j, edge_lo=((P.get('elo', 0.18) + (P.get('hem_lo', P.get('elo', 0.18)) - P.get('elo', 0.18)) * sstep(-0.085, -0.055, pl[:, 1])) if j == 0 else None),   # r9 hem_lo: softer (see-through) hem edge from the temple back over the ear
@@ -535,8 +569,10 @@ Ko *= np.sign(Ko @ np.array([-0.6, 0.0, -1.0]))[:, None]; Ko = lap(Ko, 2); Ko /=
 Kd = np.array([bvh_skin.find_nearest(Vector(p))[3] for p in Ku40])                                                               # edge height over the skin
 print('KD', (Kd * 1000).round(1).tolist()); Kf = np.linspace(0, 39, 157); Kfine = np.stack([np.interp(Kf, np.arange(40), Ku40[:, c]) for c in range(3)], 1)
 def kat(f, A_=None): A_ = Ku40 if A_ is None else A_; return np.stack([np.interp(f, np.arange(40), A_[:, c]) for c in range(3)], -1)
+if P.get('kdump', 0): np.savez(H3 + f'/out/{TAG}_K.npz', Ku40=Ku40, Ko=Ko, Kt=Kt, Kn=Kn, Kd=Kd)   # r12: curtain edge frame for tm12.py
 if P['wisps']:
     for side in (1, -1):
+        KB, KF = KSIDE[side]; Ku40 = sheet_strand(0.0)[:40]; Kt, Kn, Ko, Kd = kframe(Ku40)   # r12: this side's edge frame
         r = np.random.default_rng(int(P['seed']) * 77 + (side > 0))
         # (a) edge strands: fine cards that run with the curtain edge, 0.5-4 mm outside it, fading in and out (break the razor edge)
         for k in range(int(P.get('nedge', 9))):
@@ -566,6 +602,32 @@ if P['wisps']:
             f = np.linspace(i0, i1, 18); t = np.linspace(0, 1, 18)
             pl = kat(f) + kat(f, Ko) * (offm * t ** 1.3)[:, None] + np.array([0, 0, -0.004]) * (t ** 2)[:, None]; pl = skin_clear(pl, 0.0025, zmin=1.3)
             card(pl, P.get('long_w', 0.0021), side, P.get('long_a', 0.97) * sstep(0.0, 0.15, t) * (1 - t ** 3.0), taper=0.6, root_taper=0.2, soft=1.0, uflag=2000.0)
+        # r12 side-bang lock (tag 17): the drawn loose lock that leaves the mass above the brow, crosses the brow tail on the temple skin a few mm in front of the mass edge (a skin crescent between) and runs into the
+        # sideburn at eye level, + fine companions. Real geometry on the skin (agrees in front, 3/4 and profile); every strand swells and tapers (uniform-width cards read as wire outlines, r11 lesson).
+        if P.get('sbang', 0):
+            rst12 = rng.bit_generator.state   # add_lock draws UV offsets from the shared rng: restore it afterwards so everything built later is the same as without this block
+            r12 = np.random.default_rng(int(P['seed']) * 1733 + (side > 0)); sd_ = 'L' if side > 0 else 'R'; g12 = lambda k_, d_: P.get(f'{k_}{sd_}', P.get(k_, d_)); DN12 = np.array([0.0, 0.0, -1.0])
+            kr12 = P.get('kretL' if side > 0 else 'kretR', P.get('kret', 0.0))
+            def bang12(i0, i1, offm, wd, al, clr, ext=0.008, n=26, root_in=0.002, rj=0.45, tag=17, tp=0.5, soft=0.5, flag=None, gapu=None):
+                f = np.linspace(i0, i1, n); t = np.linspace(0, 1, n); off = -root_in + (offm + root_in) * sstep(0.0, 0.42, t) - rj * offm * sstep(g12('sb12_rj0', 0.72), 1.0, t)
+                off = off + max(-kr12, 0.0) * sstep(P.get('kr_a', 9.0), P.get('kr_a', 9.0) + P.get('kr_r', 5.0), f) * sstep(P.get('kr_b', 25.0), P.get('kr_b', 25.0) - P.get('kr_f', 5.0), f)   # offm = stand-off from this side's (advanced) mass edge; the lock comes back to that edge at its end (rj): it must not run on into the lashes
+                if gapu is not None: off = offm - gapu * np.maximum(kr12 * sstep(P.get('kr_a', 9.0), P.get('kr_a', 9.0) + P.get('kr_r', 5.0), f) * sstep(P.get('kr_b', 25.0), P.get('kr_b', 25.0) - P.get('kr_f', 5.0), f) - 0.0015, 0.0)   # inside the skin crescent, a fraction gapu of the way from the lock to the retreated mass edge
+                pl = kat(f, K0u) + kat(f, Ko0) * off[:, None]
+                if ext > 0:   # tip: turns down along the sideburn's front edge
+                    d1 = pl[-1] - pl[-2]; d1 /= np.linalg.norm(d1); te = np.linspace(0, 1, 7)[1:, None]; dd = d1 * (1 - te) + (DN12 * 0.9 + d1 * 0.3) * te; dd /= np.linalg.norm(dd, axis=1, keepdims=True); pl = np.concatenate([pl, pl[-1] + np.cumsum(dd, 0) * ext / 6])
+                pl = lap(pl, 2, keep=[0, len(pl) - 1]); pl = resample(pl, n); sp_ = skin_path(pl, n, 0.0); sn_ = lap(skin_n(pl), 6); sn_ /= np.linalg.norm(sn_, axis=1, keepdims=True); h_ = lap(((pl - sp_) * sn_).sum(1)[:, None], 6)[:, 0]; pl = lap(sp_, 5, keep=[0, n - 1]); pl = pl + sn_ * (clr - np.minimum(((pl - skin_path(pl, n, 0.0)) * sn_).sum(1), 0.0))[:, None]; pl = lap(pl, 2, keep=[0, n - 1]); s_ = arclen(pl) / arclen(pl)[-1]   # snap to the skin, then smooth the path AND the normals (nearest-point snapping on the low-poly temple gave wrinkled strands)
+                add_lock(pl, wd * (0.5 + 0.5 * np.sin(np.pi * np.clip(s_, 0, 1) ** 0.8) ** 0.7), 0.0004, side, tag=tag, taper=tp, root_taper=0.22, round_=0.3, m=5, nfn=lambda q, sn_=sn_: sn_,
+                         alpha=np.minimum(1.0, al * (1 - 0.75 * sstep(1 - g12('sb12_tf', 0.18), 1.0, s_))), soft=soft, uflag=(g12('sb12_flag', 0.0) if flag is None else flag), uc=(40.0 + 3.0 * r12.uniform() + (0.0 if side > 0 else 9.0))); M.UV[-1][..., 1] += g12('sb12_v0', 0.06)   # v offset: these locks leave the mass far from the part, they must not get the root shadow (root_amount darkens the first root_len of v: a jet-black lock beside a grey mass)
+                # solid along the length (coverage falls off much faster than alpha under alpha-to-coverage: a .9 alpha strand read as a brown see-through ribbon); the strand thins out by WIDTH, alpha only fades the last tip
+            i0_, i1_, om_ = g12('sb12_i0', 12.5), g12('sb12_i1', 24.0), g12('sb12_off', 0.0022); kr12 = P.get('kretL' if side > 0 else 'kretR', P.get('kret', 0.0))
+            for k in range(int(g12('sb12_g', 0))):   # sparse see-through strands in the crescent (drawing: tan-brown streaks between the lock and the mass, not bare skin): soft half-coverage cards, each swelling and tapering
+                ng_ = int(g12('sb12_g', 0)); u_ = (k + r12.uniform(0.2, 0.8)) / ng_
+                bang12(i0_ + r12.uniform(0.5, 3.0), i1_ - r12.uniform(0.5, 4.5), om_ * 0.5, r12.uniform(0.0010, 0.0020) * g12('sb12_gw', 1.0), g12('sb12_ga', 0.6) * r12.uniform(0.75, 1.1), 0.0010 + 0.0002 * k, ext=0.0, soft=0.6, flag=2000.0, gapu=u_, root_in=0.0)
+            bang12(i0_, i1_, om_, g12('sb12_w', 0.0030), g12('sb12_a', 1.0), g12('sb12_clr', 0.0016), ext=g12('sb12_ext', 0.006), soft=g12('sb12_soft', 0.0), rj=g12('sb12_rj', 0.85))
+            for k in range(int(g12('sb12_n', 3))):
+                ja = r12.uniform(0.0, 2.5); jb = r12.uniform(0.5, 4.0); om = om_ + [0.0017, -0.0016, 0.0009, -0.0008, 0.0024][k % 5] * g12('sb12_sp', 1.0) + r12.uniform(-0.0003, 0.0003)
+                bang12(i0_ + ja, i1_ - jb, om, r12.uniform(0.0009, 0.0015) * g12('sb12_fw', 1.0), g12('sb12_fa', 1.0), 0.0012 + 0.0003 * k, ext=r12.uniform(0.0, 0.004), soft=g12('sb12_fsoft', 0.0), rj=g12('sb12_rj', 0.85) * r12.uniform(0.8, 1.1))
+            rng.bit_generator.state = rst12
         # r9 hem fringe: short fine strands that leave the hem on the temple between the brow tail and the sideburn and lie on the skin, pointing down-back along the flow (profile: the hem was one hard level line = a shelf)
         if P.get('hf', 0):
             rh9 = np.random.default_rng(int(P['seed']) * 613 + (side > 0)); DN9 = np.array([0.0, 0.0, -1.0])
@@ -671,6 +733,7 @@ if P['wisps']:
             for nfn in (None, lambda q_, tg=tg: np.cross(tg, nout(q_))):
                 card(pl, wst, side, al, tag=8, nfn=nfn, taper=0.4, root_taper=0.3, soft=1.0, uflag=2000.0)
 # apex patch: one smooth comb-over sheet per side over the converging lock roots at the front of the part (the "grey fan")
+KB, KF = KB0_, KF0_; Ku40 = sheet_strand(0.0)[:40]; Kt, Kn, Ko, Kd = kframe(Ku40)   # r12: back to the shared (unretreated) frame
 if P.get('apex', 0):
     AL = P.get('apex_len', 0.075); AH = P.get('apex_lift', 0.008)
     for side in (1, -1):
