@@ -1,0 +1,38 @@
+{
+ "verdict": "Not at the bar yet, but closer. Round 18 final build j6: the front view passes every measured cell (LPIPS .056, bar .06) and the blink now passes too (.058 with the fitted blink key; it was .105). The two 3/4 views pass shape, landmarks and colour but not LPIPS (.082 and .080 against .06), and the white of the eye in the right 3/4 is off (10.5 against 8). Blind judges still picked the render in every pair: full face 24 of 24, and all nine zoomed regions.",
+ "differs": [
+  "Nose base: nostrils are hard angular holes where the drawing has soft shadows; a pale streak runs down the philtrum; a white line shows in the lip parting. Three fixes were tried this round and rejected because they scored worse.",
+  "Eyes in 3/4: the iris is clipped by the lash band and a dark wedge sits beside it; small flaps at the tear duct and outer corner. Cause found: the eyeball pokes through the lids at the corners, and lash and skin colour baked into the eyeball texture hide it from the front only. Needs lid-rim geometry, not paint.",
+  "Jaw and chin: the V chin is gone and the underside is clean, but the jaw outline is still faceted at 4x and a crease runs from the mouth corner to the chin.",
+  "Ears: clean plain paint now (no shards), but flat inside, and the outline is angular. The ear was not moved: the two profile drawings want it 26 mm and 12 mm further back, the front and 3/4 drawings fit it where it is, and every move failed the front shape score.",
+  "Hairline and temple: hard edge, a few stray wires, smeared band on the temple (hair is the hair agent's build c10).",
+  "Skin: flatter and slightly more orange than the drawing, no fine grain.",
+  "Blink: a faint darker patch under each lash line remains."
+ ],
+ "made": [
+  "Jaw underside, chin and neck: removed the tongue root that hung below the chin (the 'shards'), rounded the chin bottom, moved the neck onto the drawn profile outline, repainted neck and jaw underside as a smooth colour field.",
+  "Ears: authored plain ear paint (cheek colour carried in, hollows darker), ear UV islands padded. Position unchanged.",
+  "Eyes: rim and lash cards sit 0.5 mm off the surface (was 1 mm) with a narrower skin band: front eye crops .065 -> .056.",
+  "Blink: closed-eye cards cut from the blink drawing now show in Godot. They had been clamped by Godot's vertex quantisation (positions outside the mesh's base bounding box); one transparent triangle widens the box. They work with both the fitted blink key and the MakeHuman lid-closure keys.",
+  "Hair: the hair agent's round-3 build c10 plugged in."
+ ],
+ "next": [
+  "Lid rim geometry with real thickness so the eyeball sits fully behind the lids; then a clean eyeball texture (tools/eyetex.py is ready for that).",
+  "Nose base: rebuild the nostril sills and columella by hand (the fold is in the base topology), then paint nostril shadows with a per-pixel mask in view space.",
+  "Jaw: subdivide and smooth the jaw line; remove the mouth-corner crease.",
+  "Ear: sculpt inner relief; decide with Jade which drawing the ear position should follow.",
+  "Lip parting: close the white line (inner-lip texels)."
+ ],
+ "regions_note": "Each entry is one region in one view at 4x the pixels of the full-face shot: the reference crop enlarged, and the Godot render from a zoomed camera. The region score is LPIPS on that crop at reference scale.",
+ "region_judges": {
+  "eye": "18 of 18 (j6). Tells: raised ridge with a pale fleck at the tear duct; in 3/4 the iris outline is clipped with a black wedge at the lid; jagged temple hair.",
+  "eye2": "18 of 18. Dark crease from the inner corner; pale bead on the lower lid; clipped iris edge and a grey patch through the outer lashes in 3/4.",
+  "nose": "18 of 18. Hard angular nostril slits; pale streaks down the philtrum; ragged upper lip edge and white line between the lips.",
+  "chin": "18 of 18. Faceted jaw outline with a hard shadow line; flat neck with a pale patch under the chin; collar and clothing differ.",
+  "ear": "18 of 18. Angular ear outline, no inner relief; flat hair behind the ear with stepped seams.",
+  "hairline": "18 of 18. Stray speck below the hairline; straight comb-tooth hairline edge; hard thin wires; smeared band on the temple.",
+  "pface": "12 of 12. Nostril reads as a torn hole with pale shards; rough lip seam; faceted jaw underside.",
+  "peye": "12 of 12. Hair is a flat sheet with a hard lower edge; ghost strokes between brow and lid; visible rim around the eyeball at the inner corner.",
+  "pear": "12 of 12. Angular ear outline with saw-tooth where it meets hair; blurry inner ear; lobe reads as a separate pale blob; dotted seam in front of the ear."
+ }
+}

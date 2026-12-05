@@ -83,15 +83,20 @@ ear_all = S.D['Body']['w_ears'] > 0.5; deg = np.asarray(_A.sum(1)).ravel(); H2, 
 vuv = np.zeros((len(Vn), 2), np.float32); vuv[_tri.reshape(-1)] = S.buv.cpu().numpy()   # one uv per vertex (any corner)
 texb = cv2.GaussianBlur(tex, (0, 0), 3)
 for sx in (1, -1):
-    e = ear_all & (_V0[:, 0] * sx > 0); zone_e = geoclean.grow(e, _A, 4) & (np.abs(_N).sum(1) > 0); inner_e = geoclean.grow(e, _A, 1); border = geoclean.grow(zone_e, _A, 2) & ~zone_e & (np.abs(_N).sum(1) > 0)
+    e = ear_all & (_V0[:, 0] * sx > 0); zone_e = geoclean.grow(e, _A, 4) & (np.abs(_N).sum(1) > 0); inner_e = geoclean.grow(e, _A, 1); behind_ = (Vn[:, 2] < Vn[e][:, 2].mean()) & (Vn[:, 1] < Vn[e][:, 1].mean() + 0.005) & (np.abs(_N).sum(1) > 0); inner_e = inner_e | (geoclean.grow(e, _A, 6) & behind_); zone_e = zone_e | geoclean.grow(inner_e, _A, 3) & (np.abs(_N).sum(1) > 0); border = geoclean.grow(zone_e, _A, 2) & ~zone_e & (np.abs(_N).sum(1) > 0)   # r19: the skin behind / below the lobe (pale unpainted shards in the profiles) joins the authored field
     srcv = border & (Vn[:, 2] > Vn[e][:, 2].max() - 0.004) & (Vn[:, 1] > Vn[e][:, 1].min()) & (Vn[:, 1] < Vn[e][:, 1].max()) & ~ear_all   # cheek skin just in front of the ear
     sc_ = texb[((1 - vuv[srcv, 1]) * H2).astype(int).clip(0, H2 - 1), (vuv[srcv, 0] * W2).astype(int).clip(0, W2 - 1)]; lum_ = sc_.sum(1); keep_ = lum_ > np.percentile(lum_, 30); base = np.median(sc_[keep_], 0) * np.array([0.90, 0.93, 0.97], np.float32)   # the drawn ear is a touch deeper and warmer than the cheek
     lap = (_A @ Vn) / np.maximum(deg, 1)[:, None] - Vn; el_ = np.sqrt(((_A @ (Vn ** 2).sum(1)) / np.maximum(deg, 1)) - 2 * ((_A @ Vn) / np.maximum(deg, 1)[:, None] * Vn).sum(1) + (Vn ** 2).sum(1)).clip(1e-5)   # rms edge length
     cav = (lap * nn).sum(1) / el_
     for _ in range(2): cav = 0.5 * cav + 0.5 * (_A @ cav) / np.maximum(deg, 1)
     ax = np.abs(Vn[:, 0]); dep = (ax[e].max() - ax) / (ax[e].max() - ax[e].min() + 1e-6); facing = np.clip(nn[:, 0] * sx, 0, 1)
-    shade = 1 - 0.42 * sstep(0.35, 0.95, dep) * sstep(0.2, 0.7, facing) * e - 0.30 * sstep(0.05, 0.9, cav) * e
+    shade = 1 - float(os.environ.get('EAO_DEP', 0.34)) * sstep(0.12, 0.80, dep) * sstep(0.2, 0.7, facing) * e   # r19: only a soft depth gradient stays per vertex (the inside of the ear deepens towards the head, as drawn in the front / 3-4 views);
     for _ in range(2): shade = np.where(e, 0.5 * shade + 0.5 * (_A @ shade) / np.maximum(deg, 1), shade)
+    # the r18 concavity shade is replaced by the per-texel sky-visibility bake below (EARAO=0 brings the r18 shade back)
+    if 0: pass   # r19: the per-vertex depth / concavity shade is replaced by the per-texel sky-visibility bake below (EARAO=0 brings the r18 shade back)
+    if os.environ.get('EARAO', '1') == '0':
+        shade = 1 - 0.42 * sstep(0.35, 0.95, dep) * sstep(0.2, 0.7, facing) * e - 0.30 * sstep(0.05, 0.9, cav) * e
+        for _ in range(2): shade = np.where(e, 0.5 * shade + 0.5 * (_A @ shade) / np.maximum(deg, 1), shade)
     colv = base[None] * np.stack([shade ** 1.5, shade ** 1.25, shade ** 0.85], 1)   # BGR: hollows go darker and warmer
     wv_e = np.where(inner_e, 1.0, 0.0)
     for _ in range(3): wv_e = np.where(inner_e, 1.0, (_A @ wv_e) / np.maximum(deg, 1))
@@ -100,7 +105,35 @@ for sx in (1, -1):
     sel = torch.nonzero(skin_t & T(zone_e[_tri].any(1), torch.bool))[:, 0]
     cuv = S.buv.reshape(nT, 3, 2)[sel].reshape(-1, 2); cl = torch.cat([cuv * 2 - 1, torch.zeros_like(cuv[:, :1]), torch.ones_like(cuv[:, :1])], 1); ti = torch.arange(len(sel) * 3, device=DEV).reshape(-1, 3).int()
     r2, _ = dr.rasterize(ctx(), cl[None], ti, (H, W)); att = torch.cat([T(colv), T(wv_e)[:, None]], 1)[tri[sel]].reshape(-1, 4).contiguous(); a_, _ = dr.interpolate(att[None], r2, ti)
-    a_ = np.flipud(a_[0].cpu().numpy()); cov_ = np.flipud((r2[0, ..., 3] > 0).cpu().numpy()); m = (a_[..., 3] * cov_)[..., None]; tex = tex * (1 - m) + a_[..., :3] * m
+    a_ = np.flipud(a_[0].cpu().numpy()); cov_ = np.flipud((r2[0, ..., 3] > 0).cpu().numpy()); m = (a_[..., 3] * cov_)[..., None]
+    if os.environ.get('EARAO', '1') != '0':
+        # r19 ear relief paint, per texel: sky visibility of every ear texel (and of the skin around / behind the ear) against the sculpted ear + head, from orthographic depth maps
+        # in EAO_N directions over the sphere (cosine-weighted about the texel normal). The paint shader has no shadows (texture x soft SH light), so the hollows (concha, fossa,
+        # scapha, behind the tragus, the crease behind the ear) are painted in: darker AND warmer with depth, as measured on the drawings (lit skin -> deepest hollow is
+        # x(.62, .45, .32) in R, G, B = s, s^1.55, s^2.05), and exposed convex skin (helix rim, antihelix crest, lobe) gets a soft warm lift.
+        covt = r2[0, ..., 3] > 0; Pt, _ = dr.interpolate(Vb[tri[sel]].reshape(-1, 3).contiguous()[None], r2, ti); Nt, _ = dr.interpolate(nrm[tri[sel]].reshape(-1, 3).contiguous()[None], r2, ti); Pt = Pt[0][covt]; Nt = F.normalize(Nt[0][covt], dim=-1)
+        ce_ = Vb[T(e, torch.bool)].mean(0); occ_t = tri[skin_t & ((Vb[tri].mean(1) - ce_).norm(dim=1) < 0.10)].int(); occ_fn = torch.cross(Vb[occ_t[:, 1].long()] - Vb[occ_t[:, 0].long()], Vb[occ_t[:, 2].long()] - Vb[occ_t[:, 0].long()], dim=1); ND = int(os.environ.get('EAO_N', 240)); RA = 1024; half = 0.075
+        k_ = torch.arange(ND, device=DEV) + 0.5; zz = 1 - 2 * k_ / ND; ph = k_ * 2.399963; dirs = torch.stack([torch.sqrt(1 - zz * zz) * torch.cos(ph), torch.sqrt(1 - zz * zz) * torch.sin(ph), zz], 1)
+        num = torch.zeros(len(Pt), device=DEV); den_ = torch.zeros(len(Pt), device=DEV)
+        for d_ in dirs:
+            cs_ = (Nt @ d_).clamp(min=0)
+            if float(cs_.max()) <= 0: continue
+            r_ = F.normalize(torch.cross(d_, T([0.0, 1.0, 0.0]) if abs(float(d_[1])) < 0.9 else T([1.0, 0.0, 0.0]), dim=0), dim=0); u_ = torch.cross(d_, r_, dim=0); Bd = torch.stack([r_, u_, d_])
+            qa = (Vb - ce_) @ Bd.T; cl_ = torch.cat([qa[:, :2] / half, -qa[:, 2:3] / 0.25, torch.ones_like(qa[:, :1])], 1); oc_ = occ_t[(occ_fn @ d_) > 0]; ra, _ = dr.rasterize(ctx(), cl_[None], oc_, (RA, RA)); zm, _ = dr.interpolate(qa[:, 2:3].contiguous()[None], ra, oc_)   # only faces turned to the light occlude (Godot culls back faces: inside-out folds are never seen)
+            zm = torch.where(ra[0, ..., 3] > 0, zm[0, ..., 0], torch.full_like(zm[0, ..., 0], -9.0)); qt = (Pt - ce_) @ Bd.T; ix_ = ((qt[:, 0] / half * 0.5 + 0.5) * RA).long().clamp(0, RA - 1); iy_ = ((qt[:, 1] / half * 0.5 + 0.5) * RA).long().clamp(0, RA - 1)
+            zloc = torch.stack([zm[(iy_ + dy_).clamp(0, RA - 1), (ix_ + dx_).clamp(0, RA - 1)] for dy_ in (-1, 0, 1) for dx_ in (-1, 0, 1)]).min(0).values   # 3x3 min: no self-shadow acne on slopes
+            vis_ = (qt[:, 2] >= zloc - 0.0006).float(); num += vis_ * cs_; den_ += cs_
+        ao = np.zeros((H, W), np.float32); ao[covt.cpu().numpy()] = (num / den_.clamp(min=1e-6)).cpu().numpy(); ao = np.flipud(ao); cf_ = cov_.astype(np.float32)
+        gb = lambda x_, sg: cv2.GaussianBlur(x_ * cf_, (0, 0), sg) / np.maximum(cv2.GaussianBlur(cf_, (0, 0), sg), 1e-4)
+        ao_s = gb(ao, float(os.environ.get('EAO_BLUR', 2.6))); ao_w = gb(ao, 9.0); A0 = float(os.environ.get('EAO_REF', 0.93)); x_ = np.clip(ao_s / A0, 0, 1)
+        s_ = 1 - float(os.environ.get('EAO_K', 0.58)) * (1 - x_) ** float(os.environ.get('EAO_P', 0.9))
+        lift = 1 + float(os.environ.get('EAO_LIFT', 0.05)) * sstep(0.02, 0.18, ao_s - ao_w)       # convex, open skin against its hollow surroundings: the soft warm rim light of the drawing
+        sh3 = np.stack([s_ ** 1.80 * lift ** 0.6, s_ ** 1.50 * lift ** 0.9, s_ * lift], -1)   # BGR
+        a_[..., :3] = a_[..., :3] * sh3; aw_ = np.clip(a_[..., 3:4], 0, 1) * cov_[..., None]
+        tex = tex * (1 - m) + a_[..., :3] * m; mo = aw_ * (1 - m) * 0                              # (outside the painted weight the existing texture is kept as is)
+        print('VIEWPAINT ear AO', 'L' if sx > 0 else 'R', 'texels', int(cov_.sum()), 'ao p5 %.2f p50 %.2f p95 %.2f' % tuple(np.percentile(ao_s[cov_], [5, 50, 95])), flush=True)
+        cv2.imwrite(f'{W15}/log/earao_{TAG}_{"L" if sx > 0 else "R"}.png', (np.clip(ao_s, 0, 1) * 255).astype(np.uint8)[H - 300:H - 20, 700:1340])
+    else: tex = tex * (1 - m) + a_[..., :3] * m
     print('VIEWPAINT ear', 'L' if sx > 0 else 'R', 'zone verts', int(zone_e.sum()), 'cheek source verts', int(srcv.sum()), 'base colour', (base * 255).round(0), flush=True)
 # r18 creases pass (darken the skin by vertex ring around nostril openings and the lip parting): REJECTED and removed. The rim triangles share texels with visible
 # skin in the unfolded-pose UV, so dark blocks landed beside the mouth and on the nostril wings (nose region lpips .10 -> .19). Needs a per-pixel mask in view space instead.

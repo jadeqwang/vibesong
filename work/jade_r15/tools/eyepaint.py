@@ -95,7 +95,10 @@ for e in EYES:
     matte = sstep(0.07, 0.22, (skl - gray) / (skl + 1e-3)) * sstep(19.0, 14.0, dist) * np.maximum(1 - cv2.dilate(t['other'].astype(np.uint8), np.ones((3, 3), np.uint8)), (dist < 11).astype(np.float32))
     band = sstep(6.0, 3.0, dist); inner_ = cv2.erode(eye1, np.ones((9, 9), np.uint8)).astype(np.float32)   # r18: narrower skin band (corner chips in 3/4), and the card reaches 4 px into the opening: the drawn lid shadow / rim sits on the card now that the eyeball texture is clean
     alpha = np.maximum(matte, band) * (1 - cv2.GaussianBlur(inner_, (0, 0), 1.5))
-    crop = clean[y0:y1, x0:x1]; ac = alpha[y0:y1, x0:x1].astype(np.float32); Z = 4
+    colimg = clean.astype(np.float32); occp = f'{W15}/build/{TAG}_occ.npz'
+    if os.path.exists(occp):   # r19: the soft lid shadow over the eyeball (tools/eyebake19.py) rides on this card, so it stays with the lids when the clean eyeball turns
+        oc = np.load(occp); alpha = np.maximum(alpha, oc['band'] * (cv2.dilate(eye1, np.ones((9, 9), np.uint8)) > 0)) if 'band' in oc else alpha; ao = oc['a'] * cv2.GaussianBlur(eye1.astype(np.float32), (0, 0), 1.0)   # only inside the opening: outside it the card's own band / lash matte rule; af = 1 - (1 - alpha) * (1 - ao); colimg = (alpha[..., None] * colimg + ((1 - alpha) * ao)[..., None] * oc['cs']) / np.maximum(af, 1e-3)[..., None]; alpha = af
+    crop = colimg.clip(0, 255).astype(np.uint8)[y0:y1, x0:x1]; ac = alpha[y0:y1, x0:x1].astype(np.float32); Z = 4
     rgb4 = cv2.resize(crop, None, fx=Z, fy=Z, interpolation=cv2.INTER_LANCZOS4); a4 = np.clip(cv2.GaussianBlur(cv2.resize(ac, None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC), (0, 0), 1.5), 0, 1)
     uv = np.stack([(pgn[:, 0] - x0) / (x1 - x0), 1 - (pgn[:, 1] - y0) / (y1 - y0)], 1)
     nr_, nc_ = ga.shape; tris = []; aq = cv2.dilate(ac, np.ones((5, 5), np.uint8))

@@ -70,6 +70,15 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
   tools/lpmap.py (work/max_r1) maps where on the face a score moved.
 - metric scoring and the region tool share a scratch file: don't run them at once (crashed a Max build).
 - Judges catch small artefacts (flakes, corner shards, lip-seam specks) that LPIPS barely weights: look at zooms by eye too.
+- UVs live per Blender loop; a quad's two triangles share loops: any triangle set given its own UVs must be whole quads
+  (fitlib.quad_expand), or you get specks and slivers (Jade r19).
+- Fold regions (nostril base, lip contact) overlap in a spherical UV: give them an overlap-free Tutte island
+  (fitlib.tutte_uv) before painting. Close MakeHuman nostril pockets with a membrane and paint them (holes render as black
+  diamonds).
+- Defect hunting: paint a UV region magenta and rebuild (two minutes) to see which texels a defect samples.
+- Subdivide the silhouette band once with curved placement (jawsub.py) for faceted outlines; density alone doesn't fix it.
+- Put view-dependent tone in a gated shader term, not albedo. Compare only against a same-minute baseline: shared hair or
+  shader edits move LPIPS ~.005 during a round.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 
 ## Briefing agents
@@ -95,6 +104,7 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
   (front LPIPS .063, 3/4 .100/.117, judges 46/46). r2 (region authoring) running. Blockout yaws +27.5/-30.8.
 - Charlie (work/charlie_r1, engine/checkpoints/charlie_char_r1.md): Opus blockout -> Astra (Codex, full access for GPU)
   from step 3, brief docs/briefs/charlie_character_r1_facematch_astra.md.
+- Jade r19 FINAL j7: front LPIPS .046 (every front cell), 3/4 .064/.076, nose holes fixed, hair g20; judges 114/114.
 - Jade r18 FINAL j6: front passes every cell (LPIPS .056), 36/39, blink solved (.058); judges still pick the render. r19 next.
 - Running (r18): face agent on jaw/chin, hand-placed ear (~15 mm forward), lid rim thickness, nose base, blink; hair
   agent rebuilding hair in work/jade_r15/hair3/ (LOG.md). Spend so far $0.

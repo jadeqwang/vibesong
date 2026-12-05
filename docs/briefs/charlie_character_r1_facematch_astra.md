@@ -95,5 +95,14 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
   tools/lpmap.py (work/max_r1) maps where on the face a score moved.
 - metric scoring and the region tool share a scratch file: don't run them at once (crashed a Max build).
 - Judges catch small artefacts (flakes, corner shards, lip-seam specks) that LPIPS barely weights: look at zooms by eye too.
+- UVs live per Blender loop; a quad's two triangles share loops: any triangle set given its own UVs must be whole quads
+  (fitlib.quad_expand), or you get specks and slivers (Jade r19).
+- Fold regions (nostril base, lip contact) overlap in a spherical UV: give them an overlap-free Tutte island
+  (fitlib.tutte_uv) before painting. Close MakeHuman nostril pockets with a membrane and paint them (holes render as black
+  diamonds).
+- Defect hunting: paint a UV region magenta and rebuild (two minutes) to see which texels a defect samples.
+- Subdivide the silhouette band once with curved placement (jawsub.py) for faceted outlines; density alone doesn't fix it.
+- Put view-dependent tone in a gated shader term, not albedo. Compare only against a same-minute baseline: shared hair or
+  shader edits move LPIPS ~.005 during a round.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.
