@@ -121,5 +121,15 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
 - Mediapipe 3/4 irises are 2-4 px off and ~18% small: search the limbus circle in the drawing.
 - Always score expressions on the final pair: neutral views can hide an eyeball poke completely.
 - White dashes in a closed mouth can be teeth through a sub-mm slit: measure (mouthlib.lip_gap) and seal both rims together.
+- Jade r21 (m5, 2026-12-05): 39/39 primary cells (front .028, 3/4 .053/.055), judges still 230/230. Biggest single win:
+  the ear was flat placeholder tone and held a third of full-face LPIPS; a frozen low-frequency drawing/render tone gain
+  (one texture step, render-diff proves it touches nothing else) took front .042 -> .029. Probe outline before sculpting.
+- Stale texture shows as a shape defect that follows mesh edges in unlit albedo: re-project the drawings onto the current
+  geometry over the whole feature zone (blend views by facing weight) instead of sculpting back.
+- Eyeball gaze fragility can be a wrong pivot (Jade's was 13.6 mm in front of the sphere centre): check the pivot first.
+- Lid sculpt: draw top-down sections; after a short-falloff sculpt re-solve the surrounding band as a membrane of the
+  displacement. Decide shape fixes that are neutral full-face but worse zoomed by a judged A/B on the merged build.
+- Trial-merge each branch as it reports; keep every branch step behind an env switch; freeze shared data files.
+- Judges at 100% still give signal: track mean confidence and which tells disappear.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.

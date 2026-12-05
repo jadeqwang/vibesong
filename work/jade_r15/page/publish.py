@@ -20,7 +20,7 @@ REF = ROOT / 'assets/concepts/jade_turn_r2'
 PAGE = ROOT / 'docs/pages/jade_char_r15_local'
 MEDIA = PAGE / 'media'
 BASE_TAG = 'r13d'
-MODEL_LABEL = 'r20'  # what a person sees for the current build; file names and keys keep 'r15'
+MODEL_LABEL = 'r21'  # what a person sees for the current build; file names and keys keep 'r15'
 ROUND = MODEL_LABEL[1:] if MODEL_LABEL[:1] == 'r' and MODEL_LABEL[1:].isdigit() else MODEL_LABEL
 VERSION = 'jade-char-r15-2026-12-04a'
 SIZE = 720          # px of every exported square

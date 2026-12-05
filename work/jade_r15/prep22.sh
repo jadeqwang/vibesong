@@ -6,7 +6,7 @@
 export TMPDIR=/home/jade/Documents/vibesong/work/jade_r15/tmp; mkdir -p $TMPDIR
 cd /home/jade/Documents/vibesong/work/jade_r15; T=$1; shift
 export MZ20=${MZ20:-$PWD/build/mouth20_zone_b.npz}   # frozen copy of the mouth agent's FINAL zone sets (p13: mouthzone.py n0, no grow)
-rm -f build/${T}_fit_prehang22.npz build/${T}_fit_preneck.npz build/${T}_fit_prelobe21.npz build/${T}_eyepiv.npz build/${T}_xkeys_preeye.npz build/${T}_fit_premouth.npz build/${T}_xkeys_premouth.npz build/${T}_fit_prepoke.npz build/${T}_fit_prelid.npz build/${T}_mouth20.npz build/${T}_fit_prerim.npz build/${T}_xkeys_prerim.npz build/${T}_fit_prerim2.npz build/${T}_xkeys_prerim2.npz build/${T}_rim21.npz   # stale backups would be taken as the start state
+rm -f build/${T}_fit_prelid21.npz build/${T}_fit_prememb.npz build/${T}_fit_prehang22.npz build/${T}_fit_preneck.npz build/${T}_fit_prelobe21.npz build/${T}_eyepiv.npz build/${T}_xkeys_preeye.npz build/${T}_fit_premouth.npz build/${T}_xkeys_premouth.npz build/${T}_fit_prepoke.npz build/${T}_fit_prelid.npz build/${T}_mouth20.npz build/${T}_fit_prerim.npz build/${T}_xkeys_prerim.npz build/${T}_fit_prerim2.npz build/${T}_xkeys_prerim2.npz build/${T}_rim21.npz   # stale backups would be taken as the start state
 ./prep19.sh $T
 [ -z "$NOSKIN21" ] && [ -z "$NONECKFAIR" ] && .venv/bin/python tools/neckfair21.py $T ${S21_NECKFAIR_ARGS:-cap=0.008} 2>&1 | grep -E "^NECKFAIR|Error|line [0-9]"
 [ -z "$NOSKIN21" ] && [ -z "$NOLOBE" ] && .venv/bin/python tools/earlobe21.py $T ${S21_LOBE_ARGS:-mode=1 it=4 z1=0.20 z0=0.06} 2>&1 | grep -E "^EARLOBE21|Error|line [0-9]"
