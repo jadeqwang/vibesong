@@ -1,0 +1,707 @@
+{
+ "frame": "Blender world, metres, Z up, character faces -Y, L = +X",
+ "note": "hair3: the 7 Spring_Hair chains already in the r13d/r15 rig are reused unchanged (4 bones each, parent Head). JadeHair is weighted Head above z 1.40, then chain bone i over z 1.40-1.30-1.20-1.10-0.99 (4 cm blends); back/side chains blended across x (sigma 3.8 cm); verts in front of y=0 below z 1.40 (locks over the chest) go to FrontL/R. Colliders are given for the arms-down pose in world rest coordinates; attach each to its bone. hit_radius is large because each chain carries a sheet of hair, not one strand.",
+ "bones": {
+  "Spring_HairSideR1": {
+   "head": [
+    -0.125,
+    0.1034,
+    1.4
+   ],
+   "tail": [
+    -0.125,
+    0.0952,
+    1.3
+   ],
+   "parent": "Head"
+  },
+  "Spring_HairSideR2": {
+   "head": [
+    -0.125,
+    0.0952,
+    1.3
+   ],
+   "tail": [
+    -0.125,
+    0.1031,
+    1.2
+   ],
+   "parent": "Spring_HairSideR1"
+  },
+  "Spring_HairSideR3": {
+   "head": [
+    -0.125,
+    0.1031,
+    1.2
+   ],
+   "tail": [
+    -0.125,
+    0.0925,
+    1.1
+   ],
+   "parent": "Spring_HairSideR2"
+  },
+  "Spring_HairSideR4": {
+   "head": [
+    -0.125,
+    0.0925,
+    1.1
+   ],
+   "tail": [
+    -0.125,
+    0.0525,
+    0.99
+   ],
+   "parent": "Spring_HairSideR3"
+  },
+  "Spring_HairBackR1": {
+   "head": [
+    -0.065,
+    0.1049,
+    1.4
+   ],
+   "tail": [
+    -0.065,
+    0.1045,
+    1.3
+   ],
+   "parent": "Head"
+  },
+  "Spring_HairBackR2": {
+   "head": [
+    -0.065,
+    0.1045,
+    1.3
+   ],
+   "tail": [
+    -0.065,
+    0.121,
+    1.2
+   ],
+   "parent": "Spring_HairBackR1"
+  },
+  "Spring_HairBackR3": {
+   "head": [
+    -0.065,
+    0.121,
+    1.2
+   ],
+   "tail": [
+    -0.065,
+    0.1161,
+    1.1
+   ],
+   "parent": "Spring_HairBackR2"
+  },
+  "Spring_HairBackR4": {
+   "head": [
+    -0.065,
+    0.1161,
+    1.1
+   ],
+   "tail": [
+    -0.065,
+    0.0816,
+    0.99
+   ],
+   "parent": "Spring_HairBackR3"
+  },
+  "Spring_HairBackC1": {
+   "head": [
+    0.0,
+    0.1055,
+    1.4
+   ],
+   "tail": [
+    0.0,
+    0.1106,
+    1.3
+   ],
+   "parent": "Head"
+  },
+  "Spring_HairBackC2": {
+   "head": [
+    0.0,
+    0.1106,
+    1.3
+   ],
+   "tail": [
+    0.0,
+    0.1228,
+    1.2
+   ],
+   "parent": "Spring_HairBackC1"
+  },
+  "Spring_HairBackC3": {
+   "head": [
+    0.0,
+    0.1228,
+    1.2
+   ],
+   "tail": [
+    0.0,
+    0.1179,
+    1.1
+   ],
+   "parent": "Spring_HairBackC2"
+  },
+  "Spring_HairBackC4": {
+   "head": [
+    0.0,
+    0.1179,
+    1.1
+   ],
+   "tail": [
+    0.0,
+    0.0919,
+    0.99
+   ],
+   "parent": "Spring_HairBackC3"
+  },
+  "Spring_HairBackL1": {
+   "head": [
+    0.065,
+    0.1049,
+    1.4
+   ],
+   "tail": [
+    0.065,
+    0.1045,
+    1.3
+   ],
+   "parent": "Head"
+  },
+  "Spring_HairBackL2": {
+   "head": [
+    0.065,
+    0.1045,
+    1.3
+   ],
+   "tail": [
+    0.065,
+    0.121,
+    1.2
+   ],
+   "parent": "Spring_HairBackL1"
+  },
+  "Spring_HairBackL3": {
+   "head": [
+    0.065,
+    0.121,
+    1.2
+   ],
+   "tail": [
+    0.065,
+    0.1161,
+    1.1
+   ],
+   "parent": "Spring_HairBackL2"
+  },
+  "Spring_HairBackL4": {
+   "head": [
+    0.065,
+    0.1161,
+    1.1
+   ],
+   "tail": [
+    0.065,
+    0.0816,
+    0.99
+   ],
+   "parent": "Spring_HairBackL3"
+  },
+  "Spring_HairSideL1": {
+   "head": [
+    0.125,
+    0.1034,
+    1.4
+   ],
+   "tail": [
+    0.125,
+    0.0952,
+    1.3
+   ],
+   "parent": "Head"
+  },
+  "Spring_HairSideL2": {
+   "head": [
+    0.125,
+    0.0952,
+    1.3
+   ],
+   "tail": [
+    0.125,
+    0.1031,
+    1.2
+   ],
+   "parent": "Spring_HairSideL1"
+  },
+  "Spring_HairSideL3": {
+   "head": [
+    0.125,
+    0.1031,
+    1.2
+   ],
+   "tail": [
+    0.125,
+    0.0925,
+    1.1
+   ],
+   "parent": "Spring_HairSideL2"
+  },
+  "Spring_HairSideL4": {
+   "head": [
+    0.125,
+    0.0925,
+    1.1
+   ],
+   "tail": [
+    0.125,
+    0.0525,
+    0.99
+   ],
+   "parent": "Spring_HairSideL3"
+  },
+  "Spring_HairFrontL1": {
+   "head": [
+    0.0897,
+    0.0132,
+    1.4
+   ],
+   "tail": [
+    0.1155,
+    -0.0587,
+    1.33
+   ],
+   "parent": "Head"
+  },
+  "Spring_HairFrontL2": {
+   "head": [
+    0.1155,
+    -0.0587,
+    1.33
+   ],
+   "tail": [
+    0.1235,
+    -0.1124,
+    1.26
+   ],
+   "parent": "Spring_HairFrontL1"
+  },
+  "Spring_HairFrontL3": {
+   "head": [
+    0.1235,
+    -0.1124,
+    1.26
+   ],
+   "tail": [
+    0.1265,
+    -0.1533,
+    1.19
+   ],
+   "parent": "Spring_HairFrontL2"
+  },
+  "Spring_HairFrontL4": {
+   "head": [
+    0.1265,
+    -0.1533,
+    1.19
+   ],
+   "tail": [
+    0.1227,
+    -0.1632,
+    1.12
+   ],
+   "parent": "Spring_HairFrontL3"
+  },
+  "Spring_HairFrontR1": {
+   "head": [
+    -0.0898,
+    0.0125,
+    1.4
+   ],
+   "tail": [
+    -0.1176,
+    -0.0574,
+    1.33
+   ],
+   "parent": "Head"
+  },
+  "Spring_HairFrontR2": {
+   "head": [
+    -0.1176,
+    -0.0574,
+    1.33
+   ],
+   "tail": [
+    -0.1227,
+    -0.115,
+    1.26
+   ],
+   "parent": "Spring_HairFrontR1"
+  },
+  "Spring_HairFrontR3": {
+   "head": [
+    -0.1227,
+    -0.115,
+    1.26
+   ],
+   "tail": [
+    -0.1232,
+    -0.1549,
+    1.19
+   ],
+   "parent": "Spring_HairFrontR2"
+  },
+  "Spring_HairFrontR4": {
+   "head": [
+    -0.1232,
+    -0.1549,
+    1.19
+   ],
+   "tail": [
+    -0.1256,
+    -0.1648,
+    1.12
+   ],
+   "parent": "Spring_HairFrontR3"
+  }
+ },
+ "chains": {
+  "HairSideR": {
+   "bones": [
+    "Spring_HairSideR1",
+    "Spring_HairSideR2",
+    "Spring_HairSideR3",
+    "Spring_HairSideR4"
+   ],
+   "root_parent": "Head",
+   "stiffness": 0.6,
+   "drag": 0.5,
+   "gravity": 1.0,
+   "gravity_dir": [
+    0,
+    0,
+    -1
+   ],
+   "hit_radius": 0.03,
+   "stiffness_curve": [
+    1.0,
+    0.7,
+    0.45,
+    0.3
+   ],
+   "rotation_limit_deg": [
+    25,
+    35,
+    45,
+    55
+   ]
+  },
+  "HairSideL": {
+   "bones": [
+    "Spring_HairSideL1",
+    "Spring_HairSideL2",
+    "Spring_HairSideL3",
+    "Spring_HairSideL4"
+   ],
+   "root_parent": "Head",
+   "stiffness": 0.6,
+   "drag": 0.5,
+   "gravity": 1.0,
+   "gravity_dir": [
+    0,
+    0,
+    -1
+   ],
+   "hit_radius": 0.03,
+   "stiffness_curve": [
+    1.0,
+    0.7,
+    0.45,
+    0.3
+   ],
+   "rotation_limit_deg": [
+    25,
+    35,
+    45,
+    55
+   ]
+  },
+  "HairBackR": {
+   "bones": [
+    "Spring_HairBackR1",
+    "Spring_HairBackR2",
+    "Spring_HairBackR3",
+    "Spring_HairBackR4"
+   ],
+   "root_parent": "Head",
+   "stiffness": 0.7,
+   "drag": 0.55,
+   "gravity": 1.0,
+   "gravity_dir": [
+    0,
+    0,
+    -1
+   ],
+   "hit_radius": 0.035,
+   "stiffness_curve": [
+    1.0,
+    0.7,
+    0.45,
+    0.3
+   ],
+   "rotation_limit_deg": [
+    25,
+    35,
+    45,
+    55
+   ]
+  },
+  "HairBackC": {
+   "bones": [
+    "Spring_HairBackC1",
+    "Spring_HairBackC2",
+    "Spring_HairBackC3",
+    "Spring_HairBackC4"
+   ],
+   "root_parent": "Head",
+   "stiffness": 0.7,
+   "drag": 0.55,
+   "gravity": 1.0,
+   "gravity_dir": [
+    0,
+    0,
+    -1
+   ],
+   "hit_radius": 0.035,
+   "stiffness_curve": [
+    1.0,
+    0.7,
+    0.45,
+    0.3
+   ],
+   "rotation_limit_deg": [
+    25,
+    35,
+    45,
+    55
+   ]
+  },
+  "HairBackL": {
+   "bones": [
+    "Spring_HairBackL1",
+    "Spring_HairBackL2",
+    "Spring_HairBackL3",
+    "Spring_HairBackL4"
+   ],
+   "root_parent": "Head",
+   "stiffness": 0.7,
+   "drag": 0.55,
+   "gravity": 1.0,
+   "gravity_dir": [
+    0,
+    0,
+    -1
+   ],
+   "hit_radius": 0.035,
+   "stiffness_curve": [
+    1.0,
+    0.7,
+    0.45,
+    0.3
+   ],
+   "rotation_limit_deg": [
+    25,
+    35,
+    45,
+    55
+   ]
+  },
+  "HairFrontL": {
+   "bones": [
+    "Spring_HairFrontL1",
+    "Spring_HairFrontL2",
+    "Spring_HairFrontL3",
+    "Spring_HairFrontL4"
+   ],
+   "root_parent": "Head",
+   "stiffness": 0.9,
+   "drag": 0.6,
+   "gravity": 1.0,
+   "gravity_dir": [
+    0,
+    0,
+    -1
+   ],
+   "hit_radius": 0.018,
+   "stiffness_curve": [
+    1.0,
+    0.7,
+    0.45,
+    0.3
+   ],
+   "rotation_limit_deg": [
+    25,
+    35,
+    45,
+    55
+   ]
+  },
+  "HairFrontR": {
+   "bones": [
+    "Spring_HairFrontR1",
+    "Spring_HairFrontR2",
+    "Spring_HairFrontR3",
+    "Spring_HairFrontR4"
+   ],
+   "root_parent": "Head",
+   "stiffness": 0.9,
+   "drag": 0.6,
+   "gravity": 1.0,
+   "gravity_dir": [
+    0,
+    0,
+    -1
+   ],
+   "hit_radius": 0.018,
+   "stiffness_curve": [
+    1.0,
+    0.7,
+    0.45,
+    0.3
+   ],
+   "rotation_limit_deg": [
+    25,
+    35,
+    45,
+    55
+   ]
+  }
+ },
+ "colliders": [
+  {
+   "name": "head",
+   "bone": "Head",
+   "type": "sphere",
+   "center": [
+    0,
+    0.0,
+    1.505
+   ],
+   "radius": 0.098
+  },
+  {
+   "name": "neck",
+   "bone": "Neck",
+   "type": "capsule",
+   "a": [
+    0,
+    0.02,
+    1.33
+   ],
+   "b": [
+    0,
+    0.01,
+    1.42
+   ],
+   "radius": 0.048
+  },
+  {
+   "name": "chest",
+   "bone": "Spine2",
+   "type": "capsule",
+   "a": [
+    -0.07,
+    0.0,
+    1.22
+   ],
+   "b": [
+    0.07,
+    0.0,
+    1.22
+   ],
+   "radius": 0.115
+  },
+  {
+   "name": "shoulderL",
+   "bone": "LeftShoulder",
+   "type": "capsule",
+   "a": [
+    0.06,
+    0.015,
+    1.325
+   ],
+   "b": [
+    0.17,
+    0.015,
+    1.3
+   ],
+   "radius": 0.062
+  },
+  {
+   "name": "shoulderR",
+   "bone": "RightShoulder",
+   "type": "capsule",
+   "a": [
+    -0.06,
+    0.015,
+    1.325
+   ],
+   "b": [
+    -0.17,
+    0.015,
+    1.3
+   ],
+   "radius": 0.062
+  },
+  {
+   "name": "upperarmL",
+   "bone": "LeftArm",
+   "type": "capsule",
+   "a": [
+    0.19,
+    0.015,
+    1.27
+   ],
+   "b": [
+    0.25,
+    0.01,
+    1.05
+   ],
+   "radius": 0.058
+  },
+  {
+   "name": "upperarmR",
+   "bone": "RightArm",
+   "type": "capsule",
+   "a": [
+    -0.19,
+    0.015,
+    1.27
+   ],
+   "b": [
+    -0.25,
+    0.01,
+    1.05
+   ],
+   "radius": 0.058
+  },
+  {
+   "name": "back",
+   "bone": "Spine1",
+   "type": "capsule",
+   "a": [
+    0,
+    0.01,
+    1.02
+   ],
+   "b": [
+    0,
+    0.01,
+    1.18
+   ],
+   "radius": 0.125
+  }
+ ]
+}

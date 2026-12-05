@@ -137,7 +137,7 @@ func _build_materials():
 				"eye": m = _mat("film_eye", eye_tex if eye_tex else tex)
 				"flat": m = _mat("film_flat", null, {"tint": col})
 				"hair":
-					m = _mat("film_hair_alpha" if n.contains("HairAlpha") else "film_hair", tex)   # r17 hair2: alpha hair (cap + rim cards) for material JadeHairAlpha
+					m = _mat("film_hair3" if n.contains("Hair3") else ("film_hair_alpha" if n.contains("HairAlpha") else "film_hair"), tex)   # hair3: comb alpha via COLOR.a   # r17 hair2: alpha hair (cap + rim cards) for material JadeHairAlpha
 					var fmt: int = mi.mesh.surface_get_format(s)
 					print("hair surface ", n, " tangents=", (fmt & Mesh.ARRAY_FORMAT_TANGENT) != 0, " uv2=", (fmt & Mesh.ARRAY_FORMAT_TEX_UV2) != 0, " blendshapes=", mi.mesh.get_blend_shape_count())
 					# hair_d: strand flow stored as vertex colour -> exact, smooth tangents (the UV-derived ones flip where the UV map folds)
@@ -172,7 +172,7 @@ func _flow_tangents(mi: MeshInstance3D, s: int) -> bool:
 		t = t.normalized()
 		tg[i * 4] = t.x; tg[i * 4 + 1] = t.y; tg[i * 4 + 2] = t.z; tg[i * 4 + 3] = 1.0
 	arr[Mesh.ARRAY_TANGENT] = tg
-	arr[Mesh.ARRAY_COLOR] = null
+	# hair3: COLOR.a carries the alpha-atlas v, keep the colours
 	var fmt := am.surface_get_format(s); var mat := am.surface_get_material(s); var nm := am.surface_get_name(s)
 	am.clear_surfaces()
 	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, fmt & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
@@ -234,6 +234,35 @@ func _apply_uniforms():
 				m.set_shader_parameter("strand_density", float(hl.get("strands_per_metre", 850.0)) / (upm.y if along_u else upm.x))
 			if not hl.has("strand_stretch"):
 				m.set_shader_parameter("strand_stretch", 2.3 / (upm.x if along_u else upm.y) * 1.0)
+
+# hair3: spring bones from spring_bones.json (Blender world coords: x, y back, z up) -> SpringBoneSimulator3D + capsule/sphere colliders on their bones.
+# Shots that use it should set "settle": N frames (e.g. 150) so the chains come to rest before the frame is saved.
+func _b2g(a) -> Vector3: return Vector3(a[0], a[2], -a[1])
+func _setup_spring(d: Dictionary):
+	if skel == null: return
+	var sim := SpringBoneSimulator3D.new(); skel.add_child(sim)
+	var ch: Dictionary = d["chains"]; sim.set_setting_count(ch.size())
+	var i := 0
+	for cn in ch:
+		var c: Dictionary = ch[cn]; var bones: Array = c["bones"]
+		sim.set_root_bone_name(i, bones[0]); sim.set_end_bone_name(i, bones[bones.size() - 1])
+		sim.set_extend_end_bone(i, true); sim.set_end_bone_length(i, 0.11)
+		sim.set_radius(i, c["hit_radius"]); sim.set_stiffness(i, c["stiffness"]); sim.set_drag(i, c["drag"]); sim.set_gravity(i, c["gravity"])
+		sim.set_gravity_direction(i, Vector3(0, -1, 0)); sim.set_enable_all_child_collisions(i, true)
+		i += 1
+	for c in d["colliders"]:
+		var bi := skel.find_bone(c["bone"])
+		if bi < 0: continue
+		var rest := skel.get_bone_global_rest(bi)
+		if c["type"] == "sphere":
+			var s := SpringBoneCollisionSphere3D.new(); sim.add_child(s); s.bone_name = c["bone"]; s.radius = c["radius"]
+			s.position_offset = rest.affine_inverse() * _b2g(c["center"])
+		else:
+			var a := _b2g(c["a"]); var b := _b2g(c["b"]); var k := SpringBoneCollisionCapsule3D.new(); sim.add_child(k); k.bone_name = c["bone"]
+			k.radius = c["radius"]; k.height = a.distance_to(b) + 2.0 * float(c["radius"])
+			var yv := (b - a).normalized(); var xv := yv.cross(Vector3(0.3, 0.2, 0.9)).normalized(); var bs := Basis(xv, yv, xv.cross(yv))
+			k.position_offset = rest.affine_inverse() * ((a + b) * 0.5); k.rotation_offset = (rest.basis.orthonormalized().inverse() * bs).get_rotation_quaternion()
+	print("spring: ", ch.size(), " chains, ", d["colliders"].size(), " colliders")
 
 func _dir(yaw_deg: float, pitch_deg: float) -> Vector3:
 	var y := deg_to_rad(yaw_deg); var p := deg_to_rad(pitch_deg)
@@ -324,6 +353,7 @@ func _ready():
 	var err := doc.append_from_file(args["glb"], st)
 	if err != OK: push_error("glb load failed"); get_tree().quit(1); return
 	root = doc.generate_scene(st); add_child(root); _collect(root)
+	if args.has("spring"): _setup_spring(JSON.parse_string(FileAccess.get_file_as_string(args["spring"])))
 	_build_materials()
 	env = Environment.new(); env.sky = Sky.new(); env.sky.sky_material = ProceduralSkyMaterial.new()
 	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
@@ -372,7 +402,7 @@ func _ready():
 			cam.look_at_from_position(p, t)
 			if sh.has("roll"): cam.rotate_object_local(Vector3(0, 0, 1), deg_to_rad(sh["roll"]))
 			rig.rotation = Vector3(0, deg_to_rad((yaw_deg if sh.get("light_follow", true) else 0.0) + sh.get("light_yaw", 0.0)), 0)
-			for k in 4: await get_tree().process_frame
+			for k in int(sh.get("settle", 4)): await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			var img := get_viewport().get_texture().get_image()
 			var name: String = sh["name"] + ("_%03d" % f if frames > 1 else "")

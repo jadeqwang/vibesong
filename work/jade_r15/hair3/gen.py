@@ -1,0 +1,399 @@
+# blender -b -P gen.py -- TAG [k=v ...] : build Jade's hair -> out/TAG_hair.blend (object JadeHair, material JadeHair3Alpha)
+# Layers: scalp cap (alpha hairline) / shell on lofted silhouette rings / curtain sheet from the authored edge guide K / arched swept locks /
+# front locks over the shoulders / sideburn + hairline wisps. Blender coords: z up, face -y, +x = character's left.
+import bpy, sys, math, json, numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+H3 = '/home/jade/Documents/vibesong/work/jade_r15/hair3'
+sys.path.insert(0, H3)
+argv = sys.argv[sys.argv.index('--') + 1:]; TAG = argv[0]
+P = dict(front=1, curt=1, xoff=0.002, sweep=1.7, seed=3, nshell=44, locks=1, cap=1, wisps=1, shell_in=0.010, lock_n=60, tipz=1.03)
+for a in argv[1:]:
+    k, v = a.split('='); P[k] = float(v) if '.' in v or 'e' in v else int(v)
+rng = np.random.default_rng(int(P['seed']))
+D = np.load(H3 + '/out/base.npz')
+skinV, skinT = D['pV'], D['pT']
+bvh_skin = BVHTree.FromPolygons([tuple(v) for v in skinV], [tuple(int(i) for i in t) for t in skinT])
+cV = np.concatenate([D['pV'], D['jV'], D['tV']]); cT = np.concatenate([D['pT'], D['jT'] + len(D['pV']), D['tT'] + len(D['pV']) + len(D['jV'])])
+bvh_all = BVHTree.FromPolygons([tuple(v) for v in cV], [tuple(int(i) for i in t) for t in cT])
+
+# ------------------------------------------------------------------ silhouette tables (from the drawings; refmeas.py)
+def tab(pts):
+    a = np.array(sorted(pts)); return a[:, 0], a[:, 1]
+ZT = 1.646
+XS = tab([(ZT, 0), (1.642, .022), (1.635, .037), (1.625, .049), (1.608, .067), (1.592, .079), (1.575, .088), (1.558, .096), (1.541, .103), (1.524, .110), (1.507, .115),
+          (1.49, .119), (1.474, .123), (1.457, .130), (1.44, .134), (1.42, .136), (1.39, .138), (1.356, .140), (1.339, .145), (1.322, .153), (1.305, .162),
+          (1.289, .171), (1.272, .179), (1.255, .185), (1.238, .189), (1.22, .192), (1.15, .196), (1.08, .188), (1.0, .168), (0.9, .15)])
+YB = tab([(ZT, .035), (1.641, .068), (1.629, .086), (1.612, .097), (1.595, .103), (1.578, .111), (1.562, .117), (1.545, .122), (1.528, .126), (1.51, .130), (1.494, .133),
+          (1.46, .139), (1.427, .145), (1.39, .150), (1.36, .157), (1.326, .167), (1.29, .178), (1.258, .185), (1.24, .188), (1.15, .193), (1.05, .185), (1.0, .175), (0.9, .16)])
+YF_ = tab([(ZT, -.035), (1.641, -.060), (1.629, -.086), (1.612, -.104), (1.595, -.113), (1.578, -.117), (1.56, -.119), (1.52, -.118), (1.50, -.116), (1.46, -.112),
+          (1.42, -.105), (1.38, -.09), (1.3, -.08), (0.9, -.08)])
+def smooth_tab(T, n=600, sig=4):
+    z = np.linspace(0.9, ZT, n); v = np.interp(z, T[0], T[1])
+    k = np.exp(-0.5 * (np.arange(-3 * sig, 3 * sig + 1) / sig) ** 2); k /= k.sum()
+    vp = np.concatenate([np.full(3 * sig, v[0]), v, np.full(3 * sig, v[-1])]); s = np.convolve(vp, k, 'valid')
+    w = np.clip((ZT - z) / 0.02, 0, 1)   # keep the steep top unsmoothed
+    return z, s * w + v * (1 - w)
+YF = (YF_[0], YF_[1] + 0.003 * (YF_[0] < 1.63)); XS = (XS[0], XS[1] + 0.008 * (XS[0] < 1.465) + 0.004 * ((XS[0] >= 1.465) & (XS[0] < 1.50))); YB = (YB[0], YB[1] + 0.005 * (YB[0] < 1.47))
+XSs, YBs, YFs = smooth_tab(XS), smooth_tab(YB), smooth_tab(YF)
+NE = 2.2
+import os
+CORR = json.load(open(H3 + '/corr.json')) if os.path.exists(H3 + '/corr.json') and P.get('corr', 1) else None
+def corr(k, z):
+    if CORR is None: return 0.0
+    zc = np.array(CORR['z']); return np.interp(z, zc, np.array(CORR[k])) * sstep(1.345, 1.375, z) * sstep(1.645, 1.625, z)
+def ring(z, eta, inset=0.0):
+    """point on the outer hair surface at height z, eta in [-1,1] (-1 front midline, 0 side, +1 back midline), right side (+x). vectorised"""
+    z = np.asarray(z, float); eta = np.clip(np.asarray(eta, float), -1, 1)
+    xs = np.maximum(np.interp(z, *XSs) + corr('dxs', z) - inset, 0); yb = np.interp(z, *YBs) + corr('dyb', z) - inset * np.clip((ZT - z) / 0.01, 0, 1); yf = np.interp(z, *YFs) + corr('dyf', z) + inset * np.clip((ZT - z) / 0.01, 0, 1)
+    yc = (yb + yf) / 2; by = np.maximum((yb - yf) / 2, 1e-4)
+    x = xs * np.maximum(1 - np.abs(eta) ** NE, 0) ** (1 / NE)
+    return np.stack([x, yc + by * eta, z - inset * np.clip((z - 1.56) / 0.08, 0, 1)], -1)
+def nout(Pp):
+    """smooth proxy normal: spherical above z 1.52, cylindrical below, axis through (0, .008)"""
+    Pp = np.asarray(Pp, float); n = np.stack([Pp[..., 0], (Pp[..., 1] - 0.008) * 0.85, np.maximum(Pp[..., 2] - 1.52, 0) * 1.3], -1)
+    return n / np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9)
+def sstep(a, b, x): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+# hair tucked behind the ear: below the temple no hair lies in front of eta_tuck(z)
+TUCK = tab([(0.9, .62), (1.20, .55), (1.26, .40), (1.30, .22), (1.34, .10), (1.42, .05), (1.445, .22), (ZT, .22)])
+def resample(pl, n):
+    pl = np.asarray(pl); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))]); t = np.linspace(0, d[-1], n)
+    return np.stack([np.interp(t, d, pl[:, i]) for i in range(3)], 1)
+def arclen(pl): return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))])
+def lap(pl, it=1, keep=None):
+    pl = pl.copy()
+    for _ in range(it):
+        q = pl.copy(); q[1:-1] = (pl[:-2] + pl[2:]) * 0.25 + pl[1:-1] * 0.5
+        if keep is not None: q[keep] = pl[keep]
+        pl = q
+    return pl
+bvh_body = BVHTree.FromPolygons([tuple(v) for v in D['pV']], [tuple(int(i) for i in t) for t in D['pT']])
+cV2 = np.concatenate([D['jV'], D['tV']]); cT2 = np.concatenate([D['jT'], D['tT'] + len(D['jV'])])
+bvh_cloth = BVHTree.FromPolygons([tuple(v) for v in cV2], [tuple(int(i) for i in t) for t in cT2])
+def push1(p, clr):
+    r = bvh_body.find_nearest(Vector(p)); loc = np.array(r[0]); nr = np.array(r[1])
+    if np.dot(p - loc, nr) < 0 or r[3] < clr: p = loc + nr * clr
+    r = bvh_cloth.find_nearest(Vector(p), 0.035)
+    if r[0] is not None:
+        loc = np.array(r[0]); nr = np.array(r[1]); ax = loc - np.array([0, 0.02, loc[2]]); 
+        if loc[2] > 1.30: ax[2] = 0.35 * max(loc[2] - 1.30, 0)       # shoulders / collar top: outward also means up
+        if np.dot(nr, ax) < 0: nr = -nr
+        if np.dot(p - loc, nr) < 0 or r[3] < clr: p = loc + nr * clr
+    return p
+def clear_(p, clr):
+    r = bvh_body.find_nearest(Vector(p)); loc = np.array(r[0]); nr = np.array(r[1])
+    if np.dot(p - loc, nr) < 0 or r[3] < clr: return False
+    r = bvh_cloth.find_nearest(Vector(p), clr)
+    return r[0] is None
+def collide(pl, clr, zmax=9.0, it=3, mode='back'):
+    """mode 'back': slide the point backwards (+y, a little outwards) until clear -> neighbouring strands stay parallel. 'near': nearest-surface push"""
+    pl = pl.copy()
+    if mode == 'back':
+        dy = np.zeros(len(pl))
+        for i, p in enumerate(pl):
+            if p[2] > zmax: continue
+            q = p.copy(); k = 0
+            while k < 60 and not clear_(q, clr): q = q + np.array([np.sign(p[0]) * 0.0006, 0.002, 0.0]); k += 1
+            dy[i] = k
+        # smooth the push along the strand (max-preserving)
+        for _ in range(6): dy[1:-1] = np.maximum(dy[1:-1], (dy[:-2] + dy[2:]) * 0.5 * 0.92)
+        return pl + dy[:, None] * np.array([0.0006, 0.002, 0.0]) * np.array([np.sign(pl[:, 0]), np.ones(len(pl)), np.ones(len(pl))]).T
+    for k in range(it):
+        for i, p in enumerate(pl):
+            if p[2] > zmax: continue
+            pl[i] = push1(p, clr)
+        if k < it - 1: pl[1:-1] = lap(pl, 1)[1:-1]
+    return pl
+
+ETA_F0 = 0.22
+def strand(q, inset=0.0, tipz=None, n=72, tuck=True, sway=0.0, clr=0.008):
+    """polyline root -> tip on the ring surface (right side). q in [0,1]: 0 = rooted at the front of the part and swept back behind the ear, 1 = back midline"""
+    tipz = P['tipz'] if tipz is None else tipz
+    yp = -0.112 + 0.224 * q ** 0.9                                      # root position along the part
+    eta_f = ETA_F0 + (1 - ETA_F0) * q ** 1.25
+    def zat(T, yv):
+        m = T[0] > 1.59; o = np.argsort(T[1][m]); return float(np.interp(yv, T[1][m][o], T[0][m][o]))
+    if yp < -0.035: zr = zat(YFs, yp); er = -1.0
+    elif yp > 0.035: zr = zat(YBs, yp); er = 1.0
+    else: zr = ZT; er = yp / 0.035
+    t = np.linspace(0, 1, 400) ** 1.6; z = zr - (zr - tipz) * t
+    g = 1 - (1 - np.clip((zr - z) / (zr - 1.465), 0, 1)) ** P['sweep']
+    eta = er + (eta_f - er) * g
+    if tuck:
+        eta = eta - 0.17 * sstep(1.45, 1.41, z) * sstep(1.26, 1.34, z) * (1 - q) ** 3      # front strands swing forward under the ear lobe
+        et = np.interp(z, *TUCK); eta = np.where(z < 1.44, np.maximum(eta, et), eta)
+    eta = eta + sway * np.sin((zr - z) * 9.0 + q * 7) * sstep(1.45, 1.25, z)
+    p0 = ring(z, eta, 0.0); pl = ring(z, eta, inset * sstep(0.0, 0.05, arclen(p0)))
+    if DISP is not None:
+        k = dispf(q, pl[:, 2]); pl = pl + k[:, None] * np.stack([0.0006 * np.clip(pl[:, 0] / 0.05, 0, 1), np.full(len(pl), 0.002), np.zeros(len(pl))], 1)
+    return resample(pl, n)
+
+DISP = None
+def dispf(q, z):
+    qi = np.clip(q, 0, 1) * (DQ - 1); i0 = int(min(np.floor(qi), DQ - 2)); f = qi - i0
+    zi = np.clip((DZ0 - np.asarray(z)) / (DZ0 - DZ1), 0, 1) * (DZN - 1); j0 = np.minimum(np.floor(zi).astype(int), DZN - 2); g = zi - j0
+    return (DISP[i0, j0] * (1 - g) + DISP[i0, j0 + 1] * g) * (1 - f) + (DISP[i0 + 1, j0] * (1 - g) + DISP[i0 + 1, j0 + 1] * g) * f
+DQ, DZN, DZ0, DZ1 = 41, 56, 1.42, 0.98
+def build_disp():
+    """back-push needed to clear body + jacket, on a (q, z) grid of the deepest layer; dilated and blurred so neighbouring strands move together"""
+    global DISP
+    Dd = np.zeros((DQ, DZN)); zz = np.linspace(DZ0, DZ1, DZN)
+    for i, q in enumerate(np.linspace(0, 1, DQ)):
+        pl = strand(q, P['shell_in'] + 0.003, tipz=DZ1 - 0.01, n=300); o = np.argsort(pl[:, 2]); pts = np.stack([np.interp(zz, pl[o, 2], pl[o, c]) for c in range(3)], 1)
+        for j, p in enumerate(pts):
+            k = 0; qq = p.copy()
+            while k < 45 and not clear_(qq, 0.009): qq = qq + np.array([0.0006, 0.002, 0.0]); k += 1
+            Dd[i, j] = k
+    def blur(a, sig, ax):
+        kk = np.exp(-0.5 * (np.arange(-3 * sig, 3 * sig + 1) / sig) ** 2); kk /= kk.sum()
+        return np.apply_along_axis(lambda v: np.convolve(np.pad(v, 3 * sig, mode='edge'), kk, 'valid'), ax, a)
+    mx = Dd.copy()
+    for _ in range(2):
+        m2 = mx.copy(); m2[1:] = np.maximum(m2[1:], mx[:-1]); m2[:-1] = np.maximum(m2[:-1], mx[1:]); m2[:, 1:] = np.maximum(m2[:, 1:], mx[:, :-1]); m2[:, :-1] = np.maximum(m2[:, :-1], mx[:, 1:]); mx = m2
+    sm = blur(blur(mx, 2, 0), 3, 1); DISP = np.maximum(sm, Dd * 0.0 + sm)
+    print('DISP max steps', Dd.max(), 'smoothed max', DISP.max())
+build_disp()
+
+# ------------------------------------------------------------------ authored curtain edge guide K (right side)
+K_UP = np.array([(0.003, -0.090, 1.584), (0.015, -0.104, 1.585), (0.027, -0.113, 1.580), (0.035, -0.118, 1.567), (0.039, -0.120, 1.551), (0.045, -0.117, 1.536),
+                 (0.052, -0.110, 1.522), (0.059, -0.099, 1.509), (0.068, -0.082, 1.497), (0.078, -0.058, 1.488), (0.087, -0.032, 1.485), (0.095, -0.006, 1.491),
+                 (0.102, 0.024, 1.494), (0.105, 0.046, 1.485), (0.105, 0.062, 1.472)])
+K_BACK = np.array([(0.105, 0.062, 1.472), (0.100, 0.070, 1.452), (0.086, 0.068, 1.425), (0.058, 0.056, 1.398), (0.050, 0.056, 1.372), (0.055, 0.075, 1.34), (0.062, 0.10, 1.30),
+                   (0.066, 0.115, 1.25), (0.068, 0.118, 1.15), (0.066, 0.115, 1.05)])
+K_FRONT = np.array([(0.105, 0.062, 1.472), (0.101, 0.066, 1.445), (0.094, 0.052, 1.41), (0.091, 0.032, 1.385), (0.094, 0.004, 1.36), (0.100, -0.030, 1.335), (0.104, -0.062, 1.30),
+                    (0.107, -0.088, 1.26), (0.108, -0.105, 1.21), (0.106, -0.112, 1.16), (0.102, -0.112, 1.115)])
+def cr(pts, n):
+    """centripetal-ish Catmull-Rom through pts, resampled to n"""
+    p = np.asarray(pts, float); q = np.concatenate([[2 * p[0] - p[1]], p, [2 * p[-1] - p[-2]]]); out = []
+    for i in range(len(p) - 1):
+        a, b, c, d = q[i], q[i + 1], q[i + 2], q[i + 3]
+        for t in np.linspace(0, 1, 12, endpoint=False):
+            out.append(0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t ** 3))
+    out.append(p[-1]); return resample(np.array(out), n)
+
+# ------------------------------------------------------------------ mesh accumulator
+class Acc:
+    def __init__(s): s.V = []; s.N = []; s.UV = []; s.FL = []; s.A = []; s.F = []; s.n = 0; s.tag = []
+    def grid(s, Pg, Ng, UVg, Ag, tag=0, flip=False):
+        """Pg (ns, nr, 3) strands x rows; flow = along rows index"""
+        ns, nr = Pg.shape[:2]; fl = np.gradient(Pg, axis=1); fl /= np.maximum(np.linalg.norm(fl, axis=-1, keepdims=True), 1e-9)
+        b = s.n; s.V.append(Pg.reshape(-1, 3)); s.N.append(Ng.reshape(-1, 3)); s.UV.append(UVg.reshape(-1, 2)); s.FL.append(fl.reshape(-1, 3)); s.A.append(Ag.reshape(-1))
+        i = np.arange(ns - 1)[:, None] * nr + np.arange(nr - 1)[None, :]; i = i.reshape(-1) + b
+        q = np.stack([i, i + 1, i + nr + 1, i + nr], 1) if not flip else np.stack([i, i + nr, i + nr + 1, i + 1], 1)
+        s.F.append(q); s.tag.append(np.full(len(q), tag)); s.n += ns * nr
+    def cat(s): return [np.concatenate(x) for x in (s.V, s.N, s.UV, s.FL, s.A, s.F, s.tag)]
+M = Acc()
+UW = 0.064   # metres across the hair per UV unit
+def mirror(pl): q = np.array(pl, float).copy(); q[..., 0] *= -1; return q
+
+def grid_normals(Pg, sign):
+    du = np.gradient(Pg, axis=0); dv = np.gradient(Pg, axis=1); n = np.cross(du, dv); n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9)
+    o = nout(Pg); n = n * np.sign((n * o).sum(-1, keepdims=True) + 1e-9)
+    n = n * 0.55 + o * 0.45; return n / np.linalg.norm(n, axis=-1, keepdims=True)
+
+def tip_alpha(pl, fade=0.07, lo=0.38):
+    d = arclen(pl); return 1 - (1 - lo) * sstep(d[-1] - fade, d[-1], d)
+
+def add_sheet(strands, side, tag, u0=0.0, fade=0.08, lo=0.35):
+    Pg = np.stack(strands)
+    if side < 0: Pg = mirror(Pg)
+    ns, nr = Pg.shape[:2]
+    w = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(Pg[:, nr // 2], axis=0), axis=1))])   # across distance at mid length
+    wmax = np.concatenate([np.zeros((1, nr)), np.cumsum(np.linalg.norm(np.diff(Pg, axis=0), axis=2), axis=0)]).max(1)
+    u = np.maximum(w, wmax * 0.6)
+    UV = np.stack([np.repeat((u0 + u / UW)[:, None], nr, 1), np.stack([arclen(s) for s in Pg])], -1)
+    A = np.stack([tip_alpha(s, fade, lo) for s in Pg])
+    M.grid(Pg, grid_normals(Pg, side), UV, A, tag, flip=(side < 0))
+
+def add_lock(pl, width, thick, side, tag, lift=0.0, taper=0.30, root_taper=0.06, round_=0.75, fade=0.05, lo=0.55, m=5, twist=0.0, nfn=None):
+    """arched strip swept along pl (already on the right side unless side<0 -> mirrored at the end). width/thick scalars or arrays"""
+    pl = np.asarray(pl, float); n = len(pl); d = arclen(pl); L = d[-1]; s = d / L
+    t = np.gradient(pl, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True)
+    no = (nfn or nout)(pl); no = no - t * (no * t).sum(1, keepdims=True); no /= np.maximum(np.linalg.norm(no, axis=1, keepdims=True), 1e-9)
+    b = np.cross(t, no)
+    prof = np.minimum(1, ((1 - s) / taper).clip(0, 1) ** 0.75) * np.minimum(1, (s / root_taper).clip(0, 1) ** 0.6)
+    wv = np.broadcast_to(width, (n,)) * prof; hv = np.broadcast_to(thick, (n,)) * np.minimum(1, ((1 - s) / taper).clip(0, 1) ** 0.5) * np.minimum(1, (s / root_taper).clip(0, 1))
+    a = np.linspace(-1, 1, m); c = 1 - np.abs(a) ** 1.8 * 1.35          # centre proud, edges dip below
+    tw = twist * s
+    Pg = np.zeros((m, n, 3)); Ng = np.zeros((m, n, 3))
+    for j in range(m):
+        off = a[j] * wv / 2
+        Pg[j] = pl + (b * np.cos(tw)[:, None] + no * np.sin(tw)[:, None]) * off[:, None] + no * (lift + hv * c[j])[:, None]
+        nn = no + b * (a[j] * round_); Ng[j] = nn / np.linalg.norm(nn, axis=1, keepdims=True)
+    u0 = rng.uniform(0, 8)
+    UV = np.stack([np.repeat((u0 + a * np.max(wv) / 2 / UW)[:, None], n, 1), np.repeat(d[None, :] + rng.uniform(0, 1), m, 0)], -1)
+    A = np.repeat(tip_alpha(pl, fade, lo)[None, :], m, 0)
+    Pg[..., 0] = np.maximum(Pg[..., 0], 0.0004)
+    if side < 0: Pg = mirror(Pg); Ng = mirror(Ng)
+    M.grid(Pg, Ng, UV, A, tag, flip=(side > 0))
+
+# ------------------------------------------------------------------ build
+NS = int(P['nshell']); NR = 56
+qs = np.linspace(0, 1, NS)
+def k_full(kind):
+    low = K_BACK if kind == 'back' else K_FRONT
+    return np.concatenate([cr(K_UP, 40), cr(low, 50)[1:]])
+KB = k_full('back'); KF = k_full('front')
+def skin_clear(pl, clr=0.003, zmin=1.40):
+    pl = pl.copy()
+    for i, p in enumerate(pl):
+        if p[2] < zmin: continue
+        loc, nr, _, dist = bvh_skin.find_nearest(Vector(p)); loc = np.array(loc); nr = np.array(nr)
+        if np.dot(p - loc, nr) < 0 or dist < clr: pl[i] = loc + nr * clr
+    return pl
+KB = skin_clear(KB); KB[40:] = collide(KB[40:], 0.007); KF = skin_clear(KF); KF[40:] = collide(KF[40:], 0.006, mode='near')
+
+def sheet_strand(bw, inset=0.0):
+    """curtain sheet: blend from the edge guide (bw=0) to the first shell strand (bw=1), matched by height below the ear, by arclength above"""
+    S = strand(0.0, inset, n=200); iz = int(np.argmin(np.abs(S[:, 2] - 1.472)))
+    Su = resample(S[:iz + 1], 40); Sl = resample(S[iz:], 50)[1:]
+    Ku, Kl = KB[:40], KB[40:]
+    # lower part matched by z
+    zl = np.linspace(1.472, P['tipz'], 51)[1:]
+    def byz(pl): o = np.argsort(pl[:, 2]); return np.stack([np.interp(zl, pl[o, 2], pl[o, i]) for i in range(3)], 1)
+    w = bw ** 0.8
+    up = Ku * (1 - w) + Su * w
+    # bulge: the sheet is not a flat ramp, it bellies outwards a little
+    bel = np.sin(np.pi * w) * 0.006; up = up + nout(up) * bel
+    lo = byz(Kl) * (1 - w) + byz(Sl) * w; lo = lo + nout(lo) * bel
+    return lap(np.concatenate([up, lo]), 5)
+
+for side in (1, -1):
+    # shell (inset under the locks)
+    sh = [strand(q, P['shell_in'], sway=0.0, n=NR) for q in qs]
+    add_sheet(sh, side, tag=1, u0=3.0 if side > 0 else 11.0)
+    # curtain sheet
+    cs = [resample(sheet_strand(b, P['shell_in'] * b), NR) for b in np.linspace(0, 1, 9)]
+    add_sheet(cs, side, tag=2, u0=0.0 if side > 0 else 8.0)
+
+if P['locks']:
+    for side in (1, -1):
+        r = np.random.default_rng(int(P['seed']) * 10 + (side > 0))
+        # locks over the shell
+        nl = int(P['lock_n']); base = (np.arange(nl) + 0.5) / nl
+        for i, e in enumerate(base):
+            e = float(np.clip(e + r.normal(0, 0.006), 0.0, 0.995)); tier = i % 3
+            tz = P['tipz'] + [0.0, 0.07, 0.16][tier] + r.uniform(-0.03, 0.03)
+            if tier == 2 and r.uniform() < 0.5: tz = r.uniform(1.25, 1.40)
+            pl = strand(e, P['shell_in'] - 0.003 - 0.002 * tier, tipz=tz, n=40, sway=r.uniform(-0.010, 0.010)); pl = resample(pl, 34)
+            wd = r.uniform(0.016, 0.030) * (1.25 if tier == 0 else 1.0)
+            add_lock(pl, wd, r.uniform(0.004, 0.0075), side, tag=3, taper=r.uniform(0.18, 0.4), root_taper=0.16, twist=r.uniform(-0.5, 0.5))
+        # curtain locks (edge lock is the visible face frame)
+        for j, b in enumerate([] if not P['curt'] else [0.05, 0.13, 0.24, 0.37, 0.52, 0.70, 0.88]):
+            pl = sheet_strand(b, (P['shell_in'] - 0.003) * b)
+            L = arclen(pl); cut = int(np.searchsorted(pl[::-1, 2], [1.36, 1.22, 1.30, 1.12, 1.26, 1.10, 1.18][j])); pl = pl[:len(pl) - cut]
+            pl = resample(pl, 46)
+            add_lock(pl, [0.010, 0.016, 0.022, 0.024, 0.026, 0.026, 0.026][j], [0.0045, 0.006, 0.006, 0.0065, 0.007, 0.007, 0.007][j], side, tag=4,
+                     taper=0.25, root_taper=0.10, lift=0.0005 + 0.001 * j)
+        # front panel: one sheet that leaves the mass behind the ear and falls in front of the shoulder (a sheet shades continuously; separate ribbons read as slats)
+        if P['front']:
+            G_in = cr([(0.101, 0.058, 1.466), (0.093, 0.047, 1.44), (0.088, 0.030, 1.40), (0.090, 0.008, 1.365), (0.094, -0.022, 1.338), (0.098, -0.055, 1.305), (0.101, -0.082, 1.265), (0.102, -0.100, 1.215), (0.100, -0.108, 1.16), (0.097, -0.108, 1.12)], 60)
+            G_out = cr([(0.103, 0.060, 1.466), (0.112, 0.052, 1.44), (0.120, 0.036, 1.40), (0.124, 0.016, 1.365), (0.130, -0.010, 1.338), (0.135, -0.040, 1.305), (0.137, -0.066, 1.265), (0.136, -0.086, 1.215), (0.132, -0.096, 1.17), (0.128, -0.098, 1.14)], 60)
+            fs = []
+            for k, w in enumerate(np.linspace(0, 1, 7)):
+                pl = G_in * (1 - w) + G_out * w; pl[12:] = collide(pl[12:], 0.007, mode='near'); pl[9:] = lap(pl[9:], 4)
+                pl = pl + nout(pl) * 0.004 * np.sin(np.pi * w)                          # slight belly across
+                cut = [0.0, 0.05, 0.02, 0.09, 0.03, 0.10, 0.16][k]; d = arclen(pl); pl = pl[d <= d[-1] * (1 - cut)]
+                fs.append(resample(pl, 40))
+            add_sheet(fs, side, tag=5, u0=5.0 if side > 0 else 13.0, fade=0.07, lo=0.30)
+
+if P['wisps']:
+    for side in (1, -1):
+        r = np.random.default_rng(int(P['seed']) * 77 + (side > 0))
+        Ku = sheet_strand(0.0)[:40]
+        for (i0, i1, off, wd) in [(6, 24, 0.0035, 0.0028), (9, 30, 0.006, 0.0022), (13, 27, 0.0025, 0.002), (17, 36, 0.004, 0.0024)]:
+            pl = Ku[i0:i1].copy(); t = np.linspace(0, 1, len(pl))[:, None]
+            inw = np.array([-1.0, 0.15, -0.25]); pl = pl + inw * off * (t ** 1.5) + np.array([0, -0.0015, 0]) * np.sin(np.pi * t)
+            pl = skin_clear(resample(pl, 16), 0.002)
+            add_lock(pl, wd, 0.0008, side, tag=8, taper=0.7, root_taper=0.15, round_=0.4, fade=0.02, lo=0.7, m=3)
+        for q in r.uniform(0.25, 0.95, 7):
+            tz = r.uniform(1.12, 1.36); pl = strand(float(q), -0.002 - r.uniform(0, 0.004), tipz=tz, n=60, sway=r.uniform(-0.03, 0.03))
+            k0 = int(r.uniform(18, 30)); pl = resample(pl[k0:], 22)
+            add_lock(pl, 0.003, 0.0008, side, tag=8, taper=0.6, root_taper=0.3, round_=0.4, fade=0.03, lo=0.7, m=3)
+
+# ------------------------------------------------------------------ scalp cap with soft hairline (from the head skin, offset)
+def hair_sd(p):
+    """signed 'inside the hair-covered scalp' distance (m, + = scalp)"""
+    x, y, z = abs(p[0]), p[1], p[2]
+    zh = np.interp(x, [0, .02, .035, .05, .062, .075], [1.5885, 1.5865, 1.5800, 1.5690, 1.5560, 1.5400])           # forehead hairline height
+    ys = np.interp(z, [1.38, 1.40, 1.455, 1.462, 1.478, 1.50, 1.53, 1.56], [0.075, 0.058, 0.058, 0.056, 0.030, -0.020, -0.046, -0.062])   # side hairline (front limit)
+    front = (z - zh) * 1.3; sidev = (y - ys)
+    return max(front, sidev) if z > 1.50 else sidev
+if P['cap']:
+    ears = D['bG_ears']; Vb = D['bV']; Nb = D['bN']; Tb = D['bT']
+    sd = np.array([hair_sd(p) for p in Vb]); ok = (Vb[:, 2] > 1.385) & (ears < 0.2) & (sd > -0.008)
+    ft = Tb[ok[Tb].all(1)]; used = np.unique(ft); re = -np.ones(len(Vb), int); re[used] = np.arange(len(used))
+    cp = Vb[used] + Nb[used] * 0.0018; cn = Nb[used]; csd = sd[used]
+    # flow: down the scalp away from the part
+    dn = np.array([0, 0, -1.0]) - cn * cn[:, 2:3] * -1.0; dn = np.stack([np.sign(cp[:, 0] + 1e-9) * 0.6, np.zeros(len(cp)), -np.ones(len(cp))], 1); dn -= cn * (dn * cn).sum(1, keepdims=True); dn /= np.maximum(np.linalg.norm(dn, axis=1, keepdims=True), 1e-9)
+    az = np.arctan2(cp[:, 0], -(cp[:, 1] - 0.0)); uv = np.stack([az * 0.09 / UW * 5.0, 1.62 - cp[:, 2]], 1)
+    Ac = 0.50 + 0.50 * sstep(-0.006, 0.002, csd)          # alpha-atlas v: sparse comb at the hairline -> solid
+    b = M.n; M.V.append(cp); M.N.append(cn); M.UV.append(uv); M.FL.append(dn); M.A.append(Ac); M.F.append(np.concatenate([re[ft] + b, -np.ones((len(ft), 1), int)], 1)); M.tag.append(np.full(len(ft), 6)); M.n += len(cp)
+
+# ------------------------------------------------------------------ sideburn wisp + temple baby hairs (thin cards hugging the skin)
+def skin_path(pts, n, clr=0.0022):
+    pl = cr(np.array(pts), n)
+    for i, p in enumerate(pl):
+        loc, nr, _, dist = bvh_skin.find_nearest(Vector(p)); pl[i] = np.array(loc) + np.array(nr) * clr
+    return pl
+def skin_n(pl):
+    o = []
+    for p in pl: o.append(np.array(bvh_skin.find_nearest(Vector(p))[1]))
+    return np.array(o)
+if P['wisps']:
+    for side in (1, -1):
+        # sideburn: soft pointed tuft from the temple edge down in front of the ear, on the skin
+        for pts, wd in [([(0.079, -0.050, 1.506), (0.083, -0.040, 1.492), (0.0865, -0.030, 1.474), (0.0880, -0.024, 1.458)], 0.011),
+                        ([(0.074, -0.062, 1.508), (0.078, -0.054, 1.496), (0.082, -0.046, 1.484), (0.085, -0.040, 1.474)], 0.008)]:
+            pl = skin_path(pts, 12, 0.0016); sn = skin_n(pl)
+            add_lock(pl, wd, 0.0006, side, tag=7, taper=0.85, root_taper=0.02, round_=0.3, fade=0.012, lo=0.6, m=3, nfn=lambda q, sn=sn: sn)
+
+# ------------------------------------------------------------------ assemble
+V, N, UV, FL, A, F, TG = M.cat()
+dsk = np.array([bvh_skin.find_nearest(Vector(p))[3] if p[2] > 1.38 else 0.03 for p in V]); V[:, 0] += (P['xoff'] + corr('dxo', V[:, 2])) * sstep(0.004, 0.022, dsk)
+# skin weights: Head above the collar; spring chains below
+BN = ['Head'] + [f'Spring_Hair{c}{i}' for c in ('SideR', 'BackR', 'BackC', 'BackL', 'SideL', 'FrontL', 'FrontR') for i in (1, 2, 3, 4)]
+Wt = np.zeros((len(V), len(BN)), np.float32)
+z = V[:, 2]; x = V[:, 0]; y = V[:, 1]
+cx = np.array([-0.125, -0.065, 0.0, 0.065, 0.125]); cw = np.exp(-0.5 * ((x[:, None] - cx[None]) / 0.038) ** 2); cw /= cw.sum(1, keepdims=True)
+front = (y < 0.0) & (z < 1.40);
+zj = np.array([1.40, 1.30, 1.20, 1.10]);
+seg = np.stack([sstep(zj[i] + 0.02, zj[i] - 0.02, z) - (sstep(zj[i + 1] + 0.02, zj[i + 1] - 0.02, z) if i < 3 else 0) for i in range(4)], 1)   # weight of chain bone i
+hw = 1 - seg.sum(1); Wt[:, 0] = hw
+for ci in range(5):
+    for i in range(4): Wt[:, 1 + ci * 4 + i] = seg[:, i] * cw[:, ci] * (~front)
+for i in range(4):
+    Wt[:, 1 + 5 * 4 + i] = seg[:, i] * (front & (x > 0)); Wt[:, 1 + 6 * 4 + i] = seg[:, i] * (front & (x <= 0))
+Wt /= Wt.sum(1, keepdims=True)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+me = bpy.data.meshes.new('JadeHair')
+faces = [tuple(int(i) for i in f if i >= 0) for f in F]
+me.from_pydata([tuple(v) for v in V], [], faces); me.update()
+lv = np.zeros(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv)
+u1 = me.uv_layers.new(name='UVMap'); u1.data.foreach_set('uv', UV[lv].reshape(-1).astype(np.float64))
+ca = me.color_attributes.new('Flow', 'FLOAT_COLOR', 'POINT')
+ca.data.foreach_set('color', np.concatenate([FL * 0.5 + 0.5, A[:, None]], 1).reshape(-1).astype(np.float64)); me.color_attributes.active_color = ca; me.color_attributes.render_color_index = 0
+for p in me.polygons: p.use_smooth = True
+me.normals_split_custom_set_from_vertices([tuple(n) for n in N])
+o = bpy.data.objects.new('JadeHair', me); bpy.context.scene.collection.objects.link(o)
+for gi, g in enumerate(BN):
+    vg = o.vertex_groups.new(name=g); nz = np.nonzero(Wt[:, gi] > 1e-4)[0]
+    for i in nz: vg.add([int(i)], float(Wt[i, gi]), 'REPLACE')
+o.modifiers.new('Armature', 'ARMATURE')
+img = bpy.data.images.load(H3 + '/out/hair3_alpha.png'); img.pack()
+m = bpy.data.materials.new('JadeHair3Alpha'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
+bs.inputs['Roughness'].default_value = 0.6
+vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Flow'
+tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = img
+mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0
+nt.links.new(tx.outputs['Color'], mx.inputs[6]); nt.links.new(vc.outputs['Color'], mx.inputs[7]); nt.links.new(mx.outputs[2], bs.inputs['Base Color'])
+ml = nt.nodes.new('ShaderNodeMath'); ml.operation = 'MULTIPLY'; nt.links.new(tx.outputs['Alpha'], ml.inputs[0]); nt.links.new(vc.outputs['Alpha'], ml.inputs[1]); nt.links.new(ml.outputs[0], bs.inputs['Alpha'])
+try: m.surface_render_method = 'DITHERED'
+except Exception: pass
+me.materials.append(m)
+me.calc_loop_triangles()
+bpy.ops.wm.save_as_mainfile(filepath=f'{H3}/out/{TAG}_hair.blend')
+cnt = {int(t): int((TG == t).sum()) for t in np.unique(TG)}
+print('GEN', TAG, 'verts', len(V), 'tris', len(me.loop_triangles), 'faces by tag', cnt)
+json.dump(dict(tag=TAG, params=P, verts=len(V), tris=len(me.loop_triangles), by_tag=cnt), open(f'{H3}/out/{TAG}_gen.json', 'w'))
