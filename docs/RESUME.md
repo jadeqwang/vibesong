@@ -807,3 +807,4 @@ node render.js --serve   # http://localhost:8123/web/?show=main&t=101.5&w=960&h=
   half1_v4 and the density sheets on it for Charlie and Max.
 - Previous session transcript (for exact details):
   ~/.claude/projects/-home-jade-Documents-vibesong/76555f03-a4c7-4120-a7f3-503912b5cb7c.jsonl
+- 3D face-match coordinator state: docs/COORDINATOR_HANDOFF.md (read first after compaction)
