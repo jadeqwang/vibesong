@@ -37,7 +37,8 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Running now
 | Who | What | Notes |
 |---|---|---|
-| Jade r25 lead (Fable) | work/jade_r15 | Merge hm8 (temple lock) into u5A, ship jade-char-r15-2026-12-05m; forks: lock colour/softness, chin U, eyes, open mouth. Tags round-prefixed. |
+| Jade hair r13 (Fable) | work/jade_r15/hair3 | Mass look, silhouette, soft warm lock edges, sideburn. Delivers hair3_snap_hm9 (tags h13*). |
+| Jade r26 face lead (Fable) | work/jade_r15 | Outer eye corner patches, open-pose mouth albedo, under-chin shadow, ear. Ships jade-char-r15-2026-12-05n (tags r26*). Merge hm9 after. |
 | Max hair r4 | DONE | h4E1 adopted in hair2/hair.blend (picked up by next finish.sh). Crown key h4KE on decision page (max_crown_key). |
 | Charlie | Opus cover 8 DONE (v810, 39/39) | Astra resumes 18:15 from OPUS_HANDOFF "Opus cover 8". |
 | Background bash | starts at 18:15 | Waits for opus_handoff.done, then starts tmux astra-charlie (work/charlie_r1/astra_resume.sh) and, 5 minutes later, astra-max (work/max_r1/astra_eyes_resume.sh). It then waits for ASTRA_EXIT5 / ASTRA_EYES_EXIT2 in the logs. |
