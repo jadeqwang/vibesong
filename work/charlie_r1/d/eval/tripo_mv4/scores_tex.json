@@ -1,0 +1,75 @@
+{
+ "front": {
+  "skinB": 0.837,
+  "skin": 0.782,
+  "cap": 0.598,
+  "sil": 0.945,
+  "scale": 1.328,
+  "shift": [
+   -2,
+   24
+  ],
+  "yaw": null
+ },
+ "q34_l": {
+  "skinB": 0.802,
+  "skin": 0.7,
+  "cap": 0.508,
+  "sil": 0.92,
+  "scale": 1.328,
+  "shift": [
+   4,
+   32
+  ],
+  "yaw": "30"
+ },
+ "q34_r": {
+  "skinB": 0.714,
+  "skin": 0.638,
+  "cap": 0.584,
+  "sil": 0.914,
+  "scale": 1.328,
+  "shift": [
+   26,
+   30
+  ],
+  "yaw": "25"
+ },
+ "profile_l": {
+  "skinB": 0.597,
+  "skin": 0.545,
+  "cap": 0.527,
+  "sil": 0.893,
+  "scale": 1.328,
+  "shift": [
+   26,
+   40
+  ],
+  "yaw": null
+ },
+ "profile_r": {
+  "skinB": 0.356,
+  "skin": 0.308,
+  "cap": 0.454,
+  "sil": 0.78,
+  "scale": 1.328,
+  "shift": [
+   2,
+   46
+  ],
+  "yaw": null
+ },
+ "back": {
+  "skinB": 0.402,
+  "skin": null,
+  "cap": 0.76,
+  "sil": 0.952,
+  "scale": 1.328,
+  "shift": [
+   0,
+   0
+  ],
+  "yaw": null
+ },
+ "threshold": 1.4
+}

@@ -1,0 +1,41 @@
+{
+ "runs": [
+  {
+   "name": "hy31_mv6",
+   "endpoint": "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+   "price_usd": 0.525,
+   "status": "done",
+   "at": "2026-12-04 23:07:27",
+   "note": "price is an estimate from the listed rate",
+   "seconds": 202.9
+  },
+  {
+   "name": "tripo_mv4",
+   "endpoint": "tripo3d/tripo/v2.5/multiview-to-3d",
+   "price_usd": 0.4,
+   "status": "done",
+   "at": "2026-12-04 23:07:27",
+   "note": "price is an estimate from the listed rate",
+   "seconds": 98.6
+  },
+  {
+   "name": "rodin2_mv5",
+   "endpoint": "fal-ai/hyper3d/rodin/v2",
+   "price_usd": 0.4,
+   "status": "done",
+   "at": "2026-12-04 23:07:27",
+   "note": "price is an estimate from the listed rate",
+   "seconds": 172.0
+  },
+  {
+   "name": "hy31_nocap1",
+   "endpoint": "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+   "price_usd": 0.525,
+   "status": "done",
+   "at": "2026-12-04 23:07:29",
+   "note": "price is an estimate from the listed rate",
+   "seconds": 205.4
+  }
+ ],
+ "total_usd": 1.85
+}
