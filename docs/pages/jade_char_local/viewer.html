@@ -3,12 +3,36 @@
 <style>body{margin:0;background:#cfd3db;font:14px sans-serif}model-viewer{width:100vw;height:100vh}
 #bar{position:fixed;top:10px;left:10px;z-index:9;background:#fff;padding:6px 10px;border-radius:6px}
 button{margin:0 3px}</style></head><body>
-<div id="bar">Jade r12 &middot; <button onclick="v('jade_04b')">04b (latest)</button><button onclick="v('jade_04a')">04a</button><button onclick="v('jade_r13mh')">r13 MakeHuman</button><button onclick="v('jade_r13b')">r13b</button><button onclick="v('jade_r13c')">r13c</button><button onclick="v('jade_r13d')">r13d</button><button onclick="v('jade_r15')">r15</button> &middot; Max <button onclick="v('max_r1')">Max r1</button> &middot; Charlie <button onclick="v('charlie_r1')">Charlie r1</button>
+<div id="bar">Jade r12 &middot; <button onclick="v('jade_04b')">04b (latest)</button><button onclick="v('jade_04a')">04a</button><button onclick="v('jade_r13mh')">r13 MakeHuman</button><button onclick="v('jade_r13b')">r13b</button><button onclick="v('jade_r13c')">r13c</button><button onclick="v('jade_r13d')">r13d</button><button onclick="v('jade_r15')">r15</button><button onclick="v('jade_r15_toneB')">r15 tone B</button> &middot; Max <button onclick="v('max_r1')">Max r1</button> &middot; Charlie <button onclick="v('charlie_r1')">Charlie r1</button>
+<span id="charlie-controls" hidden><button id="hat" aria-pressed="false" onclick="toggleCharlie('hat')">Hat off</button><button id="blink" aria-pressed="false" onclick="toggleCharlie('blink')">Close eyes</button></span>
 &middot; <button onclick="cam('head')">head</button><button onclick="cam('body')">full body</button>
 &middot; drag to orbit, scroll to zoom. Plain PBR preview, not the Godot toon shader.</div>
 <model-viewer id="m" src="media/3d/jade_04b.glb?v=1" camera-controls interaction-prompt="none" shadow-intensity="0.4"
  exposure="1.1" environment-image="neutral" camera-target="0m 1.45m 0m" camera-orbit="0deg 85deg 0.85m" field-of-view="30deg" min-camera-orbit="auto auto 0.2m"></model-viewer>
 <script>const m=document.getElementById('m');
-function v(n){m.src='media/3d/'+n+'.glb?v='+Date.now()}
+let bare=false,closed=false;
+const cc=document.getElementById('charlie-controls');
+async function poseCharlie(){
+  if(cc.hidden || !m.loaded)return;
+  m.animationCrossfadeDuration=0;
+  m.animationName=bare?'BlinkBare':'Blink';
+  await m.updateComplete;
+  if(cc.hidden)return;
+  m.pause();
+  m.currentTime=closed?0.18:0;
+  for(const [id,active,label] of [['hat',bare,bare?'Put hat on':'Hat off'],['blink',closed,closed?'Open eyes':'Close eyes']]){
+    const button=document.getElementById(id);
+    button.textContent=label;
+    button.setAttribute('aria-pressed',String(active));
+  }
+}
+function toggleCharlie(control){if(control==='hat')bare=!bare;else closed=!closed;poseCharlie()}
+function v(n){
+  bare=false;closed=false;cc.hidden=n!=='charlie_r1';
+  m.removeAttribute('animation-name');
+  m.src='media/3d/'+n+'.glb?v='+Date.now();
+}
+m.addEventListener('load',poseCharlie);
+if(new URLSearchParams(location.search).get('model')==='charlie_r1')v('charlie_r1');
 function cam(k){if(k=='head'){m.cameraTarget='0m 1.45m 0m';m.cameraOrbit='0deg 85deg 0.85m'}else{m.cameraTarget='0m 0.85m 0m';m.cameraOrbit='0deg 80deg 3.2m'}}</script>
 </body></html>

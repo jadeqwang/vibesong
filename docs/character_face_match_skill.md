@@ -183,6 +183,10 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
   trust a sub-bar score until it survives a swapped re-run.
 - Decal/projection tools must skip hidden (back-facing or inner-lip) triangles, or they leave holes along a parting that
   read as a jagged line (Charlie o797, cull=1). Card faces the shader culls (nape curls) need reversed copies.
+- Hair baked into the skin albedo scores well exactly where the game hair is missing and reads as dirt to a person (Jade's 'temples', r24): render unlit with hair and eye cards hidden before trusting a score near the hairline, and plan the hair fix in the same round as the skin clean; say up front the full-face number rises until the hair lands.
+- After every merge, diff 8x region crops against the previous build: a one-texel speck that moved full-face LPIPS by .0001 decided 14 of 24 judge pairs. Ray-pick an artefact to its triangle/UV before blaming a branch; UV gates must contain only the intended island.
+- Dump the masks tools consume before tuning outputs (a lid-fit mask that cut the iris caused both a jagged iris edge and a high lower lid).
+- Outline fits that front/profile can't constrain trade IoU for shape (V chin, knob): fix the form instead. Give every judge pack its own seed. Replace shared scripts atomically; never delete a source tag a shipped clone's .blend references; never glob-delete in a shared build dir.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 - Jade r22 FINAL n5 (2026-12-05; nose, 3/4 eyes, open mouths, neck/tragus merged; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .051/.051, sing/surprised .054/.053.
   Judges 232/232 on the merge but less sure (eyes 76/74, open mouths 93); a second nose 8x judge on the final got 12/18 (took the drawing for the render in all right 3/4 pairs).

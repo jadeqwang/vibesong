@@ -15,7 +15,10 @@ hsv = cv2.cvtColor(raw, cv2.COLOR_BGR2HSV).astype(np.float32); notskin = ((hsv[.
 def drawn(i):
     m = np.zeros(raw.shape[:2], np.uint8); cv2.fillPoly(m, [np.round(lm[RI[i], :2]).astype(np.int32)], 1)
     grow_ = cv2.dilate(m, np.ones((7, 7), np.uint8)) & notskin.astype(np.uint8)
-    m2 = m | grow_; n_, lab = cv2.connectedComponents(m2); return (lab == lab[int(lm[RI[i], 1].mean()), int(lm[RI[i], 0].mean())]).astype(np.uint8)
+    m2 = m | grow_; n_, lab = cv2.connectedComponents(m2); o_ = (lab == lab[int(lm[RI[i], 1].mean()), int(lm[RI[i], 0].mean())]).astype(np.uint8)
+    if os.environ.get('E27_OPEN'):   # r24 eyes: the mediapipe polygon cuts the drawn iris ~1.3 mm above its bottom (mesh lower lid sculpted too high + straight): add the lower limbus ellipse, smooth, lower half out by E27_OPEN_GROW px (tools/eyeopen27.py); unset = q10b
+        import eyeopen27; o_ = eyeopen27.improve(o_, raw, lm, grow=float(os.environ.get('E27_OPEN_GROW', '2')))
+    return o_
 OD = [drawn(0), drawn(1)]
 def opening(st):
     Vb = T(st['Vb']); p = T(st['cam_' + v]); B = cam_basis(p[0], p[1], p[2]); tgt = T(st['camt_' + v]) + p[4] * B[0] + p[5] * B[1]; cam = dict(yaw=p[0], pitch=p[1], roll=p[2], size=torch.exp(p[3]), target=tgt)

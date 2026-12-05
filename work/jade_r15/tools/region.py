@@ -19,6 +19,8 @@ REGIONS = {   # centre (Godot coords, m), views. Frame = full-face ortho size / 
     'hairline2': (np.array([0.045, 1.545, 0.07]), ['head_front', 'head_q34_l', 'head_q34_r']),
     'chin': (np.array([0.0, 1.375, 0.08]), ['head_front', 'head_q34_l', 'head_q34_r']),
     'nose': (np.array([0.0, 1.435, 0.11]), ['head_front', 'head_q34_l', 'head_q34_r']),
+    'temple':  (ec[1] + np.array([-0.030, 0.006, -0.012]), ['head_front', 'head_q34_l', 'head_q34_r']),   # r24 temple fork (additive): skin beside the outer eye corner, brow tail to sideburn; character's right side
+    'temple2': (ec[0] + np.array([0.030, 0.006, -0.012]), ['head_front', 'head_q34_l', 'head_q34_r']),
     'mouth': (np.array([0.0, 1.412, 0.105]), ['head_front', 'head_q34_l', 'head_q34_r']),   # r20: philtrum / lips / under-lip (use REGZOOM=8 for defect hunting)
     # profile regions (r17): profile_l shows the character's left side (x > 0), profile_r the right side
     'pface': (np.array([0.0, 1.425, 0.085]), ['head_profile_l', 'head_profile_r']),        # nose / lips / chin line

@@ -31,8 +31,8 @@ export S25_LOBE=${S25_LOBE-$PWD/build/lobe25_disp_rd1.npz} S25_LOOK="${S25_LOOK-
 # r23 pjaw (rj3; J25_OFF=1 skips): under-jaw / neck-side fairing (jawneck25) + profile chin / under-chin / neck-front back on the drawn profile outlines (profsil re-run) after the r21 neck fairing
 [ -z "$J25_OFF" ] && export J25_PROFSIL=${J25_PROFSIL-1} J25_JAWNECK=${J25_JAWNECK-1}
 # r23 hair r8 (i20) + skinclean hair-exposure source rebuilt on i20 (SKCNPZ; the file is frozen from the first-pass build q8a)
-export HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_l10.blend} HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_l10.json}
-[ -f build/skc_i20_base.npz ] && export SKCNPZ=${SKCNPZ:-build/skc_i20_base.npz}
+export HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_hm7n.blend} HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_hm7n.json}   # r24: hm7n (no chest locks; r11 shader); was l10
+export SKCNPZ=${SKCNPZ:-build/skc_hm7n_base.npz}   # r24: exposure source rebuilt on hm7n (was build/skc_i20_base.npz)
 # r23 open3 (tb8; O26_OFF=1 skips): soft cavity edge (inner-rim mask COLOR.b + paint_skin o26_*), teeth tone / height, tongue seam
 if [ -z "$O26_OFF" ]; then export O26=1 O26_ARGS="${O26_ARGS-tup=1.0 r0=5.4 r1=7.8 cshift=0.2 cw=0.012 lowk=0.35 tsx=1.3}"
 [ -z "${O26_LOOK+x}" ] && export O26_LOOK="{'paint': {'o26_rim': 0.0, 'o26_dr': 0.026, 'o26_dg': 0.0035, 'o26_db': 0.0016, 'o26_a0': 0.05, 'o26_a1': 0.95}, 'MH_Teeth': {'col': [0.89, 0.85, 0.83]}, 'MH_Tongue': {'groove': 0.08, 'groove_w': 0.11, 'dark': [0.19, 0.055, 0.03]}}"
@@ -44,6 +44,20 @@ fi
 [ -z "$K25_OFF" ] && export K25_NFILL=1 K25_NFILL_ARGS="${K25_NFILL_ARGS-gain=$PWD/build/nfill25_gain_rn3.npz}"
 # r23 lead3 (s2): profile-gated tone term (tools/pjtone26.py; P26_PJTONE= gives back q8). The frozen file is solved on a build WITHOUT the term (solve TAG fresh -> apply on a clone -> solve clone = refine) and must be re-solved when the side-skin texture changes
 export P26_PJTONE=${P26_PJTONE-$PWD/build/pjtone26_frozen.npz}
+# r24 neck (uc10; K27_OFF=1 skips): undrawn side-skin fill (tools/nside27.py) + neck-side normal diffusion (tools/nsnorm27.py)
+[ -z "$K27_OFF" ] && export K27_NSIDE=1 K27_NSIDE_ARGS="${K27_NSIDE_ARGS-fill=1 unv0=0.35 unv1=0.55 gh=0.02}" K27_NSNORM=1 K27_NSNORM_ARGS="${K27_NSNORM_ARGS-it=30}"
+# r24 mouth (uf6; M27_OFF=1 skips): open-mouth rim fade back ON with a wider ramp + drawn cavity colour, tongue reshaped in the open keys (tools/open27.py), tongue fade to the cavity colour (paint_mouth side_amount); M27_LIPTIP=1: nose3's liptip26 as the LAST prep line
+if [ -z "$M27_OFF" ]; then export M27=1 M27_ARGS="${M27_ARGS-fwd=2 wf=0.1 rise=2.5 tip=0.5}" O26_ARGS="${M27_O26_ARGS-tup=1.0 r0=3.5 r1=8.5 cshift=0.2 cw=0.012 lowk=0.0 tsx=1.3}"
+[ -z "${M27_LOOK+x}" ] && export M27_LOOK="{'paint': {'o26_rim': 1.0, 'o26_dr': 0.021, 'o26_dg': 0.003, 'o26_db': 0.0015}, 'MH_Tongue': {'dark': [0.157, 0.04, 0.02], 'depth0': 0.0, 'depth1': 0.9, 'depth_amount': 1.0, 'side_amount': 0.9, 'side_w': 0.18}}"
+fi
+# r24 eyes (ue2; E27_OFF=1 skips): drawn-opening mask + lower limbus half (lidfit target + card hole: round lower iris edge, lower lid ~1 mm down), wider opaque drawn-skin card band (crease tick, pale lid patch, tear-duct blob), multi-start 3/4 smile camera solve
+[ -z "$E27_OFF" ] && export E27_OPEN=${E27_OPEN-1} E27_BAND=${E27_BAND-16,24,8,14} E27_QCAM=${E27_QCAM-1}
+# r24 ear (ub11 / ub12; R27_OFF=1 skips): clean ear albedo x fine mesh cavity (frozen patch) with the old front / 3/4 look kept in the view-gated mask, ear islands with their own shadow colour + neutral bias (tools/earpaint27.py; paint_skin ear_*). R27_EAR (default EMPTY = no relief; build/ear27_disp_h4.npz = inward-only library relief, tools/ear25.py) is the lead's A/B
+if [ -z "$R27_OFF" ]; then export R27_EARPAINT=${R27_EARPAINT-$PWD/build/ear27_paint_c.npz} R27_EARPAINT_ARGS="${R27_EARPAINT_ARGS-env=1.0 esig=1.5 ebias=0.3 ear_v=0.8645 ecol=1.67,2.60,2.99 eu=0.345,0.655}" R27_EAR=${R27_EAR-}
+[ -n "$R27_EARPAINT" ] && [ -z "${R27_LOOK+x}" ] && export R27_LOOK="{'paint': {'ear_amount': 1.0, 'ear_bias': 0.3, 'ear_v': 0.8645, 'ear_r': 1.67, 'ear_g': 2.60, 'ear_b': 2.99, 'ear_u0': 0.345, 'ear_u1': 0.655}}"
+fi
+# r24 temple (ug7; W27_OFF=1 skips): skin beside the outer eye corners cleaned of baked hair (tools/temple27.py) + canthus crease normal diffusion (tools/templenorm27.py). Costs front lpips ~+.012 until the hair has the drawn side-bang lock there (hair is hair, skin is skin: Jade)
+[ -z "$W27_OFF" ] && export W27_TEMPLE=${W27_TEMPLE-1} W27_NORM=${W27_NORM-1}
 (./prep23.sh $T && ./build23.sh $T eyes=1,0 closedcards) > log/build23_$T.log 2>&1
 [ -z "$E24_NOQSMILE" ] && tools/qsmile24.sh $T > log/qsmile24_$T.log 2>&1   # r23 eyes: 3/4 smile shot (own score file; before expr.sh)
 E21_PIV=$PWD/build/${T}_eyepiv.npz merge20/expr.sh $T > log/expr23_$T.log 2>&1

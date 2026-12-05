@@ -13,7 +13,12 @@ def cam_of(p):
     p = T(np.asarray(p, np.float32)); B = cam_basis(p[0], p[1], p[2]); return dict(yaw=p[0], pitch=p[1], roll=p[2], size=torch.exp(p[3]), target=T0 + p[4] * B[0] + p[5] * B[1])
 def fr(p):
     _, pix, _ = project(P, cam_of(p), 1024); r = (pix[:, :2].cpu().numpy() - lmd[sel]); return np.clip(r, -8, 8).reshape(-1)
-r = least_squares(fr, p0, diff_step=1e-3); p = r.x; cam = cam_of(p)
+r = least_squares(fr, p0, diff_step=1e-3)
+if os.environ.get('E27_QCAM'):   # r24 eyes: the clipped-residual camera solve has local minima (ue1: yaw 20.8 -> 5.4, rms 5.6, where u1 found 23.2, rms 4.0, after a sub-mm lid change): multi-start over yaw offsets, keep the lowest cost; unset = q10b
+    for dy_ in (-8, -4, 4, 8):
+        q_ = p0.copy(); q_[0] += np.radians(dy_); r2_ = least_squares(fr, q_, diff_step=1e-3)
+        if r2_.cost < r.cost: r = r2_
+p = r.x; cam = cam_of(p)
 print(f'Q34SMILE24 {TAG} camera yaw/pitch/roll deg {np.degrees(p0[:3]).round(1)} -> {np.degrees(p[:3]).round(1)}, size {np.exp(p0[3]):.3f} -> {np.exp(p[3]):.3f}; landmark rms px {np.sqrt((fr(p0) ** 2).mean()):.2f} -> {np.sqrt((r.fun ** 2).mean()):.2f}', flush=True)
 # gaze on the drawn limbus (centre x, bottom) of both eyes
 E = eyelimb24.limbus(raw, np.load(f'{W15}/metric/ref/{v}_mp.npy')); side = S.eye_side > 0.5; pz = np.load(os.environ['E21_PIV']); piv = T(pz['piv']); g0 = T(st['gaze_head_front']); X0 = S.eyes(T(st['ec']), T(st['es']), g0)
