@@ -145,3 +145,11 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
 - Ragged lip/nostril lines made of sub-pixel quads need new topology along the seam, not paint.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.
+
+## Jade's decisions (2026-12-05 09:30)
+- Fine skin grain (no freckles): yes for Charlie (Opus cover 4's .015 grain stays).
+- The 3/4 outline check stays as written (no iou_x). Her principle: "hair should be hair and skin should be skin. What
+  matters is that it looks good and hair isn't painted onto surface that's supposed to be skin and vice versa." So close
+  the 3/4 outline gap with real geometry (skin where the drawing shows skin, hair cards where it shows hair), never by
+  painting hair onto skin or skin onto hair.
+- Priority now: chin and jaw from profile.

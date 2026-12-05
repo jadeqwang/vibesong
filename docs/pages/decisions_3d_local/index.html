@@ -39,7 +39,7 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 <body>
 <main>
 <h1>3D characters: open decisions</h1>
-<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05a</span></p>
+<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05b</span></p>
 <div id="cards"></div>
 </main>
 <div class="bar"><button id="copy">Copy answers</button><span id="ok"></span></div>
@@ -47,29 +47,6 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 <script>
 const I = (n, c) => ({src: 'img/' + n + '.jpg', cap: c});
 const CARDS = [
- {id:'grain', who:'Jade + Charlie', title:'Fine skin grain (no freckles)?',
-  ctx:'Every full-face judge pair on Jade names "flat smooth skin, no pore grain" as the first tell. On Charlie a very faint brightness-only grain (no freckles) improved every view and expression. Freckles stay off either way (canon).',
-  rows:[{lbl:'Charlie', imgs:[I('charlie_ref_front','drawing'),I('charlie_ren_front','render o510 (with grain)')]}],
-  opts:['Yes, subtle grain on both (judged A/B)','Charlie only','Neither, keep skin smooth'], rec:0},
- {id:'charlie_iou', who:'Charlie', title:'3/4 outline check: ignore pixels the drawing shows as hair?',
-  ctx:'Charlie\'s only 2 failing cells (37/39) are the 3/4 skin-outline overlap (.957/.964, bar .97). In the drawing, hair covers the face edge in front of the ears; the check compares that against the hairless skin. With the drawing\'s hair pixels left out it is .976/.983 (pass). The bar was written before optimising, so it changes only if you say so.',
-  rows:[{lbl:'3/4 left', imgs:[I('charlie_ref_q34_l','drawing'),I('charlie_ren_q34_l','render')]},{lbl:'3/4 right', imgs:[I('charlie_ref_q34_r','drawing'),I('charlie_ren_q34_r','render')]}],
-  opts:['Yes, ignore drawn-hair pixels (all characters)','No, keep the check as written'], rec:0},
- {id:'max_hair', who:'Max', title:'Which hair for Max?',
-  ctx:'The drawings conflict at the temples. m60 (round-2 hair) matches the front/3/4 best (front .048) but covers the profile only .73. m57 (hair3) covers the profile .89 (passes) but the temples go bald in front/3/4 (front .052). m61 is in between (cover .84/.80, front .052).',
-  rows:[{lbl:'drawing', imgs:[I('max_ref_front','front'),I('max_ref_q34_l','3/4'),I('max_ref_profile_l','profile')]},
-        {lbl:'m60 (r2)', imgs:[I('max_m60_front','front'),I('max_m60_q34_l','3/4'),I('max_m60_profile_l','profile')]},
-        {lbl:'m57 (hair3)', imgs:[I('max_m57_front','front'),I('max_m57_q34_l','3/4'),I('max_m57_profile_l','profile')]},
-        {lbl:'m61 (alt)', imgs:[I('max_m61_front','front'),I('max_m61_q34_l','3/4'),I('max_m61_profile_l','profile')]}],
-  opts:['m60: round-2 hair','m57: hair3','m61: in between','Combine: m60 front/temples + fuller profile'], rec:0},
- {id:'max_resume', who:'Max', title:'Resume Max\'s face rounds?',
-  ctx:'Max is at front .048 (all front cells), 3/4 .078/.088 (bar .06), 31/39. An Opus agent is on his profile chin/jaw right now (your note this morning). Full rounds would also take GPU time from Jade.',
-  rows:[], opts:['Yes, full rounds after the chin/jaw pass','Only chin/jaw for now','Pause after chin/jaw'], rec:0},
- {id:'jade_hair', who:'Jade', title:'Jade\'s hair: what next?',
-  ctx:'The face is at 39/39 primary cells; hair cards and the collar now decide every wide-crop judge call. Hair judge scores: h12 4.6 vs 4.1 for g20 (59k tris, near the 60k cap). Hair was paused overnight waiting for you.',
-  rows:[{lbl:'drawing', imgs:[I('jade_ref_front','front'),I('jade_ref_q34_l','3/4'),I('jade_ref_profile_r','profile')]},
-        {lbl:'render q4', imgs:[I('jade_ren_front','front'),I('jade_ren_q34_l','3/4'),I('jade_ren_profile_r','profile')]}],
-  opts:['Keep refining this technique','Good enough, freeze hair','Try a different technique'], rec:0},
 ];
 const KEY = 'decisions3d';
 const st = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -85,6 +62,7 @@ function render(){
   }).join('');
 }
 render();
+if (!CARDS.length) document.getElementById('cards').innerHTML='<p class="lede">No open decisions. Last round answered 2026-12-05 09:30: grain for Charlie only; outline check unchanged (hair is hair, skin is skin); Max keeps m60 hair, full rounds after chin/jaw; Jade hair: refine the technique at cheek and jawline; ear high-fidelity at its current position.</p>';
 document.addEventListener('click', e => {
   const b = e.target.closest('.opt');
   if (b) { const id = b.closest('.card').dataset.id; st[id] = st[id] || {}; const k = +b.dataset.k; st[id].pick = st[id].pick === k ? null : k; save(); render(); return; }
@@ -95,7 +73,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') { const id = e.target.closest('.card').dataset.id; st[id] = st[id] || {}; st[id].note = e.target.value; save(); } });
 function save(){ localStorage.setItem(KEY, JSON.stringify(st)); }
 document.getElementById('copy').onclick = () => {
-  const lines = ['3D decisions (decisions-3d-2026-12-05a):'];
+  const lines = ['3D decisions (decisions-3d-2026-12-05b):'];
   for (const c of CARDS) { const a = st[c.id] || {}; if (a.pick == null && !a.note) continue;
     lines.push(`- ${c.title} ${a.pick != null ? c.opts[a.pick] : '(no pick)'}${a.note ? ' | ' + a.note : ''}`); }
   navigator.clipboard.writeText(lines.join('\n')).then(() => { document.getElementById('ok').textContent = 'Copied'; });
