@@ -1,0 +1,2 @@
+- 2026-12-04 23:06:52 coordinator: Charlie r1 started. Stage 1 (blockout, Hunyuan) = Opus agent -> work/charlie_r1/HANDOFF.md; then stage 2+ = Astra (Codex gpt-6.2-astra) with the same instructions as Fable/Opus.
+- 2026-12-04 23:07:49 coordinator: Codex sandbox has no GPU (tested); Jade chose full access (sandbox_mode=danger-full-access) for Astra. Astra brief: docs/briefs/charlie_character_r1_facematch_astra.md.
