@@ -1,0 +1,17 @@
+{
+ "changed": [
+  "Interim round by Opus 5.5 (12-05 00:00-03:55) while Astra's usage limit reset, on Astra's c3/c4 fit. Every change A/B'd as its own build with a full-face regression; recipe in work/charlie_r1/OPUS_HANDOFF.md, one command: ./build_c.sh TAG.",
+  "BLINK fixed (Jade's note): closed-eye cards from the blink drawing + one transparent triangle widening the lash mesh bounds (Jade r18 lesson: Godot quantises shape keys inside the base bounding box). Blink LPIPS .119 -> .05, lid line and lashes on the closed lid.",
+  "EYES: the fitted eyeball texture had a second iris arc and skin bits (double iris in 3/4). New clean eyeball texture, per-view gaze re-solved, and the 3/4 eye cards show the drawn eye over the opening (cross-faded by viewing angle). 3/4 iris dE 9-16 -> under 1, eye-white dE 33 -> under 1.",
+  "SKIN: nostril blotch, nose speckle, mouth-corner marks, jaw seam and the 3/4 cheeks repainted from the drawings (front + both 3/4, each texel from the views that face it, eyes/brows/hair masked out); fit checker de-speckled; a floating dark fleck under the right eye removed; eyeball poke-through at the 3/4 outer corner hidden.",
+  "Scores: front LPIPS .058 -> .044 (front passes every cell), 3/4 .083/.114 -> about .06/.064."
+ ],
+ "open": [
+  "Blind judges still pick the render (23/23 full face on the best build; once 22/23). Eyes are now the hardest crops for them. Tells left: the lip seam (the fitted mouth is not closed: a slit shows the teeth), texture seams round the neck/jaw, ragged ears, no freckle grain.",
+  "3/4 outline (skin IoU .957/.964, bar .97) and the 3/4 LPIPS still a hair over .06; profiles not worked (LPIPS .13/.17, secondary).",
+  "Hair and cap: not in this build (Astra's hair/cap thread). Forehead above the brows shows fit leftovers that the curls and cap will cover."
+ ],
+ "experiment": [
+  "Region tools that did not survive A/B on Charlie: global skin smoothing (LPIPS worse), repainting the eyes from the 3/4 drawings (lash smears under the eyes), profile-drawing paint (profiles better, 3/4 worse), neck paint (the neck samples one flat swatch)."
+ ]
+}
