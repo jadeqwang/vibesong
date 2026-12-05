@@ -1,5 +1,6 @@
 {
  "changed": [
+  "Interim 2 (Opus 5.5, 12-05 02:39-03:55): c44. Lip seam: the fitted mouth was open a 0.3-0.6 mm slit and the white teeth showed through. Both lip rims now move together by half the measured slit (Jade r20 recipe), so the slit is zero and the glint is gone. The parting is painted the drawing's line colour. Folded triangles at the mouth corners and beside the nose, which showed as dark shards in 3/4, are smoothed out. The doubled right brow is repainted from the drawn brow pixels and is now one brow. Front LPIPS .044 -> .039, 3/4 .061/.064 -> .056/.062, lips dE 1.7 -> 1.0, blink .048 -> .044.",
   "Interim round by Opus 5.5 (12-05 00:00-03:55) while Astra's usage limit reset, on Astra's c3/c4 fit. Every change A/B'd as its own build with a full-face regression; recipe in work/charlie_r1/OPUS_HANDOFF.md, one command: ./build_c.sh TAG.",
   "BLINK fixed (Jade's note): closed-eye cards from the blink drawing + one transparent triangle widening the lash mesh bounds (Jade r18 lesson: Godot quantises shape keys inside the base bounding box). Blink LPIPS .119 -> .05, lid line and lashes on the closed lid.",
   "EYES: the fitted eyeball texture had a second iris arc and skin bits (double iris in 3/4). New clean eyeball texture, per-view gaze re-solved, and the 3/4 eye cards show the drawn eye over the opening (cross-faded by viewing angle). 3/4 iris dE 9-16 -> under 1, eye-white dE 33 -> under 1.",
@@ -7,6 +8,7 @@
   "Scores: front LPIPS .058 -> .044 (front passes every cell), 3/4 .083/.114 -> about .06/.064."
  ],
  "open": [
+  "Interim 2: a blind judge still picks the render in all 18 mouth crops. Its tells now: torn nostril outline edges, a lip line that reads doubled, stray strokes by the philtrum, light specks on the cheek and chin. The hair ghosts on the bald forehead remain: a fill that cleans them also wipes the brows the profiles see.",
   "Blind judges still pick the render (23/23 full face on the best build; once 22/23). Eyes are now the hardest crops for them. Tells left: the lip seam (the fitted mouth is not closed: a slit shows the teeth), texture seams round the neck/jaw, ragged ears, no freckle grain.",
   "3/4 outline (skin IoU .957/.964, bar .97) and the 3/4 LPIPS still a hair over .06; profiles not worked (LPIPS .13/.17, secondary).",
   "Hair and cap: not in this build (Astra's hair/cap thread). Forehead above the brows shows fit leftovers that the curls and cap will cover."

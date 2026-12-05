@@ -1,3 +1,74 @@
+# Opus interim 2 (Charlie r1, 2026-12-05 02:39 -> 03:55)
+
+Second Opus 5.5 cover for Astra. BEST = c44 (delivered: build/charlie_r1.glb, viewer media, page charlie-char-r1-2026-12-05b).
+Checkpoint lines: engine/checkpoints/charlie_char_r1.md ("Opus interim 2"). No Astra or interim-1 script edited.
+
+## Best build c44 vs c22 (same deterministic recipe; c24 == c22 proved it reproduces)
+| view | c22 LPIPS | c44 LPIPS | c44 notes |
+|---|---|---|---|
+| front | .044 | .039 | IoU .976, lm .6 %, lips dE 1.7 -> 1.0, brows dE 1.4 -> .8 |
+| 3/4 L | .061 | .056 (passes .06) | IoU .957 (fail), lips dE .7 |
+| 3/4 R | .064 | .062 | IoU .964 (fail), lips dE 1.0, brows 2.6 |
+| profiles | .126/.167 | .128/.167 | brows 11.9/2.5 (unchanged) |
+| blink | .048 | .044 | |
+| smile / sing | .062/.084 | .059/.083 | |
+Mouth region (tools/region2.py TAG mouth, REGZOOM=6) core LPIPS front/q34_l/q34_r: c22 .112/.128/.148 -> c44 .082/.097/.129.
+Primary cells 36/39 (page). Full-face blind judge on c44 (Sonnet, seed 61, metric/out/c44/judge): 23/23 (conf 88-95). Tells: ragged
+texture-projection edges (nostrils, eye corners, ear, hairline), neck/jaw seams, doubled dark lip line, no freckle grain, blotchy
+patches near the left brow/eye. Mouth-region blind judge (Sonnet, 18 pairs, c41 = c44 without brow2): 18/18. Tells: torn nostril
+outline edges (#1), lip line still reads as doubled/seamed, stray strokes by the philtrum/lip corner, light specks on cheek/chin.
+White teeth glint no longer named.
+
+## Recipe (one command)
+SEAL2="poke=0 fold=15" LIPCOL=50,80,158 POST2='./gpu.sh .venv/bin/python tools/mvpaint2.py $T brow2 views=head_front,head_q34_l,head_q34_r bext=10 > log/${T}_mv_brow2.log 2>&1' ./build_d.sh TAG c6
+(POST2 single-quoted: $T expands inside build_b's bash -c.)
+
+## What I did
+1. Lip seam (tools/lipseal2.py, PREFIT via build_d.sh SEAL2): the Jade r20 mouth recipe, adapted. tools/mouthlib.py is copied unchanged.
+   It picks the mouth-interior skin triangles by flooding from the mouth bag through a box (75 triangles; this flood is the
+   build/TAG_mouthzone.npz written as a side output). lip_gap (y 1.402-1.426) measured the c6 slit: 130 columns, max .62 mm,
+   median .34 mm. Both lip rims move together by half the slit + .15 mm, with a 3 mm smoothstep falloff. The slit is 0 after
+   1 iteration and the max vertex move is .46 mm (lipseal.py moved up to 2.3 mm and made the seam wavy).
+   c33: white glint gone, front .041, lips dE 1.4. poke=1 (hidden bag verts pushed behind the skin, c32) scored the same or
+   slightly worse, so it is off.
+2. c37: lipring col 50,80,158 (BGR; this is the drawn parting colour sampled at mp 13/14/78/308). Lips dE 1.0/.7/1.0.
+3. Dark slivers beside the nose and dark mouth-corner shards in 3/4: these are FOLDED triangles, not texture. Their world normal
+   points backwards (nz -.5 to -.65) while the texels are plain skin, and Godot shades them dark (probe: tmp/probe2.py).
+   lipseal2 fold=N runs a uniform Laplacian over outer-skin triangles with 16 < |x| < 45 mm, y 1.398-1.44, nz < -.2, ny > -.5.
+   It takes 17 triangles down to 9 and then stalls there (30/60 iterations change nothing; fz=-.1 makes it worse). c41: corner
+   shards gone, slivers now faint and pale. Max move 6 mm, but expressions did not regress.
+4. Doubled right brow (tools/mvpaint2.py = mvpaint.py copy + regions brow/browup/ghost/brow2):
+   - The mp brow polygon and the reference 'dark' mask only cover the inner ~60 % of the drawn brows.
+   - brow2 uses a brow-shaped band instead: a quadratic centre line plus linear thickness fitted to the mp brow landmarks, tangent
+     past the ends, bext=10, bpad=4, ANDed with gray < 95. That band is painted from the drawings.
+   - It MUST run without protect_views=profiles. The broken brow block is exactly the texels profile_r sees (c40, protected:
+     no visual change).
+   - c42/c44: one continuous brow in front + 3/4, brows dE front .8, profiles unchanged.
+5. Rejected:
+   - c34 browup (flat band above the brow): front .046 and only partial.
+   - c36 ghost (fills hair-covered skin above the lids with skin colour): cleans most of the forehead ghosts, but profile brows dE
+     12 -> 27.
+   - c38 ghost with profile protect: leaves most ghosts in place, and the glabella fill colour is too pale.
+   - c35 mp-polygon brow paint: no-op.
+   - After c44: c45 (ghost fill, skin=mid, no protect) profile brows dE 39/44. c46 (extra lipring w=28) front .041, q34_r lips 1.7.
+     c47/c48 (ghost on forward-facing texels only, mvpaint2 nzmin=.8/.6) little visual gain, profile_r brows 4.9/15.7.
+     c50 (seal over=.6 mm, more lip overlap against the doubled line) front lips dE 1.0 -> 1.5.
+   - CANDIDATE c49 = c44 + fold zone over the nose base (SEAL2="poke=0 fold=15 fy1=1.455 fx0=0.008"; 48 -> 29 backward triangles,
+     max move 9 mm). Full face and expressions = c44; mouth region q34_r .129 -> .118 (the 3/4 sliver beside the nose is gone).
+     Not delivered because of the larger vertex moves near the nose: look at it in Godot and adopt it if the nose reads clean.
+6. New tools: tools/region2.py (region.py + 'mouth' region + REGZOOM env), tools/browcrop.py (drawing|render brow strip,
+   log/TAG_browcrop.jpg), build_d.sh (= build_c.sh + SEAL2 + POST2).
+
+## Next steps
+1. Torn nostril outline (judge #1 in the mouth crops). Not started. Jade r20 p13 recipe: muzzle Tutte uv island (mouthzone.py
+   + fitlib.new_uvs MOUTH20 branch + nosepaint seam match). That needs a fitlib/export change (Astra's scripts); copy them first.
+2. Lip line reads doubled: the sealed rims show a thin band of inner-lip surface. Try darkening only the inner-lip rim triangles
+   at the parting, or pushing the inner-lip roll (the parting's backward triangles, |x| < 16 mm) behind the rims.
+3. Forehead hair ghosts: a ghost fill that protects only profile-visible BROW pixels (mvpaint2 browmask in the profile drawings),
+   not all profile-visible texels; use a skin colour from the lit forehead/temple, not the glabella.
+4. The remaining 9 folded triangles (pale slivers by the nose in 3/4), the tick under the lower lip in q34_l (Jade r20 'camo'),
+   and 3/4 IoU .957/.964 (untouched).
+
 # Opus interim handoff (Charlie r1, 2026-12-04 23:51 -> 2026-12-05 03:55)
 
 Opus 5.5 covered for Astra while Astra's usage limit reset. FINAL (opus_handoff.done written).
