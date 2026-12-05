@@ -178,6 +178,11 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
   agent before starting.
 
 ### Lessons that cost a round each (continued)
+- Vision judges can have strong left/right position bias (two Sonnet judges answered "B" for all 23 Charlie pairs and read
+  drawn freckles as render grain): balance render positions, swap and re-ask, read every pick against the key, and don't
+  trust a sub-bar score until it survives a swapped re-run.
+- Decal/projection tools must skip hidden (back-facing or inner-lip) triangles, or they leave holes along a parting that
+  read as a jagged line (Charlie o797, cull=1). Card faces the shader culls (nape curls) need reversed copies.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 - Jade r22 FINAL n5 (2026-12-05; nose, 3/4 eyes, open mouths, neck/tragus merged; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .051/.051, sing/surprised .054/.053.
   Judges 232/232 on the merge but less sure (eyes 76/74, open mouths 93); a second nose 8x judge on the final got 12/18 (took the drawing for the render in all right 3/4 pairs).

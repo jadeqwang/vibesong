@@ -1,3 +1,121 @@
+# Opus cover 7 (Charlie r1, 2026-12-05 10:15 -> 14:00)
+
+Seventh Opus 5.5 cover for Astra (resumes 14:15). Per coordinator/Jade: parallel region forks (collar o72x tmp/o7c, neck o73x/o74x tmp/o7n,
+ear o74x/o75x tmp/o7e, lip line o76x tmp/o7l), lead = sing mouth (o70x/o71x tmp/o7). Forks cannot spawn judges: the lead ran all blind
+Sonnet judges. No Astra script edited; all new scripts under tmp/o7*/, textures tex_opus7n/. DISK WAS FULL at 11:02 (0 bytes free; ~5 GB
+after deleting my rejected builds): clean build/*_raw.glb and rejected tags.
+
+FINAL DELIVERED (11:49): **o797** (both glbs, page charlie-char-r1-2026-12-05j). Full chain from o615:
+  neck normals + texture (o7n) -> crew collar (o7c) -> lip r2 (tmp/o7l/RECIPE2.txt: neckbil z0=1.418 z1=1.452 sig=.006 nsig=.6 it=4,
+  then decal_bl dC.npz/dC.png made with decal_prep cull=1) -> mouth (tmp/o7/build_o7.sh, sw1.npy, dark7.npz, o716 args) ->
+  slivers (tmp/o7s/RECIPE.txt: settex neck7s_b.png, sliver_o7s.py bdelta=es1.npy er=.03 esig=.008 ensig=1.0). Look = build/o797_look.json.
+  Lip r2 root cause: decal_prep rasterised without back-face culling, so back-facing inner-lip tris punched holes along the parting and
+  the old ragged texture showed as specks. Lip judge 2 (o783 vs o770, tmp/o7l/judge_lip2): 5/5 decisive, mixed sides, 2 ties (sing, smile).
+  o797 vs o7b LPIPS: front .0333 (.0379), q34 .0440/.0378 (.0438/.0381), profiles .0915/.0799 (.0958/.1058), q34_high/low .0623/.0472
+  (.0675/.0522), high_front .0588 (.0831), blink .0408 (.0435), smile .0499 (.0541), sing .0795 (.0814), q34 smile/sing .0869/.1213
+  (.0904/.1280); cells 38/39 (q34_l IoU .9686 only, unchanged since o615).
+Before that (11:40): **o793** = o770 + the sliver fork's edge fixes (tmp/o7s/RECIPE.txt, Blender steps AFTER the mouth step, Body
+indices kept): (1) the white sliver between neck and hair in 3/4 is the Godot paint_eye shader culling the back faces of the nape curls,
+so hair faces below Godot y 1.47 are duplicated with flipped facing; (2) the orange seam under each ear lobe is a skin fold, fixed by
+smoothing 43 vertices (es1.npy, max 5.6 mm, added to mesh and all shape keys) plus a normals recalculation; (3) the painted jaw/neck
+seam lines are filtered by tmp/o7s/texfix.py into tex_opus7s/neck7s_b.png. Blind edge judge (o793 vs o770, tmp/o7s/judge_slivers) 6/6
+decisive with mixed sides, plus 2 ties. o793 LPIPS: front .0339, q34 .0446/.0378, profiles .0913/.0801, q34_high/low .0621/.0475,
+high_front .0587, blink .0414, smile .0504, sing .0793, q34 smile/sing .0872/.1211; 38/39. Page charlie-char-r1-2026-12-05i.
+Still open from that fork: a vertical line across the ear in both 3/4 views (ear geometry), the shirt starting too low in front
+(wide skin band), and the hair ending too high beside the neck.
+Before that (11:24): **o770** = o750 chain + the lip fork's two steps (o766) before the mouth step. build/charlie_r1.glb,
+docs/pages/jade_char_local/media/3d/charlie_r1.glb, page charlie-char-r1-2026-12-05h (publish.py o770 --base o7b). o770 vs o7b LPIPS:
+front .0330, q34 .0440/.0373, profiles .0929/.0837, q34_high/low .0636/.0493, high_front .0598, blink .0422, smile .0506, sing .0786,
+q34 smile/sing .0889/.1213; 38/39. Lip judge (o766 vs o7b) 6/6 conf ~82. Full-face judge seed 97 on o770: 11/23 twice (two fresh Sonnet
+judges both answered B for all 23 and took the drawing's freckle speckle for render grain; page says 'fail' only because the bar needs >= 24
+trials). Their concrete tells: jagged lip line in 3/4 (pairs 12-14), dark brow/eyelid gradients, white sliver at the neck edge, orange seam
+under the ear.
+Lip step (fork, tmp/o7l/RECIPE.txt), inserted after the crew step:
+  NOEVAL=1 tmp/o7l/step.sh SRC SRCp tmp/o7n/neckbil_o7.py z0=1.418 z1=1.452 sig=0.004 nsig=0.35 it=2 fade=0.004
+  NOEVAL=1 tmp/o7l/step.sh SRCp TAG tmp/o7l/decal_bl.py tmp/o7l/d6.npz tmp/o7l/d6.png   (585 polys -> JadeSkinPaint_Decal, front planar
+  UVs, texture = old flat albedo x high-passed (5 px) drawing/render ratio, 10 px fade; rejected: o760 no sill, o761 multi-view splat,
+  o762 no normals, o763 facing feather, o765 no high-pass)
+Final look json = build/o770_look.json (o750 look + MH_Tongue spec .03, MH_Teeth shadow .7 spec .1: less glossy tongue).
+Interim before that (10:59): **o750** = o615 -> neck normals+texture -> crew collar -> sing mouth. build/charlie_r1.glb,
+docs/pages/jade_char_local/media/3d/charlie_r1.glb (HatOff/Blink/BlinkBare), page charlie-char-r1-2026-12-05g (publish.py o750 --base o7b;
+notes.json changed line added; pre-cover copies tmp/o7/charlie_r1_pre_o7.glb, tmp/o7/notes_pre_opus7.json).
+
+## Scores (same-minute NVIDIA Godot renders, CPU scoring; o7b = o615 re-rendered 10:25)
+| | o7b (o615) | o750 |
+|---|---|---|
+| front / q34_l / q34_r LPIPS | .0379/.0438/.0381 | .0338/.0426/.0356 |
+| profile l / r | .0958/.1058 | .0935/.0845 |
+| q34_high / q34_low / high_front | .0675/.0522/.0831 | .0623/.0496/.0598 |
+| blink / smile / sing | .0435/.0541/.0814 | .0429/.0498/.0807 |
+| q34 smile / q34 sing | .0904/.1280 | .0885/.1210 |
+| primary cells | 38/39 | 38/39 (q34_l IoU .9686 still the one) |
+| full-face blind judge (Sonnet, seed 97 = same pairs as o615/o510) | 17/23 conf 61 | 19/23 conf 63 (noise level) |
+Region judges (blind Sonnet, A/B randomised; NOTE these judges show a strong A/B position bias: check the key, count only consistent wins):
+mouth o716 vs o7b 4/4 open-mouth crops (conf ~88), closed mouths TIE (identical); collar o726 vs o7b 8/8 (conf ~88); neck o742 vs o7b
+5/8 then 6/8 on a rerun (both runs picked B on 7-8 of 8 = position bias; LPIPS better in every view); ear o752 vs o7b 2/6 + 2 ties (picked A on all 6 -> REJECTED).
+
+## Sing mouth (lead; tmp/o7/)
+Diagnosis: the opening was right-sized at the outer lip contour, but the fitted x_sing kept the lower lip 12 mm too high and too thick
+(it covered the drawn tongue, colours alike), teeth sat 25-30 mm behind the lips (tiny 'V'), the tongue was in front, the bag was the flat
+skin swatch lit with closed-mouth normals (glassy). Lip topology: the wrap left LOWER-lip MakeHuman verts in front of the UPPER lip at the
+centre (u_mouth-open moves them down: lips interleave) and ~185 'bridge' tris span upper/lower lips at the parting = the stripes.
+Fixes (one Blender step, tmp/o7/mouth_o7.py, run LAST on a finished build blend):
+1. tmp/o7/singwarp.py: x_sing delta (Godot coords) from a hand trace of the drawn sing inner contour (head_front_sing): lower group (u_mouth-open
+   dy < -2 mm, minus 45 'misgrouped' lower verts sitting in the upper lip, which get the upper lip's delta) moved down with a smoothstep band
+   to the drawn outer lower-lip edge; upper band lifted. One iteration (sw1.npy); a 2nd iteration is unstable.
+2. Mouth interior: bag swatch tris + inner tris visible inside the drawn opening, minus anything visible in any closed/neutral shot ->
+   material JadeSkinPaint_Bag (64x8 ramp by depth, red-brown -> dark; sRGB values, NOT linearised) + ONE custom normal (forward) per corner.
+3. Parting bridges (41 polys: span upper/lower, y-extent < 1.5 mm, edge < 12 mm, z > .09) are DUPLICATED off as a ribbon (bmesh duplicate +
+   delete originals; bmesh split left vertex-only connections) and in x_sing every ribbon vert = x_sing position of its nearest upper-lip vert
+   (zero-area ribbon when open). Closed/neutral renders identical to o615 on every digit. (Deleting them instead = black ticks in the lip line.)
+4. Teeth/Tongue mesh data -> Blender Studio 'Jaw - Stylized' (CC0; same asset as Jade r22), incisor 8.5 mm (scale .726), arch narrowed
+   behind the incisors (archw .55, archy .8) to fit Charlie's narrow bag, placed per key from lip anchors iU=538 / iL=574 (open weight
+   x_sing 1, u_mouth-open .6); textures = small ramps on MH_Teeth / MH_Tongue (a TEX_IMAGE node is added: the MH materials had none).
+   tmp/o7/vischeck.py TAG = teeth/tongue pixels visible in closed shots (must be 0; lower teeth needed lback .015).
+Recipe (o716 = mouth on o615; o750 = same on the neck+collar chain):
+  .venv/bin/python tmp/o7/singwarp.py o615 tmp/o7/sw1.npy
+  DEL=1 DELE=0.012 DELY=0.0015 .venv/bin/python tmp/o7/darkset.py o615 tmp/o7/sw1.npy tmp/o7/dark7.npz
+  NOEVAL=1 tmp/o7/build_o7.sh SRC TAG tmp/o7/sw1.npy tmp/o7/dark7.npz lback=0.015 low=0.004 ty0=0.017 tw=0.75 show=0.003 bagr0=110 bagg0=38
+     bagb0=28 bagr1=45 bagg1=12 bagb1=6 tz1=-0.004 ts=0.7 ty1=0.007
+  (vertex indices of o615; appends 78 ribbon verts at the END of Body, so run per-vertex deltas BEFORE this step)
+Merge chain for o750 (from work/charlie_r1):
+  NOEVAL=1 tmp/o7n/step.sh o615 o750n tmp/o7n/neckbil_o7.py sig=0.014 nsig=0.5 it=3
+  .venv/bin/python tmp/o7n/applycorr_o7.py profile/jaw_skin.png tex_opus7n/neck750.png tex_opus7n/neck3.png.npy tex_opus7n/neck4.png.npy
+  NOEVAL=1 tmp/o7n/step.sh o750n o750t tmp/o7n/settex_o7.py tex_opus7n/neck750.png
+  NOEVAL=1 tmp/o7c/build_crew.sh o750t o750c mode=tex band=0 ch=0.235 dip=0.007
+  NOEVAL=1 tmp/o7/build_o7.sh o750c o750 tmp/o7/sw1.npy tmp/o7/dark7.npz <mouth args above>; tmp/o6/nv.sh o750 o750
+Rejected (mouth): o701 (all bag-swatch tris dark: some sit outside the mouth under the jaw -> black shards), o702-o704 (library arch 56 mm
+pokes through cheeks/lower lip), o706/o707 (forcing parting slivers dark: black zigzag lip line), o708-o711 (deleting the bridges: holes/black
+ticks in the neutral lip line), o712-o714 (ribbon via bmesh split / follow-upper delta: flaps and stripes), o717 (8 more visible tris into
+the ribbon: slab), o718 (uniform lip-line colour on the ribbon: neutral .0381, no better by eye).
+Remaining sing tells (judge): ragged pale shreds at the mouth corners (inner-lip skin seen in closed shots, so not darkened), thick
+orange lower-lip inner band, cavity a bit hard-edged, tongue glossy; thin vertical sliver in q34 sing.
+
+## Collar (fork, tmp/o7c/): README canon = charcoal crew-neck T-shirt. The 'collar' was Body neck faces with the charcoal material per
+triangle (hence jagged). crew_o7c.py: neckline curve h(theta) around the neck (low front, 7 mm U dip, higher back); straddling polys get
+material JadeSkinPaint_Neck (skin above the curve from the neck albedo, charcoal rib below); no vertex moves. Open: drawn shoulder/trapezius
+line ~35 mm higher than the render; faint band lower edge; profile back of neck.
+## Neck (fork, tmp/o7n/): banding = long thin jaw-to-collar triangles; geometry smoothing dents the chin/outline (rejected o735-o738),
+subdivision wrinkles (o731). Fix = distance-based normal smoothing (neckbil_o7.py, Blender z 1.285-1.395, jaw crease kept) + neck texture
+ratio repaint from front/3-4/profiles (neckpaint_o7.py; applycorr_o7.py reapplies the two passes to any base texture). No vertex moved.
+## Ear (fork, tmp/o7e/, REJECTED): o752 = library ear detail (CC0 Blender Studio realistic head ear) + rounded lobe + outline refit
+(tmp/o7e/ear_total.npy, RECIPE.txt): scores flat, judge 2/6 vs o7b. The 3/4 'fin' line is not shadow, texture, or a sharp edge (<40 deg).
+Open after merge: the 'pale neck band' I suspected measures fine (tmp/o7/bandratio.py: drawing/render ratio over the
+JadeSkinPaint_Neck skin pixels is .99-1.02 per channel in 5 views), so it is not a colour fault; lumpy shoulders remain.
+
+## Next steps (for Astra / Jade), most valuable first
+1. Sing mouth: pale skin shreds at the corners and a thick orange inner lower-lip band in front_sing/q34_sing (the lip-parting
+   polys stretch). Needs real corner retopo, or a sing-only corner patch; a 2nd singwarp iteration was unstable.
+2. A vertical line across the ear in both 3/4 views (ear geometry; the ear fork could not explain it; it is not shadow, texture or
+   a sharp edge).
+3. q34_l IoU .9686, the only failing cell since o615.
+4. Faint philtrum streaks in 3/4 (philtrum slivers; proper fix = under-nose retopo; decal + normals only soften them).
+5. Front: the shirt starts below the drawn collar (wide skin band); hair ends higher beside the neck than drawn.
+6. Full-face Sonnet judges (seed 97) said B for all 23 twice on o770 (11/23): they treat the drawing's freckle speckle as render
+   grain. Use describe-first region packs with mixed sides; read every pick against the key. publish.py needs >= 24 trials to 'pass'.
+Housekeeping: disk ~3 GB free (hit 100% once at 11:02); tag clashes happened between forks (o750 ear/lead, o790-o791 lip/sliver),
+so give each fork a disjoint tag range. Intermediate blends kept: build/o770c.blend, o770d.blend (pre-mouth), o783.blend, o793.blend.
+
 # Opus cover 6 (Charlie r1, 2026-12-05 09:37 -> 10:15)
 
 Sixth Opus 5.5 cover for Astra (usage limit at 09:37, resumes 14:15). FINAL BEST = **o615**, DELIVERED: build/charlie_r1.glb,
