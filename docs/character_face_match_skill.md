@@ -53,6 +53,13 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
 - With free eyes the fit can push eyeballs through the skin (Max: 7 mm); freeze eyes and run a texture-only stage.
 - A character's profile drawings may disagree with the front more than another's (Max): mask profile paint so it can't
   touch front-visible texels.
+- Godot quantises vertex positions (and shape-key targets) inside the mesh's BASE bounding box: closed-eye cards that move
+  outside it get clamped/hidden. One transparent triangle widening the box fixed Jade's blink (r18).
+- "Shards" under the chin = the MakeHuman tongue root poking through: lift it.
+- 3/4 dark wedge beside the iris = eyeball poking through the lids at the corners (hidden from the front only by colour
+  baked into the eyeball texture). Fix with lid-rim geometry with thickness, then a clean eyeball texture.
+- Nostril folds are in the base topology; relaxing sills or crease paint doesn't fix them: hand-rebuild sills/columella.
+- If the drawings disagree on the ear position, keep it and repaint it cleanly; ask Jade which view rules.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 
 ## Briefing agents
@@ -78,6 +85,7 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
   (front LPIPS .063, 3/4 .100/.117, judges 46/46). r2 (region authoring) running. Blockout yaws +27.5/-30.8.
 - Charlie (work/charlie_r1, engine/checkpoints/charlie_char_r1.md): Opus blockout -> Astra (Codex, full access for GPU)
   from step 3, brief docs/briefs/charlie_character_r1_facematch_astra.md.
+- Jade r18 FINAL j6: front passes every cell (LPIPS .056), 36/39, blink solved (.058); judges still pick the render. r19 next.
 - Running (r18): face agent on jaw/chin, hand-placed ear (~15 mm forward), lid rim thickness, nose base, blink; hair
   agent rebuilding hair in work/jade_r15/hair3/ (LOG.md). Spend so far $0.
 - Then: expressions (open mouths too small, no teeth), outfit (open collar, black turtleneck), Max and Charlie with the

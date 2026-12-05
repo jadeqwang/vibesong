@@ -79,5 +79,12 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
   no alpha blend); edges only read soft if the layers under them aren't solid. Don't paint hair into the skin texture at the
   hairline (Max r1 forehead streaks). For Charlie's curls under a cap, the cap is the easy part; the curl fringe at the cap
   edge and over the ears is where the judges will look.
+- Godot quantises vertex positions (and shape-key targets) inside the mesh's BASE bounding box: closed-eye cards that move
+  outside it get clamped/hidden. One transparent triangle widening the box fixed Jade's blink (r18).
+- "Shards" under the chin = the MakeHuman tongue root poking through: lift it.
+- 3/4 dark wedge beside the iris = eyeball poking through the lids at the corners (hidden from the front only by colour
+  baked into the eyeball texture). Fix with lid-rim geometry with thickness, then a clean eyeball texture.
+- Nostril folds are in the base topology; relaxing sills or crease paint doesn't fix them: hand-rebuild sills/columella.
+- If the drawings disagree on the ear position, keep it and repaint it cleanly; ask Jade which view rules.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.
