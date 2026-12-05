@@ -1,3 +1,6 @@
+## 2026-12-04 ROUND 12 HANDOFF: READ docs/handoff_2026-12-04_round12.md FIRST
+Jade 3D: turnarounds approved; best model r13d; plan docs/jade_3d_production_plan.md; Jade to choose own pipeline / hire artist / both. Astra paused. Nothing running but the page server.
+
 ## NIGHT 2026-12-03 -> 12-04 (coordinator)
 Running: (1) Fable r12 Jade character from scratch, TOP PRIORITY (docs/briefs/jade_character_r12_fable.md, engine/checkpoints/jade_char_r12.md);
 (2) Opus mocap fm3 (yields GPU; engine/checkpoints/free_mocap.md). Queued: concepts build r12 (docs/briefs/concepts_build_r12.md) starts
