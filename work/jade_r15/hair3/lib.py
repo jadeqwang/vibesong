@@ -3,7 +3,7 @@ import numpy as np, json, os
 W='/home/jade/Documents/vibesong/work/jade_r15'; H3=W+'/hair3'; R2='/home/jade/Documents/vibesong/assets/concepts/jade_turn_r2'
 V5=['head_front','head_q34_l','head_q34_r','head_profile_l','head_profile_r']
 V7=V5+['head_q34_high','head_q34_low']
-SH={s['name']:s for s in json.load(open(W+'/build/h9_shots.json'))}
+SH={s['name']:s for s in json.load(open(os.environ.get('SHJSON',W+'/build/h9_shots.json')))}
 def cam(sh):
     if isinstance(sh,str): sh=SH[sh]
     y=np.radians(sh['yaw']); p=np.radians(sh.get('pitch',0)); d=np.array([np.sin(y)*np.cos(p),np.sin(p),np.cos(y)*np.cos(p)])

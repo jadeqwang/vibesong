@@ -8,6 +8,7 @@ H3 = '/home/jade/Documents/vibesong/work/jade_r15/hair3'
 sys.path.insert(0, H3)
 argv = sys.argv[sys.argv.index('--') + 1:]; TAG = argv[0]
 P = dict(front=1, curt=1, xoff=0.002, sweep=1.7, seed=3, nshell=44, locks=1, cap=1, wisps=1, shell_in=0.010, lock_n=52, tipz=1.03)
+if not os.environ.get('H12DEF') if (os := __import__('os')) else 0: P.update(eb0=0.075, elo=0.5, shelo=0.5, prd=0.4, earbk=1, fpv=1, tuckd=0.09, tuckhi=0.06, sf_cap=0.99, sf_y0=-0.042, sf_ty=-0.024, sf_par=0.3)   # r8 (i20) defaults; H12DEF=1 gives the h12 defaults back
 for a in argv[1:]:
     k, v = a.split('='); P[k] = float(v) if '.' in v or 'e' in v else int(v)
 rng = np.random.default_rng(int(P['seed']))
@@ -159,7 +160,7 @@ def strand(q, inset=0.0, tipz=None, n=72, tuck=True, sway=0.0, clr=0.008, swf=9.
     eta = er + (eta_f - er) * g
     if tuck:
         eta = eta - 0.17 * sstep(1.45, 1.41, z) * sstep(1.26, 1.34, z) * (1 - q) ** 3      # front strands swing forward under the ear lobe
-        et = np.interp(z, *TUCK) + P.get('tuckd', 0.09) * sstep(1.30, 1.35, z) * sstep(1.50, 1.44, z); eta = eta + (np.maximum(eta, et) - eta) * sstep(1.485, 1.43, z)   # r5 tuckd: the mass behind the ear starts ~11 mm further back (locks are 2-3 cm wide: their front half covered the rear of the ear)
+        et = np.interp(z, *TUCK) + P.get('tuckd', 0.09) * sstep(1.30, 1.35, z) * sstep(1.50, 1.44, z) + P.get('tuckhi', 0.0) * np.exp(-((z - P.get('tuckhz', 1.462)) / 0.022) ** 2); eta = eta + (np.maximum(eta, et) - eta) * sstep(1.485 + 0.02 * (P.get('tuckhi', 0.0) > 0), 1.43, z)   # r5 tuckd: the mass behind the ear starts ~11 mm further back (locks are 2-3 cm wide: their front half covered the rear of the ear)
     eta = eta + sway * np.sin((zr - z) * swf + q * 7 + swp) * sstep(1.45, 1.25, z)
     if P.get('etasm', 24):      # r4: the tuck table and the max() put kinks in every strand at the same heights (zig-zag bands behind the ear): smooth eta along the strand
         sg = int(P.get('etasm', 24)); kk_ = np.exp(-0.5 * (np.arange(-3 * sg, 3 * sg + 1) / sg) ** 2); kk_ /= kk_.sum()
@@ -208,6 +209,11 @@ if P.get('earcov', 1):   # r6: the hem dips ~10 mm below the ear top and passes 
     ez = P.get('ear_dz', 0.006)
     K_UP[9] = (0.079, -0.056, 1.479 + ez * .3); K_UP[10] = (0.088, -0.031, 1.473 + ez * .7); K_UP[11] = (0.097, -0.011, 1.470 + ez); K_UP[12] = (0.102, 0.008, 1.468 + ez); K_UP[13] = (0.1025, 0.024, 1.463 + ez); K_UP[14] = (0.094, 0.040, 1.455 + ez * .5)
     K_BACK[0] = K_UP[14]; K_FRONT[0] = K_UP[14]; K_BACK[1] = (0.080, 0.050, 1.438)
+if P.get('kfw', 0):   # r8: the hem between the brow tail and the ear sits further FORWARD on the temple skin (front + 3/4 drawings: hair covers the temple's silhouette edge; hug() keeps it on the skin)
+    K_UP[7:11, 1] -= P['kfw'] * np.array([.3, .8, 1.0, .6]); K_UP[7:11, 2] -= P.get('kfz', 0.0) * np.array([.3, .8, 1.0, .6])
+if P.get('earbk', 0):   # r8: the hem stays ABOVE the ear top until it is behind the helix, then drops (profile drawings: the whole ear shows, hair tucked behind it; h12 covered the rear third)
+    eb_ = P['earbk']; K_UP[11][2] += 0.002 * eb_; K_UP[12] = (0.100, 0.010, 1.4810 + 0.002 * eb_); K_UP[13] = (0.098, 0.030, 1.482); K_UP[14] = (0.090, 0.046, 1.466)
+    K_BACK[0] = K_UP[14]; K_FRONT[0] = K_UP[14]; K_BACK[1] = (0.078, 0.056, 1.440)
 def cr(pts, n):
     """centripetal-ish Catmull-Rom through pts, resampled to n"""
     p = np.asarray(pts, float); q = np.concatenate([[2 * p[0] - p[1]], p, [2 * p[-1] - p[-2]]]); out = []
@@ -295,6 +301,12 @@ def hug(K_):
     K_ = K_.copy()
     for i_ in range(17, 40):
         loc, nr, _, dist = bvh_skin.find_nearest(Vector(K_[i_])); w_ = float(sstep(17, 23, i_)) * P.get('hug', 1.0); K_[i_] = K_[i_] * (1 - w_) + (np.array(loc) + np.array(nr) * min(dist, 0.0022)) * w_
+    if P.get('prd', 1.0) < 1.0:   # r8: the curtain edge below the hairline stands less proud of the forehead (h12: up to 16 mm; in profile it hid the whole forehead, in 3/4 it covered 10-19 mm too much of the near side and too little of the far side)
+        K0 = K_.copy()
+        for i_ in range(2, 20):
+            loc, nr, _, dist = bvh_skin.find_nearest(Vector(K0[i_])); w_ = float(sstep(1, 5, i_))
+            if dist > 0.0022: K_[i_] = K0[i_] * (1 - w_) + (np.array(loc) + (K0[i_] - np.array(loc)) / dist * (0.0022 + P['prd'] * (dist - 0.0022))) * w_
+        K_[:22] = lap(K_[:22], 2, keep=[0, 21])
     return K_
 KB = hug(KB); KF = hug(KF)   # r5: the hem stood 4-6 mm off the skin above the ear (a shell with a black void under it)
 KB = skin_clear(KB, 0.0022); KB[40:] = collide(KB[40:], 0.007); KF = skin_clear(KF, 0.0022); KF[40:] = collide(KF[40:], 0.006, mode='near')
@@ -330,7 +342,7 @@ for side in (1, -1):
     # curtain sheet
     cs = [resample(curt_cut(sheet_strand(b, P['shell_in'] * b), 1.425 - CUTDZ), 36) for b in np.linspace(0, 1, 9)]
     cs = [c_ - nout(c_) * (rs_ * sstep(0.0, 0.3, b_) * (1 - sstep(0.0, 0.06, arclen(c_))))[:, None] for c_, b_ in zip(cs, np.linspace(0, 1, 9))]
-    add_sheet(cs, side, tag=2, u0=0.0 if side > 0 else 8.0, edge_lo=0.06)
+    add_sheet(cs, side, tag=2, u0=0.0 if side > 0 else 8.0, edge_lo=P.get('shelo', 0.06))
 
 if P['locks']:
     for side in (1, -1):
@@ -347,7 +359,7 @@ if P['locks']:
             th3 = r.uniform(0.004, 0.0075); cf3 = P.get('crownflat', 0.5) * sstep(1.52, 1.60, pl[:, 2]); s3 = arclen(pl) / arclen(pl)[-1]   # r6: flatter lock arches over the crown (each lock was a 4-7 mm bump on the silhouette = 'facets'); the crest keeps its height (lift takes what the arch loses)
             add_lock(pl, wd, th3 * (1 - cf3), side, tag=3, taper=r.uniform(0.18, 0.4), root_taper=0.16, twist=r.uniform(-0.18, 0.18), rootw=P.get('rootw3', 0.3), lift=float(r4.uniform(-0.6, 0.4) * P.get('stag3', 0.0018)) + th3 * cf3 * np.minimum(1, s3 / 0.16))
         # curtain locks (edge lock is the visible face frame)
-        CB = [0.10, 0.18, 0.27, 0.38, 0.52, 0.70, 0.88]; CW = [0.009, 0.014, 0.020, 0.024, 0.026, 0.026, 0.026]; CT = [0.0045, 0.006, 0.006, 0.0065, 0.007, 0.007, 0.007]
+        CB = [P.get('eb0', 0.10), 0.18, 0.27, 0.38, 0.52, 0.70, 0.88]; CW = [P.get('ew0', 0.009), 0.014, 0.020, 0.024, 0.026, 0.026, 0.026]; CT = [0.0045, 0.006, 0.006, 0.0065, 0.007, 0.007, 0.007]
         CP = [sheet_strand(b_, (P['shell_in'] - 0.003) * b_) for b_ in [0.0] + CB + [1.0]]
         for j, b in enumerate([] if not P['curt'] else CB):
             pl = CP[j + 1]
@@ -357,14 +369,20 @@ if P['locks']:
             pl = resample(curt_cut(pl, [1.452, 1.44, 1.432, 1.425, 1.418, 1.41, 1.405][j] - CUTDZ, sink=0.009, Ls=0.06), 30)
             if j == 0: tv_ = tv_ * (1 - P.get('lipflat', 0.6) * sstep(-0.085, -0.055, pl[:, 1]))   # r7: the face-edge lock was a round tube above the ear (a lit lip with a hard lower edge)
             add_lock(pl, wv_, tv_, side, tag=4,
-                     taper=0.30, root_taper=0.10, lift=0.0005 + 0.001 * j, edge_lo=(0.18 if j == 0 else None), m=(7 if j == 0 else 5), rootw=P.get('rootw4', 1.0))
+                     taper=0.30, root_taper=0.10, lift=0.0005 + 0.001 * j, edge_lo=(P.get('elo', 0.18) if j == 0 else None), m=(7 if j == 0 else 5), rootw=P.get('rootw4', 1.0))
         # front panel: one sheet that leaves the mass behind the ear and falls in front of the shoulder (a sheet shades continuously; separate ribbons read as slats)
         if P['front']:
             G_in = cr([(0.092, 0.076, 1.468), (0.092, 0.073, 1.44), (0.090, 0.052, 1.403), (0.090, 0.012, 1.366), (0.094, -0.022, 1.338), (0.098, -0.055, 1.305), (0.101, -0.082, 1.265), (0.102, -0.100, 1.215), (0.100, -0.108, 1.16), (0.097, -0.108, 1.12)], 60)
             G_out = cr([(0.094, 0.080, 1.468), (0.106, 0.077, 1.44), (0.120, 0.054, 1.403), (0.124, 0.020, 1.366), (0.130, -0.010, 1.338), (0.135, -0.040, 1.305), (0.137, -0.066, 1.265), (0.136, -0.086, 1.215), (0.132, -0.096, 1.17), (0.128, -0.098, 1.14)], 60)
             if P.get('pwide', 0):   # r5: the outer edge of the panel stays back over the shoulder, so in side view the panel is a broad drape joined to the mass, not a thin strap over the collar
                 G_out = cr([(0.094, 0.080, 1.468), (0.106, 0.079, 1.44), (0.122, 0.064, 1.403), (0.130, 0.046, 1.366), (0.138, 0.028, 1.338), (0.146, 0.010, 1.305), (0.150, -0.010, 1.265), (0.150, -0.028, 1.215), (0.146, -0.040, 1.17), (0.142, -0.046, 1.14)], 60)
+            if P.get('fpv', 0):   # r8: the panel hangs straight down behind the ear lobe / jaw angle to the collar and only then drapes forward (profile drawings: vertical front edge behind the ear; h12 = a strap crossing the neck with bare neck behind it)
+                fv_ = P['fpv']
+                Gi2 = cr([(0.092, 0.076, 1.468), (0.092, 0.073, 1.44), (0.089, 0.056, 1.403), (0.088, 0.042, 1.375), (0.092, 0.015, 1.356), (0.098, -0.020, 1.338), (0.102, -0.052, 1.300), (0.103, -0.080, 1.255), (0.102, -0.100, 1.21), (0.100, -0.108, 1.16), (0.097, -0.108, 1.12)], 60)
+                Go2 = cr([(0.094, 0.080, 1.468), (0.106, 0.079, 1.44), (0.121, 0.064, 1.403), (0.126, 0.046, 1.375), (0.130, 0.022, 1.354), (0.134, -0.008, 1.335), (0.137, -0.036, 1.30), (0.137, -0.062, 1.26), (0.136, -0.082, 1.215), (0.132, -0.094, 1.17), (0.128, -0.098, 1.14)], 60)
+                G_in = G_in * (1 - fv_) + Gi2 * fv_; G_out = G_out * (1 - fv_) + Go2 * fv_
             po = P.get('pout', 0.0) * sstep(1.44, 1.34, G_out[:, 2]); G_out = G_out + np.outer(po, [1.0, -0.4, 0]); G_in = G_in + np.outer(po * 0.4, [1.0, -0.4, 0])
+            GIN8 = globals().setdefault('GIN8', {}); GIN8[side] = (G_in.copy(), G_out.copy())
             fs = []
             for k, w in enumerate(np.linspace(0, 1, 7)):
                 pl = G_in * (1 - w) + G_out * w; pl[12:] = collide(pl[12:], 0.007, mode='near'); pl[9:] = lap(pl[9:], 4)
@@ -426,6 +444,15 @@ if P['wisps']:
             f = np.linspace(i0, i1, 18); t = np.linspace(0, 1, 18)
             pl = kat(f) + kat(f, Ko) * (offm * t ** 1.3)[:, None] + np.array([0, 0, -0.004]) * (t ** 2)[:, None]; pl = skin_clear(pl, 0.0025, zmin=1.3)
             card(pl, P.get('long_w', 0.0021), side, P.get('long_a', 0.97) * sstep(0.0, 0.15, t) * (1 - t ** 3.0), taper=0.6, root_taper=0.2, soft=1.0, uflag=2000.0)
+        # r8 cheek wisps: a few fine soft strands that leave the inner edge of the hair beside the cheek / jaw and rejoin it (drawings: loose strands along the face-side edge; h12: a razor-straight polygon edge)
+        if P.get('cw', 0) and P['front']:
+            rc8 = np.random.default_rng(int(P['seed']) * 811 + (side > 0)); Gi_, Go_ = GIN8[side]
+            for k in range(int(P['cw'])):
+                i0 = int(rc8.integers(5, 16)); i1 = int(rc8.integers(30, 50)); n8 = 14; ii = np.linspace(i0, i1, n8); t = np.linspace(0, 1, n8)
+                base = np.stack([np.interp(ii, np.arange(60), Gi_[:, c]) for c in range(3)], 1); wv_ = np.sin(np.pi * t) ** 0.8
+                off = (P.get('cw_in', 0.0045) * rc8.uniform(0.35, 1.0)) * wv_ + 0.0012 * np.sin(t * rc8.uniform(5, 11) + rc8.uniform(0, 6.3)) * wv_
+                pl = base + np.outer(off, [-1.0, -0.55, 0.0]) + np.outer(wv_, [0.0015, -0.002, 0.0]); pl = collide(pl, 0.004, mode='near'); pl = lap(pl, 2, keep=[0, n8 - 1])
+                card(pl, rc8.uniform(0.0010, 0.0017), side, P.get('cw_a', 0.9) * sstep(0.0, 0.18, t) * (1 - t ** 3.0), tag=9, nfn=lambda q: np.tile(np.array([0.35, -0.94, 0.0]), (len(q), 1)), taper=0.5, root_taper=0.3, soft=1.0, uflag=2000.0)
         # (d) r4 sideburn: soft underlay wedge on the skin (fine grid, cap-style gradient) + a fan of fine tapering hairs (UV flag 2000 = pure soft alpha)
         nh = int(P.get('sbn', 44)); ya, yb_ = P.get('sb_y0', -0.036), P.get('sb_y1', -0.012); SBL = P.get('sb_len', 0.046)
         def sb_root(yv):
@@ -469,6 +496,10 @@ if P['wisps']:
                 Ng = np.stack([skin_n(c) for c in cols]); UVg = np.stack([np.repeat(2000.0 + np.linspace(0, 0.5, nu)[:, None], 10, 1), np.repeat(np.linspace(0, 0.03, 10)[None, :], nu, 0)], -1)   # flag 2000: pure soft alpha, shaded like hair (cap flag = flat black: read as a hole)
                 if side < 0: Pg = mirror(Pg); Ng = mirror(Ng)
                 M.grid(Pg, Ng, UVg, Ag, 7, flip=(side > 0))
+            for k in range(int(P.get('sbl', 0)) if nf7 else 0):   # r8 sideburn LOCKS: 3-4 small solid pointed locks shaded like the rest of the hair (the drawings show a dark solid wedge with pointed tips in front of the ear; h12 = see-through comb lines over a dithered core)
+                nl8 = int(P['sbl']); u = [0.16, 0.42, 0.66, 0.88, 0.5][k] if nl8 <= 5 else (k + 0.5) / nl8; fL = [0.62, 0.86, 1.0, 0.72, 0.9][k % 5] * P.get('sbl_f', 1.0)
+                pl = resample(sf_curve(u, fL, 0.012, 14, 0.0012 + 0.0003 * (k % 2), cb=0.05), 14); sn_ = skin_n(pl) * 0.6 + np.array([1.0, 0, 0]) * 0.4
+                add_lock(pl, P.get('sbl_w', 0.0075) * [0.9, 1.0, 1.0, 0.8, 1.0][k % 5], P.get('sbl_t', 0.0012), side, tag=7, taper=P.get('sbl_tp', 0.62), root_taper=0.05, round_=0.3, m=5, nfn=lambda q, sn_=sn_: sn_, fade=0.012, lo=P.get('sbl_lo', 0.7), rootw=1.0, lift=0.0003 * k)
             for k in range(nf7):
                 u = (k + rs7.uniform(0.1, 0.9)) / nf7; fL = rs7.uniform(P.get('sf_f0', 0.5), 1.05) * (1 - 0.35 * sstep(0.7, 1.0, u))
                 pl = sf_curve(u, fL, rs7.uniform(0.010, 0.022) * P.get('sf_up', 1.3), 9, 0.0012 + 0.0006 * rs7.uniform(), jy=rs7.uniform(-0.003, 0.003), cb=rs7.uniform(0, 0.15))
@@ -677,6 +708,10 @@ Wt = np.zeros((len(V), len(BN)), np.float32)
 z = V[:, 2]; x = V[:, 0]; y = V[:, 1]
 cx = np.array([-0.125, -0.065, 0.0, 0.065, 0.125]); cw = np.exp(-0.5 * ((x[:, None] - cx[None]) / 0.038) ** 2); cw /= cw.sum(1, keepdims=True)
 front = (y < 0.0) & (z < 1.40);
+if P.get('fpv', 0):   # r8: the panel now starts BEHIND the ear (y > 0): the whole panel (tag 5) rides the Front chains, not only its y < 0 part (a lock crossing y = 0 would be split between two chains)
+    TGw = np.zeros(len(V), int)
+    for k_ in range(F.shape[1]): m_ = F[:, k_] >= 0; TGw[F[m_, k_]] = TG[m_]
+    front = ((y < 0.0) | (TGw == 5)) & (z < 1.40)
 zj = np.array([1.40, 1.30, 1.20, 1.10]);
 hb = [0.055, 0.03, 0.03, 0.03]
 seg = np.stack([sstep(zj[i] + hb[i], zj[i] - hb[i], z) - (sstep(zj[i + 1] + hb[i + 1], zj[i + 1] - hb[i + 1], z) if i < 3 else 0) for i in range(4)], 1)   # weight of chain bone i
@@ -687,6 +722,7 @@ for i in range(4):
     Wt[:, 1 + 5 * 4 + i] = seg[:, i] * (front & (x > 0)); Wt[:, 1 + 6 * 4 + i] = seg[:, i] * (front & (x <= 0))
 Wt /= Wt.sum(1, keepdims=True)
 
+np.savez(H3 + f'/out/{TAG}_hair.npz', V=V, F=F, TG=TG, A=A)   # r8: for the CPU probe (cpu8.py)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 me = bpy.data.meshes.new('JadeHair')
 faces = [tuple(int(i) for i in f if i >= 0) for f in F]
