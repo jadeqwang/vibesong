@@ -39,7 +39,7 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 <body>
 <main>
 <h1>3D characters: open decisions</h1>
-<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05c</span></p>
+<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05d</span></p>
 <div id="cards"></div>
 </main>
 <div class="bar"><button id="copy">Copy answers</button><span id="ok"></span></div>
@@ -47,12 +47,6 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 <script>
 const I = (n, c) => ({src: 'img/' + n + '.jpg', cap: c});
 const CARDS = [
- {id:'jade_chest_locks', who:'Jade (hair)', title:'Hair locks in front of the shoulders: front drawing or profile drawing?',
-  ctx:'The drawings disagree. The front shows locks hanging over the jacket in front of the shoulders; the profiles show no hair in front of the shoulder. On the 3D body, any lock in front of the shoulder must cross just under the chin in profile (4 tries moved it less than 1 cm). With chest locks (k15/k17): best front (judge 4 vs 3) but a "thick rope under the jaw" in profile, and slightly over the triangle budget until trimmed. Without (k16): profile matches ("nothing in front of the shoulder, as drawn"), springs clean in all poses, but "no front lock" from the front. The judge mean slightly favoured chest locks (2.8 vs 2.4; current hair i20 2.6). These are flat silhouette renders, to show the shape.',
-  rows:[{lbl:'drawing', imgs:[I('hair_ref_front','front'),I('hair_ref_q34_l','3/4'),I('hair_ref_profile_l','profile')]},
-        {lbl:'with chest locks (k15)', imgs:[I('hair_k15_front','front'),I('hair_k15_q34_l','3/4'),I('hair_k15_profile_l','profile')]},
-        {lbl:'no chest locks (k16)', imgs:[I('hair_k16_front','front'),I('hair_k16_q34_l','3/4'),I('hair_k16_profile_l','profile')]}],
-  opts:['Follow the front: keep chest locks (k17, trimmed to budget)','Follow the profile: no chest locks (k16)','Keep current hair (i20) for now'], rec:null},
 ];
 const KEY = 'decisions3d';
 const st = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -68,7 +62,7 @@ function render(){
   }).join('');
 }
 render();
-if (!CARDS.length) document.getElementById('cards').innerHTML='<p class="lede">No open decisions. Last round answered 2026-12-05 09:30: grain for Charlie only; outline check unchanged (hair is hair, skin is skin); Max keeps m60 hair, full rounds after chin/jaw; Jade hair: refine the technique at cheek and jawline; ear high-fidelity at its current position.</p>';
+if (!CARDS.length) document.getElementById('cards').innerHTML='<p class="lede">No open decisions. 12:50: no chest locks (follow the profile). 09:30: grain for Charlie only; outline check unchanged (hair is hair, skin is skin); Max keeps m60 hair, full rounds after chin/jaw; Jade hair: refine the technique at cheek and jawline; ear high-fidelity at its current position.</p>';
 document.addEventListener('click', e => {
   const b = e.target.closest('.opt');
   if (b) { const id = b.closest('.card').dataset.id; st[id] = st[id] || {}; const k = +b.dataset.k; st[id].pick = st[id].pick === k ? null : k; save(); render(); return; }
@@ -79,7 +73,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') { const id = e.target.closest('.card').dataset.id; st[id] = st[id] || {}; st[id].note = e.target.value; save(); } });
 function save(){ localStorage.setItem(KEY, JSON.stringify(st)); }
 document.getElementById('copy').onclick = () => {
-  const lines = ['3D decisions (decisions-3d-2026-12-05c):'];
+  const lines = ['3D decisions (decisions-3d-2026-12-05d):'];
   for (const c of CARDS) { const a = st[c.id] || {}; if (a.pick == null && !a.note) continue;
     lines.push(`- ${c.title} ${a.pick != null ? c.opts[a.pick] : '(no pick)'}${a.note ? ' | ' + a.note : ''}`); }
   navigator.clipboard.writeText(lines.join('\n')).then(() => { document.getElementById('ok').textContent = 'Copied'; });
