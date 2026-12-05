@@ -81,7 +81,9 @@ else:   # gain: global + very-low-frequency drawn / render gain, image space -> 
     gain = np.exp(alb[y0:y0 + h, x0:x0 + w]); g['rgb'] = (g['rgb'] * gain).astype(np.float32)
     # front / 3/4 views: what the drawings still want darker after the albedo gain goes into the view-gated shadow mask (texture alpha = 1 - mask, paint_skin neck_* term, look rgb NRGB)
     lgF, cfF = field('F'); GF, MF = touv(lgF, cfF); mb = fa('mb', 3.0); lk = __import__('json').load(open(f'{W15}/build/{TAG}_look.json'))['paint']; nrgb = np.array([lk['neck_b'], lk['neck_g'], lk['neck_r']], np.float32) * lk.get('neck_amount', 1.0)
-    res = blur(GF, MF, mb) - alb; dark = -(res @ np.array([0.11, 0.59, 0.30], np.float32)) / float(nrgb @ np.array([0.11, 0.59, 0.30], np.float32)); seenF = np.clip(cv2.GaussianBlur(MF, (0, 0), mb) / 0.3, 0, 1)
+    res = blur(GF, MF, mb) - alb; seenF = np.clip(cv2.GaussianBlur(MF, (0, 0), mb) / 0.3, 0, 1); rl = res @ np.array([0.11, 0.59, 0.30], np.float32)
+    lt = np.clip(rl, 0, 0.4) * seenF * fa('env', 0.0)   # env=1: where the FRONT drawings want the ear lighter than the profile-led albedo, the albedo takes the lighter envelope (the profile then needs its own gated darkening: lead's pjtone26 with ears included)
+    g['rgb'] = (g['rgb'] * np.exp(lt[y0:y0 + h, x0:x0 + w, None])).astype(np.float32); dark = -(rl - lt) / float(nrgb @ np.array([0.11, 0.59, 0.30], np.float32))
     wide = cv2.GaussianBlur(dark * MF, (0, 0), 20) / np.maximum(cv2.GaussianBlur(MF, (0, 0), 20), 1e-3); nm = np.clip((seenF * dark + (1 - seenF) * wide * fa('unseen', 0.6)) * fa('ma', 1.0), 0 if 'alpha' not in g else -0.5, fa('mcap', 0.9))[y0:y0 + h, x0:x0 + w]
     g['alpha'] = np.clip(g['alpha'] if 'alpha' in g else np.zeros((h, w), np.float32), 0, 1) + nm.astype(np.float32); g['alpha'] = np.clip(g['alpha'], 0, fa('mcap', 0.9)); np.savez(GP, **g); mk = g['mask'] > 0.5
     print('EARPAINT26 shadow mask p50/p90/max', np.percentile(g['alpha'][mk], [50, 90, 100]).round(2), flush=True)

@@ -62,6 +62,9 @@ def smooth_tab(T, n=600, sig=4):
     vp = np.concatenate([np.full(3 * sig, v[0]), v, np.full(3 * sig, v[-1])]); s = np.convolve(vp, k, 'valid')
     w = np.clip((ZT - z) / 0.02, 0, 1)   # keep the steep top unsmoothed
     return z, s * w + v * (1 - w)
+CRN = P.get('crown', 0.0)   # r11 crown: profile overlay = crown front 7 mm too high / proud, back top 8 mm too low (flat top with a front corner). The apex moves back: front slope pulled in, back slope pushed out, top plateau shifted back by 15 mm * crown
+if CRN:
+    YB = (YB[0], YB[1] + CRN * np.interp(YB[0], [1.57, 1.595, 1.612, 1.629, 1.641, ZT], [0.0, 0.007, 0.008, 0.010, 0.012, 0.015])); YF_ = (YF_[0], YF_[1] + CRN * np.interp(YF_[0], [1.57, 1.595, 1.612, 1.629, 1.641, ZT], [0.0, 0.003, 0.006, 0.010, 0.012, 0.015]))
 YF = (YF_[0], YF_[1] + 0.003 * (YF_[0] < 1.63)); XS = (XS[0], XS[1] + 0.008 * (XS[0] < 1.465) + 0.004 * ((XS[0] >= 1.465) & (XS[0] < 1.50))); YB = (YB[0], YB[1] + 0.005 * (YB[0] < 1.47))
 XSs, YBs, YFs = smooth_tab(XS), smooth_tab(YB), smooth_tab(YF)
 NE = 2.2
@@ -82,6 +85,10 @@ def nout(Pp):
     """smooth proxy normal: spherical above z 1.52, cylindrical below, axis through (0, .008)"""
     Pp = np.asarray(Pp, float); n = np.stack([Pp[..., 0], (Pp[..., 1] - 0.008) * 0.85, np.maximum(Pp[..., 2] - 1.52, 0) * 1.3], -1)
     return n / np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9)
+def nprox(Pp):
+    """r11 pn=1: ONE smooth band normal for every lock / sheet = the normal of a smooth convex volume shell (dome above ~z 1.52, upright cylinder below, soft transition), NOT made perpendicular to the strand. The lofted rings flare outwards over the ear (z 1.50 -> 1.44) and at the shoulders: a normal perpendicular to the strand tilts up there and caught the highlight band as a level stripe at ear height"""
+    Pp = np.asarray(Pp, float); dz = Pp[..., 2] - P.get('pn_z0', 1.52); hz = 0.5 * (dz + np.sqrt(dz * dz + P.get('pn_s', 0.03) ** 2))
+    n = np.stack([Pp[..., 0], (Pp[..., 1] - 0.008) * 0.85, hz * P.get('pn_k', 1.3)], -1); return n / np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9)
 def sstep(a, b, x): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 # hair tucked behind the ear: below the temple no hair lies in front of eta_tuck(z)
 TUCK = tab([(0.9, .62), (1.20, .55), (1.26, .40), (1.30, .22), (1.34, .10), (1.42, .05), (1.445, .22), (ZT, .22)])
@@ -98,6 +105,12 @@ def resample_top(pl, n, Lt=0.26, nt=21):
     if d[-1] < Lt * 1.6: return resample(pl, n)
     t = np.concatenate([np.linspace(0, Lt, nt)[:-1], np.linspace(Lt, d[-1], n - nt + 1)])
     return np.stack([np.interp(t, d, pl[:, i]) for i in range(3)], 1)
+def resample_curv(pl, n, c=None, kmax=40.0):
+    """r11: n samples spaced by curvature (weight 1 + c * kappa, kappa in 1/m): the crown AND the bend behind the ear get short segments, the straight lengths long ones (resample_top spent its fine samples on the first 26 cm only; with fewer rows the bend behind the ear was cut by 7 cm chords = stair steps where locks cross)"""
+    c = P.get('rc_c', 0.6) if c is None else c; pl = np.asarray(pl); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))]); t = np.gradient(pl, d, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-9)
+    k = np.linalg.norm(np.gradient(t, d, axis=0), axis=1); kk_ = np.ones(9) / 9; k = np.convolve(np.pad(k, 4, mode='edge'), kk_, 'valid'); w = 1 + c * np.minimum(k, kmax)
+    W = np.concatenate([[0], np.cumsum(0.5 * (w[1:] + w[:-1]) * np.diff(d))]); tt = np.interp(np.linspace(0, W[-1], n), W, d)
+    return np.stack([np.interp(tt, d, pl[:, i]) for i in range(3)], 1)
 def arclen(pl): return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))])
 def lap(pl, it=1, keep=None):
     pl = pl.copy()
@@ -124,7 +137,7 @@ def clear_(p, clr):
     if np.dot(p - loc, nr) < 0 or r[3] < clr: return False
     r = bvh_cloth.find_nearest(Vector(p), clr)
     return r[0] is None
-def collide(pl, clr, zmax=9.0, it=3, mode='back'):
+def collide(pl, clr, zmax=9.0, it=3, mode='back', zmin=-9.0):
     """mode 'back': slide the point backwards (+y, a little outwards) until clear -> neighbouring strands stay parallel. 'near': nearest-surface push"""
     pl = pl.copy()
     if mode == 'back':
@@ -139,7 +152,7 @@ def collide(pl, clr, zmax=9.0, it=3, mode='back'):
         return pl + dy[:, None] * np.array([0.0006, 0.002, 0.0]) * np.array([np.sign(pl[:, 0]), np.ones(len(pl)), np.ones(len(pl))]).T
     for k in range(it):
         for i, p in enumerate(pl):
-            if p[2] > zmax: continue
+            if p[2] > zmax or p[2] < zmin: continue   # r11 zmin: below the shoulders the nearest-surface push threw panel points onto the sleeve's inner face (kinks); ride11 handles the chest
             pl[i] = push1(p, clr)
         if k < it - 1: pl[1:-1] = lap(pl, 1)[1:-1]
     return pl
@@ -152,9 +165,10 @@ def strand(q, inset=0.0, tipz=None, n=72, tuck=True, sway=0.0, clr=0.008, swf=9.
     eta_f = ETA_F0 + (1 - ETA_F0) * q ** 1.25
     def zat(T, yv):
         m = T[0] > 1.59; o = np.argsort(T[1][m]); return float(np.interp(yv, T[1][m][o], T[0][m][o]))
-    if yp < -0.035: zr = zat(YFs, yp); er = -1.0
-    elif yp > 0.035: zr = zat(YBs, yp); er = 1.0
-    else: zr = ZT; er = yp / 0.035
+    y0c = 0.015 * CRN
+    if yp < -0.035 + y0c: zr = zat(YFs, yp); er = -1.0
+    elif yp > 0.035 + y0c: zr = zat(YBs, yp); er = 1.0
+    else: zr = ZT; er = (yp - y0c) / 0.035
     t = np.linspace(0, 1, 400) ** 1.6; z = zr - (zr - tipz) * t
     g = 1 - (1 - np.clip((zr - z) / (zr - 1.465), 0, 1)) ** P['sweep']
     eta = er + (eta_f - er) * g
@@ -241,6 +255,7 @@ def mirror(pl): q = np.array(pl, float).copy(); q[..., 0] *= -1; return q
 def grid_normals(Pg, sign):
     du = np.gradient(Pg, axis=0); dv = np.gradient(Pg, axis=1); n = np.cross(du, dv); n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9)
     o = nout(Pg); n = n * np.sign((n * o).sum(-1, keepdims=True) + 1e-9)
+    if P.get('pn', 0): return nprox(Pg)
     n = n * 0.55 + o * 0.45; return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 def tip_alpha(pl, fade=0.07, lo=0.38):
@@ -268,11 +283,11 @@ def add_lock(pl, width, thick, side, tag, lift=0.0, taper=0.30, root_taper=0.06,
     wv = np.broadcast_to(width, (n,)) * prof; hv = np.broadcast_to(thick, (n,)) * np.minimum(1, ((1 - s) / taper).clip(0, 1) ** 0.5) * np.minimum(1, (s / root_taper).clip(0, 1))
     a = np.linspace(-1, 1, m); c = 1 - np.abs(a) ** 1.8 * 1.35          # centre proud, edges dip below
     tw = twist * s
-    Pg = np.zeros((m, n, 3)); Ng = np.zeros((m, n, 3))
+    Pg = np.zeros((m, n, 3)); Ng = np.zeros((m, n, 3)); npx_ = nprox(pl) if (P.get('pn', 0) and nfn is None) else None
     for j in range(m):
         off = a[j] * wv / 2
         Pg[j] = pl + (b * np.cos(tw)[:, None] + no * np.sin(tw)[:, None]) * off[:, None] + no * (lift + hv * c[j] - (0 if sink is None else sink))[:, None]
-        nn = no + b * (a[j] * round_) * sstep(0.0, 0.22, s)[:, None]; Ng[j] = nn / np.linalg.norm(nn, axis=1, keepdims=True)
+        nn = (npx_ if npx_ is not None else no) + b * (a[j] * round_) * sstep(0.0, 0.22, s)[:, None]; Ng[j] = nn / np.linalg.norm(nn, axis=1, keepdims=True)
     u0 = rng.uniform(0, 8); v0 = rng.uniform(0, 1)
     if uc is not None and P.get('uvc', 0): u0 = uc; v0 = 0.0   # r10 uvc=1: UV.x continues from lock to lock (u0 = the lock's across-coordinate on the head, v from the root), so lock-scale shader tone (clump_*) runs across overlapping locks instead of giving every lock tip its own flat tone ('dabs')
     UV = np.stack([np.repeat((u0 + a * np.max(wv) / 2 / UW)[:, None], n, 1), np.repeat(d[None, :] + v0, m, 0)], -1)
@@ -284,6 +299,34 @@ def add_lock(pl, width, thick, side, tag, lift=0.0, taper=0.30, root_taper=0.06,
     if side < 0: Pg = mirror(Pg); Ng = mirror(Ng)
     M.grid(Pg, Ng, UV, A, tag, flip=(side > 0))
 
+def ride11(pl, clr=None, i0=12):
+    """r11: keep a front-panel strand ON the jacket front. FOUND: below z ~1.25 the i20 / l10 panel ran 3-8 cm INSIDE the jacket chest (collide 'near' only sees cloth within 35 mm), so its 'chopped blocky ends' at chest height were the panel plunging into the jacket.
+    Ray from the front per point; below the most forward point the strand hangs (never swings back under the bust faster than 0.25 m/m)"""
+    clr = P.get('ride_clr', 0.010) if clr is None else clr; pl = pl.copy()
+    for i in range(i0, len(pl)):
+        if pl[i][1] > 0.03 or pl[i][2] > 1.36: continue
+        h_ = bvh_all.ray_cast(Vector((pl[i][0], -0.40, pl[i][2])), Vector((0, 1, 0)))
+        if h_[0] is not None and pl[i][1] > h_[0][1] - clr: pl[i][1] = h_[0][1] - clr
+    for i in range(i0 + 1, len(pl)):
+        if pl[i][2] < 1.30: pl[i][1] = min(pl[i][1], pl[i - 1][1] + 0.25 * abs(pl[i - 1][2] - pl[i][2]))
+    return pl
+TP = int(P.get('tips', 0))   # r11 tips=1: solid pointed lock tips (no comb-thinned alpha), longer tapers, 1-2 fine pointed strands that leave each lock tip at their own length, fewer / lower short locks, panel carried below the head-shot frame, ragged fully faded sheet ends
+def tip_strands(pl, wd, th, tp, side, tag, rt, ns, lift0=0.0, uc=None, wsc=1.0):
+    """r11: ns fine pointed strands riding on the last half of a lock; they taper slower than the lock and end before / beyond its point, so the tip breaks into separate strand ends instead of one polygon point"""
+    pl = np.asarray(pl, float); d = arclen(pl); L = d[-1]; t = np.gradient(pl, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True)
+    no = nout(pl); no = no - t * (no * t).sum(1, keepdims=True); no /= np.maximum(np.linalg.norm(no, axis=1, keepdims=True), 1e-9); b = np.cross(t, no); n7 = int(P.get('tip_n', 7))
+    for j in range(ns):
+        aj = rt.uniform(0.35, 0.85) * (1 if (j + int(rt.integers(2))) % 2 == 0 else -1); s0 = rt.uniform(0.42, 0.60); fe = rt.uniform(0.84, 1.07) if j else rt.uniform(0.96, 1.09)
+        ext = max(fe - 1.0, 0.0) * L; base = pl; bb = b; nn = no
+        if ext > 0:
+            e = pl[-1] + np.outer(np.linspace(0, 1, 4)[1:], t[-1] * ext * 0.9 + np.array([0.0, 0.0, -ext * 0.35])); base = np.concatenate([pl, e]); bb = np.concatenate([b, np.repeat(b[-1:], 3, 0)]); nn = np.concatenate([no, np.repeat(no[-1:], 3, 0)])
+        dd = arclen(base); ss = np.linspace(s0, fe, n7) * L; ip = lambda A_: np.stack([np.interp(ss, dd, A_[:, c]) for c in range(3)], 1)
+        pts, bq, nq = ip(base), ip(bb), ip(nn); u = np.linspace(0, 1, n7); sl = ss / L
+        off = aj * wd * 0.5 * (1.0 - P.get('tip_cv', 0.5) * u) + P.get('tip_wav', 0.0015) * np.sin(u * rt.uniform(3, 7) + rt.uniform(0, 6.3)) * u
+        wl = wd * np.minimum(1, ((1 - np.minimum(sl, 1)) / tp).clip(0, 1) ** 0.75); ae = np.minimum(np.abs(off) / np.maximum(wl * 0.5, 1e-5), 1.0)
+        hh = th * np.clip(1 - ae ** 1.8 * 1.35, 0, 1) * np.minimum(1, ((1 - np.minimum(sl, 1)) / tp).clip(0, 1) ** 0.5)
+        path = pts + bq * off[:, None] + nq * (lift0 + hh + 0.0007)[:, None]
+        add_lock(path, rt.uniform(0.0032, 0.0058) * wsc, 0.0011, side, tag, taper=0.8, root_taper=0.3, m=3, alpha=np.ones(n7), rootw=0.15, uc=None if uc is None else uc + aj * wd * 0.5 / UW)
 # ------------------------------------------------------------------ build
 NS = int(P['nshell']); NR = int(P.get('nr', 50))
 qs = np.linspace(0, 1, NS)
@@ -337,9 +380,9 @@ def sheet_strand(bw, inset=0.0):
 
 for side in (1, -1):
     # shell (inset under the locks)
-    sh = [strand(q, P['shell_in'], sway=0.0, n=NR) for q in qs]
+    sh = [strand(q, P['shell_in'], sway=0.0, n=NR, **(dict(tipz=P['tipz'] + 0.055 * float(np.modf(np.sin(iq_ * 12.9898) * 43758.5453)[0] % 1.0)) if TP else {})) for iq_, q in enumerate(qs)]   # r11 tips: ragged shell end (was one level cut at tipz)
     rs_ = P.get('rootsink', 0.0028); sh = [s_ - nout(s_) * (rs_ * (1 - sstep(0.0, 0.06, arclen(s_))))[:, None] for s_ in sh]   # r5: under the lock roots at the part (the shell was level with them there: z-fight dashes once the hair is lit)
-    add_sheet(sh, side, tag=1, u0=3.0 if side > 0 else 11.0)
+    add_sheet(sh, side, tag=1, u0=3.0 if side > 0 else 11.0, **(dict(fade=0.07, lo=0.0) if TP else {}))
     # curtain sheet
     cs = [resample(curt_cut(sheet_strand(b, P['shell_in'] * b), 1.425 - CUTDZ + (P.get('c9', 0) * [0.0, 0.014, 0.004, 0.018, 0.008, 0.016, 0.002, 0.012, 0.006][kb_])), 36) for kb_, b in enumerate(np.linspace(0, 1, 9))]   # r9 c9: the tucked sheet ended in one level cut (a dark rectangle behind the ear from the front): ragged end heights + full alpha fade
     cs = [c_ - nout(c_) * (rs_ * sstep(0.0, 0.3, b_) * (1 - sstep(0.0, 0.06, arclen(c_))))[:, None] for c_, b_ in zip(cs, np.linspace(0, 1, 9))]
@@ -347,18 +390,21 @@ for side in (1, -1):
 
 if P['locks']:
     for side in (1, -1):
-        r = np.random.default_rng(int(P['seed']) * 10 + (side > 0)); r4 = np.random.default_rng(int(P['seed']) * 131 + (side > 0))
+        r = np.random.default_rng(int(P['seed']) * 10 + (side > 0)); r4 = np.random.default_rng(int(P['seed']) * 131 + (side > 0)); RT11 = globals().setdefault('RT11', {}); RT11[side] = np.random.default_rng(int(P['seed']) * 1213 + (side > 0))
         # locks over the shell
         nl = int(P['lock_n']); base = (np.arange(nl) + 0.5) / nl
         for i, e in enumerate(base):
             e = float(np.clip(e + r.normal(0, 0.006), 0.0, 0.995)); tier = i % 3
             tz = P['tipz'] + [0.0, 0.07, 0.16][tier] + r.uniform(-0.03, 0.03)
-            if tier == 2 and r.uniform() < 0.5: tz = r.uniform(1.25, 1.40)
+            if tier == 2 and r.uniform() < 0.5: tz = r.uniform(1.25, 1.40); tz = tz if not TP else P.get('tip_sz', 1.08) + (tz - 1.25) * P.get('tip_sk', 1.2)   # r11 tips: the short layer ends lower (drawing: no layer ends at collar height)
             sw_ = r.uniform(-0.010, 0.010); r5v = P.get('swv', 1.0)
-            pl = strand(e, P['shell_in'] - 0.003 - 0.002 * tier, tipz=tz, n=(160 if r5v else 40), sway=sw_ * (1 + r5v * r4.uniform(-0.2, 1.4)), swf=9.0 + r5v * r4.uniform(-3, 9), swp=r5v * r4.uniform(0, 6.3)); pl = (resample_r(resample(pl, 160), 30) if P.get('groove', 0) else (resample_top(pl, 35) if r5v else resample(pl, 34)))
+            pl = strand(e, P['shell_in'] - 0.003 - 0.002 * tier, tipz=tz, n=(160 if r5v else 40), sway=sw_ * (1 + r5v * r4.uniform(-0.2, 1.4)), swf=9.0 + r5v * r4.uniform(-3, 9), swp=r5v * r4.uniform(0, 6.3)); pl = (resample_r(resample(pl, 160), 30) if P.get('groove', 0) else ((resample_top(pl, 35) if not TP else resample_curv(pl, int(P.get('tip_rows', 30)))) if r5v else resample(pl, 34)))
             wd = r.uniform(0.016, 0.030) * (1.25 if tier == 0 else 1.0)
             th3 = r.uniform(0.004, 0.0075); cf3 = P.get('crownflat', 0.5) * sstep(1.52, 1.60, pl[:, 2]); s3 = arclen(pl) / arclen(pl)[-1]   # r6: flatter lock arches over the crown (each lock was a 4-7 mm bump on the silhouette = 'facets'); the crest keeps its height (lift takes what the arch loses)
-            add_lock(pl, wd, th3 * (1 - cf3), side, tag=3, taper=r.uniform(0.18, 0.4), root_taper=0.16, twist=r.uniform(-0.18, 0.18), rootw=P.get('rootw3', 0.3), uc=e * P.get('uvc_L', 0.30) / UW + (0.0 if side > 0 else 9.0), lift=float(r4.uniform(-0.6, 0.4) * P.get('stag3', 0.0018)) + th3 * cf3 * np.minimum(1, s3 / 0.16))
+            tp3 = r.uniform(0.18, 0.4); tw3 = r.uniform(-0.18, 0.18); lf3 = float(r4.uniform(-0.6, 0.4) * P.get('stag3', 0.0018)); uc3 = e * P.get('uvc_L', 0.30) / UW + (0.0 if side > 0 else 9.0)
+            if TP: tp3 = min(tp3 * P.get('tip_tp', 1.5), 0.7)
+            add_lock(pl, wd, th3 * (1 - cf3), side, tag=3, taper=tp3, root_taper=0.16, twist=tw3, rootw=P.get('rootw3', 0.3), uc=uc3, lift=lf3 + th3 * cf3 * np.minimum(1, s3 / 0.16), **(dict(alpha=np.ones(len(pl))) if TP else {}))
+            if TP: tip_strands(pl, wd, th3, tp3, side, 3, RT11[side], int(P.get('tip_ns', 2)) if (e < P.get('tip_q2', 0.62) or tier == 0) else 1, lift0=lf3, uc=uc3)
         # curtain locks (edge lock is the visible face frame)
         CB = [P.get('eb0', 0.10), 0.18, 0.27, 0.38, 0.52, 0.70, 0.88]; CW = [P.get('ew0', 0.009), 0.014, 0.020, 0.024, 0.026, 0.026, 0.026]; CT = [0.0045, 0.006, 0.006, 0.0065, 0.007, 0.007, 0.007]
         CP = [sheet_strand(b_, (P['shell_in'] - 0.003) * b_) for b_ in [0.0] + CB + [1.0]]
@@ -435,18 +481,42 @@ if P['locks']:
                 G_in = G_in * (1 - fv_) + Gi2 * fv_; G_out = G_out * (1 - fv_) + Go2 * fv_
             po = P.get('pout', 0.0) * sstep(1.44, 1.34, G_out[:, 2]); G_out = G_out + np.outer(po, [1.0, -0.4, 0]); G_in = G_in + np.outer(po * 0.4, [1.0, -0.4, 0])
             GIN8 = globals().setdefault('GIN8', {}); GIN8[side] = (G_in.copy(), G_out.copy())
+            if TP:   # r11 tips: the panel ended in a blunt comb cut at z 1.12-1.14, inside every head-shot frame (frame bottom ~1.09); the drawings' front hair runs out of frame. Carried on down the jacket front to ~1.0
+                pz = P.get('tip_pz', 1.0)
+                def ext11(G, end):   # extension on the jacket front: ray-cast from the front (the nearest-surface push only finds cloth within 35 mm: a straight chord ran inside the chest)
+                    E_ = np.linspace(G[-1], end, 9)[1:]
+                    for e_ in E_:
+                        h_ = bvh_all.ray_cast(Vector((e_[0], -0.40, e_[2])), Vector((0, 1, 0)))
+                        if h_[0] is not None: e_[1] = h_[0][1] - 0.008
+                    return resample(np.concatenate([G[:-1], lap(np.concatenate([G[-6:], E_]), 2)[5:]]), 78)
+                G_in = ext11(G_in, (0.093, -0.106, pz)); G_out = ext11(G_out, (0.122, -0.097, pz + 0.02))
             fs = []
             for k, w in enumerate(np.linspace(0, 1, 7)):
-                pl = G_in * (1 - w) + G_out * w; pl[12:] = collide(pl[12:], 0.007, mode='near'); pl[9:] = lap(pl[9:], 4)
+                pl = G_in * (1 - w) + G_out * w; pl[12:] = collide(pl[12:], 0.007, mode='near', **(dict(zmin=1.29) if TP else {})); pl = ride11(pl) if TP else pl; pl[9:] = lap(pl[9:], 4); pl = ride11(pl, P.get('ride_clr', 0.010) - 0.0015) if TP else pl
                 pl = pl + nout(pl) * 0.004 * np.sin(np.pi * w)                          # slight belly across
-                cut = [0.0, 0.05, 0.02, 0.09, 0.03, 0.10, 0.16][k]; d = arclen(pl); pl = pl[d <= d[-1] * (1 - cut)]
+                cut = [0.0, 0.05, 0.02, 0.09, 0.03, 0.10, 0.16][k] + (P.get('tip_sc', 0.10) if TP else 0.0); d = arclen(pl); pl = pl[d <= d[-1] * (1 - cut)]
                 fs.append(resample(pl, 40))
-            add_sheet([f - nout(f) * 0.003 for f in fs], side, tag=5, u0=5.0 if side > 0 else 13.0, fade=0.10, lo=P.get('fp_lo', 0.5))
+            add_sheet([f - nout(f) * (0.003 if not TP else 0.0015) for f in fs], side, tag=5, u0=5.0 if side > 0 else 13.0, fade=0.10, lo=P.get('fp_lo', 0.5) if not TP else 0.0)
             for k, w in enumerate([0.08, 0.26, 0.44, 0.62, 0.80, 0.94] if not P.get('pwide', 0) else [0.06, 0.19, 0.32, 0.45, 0.58, 0.71, 0.84, 0.95]):
-                pl = G_in * (1 - w) + G_out * w; pl[12:] = collide(pl[12:], 0.007, mode='near'); pl[9:] = lap(pl[9:], 4)
+                pl = G_in * (1 - w) + G_out * w; pl[12:] = collide(pl[12:], 0.007, mode='near', **(dict(zmin=1.29) if TP else {})); pl = ride11(pl) if TP else pl; pl[9:] = lap(pl[9:], 4); pl = ride11(pl, P.get('ride_clr', 0.010) - 0.0015) if TP else pl
                 pl = pl + nout(pl) * 0.004 * np.sin(np.pi * w); d = arclen(pl); pl = resample(pl[d <= d[-1] * (1 - [0.03, 0.16, 0.0, 0.11, 0.05, 0.22, 0.08, 0.18][k])], 40)
-                add_lock(pl, 0.019 if not P.get('pwide', 0) else 0.024, 0.0055, side, tag=5, taper=0.5, root_taper=0.12, lift=0.0005 + 0.0006 * (k % 2), fade=0.08, lo=P.get('fpl_lo', 0.72), twist=r.uniform(-0.15, 0.15))
+                lfp = 0.0005 + 0.0006 * (k % 2); wdp = 0.019 if not P.get('pwide', 0) else 0.024
+                add_lock(pl, wdp, 0.0055, side, tag=5, taper=0.5 if not TP else 0.6, root_taper=0.12, lift=lfp, fade=0.08, lo=P.get('fpl_lo', 0.72), twist=r.uniform(-0.15, 0.15), **(dict(alpha=np.ones(len(pl))) if TP else {}))
+                if TP: tip_strands(pl, wdp, 0.0055, 0.6, side, 5, RT11[side], 2, lift0=lfp)
 
+# r11 ul=1: under-layer of narrow locks on the skull / neck behind and below the ear lobe (profile: a bare skin slab between the lobe and the hard vertical front edge of the mass, with the scalp cap's cut-off edge in it).
+# They lie on the skin INSIDE the ear's outer rim (the ear occludes them, they never cover it), leave the mass behind the ear, pass behind / under the lobe and swing back behind the collar
+if P.get('ul', 0):
+    for side in (1, -1):
+        ru = np.random.default_rng(int(P['seed']) * 1709 + (side > 0)); uy = P.get('ul_y', 0.0); ux = P.get('ul_x', 0.0)
+        gU0 = cr([(0.088, 0.058, 1.468), (0.084, 0.050 + uy * .3, 1.445), (0.078 + ux, 0.040 + uy * .7, 1.42), (0.071 + ux, 0.031 + uy, 1.40), (0.066 + ux, 0.025 + uy, 1.38), (0.064 + ux, 0.024 + uy, 1.36), (0.065, 0.036, 1.338), (0.068, 0.058, 1.31), (0.070, 0.080, 1.28)], 44)
+        gU1 = cr([(0.094, 0.074, 1.468), (0.092, 0.066, 1.445), (0.089, 0.058, 1.42), (0.086, 0.052, 1.40), (0.083, 0.048, 1.38), (0.082, 0.050, 1.36), (0.083, 0.062, 1.338), (0.085, 0.078, 1.31), (0.086, 0.094, 1.28)], 44)
+        nu_ = int(P.get('ul', 4)); us = []
+        for k, w in enumerate(np.linspace(0, 1, nu_)):
+            pl = gU0 * (1 - w) + gU1 * w; pl = collide(pl, P.get('ul_clr', 0.0045), mode='near'); pl = ear_clear(lap(pl, 2, keep=[0]), 0.0032); us.append(pl.copy())
+            d = arclen(pl); pl = resample(pl[d <= d[-1] * (1 - [0.0, 0.14, 0.05, 0.2, 0.09, 0.0][k % 6])], 18)
+            add_lock(pl, P.get('ul_w', 0.012) * ru.uniform(0.85, 1.15), 0.0028, side, tag=16, taper=0.45, root_taper=0.12, lift=0.0004 + 0.0006 * (k % 2), twist=ru.uniform(-0.12, 0.12), m=5, alpha=np.ones(18), rootw=0.6, uc=40.0 + w * 0.03 / UW + (0.0 if side > 0 else 9.0))
+        add_sheet([resample(u_, 18) - nout(resample(u_, 18)) * 0.0015 for u_ in us], side, tag=16, u0=41.0 if side > 0 else 50.0, fade=0.06, lo=0.0)
 # ------------------------------------------------------------------ r3: feather row, face strands, sideburn fan, apex patch, fine cap
 def skin_path(pts, n, clr=0.0022):
     pl = cr(np.array(pts), n) if len(pts) != n else np.array(pts, float)
@@ -591,6 +661,15 @@ if P['wisps']:
             al = P.get('fly_a', 1.25) * rf.uniform(0.35, 0.6) * np.sin(np.pi * np.clip(t, 0.02, 0.98)) ** 0.6; tg = np.gradient(pl, axis=0)
             for nfn in (None, lambda q_, tg=tg: np.cross(tg, nout(q_))):
                 card(pl, rf.uniform(0.0011, 0.0016), side, al, tag=8, nfn=nfn, taper=0.4, root_taper=0.4, soft=1.0, uflag=2000.0)
+        # r11 nstray: a few long single strands that leave the outer surface of the lengths and run beside the outline (drawings: fine strays along the lower silhouette; the r4 flyaways are 5 cm long and 3-5 mm off = not seen)
+        rs11 = np.random.default_rng(int(P['seed']) * 1451 + (side > 0))
+        for k in range(int(P.get('nstray', 0))):
+            q = float(np.clip([0.03, 0.97, 0.12, 0.86, 0.24, 0.62, 0.40, 0.75][k % 8] + rs11.uniform(-0.025, 0.025), 0.0, 1.0)); pl = strand(q, -0.001, tipz=rs11.uniform(1.07, 1.28), n=140, sway=rs11.uniform(-0.02, 0.02))
+            z0 = rs11.uniform(1.30, 1.47); k0 = int(np.argmax(pl[:, 2] < z0)); k1 = k0 + max(int((len(pl) - k0) * rs11.uniform(0.35, 0.7)), 12); pl = resample(pl[k0:k1], 12); t = np.linspace(0, 1, 12); h_ = rs11.uniform(0.003, 0.009) * P.get('stray_h', 1.0)   # hm1: full-length strays ran parallel to the outline = a wire contour; shorter, leaving at an angle
+            pl = pl + nout(pl) * (0.0003 + (h_ * 1.6 * t ** 1.6 if rs11.uniform() < 0.65 else h_ * np.sin(np.pi * t ** 0.7) ** 1.1))[:, None]
+            al = P.get('stray_a', 0.75) * sstep(0.0, 0.15, t) * (1 - t ** 3); tg = np.gradient(pl, axis=0); wst = rs11.uniform(0.0011, 0.0016) * P.get('stray_w', 1.0)
+            for nfn in (None, lambda q_, tg=tg: np.cross(tg, nout(q_))):
+                card(pl, wst, side, al, tag=8, nfn=nfn, taper=0.4, root_taper=0.3, soft=1.0, uflag=2000.0)
 # apex patch: one smooth comb-over sheet per side over the converging lock roots at the front of the part (the "grey fan")
 if P.get('apex', 0):
     AL = P.get('apex_len', 0.075); AH = P.get('apex_lift', 0.008)
@@ -664,7 +743,7 @@ if P.get('part', 1):
         hp[:, 0] = 0; pp = resample_r(hp, 44, 0.035, 14); d_ = arclen(pp); pzz = P.get('part_zig', 0.0003) * (np.sin(d_ * 310 + 1.3) * 0.6 + np.sin(d_ * 127 + 0.4))   # 44 even samples were 7 mm apart: the scalp stretch got one vertex
         kpath, kd_ = pp.copy(), d_.copy()
     if int(P.get('part_ray', 1)) != 2:   # r6 judge: the envelope strip read as a wide jagged staircase; the f13 strip (partly under the lock roots) reads as a thin clean part. The ray path is kept for the keel only
-        pp, d_ = pp_o, d_o; pzz = np.zeros(len(pp))
+        pp, d_ = pp_o, d_o; pzz = P.get('part_zz', 0.0) * (np.sin(d_ * 310 + 1.3) * 0.6 + np.sin(d_ * 127 + 0.4))   # r11 part_zz: the f13 strip was ruler-straight
         pp = pp + no_ * (lf + P.get('part_lift', 0.0007) + P.get('part_lift0', 0.0022) * (1 - sstep(0.02, 0.045, d_)))[:, None]; 
     PR2 = int(P.get('part_ray', 1)) == 2; pp = lap(pp, 0 if PR2 else 2); hw_ = P.get('part_w', 0.0013) * (1 - 0.7 * sstep(0.01, d_[-1] * 0.6, d_))   # r5: extra lift over the first 3 cm (lock surfaces between vertices hid the strip: the part stopped short of the hairline)
     if P.get('keel', 1) and P.get('part_ray', 1):   # r6: opaque sheet in the midline plane under the part, envelope -> 7 mm down. In profile the background showed through between the lifted lock roots of both sides (pale dashes on the crown silhouette; the shell is sunk 2.8 mm there). Edge-on from the front
@@ -758,7 +837,7 @@ if os.environ.get('EARNPZ'):
     for k_ in range(F.shape[1]): m_ = F[:, k_] >= 0; TGv[F[m_, k_]] = TG[m_]
     E_ = np.load(os.environ['EARNPZ']); eb = BVHTree.FromPolygons([tuple(v) for v in E_['V']], [tuple(int(i) for i in p) for p in E_['P']] + [tuple(int(i) for i in p) for p in E_['Q']]); npush = 0
     for it in range(2):
-        for i in np.nonzero((V[:, 2] > 1.39) & (V[:, 2] < 1.50) & (np.abs(V[:, 0]) > 0.05) & ((TGv < 6) | (TGv == 15)))[0]:
+        for i in np.nonzero((V[:, 2] > 1.39) & (V[:, 2] < 1.50) & (np.abs(V[:, 0]) > 0.05) & ((TGv < 6) | (TGv == 15) | (TGv == 16)))[0]:
             r_ = eb.find_nearest(Vector(V[i]), 0.02)
             if r_[0] is None: continue
             loc, nr, _, d = r_; loc = np.array(loc); nr = np.array(nr); ins = (V[i] - loc) @ nr < 0

@@ -3,7 +3,7 @@
 import sys, ctypes, cv2, os; sys.path.insert(0, '/home/jade/Documents/vibesong/work/jade_r15/hair3'); from lib import *
 import cpu8
 D = cpu8.D; out, v = sys.argv[1], sys.argv[2]; tg = np.array([float(x) for x in sys.argv[3:6]]); hm = float(sys.argv[6]); amin = float(sys.argv[7]); K = 4; tiles = []
-PAL = {1: (70, 70, 70), 2: (120, 60, 60), 3: (40, 40, 40), 4: (150, 90, 30), 5: (60, 100, 60), 6: (30, 30, 110), 7: (0, 0, 255), 8: (0, 220, 0), 9: (255, 0, 255), 10: (0, 160, 160), 11: (255, 255, 0), 12: (0, 255, 255), 13: (255, 120, 0), 14: (90, 0, 90), 15: (0, 90, 160)}
+PAL = {1: (70, 70, 70), 2: (120, 60, 60), 3: (40, 40, 40), 4: (150, 90, 30), 5: (60, 100, 60), 6: (30, 30, 110), 7: (0, 0, 255), 8: (0, 220, 0), 9: (255, 0, 255), 10: (0, 160, 160), 11: (255, 255, 0), 12: (0, 255, 255), 13: (255, 120, 0), 14: (90, 0, 90), 15: (0, 90, 160), 16: (0, 200, 255)}
 for T in sys.argv[8:]:
     Hh = np.load(f'{H3}/out/{T}_hair.npz'); ht, hfi = cpu8.tris(Hh['F']); fa = np.array([Hh['A'][[i for i in f if i >= 0]].mean() for f in Hh['F']]); k = fa[hfi] > amin; ht = ht[k]; tgs = Hh['TG'][hfi][k]
     Vv = np.concatenate([D['pV'], D['jV'], D['tV'], Hh['V']]); n1, n2, n3 = len(D['pV']), len(D['jV']), len(D['tV']); c_ = cam('head_' + v); S = c_['S']

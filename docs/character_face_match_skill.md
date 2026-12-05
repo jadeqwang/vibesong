@@ -227,3 +227,7 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
   agent rebuilding hair in work/jade_r15/hair3/ (LOG.md). Spend so far $0.
 - Then: expressions (open mouths too small, no teeth), outfit (open collar, black turtleneck), Max and Charlie with the
   same method.
+- Jade r23 FINAL q10b (2026-12-05): 39/39, front .027, 3/4 .049/.052, profiles .056/.076 (was .071/.093); judges still pick the render (full 23/24, conf 71).
+  Profile 'heavy jaw' was tone, not shape: overlay the outline without hair and render the albedo unlit from the side before sculpting. View-dependent drawn shading
+  goes in a view-gated signed vertex term (work/jade_r15/tools/pjtone26.py), re-solved after any side-texture or hair change. Probes that pick landmarks by max/min
+  must print them (a nose tip taken for the chin cost 20 minutes). Make judged look effects switchable without a rebuild.

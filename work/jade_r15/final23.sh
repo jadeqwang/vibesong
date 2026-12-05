@@ -31,12 +31,15 @@ export S25_LOBE=${S25_LOBE-$PWD/build/lobe25_disp_rd1.npz} S25_LOOK="${S25_LOOK-
 # r23 pjaw (rj3; J25_OFF=1 skips): under-jaw / neck-side fairing (jawneck25) + profile chin / under-chin / neck-front back on the drawn profile outlines (profsil re-run) after the r21 neck fairing
 [ -z "$J25_OFF" ] && export J25_PROFSIL=${J25_PROFSIL-1} J25_JAWNECK=${J25_JAWNECK-1}
 # r23 hair r8 (i20) + skinclean hair-exposure source rebuilt on i20 (SKCNPZ; the file is frozen from the first-pass build q8a)
-export HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_i20.blend} HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_i20.json}
+export HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_l10.blend} HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_l10.json}
 [ -f build/skc_i20_base.npz ] && export SKCNPZ=${SKCNPZ:-build/skc_i20_base.npz}
 # r23 open3 (tb8; O26_OFF=1 skips): soft cavity edge (inner-rim mask COLOR.b + paint_skin o26_*), teeth tone / height, tongue seam
 if [ -z "$O26_OFF" ]; then export O26=1 O26_ARGS="${O26_ARGS-tup=1.0 r0=5.4 r1=7.8 cshift=0.2 cw=0.012 lowk=0.35 tsx=1.3}"
-[ -z "${O26_LOOK+x}" ] && export O26_LOOK="{'paint': {'o26_rim': 1.0, 'o26_dr': 0.026, 'o26_dg': 0.0035, 'o26_db': 0.0016, 'o26_a0': 0.05, 'o26_a1': 0.95}, 'MH_Teeth': {'col': [0.89, 0.85, 0.83]}, 'MH_Tongue': {'groove': 0.08, 'groove_w': 0.11, 'dark': [0.19, 0.055, 0.03]}}"
+[ -z "${O26_LOOK+x}" ] && export O26_LOOK="{'paint': {'o26_rim': 0.0, 'o26_dr': 0.026, 'o26_dg': 0.0035, 'o26_db': 0.0016, 'o26_a0': 0.05, 'o26_a1': 0.95}, 'MH_Teeth': {'col': [0.89, 0.85, 0.83]}, 'MH_Tongue': {'groove': 0.08, 'groove_w': 0.11, 'dark': [0.19, 0.055, 0.03]}}"
 fi
+# r23 hair r10 (l10; needs godot/shaders/film_hair3.gdshader = hair3/godot/shaders/film_hair3.gdshader, copied 12-05 11:25; i20 copy tmp/r26_lead/bak/film_hair3_i20.gdshader): defaults above changed i20 -> l10
+# r23 eyes3 (tc6; E26_OFF=1 skips): 3/4 card hole 4 px inside the mesh lids (pale arc across the lower iris), lash-matte speck filter (tick above the crease), smoothed hole outline
+[ -z "$E26_OFF" ] && export E23_EVERODE=${E23_EVERODE-9} E26_SMOOTH=${E26_SMOOTH-9} E26_SPECK=${E26_SPECK-10}
 # r23 nfill (rn4; K25_OFF=1 skips): stale side texels exposed by hair i20 cleaned + frozen neck-side gain
 [ -z "$K25_OFF" ] && export K25_NFILL=1 K25_NFILL_ARGS="${K25_NFILL_ARGS-gain=$PWD/build/nfill25_gain_rn3.npz}"
 # r23 lead3 (s2): profile-gated tone term (tools/pjtone26.py; P26_PJTONE= gives back q8). The frozen file is solved on a build WITHOUT the term (solve TAG fresh -> apply on a clone -> solve clone = refine) and must be re-solved when the side-skin texture changes

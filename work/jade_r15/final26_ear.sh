@@ -1,0 +1,47 @@
+#!/bin/bash
+# final23.sh TAG : r22 MERGE recipe = final22 (m5) + r22 branch steps as they are adopted (prep23.sh + build23.sh; every step env-gated, unset = m5); then expressions.
+cd /home/jade/Documents/vibesong/work/jade_r15; export TMPDIR=$PWD/tmp; T=$1
+export S22_EARGAIN=$PWD/build/ear22_gain_m1.npz E21_LID=1 E21_MIRZ=1 E21_TUCK=1 E21_FILL=1 COVSKIP=0.004 E22_MEMB=1 E22_MEMB_ARGS=d1=60 KEEPGROW=9 SKINGROW=24
+# r22 skin (nd6): drawn neck tone (frozen mask) + tragus yellow streak
+export S23_NECK=${S23_NECK-1} S23_NECKMASK=$PWD/build/neck23_mask_n1merge.npz S23_NECK_ARGS=${S23_NECK_ARGS-alb=0.5} S23_TRAGUS=${S23_TRAGUS-1} S23_TRAGUS_ARGS="${S23_TRAGUS_ARGS-g0=0.692 tg=0.004}"
+# r22 eyes (nb5): limbus-hole 3/4 cards + view-dependent iris warp (E23_OFF=1 skips)
+[ -z "$E23_OFF" ] && export E23_WARP=${E23_WARP:-1} E23_IRISCARD=${E23_IRISCARD:-q34} E23_HOLEIN=${E23_HOLEIN:-2.5}
+# r22 open mouths (M23_OFF=1 = m5 recipe exactly): rim roll + side widening (liprim21), rim subdivision (lipsub23), corner texel clean (rimclean23), CC0 library teeth/gums/tongue (mouth23_lib); the m5 sock ramp stays (a fully dark sock, OM20LOOK="r0=-0.45 rspan=0.3", shows as a dark speck at the neutral 3/4 mouth corners)
+if [ -z "$M23_OFF" ]; then
+export M23_ROLL=1 M23_WIDE=0.6 M23_LIPSUB=1 M23_RIMCLEAN=1 M21_RIMARGS="cornit=8"
+export M23_LIB=$PWD/dl/blender_hbm/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend M23_LIB_ARGS="gdepth=0.022 libtilt=0.26 libtw=1.25 libdome=0.004 show=0.0065"
+export M23_LOOK="{'MH_Teeth': {'gum_amount': 1.0, 'col': [0.85, 0.76, 0.73], 'gum_col': [0.30, 0.10, 0.08]}, 'MH_Tongue': {'col': [0.84, 0.42, 0.40], 'depth_amount': 0.95, 'sheen': 0.05, 'form': 0.4}}"
+fi
+# r22 nose (na7): philtrum fairing + alar uv islands + nosepaint23 (N23_OFF=1 skips)
+[ -z "$N23_OFF" ] && export N23=1 N23_FAIR=1 N23_ALARUV=$PWD/build/alar23_zone_n4.npz
+export N23_PAINT_ARGS="${N23_PAINT_ARGS-ucx=0.0125 frontw=2 med=7 facen=1 fsg=9}"   # r23 nose2 (rb6): seen-test on the geometric normal + wide fill on the alar islands (near-wing tick in q34_l); was "ucx=0.0125 frontw=2 med=7" in q4;   # r22 lead (n5): median on the alar island texels (far-wing dashed tick in q34_l)
+# r23 open mouths (O24_OFF=1 = n5 recipe exactly): sock24 (constant bag normal, per-tooth uv, gum flag fix, lip masks as vertex colour) + look24 + teeth show per key / tongue tilt
+if [ -z "$O24_OFF" ]; then
+export O24=1 O24_ARGS="${O24_ARGS-gumfix=1}" O24_BL="${O24_BL-osurp=0.75 libtilt=0.33}"
+[ -z "${O24_LOOK+x}" ] && export O24_LOOK="{'MH_Teeth': {'sep_amount': 0.25, 'sep_w': 0.7, 'depth0': 0.1, 'depth1': 0.75, 'gum_col': [0.68, 0.32, 0.26]}, 'MH_Tongue': {'col': [0.81, 0.38, 0.34]}, 'paint': {'o24_lip_r': 0.22, 'o24_lip_g': 0.42, 'o24_lip_b': 0.55, 'o24_low_r': -0.03, 'o24_low_g': -0.12, 'o24_low_b': -0.10}, '_o24': {'lipopen_keys': {'x_sing': 1.0, 'x_surprised': 1.0, 'u_mouth-open': 1.0}}}"
+fi
+# r23 closed mouth (pa3; M24_OFF=1 skips): commissure parting clamped inside the outer lip loop (liprim21 M24_CORNER), blended lip projection (lippaint24), rimclean without the texel transplant
+[ -z "$M24_OFF" ] && export M24_CORNER=${M24_CORNER-1} M24_LIPBLEND=${M24_LIPBLEND-1} M24_LIPBLEND_ARGS="${M24_LIPBLEND_ARGS-pw=3 fw=4}" M23_RIMCLEAN_ARGS="${M23_RIMCLEAN_ARGS-mix=0 sig=0.6}"
+# r23 skin (pd10): under-chin / ear-root custom-normal diffusion + neck albedo share (S24_NORM= S24_NECKALB= give back n5)
+export S24_NORM=${S24_NORM-1} S24_NECKALB=${S24_NECKALB--1.0}
+# r23 eyes (pc7; E24_OFF=1 skips): tilted iris plane in the eyeball + 3/4 gazes on the drawn limbus (prep, eyecap24), limbus-ellipse card holes, shader warp reduced to a top-up (E24_NOWARP=1 drops it)
+if [ -z "$E24_OFF" ] && [ -z "$E23_OFF" ]; then export E24_CAP=1 E24_ELL=1 E23_HOLEIN=${E24_HOLEIN:-5} E23_HOLESOFT=${E23_HOLESOFT-1.5} E23_WARP_ARGS="${E23_WARP_ARGS-grow=1.0}"; [ -n "$E24_NOWARP" ] && unset E23_WARP; fi
+# r23 skin2 (rd*): rounded lobe web (frozen displacement, tools/lobe25.py) + pore dots (paint_skin pore_amount); S25_LOBE= S25_LOOK= give back q4
+export S25_LOBE=${S25_LOBE-$PWD/build/lobe25_disp_rd1.npz} S25_LOOK="${S25_LOOK-}"   # Jade 12-05: NO pore grain for Jade (pore_amount stays 0; rd3 used 0.06)
+# r23 pjaw (rj3; J25_OFF=1 skips): under-jaw / neck-side fairing (jawneck25) + profile chin / under-chin / neck-front back on the drawn profile outlines (profsil re-run) after the r21 neck fairing
+[ -z "$J25_OFF" ] && export J25_PROFSIL=${J25_PROFSIL-1} J25_JAWNECK=${J25_JAWNECK-1}
+# r23 hair r8 (i20) + skinclean hair-exposure source rebuilt on i20 (SKCNPZ; the file is frozen from the first-pass build q8a)
+export HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_i20.blend} HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_i20.json}
+[ -f build/skc_i20_base.npz ] && export SKCNPZ=${SKCNPZ:-build/skc_i20_base.npz}
+# r23 open3 (tb8; O26_OFF=1 skips): soft cavity edge (inner-rim mask COLOR.b + paint_skin o26_*), teeth tone / height, tongue seam
+if [ -z "$O26_OFF" ]; then export O26=1 O26_ARGS="${O26_ARGS-tup=1.0 r0=5.4 r1=7.8 cshift=0.2 cw=0.012 lowk=0.35 tsx=1.3}"
+[ -z "${O26_LOOK+x}" ] && export O26_LOOK="{'paint': {'o26_rim': 1.0, 'o26_dr': 0.026, 'o26_dg': 0.0035, 'o26_db': 0.0016, 'o26_a0': 0.05, 'o26_a1': 0.95}, 'MH_Teeth': {'col': [0.89, 0.85, 0.83]}, 'MH_Tongue': {'groove': 0.08, 'groove_w': 0.11, 'dark': [0.19, 0.055, 0.03]}}"
+fi
+# r23 nfill (rn4; K25_OFF=1 skips): stale side texels exposed by hair i20 cleaned + frozen neck-side gain
+[ -z "$K25_OFF" ] && export K25_NFILL=1 K25_NFILL_ARGS="${K25_NFILL_ARGS-gain=$PWD/build/nfill25_gain_rn3.npz}"
+# r23 lead3 (s2): profile-gated tone term (tools/pjtone26.py; P26_PJTONE= gives back q8). The frozen file is solved on a build WITHOUT the term (solve TAG fresh -> apply on a clone -> solve clone = refine) and must be re-solved when the side-skin texture changes
+export P26_PJTONE=${P26_PJTONE-$PWD/build/pjtone26_frozen.npz}
+(./prep26_ear.sh $T && ./build26_ear.sh $T eyes=1,0 closedcards) > log/build23_$T.log 2>&1
+[ -z "$E24_NOQSMILE" ] && tools/qsmile24.sh $T > log/qsmile24_$T.log 2>&1   # r23 eyes: 3/4 smile shot (own score file; before expr.sh)
+E21_PIV=$PWD/build/${T}_eyepiv.npz merge20/expr.sh $T > log/expr23_$T.log 2>&1
+echo FINALDONE $T   # standalone tools that pose the eyes (region.py, eyediag, gazesweep) need E21_PIV=build/TAG_eyepiv.npz E21_TUCK=1 E21_FILL=1
