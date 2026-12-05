@@ -1,0 +1,12 @@
+{
+ "head_profile_l": {
+  "symmetric_mean_px": 9.232,
+  "median_px": 6.325,
+  "p90_px": 24.163
+ },
+ "head_profile_r": {
+  "symmetric_mean_px": 8.406,
+  "median_px": 4.0,
+  "p90_px": 23.28
+ }
+}
