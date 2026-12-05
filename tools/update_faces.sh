@@ -14,7 +14,17 @@ for spec in "jade:Jade:work/jade_r15/metric/out:assets/concepts/jade_turn_r2" "m
     [ -f $P/img/${c}_ref_$v.jpg ] || ffmpeg -v error -y -i $ref/$v.png -q:v 3 $P/img/${c}_ref_$v.jpg
     [ -f $d/$v.png ] && ffmpeg -v error -y -i $d/$v.png -q:v 3 $P/img/${c}_ren_$v.jpg
   done
-  JS="$JS{id:'$c',name:'$name',tag:'$tag',when:'$when'},"
+  JS="$JS{id:'$c',ref:'$c',name:'$name',tag:'$tag',when:'$when'},"
+  # optional preview: docs/pages/faces_local/preview_<char>.txt = "TAG|label" (unshipped build shown next to the shipped one)
+  if [ -f $P/preview_$c.txt ]; then
+    IFS='|' read ptag plabel < $P/preview_$c.txt
+    pd=$out/$ptag
+    if [ -f $pd/head_front.png ]; then
+      pwhen=$(date -r $pd/head_front.png '+%b %d %H:%M')
+      for v in $V; do [ -f $pd/$v.png ] && ffmpeg -v error -y -i $pd/$v.png -q:v 3 $P/img/${c}_preview_ren_$v.jpg; done
+      JS="$JS{id:'${c}_preview',ref:'$c',name:'$name: PREVIEW, not shipped',tag:'$ptag',when:'$pwhen',note:'$plabel'},"
+    fi
+  fi
 done
 echo "$JS];window.FACES_UPDATED='$(date '+%b %d %H:%M')';" > $P/faces.js
 cat $P/faces.js
