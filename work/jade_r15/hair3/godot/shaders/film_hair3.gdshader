@@ -46,10 +46,12 @@ uniform float ring_strand = 0.3;      // strand break-up of the band (high value
 uniform float cap_pow = 1.25;         // r5: scalp cap root-gradient exponent (higher = longer faint tail on the skin: a soft root shadow)
 uniform float cap_in = 0.0;           // r5: 1 = the solid interior of the scalp cap is shaded like hair (no flat black void where it shows under a hem, e.g. above the ear)
 uniform float part_var = 0.0;         // r5: part line alpha irregularity along its length (0 = uniform)
+uniform float ring_side = 0.0;        // r6: 0..1 weakens the ring band on the SIDES of the head (model-space normal x): the band covered the whole side dome in profile (hair V 46 vs drawing 38); 0 = round-5 behaviour
 varying vec3 tv;
 varying float av;
 varying float sn;
 varying float spk;
+varying float nxm;
 float h1(float x) { return fract(sin(x * 127.1) * 43758.5453); }
 float vn(vec2 p) { // value noise, cell = one strand across, smooth along
 	float i = floor(p.x); float j = floor(p.y); float f = p.y - j; f = f * f * (3.0 - 2.0 * f);
@@ -70,7 +72,7 @@ float strands(vec2 uv, float dens, float fade) {
 	fine = mix(fine, 0.5, fade);          // fade the finest band when it would alias
 	return clamp(pow(fine, strand_sharp) * 0.55 * (1.0 + strand_sharp) * 0.5 + mid * 0.27 + clump * 0.18, 0.0, 1.5);   // sharp = thin bright strands
 }
-void vertex() { av = COLOR.a; }
+void vertex() { av = COLOR.a; nxm = NORMAL.x; }
 void fragment() {
 	vec2 uv = uv_along_u ? UV.yx : UV;
 	vec3 n = normalize(NORMAL);
@@ -149,6 +151,6 @@ void light() {
 	float brk = 1.0 + strand_spec * (sn - 0.5) * 2.0;
 	vec3 sp = spec1_color * kk(t1, h, spec1_gloss) * brk + spec2_color * kk(t2, h, spec2_gloss) * (0.5 + sn);
 	float rd = (dot(NORMAL, normalize(cam_dir)) - ring_c) / ring_w;
-	sp += ring_amount * ring_color * exp(-rd * rd) * (1.0 + ring_strand * (sn - 0.5) * 2.0);
+	sp += ring_amount * (1.0 - ring_side * clamp(nxm * nxm, 0.0, 1.0)) * ring_color * exp(-rd * rd) * (1.0 + ring_strand * (sn - 0.5) * 2.0);
 	SPECULAR_LIGHT += spk * sp * smoothstep(-0.5, 0.4, mix(ndl, dot(NORMAL, ls), cam_spec)) * att * LIGHT_COLOR / PI;
 }

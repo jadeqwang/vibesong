@@ -95,6 +95,7 @@
   "part_var": 0.6,
   "cap_pow": 2.6,
   "ring_strand": 0.6,
-  "cap_in": 1.0
+  "cap_in": 1.0,
+  "ring_side": 0.6
  }
 }
