@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Faces: Jade & Max vs turnaround</title>
+<style>body{margin:0;background:#1d1f24;color:#eee;font:14px sans-serif}header{padding:12px 16px;position:sticky;top:0;background:#1d1f24ee;z-index:5}
+button{margin:0 4px;padding:5px 10px;border-radius:5px;border:1px solid #556;background:#2b2f38;color:#eee;cursor:pointer}button.on{background:#2b5cd6;border-color:#2b5cd6}
+h2{margin:18px 16px 6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px;padding:0 16px}
+.card{background:#2a2d34;border-radius:8px;overflow:hidden}.card .t{padding:6px 10px;color:#aab}.pair{display:flex}.pair img{width:50%;display:block;cursor:pointer}
+.mode-flip .pair img.b{display:none}.mode-flip .pair img.a{width:100%}.small{color:#889;font-size:12px}</style></head><body>
+<header><b>Faces vs turnaround</b> &nbsp;
+<button id="bs" class="on">side by side</button><button id="bf">flip</button>
+<span id="fl" style="display:none"><button id="br" class="on">turnaround</button><button id="bm">3D model</button> (key V toggles)</span>
+<span class="small"> &middot; Godot renders at the solved turnaround cameras. Jade: build j2 (r18 in progress, Fable). Max: build m12 (r1 in progress, Opus 5.5; face only so far: no hair mesh or outfit yet, the dark cap is hair painted from the drawing). Freckles in the drawing are not canon. v faces-2026-12-05a</span></header>
+<div id="root"></div>
+<script>
+const V=[['head_front','front'],['head_q34_l','3/4 left'],['head_q34_r','3/4 right'],['head_profile_l','profile left'],['head_profile_r','profile right'],['head_q34_high','3/4 high'],['head_q34_low','3/4 low'],['head_front_blink','blink']];
+const C=[['jade','Jade (j2)'],['max','Max (m12)']],q='?v=faces-2026-12-05a';let showRen=false;
+const root=document.getElementById('root');
+for(const[c,n]of C){root.insertAdjacentHTML('beforeend',`<h2>${n}</h2><div class="grid">`+V.map(([v,l])=>`<div class="card"><div class="t">${l}</div><div class="pair"><img class="a" data-ref="img/${c}_ref_${v}.jpg${q}" data-ren="img/${c}_ren_${v}.jpg${q}" src="img/${c}_ref_${v}.jpg${q}" title="click: flip"><img class="b" src="img/${c}_ren_${v}.jpg${q}"></div></div>`).join('')+'</div>')}
+const A=()=>document.querySelectorAll('img.a');
+function setRen(r){showRen=r;A().forEach(i=>{if(document.body.classList.contains('mode-flip'))i.src=r?i.dataset.ren:i.dataset.ref});br.classList.toggle('on',!r);bm.classList.toggle('on',r)}
+bs.onclick=()=>{document.body.classList.remove('mode-flip');A().forEach(i=>i.src=i.dataset.ref);bs.classList.add('on');bf.classList.remove('on');fl.style.display='none'};
+bf.onclick=()=>{document.body.classList.add('mode-flip');bf.classList.add('on');bs.classList.remove('on');fl.style.display='';setRen(showRen)};
+br.onclick=()=>setRen(false);bm.onclick=()=>setRen(true);
+document.addEventListener('keydown',e=>{if((e.key=='v'||e.key=='V')&&!e.repeat&&document.body.classList.contains('mode-flip'))setRen(!showRen)});
+document.addEventListener('click',e=>{const i=e.target;if(i.tagName=='IMG'&&document.body.classList.contains('mode-flip'))setRen(!showRen)});
+</script></body></html>
