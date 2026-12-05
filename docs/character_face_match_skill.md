@@ -59,7 +59,8 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
 - 3/4 dark wedge beside the iris = eyeball poking through the lids at the corners (hidden from the front only by colour
   baked into the eyeball texture). Fix with lid-rim geometry with thickness, then a clean eyeball texture.
 - Nostril folds are in the base topology; relaxing sills or crease paint doesn't fix them: hand-rebuild sills/columella.
-- If the drawings disagree on the ear position, keep it and repaint it cleanly; ask Jade which view rules.
+- If the drawings disagree on the ear position, keep it and repaint it cleanly. Jade's ruling (Jade, 2026-12-05): the ear
+  matches the FRONT drawing.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 
 ## Briefing agents
