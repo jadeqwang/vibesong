@@ -140,5 +140,8 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
   edge 5 mm inside the drawn face; moving it back 8 mm was worth more than every face fix that round.
 - Never wrap a script that takes the GPU lock itself (e.g. region2.py -> godot/render.sh) in another lock: it deadlocks
   and blocks every team's renders.
+- Scratch lines that no repaint fixes can be folded skin (edges folded back ~170 deg): scan dihedral angles, unfold,
+  and apply the same correction to every shape key (Charlie o505, tools/unfold_o5.py).
+- Ragged lip/nostril lines made of sub-pixel quads need new topology along the seam, not paint.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.

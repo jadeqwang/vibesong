@@ -1,3 +1,67 @@
+# Opus cover 5 (Charlie r1, 2026-12-05 07:28 -> 09:00)
+
+Fifth Opus 5.5 cover for Astra. FINAL BEST = o510 (supersedes o428), DELIVERED: build/charlie_r1.glb,
+docs/pages/jade_char_local/media/3d/charlie_r1.glb, page charlie-char-r1-2026-12-05e (page/publish.py o510).
+Metric and bar unchanged. No earlier script edited: new tools are tools/atlasproj_o5.py, skinproj_o5.py, unfold_o5.py, earflare_o5.py;
+textures in tex_opus5/; scratch + probe renders in tmp/o5/. Tags o5NN.
+
+| with hair | o428 (cover 4) | o501 | o505 | o510 (final) |
+|---|---|---|---|---|
+| front / q34_l / q34_r LPIPS | .044/.054/.047 | .042/.051/.044 | .042/.049/.043 | .042/.049/.043 |
+| blink / smile / sing | .056/.060/.086 | .056/.057/.083 | .056/.057/.082 | .056/.057/.082 |
+| primary cells | 37/39 | | | 37/39 |
+| full-face blind judge (Sonnet, seed 97, same pairs as o425) | 23/23 conf 82 | | | 23/23, mean conf 79 (neck lines no longer named) |
+Failing cells unchanged: 3/4 skin-outline IoU .957/.964 (iou_x .976/.983) - Jade's metric question.
+
+## Fixes, in order (each A/B'd against the previous build, same session)
+1. Nose/lip patch atlases repainted from the drawings (tools/atlasproj_o5.py). New ATLAS UV-coded probe: the two 1024 atlases are
+   swapped for probe images (coarse R=u,G=row; fine = coordinates inside each 32 px tile; B=255 nose atlas, 128 lip atlas; main skin
+   black), rendered with tmp/o4/flat_look.json; tile = round((coarse-fine)/32), so every pixel gives its exact atlas texel. Each texel
+   is then multiplied by drawing/render (linear light, log-averaged over front 1, q34 .7 each, per-tile blur 1.5, clip +-.35) and the
+   4 px gutters re-replicated. o501: front/q34 .044/.054/.047 -> .042/.051/.044, smile .060 -> .057, sing .086 -> .083; under-nose
+   pale smear mostly gone. A 2nd iteration (o502) scored .042/.050/.043 but sharpened nostril wisps and an orange speck: kept o501.
+2. Neck 'scratch lines' (both sides, all primary views + sing) = PLEATS: neck skin faces folded back 170 deg at x +-.035, y -.02,
+   z 1.38-1.41 (dihedral scan of the Body mesh; the main-skin UV probe showed the line pixels sample a different surface).
+   tools/unfold_o5.py: seed = verts of edges with dihedral > ang in a box (|x|), + 1 ring, Laplacian smooth, the SAME delta added to
+   every shape key. o505: lines gone, q34_l .050 -> .049, sing .082. (Pleat verts move up to 30 mm: they had been folded far back.)
+3. Chin-underside crease: same tool, box 0,.04,-.11,-.075,1.40,1.425 ang=40 it=12 (o510): crease visibly softer in front + q34, scores equal.
+   (Narrow box o506: barely visible change.)
+Rejected: o503 ear ratio-paint from the 3/4 drawings (tools/skinproj_o5.py; .001 only, kept in o510's skin texture as harmless),
+o504 median-target paint of the neck lines (texture cannot fix a pleat), o507 left-ear flare 12 deg (tools/earflare_o5.py, marginal),
+o508 nostril pleat unfold (opened a dark crack), o509 lip-parting pleat unfold (no clear gain; the parting folds are partly anatomical),
+o511 nostril wisp erase by median target on the nose atlas (pale speck on the nose tip from the tile-mean fallback; front .043).
+o512 median-target erase of the lip-parting dashes on the lip atlas (fb=0): front .043, specks under the lip.
+## Recipe (from o428; ~3 min CPU + probe renders)
+  B=~/opt/blender-4.5.17-linux-x64/blender; TMPDIR=$PWD/tmp
+  .venv/bin/python tmp/o5/mkprobe.py   (tex_opus5/probe_{nose,lip}_{c,f}.png + build/o5black_tex_final.png)
+  for k in c f: $B -b build/o428.blend -P tools/swaptex_o4.py -- o5probe_$k skintex=o5black nosetex=tex_opus5/probe_nose_$k.png liptex=tex_opus5/probe_lip_$k.png
+               godot/render.sh build/o5probe_$k.glb tmp/o5/shots3.json tmp/o5/probe_$k tmp/o4/flat_look.json
+  .venv/bin/python tmp/o5/refcache.py head_front head_q34_l head_q34_r   (defreckled drawings -> tmp/o5/ref_*.png, CPU)
+  .venv/bin/python tools/atlasproj_o5.py probe metric/out/o428 tex_opus5/ap1
+  $B -b build/o428.blend -P tools/swaptex_o4.py -- o501 nosetex=tex_opus5/ap1_nose.png liptex=tex_opus5/ap1_lip.png
+  (main-skin probe: build/o5sp_{c,f}_tex_final.png, 64-texel fine period, renders tmp/o5/sp_{c,f}; o503 = o501 + skinproj ear boxes)
+  .venv/bin/python tools/skinproj_o5.py metric/out/o501 build/o428_tex_final.png build/o503_tex_final.png "boxes=head_q34_l:660,365,765,525;head_q34_r:285,360,410,520" sig=3
+  $B -b build/o501.blend -P tools/swaptex_o4.py -- o503 skintex=o503
+  $B -b build/o503.blend -P tools/unfold_o5.py -- o505                 (neck pleats, default box)
+  $B -b build/o505.blend -P tools/unfold_o5.py -- o510 box=0,.04,-.11,-.075,1.40,1.425 ang=40 it=12   (chin)
+  Eval: tmp/o4/ev.sh TAG o428 (copy o503_tex_final.png to TAG first: ev.sh only copies sidecars that are missing).
+
+## Process notes
+- ATLAS UV probe + 'texel *= drawing/render' is a general projection for any UV-tile atlas; the main-skin variant (skinproj_o5.py)
+  needs the 64-period fine probe because 8-bit coarse u is only 16 texels precise on a 4096 map.
+- Thin dark/pale LINES that stay after repainting: scan dihedral angles first. Here both neck lines were 170-deg pleats.
+- Lip-line residual dashes: the parting is many sub-pixel sliver quads with their own tiles (probe_f render shows it); per-texel
+  colour cannot fully fix sampling across slivers. A clean parting needs a retopo of the seam (or one long parting card).
+- GPU lock: only short holds; never wrapped region2.py / render.sh / eval.sh in gpu.sh.
+
+## Remaining tells and next steps (for Astra / Jade)
+1. 3/4 ears: the 'fin' is the ear's flat front wall (concha front / tragus region) standing out as a plane from helix root to lobe,
+   plus no antihelix/scapha relief. Needs an ear remodel (base-mesh ear or sculpt); paint and a flare (earflare_o5.py) did not fix it.
+2. Lip parting: ragged line from sliver quads (see above). Nostril sill: faint wisps remain (o508 shows unfolding those pleats cracks).
+3. Chin underside: softer but a pale crease remains; next: a larger chin unfold or a drawing-ratio repaint of the chin underside
+   with a probe re-rendered on the unfolded geometry.
+4. Cover 4's hair items (curl wisps, sideburn dagger in q34_r, far-side temple hair), lash fragment, profile vs front cap, iou_x question.
+
 # Opus cover 4 (Charlie r1, 2026-12-05 05:57 -> 07:27)
 
 Fourth Opus 5.5 cover for Astra. FINAL BEST = o428 (supersedes c96), DELIVERED: build/charlie_r1.glb,

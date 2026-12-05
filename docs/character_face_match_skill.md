@@ -115,6 +115,9 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
   edge 5 mm inside the drawn face; moving it back 8 mm was worth more than every face fix that round.
 - Never wrap a script that takes the GPU lock itself (e.g. region2.py -> godot/render.sh) in another lock: it deadlocks
   and blocks every team's renders.
+- Scratch lines that no repaint fixes can be folded skin (edges folded back ~170 deg): scan dihedral angles, unfold,
+  and apply the same correction to every shape key (Charlie o505, tools/unfold_o5.py).
+- Ragged lip/nostril lines made of sub-pixel quads need new topology along the seam, not paint.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 - Jade r22 FINAL n5 (2026-12-05; nose, 3/4 eyes, open mouths, neck/tragus merged; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .051/.051, sing/surprised .054/.053.
   Judges 232/232 on the merge but less sure (eyes 76/74, open mouths 93); a second nose 8x judge on the final got 12/18 (took the drawing for the render in all right 3/4 pairs).
