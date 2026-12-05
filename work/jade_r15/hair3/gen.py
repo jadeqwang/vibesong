@@ -276,7 +276,7 @@ def add_lock(pl, width, thick, side, tag, lift=0.0, taper=0.30, root_taper=0.06,
     u0 = rng.uniform(0, 8)
     UV = np.stack([np.repeat((u0 + a * np.max(wv) / 2 / UW)[:, None], n, 1), np.repeat(d[None, :] + rng.uniform(0, 1), m, 0)], -1)
     A = np.repeat((tip_alpha(pl, fade, lo) if alpha is None else np.asarray(alpha, float))[None, :], m, 0)
-    if edge_lo is not None: A = np.minimum(A, (edge_lo + (1 - edge_lo) * (1 - np.abs(a)) ** 1.0)[:, None])
+    if edge_lo is not None: el_ = np.broadcast_to(np.asarray(edge_lo, float), (n,)); A = np.minimum(A, el_[None, :] + (1 - el_[None, :]) * ((1 - np.abs(a)) ** 1.0)[:, None])
     if soft: A = A * (1 - soft * np.abs(a) ** 2)[:, None]
     Pg[..., 0] = np.maximum(Pg[..., 0], 0.0004)
     UV[..., 0] += uflag
@@ -340,9 +340,9 @@ for side in (1, -1):
     rs_ = P.get('rootsink', 0.0028); sh = [s_ - nout(s_) * (rs_ * (1 - sstep(0.0, 0.06, arclen(s_))))[:, None] for s_ in sh]   # r5: under the lock roots at the part (the shell was level with them there: z-fight dashes once the hair is lit)
     add_sheet(sh, side, tag=1, u0=3.0 if side > 0 else 11.0)
     # curtain sheet
-    cs = [resample(curt_cut(sheet_strand(b, P['shell_in'] * b), 1.425 - CUTDZ), 36) for b in np.linspace(0, 1, 9)]
+    cs = [resample(curt_cut(sheet_strand(b, P['shell_in'] * b), 1.425 - CUTDZ + (P.get('c9', 0) * [0.0, 0.014, 0.004, 0.018, 0.008, 0.016, 0.002, 0.012, 0.006][kb_])), 36) for kb_, b in enumerate(np.linspace(0, 1, 9))]   # r9 c9: the tucked sheet ended in one level cut (a dark rectangle behind the ear from the front): ragged end heights + full alpha fade
     cs = [c_ - nout(c_) * (rs_ * sstep(0.0, 0.3, b_) * (1 - sstep(0.0, 0.06, arclen(c_))))[:, None] for c_, b_ in zip(cs, np.linspace(0, 1, 9))]
-    add_sheet(cs, side, tag=2, u0=0.0 if side > 0 else 8.0, edge_lo=P.get('shelo', 0.06))
+    add_sheet(cs, side, tag=2, u0=0.0 if side > 0 else 8.0, edge_lo=P.get('shelo', 0.06), **(dict(fade=0.05, lo=0.0) if P.get('c9', 0) else {}))
 
 if P['locks']:
     for side in (1, -1):
@@ -369,9 +369,60 @@ if P['locks']:
             pl = resample(curt_cut(pl, [1.452, 1.44, 1.432, 1.425, 1.418, 1.41, 1.405][j] - CUTDZ, sink=0.009, Ls=0.06), 30)
             if j == 0: tv_ = tv_ * (1 - P.get('lipflat', 0.6) * sstep(-0.085, -0.055, pl[:, 1]))   # r7: the face-edge lock was a round tube above the ear (a lit lip with a hard lower edge)
             add_lock(pl, wv_, tv_, side, tag=4,
-                     taper=0.30, root_taper=0.10, lift=0.0005 + 0.001 * j, edge_lo=(P.get('elo', 0.18) if j == 0 else None), m=(7 if j == 0 else 5), rootw=P.get('rootw4', 1.0))
+                     taper=0.30, root_taper=0.10, lift=0.0005 + 0.001 * j, edge_lo=((P.get('elo', 0.18) + (P.get('hem_lo', P.get('elo', 0.18)) - P.get('elo', 0.18)) * sstep(-0.085, -0.055, pl[:, 1])) if j == 0 else None),   # r9 hem_lo: softer (see-through) hem edge from the temple back over the ear
+                     m=(7 if j == 0 else 5), rootw=P.get('rootw4', 1.0))
         # front panel: one sheet that leaves the mass behind the ear and falls in front of the shoulder (a sheet shades continuously; separate ribbons read as slats)
-        if P['front']:
+        if P['front'] and P.get('fp9', 0):
+            # r9: the panel is a FAN of locks behind the ear: the inner half (tag 15, rides the side chains) hangs straight down behind the lobe / beside the neck and goes on BEHIND the collar and shoulder;
+            # the outer half (tag 5, Front chains) comes down onto the shoulder top and only there turns forward onto the chest (i20: one sheet wrapping the collar ring = a ribbon under the chin in profile)
+            x9 = P.get('f9_x', 0.0); y9 = P.get('f9_y', 0.0)
+            gA = cr([(0.091, 0.050 + y9, 1.478), (0.088, 0.040 + y9, 1.455), (0.084 - x9 * .4, 0.038 + y9, 1.43), (0.076 - x9, 0.040 + y9, 1.405), (0.068 - x9, 0.045, 1.38), (0.066 - x9, 0.056, 1.36), (0.068, 0.075, 1.34), (0.070, 0.088, 1.31), (0.070, 0.092, 1.27)], 60)
+            gCb = cr([(0.093, 0.068, 1.47), (0.098, 0.062, 1.44), (0.104, 0.054, 1.403), (0.104, 0.052, 1.375), (0.105, 0.058, 1.352), (0.107, 0.072, 1.33), (0.108, 0.082, 1.30), (0.108, 0.086, 1.26), (0.108, 0.088, 1.22)], 60)
+            gCf = cr([(0.093, 0.068, 1.47), (0.098, 0.062, 1.44), (0.103, 0.054, 1.403), (0.103, 0.045, 1.372), (0.104, 0.020, 1.356), (0.106, -0.012, 1.348), (0.106, -0.042, 1.322), (0.105, -0.068, 1.290), (0.104, -0.094, 1.25), (0.102, -0.118, 1.21), (0.099, -0.130, 1.16), (0.097, -0.128, 1.12)], 60)
+            gB = cr([(0.094, 0.080, 1.468), (0.106, 0.079, 1.44), (0.122, 0.068, 1.403), (0.134, 0.052, 1.37), (0.143, 0.024, 1.35), (0.148, -0.008, 1.338), (0.150, -0.034, 1.312), (0.150, -0.058, 1.285), (0.149, -0.080, 1.25), (0.147, -0.100, 1.215), (0.143, -0.114, 1.18), (0.138, -0.118, 1.14)], 60)
+            if P.get('f9_fx', 0):   # chest locks cross the shoulder further OUT (lower shoulder, chest less far forward there): in profile they stay below / behind the neck base. Path = ray-cast shoulder top, then the jacket front
+                def surf9(x0, x1, root):
+                    clr = P.get('f9_clr', 0.009); pts = [tuple(q_) for q_ in root]; zc = None
+                    for yv in np.arange(0.046, -0.14, -0.004):
+                        xx = x0 + (x1 - x0) * sstep(0.04, -0.06, yv); h_ = bvh_all.ray_cast(Vector((xx, yv, 1.50)), Vector((0, 0, -1)))
+                        if h_[0] is None: break
+                        zt = h_[0][2]
+                        if zc is not None and zt < zc - 0.022: break
+                        zc = zt if zc is None else max(zc, zt); pts.append((xx, yv, zt + clr)); yl = yv
+                    for zv in np.arange(pts[-1][2] - 0.012, 1.125, -0.012):
+                        xx = x1 + (P.get('f9_x2', -0.012)) * sstep(1.30, 1.14, zv); h_ = bvh_all.ray_cast(Vector((xx, -0.40, zv)), Vector((0, 1, 0)))
+                        if h_[0] is None: continue
+                        pts.append((xx, min(h_[0][1] - clr, yl + 0.004), zv))
+                    return resample(lap(np.array(pts), 3), 60)
+                fx = P['f9_fx']
+                gCf = surf9(0.103 + fx * 0.6, 0.106 + fx, [(0.093, 0.068, 1.47), (0.098, 0.062, 1.44), (0.103 + fx * 0.3, 0.056, 1.403), (0.103 + fx * 0.5, 0.058, 1.366)])
+                gB = surf9(0.136 + fx * 0.8, 0.148 + fx, [(0.094, 0.080, 1.468), (0.106, 0.079, 1.44), (0.122 + fx * 0.4, 0.068, 1.403), (0.134 + fx * 0.7, 0.060, 1.362)])
+            GIN8 = globals().setdefault('GIN8', {}); GIN8[side] = (gA.copy(), gB.copy())
+            r9 = np.random.default_rng(int(P['seed']) * 977 + (side > 0))
+            def fin9(pl, fwd, cut):
+                pl = pl.copy()
+                if fwd: pl[14:] = collide(pl[14:], 0.007 if not P.get('f9_fx', 0) else P.get('f9_clr', 0.009) - 0.001, mode='near'); pl[10:] = lap(pl[10:], 4 if not P.get('f9_fx', 0) else 2)
+                else: pl[18:] = collide(pl[18:], 0.006, mode='back'); pl[14:] = lap(pl[14:], 3)
+                d = arclen(pl); return resample(pl[d <= d[-1] * (1 - cut)], int(P.get('f9_n', 28)))
+            nb9 = int(P.get('f9_nb', 5)); nf9 = int(P.get('f9_nf', 6)); fs_b = []; fs_f = []
+            for k, w in enumerate(np.linspace(0, 1, nb9)):
+                pl = fin9(gA * (1 - w) + gCb * w, False, [0.10, 0.0, 0.16, 0.05, 0.0, 0.1, 0.0][k % 7])
+                fs_b.append(fin9(gA * (1 - w) + gCb * w, False, 0.0))
+                add_lock(pl, P.get('f9_wb', 0.017) * (0.8 if k == 0 else 1.0), 0.0050, side, tag=15, taper=0.4, root_taper=0.10, lift=0.0005 + 0.0007 * (k % 2), fade=0.07, lo=0.7, twist=r9.uniform(-0.12, 0.12), m=5)
+            add_sheet([f - nout(f) * 0.004 + np.array([0, 0.003, 0]) for f in fs_b], side, tag=15, u0=5.0 if side > 0 else 13.0, fade=0.08, lo=0.6)
+            for k, w in enumerate(np.linspace(0, 1, nf9) if nf9 > 1 else []):
+                cutf = [0.03, 0.16, 0.0, 0.11, 0.05, 0.22, 0.08, 0.18][k % 8]
+                pl = fin9(gCf * (1 - w) + gB * w, True, cutf); fs_f.append(fin9(gCf * (1 - w) + gB * w, True, max(cutf - 0.03, 0.0) + 0.04))
+                add_lock(pl, P.get('f9_wf', 0.019), P.get('f9_tf', 0.0055), side, tag=5, taper=0.5, root_taper=0.10, lift=0.0005 + 0.0006 * (k % 2), fade=0.08, lo=P.get('fpl_lo', 0.72), twist=r9.uniform(-0.15, 0.15), m=5)
+            if nf9 > 1: add_sheet([f - nout(f) * 0.003 for f in fs_f], side, tag=5, u0=6.0 if side > 0 else 14.0, fade=0.10, lo=P.get('fp_lo', 0.5))
+            # loose strands of the neck-side edge lock (front drawings: separate strands beside the jaw / neck; r8's 1-2 mm alpha cards there were invisible): narrow solid locks that leave the edge lock and end at different heights
+            for k in range(int(P.get('f9_ns', 3))):
+                n9 = 26; t = np.linspace(0, 1, n9); i0 = r9.uniform(4, 9); i1 = r9.uniform(26, 36) - 5 * k; ii = i0 + (i1 - i0) * t
+                base = np.stack([np.interp(ii, np.arange(60), gA[:, c]) for c in range(3)], 1); wv_ = np.sin(np.pi * np.minimum(t * 1.15, 1.0) * 0.5) ** 1.5
+                off = P.get('f9_so', 0.006) * (0.5 + 0.55 * k) * wv_ + 0.0012 * np.sin(t * r9.uniform(4, 8) + r9.uniform(0, 6.3)) * wv_
+                pl = base + np.outer(off, [-0.8, -0.45, 0.0]) + np.outer(wv_, [0.0, -0.0015, 0.0]); pl = lap(pl, 2, keep=[0, n9 - 1])
+                add_lock(pl, P.get('f9_sw', 0.0045) * r9.uniform(0.75, 1.2), 0.0016, side, tag=15, taper=0.6, root_taper=0.15, lift=0.0008, fade=0.03, lo=0.6, m=5, twist=r9.uniform(-0.2, 0.2))
+        elif P['front']:
             G_in = cr([(0.092, 0.076, 1.468), (0.092, 0.073, 1.44), (0.090, 0.052, 1.403), (0.090, 0.012, 1.366), (0.094, -0.022, 1.338), (0.098, -0.055, 1.305), (0.101, -0.082, 1.265), (0.102, -0.100, 1.215), (0.100, -0.108, 1.16), (0.097, -0.108, 1.12)], 60)
             G_out = cr([(0.094, 0.080, 1.468), (0.106, 0.077, 1.44), (0.120, 0.054, 1.403), (0.124, 0.020, 1.366), (0.130, -0.010, 1.338), (0.135, -0.040, 1.305), (0.137, -0.066, 1.265), (0.136, -0.086, 1.215), (0.132, -0.096, 1.17), (0.128, -0.098, 1.14)], 60)
             if P.get('pwide', 0):   # r5: the outer edge of the panel stays back over the shoulder, so in side view the panel is a broad drape joined to the mass, not a thin strap over the collar
@@ -444,6 +495,14 @@ if P['wisps']:
             f = np.linspace(i0, i1, 18); t = np.linspace(0, 1, 18)
             pl = kat(f) + kat(f, Ko) * (offm * t ** 1.3)[:, None] + np.array([0, 0, -0.004]) * (t ** 2)[:, None]; pl = skin_clear(pl, 0.0025, zmin=1.3)
             card(pl, P.get('long_w', 0.0021), side, P.get('long_a', 0.97) * sstep(0.0, 0.15, t) * (1 - t ** 3.0), taper=0.6, root_taper=0.2, soft=1.0, uflag=2000.0)
+        # r9 hem fringe: short fine strands that leave the hem on the temple between the brow tail and the sideburn and lie on the skin, pointing down-back along the flow (profile: the hem was one hard level line = a shelf)
+        if P.get('hf', 0):
+            rh9 = np.random.default_rng(int(P['seed']) * 613 + (side > 0)); DN9 = np.array([0.0, 0.0, -1.0])
+            for k in range(int(P['hf'])):
+                fi = P.get('hf_i0', 17.0) + (P.get('hf_i1', 31.0) - P.get('hf_i0', 17.0)) * (k + rh9.uniform(0.1, 0.9)) / P['hf']; H_ = kat(fi); d0 = kat(fi, Kt) * rh9.uniform(0.5, 1.0) + DN9 * rh9.uniform(0.5, 0.9); d0 /= np.linalg.norm(d0)
+                L9 = rh9.uniform(0.007, 0.016) * P.get('hf_l', 1.0); t = np.linspace(0, 1, 7); pl = H_ - d0 * 0.004 + np.outer(t, d0 * (L9 + 0.004)) + np.outer(t ** 2, DN9 * L9 * 0.35)
+                pl = skin_clear(pl, 0.0016, zmin=1.3); sn_ = skin_n(pl)
+                add_lock(pl, rh9.uniform(0.0016, 0.0028), 0.0002, side, tag=9, taper=0.7, root_taper=0.05, round_=0.2, m=3, nfn=lambda q, sn_=sn_: sn_, alpha=P.get('hf_a', 0.85) * sstep(0.0, 0.2, t) * (1 - t ** 2.2), soft=0.6, uflag=2000.0)
         # r8 cheek wisps: a few fine soft strands that leave the inner edge of the hair beside the cheek / jaw and rejoin it (drawings: loose strands along the face-side edge; h12: a razor-straight polygon edge)
         if P.get('cw', 0) and P['front']:
             rc8 = np.random.default_rng(int(P['seed']) * 811 + (side > 0)); Gi_, Go_ = GIN8[side]
@@ -696,7 +755,7 @@ if os.environ.get('EARNPZ'):
     for k_ in range(F.shape[1]): m_ = F[:, k_] >= 0; TGv[F[m_, k_]] = TG[m_]
     E_ = np.load(os.environ['EARNPZ']); eb = BVHTree.FromPolygons([tuple(v) for v in E_['V']], [tuple(int(i) for i in p) for p in E_['P']] + [tuple(int(i) for i in p) for p in E_['Q']]); npush = 0
     for it in range(2):
-        for i in np.nonzero((V[:, 2] > 1.39) & (V[:, 2] < 1.50) & (np.abs(V[:, 0]) > 0.05) & (TGv < 6))[0]:
+        for i in np.nonzero((V[:, 2] > 1.39) & (V[:, 2] < 1.50) & (np.abs(V[:, 0]) > 0.05) & ((TGv < 6) | (TGv == 15)))[0]:
             r_ = eb.find_nearest(Vector(V[i]), 0.02)
             if r_[0] is None: continue
             loc, nr, _, d = r_; loc = np.array(loc); nr = np.array(nr); ins = (V[i] - loc) @ nr < 0
@@ -720,6 +779,10 @@ for ci in range(5):
     for i in range(4): Wt[:, 1 + ci * 4 + i] = seg[:, i] * cw[:, ci] * (~front)
 for i in range(4):
     Wt[:, 1 + 5 * 4 + i] = seg[:, i] * (front & (x > 0)); Wt[:, 1 + 6 * 4 + i] = seg[:, i] * (front & (x <= 0))
+if P.get('fp9', 0) and P.get('f9_body', 1):   # r9: chest locks LIE on the jacket: forward of the shoulder crest they follow the body (Spine2 / shoulder), behind it the head. No Front spring chain (it dragged the panel across the chest when the head turned)
+    BN += ['Spine2', 'LeftShoulder', 'RightShoulder']; Wt = np.concatenate([Wt, np.zeros((len(V), 3), np.float32)], 1)
+    m5 = TGw == 5; wb = sstep(0.040, -0.010, y) * m5; shw = 0.5 * sstep(1.26, 1.32, z)
+    Wt[m5] = 0; Wt[m5, 0] = (1 - wb)[m5]; Wt[m5, -3] = (wb * (1 - shw))[m5]; Wt[m5, -2] = (wb * shw * (x > 0))[m5]; Wt[m5, -1] = (wb * shw * (x <= 0))[m5]
 Wt /= Wt.sum(1, keepdims=True)
 
 np.savez(H3 + f'/out/{TAG}_hair.npz', V=V, F=F, TG=TG, A=A)   # r8: for the CPU probe (cpu8.py)

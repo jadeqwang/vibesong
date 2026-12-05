@@ -77,7 +77,20 @@
   "edge_amount": 0.29932,
   "edge_r": 1.0,
   "edge_g": 0.86415,
-  "edge_b": 0.71788
+  "edge_b": 0.71788,
+  "grain_iso": 1.0,
+  "neck_amount": 1.0,
+  "neck_r": 0.694,
+  "neck_g": 0.8869,
+  "neck_b": 1.1417,
+  "neck_yaw0": 26.0,
+  "neck_yaw1": 50.0,
+  "o24_lip_r": 0.22,
+  "o24_lip_g": 0.42,
+  "o24_lip_b": 0.55,
+  "o24_low_r": -0.03,
+  "o24_low_g": -0.12,
+  "o24_low_b": -0.1
  },
  "hair": {
   "adapt_spm": 2000.0,
@@ -120,5 +133,66 @@
   "ring_strand": 0.6,
   "cap_in": 1.0,
   "ring_side": 0.6
+ },
+ "MH_Teeth": {
+  "shader": "paint_mouth",
+  "col": [
+   0.85,
+   0.76,
+   0.73
+  ],
+  "dark": [
+   0.17,
+   0.05,
+   0.03
+  ],
+  "form": 0.12,
+  "form_pow": 1.5,
+  "depth0": 0.1,
+  "depth1": 0.75,
+  "depth_amount": 0.9,
+  "gum_amount": 1.0,
+  "gum_col": [
+   0.68,
+   0.32,
+   0.26
+  ],
+  "sep_amount": 0.25,
+  "sep_w": 0.7
+ },
+ "MH_Tongue": {
+  "shader": "paint_mouth",
+  "col": [
+   0.81,
+   0.38,
+   0.34
+  ],
+  "dark": [
+   0.2,
+   0.06,
+   0.04
+  ],
+  "form": 0.4,
+  "form_pow": 1.0,
+  "depth0": 0.0,
+  "depth1": 1.0,
+  "depth_amount": 0.95,
+  "groove": 0.22,
+  "groove_w": 0.07,
+  "sheen": 0.05
+ },
+ "painteye": {
+  "warp_tex": "/home/jade/Documents/vibesong/work/jade_r15/build/ra5_eyewarp.png",
+  "warp_amount": 1.0,
+  "warp_scale": 0.1,
+  "warp_yaw_a": 20.767840746942213,
+  "warp_yaw_b": -20.465753432783597
+ },
+ "_o24": {
+  "lipopen_keys": {
+   "x_sing": 1.0,
+   "x_surprised": 1.0,
+   "u_mouth-open": 1.0
+  }
  }
 }

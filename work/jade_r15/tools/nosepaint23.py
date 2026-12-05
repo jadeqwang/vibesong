@@ -51,7 +51,7 @@ for v in VIEWS:
     mx = pix[:, 0].cpu().numpy().astype(np.float32); my = pix[:, 1].cpu().numpy().astype(np.float32); n_ = len(mx); k_ = (-n_) % 2048
     o_ = cv2.remap(clean, np.pad(mx, (0, k_)).reshape(-1, 2048), np.pad(my, (0, k_)).reshape(-1, 2048), cv2.INTER_CUBIC); refc = o_.reshape(-1, 3)[:n_].astype(np.float32) / 255.0
     shade = (sh9(nview)[:, :, None] * sh[None]).sum(1).clamp(min=SHMIN).cpu().numpy(); a_ = srgb(np.clip(lin(refc[:, ::-1]) / shade, 0, 1))[:, ::-1]
-    w_ = np.where(vis, np.clip(nz, 0, None) ** BLEND, 0).astype(np.float32); asum += a_ * w_[:, None]; wsum += w_; best = np.maximum(best, np.where(vis, nz if nzf_ is None else np.minimum(nz, nzf_.cpu().numpy()), 0))   # facen: 'well seen' needs the geometric facing too; the blend weights stay smooth (interpolated normals)
+    w_ = np.where(vis, np.clip(nz, 0, None) ** BLEND, 0).astype(np.float32); asum += a_ * w_[:, None]; wsum += w_; best = np.maximum(best, np.where(vis, nz if nzf_ is None else np.where(isl_t, np.minimum(nz, nzf_.cpu().numpy()), nz), 0))   # facen: 'well seen' needs the geometric facing too; the blend weights stay smooth (interpolated normals)
     print('NOSEPAINT23', v, 'texels seen', int(vis.sum()), 'island texels seen', int((vis & isl_t).sum()), flush=True)
 alb = asum / np.maximum(wsum, 1e-6)[:, None]
 yv, xv = np.nonzero(cov.cpu().numpy()); yi = H - 1 - yv
@@ -59,8 +59,10 @@ newc = np.zeros((H, W, 3), np.float32); kn = np.zeros((H, W), np.float32); wim =
 # texels no view sees better than 'nvhi' (grazing: stretched drawing pixels = hatching, de-lit pale / dark streaks) take the neighbouring well-seencolour
 newc[yi, xv] = alb; kn[yi, xv] = best > fa('nvhi', 0.4);  wim[yi, xv] = wz; cvm[yi, xv] = 1.0; ism[yi, xv] = isl_t; wim = np.maximum(wim, ism)
 src = kn.copy(); fill = np.zeros_like(newc); den = np.zeros((H, W), np.float32)
-for sg in [g_ for g_ in (2, 4, 9, 20, 45) if g_ >= fa('fsg', 0)]:   # (fsg: r23 nose2, smallest fill sigma; default 0 = all) unseen texels: nearest seen colour (in uv space; on the island that is the neighbouring crease skin)
+for sg in (2, 4, 9, 20, 45):   # unseen texels: nearest seen colour (in uv space; on the island that is the neighbouring crease skin)
     a_ = cv2.GaussianBlur(newc * src[..., None], (0, 0), sg); d_ = cv2.GaussianBlur(src, (0, 0), sg); use = (den < 1e-3) & (d_ > 1e-3); fill[use] = a_[use] / d_[use][:, None]; den[use] = 1
+if fa('fsg', 0) > 0:   # r23 nose2 (default 0 = q4): unseen ISLAND texels take a wide-neighbourhood mean instead (the nearest seen texels of a steep sliver are the dark groove line = the 'tick'); other texels keep the nearest fill (wide fill under the nostril steps gave a white speck, rb5)
+    a_ = cv2.GaussianBlur(newc * src[..., None], (0, 0), fa('fsg', 0)); d_ = cv2.GaussianBlur(src, (0, 0), fa('fsg', 0)); use = (ism > 0.5) & (src < 0.5) & (d_ > 1e-3); fill[use] = a_[use] / d_[use][:, None]
 painted = np.where(src[..., None] > 0.5, newc, fill)
 from scipy import ndimage as _ndi
 PAD = int(fa('pad', 6)); dist_, idx_ = _ndi.distance_transform_edt(cvm < 0.5, return_indices=True); pad = (cvm < 0.5) & (dist_ < PAD); wpad = wim.copy(); wpad[pad] = wim[idx_[0][pad], idx_[1][pad]]; painted[pad] = painted[idx_[0][pad], idx_[1][pad]]

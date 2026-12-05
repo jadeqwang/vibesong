@@ -25,7 +25,16 @@ def main():
     res = {}; tiles = []
     for sh in shots:
         v = sh['name']; c = shot_to_cam(sh); ref = ref_img(v); ren = cv2.imread(f'{out}/{v}.png')
-        idn, _, _ = M.ids(c, 1024, nohair=True); idv, _, _ = M.ids(c, 1024)
+        V = None
+        if os.environ.get('EXPR_POSED') and sh.get('shapes'):   # r23 metric (Astra / Charlie lesson): ID masks from the POSED mesh of this shot; unset = neutral mask as before
+            V = M.V.clone()
+            for name, off in M.off.items():
+                d = M.D[name]
+                if 'keys' not in d: continue
+                kn = list(d['key_names'])
+                for k, w in sh['shapes'].items():
+                    if k in kn: V[off:off + len(d['V'])] += w * T(d['keys'][kn.index(k)] - d['keys'][0])
+        idn, _, _ = M.ids(c, 1024, nohair=True, V=V); idv, _, _ = M.ids(c, 1024, V=V)
         p = f'{W15}/metric/ref/{v}_mp.npy'; lm_ref = np.load(p) if os.path.exists(p) and 'profile' not in v else None
         res[v] = score(ref, ren, v, lm_ref=lm_ref, ren_face_nohair=np.isin(idn, [1, 2, 6]), ren_face_vis=np.isin(idv, [1, 2, 5, 6]), dbg=f'{out}/dbg_{v}.jpg')
         res[v]['cam'] = sh; print(f'{v:16s}', fmt(res[v])); tiles.append(cv2.imread(f'{out}/dbg_{v}.jpg'))
