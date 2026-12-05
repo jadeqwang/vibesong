@@ -1,3 +1,102 @@
+# Opus cover 8 (Charlie r1, 2026-12-05 13:24 -> 18:00)
+
+Eighth Opus 5.5 cover for Astra (usage limit 13:20, resumes 18:15). Lead (tmp/o8, tags o8*) scored Astra's ast801-805 and did
+outline + shoulders; region forks: mouth (m8xx tmp/o8m), philtrum/brows (p8xx tmp/o8p), ear (e8xx tmp/o8e), round 2: neck base
+(n8xx tmp/o8n), brow tops (q8xx tmp/o8q). No Astra script edited (finish/refine.py was run as Astra left it, output copied to tmp/o8/curve.npy).
+
+FINAL DELIVERED: **v810** (build/charlie_r1.glb + docs/pages/jade_char_local/media/3d/charlie_r1.glb, clips HatOff/Blink/BlinkBare;
+look build/v810_look.json; page charlie-char-r1-2026-12-05q, publish.py v810 --base o8b). Lineage: o8Y (05m) -> q813 brow tops (05n)
+-> s805 shirt (05o) -> u802 identification tells (05p) -> v810 neck de-blotch + blink cards (05q). Pre-cover copies: tmp/o8/charlie_r1_pre_o8.glb, tmp/o8/notes_pre_opus8.json.
+
+## Scores (same-minute NVIDIA Godot renders, CPU scoring; o8b = o797 re-rendered 13:28)
+| | o8b (o797) | o8Y |
+|---|---|---|
+| cells | 38/39 (q34_l IoU .9686) | **39/39** (q34_l IoU .971) |  u802: 39/39
+| front / q34_l / q34_r LPIPS | .0333/.0440/.0378 | .0338/.0478/.0392 |
+| profile l / r | .0915/.0799 | .0904/.0846 |
+| q34_high / q34_low / high_front | .0623/.0472/.0588 | .0603/.0484/.0584 |
+| blink / smile / sing | .0408/.0499/.0795 | .0406/.0490/.0730 |
+| q34 smile / q34 sing | .0869/.1213 | .0864/.1172 |
+u802: front .0350, q34 .0485/.0401, profiles .0904/.0837, q34_high/low .0608/.0487, high_front .0583, blink .0404, smile .0500,
+sing .0738/.1175, q34 smile/sing .0859/.1175 (the tells clean-up costs ~.001: clean skin replaces texture LPIPS liked; contour cells
+q34_high/low .887/1.001 still pass).
+The q34_l +.0038 is mostly the ear texture clean-up (LPIPS rewards the baked ear highlight that reads as a line); judge 6/6 for it.
+
+## JUDGES: use OPUS, position-balanced
+Sonnet judges today answered by position (all-B on 12/12, 10/10, 10/10) and even on single-render absolute sheets gave identical scores.
+Opus judges on the same balanced packs (tmp/o8/abbal.py: every crop in BOTH A/B orders; tmp/o8/abscore.py counts a win only when
+both orders agree) answered A on ~50% and were consistent: ear e817 vs o81 6/6; brows/lids/philtrum p822 vs o8b 6/7 (front philtrum
+tone to o8b, conf 55); jaw o88 vs o8b 4/6 (o8b: front, q34_high); shoulders o8B vs o88 5/5, o8U vs o88 5/5; mouth m838 vs o8b 3/3 +
+3 identical-closed-mouth ties; neck base n802 vs o8W 4/4. Always pixel-diff before judging (o8J looked different by eye in resized crops
+but changed <1k px).
+
+## Chain (from work/charlie_r1)
+1. tmp/o8/chain.sh o8U o8U "lf=0.008 ls=0.030 lt=0 th0=15 th1=75 ynb=1.29 ytop=1.38 amp=1.0 xf0=0.09 xf1=0.19" "h0=1.313 dh=0.042"
+   = o615 -> neck normals -> neck750 tex -> **trapezius lift (tmp/o8/lift2.py)** -> crew (raised neckline h0/dh) -> lip r2 -> cover-7 mouth
+   -> slivers -> **50% of Astra's contour fit (finish/build.sh .. ../tmp/o8/c50.npy)**. Without the lift args it reproduces o88 bit-exact.
+2. p-fork steps (tmp/o8p/RECIPE.txt): applynorm sf3.npz -> nosefill nf1.npz -> settex tex_opus8p/c4.png (o8p step.sh)
+3. ear: tmp/o8e/step.sh SRC TAG tmp/o8e/setpinna.py tex_opus8e/pinna_bB.png
+4. mouth: TEETH=0,-2.5,-4 tmp/o8m/build_m8.sh SRC TAG tmp/o8m/t5w.npy   (x_sing corrective + sing-only polys -> bag + tongue/teeth)
+5. neck zone: tmp/o8n/step.sh SRC TAG tmp/o8n/zonegain.py tmp/o8n/g2.npz  (g2 calibrated on this geometry: redo calib.py if lift/collar change)
+6. brow tops (q-fork, tmp/o8q/RECIPE.txt): tmp/o8q/step.sh SRC TAG tmp/o7n/settex_o7.py tex_opus8q/k5.png   -> q813
+7. shirt (s-fork, tmp/o8s8/RECIPE.txt): look Charlie_Charcoal_Proxy matte (wrap .5 spec 0 env_spec .05 rough 1 fuzz .05); zonegain
+   gAb.npz then gBb.npz (shirt-side crew rows re-toned; calibrated on q813 geometry); tmp/o8s8/shirtsmooth.py (Taubin, shirt-only) -> s805
+8. tells (t-fork, tmp/o8t/RECIPE.txt): tmp/o8t/step.sh SRC X tmp/o8t/lipcorner.py tmp/o8t/cornerpolys.txt; then settex tex_opus8t/c10r.png
+   (c10r derives from q813's skin texture k5: if the skin texture changes, rerun its 4 texture steps) -> u802
+9. neck/eye (v-fork, tmp/o8v/RECIPE.txt): tmp/o8v/step.sh SRC X tmp/o8v/blinkback.py 0.006 (closed-eye blink cards 6 mm back where at
+   basis; they poked through the q34_r iris); texpos.py + neckclean.py on the skin texture -> tex_opus8v/n4.png; settex -> v810
+   (n4 derives from c10r: rerun texpos/neckclean if the skin texture changes).
+Look json = build/v810_look.json (= o797 look + shirt matte).
+v810 scores: front .0363, q34 .0500/.0404, profiles .0875/.0844, q34_high/low .0621/.0498, high_front .0586, blink .0411, smile .0507,
+sing .0743/.1173, q34 smile .0874; 39/39. Neck judge (Opus balanced) v810 vs u802 4/4, eye crops tie.
+
+## What each piece is
+- Outline (prize): Astra's bounded 4 mm submental/neck-side/lobule fit (ast801) passes q34_l IoU but its full strength adds a harder
+  under-chin crease and costs ~.002 LPIPS in front/3-4; 50% (o88) keeps IoU .972/.971 at ~flat LPIPS; Opus jaw judge 4/6 for o88.
+  ast802 ear_wall, ast803 sing/bag: no visible change (the ear line was texture, see below); ast804 round chin mixed; ast805 dense curve worse.
+- Shoulders: both concepts (head turnaround + body_turn) put the shirt beside the neck just under the jaw angle; the model's was ~40 mm
+  low (long-neck look). lift2.py lifts in POSED space (A-pose of the review shots) converted to rest space per vertex; trapezius only
+  (|x| fade .09->.19) because arm-weighted shoulder tips got horn corners in T-pose (o8B). Checked T-pose and arms-30deg renders.
+  crew rw=1 (arm->Spine2 reweight, already in crew_o7c) squares the shoulders (o8E), wider rw spikes (o8F).
+- Brows/lids (p-fork): the dark glabella/lid band was shading: multi-view SH-ratio normal fit; nose decal holes (53 back-facing polys)
+  filled; painted hair texels above the brows refilled with skin.
+- Ear (e-fork): the 3/4 diagonal line is a pale highlight band baked in the pinna atlas (profile/pinna.png), not self-occlusion; texture
+  median + band refill (flat texture e810 removes it; normals/UV/geometry tests don't).
+- Mouth (m-fork): corner shreds = lip-corner decal polys stretched 5-10x in sing; fixed in x_sing only (commissures to drawn tips,
+  push out of the traced opening, collapse corner web) + 59-60 sing-only polys to bag; closed/smile renders bit-identical.
+- Neck base (n-fork): the pale band = crew Neck zone albedo (CharlieNeckLow) under the shader; per-angle gains from decode renders.
+- Brow tops (q-fork): painted-hair smudges above the brows lightened as whole patches (brighten-only, profile-brow protect mask),
+  q34_l tail smear removed. Opus 6/6 vs o8Y.
+- Shirt (s-fork): plastic look = default sheen on a dark faceted proxy; matte look + shirt-only smoothing. Opus 4/4 vs q813. Normal
+  smoothing (s803/s804) rejected: dark cracks at the sleeve-seam fold.
+- Tells (t-fork): FIRST OPUS identification judge (metric/judge_pairs.py seed 97, via profile/cpu_score.py) on q813 found the render 18/23
+  (unbiased: A 11/23). Tells: orange streak patch baked in the skin texture between the brows (sat on a projection tone step), off-colour
+  pale/pink wing + dark tick in skin at the outer eye corners, dark JadeSkinPaint_Bag faces showing as dots at neutral lip corners.
+  All fixed (t815); balanced tells judge 9 win / 1 loss (front left eye corner) / 2 ties. A second identification run on t815 found it
+  21/23 (same picks string; ~64 conf, so ~noise): remaining tells = neck/jaw seam + blotchy neck, smeared ear texture, a dark scratch in
+  the eye white (pairs 10/16), the render softer than the drawing's freckle grain.
+- Mouth round 2 (m858/m859, tmp/o8m Round 2): NOT adopted. LPIPS liked it (sing .0698/.1162) but the Opus balanced judge preferred q813
+  on front sing mouth and corners (raised domed tongue reads like the drawing), m858 only on q34 sing (no extra lobe under tongue).
+
+- Ear round 3 (w-fork, tmp/o8w): w801 (ear tile gutters: mip bleed made front 'chunks'), w805 (+ear smoothing + lobe tip), w807 (+cavity
+  tint) kept, NOT delivered: Opus judge position-biased (A 1/10) -> 1 win + 4 splits; w807 costs q34_l .0015 and halves the IoU margin
+  (.97044). Re-judge with a fresh Opus before adopting; w801 is geometry-neutral. NB gutter step replaces ear UVs (old pinna texture no
+  longer fits).
+- Neck (v-fork): seam/streaks/blotches were painted in the skin texture (flat-green render shows no line); neckclean keeps sigma-30
+  shading + <6-texel grain in a 3D-defined neck region. Grey sliver at the q34_r upper iris rim remains (eyeball rim through the angled
+  card; needs a depth bias in paint_lash.gdshader, not ours).
+
+## Next steps
+1. Identification tells left (neck streaks fixed in v810; rerun the Opus identification judge on v810: metric/out/v810/judge pairs exist): the ear's
+   smeared/stretched texture in 3/4 (and faceted ear in front); dark scratch in the eye white; tone seams on the q34_r cheek/temple
+   (tmp/o8t/deseam.py could extend); blurry dark blobs between hair tips and inner brows. Freckle grain softness needs Jade (grain stays).
+2. Sing: keep q813's raised tongue for front; a q34-only fix for the extra lobe/shard under the tongue; grey incisor dots (shading in
+   tip gaps, not texture); front corner skin wedge needs corner subdivision (m859 shows it, changes closed shots by <=8/255 at 29 px).
+3. Shirt: real remodel of the proxy (lumpy shoulder silhouette remains); pale tick marks at the lower corners of the collar zone; shirt
+   ~3 L* darker than drawing (tint 1.05 then recalibrate zone gains).
+4. Hair beside the neck not addressed this cover. Faint neck band step remains.
+5. Judges: Opus only, balanced packs (abbal/abscore). Sonnet answered by position all day.
+
 # Opus cover 7 (Charlie r1, 2026-12-05 10:15 -> 14:00)
 
 Seventh Opus 5.5 cover for Astra (resumes 14:15). Per coordinator/Jade: parallel region forks (collar o72x tmp/o7c, neck o73x/o74x tmp/o7n,

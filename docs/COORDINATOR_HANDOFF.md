@@ -39,7 +39,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 |---|---|---|
 | Jade r25 lead (Fable) | work/jade_r15 | Merge hm8 (temple lock) into u5A, ship jade-char-r15-2026-12-05m; forks: lock colour/softness, chin U, eyes, open mouth. Tags round-prefixed. |
 | Max hair r4 | DONE | h4E1 adopted in hair2/hair.blend (picked up by next finish.sh). Crown key h4KE on decision page (max_crown_key). |
-| Charlie Opus cover 8 | until 18:00 | Scores Astra's ast80x first (a bounded outline fit that may pass q34_l). Writes OPUS_HANDOFF.md and touches work/charlie_r1/opus_handoff.done. |
+| Charlie | Opus cover 8 DONE (v810, 39/39) | Astra resumes 18:15 from OPUS_HANDOFF "Opus cover 8". |
 | Background bash | starts at 18:15 | Waits for opus_handoff.done, then starts tmux astra-charlie (work/charlie_r1/astra_resume.sh) and, 5 minutes later, astra-max (work/max_r1/astra_eyes_resume.sh). It then waits for ASTRA_EXIT5 / ASTRA_EYES_EXIT2 in the logs. |
 
 ## On each report
@@ -58,7 +58,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 |---|---|---|---|
 | Jade | u5A (r24, shipped; faces-page pin still q10b, preview u5A) | 39/39; front .041 (temple clean, lock pending), 3/4 .043/.051, profiles .050/.070 | r24 recipe in checkpoint. Was q10b | 39/39; front .027, 3/4 .049/.052, profiles .056/.076 | `./final23.sh` + tools/pjtone26.py tail. Hair: l10 shipped; next is hm7n. |
 | Max | M4 | 33/39; 3/4 .072/.071 | Recipe in the max checkpoint (r5/merge). Eyes are Astra's. |
-| Charlie | o797 | 38/39 | Only q34_l IoU .9686 still fails. |
+| Charlie | v810 | 39/39 | ID judge still finds the render (21/23 on t815); re-run on v810. |
 
 ## Housekeeping
 - Disk: ~20 GB free after Jade cleared the blend1 files and caches. Agents are told to stay lean.

@@ -148,6 +148,7 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
   trust a sub-bar score until it survives a swapped re-run.
 - Decal/projection tools must skip hidden (back-facing or inner-lip) triangles, or they leave holes along a parting that
   read as a jagged line (Charlie o797, cull=1). Card faces the shader culls (nape curls) need reversed copies.
+- Judge position bias (Charlie cover 8): Sonnet judges answered by position all day; Opus is usually unbiased but once picked B on 9 of 10 sheets. Always use balanced packs (both A/B orders must agree; work/charlie_r1/tmp/o8/abbal.py + abscore.py) and pixel-diff candidates before judging (identical pairs expose a biased judge). LPIPS rewards baked texture marks (painted hair smudges, streaks, seams) that blind judges flag: let judges decide clean-up steps.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.
 
