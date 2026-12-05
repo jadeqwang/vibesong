@@ -355,6 +355,7 @@ if P['locks']:
             sp = 0.5 * (np.linalg.norm(CP[j + 1] - CP[j], axis=1) + np.linalg.norm(CP[j + 2] - CP[j + 1], axis=1)); kk_ = len(curt_cut(pl, [1.452, 1.44, 1.432, 1.425, 1.418, 1.41, 1.405][j] - CUTDZ, sink=0.009, Ls=0.06))
             d_ = arclen(pl[:kk_]); sp = np.interp(np.linspace(0, d_[-1], 30), d_, sp[:kk_]); wv_ = np.minimum(CW[j], P.get('fan', 1.9) * sp + 0.0015); tv_ = CT[j] * np.clip(wv_ / CW[j], 0.3, 1)
             pl = resample(curt_cut(pl, [1.452, 1.44, 1.432, 1.425, 1.418, 1.41, 1.405][j] - CUTDZ, sink=0.009, Ls=0.06), 30)
+            if j == 0: tv_ = tv_ * (1 - P.get('lipflat', 0.6) * sstep(-0.085, -0.055, pl[:, 1]))   # r7: the face-edge lock was a round tube above the ear (a lit lip with a hard lower edge)
             add_lock(pl, wv_, tv_, side, tag=4,
                      taper=0.30, root_taper=0.10, lift=0.0005 + 0.001 * j, edge_lo=(0.18 if j == 0 else None), m=(7 if j == 0 else 5), rootw=P.get('rootw4', 1.0))
         # front panel: one sheet that leaves the mass behind the ear and falls in front of the shoulder (a sheet shades continuously; separate ribbons read as slats)
@@ -386,6 +387,7 @@ def skin_n(pl):
     return np.array([np.array(bvh_skin.find_nearest(Vector(p))[1]) for p in pl])
 def card(pl, wd, side, alpha, tag=9, nfn=None, taper=0.5, root_taper=0.3, soft=0.45, uflag=0.0):
     add_lock(pl, wd, 0.0003, side, tag=tag, taper=taper, root_taper=root_taper, round_=0.3, m=3, nfn=nfn, alpha=alpha, soft=soft, uflag=uflag)
+_V = np.concatenate(M.V); _F = np.concatenate(M.F)[np.concatenate(M.tag) <= 5]; BVH_SOLID = BVHTree.FromPolygons([tuple(v) for v in _V], [tuple(int(i) for i in f if i >= 0) for f in _F])   # r7: outer surface of the solid layers (flow sideburn, root lift)
 Ku40 = sheet_strand(0.0)[:40]; Ks1 = sheet_strand(0.125)[:40]
 Kt = np.gradient(Ku40, axis=0); Kt /= np.linalg.norm(Kt, axis=1, keepdims=True)
 Kn = np.array([np.array(bvh_skin.find_nearest(Vector(p))[1]) for p in Ku40]); Kn = lap(Kn, 3); Ko = np.cross(Kn, Kt); Ko /= np.maximum(np.linalg.norm(Ko, axis=1, keepdims=True), 1e-9)
@@ -436,16 +438,44 @@ if P['wisps']:
                 f_ = t * min(L / SBL, 1.0); pl = np.outer((1 - f_) ** 2, r0) + np.outer(2 * f_ * (1 - f_), mid) + np.outer(f_ ** 2, tip); return skin_path(pl, n, clr)
             pl = sb_root(ya + (yb_ - ya) * u) + np.outer(t * L, dr) + np.outer(t ** 2 * L * bend, [0, 1.0, 0]); return skin_path(pl, n, clr)
         if nh:
-            cols = []; nu = 13; ru = r.uniform(0.75, 1.15, nu)
-            for iu, u in enumerate(np.linspace(0, 1, nu)): cols.append(sb_path(u, SBL * P.get('sb_ul', 0.80) * sbprof(u) * ru[iu], 12, 0.0008))
-            Pg = np.stack(cols); tt = np.linspace(0, 1, 12)[None, :]; uu = np.linspace(-1, 1, nu)[:, None]
-            Ag = (P.get('sb_a', 0.97) * (1 - tt ** 2.2) * (1 - np.abs(uu) ** 3) ** 0.8) ** P.get('sb_p', 0.62); Ag = np.minimum(Ag, 0.97)
-            if P.get('sb_sig', 0): Ag = np.minimum(sstep(P.get('sb_s0', 0.30), P.get('sb_s1', 0.72), P.get('sb_a', 0.97) * (1 - tt ** 2.2) * (1 - np.abs(uu) ** 3) ** 0.8) ** (1 / 2.6), 0.97)   # r6: short steep fade (a long half-alpha tail over skin = the brown haze); ^(1/2.6) undoes cap_pow
-            # r5: ^.45 undoes the shader's cap_pow 2.6 (the underlay is drawn like the cap)
-            Ng = np.stack([skin_n(c) for c in cols]); UVg = np.stack([np.repeat(1000.0 + np.linspace(0, 0.5, nu)[:, None], 12, 1), np.repeat(np.linspace(0, 0.03, 12)[None, :], nu, 0)], -1)
-            if side < 0: Pg = mirror(Pg); Ng = mirror(Ng)
-            M.grid(Pg, Ng, UVg, Ag, 7, flip=(side > 0))
-            for k in range(nh):
+            if not int(P.get('sbflow', 60)):
+                cols = []; nu = 13; ru = r.uniform(0.75, 1.15, nu)
+                for iu, u in enumerate(np.linspace(0, 1, nu)): cols.append(sb_path(u, SBL * P.get('sb_ul', 0.80) * sbprof(u) * ru[iu], 12, 0.0008))
+                Pg = np.stack(cols); tt = np.linspace(0, 1, 12)[None, :]; uu = np.linspace(-1, 1, nu)[:, None]
+                Ag = (P.get('sb_a', 0.97) * (1 - tt ** 2.2) * (1 - np.abs(uu) ** 3) ** 0.8) ** P.get('sb_p', 0.62); Ag = np.minimum(Ag, 0.97)
+                if P.get('sb_sig', 0): Ag = np.minimum(sstep(P.get('sb_s0', 0.30), P.get('sb_s1', 0.72), P.get('sb_a', 0.97) * (1 - tt ** 2.2) * (1 - np.abs(uu) ** 3) ** 0.8) ** (1 / 2.6), 0.97)   # r6: short steep fade (a long half-alpha tail over skin = the brown haze); ^(1/2.6) undoes cap_pow
+                # r5: ^.45 undoes the shader's cap_pow 2.6 (the underlay is drawn like the cap)
+                Ng = np.stack([skin_n(c) for c in cols]); UVg = np.stack([np.repeat(1000.0 + np.linspace(0, 0.5, nu)[:, None], 12, 1), np.repeat(np.linspace(0, 0.03, 12)[None, :], nu, 0)], -1)
+                if side < 0: Pg = mirror(Pg); Ng = mirror(Ng)
+                M.grid(Pg, Ng, UVg, Ag, 7, flip=(side > 0))
+            # r7 flow sideburn: fine dark strands that START on top of the curtain 1-2 cm above the hem, cross the hem lip along the flow and turn down into the wisp (drawing: one continuous sweep; g20: a lip with a separate patch under it)
+            rs7 = np.random.default_rng(int(P['seed']) * 409 + (side > 0)); nf7 = int(P.get('sbflow', 60)); DN = np.array([0.0, 0.0, -1.0])
+            def sf_curve(u, fL, up, n7, clr, jy=0.0, cb=0.07):
+                yh = P.get('sf_y0', -0.050) + (P.get('sf_y1', -0.013) - P.get('sf_y0', -0.050)) * u
+                ih = float(np.interp(yh, Ku40[14:36, 1], np.arange(14, 36))); H_ = kat(ih); d0 = kat(ih, Kt) * P.get('sf_kt', 0.75) + DN * P.get('sf_dn', 0.65); d0 /= np.linalg.norm(d0)
+                S_ = H_ - d0 * up; tipc = np.array([H_[0], P.get('sf_ty', -0.0185), P.get('sb_tz', 1.441)])
+                tipc[1] += (H_[1] - tipc[1]) * P.get('sf_par', 0.55) * sstep(0.45, 1.0, u); T_ = H_ + (tipc - H_) * fL + np.array([0, jy, 0]); ell = np.linalg.norm(T_ - H_); C2 = T_ + np.array([0, -0.10 * ell * (1 - 2 * u) - cb * ell, 0.45 * ell])   # rear strands hang along the ear front instead of crossing to the tip (herringbone)
+                t = np.linspace(0, 1, n7)[:, None]; pl = (1 - t) ** 3 * S_ + 3 * (1 - t) ** 2 * t * H_ + 3 * (1 - t) * t ** 2 * C2 + t ** 3 * T_
+                pl = skin_path(pl, n7, clr); off = np.zeros(n7)
+                for i_ in range(n7):
+                    h_ = BVH_SOLID.ray_cast(Vector((pl[i_][0] + 0.05, pl[i_][1], pl[i_][2])), Vector((-1, 0, 0)), 0.06)
+                    if h_[0] is not None and h_[0][0] + 0.0009 > pl[i_][0]: off[i_] = h_[0][0] + 0.0009 - pl[i_][0]
+                for _ in range(3): off[1:-1] = np.maximum(off[1:-1], (off[:-2] + off[2:]) * 0.5 * 0.9)
+                pl[:, 0] += off; return pl
+            if nf7:   # solid core under the strands, same footprint (replaces the g20 underlay wedge): hem -> tip, short fade at the sides and the tip
+                nu = 11; cols = [sf_curve(u, P.get('sf_ul', 0.72) * (0.7 + 0.3 * np.sin(np.pi * u)), 0.004, 10, 0.0008) for u in np.linspace(0.06, 0.94, nu)]
+                Pg = np.stack(cols); tt = np.linspace(0, 1, 10)[None, :]; uu = np.linspace(-1, 1, nu)[:, None]
+                Ag = np.minimum(sstep(0.0, P.get('sf_us', 0.7), (1 - tt ** 2.5) * (1 - np.abs(uu) ** 2.5)), P.get('sf_cap', 0.97)) * P.get('sf_ua', 1.0)
+                Ng = np.stack([skin_n(c) for c in cols]); UVg = np.stack([np.repeat(2000.0 + np.linspace(0, 0.5, nu)[:, None], 10, 1), np.repeat(np.linspace(0, 0.03, 10)[None, :], nu, 0)], -1)   # flag 2000: pure soft alpha, shaded like hair (cap flag = flat black: read as a hole)
+                if side < 0: Pg = mirror(Pg); Ng = mirror(Ng)
+                M.grid(Pg, Ng, UVg, Ag, 7, flip=(side > 0))
+            for k in range(nf7):
+                u = (k + rs7.uniform(0.1, 0.9)) / nf7; fL = rs7.uniform(P.get('sf_f0', 0.5), 1.05) * (1 - 0.35 * sstep(0.7, 1.0, u))
+                pl = sf_curve(u, fL, rs7.uniform(0.010, 0.022) * P.get('sf_up', 1.3), 9, 0.0012 + 0.0006 * rs7.uniform(), jy=rs7.uniform(-0.003, 0.003), cb=rs7.uniform(0, 0.15))
+                sn_ = skin_n(pl) * 0.5 + np.array([1.0, 0, 0]) * 0.5; t = np.linspace(0, 1, 9)
+                add_lock(pl, rs7.uniform(0.0014, 0.0026) * P.get('sf_w', 1.0), 0.0002, side, tag=7, taper=0.6, root_taper=0.02, round_=0.2, m=3, nfn=lambda q, sn_=sn_: sn_,
+                         alpha=P.get('sf_a', 0.97) * sstep(0.0, 0.22, t) * (P.get('sf_c0', 0.8) + (1 - P.get('sf_c0', 0.8)) * (1 - t ** 2.0)), soft=P.get('sf_soft', 0.4), uflag=2000.0)
+            for k in range(nh if not nf7 else 0):
                 u = (k + 0.5) / nh + r.uniform(-0.02, 0.02); L = SBL * sbprof(u) * r.uniform(0.78, 1.12)
                 pl = sb_path(u, L, 7, 0.0011 + 0.0005 * r.uniform(), bend=r.uniform(0.06, 0.26)); sn_ = skin_n(pl); t = np.linspace(0, 1, 7)
                 add_lock(pl, r.uniform(0.0022, 0.0036), 0.0002, side, tag=7, taper=0.85, root_taper=0.02, round_=0.2, m=3, nfn=lambda q, sn_=sn_: sn_,
@@ -485,6 +515,39 @@ if P.get('apex', 0):
             q_ = pl + nout(pl) * lift[:, None]; q_[:, 0] = np.maximum(q_[:, 0], 0.0); q_[0, 0] = 0.0; rows.append(q_)
         add_sheet(rows, side, tag=10, u0=1.7 if side > 0 else 9.3, fade=0.03, lo=0.30, edge_lo=0.30, proxy=True)
 
+# r7 root shadow: a dark translucent sheet (cap flag = no sheen, albedo x cap_dark) lying 0.7 mm over the roof between the hairline lip and ~3 cm up: the flat grey ledge reads as hair rising out of shadow (drawing: darkest at the roots, volume above). Its midline carries the part down to the hairline
+if P.get('rootsh', 0):   # r7 judge: OFF by default (the part kinked in 3/4 and the shadow was not read; see LOG)
+    nx_, nz_ = 25, 11; XW = P.get('rs_xw', 0.056); HH = P.get('rs_h', 0.030); xs_ = np.linspace(-XW, XW, nx_); _ai = np.linspace(0, 0.97, 200); _at = (_ai / 0.97) ** 2 * (3 - 2 * _ai / 0.97); _at = _at ** 2.6
+    def fhit(x_, z_):
+        ys7 = [float(h_[0][1]) for h_ in (BVH_SOLID.ray_cast(Vector((x_ + dx_, -0.25, z_)), Vector((0, 1, 0)), 0.3) for dx_ in (-0.0013, 0.0013)) if h_[0] is not None and h_[0][1] < -0.06]; return min(ys7) if ys7 else None   # two rays: the mirrored halves leave a crack at x = 0
+    zl = []
+    for x_ in xs_:
+        z_ = 1.53
+        while z_ < 1.62 and fhit(x_, z_) is None: z_ += 0.0005
+        zl.append(z_)
+    zl = np.array(zl); zl = np.minimum(zl, np.concatenate([[zl[0]], np.minimum(zl[:-2], zl[2:]) + 0.002, [zl[-1]]])); zl = lap(np.stack([zl] * 3, 1), 2)[:, 0] + 0.0004; G = np.zeros((nx_, nz_, 3)); TT = np.zeros((nx_, nz_))
+    zc_ = np.interp(np.abs(xs_), [0, .02, .035, .05, .062, .075], [1.5800, 1.5805, 1.5790, 1.5690, 1.5540, 1.5380]) + P.get('rs_zc', -0.002); z0_ = np.minimum(zc_, zl) if P.get('rs_ramp', 1) else zl   # ramp: the sheet starts ON the scalp at the cap hairline and rises to the lip of the overhanging forelock (the lip sat 12 mm proud over a flat cap triangle = the 'ledge')
+    for i_, x_ in enumerate(xs_):
+        hs_ = bvh_skin.ray_cast(Vector((x_, -0.25, z0_[i_])), Vector((0, 1, 0)), 0.3); ps_ = np.array(hs_[0]) + np.array(hs_[1]) * 0.0030; ys_ = float(ps_[1]); z0_[i_] = float(ps_[2]) if z0_[i_] < zl[i_] else z0_[i_]; yl_ = fhit(x_, zl[i_] + 0.0003)
+        for j_ in range(nz_):
+            z_ = z0_[i_] + (zl[i_] + HH - z0_[i_]) * (j_ / (nz_ - 1)) ** 1.15; y_ = None; zz = z_; TT[i_, j_] = (z_ - z0_[i_]) / (zl[i_] + HH - z0_[i_])
+            if z_ < zl[i_] and yl_ is not None: y_ = ys_ + (yl_ - ys_) * ((z_ - z0_[i_]) / max(zl[i_] - z0_[i_], 1e-5)) ** P.get('rs_rp', 0.8)
+            while y_ is None and zz < z_ + 0.01: y_ = fhit(x_, zz); zz += 0.001
+            G[i_, j_] = (x_, (y_ if y_ is not None else G[i_, j_ - 1][1] if j_ else -0.11), z_)
+    for _ in range(2): G[1:-1, :, 1] = np.minimum(G[1:-1, :, 1], (G[:-2, :, 1] + G[2:, :, 1]) * 0.5 + 0.0003); G[:, 1:-1, 1] = np.minimum(G[:, 1:-1, 1], (G[:, :-2, 1] + G[:, 2:, 1]) * 0.5 + 0.0003)   # min-preserving (stay in front of the hair)
+    G[..., 1] -= P.get('rs_off', 0.0008); tt = TT; ux = np.abs(xs_)[:, None] / XW
+    At = P.get('rs_a', 0.9) * sstep(0.0, 0.06, tt) * (1 - tt) ** P.get('rs_p', 1.2) * (1 - sstep(0.6, 1.0, ux)) * (1 - P.get('rs_mid', 0.25) * (1 - sstep(0.0, 0.012, np.abs(xs_)[:, None])) * tt); Ag = np.interp(At, _at, _ai)
+    print('R7 rootsh mid zl %.4f z0 %.4f' % (zl[nx_ // 2], z0_[nx_ // 2]), 'G mid', G[nx_ // 2].round(4).tolist()[:6], 'At', At[nx_ // 2].round(2).tolist(), 'skin y', [round(float(bvh_skin.ray_cast(Vector((0.0, -0.25, z__)), Vector((0, 1, 0)), 0.3)[0][1]), 4) for z__ in (1.58, 1.585, 1.59)])
+    Ng = np.zeros_like(G); Ng[..., 1] = -0.35; Ng[..., 2] = -P.get('rs_nz', 0.94); Ng /= np.linalg.norm(Ng, axis=-1, keepdims=True)   # faces forward-DOWN like the underside of an overhang: unlit = a shadow (the cap flag alone is not dark: albedo follows the strand noise)
+    M.grid(G, Ng, np.stack([np.full((nx_, nz_), 1000.0), tt * HH], -1), Ag, 14, flip=True)   # constant u: no strand stripes on the shadow
+    if P.get('rs_part', 1):   # part line on the sheet: lip -> top of the sheet (the f13 strip above starts ~13 mm over the hairline behind a notch)
+        im = nx_ // 2; pp_ = G[im].copy()
+        for j_ in range(nz_):   # the strip must clear every lock surface within 3 mm of the midline (lock faces between vertices buried it)
+            hs7 = [float(h_[0][1]) for h_ in (BVH_SOLID.ray_cast(Vector((dx_, -0.25, pp_[j_][2])), Vector((0, 1, 0)), 0.3) for dx_ in (-0.003, -0.002, -0.001, 0.001, 0.002, 0.003)) if h_[0] is not None and h_[0][1] < -0.06]
+            pp_[j_, 1] = min([pp_[j_, 1]] + hs7) - P.get('rs_pf', 0.0010)
+        pp_[1:-1, 1] = np.minimum(pp_[1:-1, 1], (pp_[:-2, 1] + pp_[2:, 1]) * 0.5); sk7 = np.array([np.array(r__[0]) + np.array(r__[1]) * 0.0038 for r__ in (bvh_skin.ray_cast(Vector((0.0, -0.25, z__)), Vector((0, 1, 0)), 0.3) for z__ in np.arange(P.get('rs_pz0', 1.577), pp_[0][2] - 0.002, 0.0015))]); pp_ = np.concatenate([sk7, pp_]) if len(sk7) else pp_; d7 = arclen(pp_); hw7 = P.get('rs_pw', 0.0011) * (0.8 + 0.2 * sstep(0.0, 0.012, d7))
+        Pg7 = np.stack([pp_ + np.array([sx, 0.0003 * abs(sx), 0]) * hw7[:, None] for sx in (-1, 0, 1)]); Ap7 = P.get('rs_pa', 0.95) * sstep(0.0, 0.0015, d7) * (1 - 0.5 * sstep(d7[-1] * 0.5, d7[-1], d7))
+        M.grid(Pg7, np.tile(np.array([0, -1.0, 0.2]) / 1.02, (3, len(pp_), 1)), np.stack([np.repeat(np.array([3000.0, 3000.02, 3000.04])[:, None], len(pp_), 1), np.repeat(d7[None, :] + 0.5, 3, 0)], -1), np.stack([Ap7 * 0, Ap7, Ap7 * 0]), 11)
 # r4 part line: a thin skin-coloured strip floating just above the part from the hairline over the crown (UV flag 3000 -> shader blends to part_color)
 if P.get('part', 1):
     s0 = strand(0.0, 0.0, n=200)[0]; zz_ = np.linspace(s0[2], ZT, 14)[1:]; fr = ring(zz_, -np.ones(len(zz_))); tp = ring(np.full(12, ZT), np.linspace(-1, P.get('part_back', 0.9), 12))[1:]
@@ -562,6 +625,16 @@ if P['cap']:
 
 # ------------------------------------------------------------------ assemble
 V, N, UV, FL, A, F, TG = M.cat()
+if P.get('raydbg', 0):
+    bvd = BVHTree.FromPolygons([tuple(v) for v in V], [tuple(int(i) for i in f if i >= 0) for f in F])
+    for x__ in (0.0005, 0.010):
+        for z__ in (1.570, 1.574, 1.578, 1.582, 1.586, 1.590):
+            o_ = np.array([x__, -0.25, z__]); hits = []
+            for _ in range(8):
+                h = bvd.ray_cast(Vector(o_), Vector((0, 1, 0)), 0.3)
+                if h[0] is None or h[0][1] > -0.05: break
+                hits.append('t%d y%.4f a%.2f' % (TG[h[2]], h[0][1], A[[i for i in F[h[2]] if i >= 0]].mean())); o_ = np.array(h[0]) + np.array([0, 0.0001, 0])
+            sk = bvh_skin.ray_cast(Vector((x__, -0.25, z__)), Vector((0, 1, 0)), 0.3); print('RAYDBG x %.4f z %.3f skin y %.4f |' % (x__, z__, sk[0][1]), ' '.join(hits))
 if P.get('hide'):
     kp = ~np.isin(TG, [int(c) for c in str(int(P['hide']))]); F = F[kp]; TG = TG[kp]
 dsk = np.array([bvh_skin.find_nearest(Vector(p))[3] if p[2] > 1.38 else 0.03 for p in V]); V[:, 0] += (P['xoff'] + corr('dxo', V[:, 2])) * sstep(0.004, 0.022, dsk)
