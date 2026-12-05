@@ -6,4 +6,4 @@ if not os.environ.get('REF') and not os.environ.get('NOHEAD'):
     for v in ('head_front', 'head_q34_l', 'head_profile_l'):
         ims.append(cv2.resize(cv2.imread(f'out/{T}_r/{v}.png')[60:760, 160:860], (w, w), interpolation=cv2.INTER_AREA))
 while len(ims) % 4: ims.append(np.zeros_like(ims[0]))
-cv2.imwrite(f'out/{T}_cs.jpg', np.vstack([np.hstack(ims[i:i + 4]) for i in range(0, len(ims), 4)]), [cv2.IMWRITE_JPEG_QUALITY, 88]); print([os.path.basename(f)[len(T) + 3:-8] for f in fs])
+cv2.imwrite(f'out/{T}_cs{"ref" if k=="ref" else ""}.jpg', np.vstack([np.hstack(ims[i:i + 4]) for i in range(0, len(ims), 4)]), [cv2.IMWRITE_JPEG_QUALITY, 88]); print([os.path.basename(f)[len(T) + 3:-8] for f in fs])

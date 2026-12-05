@@ -37,7 +37,15 @@ uniform float soft_lo = 0.10;
 uniform float cam_spec = 1.0;         // r4: 1 = the sheen is lit from a camera-following key (like the painted skin), 0 = world lights
 uniform vec3 cam_dir = vec3(-0.078, 0.669, 0.739);   // view-space direction to that key (= the world key as seen by the front camera)
 uniform float cap_dark = 0.55;        // r4: scalp cap / root gradient albedo factor (root shadow, no grey sheen)
-uniform vec3 part_color : source_color = vec3(0.47, 0.31, 0.25);   // r4: skin-coloured part line (UV.x >= 2500)
+uniform vec3 part_color : source_color = vec3(0.70, 0.53, 0.46);   // r4: skin-coloured part line (UV.x >= 2500)
+uniform float ring_amount = 0.0;      // r5: broad soft highlight band (volume shading either side of the part): gaussian in dot(normal, cam_dir), broken up by the strand noise
+uniform vec3 ring_color = vec3(0.06, 0.058, 0.062);
+uniform float ring_c = 0.78;
+uniform float ring_w = 0.14;
+uniform float ring_strand = 0.3;      // strand break-up of the band (high values make overlapping locks flicker light/dark at the roots)
+uniform float cap_pow = 1.25;         // r5: scalp cap root-gradient exponent (higher = longer faint tail on the skin: a soft root shadow)
+uniform float cap_in = 0.0;           // r5: 1 = the solid interior of the scalp cap is shaded like hair (no flat black void where it shows under a hem, e.g. above the ear)
+uniform float part_var = 0.0;         // r5: part line alpha irregularity along its length (0 = uniform)
 varying vec3 tv;
 varying float av;
 varying float sn;
@@ -114,9 +122,9 @@ void fragment() {
 	float A = av > 0.985 ? 1.0 : clamp(al + dz * 0.11 * step(0.02, al) * step(al, 0.98), 0.0, 1.0);
 	// r3: scalp cap (flagged by UV.x >= 500): soft root gradient, unsharpened fine comb only modulates it (no comb teeth at the hairline)
 	spk = 1.0;
-	if (UV.x > 2500.0) { A = clamp(av + dz * 0.08 * step(0.02, av), 0.0, 1.0); ALBEDO = part_color; EMISSION = vec3(0.0); spk = 0.0; }   // r4: part line, skin tint, no sheen
+	if (UV.x > 2500.0) { float pv = mix(1.0, 0.3 + 1.2 * vn(vec2(7.0, UV.y * 170.0)) * (0.6 + 0.8 * vn(vec2(3.0, UV.y * 37.0))), part_var); A = clamp(av * pv + dz * 0.08 * step(0.02, av), 0.0, 1.0); ALBEDO = part_color; EMISSION = vec3(0.0); spk = 0.0; }   // r4: part line, skin tint, no sheen
 	else if (UV.x > 1500.0) { A = clamp(av + dz * 0.10 * step(0.02, av) * step(av, 0.97), 0.0, 1.0); spk = 0.35; }   // r4: fine hair cards (sideburn, flyaways): pure soft alpha, no comb
-	else if (UV.x > 500.0) { spk = 0.15; ALBEDO *= cap_dark; if (av <= 0.985) { float gcap = pow(smoothstep(0.0, 0.97, av), 1.25); A = clamp(gcap * (0.93 + 0.14 * comb) + dz * 0.09 * step(0.02, gcap), 0.0, 1.0); } }
+	else if (UV.x > 500.0) { float cin = cap_in * smoothstep(0.90, 0.985, av); spk = mix(0.15, 1.0, cin); ALBEDO *= mix(cap_dark, 1.0, cin); EMISSION = vec3(0.0); if (av <= 0.985) { float gcap = pow(smoothstep(0.0, 0.97, av), cap_pow); A = clamp(gcap * (0.93 + 0.14 * comb) + dz * 0.09 * step(0.02, gcap), 0.0, 1.0); } }
 	// Godot only passes alpha through to coverage when ALPHA_ANTIALIASING_EDGE is written, and then sharpens it to (a - edge) / max(fwidth(a), 1e-4) + 0.5.
 	// Feeding edge + (A - 0.5) * 1e-4 makes that expression return A itself: smooth partial coverage, no alpha blend, no sorting.
 	if (A <= 0.004) discard;
@@ -140,5 +148,7 @@ void light() {
 	vec3 t2 = normalize(tv + NORMAL * (spec2_shift + j));
 	float brk = 1.0 + strand_spec * (sn - 0.5) * 2.0;
 	vec3 sp = spec1_color * kk(t1, h, spec1_gloss) * brk + spec2_color * kk(t2, h, spec2_gloss) * (0.5 + sn);
+	float rd = (dot(NORMAL, normalize(cam_dir)) - ring_c) / ring_w;
+	sp += ring_amount * ring_color * exp(-rd * rd) * (1.0 + ring_strand * (sn - 0.5) * 2.0);
 	SPECULAR_LIGHT += spk * sp * smoothstep(-0.5, 0.4, mix(ndl, dot(NORMAL, ls), cam_spec)) * att * LIGHT_COLOR / PI;
 }
