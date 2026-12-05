@@ -1,0 +1,29 @@
+{
+ "params": {
+  "hand_s": 1.08,
+  "fore_c": 1.04,
+  "arm_c": 1.04,
+  "sh_c": 1.0,
+  "neck_cx": 0.9,
+  "neck_cy": 0.86,
+  "sp2_cx": 0.84,
+  "sp2_cy": 1.0,
+  "sp1_cx": 0.87,
+  "sp1_cy": 0.95,
+  "sp_cx": 0.87,
+  "sp_cy": 0.95,
+  "hip_cx": 0.95,
+  "hip_cy": 1.0,
+  "leg_c": 1.0,
+  "torso_dy": 0.013,
+  "neck_dy": 0.012,
+  "clamp_margin": 0.004,
+  "clamp_iters": 5,
+  "z_leg": 0.992,
+  "z_top0": 1.118,
+  "z_neck": 1.318,
+  "x_arm": 0.465
+ },
+ "lock_verts": 3989,
+ "basis_err": 5.9223175030709285e-08
+}

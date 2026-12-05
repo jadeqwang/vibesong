@@ -46,6 +46,13 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
 - Automatic vertex picking for ear relocation failed 3x: choose indices by hand.
 - Shrinking compared area (hair covering face) flatters LPIPS: always read coverage alongside it.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
+- Copied code carries the first character's constants silently (Max r1): hand-placed pixel landmarks in wrap.py, UV
+  retouch spots in export_fit, the eye/brow ellipse in viewpaint, head-frame offsets in stylize (male head landed 20 cm
+  above the neck). Grep for literals and re-derive them per character before trusting any score.
+- Check the metric's masks per character: Max's muted lips emptied the lips mask; the loosened rule caught the inner ear.
+- With free eyes the fit can push eyeballs through the skin (Max: 7 mm); freeze eyes and run a texture-only stage.
+- A character's profile drawings may disagree with the front more than another's (Max): mask profile paint so it can't
+  touch front-visible texels.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 
 ## Briefing agents
@@ -67,6 +74,10 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
   29/39) -> r17 h9 (region work: eye cards, profile paint + profile eye cheat, 34/39; front LPIPS .065) -> r18 i1
   (neck paint; front passes every cell, LPIPS .057; 35/39). Blind judges still pick the render every time (tells: nostril
   slits/philtrum seam, tear duct, lash wedge, outer corner chip, faceted jaw/V chin, ear shards, hard hairline).
+- Max (Opus experiment, work/max_r1, engine/checkpoints/max_char_r1.md): r1 m14 in one session = about Jade r15-r16
+  (front LPIPS .063, 3/4 .100/.117, judges 46/46). r2 (region authoring) running. Blockout yaws +27.5/-30.8.
+- Charlie (work/charlie_r1, engine/checkpoints/charlie_char_r1.md): Opus blockout -> Astra (Codex, full access for GPU)
+  from step 3, brief docs/briefs/charlie_character_r1_facematch_astra.md.
 - Running (r18): face agent on jaw/chin, hand-placed ear (~15 mm forward), lid rim thickness, nose base, blink; hair
   agent rebuilding hair in work/jade_r15/hair3/ (LOG.md). Spend so far $0.
 - Then: expressions (open mouths too small, no teeth), outfit (open collar, black turtleneck), Max and Charlie with the

@@ -1,0 +1,13 @@
+{
+ "endpoint": "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+ "arguments": {
+  "input_image_url": "https://v3b.fal.media/files/b/0ab5280b/ZiBh0_g5g3HHJMJ8I1KJZ_head_front.png",
+  "back_image_url": "https://v3b.fal.media/files/b/0ab5280b/fG03FM0-clgPwcySavtNj_head_back.png",
+  "left_image_url": "https://v3b.fal.media/files/b/0ab5280b/NEeL9jKL-i0IwIHnvkSIU_head_profile_l.png",
+  "right_image_url": "https://v3b.fal.media/files/b/0ab5280b/ytyR3etKIuB1qzi4m5JWo_head_profile_r.png",
+  "left_front_image_url": "https://v3b.fal.media/files/b/0ab5280b/TGraqj2B--mXqzN6sMLfL_head_q34_l.png",
+  "right_front_image_url": "https://v3b.fal.media/files/b/0ab5280b/BJ68_BNVSdp71SpAG5jlX_head_q34_r.png",
+  "generate_type": "Normal"
+ },
+ "src": "/home/jade/Documents/vibesong/assets/concepts/max_turn_r1"
+}

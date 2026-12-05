@@ -1,0 +1,243 @@
+# blender -b build/m1.blend -P gen.py -- TAG [k=v ...] : build Max's hair -> out/TAG_hair.blend (object JadeHair, material JadeHairAlpha)
+# Method: star-shaped fields over a direction grid around a head centre C:
+#   rs = scalp radius (ray cast of Body), rh = visual hull of the drawings' silhouettes (all views), hcov = "the drawing shows hair here"
+#   (hair matte at the hull point, views weighted by facing). Locks = tapered diamond blades rooted on the scalp, walking away from a crown
+#   whorl, rising to the hull, trimmed where the drawing stops showing hair (fringe points, side points above the ears, nape points).
+#   Under them an opaque inner mass. One mesh, one material, Flow colours, custom normals from the smooth radial proxy, Head-bone skinned.
+import bpy, sys, numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/hair'); from lib import *
+a = sys.argv[sys.argv.index('--') + 1:]; TAG = a[0]
+P = dict(cx=0.0, cy=-0.015, cz=1.50, nt=120, nf=240, thr=0.5, tmin=0.005, nlock=420, spacing=0.0075, lmin=0.035, lmax=0.075, w0=0.016, wj=0.35,
+         wy=0.45, wz=1.0, grav=0.5, twist=18.0, lift=0.0, etip=0.30, hrat=0.30, massf=0.55, erode=3, seed=3, browz=1.522, hullviews='head_front,head_q34_l,head_q34_r,head_profile_l,head_profile_r,head_q34_low,head_q34_high,head_back', sig=0.3, wprof=1.5, soft=2, topoff=0.0, tau=0.008, hcw=0.1, sig3=0.2, cap3=0.025,
+         nproxy=0.55, nring=16, a0=0.12, ra=0.24, wl=0.022, lenf=1.8, wover=1.25, wmax=0.03, smin=0.014, eroot=0.25, mdepth=0.0, mstep=2, edgew=1.0, cap=1, cap_lo=0.2, cap_hi=0.8, caperode=4, capoff=0.0008, browx=0.068, earclr=0.012, hblur=1, corr='none', mdtop=0.0, tuft=0, thrtrim=0.3, overshoot=0.004, epow=1.0, erise=0.85, tpow=0.8, tb=0.0, rgrow=0.0, frontlen=1.0, inset=0.0015)
+for kv in a[1:]:
+    k, v = kv.split('='); P[k] = type(P[k])(v) if not isinstance(P[k], str) else v
+rng = np.random.default_rng(P['seed'])
+C = np.array([P['cx'], P['cy'], P['cz']])
+def sstep(e0, e1, x): t = np.clip((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t)
+
+# ---------------------------------------------------------------- Body BVH
+body = bpy.data.objects['Body']; dg = bpy.context.evaluated_depsgraph_get(); be = body.evaluated_get(dg); bm = be.to_mesh()
+BV = np.array([body.matrix_world @ v.co for v in bm.vertices]); BT = [tuple(p.vertices) for p in bm.polygons]
+bvh = BVHTree.FromPolygons([tuple(v) for v in BV], BT)
+from mathutils.kdtree import KDTree
+EARV = BV[(np.abs(BV[:, 0]) > 0.083) & (BV[:, 2] > 1.40) & (BV[:, 2] < 1.53)]; kde = KDTree(len(EARV))
+for i, p in enumerate(EARV): kde.insert(Vector(p), i)
+kde.balance()
+def near_ear(p, r): return len(EARV) > 0 and kde.find(Vector(p))[2] < r
+
+# ---------------------------------------------------------------- direction grid (pole at -z, under the chin)
+NT, NF = P['nt'], P['nf']
+th = (np.arange(NT) + 0.5) / NT * np.pi; ph = (np.arange(NF) + 0.5) / NF * 2 * np.pi - np.pi
+TH, PH = np.meshgrid(th, ph, indexing='ij')
+D = np.stack([np.sin(TH) * np.cos(PH), np.sin(TH) * np.sin(PH), -np.cos(TH)], -1)          # (NT, NF, 3)
+def dir2grid(d):
+    d = d / np.linalg.norm(d, axis=-1, keepdims=True)
+    t = np.arccos(np.clip(-d[..., 2], -1, 1)) / np.pi * NT - 0.5; f = (np.arctan2(d[..., 1], d[..., 0]) + np.pi) / (2 * np.pi) * NF - 0.5
+    return t, f
+def look(G, d):
+    t, f = dir2grid(np.atleast_2d(d)); t = np.clip(t, 0, NT - 1.001); t0 = np.floor(t).astype(int); ft = t - t0
+    f0 = np.floor(f).astype(int); ff = f - f0; f0 %= NF; f1 = (f0 + 1) % NF
+    return (G[t0, f0] * (1 - ft) * (1 - ff) + G[t0 + 1, f0] * ft * (1 - ff) + G[t0, f1] * (1 - ft) * ff + G[t0 + 1, f1] * ft * ff)
+# scalp radius
+rs = np.full((NT, NF), np.nan)
+for i in range(NT):
+    for j in range(NF):
+        hit = bvh.ray_cast(Vector(C), Vector(D[i, j]), 0.3)
+        if hit[0] is not None: rs[i, j] = hit[3]
+rs = np.where(np.isnan(rs), np.nanmedian(rs), rs)
+# masks + cameras
+MK = np.load(HD + '/out/refmask.npz'); CAMS = {v: cam(v) for v in VALL}
+def mlook(v, kind, pts):
+    p = proj(CAMS[v], pts); x = np.clip(np.round(p[..., 0]).astype(int), 0, 1023); y = np.clip(np.round(p[..., 1]).astype(int), 0, 1023)
+    return MK[f'{v}_{kind}'][y, x]
+HV = VALL if P['hullviews'] == 'all' else P['hullviews'].split(',')
+steps = np.arange(-0.004, 0.10, 0.001)
+pts = C + D[:, :, None, :] * (rs[:, :, None] + steps[None, None, :])[..., None]
+# soft hull: each view's own exit radius, weighted by how much that view sees direction d edge-on (silhouette-relevant)
+num = np.zeros((NT, NF)); den = np.zeros((NT, NF)) + 1e-9; hard = np.ones((NT, NF, len(steps)), bool)
+for v in HV:
+    iv = mlook(v, 'sil', pts); fo = np.argmax(~iv, axis=2); fo[iv.all(2)] = len(steps) - 1
+    rv = rs + steps[np.maximum(fo - 1, 0)]
+    w = np.exp(-((D @ camdir_b(CAMS[v])) / P['sig']) ** 2) * (P['wprof'] if 'profile' in v else 1.0)
+    num += w * rv; den += w; hard &= iv
+fo = np.argmax(~hard, axis=2); fo[hard.all(2)] = len(steps) - 1; rhard = rs + steps[np.maximum(fo - 1, 0)]
+rmin = np.full((NT, NF), 9.0); RV = {}; DC = {}
+for v in HV:
+    iv = mlook(v, 'sil', pts); fo = np.argmax(~iv, axis=2); fo[iv.all(2)] = len(steps) - 1
+    rv = rs + steps[np.maximum(fo - 1, 0)]; dc = D @ camdir_b(CAMS[v])
+    if 'profile' not in v: rv = rv + P['topoff'] * np.clip(D[..., 2], 0, None) ** 2     # crown-height conflict: the profile drawings (through their cameras) are taller
+    rmin = np.minimum(rmin, rv + P['tau'] * (1 - np.exp(-(dc / P['sig']) ** 2)) + P.get('off_' + v, 0.0))
+    RV[v] = rv; DC[v] = dc
+num3 = np.zeros((NT, NF)); den3 = np.zeros((NT, NF)) + 1e-9
+for v in HV:
+    w = np.exp(-(DC[v] / P['sig3']) ** 2) * (P['wprof'] if 'profile' in v else 1.0)
+    num3 += w * np.minimum(RV[v], rhard + P['cap3']); den3 += w
+rsoft3 = num3 / den3
+rh = {1: num / den, 2: rmin, 3: rsoft3}.get(P['soft'], rhard)
+
+# light smoothing of the hull radius (wrap in phi)
+def blur(G, k=1):
+    out = G.copy()
+    for _ in range(k):
+        out = (np.roll(out, 1, 1) + np.roll(out, -1, 1) + out * 2) / 4
+        out[1:-1] = (out[:-2] + out[2:] + out[1:-1] * 2) / 4
+    return out
+rh = blur(rh, P['hblur']) + P['rgrow']
+if P['corr'] != 'none': rh = rh + np.load(P['corr'])['corr']   # calib.py silhouette correction
+Rout = np.maximum(rh, rs + P['tmin'])
+# hair coverage
+ph_ = C + D * np.maximum(rs + 0.003, np.minimum(Rout, rhard) - 0.003)[..., None]   # inside every silhouette
+num = np.zeros((NT, NF)); den = np.zeros((NT, NF)) + 1e-6
+for v in VALL:
+    cd = camdir_b(CAMS[v]); w = np.clip((D @ cd) + P['hcw'], 0, None) ** 2
+    if v == 'head_back': w *= 0.7
+    num += w * mlook(v, 'hair', ph_); den += w
+hcov = num / den
+P3 = C + D * rs[..., None]
+hcov[(P3[..., 2] < P['browz']) & (P3[..., 1] < -0.04) & (np.abs(P3[..., 0]) < P['browx'])] = 0           # never below the brows on the face
+hcov[P3[..., 2] < 1.30] = 0
+hcov = blur(hcov, 1)
+HAIR = hcov > P['thr']
+np.savez_compressed(HD + f'/out/{TAG}_fields.npz', rs=rs, rh=rh, hcov=hcov, D=D, Rout=Rout, rhard=rhard)
+
+# ---------------------------------------------------------------- flow
+W_ = np.array([0, P['wy'], P['wz']]); W_ /= np.linalg.norm(W_)
+def flow(d, tw):
+    g = (d @ W_) * d - W_; n = np.linalg.norm(g)
+    g = g / n if n > 1e-6 else np.cross(d, [1, 0, 0])
+    dn = np.array([0, 0, -1.0]) - d * (-d[2]); dn /= max(np.linalg.norm(dn), 1e-6)
+    low = sstep(0.55, 0.0, d[2]) * P['grav']; g = g + dn * low; g /= np.linalg.norm(g)
+    b = np.cross(d, g); return g * np.cos(tw) + b * np.sin(tw)
+
+# ---------------------------------------------------------------- mesh builder
+VV, NN, UVs, FL, FF = [], [], [], [], []; nv = [0]
+def addv(p, n, uv, fl): VV.append(p); NN.append(n); UVs.append(uv); FL.append(fl); nv[0] += 1; return nv[0] - 1
+UW = 0.05
+MS = P['mstep']   # mass / cap mesh resolution = every MS-th field cell
+def mdep(dz): return P['mdepth'] + P['mdtop'] * sstep(0.3, 0.9, dz)
+# ---------------------------------------------------------------- inner mass
+er = HAIR.copy()
+for _ in range(P['erode']):
+    e2 = er.copy(); e2[1:] &= er[:-1]; e2[:-1] &= er[1:]; e2 &= np.roll(er, 1, 1) & np.roll(er, -1, 1); er = e2
+idx = -np.ones((NT, NF), int)
+for i in range(0, NT, MS):
+    for j in range(0, NF, MS):
+        if er[i, j]:
+            d = D[i, j]; r = max(Rout[i, j] - mdep(d[2]), rs[i, j] + 0.0015) if P['mdepth'] > 0 else rs[i, j] + max(P['massf'] * (Rout[i, j] - rs[i, j]), 0.0015)
+            idx[i, j] = addv(C + d * r, d, (j * 0.002 / UW, i * 0.002), flow(d, 0.0))
+for i in range(0, NT - MS, MS):
+    for j in range(0, NF, MS):
+        j1 = (j + MS) % NF; q = [idx[i, j], idx[i, j1], idx[i + MS, j1], idx[i + MS, j]]
+        if min(q) >= 0: FF.append(q)
+nmass = nv[0]
+# ---------------------------------------------------------------- scalp cap with alpha hairline (alpha from hcov through the v-ramp of the texture: v in [.5,1) = alpha 0..1)
+ncap0 = nv[0]
+if P['cap']:
+    ce = HAIR.copy()
+    for _ in range(P['caperode']):
+        e2 = ce.copy(); e2[1:] &= ce[:-1]; e2[:-1] &= ce[1:]; e2 &= np.roll(ce, 1, 1) & np.roll(ce, -1, 1); ce = e2
+    ca_ = np.clip((blur(ce.astype(float), 2) - P['cap_lo']) / (P['cap_hi'] - P['cap_lo']), 0, 1)   # soft alpha edge inside the hairline: fringe points stay locks over skin
+    cidx = -np.ones((NT, NF), int); near = blur((ca_ > 0).astype(float), 1) > 0
+    for i in range(0, NT, MS):
+        for j in range(0, NF, MS):
+            if near[i, j]:
+                d = D[i, j]; cidx[i, j] = addv(C + d * (rs[i, j] + P['capoff']), d, (j * 0.002 / UW, 0.5 + 0.49 * ca_[i, j]), flow(d, 0.0))
+    for i in range(0, NT - MS, MS):
+        for j in range(0, NF, MS):
+            j1 = (j + MS) % NF; q = [cidx[i, j], cidx[i, j1], cidx[i + MS, j1], cidx[i + MS, j]]
+            if min(q) >= 0 and max(ca_[i, j], ca_[i, j1], ca_[i + MS, j1], ca_[i + MS, j]) > 0: FF.append(q)
+
+# ---------------------------------------------------------------- locks
+# shingled rings around the crown whorl W: ring k at angular distance a_k from W, locks evenly spaced in azimuth (staggered), each spanning
+# lenf ring steps so it covers the root of the next ring's locks; locks rise from the scalp to the hull and end in a point.
+e1 = np.cross(W_, [1.0, 0, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(W_, e1)
+roots = []; Rm = float(np.median(Rout[HAIR]))
+for q in range(P['tuft']):   # crown tuft at the whorl
+    psi = (q + rng.uniform(-0.2, 0.2)) / max(P['tuft'], 1) * 2 * np.pi; aa = rng.uniform(0.02, 0.06)
+    roots.append((np.cos(aa) * W_ + np.sin(aa) * (np.cos(psi) * e1 + np.sin(psi) * e2), P['lenf'] * P['ra'] * Rm * rng.uniform(0.7, 0.9), P['wl'] * 1.1))
+for k, ak in enumerate(np.arange(P['a0'], np.pi * 0.95, P['ra'])):
+    n = max(3, int(round(2 * np.pi * Rm * np.sin(ak) / P['wl'])))
+    for q in range(n):
+        psi = (q + 0.5 * (k % 2) + rng.uniform(-0.15, 0.15)) / n * 2 * np.pi; aa = ak + rng.uniform(-0.2, 0.2) * P['ra']
+        d0 = np.cos(aa) * W_ + np.sin(aa) * (np.cos(psi) * e1 + np.sin(psi) * e2)
+        if look(hcov, d0)[0] < 0.6: continue
+        L = P['lenf'] * P['ra'] * Rm * rng.uniform(0.85, 1.2); wq = 2 * np.pi * Rm * np.sin(ak) / n * P['wover']
+        roots.append((d0, L, min(wq, P['wmax'])))
+nl = 0; lens = []
+for li, (d0, L, wq) in enumerate(roots):
+    tw = np.radians(rng.normal(0, P['twist']))
+    path = [d0]; ds = 0.0025; edge = False; s = 0.0; earstop = False
+    while s < L:
+        d = path[-1]; r = look(Rout, d)[0]; g = flow(d, tw); dn = d + g * ds / r; dn /= np.linalg.norm(dn)
+        if look(hcov, dn)[0] < P['thrtrim'] + rng.uniform(-0.03, 0.03): edge = True; break
+        if near_ear(C + dn * look(Rout, dn)[0], P['earclr']): edge = True; earstop = True; break
+        path.append(dn); s += ds
+    if edge and not earstop:   # thin tips cover little of a pixel: let the point run a little past the drawn edge
+        for _ in range(int(P['overshoot'] / ds)):
+            d = path[-1]; r = look(Rout, d)[0]; dn = d + flow(d, tw) * ds / r; path.append(dn / np.linalg.norm(dn)); s += ds
+    if s < P['smin']: continue
+    path = np.array(path); n = len(path); nr = min(P['nring'], n); ii = np.linspace(0, n - 1, nr).round().astype(int); pd = path[ii]
+    t = np.linspace(0, 1, nr); rsp = look(rs, pd); rop = look(Rout, pd)
+    e = P['eroot'] + (1 - P['eroot']) * np.clip(t / P['erise'], 0, 1) ** P['epow'] + P['lift'] / max(P['mdepth'], 1e-3) * sstep(0.7, 1.0, t)
+    md = mdep(pd[:, 2])
+    if edge: e = e * (1 - (1 - P['etip']) * sstep(0.5, 1.0, t))
+    w0 = wq * rng.uniform(1 - P['wj'], 1 + P['wj']) * (P['edgew'] if (edge and not earstop) else 1.0)
+    w = w0 * (0.75 + 0.25 * sstep(0, 0.15, t)) * (np.minimum(1, (1 - t) / (1 - P['tb'])) ** P['tpow'] if P['tb'] > 0 else (1 - t) ** P['tpow'])
+    h = P['hrat'] * w + 0.0008
+    if P['mdepth'] > 0: rb = np.maximum(rop - md - 0.002, rsp + 0.001); Rr = rb + (rop - rb) * e - P['inset']
+    else: Rr = rsp + (rop - rsp) * e - P['inset']
+    Rr = np.maximum(Rr, rsp + 0.0015)
+    # tangents along the path
+    cen = C + pd * Rr[:, None]; tg = np.gradient(cen, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
+    u0 = rng.uniform(0, 50); arc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(cen, axis=0), axis=1))])
+    rings = []; SS = np.array([-1, -0.6, 0, 0.6, 1.0]); np_ = P['nproxy']
+    def nb(x): x = np.asarray(x, float); return x / np.linalg.norm(x)
+    for k in range(nr - 1):
+        dk = pd[k]; b = np.cross(dk, tg[k]); b /= np.linalg.norm(b) + 1e-9; ring = []
+        for sv in SS:   # elliptical top: height h*sqrt(1-s^2) above the edge radius
+            hh = h[k] * np.sqrt(max(1 - sv * sv, 0)); r = max(Rr[k] - h[k] + hh, rsp[k] + 0.001)
+            loc = nb(dk * (1 - sv * sv) ** 0.5 * w[k] / 2 / max(h[k], 1e-5) * 0 + dk * 1.0 + b * sv * (w[k] / 2) / max(h[k], 1e-5) * 0.35)
+            ring.append(addv(C + dk * r + b * sv * w[k] / 2, nb(np_ * dk + (1 - np_) * loc), (u0 + (sv + 1) * w[k] / 2 / UW, arc[k]), tg[k]))
+        rin = max(Rr[k] - 1.5 * h[k], rsp[k] + 0.0005)
+        ring.append(addv(C + dk * rin, dk, (u0 + w[k] / 2 / UW, arc[k]), tg[k]))
+        rings.append(ring)
+    nq = len(rings[0])
+    tip = addv(C + pd[-1] * Rr[-1], pd[-1], (u0 + w0 / 2 / UW, arc[-1]), tg[-1])
+    FF.append(list(reversed(rings[0])))
+    for k in range(len(rings) - 1):
+        A_, B_ = rings[k], rings[k + 1]
+        for q in range(nq): FF.append([A_[q], A_[(q + 1) % nq], B_[(q + 1) % nq], B_[q]])
+    for q in range(nq): FF.append([rings[-1][q], rings[-1][(q + 1) % nq], tip])
+    nl += 1; lens.append(s)
+
+# ---------------------------------------------------------------- assemble
+V = np.array(VV); N = np.array(NN); UV = np.array(UVs); FLw = np.array(FL)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+me = bpy.data.meshes.new('JadeHair'); me.from_pydata([tuple(v) for v in V], [], [tuple(int(i) for i in f) for f in FF]); me.update()
+lv = np.zeros(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv)
+u1 = me.uv_layers.new(name='UVMap'); u1.data.foreach_set('uv', UV[lv].reshape(-1).astype(np.float64))
+ca = me.color_attributes.new('Flow', 'FLOAT_COLOR', 'POINT')
+ca.data.foreach_set('color', np.concatenate([FLw * 0.5 + 0.5, np.ones((len(V), 1))], 1).reshape(-1).astype(np.float64))
+me.color_attributes.active_color = ca; me.color_attributes.render_color_index = 0
+for p in me.polygons: p.use_smooth = True
+me.normals_split_custom_set_from_vertices([tuple(n) for n in N])
+o = bpy.data.objects.new('JadeHair', me); bpy.context.scene.collection.objects.link(o)
+vg = o.vertex_groups.new(name='Head'); vg.add(list(range(len(V))), 1.0, 'REPLACE')
+o.modifiers.new('Armature', 'ARMATURE')
+m = bpy.data.materials.new('JadeHairAlpha'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
+bs.inputs['Base Color'].default_value = (0.03, 0.028, 0.028, 1); bs.inputs['Roughness'].default_value = 0.6
+vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Flow'
+mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0; mx.inputs[6].default_value = (0.03, 0.028, 0.028, 1)
+nt.links.new(vc.outputs['Color'], mx.inputs[7]); nt.links.new(mx.outputs[2], bs.inputs['Base Color']); nt.links.new(vc.outputs['Alpha'], bs.inputs['Alpha'])
+if P['cap']:
+    N2 = 256; img = bpy.data.images.new('JadeHairAlphaRamp', 4, N2, alpha=True); vv = (np.arange(N2) + 0.5) / N2
+    al = np.where(vv < 0.47, 1.0, np.clip((vv - 0.5) / 0.49, 0, 1)); px = np.ones((N2, 4, 4)); px[..., 3] = al[:, None]
+    img.pixels.foreach_set(px.reshape(-1).astype(np.float32)); img.update(); img.filepath_raw = HD + f'/out/{TAG}_ramp.png'; img.file_format = 'PNG'; img.save(); img.pack()
+    tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = img; nt.links.new(tx.outputs['Color'], mx.inputs[6]); nt.links.new(tx.outputs['Alpha'], bs.inputs['Alpha'])
+me.materials.append(m)
+me.calc_loop_triangles()
+bpy.ops.wm.save_as_mainfile(filepath=f'{HD}/out/{TAG}_hair.blend')
+print('GEN', TAG, 'verts', len(V), 'tris', len(me.loop_triangles), 'locks', nl, 'mass verts', nmass, 'mean len %.3f' % np.mean(lens), 'hair cells', int(HAIR.sum()))

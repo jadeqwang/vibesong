@@ -1,0 +1,20 @@
+{
+ "model_mesh": {
+  "url": "https://v3b.fal.media/files/b/0ab5281f/_OHgtsp0FvOQe1tv5RrVF_base_basic_shaded.glb",
+  "content_type": "model/gltf-binary",
+  "file_name": "base_basic_shaded.glb",
+  "file_size": 10670368
+ },
+ "model_meshes": [],
+ "seed": 4268,
+ "textures": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab5281f/R9xqvIZ2tWQ-Eoi2zdsAK_preview.webp",
+   "content_type": "application/octet-stream",
+   "file_name": "preview.webp",
+   "file_size": 4614,
+   "width": null,
+   "height": null
+  }
+ ]
+}

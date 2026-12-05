@@ -1,0 +1,13 @@
+#!/bin/bash
+# mbuild.sh TAG FROM "viewpaint args" [noside] : Max build = copy FROM fit state -> export_fit -> eyepaint -> viewpaint ARGS -> sidecard -> apply_fit -> export_base -> run15
+cd /home/jade/Documents/vibesong/work/max_r1; T=$1; FR=$2; VP=$3
+F='handlers\|faceit\|arp_\|uvpack'; G='^W0|^I0|^INFO|^WARNING|^E0|^===|third_party|Warn|warn|hair surface'
+[ "$FR" != "$T" ] && for f in fit.npz tex.png etex.png vis.npz; do cp build/${FR}_$f build/${T}_$f; done
+flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/export_fit.py $T 2>&1 | grep -E "^EXPORT|Error|line [0-9]"
+flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/eyepaint.py $T fresh eyes=1,0 2>&1 | grep -E "Error|line [0-9]"
+[ "$VP" != "none" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/viewpaint.py $T $VP 2>&1 | grep -E "Error|line [0-9]"
+[ "$4" != "noside" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/sidecard.py $T 2>&1 | grep -E "Error|line [0-9]"
+nice ~/opt/blender-4.5.17-linux-x64/blender -b build/m1.blend -P tools/apply_fit.py -- $T 2>&1 | grep -E "^APPLIED|Error|line [0-9]" | grep -v "$F" | cut -c1-300
+[ -f build/${T}_xkeys.npz ] && nice ~/opt/blender-4.5.17-linux-x64/blender -b build/$T.blend -P tools/add_xkeys.py -- $T 2>&1 | grep -E "^XKEYS|Error|line [0-9]" | grep -v "$F" | cut -c1-300
+nice ~/opt/blender-4.5.17-linux-x64/blender -b build/$T.blend -P tools/export_base.py -- $PWD/build/${T}_base.npz 2>&1 | grep -E "Error|line [0-9]" | grep -v "$F" | cut -c1-300
+nice -n 10 .venv/bin/python metric/run15.py $T 2>&1 | grep -v -E "$G" | cut -c1-250

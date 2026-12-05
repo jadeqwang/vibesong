@@ -1,0 +1,17 @@
+{
+ "task_id": "c9aeebcb-d5ce-4cab-8b89-4b13d7be7cb0",
+ "model_mesh": {
+  "url": "https://v3b.fal.media/files/b/0ab52815/zBqg2aP1bRZ_1OpYPMKm1_tripo_model_c9aeebcb-d5ce-4cab-8b89-4b13d7be7cb0.glb",
+  "content_type": "application/octet-stream",
+  "file_name": "tripo_model_c9aeebcb-d5ce-4cab-8b89-4b13d7be7cb0.glb",
+  "file_size": 17060976
+ },
+ "base_model": null,
+ "pbr_model": null,
+ "rendered_image": {
+  "url": "https://v3b.fal.media/files/b/0ab52815/z8nF-DV3JOrDcPaIZQRHY_legacy_mesh.webp",
+  "content_type": "application/octet-stream",
+  "file_name": "legacy_mesh.webp",
+  "file_size": 134026
+ }
+}

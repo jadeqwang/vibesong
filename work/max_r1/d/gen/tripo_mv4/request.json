@@ -1,0 +1,13 @@
+{
+ "endpoint": "tripo3d/tripo/v2.5/multiview-to-3d",
+ "arguments": {
+  "front_image_url": "https://v3b.fal.media/files/b/0ab5280b/ZiBh0_g5g3HHJMJ8I1KJZ_head_front.png",
+  "left_image_url": "https://v3b.fal.media/files/b/0ab5280b/NEeL9jKL-i0IwIHnvkSIU_head_profile_l.png",
+  "back_image_url": "https://v3b.fal.media/files/b/0ab5280b/fG03FM0-clgPwcySavtNj_head_back.png",
+  "right_image_url": "https://v3b.fal.media/files/b/0ab5280b/ytyR3etKIuB1qzi4m5JWo_head_profile_r.png",
+  "texture": "HD",
+  "pbr": false,
+  "orientation": "align_image"
+ },
+ "src": "/home/jade/Documents/vibesong/assets/concepts/max_turn_r1"
+}

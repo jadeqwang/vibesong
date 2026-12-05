@@ -1,0 +1,31 @@
+{
+ "verdict": "Not at the bar. Round 17 worked region by region at 4x zoom. The profile moved most: full-frame profile LPIPS .125/.090 -> .029/.047, profile iris and sclera now match (was 8.5-22 dE), hairline and hair behind the ear follow the drawings. The front view passes every cell except LPIPS (.065 against .06). No region passed its zoomed blind judge: the eye crops were picked 18 of 18, the profile nose/lips/chin crops 12 of 12 and the profile eye crops 12 of 12 (judged on intermediate builds h3 and h5; the final build h9 was not re-judged). Ear, jaw-neck and nose-base regions were not worked.",
+ "differs": [
+  "Eyes in 3/4: a dark wedge of the lash card crosses the inner side of the iris, a small flap sits at the tear duct, a grey chip at the outer lash corner; the highlight is one flat dot where the drawing has two. Front eye crops are close (region LPIPS .072/.076, was .217).",
+  "Hair: the hairline and the hair behind the ear now follow the drawings, but the edge is a crisp cut-out, the masses beside the cheeks are crumpled, there is no forelock in front of the forehead in profile and no sideburn wisp. In profile left the hair now hides more of the face than the drawing does (cover .81 against the .85 bar).",
+  "Ear: the mesh ear is small and about 15 mm further forward than the drawn ear; the profile shows the drawn ear painted on the skull behind it. Moving the ear onto the drawn outline was tried three ways and not adopted.",
+  "Profile nose and mouth at zoom: the nostril underside reads as a hole with shards, a dark sliver above the upper lip, straight polygon segments on chin and jaw.",
+  "Blink: the closed eye is still built from the open-eye texture (LPIPS .108). Closed-eye cards were built but stay hidden behind the lids in Godot; cause not found.",
+  "Open mouths (sing, surprised) are still too small; lip colour error about 7.5.",
+  "Jaw-neck edge, V chin and neck were not worked this round (chin region LPIPS .33-.37)."
+ ],
+ "made": [
+  "Eye and brow patch of the skin texture painted by projecting the front drawing; rim and lash cards cut from the drawing, bound to the head bone (they were on the eye bone before and swung with the gaze).",
+  "Side-facing skin and the ears painted from the two profile drawings; the drawn profile eye is a card the shader shows only near pure profile (the usual anime-game cheat), while the front cards fade out side-on.",
+  "Hair reworked by a sub-agent: shell reshaped to the drawn outlines, a scalp cap with an alpha hairline baked from the drawings, pale back-face shards fixed in a new hair shader (48.6k tris, one extra texture).",
+  "Still one rigged game model rendered in Godot; the four fitted expressions still work."
+ ],
+ "next": [
+  "Eyes in 3/4: give the lids real thickness (rim geometry) instead of a floating card, so the lash line cannot slide over the iris.",
+  "Ear: re-place and scale the mesh ear onto the drawn ear by hand in Blender, then repaint it; add the sideburn wisp once the ear is out of its way.",
+  "Hair edge: soft alpha ramp at the cap edge, forelock strands as separate cards, rebuild the crumpled side masses.",
+  "Nostril underside and jaw/neck: close the nostril interior with painted geometry; smooth the jaw-neck line and repaint the neck.",
+  "Find why the closed-eye cards are depth-hidden in Godot, or paint the closed lid into a second texture layer blended by the blink value."
+ ],
+ "regions_note": "Each entry is one region in one view at 4x the pixels of the full-face shot: the reference crop enlarged, and the Godot render from a zoomed camera. The region score is LPIPS on that crop at reference scale.",
+ "region_judges": {
+  "eye": "18 of 18 crops picked as the render (build h3). Tells: hard iris rim, tear-duct flap, grey chip at the outer lash corner, dark wedge over the iris in 3/4, single flat highlight.",
+  "pface": "12 of 12 (build h5). Tells: nostril underside reads as a hole, dark sliver above the upper lip, faceted chin and jaw outline, shading step down the side of the nose.",
+  "peye": "12 of 12 (build h5). Tells: hair as a flat hard-edged slab, strand ghosts baked into the skin, forehead patch outline, brow split by a seam."
+ }
+}
