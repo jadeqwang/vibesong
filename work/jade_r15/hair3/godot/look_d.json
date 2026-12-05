@@ -1,0 +1,26 @@
+{
+ "_env": {
+  "eye_tex": "res://tex/eye_film_d.png"
+ },
+ "eye": {
+  "iris_radius": 0.143
+ },
+ "skin": {
+  "tint": [
+   1.0,
+   0.95,
+   0.92,
+   1.0
+  ],
+  "saturation": 1.0
+ },
+ "hair": {
+  "adapt_spm": 2000.0,
+  "strand_stretch": 2.3,
+  "flow_from_color": true,
+  "strand_spec": 0.75,
+  "strand_sharp": 2.0,
+  "strand_shift": 0.07,
+  "spec1_gloss": 90.0
+ }
+}

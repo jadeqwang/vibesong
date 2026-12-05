@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>New prop models (r3 desk, stationery, bugs)</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>body{margin:0;background:#cfd3db;font:14px sans-serif;display:flex;height:100vh}
+#side{width:250px;overflow:auto;background:#fff;padding:10px;box-sizing:border-box}
+#side h3{margin:12px 0 4px;font-size:13px;color:#555}#side button{display:block;width:100%;text-align:left;margin:2px 0;padding:5px 8px;border:1px solid #ccd;border-radius:4px;background:#f6f7f9;cursor:pointer}
+#side button.on{background:#2b5cd6;color:#fff;border-color:#2b5cd6}
+#main{flex:1;position:relative}model-viewer{width:100%;height:100%}
+#cap{position:absolute;top:10px;left:10px;background:#fffd;padding:6px 10px;border-radius:6px}
+#ver{color:#888;font-size:11px;margin-top:10px}</style></head><body>
+<div id="side"><b>New models</b><div style="color:#666;font-size:12px">Drag to orbit, scroll to zoom. Plain PBR preview, not the Godot toon look.</div><div id="list"></div><div id="ver">props-2026-12-04a</div></div>
+<div id="main"><model-viewer id="m" camera-controls auto-rotate auto-rotate-delay="2000" interaction-prompt="none" shadow-intensity="0.5" exposure="1.1" environment-image="neutral" min-camera-orbit="auto auto 0.01m"></model-viewer><div id="cap"></div></div>
+<script>
+const G=[["Desk set (r3 concepts, 12-03/04)",[["eraser","Eraser (sleepy/awake faces, grime, flaps)"],["tape_stage","Tape-roll stage"],["book_manual","Book: manual"],["book_syntax","Book: syntax"]]],
+["Stationery creatures (12-04)",[["bulb","Bulb"],["bulb_drawer","Bulb, drawer pose"],["clip","Clip"],["clip_drawer","Clip, drawer pose"],["link","Link"],["link_drawer","Link, drawer pose"],["nib","Nib"],["nib_drawer","Nib, drawer pose"],["pin","Pin"],["pin_drawer","Pin, drawer pose"]]],
+["Bugs (12-03)",[["beetle","Beetle"],["caterpillar","Caterpillar"],["firefly","Firefly"],["ladybug","Ladybug"],["moth","Moth"]]]];
+const m=document.getElementById('m'),L=document.getElementById('list'),cap=document.getElementById('cap');
+function show(id,label,b){m.src='media/3d/'+id+'.glb?v=1';cap.textContent=label;document.querySelectorAll('#side button').forEach(x=>x.classList.remove('on'));b.classList.add('on');m.cameraOrbit='30deg 70deg auto';m.cameraTarget='auto auto auto';m.fieldOfView='auto';location.hash=id}
+let first;for(const[h,items]of G){const e=document.createElement('h3');e.textContent=h;L.appendChild(e);for(const[id,l]of items){const b=document.createElement('button');b.textContent=l;b.onclick=()=>show(id,l,b);b.dataset.id=id;L.appendChild(b);first=first||b}}
+const want=document.querySelector(`button[data-id="${location.hash.slice(1)}"]`)||first;want.click();
+</script></body></html>

@@ -1,0 +1,73 @@
+---
+name: character-face-match
+description: Method for turning an approved 2D character turnaround (stylised-realistic / Pixar-anime / anime faces) into a rigged real-time game model whose face is measurably indistinguishable from the drawing, plus the live status of Jade's face in the vibesong project. Use when building or fixing a 3D character head or hair from concept art in any project (Jade, Max, Charlie, future game-style music videos), when defining "looks like the drawing" as a number, when briefing Fable/Opus agents on face or hair work, or when resuming the Jade 3D face rounds.
+---
+
+# Character face match: drawing -> game model
+
+_Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (committed). The skill in
+~/.claude/skills/character-face-match/ is a copy; update both._
+
+## The method (what is working, per Jade 2026-12-04: "I can really see the progress, and this process is working")
+
+1. **Approved turnaround first.** Head front, 3/4 L/R, profile L/R, high/low 3/4, back, expressions (smile, sing,
+   surprised, blink). Canon rules written down (Jade: no freckles even if drawn, textbook earlobes, open collar...).
+2. **Blockout from multi-view image-to-3D, pick by overlay score.** r13d bake-off (skin-mask IoU front/3/4/profile):
+   Hunyuan3D v3.1 .87/.75/.60 beat Tripo .86/.68/.40 and Rodin .84/.68/.47. ~$1.3 on fal. Re-test new generator
+   versions only through the same metric.
+3. **Wrap a known deformation-ready base onto it** (MakeHuman head: rig, 34 shape keys, eyes, teeth kept). Projecting a
+   good base onto a scan/sculpt is standard practice (R3DS Wrap/ZWrap do it).
+4. **Define the bar before optimising, then never move it.** Face-only metric per view, Godot render at the solved camera:
+   skin IoU >= .97, landmarks <= 1.5 % of face height, feature/lip contours <= 1.0 %, LPIPS <= .06, colour dE per region
+   (skin/cheeks <= 2, lips <= 3, iris/brows <= 5, sclera <= 8), coverage >= .85, plus a **blind judge** (fresh vision
+   subagent, shuffled ref/render crops, <= 65 % correct). Measure the reference's own floor first (AI-drawn views are not
+   perfectly consistent: Jade's were 0.4-0.8 % RMS, so 1-2 % was reachable). Also report a whole-head (with hair)
+   silhouette: a face-only score can't see bad hair, and bad hair was the worst visible defect in r17.
+5. **Solve the cameras from the drawing; don't assume them.** Jade's "3/4" views were ~22 deg yaw, not 40.
+6. **Fit geometry + texture by differentiable rendering** (nvdiffrast/torch venv, RTX 3090): smooth vertex offsets on the
+   wrapped head over 8 neutral views + blink, solve eyes/gaze/cameras/one 4K face texture/soft camera-following light; use
+   the SAME shading model in the Godot shader (paint_skin/paint_eye). The fit must back-face-cull like Godot or hidden
+   lip/lid folds get painted (orange mouth-corner triangles, r16 bug). This gets the CENTRE of the face right fast.
+7. **Then stop fitting and hand-author, one zoomed region at a time** (Jade's direction). The photo-fit plateaus on lids,
+   lashes, nostrils, ears, neck, hairline: few reference pixels constrain them (lashes are ~10 px at 1024). For each region:
+   zoomed camera (>= 4x pixels), region score, region blind judge, finish to a pass, then a full-face regression check so
+   the centre never slips. Order used: eye (mirror to the other) -> profile (Jade: "lots of low-hanging fruit") -> ear ->
+   hairline/bangs -> jaw-neck/chin -> nose base -> blink.
+8. **Hair is its own specialist job** (separate agent, own folder, delivers a hair.blend plugged in by the face build).
+   Hybrid game hair: opaque cap/back mass + swept round locks with normals from a smooth proxy + thin alpha wisp cards
+   (alpha scissor + alpha-to-coverage + MSAA; no plain alpha blend); scalp cap with alpha hairline; spring bones.
+9. **Expressions last, fitted on the final head** (fitted whole-face keys or Faceit, owned). Blink must be clean.
+
+## Lessons that cost a round each
+- Concept eyes are taller, not wider (width x1.3, height ~x2.6 of a real eye); narrowing the jaw makes an alien wedge.
+- Sphere-blended custom normals on the head = biggest soft-shading win; export without morph normals (Godot darkens).
+- Lash/rim cards must be parented to the Head bone, not the eye bone (they swung with gaze).
+- Profile eye: a view-angle-gated drawn-eye card (anime-game cheat) fixed iris/sclera dE 8-22 -> ~1.
+- Automatic vertex picking for ear relocation failed 3x: choose indices by hand.
+- Shrinking compared area (hair covering face) flatters LPIPS: always read coverage alongside it.
+- Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
+- Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
+
+## Briefing agents
+- Hand art-judgement-heavy face/hair rounds to Fable, told they are an expert professional character artist (hair:
+  expert stylised game-hair artist). One owner per area; face and hair agents never edit each other's files.
+- Brief template: docs/briefs/jade_character_r15_facematch_fable.md. Every brief: goal in Jade's words, refs, canon,
+  bar, house rules (Godot window/size/no_focus=true, render --position 7680,2160, GPU lock, never send real photos,
+  spend cap, no commits: the coordinator commits), checkpoint file, deliverables (glb + viewer button + review page
+  with abswitch flips, version label, newest on top), report format.
+- Relay Jade's feedback to the agents verbatim, including praise.
+
+## Live status: Jade (vibesong), updated 2026-12-04
+- Work dir work/jade_r15 (fit.sh / build17.sh TAG with HAIRBLEND=..., finish.sh, page/publish.py; metric/run15.py,
+  score.py, judge_pairs.py; tools/viewpaint.py, eyepaint.py, sidecard.py, region.py). Checkpoint (read first):
+  engine/checkpoints/jade_char_r15.md. Page http://127.0.0.1:8765/jade_char_r15_local/ ; 3D viewer
+  http://127.0.0.1:8765/jade_char_local/viewer.html (r15 button = latest build). Page server:
+  `python3 -m http.server 8765 --bind 127.0.0.1` from docs/pages.
+- Rounds: r13d (start) -> r15 f6 (diff-render fit, 32/39 cells) -> r16 g6 (mouth corners, new hair, expression keys,
+  29/39) -> r17 h9 (region work: eye cards, profile paint + profile eye cheat, 34/39; front LPIPS .065) -> r18 i1
+  (neck paint; front passes every cell, LPIPS .057; 35/39). Blind judges still pick the render every time (tells: nostril
+  slits/philtrum seam, tear duct, lash wedge, outer corner chip, faceted jaw/V chin, ear shards, hard hairline).
+- Running (r18): face agent on jaw/chin, hand-placed ear (~15 mm forward), lid rim thickness, nose base, blink; hair
+  agent rebuilding hair in work/jade_r15/hair3/ (LOG.md). Spend so far $0.
+- Then: expressions (open mouths too small, no teeth), outfit (open collar, black turtleneck), Max and Charlie with the
+  same method.

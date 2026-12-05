@@ -1,4 +1,6 @@
 ## 2026-12-04 ROUND 12 HANDOFF: READ docs/handoff_2026-12-04_round12.md FIRST
+
+**2026-12-04 r15:** Jade said keep working on Jade 3D. Fable owns the face-match round r15 (brief docs/briefs/jade_character_r15_facematch_fable.md, checkpoint engine/checkpoints/jade_char_r15.md, work/jade_r15). New props viewer: docs/pages/props_local/index.html.
 Jade 3D: turnarounds approved; best model r13d; plan docs/jade_3d_production_plan.md; Jade to choose own pipeline / hire artist / both. Astra paused. Nothing running but the page server.
 
 ## NIGHT 2026-12-03 -> 12-04 (coordinator)

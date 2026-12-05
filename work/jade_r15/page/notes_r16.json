@@ -1,0 +1,25 @@
+{
+ "verdict": "Still not indistinguishable. r16 removed two of the r15 give-aways (the orange triangles at the mouth corners, and the hair covering the cheek and ear in profile) and rebuilt the four expressions, but the written bar is not met: the perceptual score is unchanged (LPIPS .083-.086 against .06), the brow colour got worse where the new hairline uncovers the brow tails, and two fresh blind judges again picked the render in 48 of 48 crops.",
+ "differs": [
+  "Eyelids and lashes: the lids read as layered hard-edged flaps, there is no lash fan, and chips of pale or dark texture sit at the outer corners. This is the judges' first tell in every eye crop.",
+  "Nose and mouth: the nostril and nose-base edge is ragged with a faint seam down the philtrum (new this round, from texturing the nostril interiors), a fleck on the upper lip, and a dark notch at one mouth corner.",
+  "Neck under the chin has a garbled texture block, and the jaw-to-neck edge is still a hard line with a V at the chin.",
+  "Ears are streaked; the front hairline is now about 1.5 cm too wide each side at brow level and exposes reference hair painted into the skin at the temples.",
+  "Expressions: blink closes but the left lid is smudged; the smile is plausible; sing and surprised open the mouth too little and show no teeth.",
+  "Profiles: outline now within the bar, but the profile eye still does not match and the face texture is rough there.",
+  "Skin is smoother than the painting (no freckles by canon, no pore grain)."
+ ],
+ "made": [
+  "Found and fixed the cause of the r15 mouth-corner and torn-lid artefacts: the fit drew the back of the lips and lid folds without back-face culling, Godot culls them. The fit now culls like Godot.",
+  "New hair from a subagent: profiles clear of hair over cheek and ear, parting wedge closed.",
+  "Four fitted expression shapes (x_blink, x_smile, x_sing, x_surprised) on the fitted head, with matching teeth and tongue keys.",
+  "Tried and rejected: the r13d lash ribbon (jagged), fitted alpha lash cards (speckle), and two lid-weighting variants (blotchy or muddy blink)."
+ ],
+ "next": [
+  "Stop fitting the lids and lashes from the pictures. Model a clean lid rim and hand-author lash cards with strand art, then fit only their placement.",
+  "Paint the weakly seen areas by hand or with an image model in UV space (neck, ears, nostrils, temples) instead of filling them from the fit.",
+  "Undo the nostril-interior texturing or sculpt real nostril cavities.",
+  "Sculpt the open-mouth shapes by hand (Faceit or manual) with visible teeth; the fit cannot see inside the mouth.",
+  "Add free-hanging curtain strands in front of the temples so the front hairline matches without re-covering the profiles."
+ ]
+}
