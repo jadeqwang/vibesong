@@ -116,6 +116,14 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
 - Never wrap a script that takes the GPU lock itself (e.g. region2.py -> godot/render.sh) in another lock: it deadlocks
   and blocks every team's renders.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
+- Jade r22 FINAL n5 (2026-12-05; nose, 3/4 eyes, open mouths, neck/tragus merged; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .051/.051, sing/surprised .054/.053.
+  Judges 232/232 on the merge but less sure (eyes 76/74, open mouths 93); a second nose 8x judge on the final got 12/18 (took the drawing for the render in all right 3/4 pairs).
+- A "texture seam" can be geometry (Jade's philtrum seam = a 4 mm trench, under-wing ticks = collapsed nostril-pit fans): section the mesh before building UV islands; also
+  check island-border gutters/bleed (Charlie: per-quad atlas tiles without a gutter streaked every edge; work/charlie_r1/tools/atlasgutter.py).
+- Dump what the eye cards carry: Jade's 3/4 cards held the whole drawn sclera and a third of the iris. Fix = card hole on the drawn limbus + a view-angle uv warp on the
+  eyeball texture (iriswarp23.py, zero at the front) so the foreshortened iris lands on the drawn one. The warp lives in the Godot shader + look json, not in the glb.
+- Open mouths: CC0 library jaw (Blender Studio Human Base Meshes, "Jaw - Stylized") beat hand-tuned teeth in one step; what remains is shading (faceted cavity, grey teeth).
+- Forks may be unable to spawn judges: the lead runs all blind judges on the merged build. Judge confidence varies run to run: compare tells and by-eye sheets too.
 
 - Merging region branches (Jade r20): give every branch its own env switch and freeze shared data files per merge (a branch kept rewriting a zone file the others read).
   A reported clash may already be gone: re-test it on the branches' final recipes before fixing it.

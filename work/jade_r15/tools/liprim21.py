@@ -117,6 +117,16 @@ def rebuild(P, name):
     for r, f in enumerate(FR):           # rings F,E,D,C,B at arc fraction f (0 = A, 1 = G)
         sh = (f ** 1.0) * ((1 - f) ** sk); smax = (1.0 / (1.0 + sk)) ** 1.0 * ((sk / (1.0 + sk)) ** sk); bb = sh / smax
         P[OUT[:, r + 1]] = A + (G - A) * f + n_ * (beta * h[:, 0] * bb)[:, None]
+    if opened and POST and os.environ.get('M23_ROLL'):   # r22 open mouths (unset = m5): the rim texels of rings H, G (fading in F) carry the dark closed-mouth parting line; in an open pose they unrolled into a
+        # 2.5 mm dark-peach band inside the lips + made the opening smaller than drawn. Open poses now ROLL the rim: ring F sits on the drawn opening edge, G and H tuck behind it inside the lip.
+        _rb = float(os.environ.get('M23_ROLL_BACK', 0.0012)); _f0 = FR[0]; _R = Hn.copy()
+        _wt = float(os.environ.get('M23_WIDE', 0)); _dc = np.minimum(Hc[:, 0] - Hc[:, 0].min(), Hc[:, 0].max() - Hc[:, 0]) / float(os.environ.get('M23_WIDE_MM', 0.014))
+        if _wt > 0: _t = _wt * (1 - np.clip(_dc, 0, 1)) ** float(os.environ.get('M23_WIDE_POW', 1.0)); _t = csmooth(_t[:, None], 2)[:, 0]; _R = _R + _t[:, None] * (A - _R)   # M23_WIDE: beside the corners the drawn lip is 1-2 mm thin but the rings A..F spread over 4 mm (peach side walls inside the opening): the rim moves towards the A loop there
+        _ch = A - _R; _h = np.linalg.norm(_ch, axis=1)
+        P[OUT[:, 1]] = _R
+        for r, f in enumerate(FR[1:]):
+            ff = f / _f0; sh = ff * ((1 - ff) ** sk); smax = (1.0 / (1.0 + sk)) * ((sk / (1.0 + sk)) ** sk); P[OUT[:, r + 2]] = A + (_R - A) * ff + n_ * (beta * _h * sh / smax)[:, None]
+        G = _R + scx[:, None] * (-0.7 * _rb * n_ + 0.25 * _rb * e); Hn = _R + scx[:, None] * (-1.6 * _rb * n_ + 0.5 * _rb * e); P[OUT[:, 0]] = G; P[HL] = Hn
     dl = np.minimum(Hc[:, 0] - Hc[:, 0].min(), Hc[:, 0].max() - Hc[:, 0]) / CORN; wb = np.clip((dl - 0.15) / 0.35, 0, 1); wb = wb * wb * (3 - 2 * wb)
     if not opened and float(A_.get('cblend', 1)) > 0:   # closed poses: at the commissure (last 4 mm) the fitted geometry stays: the one-curve H there crossed the A loop (folded rim, hole, gum triangle showing under the corner)
         dl = np.minimum(Hc[:, 0] - Hc[:, 0].min(), Hc[:, 0].max() - Hc[:, 0]) / CORN; wb = np.clip((dl - 0.15) / 0.35, 0, 1); wb = wb * wb * (3 - 2 * wb)

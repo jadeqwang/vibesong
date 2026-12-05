@@ -27,6 +27,7 @@ def islands(me):
     bm.free(); return out
 def setuv(me, u):
     uv = np.zeros(len(me.loops) * 2); lv = np.zeros(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv); uv = np.stack([u[lv], np.full(len(lv), 0.5)], 1); me.uv_layers[0].data.foreach_set('uv', uv.reshape(-1))
+if A.get('lib'): exec(open(f'{W}/tools/mouth23_lib.py').read()); sys.exit(0)   # r22 open mouths (arg lib=PATH.blend; unset = m5): CC0 library teeth / gums / tongue instead of the MakeHuman ones
 # ---------------- teeth
 o = bpy.data.objects['Teeth']; me = o.data; kbs = me.shape_keys.key_blocks; n = len(me.vertices); P = np.zeros(n * 3); kbs[0].data.foreach_get('co', P); P = P.reshape(-1, 3)
 parts = islands(me); thr = 0.0   # MakeHuman teeth: upper teeth = 16 islands of 54-63 verts + the 968-vert gum; lower teeth 21-44 verts + small gum pieces (z does not separate them: curved arches)

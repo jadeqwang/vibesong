@@ -156,6 +156,10 @@ def new_uvs(D):
             for _k in range(5): _row[_INN[:, _k]] = _tt[_k]
             _row[_HL] = 0.0; _g = _R['gum'] & ~lip_line_tris(b)
             uv[_g] = np.stack([SW['inner'][0] - 0.009 + 0.028 * _row[tri[_g]], np.full((int(_g.sum()), 3), SW['inner'][1])], -1)
+    if os.environ.get('N23_ALARUV') and os.path.exists(os.environ['N23_ALARUV']) and len(tri) == 15772:   # r22 nose (tools/alarzone23.py, frozen file): the skin patches beside the nostril wings (alar
+        # crease) stand steep to the uv sphere (sliver uvs: a few texels smeared over millimetres = crack + ticks beside the wing). They get their own overlap-free Tutte islands
+        # (uv stored in the file, embedded on the fitted shape) in the free strip u .012-.16, v .085-.155. Painted whole by tools/nosepaint23.py. Unset = m5 exactly.
+        _az = np.load(os.environ['N23_ALARUV']); uv[_az['alar']] = _az['uv']
     e = D['Eyes']; E = e['V']; et = e['tri']; euv = np.zeros((len(et), 3, 2))
     for s, u0 in ((1, 0.25), (-1, 0.75)):
         vm = E[:, 0] * s > 0; c = E[vm].mean(0); d = E - c; r = np.linalg.norm(d, axis=1) + 1e-9

@@ -26,6 +26,7 @@ if 'look' in sys.argv:   # build stage (after the texture steps, before apply_fi
     L['MH_Tongue'] = dict(shader='paint_mouth', col=[0.74, 0.39, 0.36], dark=[0.20, 0.06, 0.04], form=0.30, form_pow=1.0, depth0=0.0, depth1=1.0, depth_amount=0.85)
     if os.environ.get('M21_MOUTHLOOK'):   # r21 mouth: whiter teeth with less form shade (the drawing shows one bright band), tongue with median groove + soft sheen
         L['MH_Teeth'].update(col=[0.93, 0.90, 0.88], form=0.12); L['MH_Tongue'].update(col=[0.84, 0.47, 0.46], depth_amount=0.75, groove=float(A.get('groove', 0.22)), groove_w=0.07, sheen=float(A.get('sheen', 0.10)))
+    if os.environ.get('M23_LOOK'): import ast; [L[k].update(v) for k, v in ast.literal_eval(os.environ['M23_LOOK']).items()]   # r22 open mouths (unset = m5): look overrides for the library teeth / tongue, e.g. {'MH_Teeth': {'gum_amount': 1.0}}
     json.dump(L, open(lp, 'w'), indent=1); print('MOUTH20 look', TAG, 'cavity swatch + teeth/tongue look written'); sys.exit(0)
 fp = f'{W15}/build/{TAG}_fit.npz'; xp = f'{W15}/build/{TAG}_xkeys.npz'; fb = fp.replace('_fit.npz', '_fit_premouth.npz'); xb = xp.replace('_xkeys.npz', '_xkeys_premouth.npz')
 if not os.path.exists(fb): shutil.copy(fp, fb); shutil.copy(xp, xb)
