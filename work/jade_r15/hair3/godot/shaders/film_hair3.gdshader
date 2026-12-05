@@ -53,6 +53,17 @@ uniform float clump_f = 5.0;         // r10: clumps per UV unit across (hair3: 1
 uniform float clump_len = 6.0;       // r10: clump changes per metre along the strand
 uniform float clump_bias = 0.6;      // r10: 0..1, higher = darker on average
 uniform float mid_gain = 1.0;        // r10: weight of the 3-strand-wide streaks (needs fine_aa > 0)
+uniform float len_amount = 0.0;     // r11: broad soft strand sheen on the camera-facing lengths (gaussian in dot(normal, cam_dir) around len_c: upright surfaces facing the camera), strongly broken up by the strand noise. Needs smooth proxy normals (hair3 gen pn=1). 0 = off = round-10 behaviour
+uniform vec3 ring_dir = vec3(0.0, 0.0, 0.0);   // r11: view-space key direction for the ring band only (zero = cam_dir): a higher key puts the band beside the part instead of on the hairline
+uniform float len_c = 0.6;
+uniform float len_w = 0.2;
+uniform float len_strand = 1.0;
+uniform float len_side = 0.0;       // r11: 0..1 weakens the length sheen on the SIDES of the head (model-space normal x), like ring_side: in profile the whole side mass faces the camera
+uniform vec3 len_color = vec3(0.06, 0.058, 0.062);
+uniform float root_amount = 0.0;    // r11: root shadow: sheen terms (band, length sheen, Kajiya-Kay) and rim fade towards the strand root (1 - UV.y = metres from the root on hair3 meshes: the glTF export flips v; flagged cards / cap / part excluded). 0 = off
+uniform float root_len = 0.035;
+uniform float strand_soft = 0.0;    // r11: 0 = hard strand cells (flat stripes with hard edges in zooms); > 0 blends each strand cell into its neighbour across the strand (1 = fully smooth). Only with fine_aa > 0
+varying float rsv;
 varying vec3 tv;
 varying float cv;
 varying float av;
@@ -81,6 +92,14 @@ float octn(vec2 uv, float lt, float l, float st, float seed, float cpp) { // r10
 	float v0 = mix(vnl(floor(uv.x * exp2(a)) + seed, y, a + seed), 0.5, smoothstep(0.35, 0.8, c0));
 	float v1 = mix(vnl(floor(uv.x * exp2(a + 1.0)) + seed, y, a + 1.0 + seed), 0.5, smoothstep(0.35, 0.8, c0 * 2.0));
 	return mix(v0, v1, f);
+}
+float vsoft(float x, float y, float lvl) { // r11: strand cell value blended across the strand
+	float i = floor(x); float f = smoothstep(0.5 - 0.5 * strand_soft, 0.5 + 0.5 * strand_soft, x - i);
+	return mix(vnl(i, y, lvl), vnl(i + 1.0, y, lvl), f);
+}
+float nested_soft(vec2 uv, float lvl, float c) {
+	float x = uv.x * exp2(lvl); float y = uv.y * strand_stretch;
+	return 0.5 * mix(vsoft(x * 0.5, y, lvl - 1.0), 0.5, smoothstep(0.35, 0.8, c * 0.5)) + 0.3 * mix(vsoft(x * 0.25, y, lvl - 2.0), 0.5, smoothstep(0.35, 0.8, c * 0.25)) + 0.2 * mix(vsoft(x, y, lvl), 0.5, smoothstep(0.35, 0.8, c));
 }
 float nested_aa(vec2 uv, float lvl, float c) { // r10: nested() with each generation faded by its own footprint (c = cells per pixel at lvl)
 	float i = floor(uv.x * exp2(lvl)); float y = uv.y * strand_stretch;
@@ -125,7 +144,8 @@ void fragment() {
 		s = clamp(pow(fine, strand_sharp) * 0.55 * (1.0 + strand_sharp) * 0.5 + mid * 0.27 + clump * 0.18, 0.0, 1.5);
 		if (fine_aa > 0.0) {
 			float cpp = fwidth(uv.x) * exp2(l) * fine_aa;
-			fine = mix(nested_aa(uv, l0, cpp * exp2(l0 - l)), nested_aa(uv, l0 + 1.0, cpp * exp2(l0 + 1.0 - l)), f);
+			if (strand_soft > 0.0) fine = mix(nested_soft(uv, l0, cpp * exp2(l0 - l)), nested_soft(uv, l0 + 1.0, cpp * exp2(l0 + 1.0 - l)), f);
+			else fine = mix(nested_aa(uv, l0, cpp * exp2(l0 - l)), nested_aa(uv, l0 + 1.0, cpp * exp2(l0 + 1.0 - l)), f);
 			mid = octn(uv, l - 1.7, l, 0.6, 11.0, cpp); clump = octn(uv, l - 3.8, l, 0.3, 5.0, cpp);
 			s = clamp(pow(fine, strand_sharp) * 0.55 * (1.0 + strand_sharp) * 0.5 + (0.5 + (mid - 0.5) * mid_gain) * 0.27 + clump * 0.18, 0.0, 1.5);
 		}
@@ -138,10 +158,12 @@ void fragment() {
 	tv = t;
 	cv = cvv;
 	float dd = cvv;
-	ALBEDO = base_color * (1.0 + strand_albedo * (s - 0.5) * 2.0) * dd;
+	rsv = (root_amount > 0.0 && UV.x < 500.0) ? mix(1.0 - root_amount, 1.0, smoothstep(0.0, root_len, 1.0 - UV.y)) : 1.0;
+	if (root_amount > 0.0 && UV.x > 500.0 && UV.x < 1500.0) { rsv = 1.0 - root_amount; }   // r11: the scalp cap is all root: without this it showed as a grey bow-tie between the shadowed lock roots at the hairline centre
+	ALBEDO = base_color * (1.0 + strand_albedo * (s - 0.5) * 2.0) * dd * mix(1.0, rsv, 0.7);
 	ROUGHNESS = 0.9; SPECULAR = 0.05;
 	float fres = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), rim_power);
-	EMISSION = rim_color * rim_amount * fres * dd;
+	EMISSION = rim_color * rim_amount * fres * dd * rsv;
 	vec2 auv = vec2(UV.x, 1.0 - clamp(av, 0.004, 0.996));
 	// r2: comb strands (sharpened by hand) over a smooth translucent fill: alpha-to-coverage turns the fill into real partial coverage, so roots,
 	// curtain edges and tips fade softly instead of ending in a razor edge. av 0.75+ = solid, lower = thinner fill and sparser strands.
@@ -179,7 +201,8 @@ void light() {
 	vec3 t2 = normalize(tv + NORMAL * (spec2_shift + j));
 	float brk = 1.0 + strand_spec * (sn - 0.5) * 2.0;
 	vec3 sp = spec1_color * kk(t1, h, spec1_gloss) * brk + spec2_color * kk(t2, h, spec2_gloss) * (0.5 + sn);
-	float rd = (dot(NORMAL, normalize(cam_dir)) - ring_c) / ring_w;
+	float rd = (dot(NORMAL, normalize(dot(ring_dir, ring_dir) > 0.0001 ? ring_dir : cam_dir)) - ring_c) / ring_w;
 	sp += ring_amount * (1.0 - ring_side * clamp(nxm * nxm, 0.0, 1.0)) * ring_color * exp(-rd * rd) * (1.0 + ring_strand * (sn - 0.5) * 2.0);
-	SPECULAR_LIGHT += spk * cv * sp * smoothstep(-0.5, 0.4, mix(ndl, dot(NORMAL, ls), cam_spec)) * att * LIGHT_COLOR / PI;
+	if (len_amount > 0.0) { float rl = (dot(NORMAL, normalize(cam_dir)) - len_c) / len_w; sp += len_amount * (1.0 - len_side * clamp(nxm * nxm, 0.0, 1.0)) * len_color * exp(-rl * rl) * max(1.0 + len_strand * (sn - 0.5) * 2.0, 0.0); }
+	SPECULAR_LIGHT += spk * cv * rsv * sp * smoothstep(-0.5, 0.4, mix(ndl, dot(NORMAL, ls), cam_spec)) * att * LIGHT_COLOR / PI;
 }
