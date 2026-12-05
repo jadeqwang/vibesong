@@ -31,13 +31,13 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 - **Faces page:** docs/pages/faces_local/index.html. Refresh with tools/update_faces.sh.
   - Pins: docs/pages/faces_local/pin_<char>.txt (jade q10b, max M4, charlie o797).
   - Optional preview_<char>.txt holds "TAG|label".
-- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. Open: max_crown_key, jade_temple_trade, jade_profile_tone.
+- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. Open: max_crown_key, jade_profile_tone.
 - **3D viewer:** docs/pages/jade_char_local/viewer.html.
 
 ## Running now
 | Who | What | Notes |
 |---|---|---|
-| Jade hair r12 (Fable) | work/jade_r15/hair3 | Side-bang lock + temple hairline (fixes the temple trade). Delivers hair3_snap_hm8; coordinator merges into the next face round. |
+| Jade r25 lead (Fable) | work/jade_r15 | Merge hm8 (temple lock) into u5A, ship jade-char-r15-2026-12-05m; forks: lock colour/softness, chin U, eyes, open mouth. Tags round-prefixed. |
 | Max hair r4 | DONE | h4E1 adopted in hair2/hair.blend (picked up by next finish.sh). Crown key h4KE on decision page (max_crown_key). |
 | Charlie Opus cover 8 | until 18:00 | Scores Astra's ast80x first (a bounded outline fit that may pass q34_l). Writes OPUS_HANDOFF.md and touches work/charlie_r1/opus_handoff.done. |
 | Background bash | starts at 18:15 | Waits for opus_handoff.done, then starts tmux astra-charlie (work/charlie_r1/astra_resume.sh) and, 5 minutes later, astra-max (work/max_r1/astra_eyes_resume.sh). It then waits for ASTRA_EXIT5 / ASTRA_EYES_EXIT2 in the logs. |
