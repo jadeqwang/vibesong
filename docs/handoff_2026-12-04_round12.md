@@ -38,4 +38,4 @@ Nothing running except the local page server. Astra (Codex) PAUSED by Jade.
 - playthru repo public: run tools/scan.py before commits.
 
 ## Repos
-vibesong: committed through this handoff (push pending, see below). playthru: clean, in sync with origin.
+vibesong: committed and pushed. playthru: clean, in sync with origin.
