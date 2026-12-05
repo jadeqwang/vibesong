@@ -16,7 +16,8 @@ clean = np.zeros((1024 * Z, 1024 * Z, 3), np.float32); cmask = np.zeros((1024 * 
 SC = float(os.environ.get('IRISR', '1.0')); LS = float(os.environ.get('LIDSHADE', '0.12')); EDGE = float(os.environ.get('EDGE', '1.6'))
 for i in range(2):   # image-left, image-right
     cx, cy, r = [np.float32(q) for q in DI[i]]; r = np.float32(r * SC); m_ = np.zeros(raw.shape[:2], np.uint8); cv2.fillPoly(m_, [np.round(lm[RI[i], :2]).astype(np.int32)], 1); od = m_ | (cv2.dilate(m_, np.ones((7, 7), np.uint8)) & ns)
-    n_, lab = cv2.connectedComponents(od); od = (lab == lab[int(lm[RI[i], 1].mean()), int(lm[RI[i], 0].mean())]).astype(np.uint8); odv = cv2.erode(od, np.ones((5, 5), np.uint8)).astype(np.float32)   # clearly visible part of the opening (off the lash line)
+    n_, lab = cv2.connectedComponents(od); od = (lab == lab[int(lm[RI[i], 1].mean()), int(lm[RI[i], 0].mean())]).astype(np.uint8); odv = cv2.erode(od, np.ones((5, 5), np.uint8)).astype(np.float32)
+    if os.environ.get('E28_VIS'): odv = cv2.GaussianBlur(cv2.erode(od, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(os.environ['E28_VIS']) + 1,) * 2)).astype(np.float32), (0, 0), float(os.environ.get('E28_VISSOFT', '1.2')))   # r25 eyes: keep the drawn lid line / contact shadow out of the iris (dark chord inside the lower limbus = 'second iris ring')   # clearly visible part of the opening (off the lash line)
     pale = (od > 0) & (hsv[..., 1] < 70) & (hsv[..., 2] > 150); scl0 = np.median(ref[pale], 0)
     x0 = int(cx - 3.4 * r); x1 = int(cx + 3.4 * r); y0 = int(cy - 2.6 * r); y1 = int(cy + 2.6 * r); yy, xx = np.mgrid[y0 * Z:y1 * Z, x0 * Z:x1 * Z].astype(np.float32); X = (xx + 0.5) / Z - 0.5; Y = (yy + 0.5) / Z - 0.5
     dx = X - cx; dy = Y - cy; rr = np.sqrt(dx ** 2 + dy ** 2) / r; Ym = (cy + np.abs(dy)).astype(np.float32); dx = dx.astype(np.float32); dy = dy.astype(np.float32); rr = rr.astype(np.float32)   # mirror: the lower half is the uncovered one
@@ -26,7 +27,20 @@ for i in range(2):   # image-left, image-right
         px_ = (cx + q_ * r * np.cos(ang)).astype(np.float32)[None]; py_ = (cy + q_ * r * np.sin(ang)).astype(np.float32)[None]; ok_ = cv2.remap(odv, px_, py_, cv2.INTER_LINEAR)[0] > 0.95; cc_ = cv2.remap(ref, px_, py_, cv2.INTER_LINEAR)[0]; lu_ = cc_.sum(1)
         sel_ = ok_ & (lu_ <= np.percentile(lu_[ok_], 85)) if ok_.sum() > 8 else np.ones_like(ok_); prof[k_] = np.median(cc_[sel_], 0)
     pim = prof[np.clip(np.round(rr / 1.1 * (len(rs_) - 1)), 0, len(rs_) - 1).astype(int)]
-    iris = col * vis + (colm * vm + pim * (1 - vm)) * (1 - vis); wr = np.clip((rr - 0.86) / 0.10, 0, 1)[..., None]; iris = iris * (1 - wr) + pim * wr   # the limbus ring itself from the radial profile (clean edge)
+    iris = col * vis + (colm * vm + pim * (1 - vm)) * (1 - vis)
+    if os.environ.get('E28_VIS'):   # r25 eyes: hidden iris texels are interpolated along the ANGLE at the same radius between the visible texels (the drawn iris is lit, not radially symmetric: the radial profile left a pale crescent); the upper half then mirrors the filled lower half
+        _c28 = (float((cx + 0.5) * Z - 0.5 - x0 * Z), float((cy + 0.5) * Z - 0.5 - y0 * Z)); _R28 = int(1.15 * r * Z); _A28 = 720; _fl = cv2.WARP_POLAR_LINEAR | cv2.INTER_LINEAR
+        _pc = cv2.warpPolar(col, (_R28, _A28), _c28, _R28, _fl); _pv = cv2.warpPolar(vis[..., 0], (_R28, _A28), _c28, _R28, _fl) > 0.9; _pv[:, :8] = True
+        _pf = _pc.copy(); _aa = np.arange(_A28)
+        for _k in range(8, _R28):   # same radius, linear in angle between the visible ends (keeps the dark limbus ring and the stroma gradient; a radial fill smeared stroma over the ring)
+            _m = _pv[:, _k]
+            if _m.all() or _m.sum() < 8: continue
+            _xa = np.concatenate([_aa[_m] - _A28, _aa[_m], _aa[_m] + _A28])
+            for _c in range(3): _pf[~_m, _k, _c] = np.interp(_aa[~_m], _xa, np.tile(_pc[_m, _k, _c], 3))
+        _cf = cv2.warpPolar(_pf, (col.shape[1], col.shape[0]), _c28, _R28, _fl | cv2.WARP_INVERSE_MAP); _base = col * vis + _cf * (1 - vis)
+        _bm = cv2.remap(_base, ((X + 0.5) * Z - 0.5 - x0 * Z).astype(np.float32), ((Ym + 0.5) * Z - 0.5 - y0 * Z).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        iris = np.where((dy < 0)[..., None], col * vis + _bm * (1 - vis), _base)
+    wr = np.clip((rr - 0.86) / 0.10, 0, 1)[..., None]; iris = iris * (1 - wr) + pim * wr   # the limbus ring itself from the radial profile (clean edge)
     scl = scl0[None, None] * (1 - LS * np.clip((-dy / r - 0.2) / 1.0, 0, 1))[..., None]; a = np.clip((1.0 - rr) * r / EDGE + 0.5, 0, 1)[..., None]; a = a * a * (3 - 2 * a)
     eyeim = iris * a + scl * (1 - a)
     if os.environ.get('SKINOUT'):   # variant B (no lid sculpt): outside the drawn opening the eyeball carries CLEAN skin (drawing with lashes/strands inpainted), as the fit did, so a poking eyeball reads as skin

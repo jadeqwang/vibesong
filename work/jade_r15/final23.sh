@@ -24,6 +24,10 @@ fi
 [ -z "$M24_OFF" ] && export M24_CORNER=${M24_CORNER-1} M24_LIPBLEND=${M24_LIPBLEND-1} M24_LIPBLEND_ARGS="${M24_LIPBLEND_ARGS-pw=3 fw=4}" M23_RIMCLEAN_ARGS="${M23_RIMCLEAN_ARGS-mix=0 sig=0.6}"
 # r23 skin (pd10): under-chin / ear-root custom-normal diffusion + neck albedo share (S24_NORM= S24_NECKALB= give back n5)
 export S24_NORM=${S24_NORM-1} S24_NECKALB=${S24_NECKALB--1.0}
+# r25 eyes (r25e6; E28_OFF=1 skips): eyeball texture without the baked lid-line chord (eyeauth20 E28_VIS), 3/4 eyeball limbus under the card ring (warp grow 1.06), canthus normal zone from 11 mm (crease line off the outer corner), look-only second catchlight gated by yaw (paint_eye hl2_*; lead: radius .0175 -> .011, the drawn second highlight is the small one)
+if [ -z "$E28_OFF" ]; then export E28_VIS=${E28_VIS-6} W27_NORM_ARGS="${W27_NORM_ARGS-x0=0.011 x1=0.015 it=60}" E23_WARP_ARGS="${E23_WARP_ARGS-grow=1.06}"
+[ -z "${E28_LOOK+x}" ] && export E28_LOOK="{'painteye': {'hl2_amount': 1.0, 'hl2_u': 0.7383, 'hl2_v': 0.4268, 'hl2_r': 0.011, 'hl2_ax': 1.6, 'hl2_yaw': -20.47}}"
+fi
 # r23 eyes (pc7; E24_OFF=1 skips): tilted iris plane in the eyeball + 3/4 gazes on the drawn limbus (prep, eyecap24), limbus-ellipse card holes, shader warp reduced to a top-up (E24_NOWARP=1 drops it)
 if [ -z "$E24_OFF" ] && [ -z "$E23_OFF" ]; then export E24_CAP=1 E24_ELL=1 E23_HOLEIN=${E24_HOLEIN:-5} E23_HOLESOFT=${E23_HOLESOFT-1.5} E23_WARP_ARGS="${E23_WARP_ARGS-grow=1.0}"; [ -n "$E24_NOWARP" ] && unset E23_WARP; fi
 # r23 skin2 (rd*): rounded lobe web (frozen displacement, tools/lobe25.py) + pore dots (paint_skin pore_amount); S25_LOBE= S25_LOOK= give back q4
@@ -31,8 +35,8 @@ export S25_LOBE=${S25_LOBE-$PWD/build/lobe25_disp_rd1.npz} S25_LOOK="${S25_LOOK-
 # r23 pjaw (rj3; J25_OFF=1 skips): under-jaw / neck-side fairing (jawneck25) + profile chin / under-chin / neck-front back on the drawn profile outlines (profsil re-run) after the r21 neck fairing
 [ -z "$J25_OFF" ] && export J25_PROFSIL=${J25_PROFSIL-1} J25_JAWNECK=${J25_JAWNECK-1}
 # r23 hair r8 (i20) + skinclean hair-exposure source rebuilt on i20 (SKCNPZ; the file is frozen from the first-pass build q8a)
-export HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_hm7n.blend} HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_hm7n.json}   # r24: hm7n (no chest locks; r11 shader); was l10
-export SKCNPZ=${SKCNPZ:-build/skc_hm7n_base.npz}   # r24: exposure source rebuilt on hm7n (was build/skc_i20_base.npz)
+export HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_hm8.blend} HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_hm8.json}   # r25: hm8 (side-bang lock); r24: hm7n (no chest locks; r11 shader); was l10
+export SKCNPZ=${SKCNPZ:-build/skc_hm8_base.npz}   # r25: hm8 source; r24 hm7n: exposure source rebuilt on hm7n (was build/skc_i20_base.npz)
 # r23 open3 (tb8; O26_OFF=1 skips): soft cavity edge (inner-rim mask COLOR.b + paint_skin o26_*), teeth tone / height, tongue seam
 if [ -z "$O26_OFF" ]; then export O26=1 O26_ARGS="${O26_ARGS-tup=1.0 r0=5.4 r1=7.8 cshift=0.2 cw=0.012 lowk=0.35 tsx=1.3}"
 [ -z "${O26_LOOK+x}" ] && export O26_LOOK="{'paint': {'o26_rim': 0.0, 'o26_dr': 0.026, 'o26_dg': 0.0035, 'o26_db': 0.0016, 'o26_a0': 0.05, 'o26_a1': 0.95}, 'MH_Teeth': {'col': [0.89, 0.85, 0.83]}, 'MH_Tongue': {'groove': 0.08, 'groove_w': 0.11, 'dark': [0.19, 0.055, 0.03]}}"
@@ -58,6 +62,8 @@ if [ -z "$R27_OFF" ]; then export R27_EARPAINT=${R27_EARPAINT-$PWD/build/ear27_p
 fi
 # r24 temple (ug7; W27_OFF=1 skips): skin beside the outer eye corners cleaned of baked hair (tools/temple27.py) + canthus crease normal diffusion (tools/templenorm27.py). Costs front lpips ~+.012 until the hair has the drawn side-bang lock there (hair is hair, skin is skin: Jade)
 [ -z "$W27_OFF" ] && export W27_TEMPLE=${W27_TEMPLE-1} W27_NORM=${W27_NORM-1}
+# r25 chin (C28_OFF=1 skips): chin28 top-view rounding
+[ -z "$C28_OFF" ] && export C28_CHIN=${C28_CHIN-1} C28_CHIN_ARGS="${C28_CHIN_ARGS-k=5}"
 (./prep23.sh $T && ./build23.sh $T eyes=1,0 closedcards) > log/build23_$T.log 2>&1
 [ -z "$E24_NOQSMILE" ] && tools/qsmile24.sh $T > log/qsmile24_$T.log 2>&1   # r23 eyes: 3/4 smile shot (own score file; before expr.sh)
 E21_PIV=$PWD/build/${T}_eyepiv.npz merge20/expr.sh $T > log/expr23_$T.log 2>&1

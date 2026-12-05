@@ -56,7 +56,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Latest builds
 | Character | Build | Scores | Agent / recipe |
 |---|---|---|---|
-| Jade | u5A (r24, shipped; faces-page pin still q10b, preview u5A) | 39/39; front .041 (temple clean, lock pending), 3/4 .043/.051, profiles .050/.070 | r24 recipe in checkpoint. Was q10b | 39/39; front .027, 3/4 .049/.052, profiles .056/.076 | `./final23.sh` + tools/pjtone26.py tail. Hair: l10 shipped; next is hm7n. |
+| Jade | r25dA (shipped, pinned) | 39/39; front .028, 3/4 .038/.045, profiles .050/.064 | final23.sh defaults now hm8; keep tag r25d. |
 | Max | M4 | 33/39; 3/4 .072/.071 | Recipe in the max checkpoint (r5/merge). Eyes are Astra's. |
 | Charlie | v810 | 39/39 | ID judge still finds the render (21/23 on t815); re-run on v810. |
 

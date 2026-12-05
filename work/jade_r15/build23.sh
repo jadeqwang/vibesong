@@ -65,6 +65,7 @@ $BL -b ../jade_r13_mh/build/jade_r13d.blend -P tools/apply_fit.py -- $T 2>&1 | g
 [ -n "$O26" ] && [ -n "$O26_LOOK" ] && O24_LOOK="$O26_LOOK" python3 tools/look24.py $T   # r23 open3: look overrides (o26_rim, teeth / tongue tone)
 [ -n "$M27" ] && [ -n "$M27_LOOK" ] && O24_LOOK="$M27_LOOK" python3 tools/look24.py $T   # r24 mouth: look overrides (o26_rim on + cavity colour, tongue fade); after the O26 look line
 [ -n "$R27_LOOK" ] && O24_LOOK="$R27_LOOK" python3 tools/look24.py $T   # r24 ear: paint.ear_* look keys (ear shadow colour)
+[ -n "$E28_LOOK" ] && O24_LOOK="$E28_LOOK" python3 tools/look24.py $T   # r25 eyes: painteye hl2_* (second catchlight, yaw-gated)
 [ -n "$S25_LOOK" ] && python3 tools/look25.py $T   # r23 skin2: paint_skin look overrides (pore_amount); after look24, before the score; unset = q4
 [ -n "$P26_PJTONE" ] && [ -f "$P26_PJTONE" ] && $BL -b build/$T.blend -P tools/pjtone26.py -- apply $T $P26_PJTONE $P26_PJTONE_ARGS 2>&1 | grep -E "^PJTONE26|Error|line [0-9]" | grep -v "$F" | cut -c1-300   # r23 lead3: profile-gated signed under-jaw / side-skin tone (vertex-colour alpha of o24 + look pj_*; frozen file); after sock24 / look steps, before normsmooth24; unset = q8
 [ -n "$S24_NORM" ] && $BL -b build/$T.blend -P tools/normsmooth24.py -- $T ${S24_NORM_ARGS:-do=jaw,earroot} 2>&1 | grep -E "^NORMSMOOTH24|Error|line [0-9]" | grep -v "$F" | cut -c1-300   # r23 skin: custom-normal diffusion on the under-chin shelf (after jawsub / lipsub23, before export_base); unset = n5

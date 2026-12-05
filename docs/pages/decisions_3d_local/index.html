@@ -39,7 +39,7 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 <body>
 <main>
 <h1>3D characters: open decisions</h1>
-<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05g</span></p>
+<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05h</span></p>
 <div id="cards"></div>
 </main>
 <div class="bar"><button id="copy">Copy answers</button><span id="ok"></span></div>
@@ -48,8 +48,8 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 const I = (n, c) => ({src: 'img/' + n + '.jpg', cap: c});
 const CARDS = [
  {id:'jade_profile_tone', who:'Jade · profile shading', title:'Jade profile jaw shading: A (side-view term) or B (shadow from lighting)?',
-  ctx:"A (shipped): texture untouched, a tone term fades in past 50 degrees of turn; profiles .050/.070. B: the jaw shadow painted from the front/3/4 drawings is removed from the texture and the lighting gives it back by surface angle at every view; profiles .054/.076, everything else equal. Neither pops in a full orbit (sheets). A: the lower cheek clears gradually between about 50 and 78 degrees. B: the change follows only the surface. Viewer has a button 'r15 tone B'.",
-  rows:[{lbl:'Orbit left', imgs:[I('jade_tone_orbit_L','A vs B orbit, left')]},{lbl:'Orbit right', imgs:[I('jade_tone_orbit_R','A vs B orbit, right')]}],
+  ctx:"A (shipped): texture untouched, a tone term fades in past 50 degrees of turn; profiles .050/.064 (r25). B: the jaw shadow painted from the front/3/4 drawings is removed from the texture and the lighting gives it back by surface angle at every view; profiles .054/.068, everything else equal. Neither pops in a full orbit (sheets). A: the lower cheek clears gradually between about 50 and 78 degrees. B: the change follows only the surface. Viewer has a button 'r15 tone B'.",
+  rows:[{lbl:'Orbit A', imgs:[I('jade_tone_orbit_L','A (shipped) orbit, r25')]},{lbl:'Orbit B', imgs:[I('jade_tone_orbit_R','B orbit, r25')]}],
   opts:['A: side-view term (better scores)','B: shadow from lighting (no view-dependent term)'], rec:null},
  {id:'max_crown_key', who:'Max · hair', title:'Max crown height in profile: let the hair rise only in side views?',
   ctx:"The drawings disagree: front, 3/4 and back allow about 3 cm of hair above the crown, the profiles want about 6 cm. No single hair shape fits both. Option A keeps one fixed shape (adopted now: shorter nape, crown as front/3/4; profile crown still ~2 cm under the drawing). Option B adds a shape key that raises the crown only as the camera goes side-on (profile whole-head overlap .927 to .946; front and 3/4 identical), so in a game his hair visibly grows a little taller as he turns. Columns: drawing | adopted | adopted + key.",
@@ -81,7 +81,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') { const id = e.target.closest('.card').dataset.id; st[id] = st[id] || {}; st[id].note = e.target.value; save(); } });
 function save(){ localStorage.setItem(KEY, JSON.stringify(st)); }
 document.getElementById('copy').onclick = () => {
-  const lines = ['3D decisions (decisions-3d-2026-12-05g):'];
+  const lines = ['3D decisions (decisions-3d-2026-12-05h):'];
   for (const c of CARDS) { const a = st[c.id] || {}; if (a.pick == null && !a.note) continue;
     lines.push(`- ${c.title} ${a.pick != null ? c.opts[a.pick] : '(no pick)'}${a.note ? ' | ' + a.note : ''}`); }
   navigator.clipboard.writeText(lines.join('\n')).then(() => { document.getElementById('ok').textContent = 'Copied'; });

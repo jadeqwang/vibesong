@@ -209,6 +209,16 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
   with the shots the current keys were built for.
 - Jade r20 FINAL b1 (merge of eyes, mouth, skin, open mouths; hair h12): front LPIPS .046, 3/4 .059/.066, 37/39 cells, judges 166/166 still pick the render.
 
+- Jade r25 FINAL r25dA (2026-12-05; hair hm8 side-bang lock + chin top-view rounding + eye ring / second catchlight; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .038/.045,
+  profiles .050/.064, sing/surprised .055/.054; judges still pick the render (full 24/24 conf 74; temple 17-18/18). Hair on the skin -> real hair gave the front score back (.041 -> .028).
+- A region crop that contains hair moves with every hair swap: diff the crops before blaming a face step. Eye-zoom judges were decided by hair cards at the crop edge in 13-15 of 18 pairs.
+- Overlay the projected mesh contour on drawing and render before refitting a contour: a "wrong shape" can be shading outside a correct contour (front chin strip, open-mouth sides),
+  with the real form error in another section plane (chin trapezoid was in the top view: a depth-only displacement fixed 3/4 without touching the front outline).
+- A softer hair lock is not automatically closer to the drawing (blind A/B with the drawing in the middle tied 15/26: softness cost the thin separate strands). A/B look changes before
+  merging; keep camera-yaw-faded hair out of builds that bones will pose.
+- A second iris ring can be two causes at once: a lid line baked into the eyeball texture, and the eyeball's limbus showing inside a card's drawn limbus. Check which views really have a
+  drawn detail (two catchlights were in one 3/4 view only).
+
 ## Briefing agents
 - Hand art-judgement-heavy face/hair rounds to Fable, told they are an expert professional character artist (hair:
   expert stylised game-hair artist). One owner per area; face and hair agents never edit each other's files.
