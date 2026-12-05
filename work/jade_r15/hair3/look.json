@@ -63,16 +63,16 @@
   "strand_spec": 0.9,
   "strand_sharp": 2.0,
   "strand_shift": 0.07,
-  "spec1_gloss": 55.0,
+  "spec1_gloss": 40.0,
   "base_color": [
    0.085,
    0.075,
    0.071
   ],
   "spec1_color": [
-   0.022,
-   0.0215,
-   0.022
+   0.018,
+   0.0175,
+   0.018
   ],
   "spec2_color": [
    0.004,
@@ -86,8 +86,8 @@
   "cam_spec": 1.0,
   "cam_dir": [
    -0.1,
-   0.85,
-   0.52
+   0.78,
+   0.62
   ]
  }
 }

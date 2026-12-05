@@ -61,6 +61,10 @@ TUCK = tab([(0.9, .62), (1.20, .55), (1.26, .40), (1.30, .22), (1.34, .10), (1.4
 def resample(pl, n):
     pl = np.asarray(pl); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))]); t = np.linspace(0, d[-1], n)
     return np.stack([np.interp(t, d, pl[:, i]) for i in range(3)], 1)
+def resample_r(pl, n, Lr=0.032, nr=7):
+    """like resample, plus nr extra samples in the first Lr metres (r4: the part groove needs short segments at the lock roots)"""
+    pl = np.asarray(pl); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))]); t = np.concatenate([np.linspace(0, Lr, nr + 1)[:-1], np.linspace(Lr, d[-1], n)])
+    return np.stack([np.interp(t, d, pl[:, i]) for i in range(3)], 1)
 def arclen(pl): return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))])
 def lap(pl, it=1, keep=None):
     pl = pl.copy()
@@ -288,7 +292,7 @@ if P['locks']:
             e = float(np.clip(e + r.normal(0, 0.006), 0.0, 0.995)); tier = i % 3
             tz = P['tipz'] + [0.0, 0.07, 0.16][tier] + r.uniform(-0.03, 0.03)
             if tier == 2 and r.uniform() < 0.5: tz = r.uniform(1.25, 1.40)
-            pl = strand(e, P['shell_in'] - 0.003 - 0.002 * tier, tipz=tz, n=40, sway=r.uniform(-0.010, 0.010)); pl = resample(pl, 34)
+            pl = strand(e, P['shell_in'] - 0.003 - 0.002 * tier, tipz=tz, n=40, sway=r.uniform(-0.010, 0.010)); pl = (resample_r(resample(pl, 160), 30) if P.get('groove', 0) else resample(pl, 34))
             wd = r.uniform(0.016, 0.030) * (1.25 if tier == 0 else 1.0)
             add_lock(pl, wd, r.uniform(0.004, 0.0075), side, tag=3, taper=r.uniform(0.18, 0.4), root_taper=0.16, twist=r.uniform(-0.18, 0.18), rootw=P.get('rootw3', 0.3), lift=float(r4.uniform(-0.6, 0.4) * P.get('stag3', 0.0018)))
         # curtain locks (edge lock is the visible face frame)
@@ -419,7 +423,7 @@ if P.get('part', 1):
     for _ in range(3): lf[1:-1] = np.maximum(lf[1:-1], 0.5 * (lf[:-2] + lf[2:]))
     pp = pp + no_ * (lf + P.get('part_lift', 0.0007))[:, None]; pp = lap(pp, 2); hw_ = P.get('part_w', 0.0010) * (1 - 0.4 * sstep(0.03, d_[-1], d_))
     Pg = np.stack([pp + np.array([sx * 1.0, 0, 0]) * hw_[:, None] - (np.abs(sx) * 0.0008) * nout(pp) for sx in (-1, 0, 1)])
-    Ap = P.get('part_a', 0.7) * sstep(0.004, 0.009, d_) * (1 - sstep(d_[-1] * 0.35, d_[-1], d_)) ; Ag = np.stack([Ap * 0.0, Ap, Ap * 0.0])
+    Ap = P.get('part_a', 0.7) * sstep(0.004, 0.009, d_) * (1 - sstep(d_[-1] * 0.22, d_[-1] * 0.8, d_)) ; Ag = np.stack([Ap * 0.0, Ap, Ap * 0.0])
     UVg = np.stack([np.repeat(np.array([3000.0, 3000.02, 3000.04])[:, None], 44, 1), np.repeat(d_[None, :], 3, 0)], -1)
     M.grid(Pg, nout(Pg), UVg, Ag, 11)
 # ------------------------------------------------------------------ scalp cap with soft hairline (head skin, offset; subdivided near the hairline so the alpha ramp is smooth)
@@ -461,13 +465,13 @@ if P.get('hide'):
     kp = ~np.isin(TG, [int(c) for c in str(int(P['hide']))]); F = F[kp]; TG = TG[kp]
 dsk = np.array([bvh_skin.find_nearest(Vector(p))[3] if p[2] > 1.38 else 0.03 for p in V]); V[:, 0] += (P['xoff'] + corr('dxo', V[:, 2])) * sstep(0.004, 0.022, dsk)
 # r4 part groove: near the midline the hair sinks to the scalp over the forehead slope so the part line sits ON the scalp (no parallax in 3/4 views) and the hair swells up either side of it
-if P.get('groove', 1):
+if P.get('groove', 0):
     TGv0 = np.zeros(len(V), int)
     for k_ in range(F.shape[1]): m_ = F[:, k_] >= 0; TGv0[F[m_, k_]] = TG[m_]
-    gw = P.get('gw', 0.012); gi = np.nonzero((np.abs(V[:, 0]) < gw) & (V[:, 1] < -0.03) & (V[:, 2] > 1.565) & (TGv0 != 6) & (TGv0 != 7))[0]
+    gw = P.get('gw', 0.009); gi = np.nonzero((np.abs(V[:, 0]) < gw) & (V[:, 1] < -0.03) & (V[:, 2] > 1.565) & (TGv0 != 6) & (TGv0 != 7))[0]
     for i in gi:
         loc, nr, _, dist = bvh_skin.find_nearest(Vector(V[i])); loc = np.array(loc)
-        g_ = (1 - (abs(V[i, 0]) / gw) ** 1.5) ** P.get('gpow', 2.0) * float(sstep(P.get('g_y1', -0.040), P.get('g_y0', -0.085), V[i, 1])) * P.get('gdepth', 1.0)
+        g_ = (1 - (abs(V[i, 0]) / gw) ** 1.5) ** P.get('gpow', 2.0) * float(sstep(P.get('g_y1', -0.040), P.get('g_y0', -0.085), V[i, 1])) * P.get('gdepth', 1.0) * float(sstep(1.5815, 1.593, V[i, 2]))
         if dist > 0.0016: V[i] = loc + (V[i] - loc) * ((0.0016 + (dist - 0.0016) * (1 - g_)) / dist)
         if TGv0[i] == 11: V[i] = V[i] + np.array(nr) * 0.0012 * g_
     print('R4 groove verts', len(gi))

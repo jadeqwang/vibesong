@@ -34,9 +34,14 @@ uniform float alpha_cut = 0.02;
 uniform float alpha_edge = 0.45;
 uniform float soft_fill = 0.85;        // r2: translucent fill between comb strands
 uniform float soft_lo = 0.10;
+uniform float cam_spec = 1.0;         // r4: 1 = the sheen is lit from a camera-following key (like the painted skin), 0 = world lights
+uniform vec3 cam_dir = vec3(-0.078, 0.669, 0.739);   // view-space direction to that key (= the world key as seen by the front camera)
+uniform float cap_dark = 0.55;        // r4: scalp cap / root gradient albedo factor (root shadow, no grey sheen)
+uniform vec3 part_color : source_color = vec3(0.47, 0.31, 0.25);   // r4: skin-coloured part line (UV.x >= 2500)
 varying vec3 tv;
 varying float av;
 varying float sn;
+varying float spk;
 float h1(float x) { return fract(sin(x * 127.1) * 43758.5453); }
 float vn(vec2 p) { // value noise, cell = one strand across, smooth along
 	float i = floor(p.x); float j = floor(p.y); float f = p.y - j; f = f * f * (3.0 - 2.0 * f);
@@ -108,7 +113,10 @@ void fragment() {
 	float al = max(comb_s * smoothstep(0.02, 0.30, av + comb * 0.2), fill);
 	float A = av > 0.985 ? 1.0 : clamp(al + dz * 0.11 * step(0.02, al) * step(al, 0.98), 0.0, 1.0);
 	// r3: scalp cap (flagged by UV.x >= 500): soft root gradient, unsharpened fine comb only modulates it (no comb teeth at the hairline)
-	if (UV.x > 500.0 && av <= 0.985) { float gcap = pow(smoothstep(0.0, 0.97, av), 1.25); A = clamp(gcap * (0.72 + 0.56 * comb) + dz * 0.09 * step(0.02, gcap), 0.0, 1.0); }
+	spk = 1.0;
+	if (UV.x > 2500.0) { A = clamp(av + dz * 0.08 * step(0.02, av), 0.0, 1.0); ALBEDO = part_color; EMISSION = vec3(0.0); spk = 0.0; }   // r4: part line, skin tint, no sheen
+	else if (UV.x > 1500.0) { A = clamp(av + dz * 0.10 * step(0.02, av) * step(av, 0.97), 0.0, 1.0); spk = 0.35; }   // r4: fine hair cards (sideburn, flyaways): pure soft alpha, no comb
+	else if (UV.x > 500.0) { spk = 0.15; ALBEDO *= cap_dark; if (av <= 0.985) { float gcap = pow(smoothstep(0.0, 0.97, av), 1.25); A = clamp(gcap * (0.93 + 0.14 * comb) + dz * 0.09 * step(0.02, gcap), 0.0, 1.0); } }
 	// Godot only passes alpha through to coverage when ALPHA_ANTIALIASING_EDGE is written, and then sharpens it to (a - edge) / max(fwidth(a), 1e-4) + 0.5.
 	// Feeding edge + (A - 0.5) * 1e-4 makes that expression return A itself: smooth partial coverage, no alpha blend, no sorting.
 	if (A <= 0.004) discard;
@@ -125,11 +133,12 @@ void light() {
 	float d = clamp((ndl + wrap) / (1.0 + wrap), 0.0, 1.0);
 	float att = mix(1.0, ATTENUATION, shadow_amount);
 	DIFFUSE_LIGHT += d * att * LIGHT_COLOR / PI;
-	vec3 h = normalize(LIGHT + VIEW);
+	vec3 ls = normalize(mix(LIGHT, normalize(cam_dir), cam_spec));
+	vec3 h = normalize(ls + VIEW);
 	float j = (sn - 0.5) * 2.0 * strand_shift;
 	vec3 t1 = normalize(tv + NORMAL * (spec1_shift + j));
 	vec3 t2 = normalize(tv + NORMAL * (spec2_shift + j));
 	float brk = 1.0 + strand_spec * (sn - 0.5) * 2.0;
 	vec3 sp = spec1_color * kk(t1, h, spec1_gloss) * brk + spec2_color * kk(t2, h, spec2_gloss) * (0.5 + sn);
-	SPECULAR_LIGHT += sp * smoothstep(-0.5, 0.4, ndl) * att * LIGHT_COLOR / PI;
+	SPECULAR_LIGHT += spk * sp * smoothstep(-0.5, 0.4, mix(ndl, dot(NORMAL, ls), cam_spec)) * att * LIGHT_COLOR / PI;
 }
