@@ -155,12 +155,12 @@ def build_disp():
 build_disp()
 
 # ------------------------------------------------------------------ authored curtain edge guide K (right side)
-K_UP = np.array([(0.003, -0.090, 1.584), (0.015, -0.104, 1.585), (0.027, -0.113, 1.580), (0.035, -0.118, 1.567), (0.039, -0.120, 1.551), (0.045, -0.117, 1.536),
-                 (0.052, -0.110, 1.522), (0.059, -0.099, 1.509), (0.068, -0.082, 1.497), (0.078, -0.058, 1.488), (0.087, -0.032, 1.485), (0.095, -0.006, 1.491),
-                 (0.102, 0.024, 1.494), (0.105, 0.046, 1.485), (0.105, 0.062, 1.472)])
-K_BACK = np.array([(0.105, 0.062, 1.472), (0.100, 0.070, 1.452), (0.086, 0.068, 1.425), (0.058, 0.056, 1.398), (0.050, 0.056, 1.372), (0.055, 0.075, 1.34), (0.062, 0.10, 1.30),
+K_UP = np.array([(0.002, -0.094, 1.5785), (0.013, -0.106, 1.5790), (0.027, -0.113, 1.5765), (0.036, -0.118, 1.5670), (0.040, -0.120, 1.552), (0.043, -0.118, 1.537),
+                 (0.047, -0.111, 1.523), (0.055, -0.100, 1.509), (0.068, -0.082, 1.497), (0.078, -0.058, 1.488), (0.087, -0.032, 1.485), (0.095, -0.006, 1.491),
+                 (0.103, 0.030, 1.495), (0.106, 0.056, 1.489), (0.106, 0.074, 1.474)])
+K_BACK = np.array([(0.106, 0.074, 1.474), (0.101, 0.081, 1.452), (0.087, 0.079, 1.425), (0.060, 0.064, 1.398), (0.050, 0.058, 1.372), (0.055, 0.075, 1.34), (0.062, 0.10, 1.30),
                    (0.066, 0.115, 1.25), (0.068, 0.118, 1.15), (0.066, 0.115, 1.05)])
-K_FRONT = np.array([(0.105, 0.062, 1.472), (0.101, 0.066, 1.445), (0.094, 0.052, 1.41), (0.091, 0.032, 1.385), (0.094, 0.004, 1.36), (0.100, -0.030, 1.335), (0.104, -0.062, 1.30),
+K_FRONT = np.array([(0.106, 0.074, 1.474), (0.102, 0.079, 1.447), (0.095, 0.068, 1.412), (0.091, 0.038, 1.385), (0.094, 0.004, 1.36), (0.100, -0.030, 1.335), (0.104, -0.062, 1.30),
                     (0.107, -0.088, 1.26), (0.108, -0.105, 1.21), (0.106, -0.112, 1.16), (0.102, -0.112, 1.115)])
 def cr(pts, n):
     """centripetal-ish Catmull-Rom through pts, resampled to n"""
@@ -194,7 +194,7 @@ def grid_normals(Pg, sign):
 def tip_alpha(pl, fade=0.07, lo=0.38):
     d = arclen(pl); return 1 - (1 - lo) * sstep(d[-1] - fade, d[-1], d)
 
-def add_sheet(strands, side, tag, u0=0.0, fade=0.08, lo=0.35):
+def add_sheet(strands, side, tag, u0=0.0, fade=0.08, lo=0.35, edge_lo=None):
     Pg = np.stack(strands)
     if side < 0: Pg = mirror(Pg)
     ns, nr = Pg.shape[:2]
@@ -203,9 +203,10 @@ def add_sheet(strands, side, tag, u0=0.0, fade=0.08, lo=0.35):
     u = np.maximum(w, wmax * 0.6)
     UV = np.stack([np.repeat((u0 + u / UW)[:, None], nr, 1), np.stack([arclen(s) for s in Pg])], -1)
     A = np.stack([tip_alpha(s, fade, lo) for s in Pg])
+    if edge_lo is not None: A[0] = np.minimum(A[0], edge_lo); A[1] = np.minimum(A[1], 0.5 + 0.5 * edge_lo)
     M.grid(Pg, grid_normals(Pg, side), UV, A, tag, flip=(side < 0))
 
-def add_lock(pl, width, thick, side, tag, lift=0.0, taper=0.30, root_taper=0.06, round_=0.75, fade=0.05, lo=0.55, m=5, twist=0.0, nfn=None):
+def add_lock(pl, width, thick, side, tag, lift=0.0, taper=0.30, root_taper=0.06, round_=0.75, fade=0.05, lo=0.55, m=5, twist=0.0, nfn=None, edge_lo=None):
     """arched strip swept along pl (already on the right side unless side<0 -> mirrored at the end). width/thick scalars or arrays"""
     pl = np.asarray(pl, float); n = len(pl); d = arclen(pl); L = d[-1]; s = d / L
     t = np.gradient(pl, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True)
@@ -219,10 +220,11 @@ def add_lock(pl, width, thick, side, tag, lift=0.0, taper=0.30, root_taper=0.06,
     for j in range(m):
         off = a[j] * wv / 2
         Pg[j] = pl + (b * np.cos(tw)[:, None] + no * np.sin(tw)[:, None]) * off[:, None] + no * (lift + hv * c[j])[:, None]
-        nn = no + b * (a[j] * round_); Ng[j] = nn / np.linalg.norm(nn, axis=1, keepdims=True)
+        nn = no + b * (a[j] * round_) * sstep(0.0, 0.22, s)[:, None]; Ng[j] = nn / np.linalg.norm(nn, axis=1, keepdims=True)
     u0 = rng.uniform(0, 8)
     UV = np.stack([np.repeat((u0 + a * np.max(wv) / 2 / UW)[:, None], n, 1), np.repeat(d[None, :] + rng.uniform(0, 1), m, 0)], -1)
     A = np.repeat(tip_alpha(pl, fade, lo)[None, :], m, 0)
+    if edge_lo is not None: A = np.minimum(A, (edge_lo + (1 - edge_lo) * (1 - np.abs(a) ** 2.0))[:, None])
     Pg[..., 0] = np.maximum(Pg[..., 0], 0.0004)
     if side < 0: Pg = mirror(Pg); Ng = mirror(Ng)
     M.grid(Pg, Ng, UV, A, tag, flip=(side > 0))
@@ -245,11 +247,11 @@ KB = skin_clear(KB); KB[40:] = collide(KB[40:], 0.007); KF = skin_clear(KF); KF[
 
 def sheet_strand(bw, inset=0.0):
     """curtain sheet: blend from the edge guide (bw=0) to the first shell strand (bw=1), matched by height below the ear, by arclength above"""
-    S = strand(0.0, inset, n=200); iz = int(np.argmin(np.abs(S[:, 2] - 1.472)))
+    S = strand(0.0, inset, n=200); iz = int(np.argmin(np.abs(S[:, 2] - 1.474)))
     Su = resample(S[:iz + 1], 40); Sl = resample(S[iz:], 50)[1:]
     Ku, Kl = KB[:40], KB[40:]
     # lower part matched by z
-    zl = np.linspace(1.472, P['tipz'], 51)[1:]
+    zl = np.linspace(1.474, P['tipz'], 51)[1:]
     def byz(pl): o = np.argsort(pl[:, 2]); return np.stack([np.interp(zl, pl[o, 2], pl[o, i]) for i in range(3)], 1)
     w = bw ** 0.8
     up = Ku * (1 - w) + Su * w
@@ -264,7 +266,7 @@ for side in (1, -1):
     add_sheet(sh, side, tag=1, u0=3.0 if side > 0 else 11.0)
     # curtain sheet
     cs = [resample(sheet_strand(b, P['shell_in'] * b), NR) for b in np.linspace(0, 1, 9)]
-    add_sheet(cs, side, tag=2, u0=0.0 if side > 0 else 8.0)
+    add_sheet(cs, side, tag=2, u0=0.0 if side > 0 else 8.0, edge_lo=0.22)
 
 if P['locks']:
     for side in (1, -1):
@@ -277,35 +279,39 @@ if P['locks']:
             if tier == 2 and r.uniform() < 0.5: tz = r.uniform(1.25, 1.40)
             pl = strand(e, P['shell_in'] - 0.003 - 0.002 * tier, tipz=tz, n=40, sway=r.uniform(-0.010, 0.010)); pl = resample(pl, 34)
             wd = r.uniform(0.016, 0.030) * (1.25 if tier == 0 else 1.0)
-            add_lock(pl, wd, r.uniform(0.004, 0.0075), side, tag=3, taper=r.uniform(0.18, 0.4), root_taper=0.16, twist=r.uniform(-0.5, 0.5))
+            add_lock(pl, wd, r.uniform(0.004, 0.0075), side, tag=3, taper=r.uniform(0.18, 0.4), root_taper=0.16, twist=r.uniform(-0.18, 0.18))
         # curtain locks (edge lock is the visible face frame)
         for j, b in enumerate([] if not P['curt'] else [0.05, 0.13, 0.24, 0.37, 0.52, 0.70, 0.88]):
             pl = sheet_strand(b, (P['shell_in'] - 0.003) * b)
             L = arclen(pl); cut = int(np.searchsorted(pl[::-1, 2], [1.36, 1.22, 1.30, 1.12, 1.26, 1.10, 1.18][j])); pl = pl[:len(pl) - cut]
             pl = resample(pl, 46)
-            add_lock(pl, [0.010, 0.016, 0.022, 0.024, 0.026, 0.026, 0.026][j], [0.0045, 0.006, 0.006, 0.0065, 0.007, 0.007, 0.007][j], side, tag=4,
-                     taper=0.25, root_taper=0.10, lift=0.0005 + 0.001 * j)
+            add_lock(pl, [0.014, 0.016, 0.022, 0.024, 0.026, 0.026, 0.026][j], [0.0045, 0.006, 0.006, 0.0065, 0.007, 0.007, 0.007][j], side, tag=4,
+                     taper=0.25, root_taper=0.10, lift=0.0005 + 0.001 * j, edge_lo=(0.18 if j == 0 else None), m=(7 if j == 0 else 5))
         # front panel: one sheet that leaves the mass behind the ear and falls in front of the shoulder (a sheet shades continuously; separate ribbons read as slats)
         if P['front']:
-            G_in = cr([(0.101, 0.058, 1.466), (0.093, 0.047, 1.44), (0.088, 0.030, 1.40), (0.090, 0.008, 1.365), (0.094, -0.022, 1.338), (0.098, -0.055, 1.305), (0.101, -0.082, 1.265), (0.102, -0.100, 1.215), (0.100, -0.108, 1.16), (0.097, -0.108, 1.12)], 60)
-            G_out = cr([(0.103, 0.060, 1.466), (0.112, 0.052, 1.44), (0.120, 0.036, 1.40), (0.124, 0.016, 1.365), (0.130, -0.010, 1.338), (0.135, -0.040, 1.305), (0.137, -0.066, 1.265), (0.136, -0.086, 1.215), (0.132, -0.096, 1.17), (0.128, -0.098, 1.14)], 60)
+            G_in = cr([(0.092, 0.076, 1.468), (0.092, 0.073, 1.44), (0.090, 0.052, 1.403), (0.090, 0.012, 1.366), (0.094, -0.022, 1.338), (0.098, -0.055, 1.305), (0.101, -0.082, 1.265), (0.102, -0.100, 1.215), (0.100, -0.108, 1.16), (0.097, -0.108, 1.12)], 60)
+            G_out = cr([(0.094, 0.080, 1.468), (0.106, 0.077, 1.44), (0.120, 0.054, 1.403), (0.124, 0.020, 1.366), (0.130, -0.010, 1.338), (0.135, -0.040, 1.305), (0.137, -0.066, 1.265), (0.136, -0.086, 1.215), (0.132, -0.096, 1.17), (0.128, -0.098, 1.14)], 60)
             fs = []
             for k, w in enumerate(np.linspace(0, 1, 7)):
                 pl = G_in * (1 - w) + G_out * w; pl[12:] = collide(pl[12:], 0.007, mode='near'); pl[9:] = lap(pl[9:], 4)
                 pl = pl + nout(pl) * 0.004 * np.sin(np.pi * w)                          # slight belly across
                 cut = [0.0, 0.05, 0.02, 0.09, 0.03, 0.10, 0.16][k]; d = arclen(pl); pl = pl[d <= d[-1] * (1 - cut)]
                 fs.append(resample(pl, 40))
-            add_sheet(fs, side, tag=5, u0=5.0 if side > 0 else 13.0, fade=0.07, lo=0.30)
+            add_sheet([f - nout(f) * 0.003 for f in fs], side, tag=5, u0=5.0 if side > 0 else 13.0, fade=0.10, lo=0.25)
+            for k, w in enumerate([0.08, 0.26, 0.44, 0.62, 0.80, 0.94]):
+                pl = G_in * (1 - w) + G_out * w; pl[12:] = collide(pl[12:], 0.007, mode='near'); pl[9:] = lap(pl[9:], 4)
+                pl = pl + nout(pl) * 0.004 * np.sin(np.pi * w); d = arclen(pl); pl = resample(pl[d <= d[-1] * (1 - [0.03, 0.16, 0.0, 0.11, 0.05, 0.22][k])], 40)
+                add_lock(pl, 0.019, 0.0055, side, tag=5, taper=0.5, root_taper=0.12, lift=0.0005 + 0.0006 * (k % 2), fade=0.08, lo=0.45, twist=r.uniform(-0.15, 0.15))
 
 if P['wisps']:
     for side in (1, -1):
         r = np.random.default_rng(int(P['seed']) * 77 + (side > 0))
         Ku = sheet_strand(0.0)[:40]
-        for (i0, i1, off, wd) in [(6, 24, 0.0035, 0.0028), (9, 30, 0.006, 0.0022), (13, 27, 0.0025, 0.002), (17, 36, 0.004, 0.0024)]:
+        for (i0, i1, off, wd) in [(4, 22, 0.0020, 0.0016), (8, 31, 0.0034, 0.0019), (14, 37, 0.0024, 0.0015), (20, 40, 0.0030, 0.0018), (10, 27, 0.0014, 0.0014), (25, 40, 0.0018, 0.0015)]:
             pl = Ku[i0:i1].copy(); t = np.linspace(0, 1, len(pl))[:, None]
-            inw = np.array([-1.0, 0.15, -0.25]); pl = pl + inw * off * (t ** 1.5) + np.array([0, -0.0015, 0]) * np.sin(np.pi * t)
-            pl = skin_clear(resample(pl, 16), 0.002)
-            add_lock(pl, wd, 0.0008, side, tag=8, taper=0.7, root_taper=0.15, round_=0.4, fade=0.02, lo=0.7, m=3)
+            inw = np.array([-1.0, 0.15, -0.25]); pl = pl + inw * off * np.sin(np.pi * t) ** 1.3
+            pl = skin_clear(resample(pl, 20), 0.002)
+            add_lock(pl, wd, 0.0006, side, tag=8, taper=0.25, root_taper=0.25, round_=0.4, fade=0.0, lo=1.0, m=3)
         for q in r.uniform(0.25, 0.95, 7):
             tz = r.uniform(1.12, 1.36); pl = strand(float(q), -0.002 - r.uniform(0, 0.004), tipz=tz, n=60, sway=r.uniform(-0.03, 0.03))
             k0 = int(r.uniform(18, 30)); pl = resample(pl[k0:], 22)
@@ -315,7 +321,7 @@ if P['wisps']:
 def hair_sd(p):
     """signed 'inside the hair-covered scalp' distance (m, + = scalp)"""
     x, y, z = abs(p[0]), p[1], p[2]
-    zh = np.interp(x, [0, .02, .035, .05, .062, .075], [1.5885, 1.5865, 1.5800, 1.5690, 1.5560, 1.5400])           # forehead hairline height
+    zh = np.interp(x, [0, .02, .035, .05, .062, .075], [1.5800, 1.5805, 1.5790, 1.5690, 1.5540, 1.5380])           # forehead hairline height
     ys = np.interp(z, [1.38, 1.40, 1.455, 1.462, 1.478, 1.50, 1.53, 1.56], [0.075, 0.058, 0.058, 0.056, 0.030, -0.020, -0.046, -0.062])   # side hairline (front limit)
     front = (z - zh) * 1.3; sidev = (y - ys)
     return max(front, sidev) if z > 1.50 else sidev
@@ -326,8 +332,8 @@ if P['cap']:
     cp = Vb[used] + Nb[used] * 0.0018; cn = Nb[used]; csd = sd[used]
     # flow: down the scalp away from the part
     dn = np.array([0, 0, -1.0]) - cn * cn[:, 2:3] * -1.0; dn = np.stack([np.sign(cp[:, 0] + 1e-9) * 0.6, np.zeros(len(cp)), -np.ones(len(cp))], 1); dn -= cn * (dn * cn).sum(1, keepdims=True); dn /= np.maximum(np.linalg.norm(dn, axis=1, keepdims=True), 1e-9)
-    az = np.arctan2(cp[:, 0], -(cp[:, 1] - 0.0)); uv = np.stack([az * 0.09 / UW * 5.0, 1.62 - cp[:, 2]], 1)
-    Ac = 0.50 + 0.50 * sstep(-0.006, 0.002, csd)          # alpha-atlas v: sparse comb at the hairline -> solid
+    az = np.arctan2(cp[:, 0], -(cp[:, 1] - 0.0)); uv = np.stack([az * 0.09 / UW * 11.0, 1.62 - cp[:, 2]], 1)
+    Ac = 0.15 + 0.85 * sstep(-0.007, 0.004, csd); Ac = np.maximum(Ac, 1 - sstep(0.004, 0.010, np.abs(cp[:, 0])))          # alpha-atlas v: sparse comb at the hairline -> solid
     b = M.n; M.V.append(cp); M.N.append(cn); M.UV.append(uv); M.FL.append(dn); M.A.append(Ac); M.F.append(np.concatenate([re[ft] + b, -np.ones((len(ft), 1), int)], 1)); M.tag.append(np.full(len(ft), 6)); M.n += len(cp)
 
 # ------------------------------------------------------------------ sideburn wisp + temple baby hairs (thin cards hugging the skin)
@@ -351,6 +357,22 @@ if P['wisps']:
 # ------------------------------------------------------------------ assemble
 V, N, UV, FL, A, F, TG = M.cat()
 dsk = np.array([bvh_skin.find_nearest(Vector(p))[3] if p[2] > 1.38 else 0.03 for p in V]); V[:, 0] += (P['xoff'] + corr('dxo', V[:, 2])) * sstep(0.004, 0.022, dsk)
+wp = (1 - sstep(0.0, 0.032, np.abs(V[:, 0]))) * sstep(1.50, 1.54, V[:, 2]) * (TG_v_ok if False else 1.0)
+Nc = N.copy(); Nc[:, 0] = 0; Nc /= np.maximum(np.linalg.norm(Nc, axis=1, keepdims=True), 1e-9); N = N * (1 - wp[:, None]) + Nc * wp[:, None]; N /= np.linalg.norm(N, axis=1, keepdims=True)
+Fc = np.tile(np.array([0.0, 1.0, 0.0]), (len(V), 1)); Fc -= N * (Fc * N).sum(1, keepdims=True); Fc /= np.maximum(np.linalg.norm(Fc, axis=1, keepdims=True), 1e-9)
+wf = (wp * 0.9)[:, None]; FL = FL * (1 - wf) + Fc * wf; FL /= np.maximum(np.linalg.norm(FL, axis=1, keepdims=True), 1e-9)
+# optional: clear the ear of a newer face build (EARNPZ = npz written by earchk.py with EAROUT=...): verts inside or within 3 mm are pushed out along the ear normal
+if os.environ.get('EARNPZ'):
+    TGv = np.zeros(len(V), int)
+    for k_ in range(F.shape[1]): m_ = F[:, k_] >= 0; TGv[F[m_, k_]] = TG[m_]
+    E_ = np.load(os.environ['EARNPZ']); eb = BVHTree.FromPolygons([tuple(v) for v in E_['V']], [tuple(int(i) for i in p) for p in E_['P']] + [tuple(int(i) for i in p) for p in E_['Q']]); npush = 0
+    for it in range(2):
+        for i in np.nonzero((V[:, 2] > 1.39) & (V[:, 2] < 1.50) & (np.abs(V[:, 0]) > 0.05) & (TGv < 6))[0]:
+            r_ = eb.find_nearest(Vector(V[i]), 0.02)
+            if r_[0] is None: continue
+            loc, nr, _, d = r_; loc = np.array(loc); nr = np.array(nr); ins = (V[i] - loc) @ nr < 0
+            if ins or d < 0.003: V[i] = loc + nr * 0.003; npush += 1
+    print('EARPUSH', npush)
 # skin weights: Head above the collar; spring chains below
 BN = ['Head'] + [f'Spring_Hair{c}{i}' for c in ('SideR', 'BackR', 'BackC', 'BackL', 'SideL', 'FrontL', 'FrontR') for i in (1, 2, 3, 4)]
 Wt = np.zeros((len(V), len(BN)), np.float32)
@@ -358,7 +380,8 @@ z = V[:, 2]; x = V[:, 0]; y = V[:, 1]
 cx = np.array([-0.125, -0.065, 0.0, 0.065, 0.125]); cw = np.exp(-0.5 * ((x[:, None] - cx[None]) / 0.038) ** 2); cw /= cw.sum(1, keepdims=True)
 front = (y < 0.0) & (z < 1.40);
 zj = np.array([1.40, 1.30, 1.20, 1.10]);
-seg = np.stack([sstep(zj[i] + 0.02, zj[i] - 0.02, z) - (sstep(zj[i + 1] + 0.02, zj[i + 1] - 0.02, z) if i < 3 else 0) for i in range(4)], 1)   # weight of chain bone i
+hb = [0.055, 0.03, 0.03, 0.03]
+seg = np.stack([sstep(zj[i] + hb[i], zj[i] - hb[i], z) - (sstep(zj[i + 1] + hb[i + 1], zj[i + 1] - hb[i + 1], z) if i < 3 else 0) for i in range(4)], 1)   # weight of chain bone i
 hw = 1 - seg.sum(1); Wt[:, 0] = hw
 for ci in range(5):
     for i in range(4): Wt[:, 1 + ci * 4 + i] = seg[:, i] * cw[:, ci] * (~front)

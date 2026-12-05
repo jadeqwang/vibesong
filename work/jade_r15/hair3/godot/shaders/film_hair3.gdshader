@@ -32,6 +32,8 @@ uniform float shadow_amount = 0.5;
 uniform float alpha_gain = 1.25;          // >1 thickens the baked strands
 uniform float alpha_cut = 0.02;
 uniform float alpha_edge = 0.45;
+uniform float soft_fill = 0.85;        // r2: translucent fill between comb strands
+uniform float soft_lo = 0.10;
 varying vec3 tv;
 varying float av;
 varying float sn;
@@ -97,10 +99,20 @@ void fragment() {
 	float fres = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), rim_power);
 	EMISSION = rim_color * rim_amount * fres * dd;
 	vec2 auv = vec2(UV.x, 1.0 - clamp(av, 0.004, 0.996));
-	ALPHA = av > 0.985 ? 1.0 : clamp(texture(albedo_tex, auv).a * alpha_gain, 0.0, 1.0);
-	ALPHA_SCISSOR_THRESHOLD = alpha_cut;
-	ALPHA_ANTIALIASING_EDGE = alpha_edge;
-	ALPHA_TEXTURE_COORDINATE = auv * vec2(textureSize(albedo_tex, 0));
+	// r2: comb strands (sharpened by hand) over a smooth translucent fill: alpha-to-coverage turns the fill into real partial coverage, so roots,
+	// curtain edges and tips fade softly instead of ending in a razor edge. av 0.75+ = solid, lower = thinner fill and sparser strands.
+	float comb = clamp(texture(albedo_tex, auv).a * alpha_gain, 0.0, 1.0);
+	float comb_s = clamp((comb - alpha_edge) / max(fwidth(comb), 0.0001) + 0.5, 0.0, 1.0);
+	float fill = soft_fill * smoothstep(soft_lo, 0.78, av);
+	float dz = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
+	float al = max(comb_s * smoothstep(0.02, 0.30, av + comb * 0.2), fill);
+	float A = av > 0.985 ? 1.0 : clamp(al + dz * 0.11 * step(0.02, al) * step(al, 0.98), 0.0, 1.0);
+	// Godot only passes alpha through to coverage when ALPHA_ANTIALIASING_EDGE is written, and then sharpens it to (a - edge) / max(fwidth(a), 1e-4) + 0.5.
+	// Feeding edge + (A - 0.5) * 1e-4 makes that expression return A itself: smooth partial coverage, no alpha blend, no sorting.
+	if (A <= 0.004) discard;
+	ALPHA = 0.5 + (pow(A, 0.6) - 0.5) * 0.0001;
+	ALPHA_ANTIALIASING_EDGE = 0.5;
+	ALPHA_SCISSOR_THRESHOLD = 0.0;   // must be 0: Godot adds it to the edge
 }
 float kk(vec3 t, vec3 h, float gloss) {
 	float th = dot(t, h);

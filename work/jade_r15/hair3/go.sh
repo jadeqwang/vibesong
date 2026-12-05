@@ -4,6 +4,6 @@
 cd /home/jade/Documents/vibesong/work/jade_r15/hair3; T=$1; shift; B=~/opt/blender-4.5.17-linux-x64/blender; F='handlers\|faceit\|arp_\|uvpack'
 [ "$GEN" != "0" ] && $B -b -P gen.py -- $T "$@" 2>&1 | grep -E "^GEN|Error|line [0-9]|Traceback" | grep -v "$F"
 HB=${HB:-$PWD/out/${T}_hair.blend}
-$B -b ../build/h9.blend -P swap.py -- $HB $PWD/out/$T.glb 2>&1 | grep -E "^SWAPPED|Error|line [0-9]" | grep -v "$F"
+$B -b ../build/${BASE:-h9}.blend -P swap.py -- $HB $PWD/out/$T.glb 2>&1 | grep -E "^SWAPPED|Error|line [0-9]" | grep -v "$F"
 godot/render.sh out/$T.glb ${SHOTS:-shots.json} out/${T}_r look.json | grep -iE "error|fail|hair surface" | head -8
 ../.venv/bin/python sheet.py out/${T}_r out/$T 2>&1 | grep -v Warn
