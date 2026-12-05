@@ -53,6 +53,15 @@ for side, sg in (('L', 1.0), ('R', -1.0)):
     gd = csg.dijkstra(G, indices=src, min_only=True, limit=0.05)[idx]; r0, r1 = f('r0', 0.003), f('r1', 0.012); tw = np.clip((gd - r0) / (r1 - r0), 0, 1); tw = tw * tw * (3 - 2 * tw)
     far = np.maximum(np.clip((f('far', 0.012) - dd) / 0.004, 0, 1), np.clip((gd - 0.012) / 0.004, 0, 1));   # 'far from the library' only disqualifies the rim of the zone (skull skin differs between heads), not the concha floor
     zl = P[:, 2] - P[core][:, 2].min(); lob = np.clip((zl - f('lob0', 0.006)) / f('lobw', 0.010), 0, 1); wt = tw * far * (lob * lob * (3 - 2 * lob))   # lobe tip kept (lobe25 fitted it to the drawn lobe)
+    if f('rim', 1) > 0:   # outline guard: verts whose projection lies near the ear's outline in the front and both 3/4 views stay put (those outlines are primary cells)
+        import cv2, math
+        fixed = np.zeros(len(P), bool)
+        for yaw in (0.0, 22.0, -22.0):
+            yr = math.radians(yaw); rr = np.array([math.cos(yr), math.sin(yr), 0.0]); vd = np.array([-math.sin(yr), math.cos(yr), 0.0]); c0 = P.mean(0); u = ((P - c0) @ rr * 10000 + 500).astype(np.int32); v = (500 - (P[:, 2] - c0[2]) * 10000).astype(np.int32); mk = np.zeros((1000, 1000), np.uint8)
+            for fc in F:
+                fc = fc[fc >= 0]; cv2.fillPoly(mk, [np.stack([u[fc], v[fc]], 1)], 1)
+            dt = cv2.distanceTransform(mk, cv2.DIST_L2, 5)[np.clip(v, 0, 999), np.clip(u, 0, 999)] / 10000.0; fixed |= (dt < f('rim0', 0.0015)) & (np.abs(Pn @ vd) < f('rimn', 0.4))   # on the outline AND turning away from the view = a silhouette vertex
+        gs = csg.dijkstra(G[idx][:, idx], indices=np.where(fixed)[0], min_only=True, limit=0.05); g = np.clip((gs - 0.0005) / f('rimw', 0.005), 0, 1); wt = wt * g * g * (3 - 2 * g); rep.append(f'   outline guard: {int(fixed.sum())} silhouette verts fixed, weight > .5 left on {int((wt > 0.5).sum())}')
     X = P.copy(); tree = cKDTree(St)
     sub = A[idx][:, idx]; sdeg = np.maximum(np.asarray(sub.sum(1)).ravel(), 1); NR = int(f('rounds', 60))
     for rnd in range(NR):   # non-rigid ICP: small steps, displacement field smoothed hard at first (stiff), softer later
@@ -65,6 +74,10 @@ for side, sg in (('L', 1.0), ('R', -1.0)):
         for _ in range(20): D = np.where((m | (wt <= 0))[:, None], D, (sub @ D) / sdeg[:, None])
         X = X2 + 0.7 * D
     for _ in range(int(f('post', 0))): X = X + 0.5 * ((sub @ X) / sdeg[:, None] - X) * np.minimum(wt * 2, 1)[:, None]   # plain smoothing pass: keeps the big forms, drops ragged fold lines
+    if f('keepbox', 1) > 0:   # keep the ear's extents (front / 3-4 outline cells): per-axis linear remap of the moved ear back onto the original bounding box, blended by weight
+        mw = wt > 0.05
+        for ax in range(3):
+            a0, a1 = P[mw, ax].min(), P[mw, ax].max(); b0, b1 = X[mw, ax].min(), X[mw, ax].max(); X[:, ax] += ((a0 + (X[:, ax] - b0) * (a1 - a0) / (b1 - b0)) - X[:, ax]) * np.minimum(wt * 2, 1)
     dsp = X - P; mv = np.linalg.norm(dsp, axis=1); rep.append(f'   moved verts {(mv > 1e-5).sum()} mm p50 {np.median(mv[mv > 1e-5]) * 1e3:.2f} p90 {np.percentile(mv, 90) * 1e3:.2f} max {mv.max() * 1e3:.2f} | bbox before {(np.ptp(P, 0) * 1e3).round(1)} after {(np.ptp(X, 0) * 1e3).round(1)}')
-    out_src.append(P); out_disp.append(dsp); np.savez(f'{W}/tmp/r25_ear/fitdbg_{side}.npz', P=P, X=X, St=St, wt=wt)
+    out_src.append(P); out_disp.append(dsp); np.savez(f'{W}/tmp/r25_ear/fitdbg_{side}.npz', P=P, X=X, St=St, wt=wt, F=F)
 np.savez(sys.argv[2], src=np.vstack(out_src), disp=np.vstack(out_disp)); print('EARLIB25 FIT\n' + '\n'.join(rep))

@@ -6,8 +6,8 @@
 # ears, nose-base island and lip swatch are not in the spherical island and are never touched. In the zone the albedo becomes a robust smooth field of the zone's own clean skin:
 # outliers (dark + desaturated = hair residue; pale streaks) are rejected, and the smoothing is done per facing class (soft bins of the normal's y: side / transition / down-facing),
 # so the under-jaw shadow keeps its geometric edge while streaks and blotches inside each class go.
-import sys, os; sys.path.insert(0, '/home/jade/Documents/vibesong/work/jade_r15/tmp/r25_nfill'); sys.path.insert(0, '/home/jade/Documents/vibesong/work/jade_r15/tools')
-import common; TAG = sys.argv[1]; Q = dict(a.split('=') for a in sys.argv[2:] if '=' in a); f = lambda k, d: float(Q.get(k, d))
+import sys, os; sys.path.insert(0, '/home/jade/Documents/vibesong/work/jade_r15/tools')
+import nfill25_common as common; TAG = sys.argv[1]; Q = dict(a.split('=') for a in sys.argv[2:] if '=' in a); f = lambda k, d: float(Q.get(k, d))
 import numpy as _np, cv2 as _cv
 _pt = f'/home/jade/Documents/vibesong/work/jade_r15/build/{TAG}_tex_final.png'; _bk = _pt.replace('.png', '_prenfill25.png')
 if os.path.exists(_bk): _cv.imwrite(_pt, _cv.imread(_bk, _cv.IMREAD_UNCHANGED))
@@ -40,6 +40,27 @@ bad = cv2.dilate(bad.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIP
 F1 = field(clean * (~bad), f('sg2', 26)); m = cv2.GaussianBlur(bad.astype(np.float32), (0, 0), f('feather', 3.0)); m = np.clip(m * 1.6, 0, 1)
 if f('all', 0) > 0: m = np.maximum(m, f('all', 0) * sub)          # optional: extra even-out of the whole neck sub-zone
 amt = f('amt', 1.0); wz_ = wz * m; out = tex * (1 - wz_[..., None] * amt) + F1 * (wz_[..., None] * amt)
+# ---- optional frozen low-frequency tone gain for the neck / behind-the-jaw sub-zone (the drawn profiles shade it darker and browner than the model's albedo x light):
+#   solve=TAGR gainout=FILE : gain = blurred drawing / blurred Godot render of TAGR (metric/out/TAGR/head_profile_*.png; linear rgb; skin in both), sampled at the texels the
+#   profile cameras face, low-passed in texel space, limited to the sub-zone; saved to FILE. gain=FILE : apply a saved gain (in a build: FROZEN file, never re-solved).
+def solve_gain(tagr):
+    acc = np.zeros((H, W, 3), np.float32); wacc = np.zeros((H, W), np.float32); P = T(Pi[cov]); SGI = f('gsg', 22)
+    for v in ('head_profile_l', 'head_profile_r'):
+        cam_, B_, _ = cam_of(v); _, pix, _ = project(P, cam_, 1024); pix = pix.cpu().numpy(); nzv = Ni[cov] @ B_.cpu().numpy()[2]
+        d_ = cv2.resize(cv2.imread(f'{R2}/{v}.png'), (1024, 1024), interpolation=cv2.INTER_AREA); r_ = cv2.resize(cv2.imread(f'{W15}/metric/out/{tagr}/{v}.png'), (1024, 1024))
+        M = cv2.erode((cmasks(d_)['skin'] & cmasks(r_)['skin']).astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32)
+        num = cv2.GaussianBlur(lin(d_ / 255.0).astype(np.float32) * M[..., None], (0, 0), SGI); den = cv2.GaussianBlur(lin(r_ / 255.0).astype(np.float32) * M[..., None], (0, 0), SGI); bm = cv2.GaussianBlur(M, (0, 0), SGI)
+        x = np.clip(pix[:, 0].round().astype(int), 0, 1023); y = np.clip(pix[:, 1].round().astype(int), 0, 1023); ins = (pix[:, 0] > 2) & (pix[:, 0] < 1021) & (pix[:, 1] > 2) & (pix[:, 1] < 1021)
+        g = num[y, x] / np.maximum(den[y, x], 1e-4); wv = sstep(0.3, 0.6, nzv) * (bm[y, x] > 0.3) * ins
+        gm = np.zeros((H, W, 3), np.float32); wm = np.zeros((H, W), np.float32); gm[cov] = g * wv[:, None]; wm[cov] = wv; acc += gm; wacc += wm
+        print(f'NFILL25 gain {v}: texels {int((wv > 0.5).sum())} median gain bgr {np.median(g[wv > 0.5], 0).round(3)}')
+    wg = (wz * sub * np.clip(wacc, 0, 1)).astype(np.float32); G = acc / np.maximum(wacc[..., None], 1e-6)
+    Gs, dn = nblur(G, wg, f('gsgt', 24)); wsoft = cv2.GaussianBlur(wg, (0, 0), 10); Gf = 1 + (np.clip(Gs, f('gmin', 0.6), f('gmax', 1.2)) - 1) * (wsoft * (dn > 0.02))[..., None]
+    return Gf.astype(np.float32)
+Gf = None
+if Q.get('solve'): Gf = solve_gain(Q['solve']); np.savez_compressed(Q['gainout'], gain=Gf.astype(np.float16)); print('NFILL25 gain saved', Q['gainout'], 'range', float(Gf.min()), float(Gf.max()))
+elif Q.get('gain'): Gf = np.load(Q['gain'])['gain'].astype(np.float32)
+if Gf is not None: out = srgb(lin(out) * (1 + (Gf - 1) * f('gamt', 1.0)))
 raw2 = raw.copy(); raw2[..., :3] = (out * 255).clip(0, 255).round().astype(np.uint8); cv2.imwrite(pt, raw2)
 ch = (np.abs(raw2[..., :3].astype(int) - raw[..., :3].astype(int)).max(2) > 2)
 print(f'NFILL25 {TAG} zone texels {int((wz > 0.5).sum())} sources {int(clean.sum())} outliers in zone {int((bad & (wz > 0.5)).sum())} changed {int(ch.sum())} ear_top {ear_top:.3f} ear_bot {ear_bot:.3f} channels {raw.shape[2]}')

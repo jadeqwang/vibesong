@@ -33,6 +33,8 @@ export S25_LOBE=${S25_LOBE-$PWD/build/lobe25_disp_rd1.npz} S25_LOOK="${S25_LOOK-
 # r23 hair r8 (i20) + skinclean hair-exposure source rebuilt on i20 (SKCNPZ; the file is frozen from the first-pass build q8a)
 export HAIRBLEND=${HAIRBLEND:-$PWD/build/hair3_snap_i20.blend} HAIRLOOK=${HAIRLOOK:-$PWD/build/hair3_look_snap_i20.json}
 [ -f build/skc_i20_base.npz ] && export SKCNPZ=${SKCNPZ:-build/skc_i20_base.npz}
+# r23 nfill (rn*; K25_OFF=1 = q8): exposed side skin clean (tools/nfill25.py) + frozen neck-side tone gain
+[ -z "$K25_OFF" ] && export K25_NFILL=1 K25_NFILL_ARGS="${K25_NFILL_ARGS-gain=$PWD/build/nfill25_gain_rn3.npz}"
 (./prep25_nfill.sh $T && ./build25_nfill.sh $T eyes=1,0 closedcards) > log/build25n_$T.log 2>&1
 [ -z "$E24_NOQSMILE" ] && tools/qsmile24.sh $T > log/qsmile24_$T.log 2>&1   # r23 eyes: 3/4 smile shot (own score file; before expr.sh)
 E21_PIV=$PWD/build/${T}_eyepiv.npz merge20/expr.sh $T > log/expr25n_$T.log 2>&1
