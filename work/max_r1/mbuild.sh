@@ -5,6 +5,8 @@ F='handlers\|faceit\|arp_\|uvpack'; G='^W0|^I0|^INFO|^WARNING|^E0|^===|third_par
 [ "$FR" != "$T" ] && for f in fit.npz tex.png etex.png vis.npz; do cp build/${FR}_$f build/${T}_$f; done
 flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/export_fit.py $T 2>&1 | grep -E "^EXPORT|Error|line [0-9]"
 flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/eyepaint.py $T fresh eyes=1,0 2>&1 | grep -E "Error|line [0-9]"
+[ -n "$EYETEX" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/eyetex.py $T 2>&1 | grep -E "^EYETEX|Error|line [0-9]"
+[ -n "$EYEAUTH" ] && nice .venv/bin/python tools/eyeauth.py $T 2>&1 | grep -E "^EYEAUTH|Error|line [0-9]"
 [ "$VP" != "none" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/viewpaint.py $T $VP 2>&1 | grep -E "Error|line [0-9]"
 [ "$4" != "noside" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/sidecard.py $T 2>&1 | grep -E "Error|line [0-9]"
 nice ~/opt/blender-4.5.17-linux-x64/blender -b build/m1.blend -P tools/apply_fit.py -- $T 2>&1 | grep -E "^APPLIED|Error|line [0-9]" | grep -v "$F" | cut -c1-300

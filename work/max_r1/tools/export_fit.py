@@ -1,5 +1,5 @@
 # export_fit.py TAG : fit state -> build/TAG_apply.npz for Blender (tools/apply_fit.py) + look json for Godot (SH light) + final textures (unseen texels filled)
-import sys; sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tools')
+import sys, os; sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tools')
 from fitlib import *
 TAG = sys.argv[1]; st = dict(np.load(f'{W15}/build/{TAG}_fit.npz')); S = Scene(f'{W15}/build/r13d_base.npz')
 b = S.D['Body']; e = S.D['Eyes']
@@ -42,7 +42,7 @@ filled = filled * (1 - hm) + np.array([24, 22, 24], np.float32) * hm
 def sw(c, col):
     x, y = int(c[0] * W), int((1 - c[1]) * H); filled[y - 40:y + 40, x - 40:x + 40] = col
 neck = tex[int(H * (1 - 0.30)):int(H * (1 - 0.24)), int(W * 0.47):int(W * 0.53)].reshape(-1, 3); neck_col = np.median(neck, 0)
-sw(SW['body'], neck_col); sw(SW['eyebag'], (208, 208, 224)); sw(SW['inner'], (33, 36, 97))
+sw(SW['body'], neck_col); sw(SW['eyebag'], (208, 208, 224)); sw(SW['inner'], (30, 38, 74))   # r2 (from Jade r18): dark warm brown nostril interiors
 # r16 hand retouch in UV space (image coords, v from the top): lid-fold blotch on the left lid, sclera-white baked into the skin at the right outer corner, smear above it
 RETOUCH = []   # Max: Jade's r16 UV retouch ellipses removed (they mark her texture defects)
 f8 = filled.clip(0, 255).astype(np.uint8); rm = np.zeros((H, W), np.uint8)
@@ -53,7 +53,7 @@ cv2.imwrite(f'{W15}/build/{TAG}_tex_final.png', f8)
 et = cv2.imread(f'{W15}/build/{TAG}_etex.png'); cv2.imwrite(f'{W15}/build/{TAG}_etex_final.png', et)
 cv2.imwrite(f'{W15}/build/{TAG}_tex_known.jpg', cv2.resize((known * 255).astype(np.uint8), (1024, 512)))
 look = {"_env": {"paint": True, "tonemap": "linear", "exposure": 1.0, "white": 1.0, "ssao": False, "eye_tex": ""}, "paint": {"sh": st['sh'].tolist()},
-        "hair": json.load(open(f'{W15}/godot/look_d.json'))['hair']}
+        "hair": json.load(open(os.environ.get('HAIRLOOK') or f'{W15}/godot/look_d.json'))['hair']}   # r2: HAIRLOOK=hair2/look.json for the round-2 hair
 json.dump(look, open(f'{W15}/build/{TAG}_look.json', 'w'), indent=1)
 # cameras + gaze per reference view, as Godot shots
 shots = []

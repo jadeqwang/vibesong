@@ -132,7 +132,9 @@ func _build_materials():
 			match cls:
 				"paint": m = _mat("paint_skin", tex)
 				"painteye": m = _mat("paint_eye", tex)
-				"paintlash": m = _mat("paint_lash", tex)
+				"paintlash":
+					m = _mat("paint_lash", tex)
+					if E.get("hide_lash", false): mi.visible = false   # r2 debug: look _env.hide_lash hides the eye cards
 				"skin": m = _mat("film_skin", tex, {"base_tint": Color.WHITE if has_tex else col})
 				"eye": m = _mat("film_eye", eye_tex if eye_tex else tex)
 				"flat": m = _mat("film_flat", null, {"tint": col})

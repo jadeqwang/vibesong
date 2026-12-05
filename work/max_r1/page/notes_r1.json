@@ -1,0 +1,20 @@
+{
+ "changed": [
+  "Blockout: Hunyuan3D v3.1 multi-view (6 drawings) beat Rodin and Tripo on overlay score (skin IoU front .92, 3/4 .87/.82, profile .73/.74); fal spend about $1.33.",
+  "Male MakeHuman base (rig, 34 expression keys, eyes, teeth) built with Jade's r13 tools and wrapped onto the blockout with Max's own landmarks.",
+  "Same bar as Jade, measured against Max's reference floor (0.5-0.8 % landmark RMS in the primary views).",
+  "Differentiable-render fit (geometry + 4K texture) then Jade's authored eye pass (front-projected periocular paint + lash/rim cards) and the profile side-eye cards.",
+  "Hair by a separate hair agent: 142 tapered spiky locks + inner mass + alpha scalp cap; whole-head silhouette IoU .89-.93."
+ ],
+ "open": [
+  "Front passes every cell except LPIPS (.063 vs .06). 3/4 views fail on LPIPS (.100/.117), iris (9.6/13) and sclera (11/29): the stylised shallow eyeball shows past the outer lid corner in 3/4 right, and the front-projected eye cards break up at 3/4.",
+  "Blind judges picked the render 46/46: specks and smears at the nostrils and eye corners, neck seams, ragged ears.",
+  "Profiles: LPIPS .14 without profile paint; Jade's profile paint gets them to .10 but costs the front .013 for Max (his profile drawings disagree with the front more than Jade's), so it is off in this build (m13 is the variant with it).",
+  "Expressions are plain fitted key weights: sing and q34 views are rough. Outfit not started (male body placeholder on Jade's r12 skeleton).",
+  "Cameras: the solved ortho zoom differs by view (front .44, profile .49-.51): the head's proportions are still off against the drawings, which also limits the hair silhouette."
+ ],
+ "experiment": [
+  "Opus ran the same process Fable runs on Jade, reusing Jade's code. Reaching Jade's r15-r16 level took one session: front LPIPS .063 here vs Jade r15 f6 .080, r18 i1 .057; 3/4 .100/.117 vs Jade r16 .083/.086.",
+  "Hard parts: the tools carry many Jade-specific constants (pixel landmarks, UV retouch spots, head frame, eye ellipses) that silently mis-fire on a new face; the fit diverged once with free eyes; several metric artefacts (lips mask, profile eye) needed fixing before the numbers meant anything."
+ ]
+}

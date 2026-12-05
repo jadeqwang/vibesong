@@ -45,8 +45,9 @@ for v in ('head_profile_l', 'head_profile_r'):
     cards.append(dict(P=Pg[used], uv=uv[used], tri=remap[tris], rgba=np.dstack([rgb4, (a4 * 255).astype(np.uint8)]), n=nv))
     print('SIDECARD', v, 'verts', len(used), 'tris', len(tris), 'crop', (x0, y0, x1, y1), 'facing', nv.round(2), flush=True)
 H0, W0 = atlas.shape[:2]; Hn = max([H0] + [c_['rgba'].shape[0] for c_ in cards]); Wn = W0 + sum(c_['rgba'].shape[1] for c_ in cards); A2 = np.zeros((Hn, Wn, 4), np.uint8); A2[:H0, :W0] = atlas
-uv0 = lz['uv'].copy(); uv0[:, 0] = np.clip(uv0[:, 0] * W0 / Wn, 0, 0.9995); uv0[:, 1] = 1 - (1 - uv0[:, 1]) * H0 / Hn
-V = [lz['V']]; TR = [lz['tri']]; UV = [uv0]; NR = [np.tile(np.array([[0.0, 0.0, 1.0]]), (n0, 1))]; XB = [lz['xb']]; FO = [lz['follow']]; FI = [lz['fi']]; FW = [lz['fw']]; o = n0; xo = W0
+uv0 = lz['uv'].copy(); k0 = np.floor(uv0[:, 0]); uv0[:, 0] = np.clip((uv0[:, 0] - k0) * W0 / Wn, 0, 0.9995) + k0   # r2: integer part = card kind (0 front, 2 per-view 3/4)
+uv0[:, 1] = 1 - (1 - uv0[:, 1]) * H0 / Hn
+V = [lz['V']]; TR = [lz['tri']]; UV = [uv0]; NR = [lz['nrm'] if 'nrm' in lz else np.tile(np.array([[0.0, 0.0, 1.0]]), (n0, 1))]; XB = [lz['xb']]; FO = [lz['follow']]; FI = [lz['fi']]; FW = [lz['fw']]; o = n0; xo = W0
 for c_ in cards:
     h_, w_ = c_['rgba'].shape[:2]; A2[:h_, xo:xo + w_] = c_['rgba']; u = c_['uv'].copy(); u[:, 0] = (xo + u[:, 0] * w_) / Wn + 1.0; u[:, 1] = 1 - (1 - u[:, 1]) * h_ / Hn; xo += w_; m = len(c_['P'])
     V.append(c_['P']); TR.append(c_['tri'] + o); UV.append(u); NR.append(np.tile(c_['n'][None], (m, 1))); XB.append(np.tile(-0.015 * c_['n'][None], (m, 1))); FO.append(np.zeros(m)); FI.append(np.tile(lz['fi'][:1], (m, 1))); FW.append(np.tile(lz['fw'][:1], (m, 1))); o += m

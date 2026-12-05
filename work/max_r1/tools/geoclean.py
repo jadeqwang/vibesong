@@ -27,15 +27,28 @@ def zone_jaw(V0, N, A):   # underside of chin and jaw down to the top of the nec
     m = (N[:, 1] < -0.30) & (V0[:, 1] > 1.325) & (V0[:, 1] < 1.415) & (V0[:, 2] > -0.02) & (np.abs(V0[:, 0]) < 0.075)
     return grow(m, A, 1)
 def zone_tongue(V0, N, A):   # the MakeHuman tongue (MH_Face material, inside the mouth): its root hangs below the chin underside and shows as shards between chin and neck
-    return (np.abs(V0[:, 0]) < 0.026) & (V0[:, 1] > 1.350) & (V0[:, 1] < 1.400) & (V0[:, 2] > 0.018) & (V0[:, 2] < 0.082) & (N[:, 1] > -0.30)
-ZONES = dict(jaw=zone_jaw, tongue=zone_tongue)
+    return (np.abs(V0[:, 0]) < 0.026) & (V0[:, 1] > 1.350) & (V0[:, 1] < 1.400) & (V0[:, 2] > 0.018) & (V0[:, 2] < 0.082) & ((N[:, 1] > 0.05) | (N[:, 2] < -0.25))   # neck / underside skin there faces forward-down; the tongue faces up or back
+def rim_verts(which):
+    """skin vertices on the border of the hidden MH_Inner surfaces: 'nostril' (interiors above y 1.42, front of the face) or 'mouth' (the lip parting)"""
+    d = np.load(f'{W15}/build/r13d_base.npz', allow_pickle=True); V0 = d['Body/V']; tri = d['Body/tri']; mats = list(d['Body/mats']); tm = d['Body/tri_mat']
+    inner = tri[tm == mats.index('MH_Inner')]; c = V0[inner].mean(1); sel = inner[(c[:, 1] > 1.42) & (c[:, 2] > 0.07)] if which == 'nostril' else inner[c[:, 1] <= 1.42]
+    skin = np.unique(tri[~np.isin(tm, [mats.index('MH_Inner'), mats.index('MH_EyeBag')])]); m = np.zeros(len(V0), bool); m[np.intersect1d(np.unique(sel), skin)] = True
+    if which == 'nostril': m &= (V0[:, 2] > 0.085) & (np.abs(V0[:, 0]) < 0.03)
+    return m
+def zone_nosebase(V0, N, A):   # nostril rims, sills and the columella base: the fit folded them into pillars under the nostrils
+    r = rim_verts('nostril'); z = grow(r, A, 3) & (np.abs(N).sum(1) > 0); return z & (V0[:, 1] < V0[r][:, 1].max() + 0.001)
+def zone_undereye(V0, N, A):   # r2 (Max): the lower-lid crease band below each eye, where the fit left a fold that renders as a curved 'flake' under the eye
+    import numpy as _np; st_ = dict(_np.load(f'{W15}/build/{TAG_}_fit.npz')); ec_ = st_['ec']; z = _np.zeros(len(V0), bool)
+    for e in range(2): z |= (_np.abs(V0[:, 0] - ec_[e, 0]) < 0.020) & (V0[:, 1] < ec_[e, 1] - 0.007) & (V0[:, 1] > ec_[e, 1] - 0.024) & (V0[:, 2] > ec_[e, 2] - 0.012)
+    return z & (_np.abs(N).sum(1) > 0)
+ZONES = dict(jaw=zone_jaw, tongue=zone_tongue, nosebase=zone_nosebase, undereye=zone_undereye)
 LIFT = dict(tongue=1.3830); SLOPE = 0.13   # jaw underside: metres of rise per metre towards the neck
   # after the relax, zone vertices below this height are pressed up to it (kept inside the head)
 if __name__ == '__main__':
-    TAG = sys.argv[1]; Aa = dict(a.split('=') for a in sys.argv[2:] if '=' in a); fp = f'{W15}/build/{TAG}_fit.npz'; bk = f'{W15}/build/{TAG}_fit_preclean.npz'
+    TAG = TAG_ = sys.argv[1]; Aa = dict(a.split('=') for a in sys.argv[2:] if '=' in a); fp = f'{W15}/build/{TAG}_fit.npz'; bk = f'{W15}/build/{TAG}_fit_preclean.npz'
     if not os.path.exists(bk): shutil.copy(fp, bk)
     st = dict(np.load(bk)); V0, tri, A, N, skin_t = topo(); Vb = st['Vb'].astype(np.float64)
-    for zn in Aa.get('zones', 'tongue,jaw').split(','):
+    for zn in Aa.get('zones', 'tongue,jaw').split(','):   # nosebase zone exists but is off (Jade r18: barely changes the folded sills)
         z = ZONES[zn](V0, N, A); D = Vb - V0; D2 = harmonic(D, z, A); mv = np.linalg.norm(D2 - D, axis=1)
         print('GEOCLEAN', zn, 'verts', int(z.sum()), 'moved mm p50 %.2f max %.2f' % (np.median(mv[z]) * 1000, mv.max() * 1000), flush=True); Vb = V0 + D2
         if zn == 'jaw':   # sculpt: the underside rises towards the neck (as in the profile drawings) so the front camera never sees it below the chin outline

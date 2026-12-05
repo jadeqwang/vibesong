@@ -86,5 +86,14 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
   baked into the eyeball texture). Fix with lid-rim geometry with thickness, then a clean eyeball texture.
 - Nostril folds are in the base topology; relaxing sills or crease paint doesn't fix them: hand-rebuild sills/columella.
 - If the drawings disagree on the ear position, keep it and repaint it cleanly; ask Jade which view rules.
+- Diagnose before tuning (Max r2): the "eyeball pokes through the lids" cause of the 3/4 eye wedge was true for Jade but not
+  Max. A debug render with the eye cards hidden plus an outline overlay found the real causes (front-only eye cards; mesh lid
+  opening not matching the drawn opening). Several builds of parameter tuning against LPIPS were wasted before that.
+- Eye cards cut from EACH of front and both 3/4 drawings, cross-faded by view angle; lidfit (reshape lid onto the drawn
+  opening), per-view gaze solve, a hand-made eyeball texture (the fitted one had a ghost second iris). Tools in work/max_r1/tools.
+- Another character's newer tools need an A/B per character: Jade's neck paint, hand ear paint and jaw sculpt made Max worse.
+  tools/lpmap.py (work/max_r1) maps where on the face a score moved.
+- metric scoring and the region tool share a scratch file: don't run them at once (crashed a Max build).
+- Judges catch small artefacts (flakes, corner shards, lip-seam specks) that LPIPS barely weights: look at zooms by eye too.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.

@@ -1,5 +1,10 @@
 shader_type spatial;
 render_mode cull_disabled, depth_draw_opaque, alpha_to_coverage;
+// Max hair2 (12-05): SUPERSET of film_hair_alpha. Meshes with UV.x < 500 (round-1 hair, Jade's hair2) render exactly as before.
+// New path, flagged by UV.x: [1000,2000) inner mass (opaque, crevice black), [2000,3000) scalp cap (UV.y = alpha: soft root gradient),
+// >= 3000 lock: UV.x = 3000 + 2*lock_id + across(0..1), UV.y = t along the lock (0 root .. 1 tip). The new path is lit by a CAMERA-RELATIVE key
+// (like the drawing: every view lit from the viewer side) and output as emission (albedo 0, light() adds nothing): per-lock root occlusion,
+// ridge/edge darkening, fine strands, Kajiya-Kay sheen along the flow tangent, soft alpha tips (alpha-to-coverage, no blend).
 // film_hair_alpha (r17 hair2): film_hair + alpha read from albedo_tex.a through UV (scalp cap baked from the turnaround drawings, shell rim strand tips;
 // the shell's strand UVs are shifted into an opaque band of the texture; UV2 is NOT used: it arrives garbled in this viewer). Alpha-to-coverage in the OPAQUE pass (MSAA): soft edges, depth written, no sorting. streak_tex is not used here.
 // Film-look hair: very dark wrapped diffuse + Kajiya-Kay two-band sheen (primary: narrow, cool, shifted to the tip;
@@ -31,6 +36,29 @@ uniform float shadow_amount = 0.5;
 uniform float alpha_gain = 1.6;          // >1 thickens the baked strands
 uniform float alpha_cut = 0.02;
 uniform float alpha_edge = 0.45;
+
+uniform vec3 mx_crevice : source_color = vec3(0.05, 0.043, 0.036);   // deep black between locks (sRGB-ish, linear tonemap)
+uniform vec3 mx_body : source_color = vec3(0.16, 0.145, 0.13);       // lit lock body
+uniform vec3 mx_sheen : source_color = vec3(0.26, 0.25, 0.25);       // sheen colour (neutral-cool)
+uniform vec3 mx_key = vec3(-0.25, 0.75, 0.6);                        // view-space direction to the camera-relative key
+uniform float mx_wrap = 0.5;
+uniform float mx_gloss = 30.0;
+uniform float mx_shift = -0.05;
+uniform float mx_sheen_amt = 1.0;
+uniform float mx_root = 0.30;        // root occlusion length (fraction of the lock)
+uniform float mx_root_dark = 0.15;   // brightness at the root (x body)
+uniform float mx_edge = 0.35;        // across-lock edge darkening width
+uniform float mx_edge_dark = 0.35;
+uniform float mx_strands = 9.0;      // strands across one lock
+uniform float mx_strand_amt = 0.45;
+uniform float mx_var = 0.25;         // per-lock brightness variation
+uniform float mx_tip0 = 0.80;        // alpha fade starts at this t
+uniform float mx_tip_a = 0.15;
+uniform float mx_feather = 0.25;   // across-lock alpha feather near the tip (ridge units)       // alpha at the very tip
+uniform float mx_mass = 0.35;        // inner mass brightness (x body)
+uniform float mx_cap_pow = 1.6;
+uniform float mx_cap_b = 0.5;        // cap brightness (x crevice..body)
+varying float newp;
 varying vec3 tv;
 varying float sn;
 float h1(float x) { return fract(sin(x * 127.1) * 43758.5453); }
@@ -53,7 +81,39 @@ float strands(vec2 uv, float dens, float fade) {
 	fine = mix(fine, 0.5, fade);          // fade the finest band when it would alias
 	return clamp(pow(fine, strand_sharp) * 0.55 * (1.0 + strand_sharp) * 0.5 + mid * 0.27 + clump * 0.18, 0.0, 1.5);   // sharp = thin bright strands
 }
+
+float mxh(float x) { return fract(sin(x * 91.345 + 3.7) * 47453.5453); }
+void mx_path(vec2 uv0, vec3 n, vec3 v, vec3 t, inout vec3 col, inout float A) {
+	vec3 L = normalize(mx_key);
+	float dif = clamp((dot(n, L) + mx_wrap) / (1.0 + mx_wrap), 0.0, 1.0);
+	vec3 h = normalize(L + v);
+	if (uv0.x >= 3000.0) {
+		float q = uv0.x - 3000.0; float id = floor(q * 0.5); float a = clamp(q - id * 2.0, 0.0, 1.0); float tt = clamp(uv0.y, 0.0, 1.0);
+		float ridge = 1.0 - abs(a * 2.0 - 1.0);
+		float var_ = 1.0 + mx_var * (mxh(id) - 0.5) * 2.0;
+		float occ = mix(mx_root_dark, 1.0, smoothstep(0.0, mx_root, tt));
+		float edg = mix(mx_edge_dark, 1.0, smoothstep(0.0, mx_edge, ridge));
+		float st = vn(vec2(a * mx_strands + id * 13.0, tt * 2.5 + id)) ;
+		float st2 = vn(vec2(a * mx_strands * 2.7 + id * 5.0 + 3.0, tt * 4.0));
+		float sv = 1.0 + mx_strand_amt * ((st * 0.65 + st2 * 0.35) - 0.5) * 2.0;
+		float b = occ * edg * var_ * sv;
+		vec3 base = mix(mx_crevice, mx_body, clamp(b * dif, 0.0, 1.5));
+		float th = dot(normalize(t + n * (mx_shift + (st - 0.5) * 0.12)), h);
+		float kk_ = pow(sqrt(max(1.0 - th * th, 0.0)), mx_gloss);
+		col = base + mx_sheen * mx_sheen_amt * kk_ * occ * edg * (0.6 + 0.8 * st) * smoothstep(-0.2, 0.4, dot(n, L));
+		A = mix(1.0, mx_tip_a, smoothstep(mx_tip0, 1.0, tt));
+		A *= mix(1.0, smoothstep(0.0, mx_feather, ridge), smoothstep(mx_tip0 - 0.1, 1.0, tt));
+	} else if (uv0.x >= 2000.0) {
+		col = mix(mx_crevice, mx_body, mx_cap_b * dif);
+		A = pow(clamp(uv0.y, 0.0, 1.0), mx_cap_pow);
+	} else {
+		float st = vn(vec2(uv0.x * 300.0, uv0.y * 60.0));
+		col = mix(mx_crevice, mx_body, mx_mass * dif * (0.7 + 0.6 * st));
+		A = 1.0;
+	}
+}
 void fragment() {
+	newp = UV.x >= 999.0 ? 1.0 : 0.0;
 	vec2 uv = uv_along_u ? UV.yx : UV;
 	vec3 n = normalize(NORMAL);
 	if (!FRONT_FACING) { n = -n; NORMAL = n; }   // single-layer shell seen from inside: without this the rim term is 1 on back faces (pale shards at the hair edge)
@@ -93,16 +153,29 @@ void fragment() {
 	ROUGHNESS = 0.9; SPECULAR = 0.05;
 	float fres = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), rim_power);
 	EMISSION = rim_color * rim_amount * fres * dd;
+	if (newp > 0.5) {
+		vec3 col; float A;
+		mx_path(vec2(UV.x, 1.0 - UV.y), n, v, t, col, A);   // glTF export flips v: undo, so uv0.y = Blender v (t along the lock / cap alpha)
+		ALBEDO = vec3(0.0); SPECULAR = 0.0; ROUGHNESS = 1.0; EMISSION = col;
+		float dz = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
+		A = clamp(A + dz * 0.08 * step(0.02, A) * step(A, 0.98), 0.0, 1.0);
+		if (A <= 0.004) discard;
+		ALPHA = 0.5 + (A - 0.5) * 0.0001;   // hair3 trick: Godot sharpens (a - edge)/fwidth + .5 -> returns A: smooth partial coverage, no blend
+		ALPHA_ANTIALIASING_EDGE = 0.5;
+		ALPHA_SCISSOR_THRESHOLD = 0.0;
+	} else {
 	ALPHA = clamp(texture(albedo_tex, UV).a * alpha_gain, 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = alpha_cut;
 	ALPHA_ANTIALIASING_EDGE = alpha_edge;
 	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(albedo_tex, 0));
+	}
 }
 float kk(vec3 t, vec3 h, float gloss) {
 	float th = dot(t, h);
 	return smoothstep(-1.0, 0.0, th) * pow(sqrt(max(1.0 - th * th, 0.0)), gloss);
 }
 void light() {
+	if (newp < 0.5) {
 	float ndl = dot(NORMAL, LIGHT);
 	float d = clamp((ndl + wrap) / (1.0 + wrap), 0.0, 1.0);
 	float att = mix(1.0, ATTENUATION, shadow_amount);
@@ -114,4 +187,5 @@ void light() {
 	float brk = 1.0 + strand_spec * (sn - 0.5) * 2.0;
 	vec3 sp = spec1_color * kk(t1, h, spec1_gloss) * brk + spec2_color * kk(t2, h, spec2_gloss) * (0.5 + sn);
 	SPECULAR_LIGHT += sp * smoothstep(-0.5, 0.4, ndl) * att * LIGHT_COLOR / PI;
+	}
 }
