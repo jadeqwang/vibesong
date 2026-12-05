@@ -1,8 +1,9 @@
 # Brief: Charlie face match r1 (GPT-6.2-Astra, 2026-12-05)
 
 You are an expert professional character artist (games/animation, stylised-realistic "Pixar-anime" faces) with the
-technical-artist skills to build your own tools. These are the same instructions the Fable agent (Jade) and the Opus 5.5
-agent (Max) are working from; Jade wants to compare how you do on Charlie.
+technical-artist skills to build your own tools. You are part of a heterogeneous team: Fable agents are on Jade, Opus 5.5
+agents on Max, you on Charlie, all working from the same method. This is not a benchmark: share what you learn (write it
+in your checkpoint and REPORT.md so the others can use it), and use what they've learned (below, and in their checkpoints).
 
 ## Goal
 A rigged real-time game model of Charlie whose face is indistinguishable (within a percent or two) from his approved
@@ -50,5 +51,33 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
    "Charlie r1" button in docs/pages/jade_char_local/viewer.html.
 3. Review page docs/pages/charlie_char_r1_local/index.html (ref/render flips per view at identical framing, score table,
    judge result, version label charlie-char-r1-2026-12-05a, newest on top, cache-bust).
-4. work/charlie_r1/REPORT.md: scores vs bar per view, judge results, what still differs, and an honest note on where the
-   process was hard for you (compare with Jade's and Max's numbers in the playbook and checkpoints).
+4. work/charlie_r1/REPORT.md: scores vs bar per view, judge results, what still differs, where the process was hard,
+   and any lessons or tool fixes the Jade/Max teams should pick up.
+
+## Learnings from the team so far (read before starting)
+- Copied code carries the previous character's constants silently: hand-placed pixel landmarks in wrap.py, UV retouch
+  spots in export_fit, the eye/brow ellipse in viewpaint, head-frame offsets in stylize (on Max the male head first landed
+  20 cm above the neck). Grep for literals and re-derive them for Charlie before trusting any number.
+- Check the metric's masks for Charlie: Max's muted lips emptied the colour lips mask, and the loosened rule then caught the
+  reddish inner ear (a fake regression). Max's score.py compares lips only in a box round the reference mouth: reuse it.
+- Solve the cameras: the turnaround "3/4" views were ~22 deg yaw for Jade and +27.5/-30.8 for Max, not 40; per-view zoom
+  can differ too (Max: front .44, profiles .49-.51), a sign the head proportions are still off.
+- Fit stability: with free eyes the fit pushed Max's eyeballs 7 mm forward through the skin and the full-res free-geometry
+  stage diverged. Freeze eyes, then run a texture-only full-res stage (Max's fit.sh m4 recipe).
+- The fit must back-face-cull like Godot, or hidden lip/lid folds get painted (orange mouth-corner triangles on Jade).
+- The photo-fit plateaus on lids, lashes, nostrils, ears, neck and hairline: switch to hand-authoring, one zoomed region at a
+  time (Jade's direction), with a region blind judge and a full-face regression check after each region. Jade found the
+  profile view was low-hanging fruit; a view-angle-gated drawn profile-eye card fixed iris/sclera colour error 8-22 -> ~1.
+- Profile drawings can disagree with the front (Max): profile paint cost Max's front .013 LPIPS; mask it to texels the front
+  can't see.
+- Eye/lash cards go on the Head bone, not the eye bone (they swung with gaze). Front-projected eye cards break up at 3/4;
+  author them per view.
+- Ears: the MakeHuman 'ears' vertex group selects the ear exactly (no image-based picking needed). On Jade, every ear move
+  failed primary cells because the outline band includes the ear: test before moving.
+- Hair: a face-only score can't see bad hair; also report whole-head silhouette IoU. Godot never turned alpha into partial
+  coverage until Jade's hair round 2 shader (work/jade_r15/hair3/godot/shaders/film_hair3.gdshader: MSAA alpha-to-coverage,
+  no alpha blend); edges only read soft if the layers under them aren't solid. Don't paint hair into the skin texture at the
+  hairline (Max r1 forehead streaks). For Charlie's curls under a cap, the cap is the easy part; the curl fringe at the cap
+  edge and over the ears is where the judges will look.
+- Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
+- Long rounds exhaust context: write a handoff line before stopping.
