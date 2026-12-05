@@ -11,7 +11,7 @@ rm -f build/${T}_fit_preneck.npz build/${T}_fit_prelobe21.npz build/${T}_eyepiv.
 [ -z "$NOSKIN21" ] && [ -z "$NONECKFAIR" ] && .venv/bin/python tools/neckfair21.py $T ${S21_NECKFAIR_ARGS:-cap=0.008} 2>&1 | grep -E "^NECKFAIR|Error|line [0-9]"
 [ -z "$NOSKIN21" ] && [ -z "$NOLOBE" ] && .venv/bin/python tools/earlobe21.py $T ${S21_LOBE_ARGS:-mode=1 it=4 z1=0.20 z0=0.06} 2>&1 | grep -E "^EARLOBE21|Error|line [0-9]"
 [ -z "$NOMOUTH" ] && .venv/bin/python tools/mouthpoke.py $T $MOUTHPOKE 2>&1 | grep -E "^MOUTHPOKE|Error|line [0-9]"
-[ -z "$M21_NORIM" ] && export M21_RIM=1
+[ -z "$M21_NORIM" ] && export M21_RIM=1; [ -n "$M22_LOWLIP" ] && [ -z "$M22_NOMISSFIX" ] && export M22_MISSFIX=1   # r21 wave 2: rim rows with a ray miss collapse onto the rim
 [ -n "$M21_RIM" ] && .venv/bin/python tools/liprim21.py $T $M21_RIMARGS 2>&1 | grep -E "^LIPRIM21|Error|line [0-9]"
 [ -z "$NOOM" ] && .venv/bin/python tools/mouth20.py $T $OM20PREP 2>&1 | grep -E "^MOUTH20|Error|line [0-9]"
 [ -z "$NOEYES" ] && NOPREP19=1 ./prep20_eyes.sh $T

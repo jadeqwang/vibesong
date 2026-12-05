@@ -131,6 +131,7 @@ def rebuild(P, name):
         if not m.any(): continue
         sc = (0.3 + 0.7 * scx[m])[:, None]; sct = ((0.6 + 0.4 * scx[m]) if k <= 1 else (0.3 + 0.7 * scx[m]))[:, None]; q = Hn[m] + e[m] * d_k * sc; lam = ray_hit(P, ot, q, n_[m]); bad = np.isnan(lam); nfail += int(bad.sum()); lam = np.where(bad, 0.0, lam)
         P[INN[m, k]] = Hn[m] + wb[m, None] * (q + n_[m] * (lam[:, None] - t_k * THICK * sct) - Hn[m])   # in the last 4 mm of the corners the inner rows shrink onto the rim itself (zero-area, cannot show): neither the fitted positions (grey shard, col 16) nor a full-depth sheet (sliver through the thin corner lip) stay hidden there   # at the corners the sheet still sits a full millimetre under the skin (a gum triangle showed at the corner)
+        if os.environ.get('M22_MISSFIX') and bad.any(): P[INN[m, k][bad]] = Hn[m][bad]   # r21 wave 2: a ray miss left the row at q - thickness = IN FRONT of the lip skin (col 16: grey shard at the mouth corner in 3/4); collapse it onto the rim instead
     print(f'LIPRIM21 {TAG} {"post" if POST else "pre"} {name:12s} {"OPEN" if opened else "closed"} mid gap mm {np.mean(gap) * 1000:.2f} | lip height mm lower {h[lowc, 0].max() * 1000:.1f} upper {h[up, 0].max() * 1000:.1f} | bulge share upper p50 {np.median(meas[up]):.2f} | ray misses {nfail}', flush=True)
     return P
 fp = f'{W15}/build/{TAG}_fit.npz'; xp = f'{W15}/build/{TAG}_xkeys.npz'; sfx = '_prerim2' if POST else '_prerim'
