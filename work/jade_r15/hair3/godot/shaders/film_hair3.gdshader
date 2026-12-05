@@ -107,6 +107,8 @@ void fragment() {
 	float dz = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
 	float al = max(comb_s * smoothstep(0.02, 0.30, av + comb * 0.2), fill);
 	float A = av > 0.985 ? 1.0 : clamp(al + dz * 0.11 * step(0.02, al) * step(al, 0.98), 0.0, 1.0);
+	// r3: scalp cap (flagged by UV.x >= 500): soft root gradient, unsharpened fine comb only modulates it (no comb teeth at the hairline)
+	if (UV.x > 500.0 && av <= 0.985) { float gcap = pow(smoothstep(0.0, 0.97, av), 1.25); A = clamp(gcap * (0.72 + 0.56 * comb) + dz * 0.09 * step(0.02, gcap), 0.0, 1.0); }
 	// Godot only passes alpha through to coverage when ALPHA_ANTIALIASING_EDGE is written, and then sharpens it to (a - edge) / max(fwidth(a), 1e-4) + 0.5.
 	// Feeding edge + (A - 0.5) * 1e-4 makes that expression return A itself: smooth partial coverage, no alpha blend, no sorting.
 	if (A <= 0.004) discard;
