@@ -7,8 +7,8 @@ import geoclean
 TAG = sys.argv[1]; fp = f'{W15}/build/{TAG}_fit.npz'; st = dict(np.load(fp)); S = Scene(f'{W15}/build/r13d_base.npz')
 V0, tri, A, N, _sk = geoclean.topo(); Vb = st['Vb'].astype(np.float64); ec = st['ec']; A = A.tocsr()
 sk = S.tri_inner.cpu().numpy() < 0.5; st_ = tri[sk]; R = float(os.environ.get('UNFOLDR', '0.05'))
-ZONES = os.environ.get('UNFOLDZ', 'eyes'); zc = np.array(([ec[0], ec[1]] if 'eyes' in ZONES else []) + ([[0.0, 1.430, 0.110]] if 'nose' in ZONES else []) + ([[0.0, 1.413, 0.105]] if 'mouth' in ZONES else []))   # Max: nose base / lip line heights from the fitted landmarks
-zr = np.array(([R, R] if 'eyes' in ZONES else []) + ([0.025] if 'nose' in ZONES else []) + ([0.03] if 'mouth' in ZONES else []))
+ZONES = os.environ.get('UNFOLDZ', 'eyes'); zc = np.array(([ec[0], ec[1]] if 'eyes' in ZONES else []) + ([[0.0, 1.430, 0.110]] if 'nose' in ZONES else []) + ([[0.0, 1.413, 0.105]] if 'mouth' in ZONES else []) + ([[0.045, 1.395, 0.0], [-0.045, 1.395, 0.0], [0.0, 1.37, 0.04]] if 'jaw' in ZONES else []))   # Max: nose base / lip line heights from the fitted landmarks
+zr = np.array(([R, R] if 'eyes' in ZONES else []) + ([0.025] if 'nose' in ZONES else []) + ([0.03] if 'mouth' in ZONES else []) + ([0.04, 0.04, 0.04] if 'jaw' in ZONES else []))   # r4 'jaw': behind the jaw angle + under the chin (profile streaks)
 import nvdiffrast.torch as dr
 VIEWS = os.environ.get('UNFOLDVIEWS', 'head_front,head_q34_l,head_q34_r').split(',')
 def vis_back(V):   # skin tris that are visible (no culling) but face away from the camera in a scored view = holes in Godot
@@ -42,4 +42,5 @@ for it in range(int(os.environ.get('UNFOLDIT', '60'))):
     lap = (A @ Vb) / np.maximum(deg, 1)[:, None]; Vb[m] = 0.5 * Vb[m] + 0.5 * lap[m]
 print('UNFOLD', TAG, 'iters', it, 'left', len(folds(Vb)), 'verts moved', int(moved.sum()), 'max mm %.2f' % (np.linalg.norm(Vb - st['Vb'], axis=1).max() * 1000), flush=True)
 st['Vb'] = Vb.astype(st['Vb'].dtype); np.savez(fp, **st)
-np.save(f'{W15}/build/{TAG}_unfold.npy', sk_idx[f0])   # body tri ids that were folded: tools/texfill.py inpaints their texels
+_prev = np.load(f'{W15}/build/{TAG}_unfold.npy') if os.environ.get('UNFOLDAPPEND') and os.path.exists(f'{W15}/build/{TAG}_unfold.npy') else np.zeros(0, np.int64)
+np.save(f'{W15}/build/{TAG}_unfold.npy', np.union1d(_prev, sk_idx[f0]))   # body tri ids that were folded: tools/texfill.py inpaints their texels

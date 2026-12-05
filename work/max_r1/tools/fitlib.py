@@ -60,6 +60,56 @@ def quad_expand(b, m):
             else: partner[i] = j; partner[j] = i
     out = m.copy(); pm = partner[m]; out[pm[pm >= 0]] = True; return out
 def lip_line_tris(b): return quad_expand(b, _lip_line_tris(b))
+JAW_ISL = (0.665, 0.012, 0.325, 0.143)   # r4 jaw/neck uv island rectangle (u0, v0, du, dv): free space below the spherical face layout (v < .16), right of the ear islands
+def jaw_zone_tris(b):
+    """r4 (Max): chin underside, jaw underside and the front/sides of the neck. In the spherical face UV these triangles are nearly radial to the projection centre:
+    texel density p10..p90 = .8..3.4x the face median and 25 % of their texels shared with other triangles (the patchy/streaky under-jaw in every view). Whole quads,
+    biggest connected piece, no tongue / mouth / eye-bag / ear triangles."""
+    import geoclean
+    tri = b['tri']; V = b['V']; mats = list(b['mats']); tm = b['tri_mat']; P = V[tri]; c = P.mean(1)
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    V0, _t, A, N0, _sk = geoclean.topo(); tg = geoclean.zone_tongue(V0, N0, A)[tri].any(1)
+    ear = (b['w_ears'][tri] > 0.5).any(1)
+    m = np.isin(tm, [mats.index('MH_Face'), mats.index('MH_Skin')]) & ~ear & ~tg & (np.abs(c[:, 0]) < float(os.environ.get('JAWUV_X', 0.068))) & (c[:, 2] > float(os.environ.get('JAWUV_ZMIN', -0.012)))
+    m &= (c[:, 1] > float(os.environ.get('JAWUV_YMIN', 1.300))) & (((n[:, 1] < float(os.environ.get('JAWUV_NY', -0.30))) & (c[:, 1] < float(os.environ.get('JAWUV_YMAX', 1.402)))) | (c[:, 1] < float(os.environ.get('JAWUV_YNECK', 1.366))))
+    m = quad_expand(b, m)
+    from scipy.sparse.csgraph import connected_components; import scipy.sparse as sp
+    idx = np.nonzero(m)[0]; e = {}
+    for k, i in enumerate(idx):
+        for a_, b_ in ((0, 1), (1, 2), (2, 0)): e.setdefault(tuple(sorted((tri[i][a_], tri[i][b_]))), []).append(k)
+    r_, c_ = [], []
+    for l in e.values():
+        for x in l[1:]: r_.append(l[0]); c_.append(x)
+    G = sp.coo_matrix((np.ones(len(r_)), (r_, c_)), shape=(len(idx), len(idx))); nc, lab = connected_components(G, directed=False)
+    big = np.argmax(np.bincount(lab)); out = np.zeros(len(tri), bool); out[idx[lab == big]] = True
+    return out
+def lscm_uv(V, t):
+    """least-squares conformal map of a disk-like patch (Levy 2002), two farthest vertices pinned. Returns (len(t), 3, 2) uv in its own units (metres)."""
+    import scipy.sparse as sp, scipy.sparse.linalg as spl
+    vid, inv = np.unique(t, return_inverse=True); tt = inv.reshape(-1, 3); n = len(vid); P = V[vid].astype(np.float64)
+    rows, cols, vals = [], [], []; r = 0
+    for (i, j, k) in tt:
+        p0, p1, p2 = P[i], P[j], P[k]; e1 = p1 - p0; e2 = p2 - p0; x = e1 / np.linalg.norm(e1); nrm = np.cross(e1, e2); A2 = np.linalg.norm(nrm); y = np.cross(nrm / A2, x)
+        q = [np.array([0.0, 0.0]), np.array([e1 @ x, e1 @ y]), np.array([e2 @ x, e2 @ y])]; s_ = 1.0 / np.sqrt(A2)
+        W = [(q[2] - q[1]), (q[0] - q[2]), (q[1] - q[0])]   # complex weights W_j = (x_k - x_l, y_k - y_l)
+        for vtx, w in zip((i, j, k), W):
+            # real part: sum Wr*u - Wi*v ; imag part: sum Wi*u + Wr*v
+            rows += [r, r, r + 1, r + 1]; cols += [vtx, n + vtx, vtx, n + vtx]; vals += [w[0] * s_, -w[1] * s_, w[1] * s_, w[0] * s_]
+        r += 2
+    M = sp.csr_matrix((vals, (rows, cols)), shape=(r, 2 * n))
+    a = int(np.argmax(P[:, 0])); bb = int(np.argmin(P[:, 0])); pin = {a: (0.0, 0.0), bb: (np.linalg.norm(P[a] - P[bb]), 0.0)}
+    fixed = np.array([a, bb, n + a, n + bb]); fv = np.array([pin[a][0], pin[bb][0], pin[a][1], pin[bb][1]]); free = np.setdiff1d(np.arange(2 * n), fixed)
+    sol = spl.lsqr(M[:, free], -(M[:, fixed] @ fv), atol=1e-12, btol=1e-12, iter_lim=20000)[0]; X = np.zeros(2 * n); X[free] = sol; X[fixed] = fv
+    return np.stack([X[:n], X[n:]], 1)[tt]
+def jaw_island_uv(b, jz):
+    """LSCM of the zone, rotated to its principal axes and scaled uniformly (no anisotropy) into the JAW_ISL rectangle"""
+    u0, v0, du, dv = JAW_ISL; t = lscm_uv(b['V'], b['tri'][jz]); pts = t.reshape(-1, 2); c = pts.mean(0); w_, ev = np.linalg.eigh(np.cov((pts - c).T)); R = ev[:, ::-1]
+    best = None
+    for ang in np.radians(np.arange(0, 180, 5)):   # the rotation that fills the rectangle best
+        Rr = R @ np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]]); q_ = (pts - c) @ Rr; lo_ = q_.min(0); hi_ = q_.max(0); k_ = min(du / (hi_[0] - lo_[0]), dv / (hi_[1] - lo_[1]))
+        if best is None or k_ > best[0]: best = (k_, Rr)
+    q = (pts - c) @ best[1]; lo = q.min(0); hi = q.max(0); k = best[0] * 0.98
+    q = (q - (lo + hi) / 2) * k + np.array([u0 + du / 2, v0 + dv / 2]); return q.reshape(-1, 3, 2)
 def nose_zone_tris(b, rings_=5): return quad_expand(b, _nose_zone_tris(b, rings_))
 def _lip_line_tris(b):
     import scipy.sparse as sp; from scipy.sparse.csgraph import connected_components
@@ -140,6 +190,8 @@ def new_uvs(D):
         # (u .70-.94, v .02-.13; planar, seen from 35 deg below). In the spherical layout its folded sill triangles shared texels with visible skin (pale shards under the nostrils).
         nz = nose_zone_tris(b); uv[nz] = tutte_uv(b['V'], tri[nz], (0.70, 0.02), 0.105)
         uv[lip_line_tris(b)] = np.array([0.975, 0.03])   # r19: the lip-contact triangles (first ring round the mouth bag) all sample ONE swatch = the drawn parting-line colour (their folded texels overlapped lip highlights: white line in the parting)
+    if os.environ.get('JAWUV'):   # r4: chin/jaw underside + neck front get their own overlap-free island (see jaw_zone_tris)
+        jz = jaw_zone_tris(b); uv[jz] = jaw_island_uv(b, jz)
     e = D['Eyes']; E = e['V']; et = e['tri']; euv = np.zeros((len(et), 3, 2))
     for s, u0 in ((1, 0.25), (-1, 0.75)):
         vm = E[:, 0] * s > 0; c = E[vm].mean(0); d = E - c; r = np.linalg.norm(d, axis=1) + 1e-9

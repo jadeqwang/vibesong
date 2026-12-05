@@ -1,0 +1,10 @@
+{
+ "pjaw/head_profile_l": 0.076,
+ "pjaw/head_profile_r": 0.083,
+ "jaw/head_q34_l": 0.06,
+ "jaw/head_q34_r": 0.07,
+ "jaw/head_q34_high": 0.044,
+ "jaw/head_q34_low": 0.053,
+ "jaw/head_high_front": 0.038,
+ "jaw/head_front": 0.042
+}

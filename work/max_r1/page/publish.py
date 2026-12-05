@@ -59,12 +59,14 @@ JUDGE_MAX_CORRECT = 0.65
 JUDGE_MIN_TRIALS = 24
 
 # zoomed regions (work/max_r1/metric/out/TAG/region/): display order and names
-REGION_ORDER = ['eye', 'eye2', 'peye', 'pface', 'pear', 'ear', 'ear2', 'hairline', 'hairline2', 'chin', 'nose']
+REGION_ORDER = ['pjaw', 'jaw', 'eye', 'eye2', 'peye', 'pface', 'pear', 'ear', 'ear2', 'hairline', 'hairline2', 'chin', 'nose']
 REGION_NAMES = {'eye': 'Right eye', 'eye2': 'Left eye', 'peye': 'Profile eye', 'pface': 'Profile nose, lips, chin',
                 'pear': 'Profile ear and temple', 'ear': 'Right ear', 'ear2': 'Left ear', 'hairline': 'Hairline right',
-                'hairline2': 'Hairline left', 'chin': 'Chin and jaw', 'nose': 'Nose'}
+                'hairline2': 'Hairline left', 'chin': 'Chin and jaw', 'nose': 'Nose',
+                'pjaw': 'Profile chin, jaw and neck (r4)', 'jaw': 'Chin, jaw and neck (r4, 3x zoom)'}
 REGION_VIEW_NAMES = {'head_front': 'front', 'head_q34_l': '3/4 left', 'head_q34_r': '3/4 right',
-                     'head_profile_l': 'profile left', 'head_profile_r': 'profile right'}
+                     'head_profile_l': 'profile left', 'head_profile_r': 'profile right',
+                     'head_q34_high': '3/4 high', 'head_q34_low': '3/4 low', 'head_high_front': 'high front'}
 
 
 def thr(key, view, primary):

@@ -11,9 +11,9 @@ def ref_img(v):
 tag = sys.argv[1]; out = f'{W15}/metric/out/{tag}'; os.makedirs(out, exist_ok=True)
 Model.PARTS = ['Body', 'Eyes', 'JadeHair', 'JadeJacket', 'JadeTop', 'Teeth', 'Tongue']
 class M15(Model):
-    def __init__(s, path):
+    def __init__(s, path, shapes=None):
         D = load(path); D['Body']['mats'] = np.array(['MH_Skin', 'MH_Face', 'MH_Inner', 'MH_EyeBag']); D['Body']['tri_mat'] = np.zeros(len(D['Body']['tri']), np.int32)
-        np.savez('/home/jade/Documents/vibesong/work/max_r1/tmp/_m15.npz', **{f'{o}/{k}': v for o, d in D.items() for k, v in d.items()}); super().__init__('/home/jade/Documents/vibesong/work/max_r1/tmp/_m15.npz')
+        np.savez('/home/jade/Documents/vibesong/work/max_r1/tmp/_m15.npz', **{f'{o}/{k}': v for o, d in D.items() for k, v in d.items()}); super().__init__('/home/jade/Documents/vibesong/work/max_r1/tmp/_m15.npz', shapes=shapes)
 M = M15(f'{W15}/build/{tag}_base.npz')
 shots = json.load(open(f'{W15}/build/{tag}_shots.json')) if len(sys.argv) < 3 or not sys.argv[2].endswith('.json') else json.load(open(sys.argv[2]))
 def main():
@@ -23,7 +23,10 @@ def main():
     res = {}; tiles = []
     for sh in shots:
         v = sh['name']; c = shot_to_cam(sh); ref = ref_img(v); ren = cv2.imread(f'{out}/{v}.png')
-        idn, _, _ = M.ids(c, 1024, nohair=True); idv, _, _ = M.ids(c, 1024)
+        Ms = M
+        if sh.get('shapes'):   # r4 (Astra's lesson): expression shots score with the POSED mesh's masks (the neutral mask mis-scored open mouths / closed lids)
+            Ms = M15(f'{W15}/build/{tag}_base.npz', shapes=sh['shapes'])
+        idn, _, _ = Ms.ids(c, 1024, nohair=True); idv, _, _ = Ms.ids(c, 1024)
         p = f'{W15}/metric/ref/{v}_mp.npy'; lm_ref = np.load(p) if os.path.exists(p) and 'profile' not in v else None
         res[v] = score(ref, ren, v, lm_ref=lm_ref, ren_face_nohair=np.isin(idn, [1, 2, 6]), ren_face_vis=np.isin(idv, [1, 2, 5, 6]), dbg=f'{out}/dbg_{v}.jpg')
         res[v]['cam'] = sh; print(f'{v:16s}', fmt(res[v])); tiles.append(cv2.imread(f'{out}/dbg_{v}.jpg'))

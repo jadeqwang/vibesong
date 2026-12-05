@@ -8,7 +8,7 @@ from r15lib import *
 from fitlib import defreckle
 from refprep import masks as _cm
 from score import lpips_d
-TAG, REG = sys.argv[1], sys.argv[2]; ZOOM = 4; out = f'{W15}/metric/out/{TAG}/region'; os.makedirs(out, exist_ok=True)
+TAG, REG = sys.argv[1], sys.argv[2]; ZOOM = int(os.environ.get('RZOOM', 4)); out = f'{W15}/metric/out/{TAG}/region'; os.makedirs(out, exist_ok=True)
 st = np.load(f'{W15}/build/{TAG}_fit.npz'); ec = st['ec']
 REGIONS = {   # centre (Godot coords, m), views. Frame = full-face ortho size / ZOOM (about 10.8 cm)
     'eye':  (ec[1] + np.array([0.0, 0.004, 0.0]), ['head_front', 'head_q34_l', 'head_q34_r']),       # character's right eye (image left in the front view)
@@ -27,6 +27,13 @@ REGIONS = {   # centre (Godot coords, m), views. Frame = full-face ortho size / 
     'beye':  (ec[1] + np.array([0.0, 0.002, 0.0]), ['head_front_blink']),
     'beye2': (ec[0] + np.array([0.0, 0.002, 0.0]), ['head_front_blink']),
     'mouth': (np.array([0.0, 1.405, 0.10]), ['head_front', 'head_q34_l', 'head_q34_r']),
+    # r4 jaw/chin: profile jaw (chin, under-jaw, jaw angle under the ear, chin-neck angle) and the views sharing that edge (use RZOOM=3 for 'jaw')
+    'pjaw': (np.array([0.0, 1.390, 0.035]), ['head_profile_l', 'head_profile_r']),
+    'nzprof': (np.array([0.0, 1.430, 0.110]), ['head_profile_l', 'head_profile_r']),   # r5 nz: profile nose (tip, columella, nose base / upper lip line)
+    'nosehl': (np.array([0.0, 1.435, 0.11]), ['head_q34_high', 'head_q34_low', 'head_high_front']),   # r5 nz: nose in the high / low 3/4 and high front views
+    'jaw':  (np.array([0.0, 1.385, 0.05]), ['head_q34_l', 'head_q34_r', 'head_q34_high', 'head_q34_low', 'head_high_front', 'head_front']),
+    # r5 mo: open-mouth / smile zooms on the expression shots (TAG_expr_shots.json)
+    'omouth': (np.array([0.0, 1.405, 0.10]), ['head_front_sing', 'head_q34_sing', 'head_front_smile', 'head_q34_smile']),
 }
 CORE = {'eye': (64, 64, 128)}   # scored / judged box inside the 256 px reference-scale frame (x0, y0, w); default = whole frame
 ctr, views = REGIONS[REG]; shots = {s['name']: s for s in json.load(open(f'{W15}/build/{TAG}_shots.json'))}; zs = []; info = {}

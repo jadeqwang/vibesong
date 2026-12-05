@@ -13,7 +13,9 @@ flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/eyepaint.py $T fr
 [ -n "$NOSEUV" ] && [ -z "$NONOSE" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/nosepaint.py $T $NOSEARGS 2>&1 | grep -E "^NOSEPAINT|Error|line [0-9]"
 [ -n "$DEDITHER" ] && nice .venv/bin/python tools/dedither.py $T $DEDITHER 2>&1 | grep -E "^DEDITHER|Error|line [0-9]"
 [ -f build/${T}_unfold.npy ] && [ -z "$NOTEXFILL" ] && nice .venv/bin/python tools/texfill.py $T 2>&1 | grep -E "^TEXFILL|Error|line [0-9]"
+[ -n "$JAWUV" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/jawpaint.py $T $JAWPAINTARGS 2>&1 | grep -E "^JAWPAINT|Error|line [0-9]"
 nice ~/opt/blender-4.5.17-linux-x64/blender -b build/m1.blend -P tools/apply_fit.py -- $T 2>&1 | grep -E "^APPLIED|Error|line [0-9]" | grep -v "$F" | cut -c1-300
 [ -f build/${T}_xkeys.npz ] && nice ~/opt/blender-4.5.17-linux-x64/blender -b build/$T.blend -P tools/add_xkeys.py -- $T 2>&1 | grep -E "^XKEYS|Error|line [0-9]" | grep -v "$F" | cut -c1-300
+[ -n "$JAWSUB" ] && nice ~/opt/blender-4.5.17-linux-x64/blender -b build/$T.blend -P tools/jawsub.py -- $T $JAWSUBARGS 2>&1 | grep -E "^JAWSUB|Error|line [0-9]" | cut -c1-400
 nice ~/opt/blender-4.5.17-linux-x64/blender -b build/$T.blend -P tools/export_base.py -- $PWD/build/${T}_base.npz 2>&1 | grep -E "Error|line [0-9]" | grep -v "$F" | cut -c1-300
 nice -n 10 .venv/bin/python metric/run15.py $T 2>&1 | grep -v -E "$G" | cut -c1-250
