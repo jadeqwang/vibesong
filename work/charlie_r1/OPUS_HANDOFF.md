@@ -1,3 +1,84 @@
+# Opus cover 4 (Charlie r1, 2026-12-05 05:57 -> 07:27)
+
+Fourth Opus 5.5 cover for Astra. FINAL BEST = o428 (supersedes c96), DELIVERED: build/charlie_r1.glb,
+docs/pages/jade_char_local/media/3d/charlie_r1.glb, page charlie-char-r1-2026-12-05d (publish.py o428).
+No Astra / Opus-3 script edited: every new tool is tools/*_o4.py; builds are tags o4NN; textures in tex_opus4/; scratch in tmp/o4/.
+
+| with hair (same-minute baseline o400 = c96 re-scored, identical) | c96 | o402 | o416 | o420 | o428 |
+|---|---|---|---|---|---|
+| front / q34_l / q34_r LPIPS | .048/.068/.061 | .047/.059/.053 | .047/.059/.052 | .044/.054/.049 | .044/.054/.047 (o425 .0437/.0539/.0467) |
+| primary cells | 35/39 | 37/39 | 37/39 | 37/39 | 37/39 |
+| blink / smile / sing | .066/.063/.088 | | .065/.064/.088 | .064/.060/.086 | .056/.060/.086 |
+| full-face blind judge (Sonnet) | 23/23 (seed 83) | | 23/23, seed 91, mean conf 87 | 23/23, seed 91 (same pairs), mean conf 77 | 23/23, seed 97 (fresh pairs, on o425), mean conf 82 |
+The two failing primary cells are skin-outline IoU in 3/4 (.957/.964 vs .97). That IoU compares the HAIRLESS model with the drawing's
+skin; in the drawing hair covers the face edge in front of the ears. iou_x (drawing hair pixels excluded) is .976/.983. Question for Jade.
+
+## Fixes, in order (each A/B'd against the previous build, same minute)
+1. Sideburn (tools/sideburn_o4.py d=8 dx=1.5): tools/lpmap_o4.py (Max's lpmap, Charlie paths) showed the hot spot of BOTH 3/4 views was
+   the sideburn's front edge sitting ~5 mm inside the drawn face edge. Curls verts in front of the ear moved 8 mm back, 1.5 mm out:
+   q34_l .068 -> .059, q34_r .061 -> .053. (d=11: marginal, kept 8.)
+2. Near-eye flat blotch at the outer corner in q34_r = the EYEBALL's skin band (204,132,91) poking through the skin. Found with a
+   UV-CODED PROBE: skin texture replaced by R=u, G=v, rendered with a flat look (tmp/o4/flat_look.json: sh = [1,1,1] + zeros), every
+   pixel then tells which texel (or that it is not Body). tools/eyeshrink_o4.py: sphere fit per eye (r 21.5 mm, centre +-.0326,-.0689,
+   1.4845); vertices beyond 55 deg from the forward axis (sclera ends ~50, band starts ~60) pulled 3 mm in: blotch gone, front iris
+   unchanged. Pushing the whole eyeball 1 mm back did nothing (o406). The far-corner patch (Opus 3) is no longer eyeball (probe).
+3. Hair over the ear (tools/earclear_o4.py yb=.012 yf=.01): curls beside the ear tucked to |x| <= .076 in the ear's y/z window, so the
+   ear shows in profile (was a hair slab) and the 3/4 ear tops are clear; hair BEHIND the ear (front-view silhouette) untouched
+   (the wider window yb=.03 cost front head IoU .925 -> .920).
+4. Inner-canthus pale ticks / dark notch = stretched sliver texels at UV (.467,.68) and (.533,.68) (UV probe):
+   tools/canthfix_o4.py (41 px median background in two texel boxes). Gone in all three views.
+5. Pore grain (tools/grain_o4.py amp=.015 s1=1.5 s2=5): band-passed luminance noise, same factor on B,G,R, clipped at 2 std: reads as
+   fine skin texture, no freckles (Charlie canon follows Jade's: metric/run15.py de-freckles the drawings). Sweep: amp .010 .045/.056/.051,
+   .015 .044/.054/.049, .022 .044/.055/.050, .035 .046/.063/.058. All expressions improve too. Texture PNG grows (glb 31 -> 42 MB).
+6. Dark vertical line beyond the far eye's outer corner (both 3/4) = a sliver of the drawing's HAIR cut into two 3/4 far-eye cards of
+   the eye-card atlas (build/c49_lash.png, 6672x428; nolash probe, then the atlas composited over grey). tools/lashstub_o4.py clears
+   alpha of the dark texels in two hand-picked boxes (o424; scores identical, line gone).
+7. Far-side temple hair (tools/sideburn_o4.py d=0 dx=5 z0=1.465 z1=1.535 ya=-.03 yb=.01, o425): temple curls 5 mm wider, so hair shows
+   beside the far eye in q34_r as in the drawing: q34_r .049 -> .047, front =, blink .064 -> .056. dx=9 from z 1.45 (o426): front .050.
+8. Dark shard under each outer eye corner (judge 'blotch under the eye', o425 judge): texels at UV (.424,.676) and mirror; tools/canthfix_o4.py
+   extra=1 adds two boxes (o428 = o425 + skin o4c4; scores equal, shard gone).
+Rejected: o405 c59-based skin (Opus 3's c61 q34_r box paint did NOT cause the blotch; removing it re-exposed a pale temple streak),
+o406 eyeballs 1 mm back, o407 sideburn d=11, o410 tools/seamheal_o4.py + chinseam_o4.py (chin-underside line is shading, not the
+necksmooth boundary) + tools/nosecrease_o4.py (nose tile darks: no visible change, q34_l +.0006), o412 grain .035, o415 earclear wide,
+o422 tools/eartone_o4.py (probe-based low-frequency ear tone gain: no change; the ear problem is geometry), o423 normsmooth z 1.33-1.40
+(neck lines worse), o426 temple dx=9, o427 tools/sbtip_o4.py sideburn tip lift (35 verts, front .045), tools/lipspeck_o4.py (no isolated specks in the lip tiles: the pale dashes are whole pale texel areas).
+
+## Recipe (from c96; ~3 min CPU, then eval)
+  B=~/opt/blender-4.5.17-linux-x64/blender
+  $B -b build/c96.blend -P tools/sideburn_o4.py -- o402 d=8 dx=1.5
+  $B -b build/o402.blend -P tools/eyeshrink_o4.py -- o413 k=3
+  $B -b build/o413.blend -P tools/earclear_o4.py -- o416 yb=.012 yf=.01
+  .venv/bin/python tools/canthfix_o4.py c93 o4c0 && .venv/bin/python tools/grain_o4.py o4c0 o4c2 amp=.015 s1=1.5 s2=5
+  $B -b build/o416.blend -P tools/swaptex_o4.py -- o420 skintex=o4c2
+  .venv/bin/python tools/lashstub_o4.py tmp/o4/lash_o420.png tex_opus4/lash_ls1.png 75   (atlas saved out of o420.blend: tmp/o4/lashinfo.py)
+  $B -b build/o420.blend -P tmp/o4/swaplash.py -- o424 $PWD/tex_opus4/lash_ls1.png
+  $B -b build/o424.blend -P tools/sideburn_o4.py -- o425 d=0 dx=5 z0=1.465 z1=1.535 ya=-.03 yb=.01
+  .venv/bin/python tools/canthfix_o4.py c93 o4c3 extra=1 && .venv/bin/python tools/grain_o4.py o4c3 o4c4 amp=.015 s1=1.5 s2=5
+  $B -b build/o425.blend -P tools/swaptex_o4.py -- o428 skintex=o4c4
+  Eval: tmp/o4/ev.sh TAG (copies c96 sidecar json/npz, eval.sh neutral + expressions); judge: metric/judge_pairs.py TAG 91.
+
+## Process notes
+- UV-CODED PROBE (new, reusable): swap the skin texture for R=u, G=v (build/o4uvprobe_tex_final.png) via tools/swaptex_o4.py, render with
+  tmp/o4/flat_look.json; any pixel then gives its texel (B=0) or shows it is another object. It found the eyeball band, the canthus slivers,
+  the under-eye shards and proved the lip dashes / neck lines are not main-texture texels, each in one render.
+- MY MISTAKE: I wrapped tools/region2.py in ./gpu.sh; region2 calls godot/render.sh, which locks itself -> deadlock that held the shared
+  GPU lock 07:00-07:21 and blocked Jade r22. Killed it. Never wrap region2.py (like run15.py / render.sh) in gpu.sh. No mouth-region
+  zoom on the page this round because of it.
+- glb is 42 MB (was 31): the grain texture compresses worse as PNG.
+
+## Remaining tells and next steps (for Astra / Jade)
+1. Nostril/philtrum smear and ragged lip line with pale dashes: in the nose/lip UV-tile atlases (pale texel areas inside the dark
+   parting tiles). Needs a repaint of those tiles (Astra's nose_tiles.py layout), not a filter.
+2. 3/4 ears: a flat pale fin from the helix top to the lobe (geometry fold). Needs an ear remodel or a base-mesh ear.
+3. Chin-underside pale crease (q34) and thin dark lines on both neck sides (shading of the custom normals or thin geometry; a
+   normal smooth made them worse). Probe with the UV-coded render first.
+4. Hair: hard curl tips (wisp cards per work/jade_r15/hair3/NOTES.md), sideburn is a long dagger in q34_r (the drawing's ends higher),
+   far-side temple hair missing beside the far eye in both 3/4 (grey background where the drawing has hair).
+4b. Stray dark lash fragment at the outer end of the image-left eye in front (o425 judge pair 05): another eye-card edge (lashstub method).
+5. Profile vs front: profile drawings show a taller cap with the brim lower over the brow, and the hair hanging behind the ear;
+   I followed the front and 3/4 (primary) views. For Jade.
+6. Ask Jade: should the 3/4 IoU cell use iou_x (drawing hair excluded)? Is fine pore grain OK for Charlie (no freckles kept)?
+
 # Opus cover 3 (Charlie r1, 2026-12-05 04:16 -> 09:00)
 
 Third Opus 5.5 cover for Astra (usage limit 04:15, Astra resumes 09:15). FINAL BEST = c96 (supersedes c64 below), DELIVERED:

@@ -134,5 +134,11 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
 - Per-quad texture atlases (one tile per face quad, e.g. nostril/lip tiles) need a gutter of a few px between tiles with
   UVs rescaled to match; without it every quad edge samples the neighbouring tile and shows as hair-like streaks that no
   texture repaint can fix (Charlie c96, tools/atlasgutter.py).
+- UV-coded probe: swap the skin texture for one with red=u, green=v and render flat-lit; each pixel then names its texel
+  (or shows it isn't skin). Finds eyeball bands poking through, sliver texels and cut-in hair in one render (Charlie o428).
+- Find the largest render-vs-drawing difference per view before choosing work: Charlie's 3/4 gap was the sideburn's front
+  edge 5 mm inside the drawn face; moving it back 8 mm was worth more than every face fix that round.
+- Never wrap a script that takes the GPU lock itself (e.g. region2.py -> godot/render.sh) in another lock: it deadlocks
+  and blocks every team's renders.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.

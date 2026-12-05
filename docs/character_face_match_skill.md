@@ -109,6 +109,12 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
 - Per-quad texture atlases (one tile per face quad, e.g. nostril/lip tiles) need a gutter of a few px between tiles with
   UVs rescaled to match; without it every quad edge samples the neighbouring tile and shows as hair-like streaks that no
   texture repaint can fix (Charlie c96, tools/atlasgutter.py).
+- UV-coded probe: swap the skin texture for one with red=u, green=v and render flat-lit; each pixel then names its texel
+  (or shows it isn't skin). Finds eyeball bands poking through, sliver texels and cut-in hair in one render (Charlie o428).
+- Find the largest render-vs-drawing difference per view before choosing work: Charlie's 3/4 gap was the sideburn's front
+  edge 5 mm inside the drawn face; moving it back 8 mm was worth more than every face fix that round.
+- Never wrap a script that takes the GPU lock itself (e.g. region2.py -> godot/render.sh) in another lock: it deadlocks
+  and blocks every team's renders.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 
 - Merging region branches (Jade r20): give every branch its own env switch and freeze shared data files per merge (a branch kept rewriting a zone file the others read).
