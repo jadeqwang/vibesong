@@ -1,0 +1,1 @@
+hrat=0.25 mdepth=0.008 mdtop=0.006 tuft=5 twist=5 eroot=0.0 epow=1.6 erise=0.9 lift=0.002 rgrow=0.003 tb=0.2 tpow=1.2 wl=0.018 wover=1.7 topoff=0.012 hblur=3 smin=0.02 edgew=1.0 overshoot=0.012 ra=0.14 lenf=3.0 rb0=0.001 pinch=1.0 caperode=0 capdil=0 capblur=4 cap_lo=0.05 cap_hi=0.9

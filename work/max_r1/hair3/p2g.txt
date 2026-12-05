@@ -1,0 +1,1 @@
+guided=1 gtrim=0.4 gwf=1.1 glen=0.055 gdy=12

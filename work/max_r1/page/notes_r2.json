@@ -1,0 +1,24 @@
+{
+ "changed": [
+  "r2 (Opus, 12-05), region by region on the r1 fit. EYES: the geometric lid opening did not match the drawn one (IoU .81); new lidfit warps the lid onto the drawn opening (.96/.95) and lidwrap keeps the skin outside the eyeball (also at the temple, where the oversized stylised eyeball poked through).",
+  "Eye cards are now cut per view (front, 3/4 left, 3/4 right) and cross-faded by viewing angle; for Max the 3/4 'black wedge' and torn corners came from the front-cut cards, not the eyeball. Card hole = the drawn opening.",
+  "Eyeball texture fully authored (the fitted one had a ghost second iris and lash bands baked in): the iris resampled from the front drawing, sclera colour from the drawing. Per-view gaze re-solved so the pupils land on the drawn irises.",
+  "Skin: the front drawing repaints every face texel that faces it (fit specks, stripes, strand ghosts go); 3/4 and profile paint is allowed only on texels the front does not paint (front protected). Front LPIPS .063 -> .054: the front now passes every cell. Profiles .14 -> .089/.097.",
+  "Hair round 2 (separate Opus hair agent, work/max_r1/hair2): 335 narrow tapered spikes, lit black matched to the drawing's brightness, fringe locks built back from the 6 drawn fringe tips, scalp cap with a soft hairline fade. Whole-head silhouette IoU front .903 -> .936, 3/4 .895/.896 -> .916/.930, profile .86 -> .925/.926."
+ ],
+ "open": [
+  "Blind judges still pick the render every time: full face 23/23, eye regions 35/36. Tells: dark lip seam / lip-corner marks, cut nostril edge, oblique 'sliced' iris in 3/4, flecks under the eyes, cheek speckle, neck/chin patches, ragged ears.",
+  "3/4 views: LPIPS .093/.099 (bar .06), iris dE 9/10, 3/4-left brows 9. The model's 3/4 eye shape still differs from the drawn 3/4 eye; the iris turns oblique where the drawing keeps it round.",
+  "Blink is broken (also in r1): lids close over smeared skin with no lash line. Plan: closed-eye cards cut from the blink drawing (eyepaint closedcards) plus one transparent triangle widening the Lash mesh bounds (Jade r18 lesson: Godot quantises shape keys inside the base bounding box).",
+  "Ears: not moved (on Jade any move broke front IoU); Jade's authored ear paint cost Max's front and 3/4 here, so the ears keep the fitted paint, with a ghost ear painted in front of the mesh ear in profile.",
+  "Forehead: pale patches between the fringe points are the scalp cap / hair edge (hair agent). Neck/chin silhouette measured against the drawing: row widths match within 2-5 px; the long neck is the missing shirt collar (outfit not started).",
+  "Hair: the fringe sits lower and heavier than drawn, and in profile the hair covers more of the face than the drawing (profile coverage .73/.72, under the .85 bar; that also flatters profile LPIPS). Crown spikes are small and the back locks are long streaks."
+ ],
+ "experiment": [
+  "Where it was hard for Opus: the blockers were diagnosis, not tools. The skill says the 3/4 wedge is the eyeball poking through the lids (true for Jade); for Max it was the cards plus a lid opening that did not match the drawing, and only a hide-the-cards debug render and an outline overlay showed that. Several hours went to tuning knobs (iris scale, gain, hole erosion) against LPIPS before the fixes that mattered.",
+  "Jade's r18 tools did not transfer as-is: the neck field, authored ears and jaw sculpt all cost Max's front; only the eye-card and inner-colour changes helped. Each tool needs a per-character A/B check (tools/lpmap.py shows where a score moved)."
+ ],
+ "region_judges": {
+  "eye": "35/36 render picked over both eye regions on m38 (corner fragments, flake under the eye, sliced 3/4 iris). Not passed."
+ }
+}

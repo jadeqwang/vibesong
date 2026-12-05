@@ -126,31 +126,41 @@ for e in EYES:
 # (behind the eyeball surface) in every other shape; only x_blink brings them out, while the open-eye cards sink.
 import json as _json
 xk = f'{W15}/build/{TAG}_xkeys.npz'
-if os.path.exists(xk) and 'closedcards' in sys.argv:   # r17: built but OFF. In Godot these cards come out ~5 mm short of their blink position and stay behind the lids (not understood; the same data is correct in Blender and when the object is rendered alone)
-    shb = [x for x in _json.load(open(f'{W15}/build/{TAG}_expr_shots.json')) if x['name'] == 'head_front_blink'][0]; camb = shot_to_cam(shb); Bq = cam_basis(camb['yaw'], camb['pitch'], camb['roll']); tgb = camb['target']
-    Vk = Vb + T(np.load(xk)['x_blink'].astype(np.float32)); tb_ = target('head_front_blink'); cleanb = defreckle(tb_['raw'], tb_['masks'])[0]; hairb = cv2.dilate(tb_['other'].astype(np.uint8), np.ones((5, 5), np.uint8))
-    fnb = torch.cross(Vk[tri[:, 1]] - Vk[tri[:, 0]], Vk[tri[:, 2]] - Vk[tri[:, 0]], dim=1); tsel = tri[((fnb @ Bq.T)[:, 2] > 0)].int()   # all front faces, bags included: in the blink the eye bag pokes out under the lash line
-    clipb, _, _ = project(Vk, camb, RZ); cb_ = clipb.clone(); cb_[:, 1] = -cb_[:, 1]; rb, _ = dr.rasterize(ctx(), cb_[None], tsel, (RZ, RZ)); qzb = ((Vk - tgb) @ Bq.T)[:, 2:3].contiguous(); zbb, _ = dr.interpolate(qzb[None], rb, tsel)
+CLOSED = 'closedcards' in sys.argv or os.environ.get('CLOSEDCARDS') == '1'
+if CLOSED:   # r3 (Max): no fitted x_blink -> the blink geometry is the rest shape + both MakeHuman closure keys at 1.0 (the cards ride those keys in apply_fit)
+    xsp = f'{W15}/build/{TAG}_expr_shots.json'; xsp = xsp if os.path.exists(xsp) else f'{W15}/build/m47_expr_shots.json'
+    shb = [x for x in _json.load(open(xsp)) if x['name'] == 'head_front_blink'][0]; camb = shot_to_cam(shb); Bq = cam_basis(camb['yaw'], camb['pitch'], camb['roll']); tgb = camb['target']
+    if os.path.exists(xk): Vk = Vb + T(np.load(xk)['x_blink'].astype(np.float32))
+    else:
+        kn_ = list(b['key_names']); Vk = Vb + T((b['keys'][kn_.index('u_eye-left-closure')] - b['keys'][0]) + (b['keys'][kn_.index('u_eye-right-closure')] - b['keys'][0]))
+    tb_ = target('head_front_blink'); cleanb = defreckle(tb_['raw'], tb_['masks'])[0]; hairb = cv2.dilate(tb_['other'].astype(np.uint8), np.ones((5, 5), np.uint8))
+    fnb = torch.cross(Vk[tri[:, 1]] - Vk[tri[:, 0]], Vk[tri[:, 2]] - Vk[tri[:, 0]], dim=1); tsel = tri[((fnb @ Bq.T)[:, 2] > 0)].int()
+    Veb = S.eyes(T(st['ec']), T(st['es']), T(st['gaze_head_front'])); Vkb = torch.cat([Vk, Veb]); tsel = torch.cat([tsel, S.etri.int() + len(Vk)])   # r3: eyeballs in the depth too (Max's oversized eyeballs poke through the closed lids)
+    clipb, _, _ = project(Vkb, camb, RZ); cb_ = clipb.clone(); cb_[:, 1] = -cb_[:, 1]; rb, _ = dr.rasterize(ctx(), cb_[None], tsel.contiguous(), (RZ, RZ)); qzb = ((Vkb - tgb) @ Bq.T)[:, 2:3].contiguous(); zbb, _ = dr.interpolate(qzb[None], rb, tsel.contiguous())
     zbb = zbb[0, ..., 0].cpu().numpy(); cvb = (rb[0, ..., 3] > 0).cpu().numpy()
+    CLW = float(os.environ.get('CLW', '0.034')); CLH = float(os.environ.get('CLH', '0.0195')); CLDY = float(os.environ.get('CLDY', '-0.002')); CLOFF = float(os.environ.get('CLOFF', '0.0008'))
     for e in EYES:
-        ce = T(ec[e]) + T([0.0, -0.002, 0.0]); qc = ((ce - tgb) @ Bq.T).cpu().numpy(); A = np.arange(-0.030, 0.0301, 0.0015); Bb = np.arange(-0.017, 0.0146, 0.0015); ga, gb = np.meshgrid(A, Bb)
+        ce = T(ec[e]) + T([0.0, CLDY, 0.0]); qc = ((ce - tgb) @ Bq.T).cpu().numpy(); A = np.arange(-CLW - 0.002, CLW + 0.0021, 0.0015); Bb = np.arange(-CLH - 0.005, CLH + 0.0011, 0.0015); ga, gb = np.meshgrid(A, Bb)
         Pg0 = tgb[None] + T((qc[0] + ga).reshape(-1, 1)) * Bq[0][None] + T((qc[1] + gb).reshape(-1, 1)) * Bq[1][None]; _, pg, _ = project(Pg0, camb, 1024); pgn = pg.cpu().numpy()
         jx = np.clip((pgn[:, 0] * (RZ / 1024)).astype(int), 0, RZ - 1); jy = np.clip((pgn[:, 1] * (RZ / 1024)).astype(int), 0, RZ - 1); sk = cvb[jy, jx].reshape(ga.shape); zs = np.where(sk, zbb[jy, jx].reshape(ga.shape), 0.0)
         zf = cv2.inpaint(((zs - zs[sk].min()) / (np.ptp(zs[sk]) + 1e-9) * 255).astype(np.uint8), (~sk).astype(np.uint8), 3, cv2.INPAINT_TELEA).astype(np.float32) / 255 * np.ptp(zs[sk]) + zs[sk].min() if (~sk).any() else zs
-        zc = cv2.dilate(np.where(sk, zs, zf).astype(np.float32), np.ones((3, 3), np.uint8)) + 0.0035
-        Pg = (Pg0 + T(zc.reshape(-1, 1)) * Bq[2][None]).cpu().numpy(); back = (-0.018 * Bq[2]).cpu().numpy()
+        zc = cv2.GaussianBlur(cv2.dilate(np.where(sk, zs, zf).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 1.0) + CLOFF
+        Pg = (Pg0 + T(zc.reshape(-1, 1)) * Bq[2][None]).cpu().numpy()
         x0 = int(np.floor(pgn[:, 0].min())) - 2; x1 = int(np.ceil(pgn[:, 0].max())) + 3; y0 = int(np.floor(pgn[:, 1].min())) - 2; y1 = int(np.ceil(pgn[:, 1].max())) + 3
         yy, xx = np.mgrid[y0:y1, x0:x1]; _, pc_, _ = project(ce[None], camb, 1024); pc_ = pc_[0].cpu().numpy(); ppm = 1024 / float(camb['size'])   # px per metre
-        el = np.sqrt(((xx - pc_[0]) / (0.028 * ppm)) ** 2 + ((yy - pc_[1]) / (0.0135 * ppm)) ** 2); ac = (sstep(1.0, 0.62, el) * (1 - hairb[y0:y1, x0:x1])).astype(np.float32)
+        el = np.sqrt(((xx - pc_[0]) / (CLW * ppm)) ** 2 + ((yy - pc_[1]) / (CLH * ppm)) ** 2); ac = (sstep(1.0, 0.70, el) * (1 - hairb[y0:y1, x0:x1] * (el > 0.62))).astype(np.float32)
         Z = 4; rgb4 = cv2.resize(cleanb[y0:y1, x0:x1], None, fx=Z, fy=Z, interpolation=cv2.INTER_LANCZOS4); a4 = np.clip(cv2.GaussianBlur(cv2.resize(ac, None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC), (0, 0), 2), 0, 1)
         uv = np.stack([(pgn[:, 0] - x0) / (x1 - x0), 1 - (pgn[:, 1] - y0) / (y1 - y0)], 1); nr_, nc_ = ga.shape; tris = []
         for r in range(nr_ - 1):
             for cc in range(nc_ - 1):
                 i0 = r * nc_ + cc; i1 = i0 + 1; i2 = i0 + nc_; i3 = i2 + 1; cx = int(round(pgn[[i0, i1, i2, i3], 0].mean() - x0)); cy = int(round(pgn[[i0, i1, i2, i3], 1].mean() - y0))
                 if ac[np.clip(cy, 0, ac.shape[0] - 1), np.clip(cx, 0, ac.shape[1] - 1)] > 0.02: tris += [[i0, i1, i2], [i1, i3, i2]]
-        HIDE = np.array([0.0, 1.50, 0.0]); Ph = (Pg.mean(0) + (-0.030 * Bq[2]).cpu().numpy())[None] + 0.3 * (Pg - Pg.mean(0));   # hidden 3 cm straight behind its blink position, inside the head (Godot shows long blend-shape travels ~5 % short)
-        cards[10 + e] = dict(P=Ph, uv=uv, tri=np.array(tris, np.int32), rgba=np.dstack([rgb4, (a4 * 255).astype(np.uint8)]), xb=Pg - Ph)   # shrunk to 5 % (not fully collapsed: importers drop zero-area triangles)   # collapsed to a point inside the skull in every shape but x_blink
+        Ph = (Pg.mean(0) + (-0.030 * Bq[2]).cpu().numpy())[None] + 0.3 * (Pg - Pg.mean(0))   # hidden 3 cm behind its blink position, shrunk to 30 %
+        cards[10 + e] = dict(P=Ph, uv=uv, tri=np.array(tris, np.int32), rgba=np.dstack([rgb4, (a4 * 255).astype(np.uint8)]), xb=Pg - Ph)
         print('eye', e, 'closed-eye card tris', len(tris), flush=True)
+    # r18 (Jade): Godot quantises vertex positions inside the mesh's BASE bounding box; blend-shape positions outside it are clamped. One transparent triangle widens the box.
+    allb = np.concatenate([c_['P'] + c_['xb'] for k, c_ in cards.items() if k in (10, 11)]); lo3 = allb.min(0) - 0.01; hi3 = allb.max(0) + 0.01
+    cards[99] = dict(P=np.array([[lo3[0], lo3[1], hi3[2]], [hi3[0], lo3[1], hi3[2]], [0.5 * (lo3[0] + hi3[0]), hi3[1], hi3[2]]]), uv=np.array([[0.2, 0.2], [0.8, 0.2], [0.5, 0.8]]), tri=np.array([[0, 1, 2]], np.int32), rgba=np.zeros((8, 8, 4), np.uint8), xb=np.zeros((3, 3)))
 # white-ish texels on skin (sclera or background white that the fit baked into the skin: specks, tear-duct flaps) -> inpainted from their surroundings
 t8 = (tex * 255).clip(0, 255).astype(np.uint8); bb_, gg_, rr_ = [t8[..., i].astype(np.float32) for i in range(3)]
 wm = ((bb_ > 0.74 * rr_) & (rr_ > 150)).astype(np.uint8); wm[int(0.80 * H):] = 0; wm = cv2.dilate(wm, np.ones((5, 5), np.uint8))

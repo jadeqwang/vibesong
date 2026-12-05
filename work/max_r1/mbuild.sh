@@ -9,6 +9,10 @@ flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/eyepaint.py $T fr
 [ -n "$EYEAUTH" ] && nice .venv/bin/python tools/eyeauth.py $T 2>&1 | grep -E "^EYEAUTH|Error|line [0-9]"
 [ "$VP" != "none" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/viewpaint.py $T $VP 2>&1 | grep -E "Error|line [0-9]"
 [ "$4" != "noside" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/sidecard.py $T 2>&1 | grep -E "Error|line [0-9]"
+[ -n "$FEAT" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/featcard.py $T 2>&1 | grep -E "^FEATCARD .* cards|Error|line [0-9]"
+[ -n "$NOSEUV" ] && [ -z "$NONOSE" ] && flock /tmp/vibesong-gpu.lock nice -n 10 .venv/bin/python tools/nosepaint.py $T $NOSEARGS 2>&1 | grep -E "^NOSEPAINT|Error|line [0-9]"
+[ -n "$DEDITHER" ] && nice .venv/bin/python tools/dedither.py $T $DEDITHER 2>&1 | grep -E "^DEDITHER|Error|line [0-9]"
+[ -f build/${T}_unfold.npy ] && [ -z "$NOTEXFILL" ] && nice .venv/bin/python tools/texfill.py $T 2>&1 | grep -E "^TEXFILL|Error|line [0-9]"
 nice ~/opt/blender-4.5.17-linux-x64/blender -b build/m1.blend -P tools/apply_fit.py -- $T 2>&1 | grep -E "^APPLIED|Error|line [0-9]" | grep -v "$F" | cut -c1-300
 [ -f build/${T}_xkeys.npz ] && nice ~/opt/blender-4.5.17-linux-x64/blender -b build/$T.blend -P tools/add_xkeys.py -- $T 2>&1 | grep -E "^XKEYS|Error|line [0-9]" | grep -v "$F" | cut -c1-300
 nice ~/opt/blender-4.5.17-linux-x64/blender -b build/$T.blend -P tools/export_base.py -- $PWD/build/${T}_base.npz 2>&1 | grep -E "Error|line [0-9]" | grep -v "$F" | cut -c1-300

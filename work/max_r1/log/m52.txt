@@ -1,0 +1,39 @@
+EYEPUSH m52 dz -0.002 dx 0.0 scale 1.0 ec [[0.03400000184774399, 1.480299949645996, 0.0828000009059906], [-0.03400000184774399, 1.480299949645996, 0.08290000259876251]]
+LIDFIT iter 0 eye 0 opening px geo 1829 drawn 2155 IoU 0.809 max move mm 2.83
+LIDFIT iter 0 eye 1 opening px geo 2025 drawn 2143 IoU 0.809 max move mm 3.82
+LIDWRAP m52 skin verts pushed 5 max push mm 0.85
+LIDFIT iter 1 eye 0 opening px geo 2139 drawn 2155 IoU 0.955 max move mm 0.54
+LIDFIT iter 1 eye 1 opening px geo 2168 drawn 2143 IoU 0.945 max move mm 0.58
+LIDWRAP m52 skin verts pushed 2 max push mm 0.19
+LIDFIT final eye 0 IoU 0.963
+LIDFIT final eye 1 IoU 0.949
+GAZEFIT pupil uv 0.228 0.542 vertex 30 eye 0
+GAZEFIT pupil uv 0.765 0.553 vertex 316 eye 1
+GAZEFIT head_front err px 2.35 -> 2.09 gaze [0.225 0.021] -> [ 0.215 -0.007]
+GAZEFIT head_q34_l err px 8.46 -> 4.58 gaze [ 0.105 -0.093] -> [ 0.325 -0.293]
+GAZEFIT head_q34_r err px 8.32 -> 5.58 gaze [0.304 0.215] -> [0.186 0.37 ]
+GAZEFIT head_q34_high err px 6.22 -> 1.37 gaze [ 0.17  -0.208] -> [ 0.365 -0.378]
+GAZEFIT head_q34_low err px 5.39 -> 2.48 gaze [ 0.019 -0.119] -> [ 0.181 -0.324]
+LIDWRAP m52 skin verts pushed 25 max push mm 1.86
+UNFOLD m52 visible back-facing skin tris 63 [49, 63, 118, 1576, 1577, 1579, 1584, 1605, 1614, 1615, 1616, 1617, 1638, 8824, 8826, 8833, 9134, 9135, 9652, 9653, 9654, 9734, 9735, 9737, 9759, 13202, 13218, 13219, 13242, 13246, 13247, 13256, 13313, 13322, 13323, 13326, 13327, 14818, 14821, 14826]
+UNFOLD m52 iters 12 left 0 verts moved 94 max mm 3.23
+SCULPT nostril 0 opening bbox mm before [12.6 12.7 15.1] after [0. 0. 0.]
+SCULPT nostril 1 opening bbox mm before [12.6 12.7 15.3] after [6.1 2.8 2.9]
+SCULPT nose zone verts 30 moved mm p50 1429.56 max 1436.12
+NOSEMEM m52 done
+EXPORT m52 known texels 0.30167990922927856
+EYEAUTH m52 half 0 sclera [175. 193. 218.] far [145. 178. 232.] fitted iris centre 244.5,240.5 R 53.0 drawn centre [433.  403.8] R 18.5
+EYEAUTH m52 half 1 sclera [184. 201. 225.] far [145. 178. 232.] fitted iris centre 258.0,232.0 R 56.0 drawn centre [589.5 404. ] R 18.5
+  File "/home/jade/Documents/vibesong/work/max_r1/tools/nosepaint.py", line 8
+IndentationError: unexpected indent
+TEXFILL m52 tris 77 texels 27764
+APPLIED m52 tris 118181
+head_front       iou 0.977/0.983 head 0.936 lm  0.7% contour 1.26% lips 1.17% lpips 0.124 vgg 0.159 dE skin  3.0 cheek  0.1 lips  4.3 iris  4.7 brows  0.4 sclera  4.7 px  0.7 cover 0.95
+head_q34_l       iou 0.943/0.964 head 0.915 lm  1.0% contour 1.19% lips 1.23% lpips 0.150 vgg 0.195 dE skin  2.0 cheek  1.1 lips  5.0 iris  9.1 brows  9.2 sclera  4.0 px  1.7 cover 0.94
+head_q34_r       iou 0.944/0.962 head 0.925 lm  1.5% contour 1.15% lips 1.33% lpips 0.137 vgg 0.196 dE skin  1.5 cheek  0.7 lips  5.8 iris  9.9 brows  0.4 sclera 14.0 px  1.6 cover 0.95
+head_profile_l   iou 0.865/0.868 head 0.901 lm   - % contour 2.24% lips 0.22% lpips 0.127 vgg 0.115 dE skin  0.6 cheek   -  lips  1.3 iris  7.1 brows 52.2 sclera  0.0 px  0.5 cover 0.73
+head_profile_r   iou 0.853/0.859 head 0.898 lm   - % contour 1.90% lips 1.17% lpips 0.124 vgg 0.117 dE skin  0.6 cheek   -  lips  7.0 iris  3.5 brows 51.3 sclera  0.1 px  0.5 cover 0.72
+head_q34_high    iou 0.956/0.976 head 0.946 lm  1.1% contour 1.76% lips 1.60% lpips 0.155 vgg 0.181 dE skin  1.5 cheek  2.7 lips  6.1 iris 15.1 brows  6.3 sclera  8.6 px  2.4 cover 0.94
+head_q34_low     iou 0.937/0.950 head 0.930 lm  0.6% contour 1.54% lips 1.34% lpips 0.141 vgg 0.188 dE skin  1.1 cheek  1.8 lips  5.5 iris 13.9 brows  3.4 sclera  7.8 px  2.0 cover 0.95
+head_high_front  iou 0.900/0.927 head 0.823 lm  2.0% contour 2.31% lips 0.93% lpips 0.173 vgg 0.175 dE skin  4.6 cheek  0.8 lips  3.1 iris 39.0 brows 11.4 sclera 13.2 px  2.2 cover 0.85
+head_front_blink iou 0.970/0.979 head 0.913 lm  1.7% contour 2.57% lips 1.22% lpips 0.199 vgg 0.201 dE skin  3.5 cheek  1.4 lips  4.7 iris   -  brows  7.0 sclera   -  px  1.6 cover 0.96

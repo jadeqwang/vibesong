@@ -1,0 +1,382 @@
+extends Node3D
+# Jade film-look viewer (godot_d): loads a glb, applies the soft-lit 3D-film look, renders the shots in a JSON file.
+# godot --path . -- --glb ABS.glb --shots ABS.json --out ABS_DIR [--look ABS.json]
+#
+# Shot keys (all optional except name):
+#   name, shapes{}, pose{}                      as before
+#   res [w,h] (alias: size)                     output size in px, default [960,960]
+#   target [x,y,z]                              look-at point, default [0,1.465,0]
+#   yaw, pitch (deg), dist (m)                  orbit camera around target (yaw 0 = front, + = camera to model's left)
+#   roll (deg)                                  camera roll
+#   pos [x,y,z]                                 explicit camera position (overrides yaw/pitch/dist)
+#   ortho S                                     orthographic, S = vertical size in m
+#   fov F                                       perspective, vertical FOV in deg (default 20 when no ortho)
+#   focal MM                                    perspective by focal length on a 24 mm-high sensor (overrides fov)
+#   near, far                                   clip planes
+#   frames N                                    turntable, N frames over 360 deg
+#   bg [r,g,b]                                  OUTPUT (post-tonemap, sRGB 0..1) background colour for this shot
+#   light_follow (bool, default true)           light rig turns with the camera yaw (turnaround-style even light)
+#   light_yaw (deg)                             extra rig yaw
+#   look {..}                                   per-shot overrides, same format as the --look file
+#
+# Look file: {"_env": {key: value, ...}, "skin"|"eye"|"hair"|"soft"|"<material name>": {uniform: value, ...}}
+var args := {}
+var skel: Skeleton3D
+var meshes: Array[MeshInstance3D] = []
+var cam: Camera3D
+var root: Node3D
+var env: Environment
+var rig: Node3D
+var key: DirectionalLight3D
+var fill: DirectionalLight3D
+var rim_l: DirectionalLight3D
+var rim_r: DirectionalLight3D
+var mats := []   # [ [ShaderMaterial, class, material name] ]
+var cal_vp: SubViewport
+
+# ---------------------------------------------------------------- default look
+const ENV := {
+	"bg_out": [0.835, 0.831, 0.831],      # background as it should appear in the PNG (213,212,212)
+	"tonemap": "filmic",                     # agx | filmic | aces | linear | reinhard
+	"exposure": 1.0, "white": 1.6, "agx_contrast": 1.25,
+	"brightness": 1.0, "contrast": 1.0, "saturation": 1.0,   # Environment adjustments (post tonemap)
+	"key_energy": 1.0, "key_color": [1.0, 0.975, 0.95], "key_yaw": -6.0, "key_pitch": 42.0, "key_size": 8.0,
+	"fill_energy": 0.15, "fill_color": [0.95, 0.97, 1.0], "fill_yaw": 35.0, "fill_pitch": 15.0,
+	"rim_energy": 0.15, "rim_color": [1.0, 0.98, 0.96], "rim_yaw": 140.0, "rim_pitch": 25.0,
+	"sky_top": [0.90, 0.91, 0.93], "sky_horizon": [0.86, 0.86, 0.86], "ground": [0.42, 0.34, 0.30],
+	"ambient_energy": 0.28,
+	"ssao": true, "ssao_radius": 0.06, "ssao_intensity": 1.6, "ssao_power": 1.3, "ssao_light_affect": 0.4,
+	"ssil": false, "ssil_radius": 0.3, "ssil_intensity": 0.6,
+	"shadows": true, "shadow_blur": 1.5,
+	"eye_tex": "res://tex/eye_film.png",
+	"paint": false,   # r15: skin = paint_skin (texture x view-space SH from look["paint"]["sh"]), eyes = paint_eye; use with tonemap linear   # "" = use the glb's own eye texture (must not contain painted catchlights)
+}
+const LOOK := {
+	"skin": {}, "eye": {}, "hair": {"strands_per_metre": 850.0}, "soft": {},
+	"JadeJacket": {"wrap": 0.45, "roughness": 0.75, "fuzz_amount": 0.05},
+	"JadeTop": {"roughness": 0.9, "spec_amount": 0.004, "env_specular": 0.0, "ambient_gain": 0.6},
+	"JadeBlack": {"roughness": 0.9, "spec_amount": 0.004, "env_specular": 0.0, "ambient_gain": 0.6},
+	"JadeHeadphone": {"roughness": 0.45, "spec_amount": 0.25, "spec_gloss": 60.0},
+	"MH_Teeth": {"wrap": 0.8, "shadow_amount": 0.5, "spec_amount": 0.15},
+	"MH_Inner": {"wrap": 0.6}, "MH_Tongue": {"wrap": 0.6, "spec_amount": 0.15},
+}
+var E := {}
+var L := {}
+
+func _parse():
+	var a := OS.get_cmdline_user_args()
+	var i := 0
+	while i < a.size():
+		if a[i].begins_with("--") and i + 1 < a.size():
+			args[a[i].substr(2)] = a[i + 1]; i += 2
+		else: i += 1
+
+func _col(v) -> Color: return Color(v[0], v[1], v[2])
+
+func _merge_look(d: Dictionary):
+	for k in d:
+		if not (d[k] is Dictionary): continue   # e.g. "_comment"
+		if k == "_env":
+			for e in d[k]: E[e] = d[k][e]
+		else:
+			if not L.has(k): L[k] = {}
+			for u in d[k]: L[k][u] = d[k][u]
+
+func _tex_from_file(p: String) -> Texture2D:
+	var im := Image.load_from_file(ProjectSettings.globalize_path(p))
+	if im == null: return null
+	im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
+
+var white_tex: ImageTexture
+func _white() -> ImageTexture:
+	if white_tex == null:
+		var im := Image.create(4, 4, false, Image.FORMAT_RGBA8); im.fill(Color.WHITE); white_tex = ImageTexture.create_from_image(im)
+	return white_tex
+
+func _mat(sh: String, tex: Texture2D, p := {}) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/%s.gdshader" % sh)
+	if tex: m.set_shader_parameter("albedo_tex", tex)
+	for k in p: m.set_shader_parameter(k, p[k])
+	return m
+
+func _classify(n: String) -> String:
+	if n.begins_with("MH_Face") or n.begins_with("MH_Skin") or n.contains("SKIN") or n.to_lower().contains("skin"): return "skin"
+	if n.begins_with("MH_EyeBag"): return "soft"
+	if n.begins_with("MH_Eye") or n.to_lower().begins_with("eye"): return "eye"
+	if n.begins_with("MH_Lash"): return "flat"
+	if n.contains("Hair"): return "hair"
+	return "soft"
+
+func _build_materials():
+	var eye_tex: Texture2D = null
+	if str(E["eye_tex"]) != "": eye_tex = _tex_from_file(E["eye_tex"])
+	for mi in meshes:
+		var has_uv2 := false
+		for s in mi.mesh.get_surface_count():
+			var src := mi.mesh.surface_get_material(s) as BaseMaterial3D
+			var n := src.resource_name if src else ""
+			var has_tex := src != null and src.albedo_texture != null
+			var tex: Texture2D = src.albedo_texture if has_tex else _white()
+			var col: Color = src.albedo_color if src else Color.WHITE
+			var cls := _classify(n)
+			var m: ShaderMaterial
+			if E["paint"] and (n.begins_with("JadeSkinPaint") or n.begins_with("JadeEyePaint") or n.begins_with("JadeLashPaint")):
+				cls = "paint" if n.begins_with("JadeSkinPaint") else ("painteye" if n.begins_with("JadeEyePaint") else "paintlash")
+				var im := tex.get_image()
+				if im.is_compressed():
+					im.decompress()
+				im.generate_mipmaps()
+				tex = ImageTexture.create_from_image(im)
+			match cls:
+				"paint": m = _mat("paint_skin", tex)
+				"painteye": m = _mat("paint_eye", tex)
+				"paintlash":
+					m = _mat("paint_lash", tex)
+					if E.get("hide_lash", false): mi.visible = false   # r2 debug: look _env.hide_lash hides the eye cards
+				"skin": m = _mat("film_skin", tex, {"base_tint": Color.WHITE if has_tex else col})
+				"eye": m = _mat("film_eye", eye_tex if eye_tex else tex)
+				"flat": m = _mat("film_flat", null, {"tint": col})
+				"hair":
+					m = _mat("film_hair_alpha" if n.contains("HairAlpha") else "film_hair", tex)   # r17 hair2: alpha hair (cap + rim cards) for material JadeHairAlpha
+					var fmt: int = mi.mesh.surface_get_format(s)
+					print("hair surface ", n, " tangents=", (fmt & Mesh.ARRAY_FORMAT_TANGENT) != 0, " uv2=", (fmt & Mesh.ARRAY_FORMAT_TEX_UV2) != 0, " blendshapes=", mi.mesh.get_blend_shape_count())
+					# hair_d: strand flow stored as vertex colour -> exact, smooth tangents (the UV-derived ones flip where the UV map folds)
+					if (fmt & Mesh.ARRAY_FORMAT_COLOR) != 0 and L.get("hair", {}).get("flow_from_color", false) and _flow_tangents(mi, s):
+						fmt = mi.mesh.surface_get_format(s)
+						print("hair surface ", n, ": tangents rebuilt from vertex-colour flow")
+					m.set_shader_parameter("use_tangents", (fmt & Mesh.ARRAY_FORMAT_TANGENT) != 0)
+					m.set_meta("uv_per_m", _uv_per_metre(mi.mesh, s))
+					if mi.mesh is ArrayMesh and (mi.mesh.surface_get_format(s) & Mesh.ARRAY_FORMAT_TEX_UV2) != 0:
+						m.set_shader_parameter("depth_dark", 0.5)
+				_: m = _mat("film_soft", tex, {"base_tint": Color.WHITE if has_tex else col})
+			var bp := {}
+			for u in m.shader.get_shader_uniform_list():
+				var val = m.get_shader_parameter(u["name"])
+				if val != null: bp[u["name"]] = val
+			mats.append([m, cls, n, bp])
+			mi.set_surface_override_material(s, m)
+
+# hair flow (Blender object space, z up, packed 0..1 in COLOR) -> TANGENT such that BINORMAL = cross(N, T) * w = flow. Single-surface meshes only.
+func _flow_tangents(mi: MeshInstance3D, s: int) -> bool:
+	var am := mi.mesh as ArrayMesh
+	if am == null or am.get_surface_count() != 1 or am.get_blend_shape_count() != 0: return false
+	var arr := am.surface_get_arrays(s)
+	var C = arr[Mesh.ARRAY_COLOR]; var Nn = arr[Mesh.ARRAY_NORMAL]
+	if C == null or Nn == null or C.size() != Nn.size() or C.size() == 0: return false
+	var tg := PackedFloat32Array(); tg.resize(Nn.size() * 4)
+	for i in Nn.size():
+		var c: Color = C[i]
+		var f := Vector3(c.r * 2.0 - 1.0, c.b * 2.0 - 1.0, -(c.g * 2.0 - 1.0))
+		var t: Vector3 = f.cross(Nn[i])
+		if t.length_squared() < 1e-8: t = Vector3.RIGHT
+		t = t.normalized()
+		tg[i * 4] = t.x; tg[i * 4 + 1] = t.y; tg[i * 4 + 2] = t.z; tg[i * 4 + 3] = 1.0
+	arr[Mesh.ARRAY_TANGENT] = tg
+	arr[Mesh.ARRAY_COLOR] = null
+	var fmt := am.surface_get_format(s); var mat := am.surface_get_material(s); var nm := am.surface_get_name(s)
+	am.clear_surfaces()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, fmt & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+	am.surface_set_material(0, mat); am.surface_set_name(0, nm)
+	return true
+
+# median |d(uv)| per metre over the mesh edges, for u and v: lets strand noise be specified in strands per metre
+func _uv_per_metre(mesh: Mesh, s: int) -> Vector2:
+	var arr := mesh.surface_get_arrays(s)
+	var P: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var U = arr[Mesh.ARRAY_TEX_UV]
+	var I = arr[Mesh.ARRAY_INDEX]
+	if U == null or I == null or U.size() == 0: return Vector2(1, 1)
+	var au: Array[float] = []; var av: Array[float] = []
+	var step: int = maxi(1, I.size() / 3 / 4000) * 3
+	for i in range(0, I.size() - 2, step):
+		for e in 3:
+			var a: int = I[i + e]; var b: int = I[i + (e + 1) % 3]
+			var l := P[a].distance_to(P[b])
+			if l < 1e-6: continue
+			var d: Vector2 = (U[a] - U[b]).abs() / l
+			if d.x > 1e-3: au.append(d.x)
+			if d.y > 1e-3: av.append(d.y)
+	au.sort(); av.sort()
+	return Vector2(au[au.size() / 2] if au.size() > 0 else 1.0, av[av.size() / 2] if av.size() > 0 else 1.0)
+
+func _apply_uniforms():
+	var sky_c := _col(E["sky_top"]); var gr_c := _col(E["ground"])
+	for e in mats:
+		var m: ShaderMaterial = e[0]
+		# back to shader defaults + build-time params, so per-shot overrides do not leak into later shots
+		for u in m.shader.get_shader_uniform_list(): m.set_shader_parameter(u["name"], e[3].get(u["name"]))
+		if e[1] == "skin":
+			m.set_shader_parameter("ambient_sky", sky_c); m.set_shader_parameter("ambient_ground", gr_c)
+			m.set_shader_parameter("ambient_energy", E["ambient_energy"])
+		if e[1] == "eye":
+			m.set_shader_parameter("ambient", sky_c.lerp(gr_c, 0.4) * float(E["ambient_energy"]))
+		for k in [e[1], e[2]]:
+			if L.has(k):
+				for u in L[k]:
+					var v = L[k][u]
+					if u == "sh":
+						var pa := PackedVector3Array()
+						for c in v: pa.append(Vector3(c[0], c[1], c[2]))
+						m.set_shader_parameter("sh", pa); continue
+					if v is Array and v.size() == 2: v = Vector2(v[0], v[1])
+					elif v is Array:
+						v = Color(v[0], v[1], v[2]) if v.size() == 3 else Color(v[0], v[1], v[2], v[3])
+						# non-colour vec3 uniforms take Vector3
+						if u in ["scatter", "spec1_color", "spec2_color"]: v = Vector3(v.r, v.g, v.b)
+					if u == "strands_per_metre": continue
+					m.set_shader_parameter(u, v)
+		if e[1] == "hair" and m.has_meta("uv_per_m"):
+			# strand noise frequency in real units, whatever the UV scale of the hair mesh
+			var upm: Vector2 = m.get_meta("uv_per_m")
+			var hl: Dictionary = L.get("hair", {}).duplicate(); hl.merge(L.get(e[2], {}), true)
+			var along_u: bool = hl.get("uv_along_u", false)
+			if not hl.has("strand_density"):
+				m.set_shader_parameter("strand_density", float(hl.get("strands_per_metre", 850.0)) / (upm.y if along_u else upm.x))
+			if not hl.has("strand_stretch"):
+				m.set_shader_parameter("strand_stretch", 2.3 / (upm.x if along_u else upm.y) * 1.0)
+
+func _dir(yaw_deg: float, pitch_deg: float) -> Vector3:
+	var y := deg_to_rad(yaw_deg); var p := deg_to_rad(pitch_deg)
+	return Vector3(sin(y) * cos(p), sin(p), cos(y) * cos(p))
+
+func _aim(l: DirectionalLight3D, yaw: float, pitch: float):
+	var d := _dir(yaw, pitch)
+	l.position = d * 3.0
+	l.look_at_from_position(d * 3.0, Vector3.ZERO, Vector3.UP if absf(d.y) < 0.99 else Vector3.FORWARD)
+
+func _apply_env():
+	env.background_mode = Environment.BG_COLOR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	var sm: ProceduralSkyMaterial = env.sky.sky_material
+	sm.sky_top_color = _col(E["sky_top"]); sm.sky_horizon_color = _col(E["sky_horizon"])
+	sm.ground_horizon_color = _col(E["sky_horizon"]).lerp(_col(E["ground"]), 0.5); sm.ground_bottom_color = _col(E["ground"])
+	sm.sky_curve = 0.5; sm.ground_curve = 0.5; sm.sun_angle_max = 0.0; sm.sun_curve = 0.0001; sm.use_debanding = false
+	env.ambient_light_energy = E["ambient_energy"]
+	env.ambient_light_sky_contribution = 1.0
+	var tm := {"agx": Environment.TONE_MAPPER_AGX, "filmic": Environment.TONE_MAPPER_FILMIC, "aces": Environment.TONE_MAPPER_ACES,
+		"linear": Environment.TONE_MAPPER_LINEAR, "reinhard": Environment.TONE_MAPPER_REINHARDT}
+	env.tonemap_mode = tm[E["tonemap"]]
+	env.tonemap_exposure = E["exposure"]; env.tonemap_white = E["white"]
+	if "tonemap_agx_contrast" in env: env.set("tonemap_agx_contrast", E["agx_contrast"])
+	env.adjustment_enabled = true
+	env.adjustment_brightness = E["brightness"]; env.adjustment_contrast = E["contrast"]; env.adjustment_saturation = E["saturation"]
+	env.ssao_enabled = E["ssao"]; env.ssao_radius = E["ssao_radius"]; env.ssao_intensity = E["ssao_intensity"]
+	env.ssao_power = E["ssao_power"]; env.ssao_light_affect = E["ssao_light_affect"]; env.ssao_detail = 0.5
+	env.ssil_enabled = E["ssil"]; env.ssil_radius = E["ssil_radius"]; env.ssil_intensity = E["ssil_intensity"]
+	key.light_energy = E["key_energy"]; key.light_color = _col(E["key_color"]); key.light_angular_distance = E["key_size"]
+	key.shadow_enabled = bool(E["shadows"]) and args.get("shadows", "1") == "1"; key.shadow_blur = E["shadow_blur"]
+	_aim(key, E["key_yaw"], E["key_pitch"])
+	fill.shadow_enabled = key.shadow_enabled; fill.light_angular_distance = float(E["key_size"]) * 2.0; fill.shadow_blur = E["shadow_blur"]
+	fill.light_energy = E["fill_energy"]; fill.light_color = _col(E["fill_color"]); _aim(fill, E["fill_yaw"], E["fill_pitch"])
+	rim_l.light_energy = E["rim_energy"]; rim_l.light_color = _col(E["rim_color"]); _aim(rim_l, -float(E["rim_yaw"]), E["rim_pitch"])
+	rim_r.light_energy = E["rim_energy"]; rim_r.light_color = _col(E["rim_color"]); _aim(rim_r, E["rim_yaw"], E["rim_pitch"])
+
+# Find the linear background colour that comes out of the tonemapper as `target` (sRGB): render an empty
+# SubViewport with the same Environment and iterate.
+func _calibrate_bg(target: Color):
+	var c := target.srgb_to_linear()
+	var want := target.srgb_to_linear()
+	for it in 10:
+		env.background_color = c.linear_to_srgb()   # background_color is given in sRGB
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var got := cal_vp.get_texture().get_image().get_pixel(64, 64).srgb_to_linear()
+		c = Color(clampf(c.r * want.r / maxf(got.r, 1e-4), 0.0, 16.0), clampf(c.g * want.g / maxf(got.g, 1e-4), 0.0, 16.0), clampf(c.b * want.b / maxf(got.b, 1e-4), 0.0, 16.0))
+	env.background_color = c.linear_to_srgb()
+	env.background_energy_multiplier = 1.0
+
+func _collect(n: Node):
+	if n is Skeleton3D: skel = n
+	if n is MeshInstance3D: meshes.append(n)
+	for c in n.get_children(): _collect(c)
+
+func _set_shapes(d: Dictionary):
+	for mi in meshes:
+		for i in mi.get_blend_shape_count():
+			var nm := str(mi.mesh.get_blend_shape_name(i))
+			mi.set_blend_shape_value(i, float(d.get(nm, 0.0)))
+
+func _pose(d: Dictionary):
+	if skel == null: return
+	skel.reset_bone_poses()
+	for b in d:
+		var idx := skel.find_bone(b)
+		if idx < 0: continue
+		var e: Array = d[b]
+		var q := Quaternion.from_euler(Vector3(deg_to_rad(e[0]), deg_to_rad(e[1]), deg_to_rad(e[2])))
+		# rotation given in MODEL space about the bone origin
+		var rest_g := skel.get_bone_global_rest(idx).basis.get_rotation_quaternion()
+		var local := skel.get_bone_rest(idx).basis.get_rotation_quaternion() * (rest_g.inverse() * q * rest_g)
+		skel.set_bone_pose_rotation(idx, local)
+
+func _light(sh: bool) -> DirectionalLight3D:
+	var l := DirectionalLight3D.new()
+	l.shadow_enabled = sh; l.shadow_bias = 0.03; l.shadow_normal_bias = 1.2
+	l.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; l.directional_shadow_max_distance = 5.0
+	rig.add_child(l); return l
+
+func _ready():
+	_parse()
+	E = ENV.duplicate(true); L = LOOK.duplicate(true)
+	if args.has("look"): _merge_look(JSON.parse_string(FileAccess.get_file_as_string(args["look"])))
+	var doc := GLTFDocument.new(); var st := GLTFState.new()
+	var err := doc.append_from_file(args["glb"], st)
+	if err != OK: push_error("glb load failed"); get_tree().quit(1); return
+	root = doc.generate_scene(st); add_child(root); _collect(root)
+	_build_materials()
+	env = Environment.new(); env.sky = Sky.new(); env.sky.sky_material = ProceduralSkyMaterial.new()
+	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
+	rig = Node3D.new(); add_child(rig)
+	key = _light(true); fill = _light(true); rim_l = _light(false); rim_r = _light(false)
+	cam = Camera3D.new(); add_child(cam); cam.current = true
+	cal_vp = SubViewport.new(); cal_vp.size = Vector2i(128, 128); cal_vp.own_world_3d = true; cal_vp.msaa_3d = Viewport.MSAA_DISABLED
+	cal_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(cal_vp)
+	var ccam := Camera3D.new(); ccam.environment = env; cal_vp.add_child(ccam); ccam.current = true
+	var shots: Array = JSON.parse_string(FileAccess.get_file_as_string(args["shots"]))
+	DirAccess.make_dir_recursive_absolute(args["out"])
+	var E0 := E.duplicate(true); var L0 := L.duplicate(true)
+	var last_cal := ""
+	for sh in shots:
+		E = E0.duplicate(true); L = L0.duplicate(true)
+		if sh.has("look"): _merge_look(sh["look"])
+		if sh.has("bg"): E["bg_out"] = sh["bg"]
+		_apply_env(); _apply_uniforms()
+		var cal_key := JSON.stringify([E["bg_out"], E["tonemap"], E["exposure"], E["white"], E["agx_contrast"], E["brightness"], E["contrast"], E["saturation"]])
+		if cal_key != last_cal:
+			await _calibrate_bg(_col(E["bg_out"])); last_cal = cal_key
+		var res: Array = sh.get("size", sh.get("res", [960, 960]))
+		get_window().size = Vector2i(res[0], res[1])
+		_set_shapes(sh.get("shapes", {}))
+		var pz: Dictionary = sh.get("pose", {}).duplicate()
+		if sh.has("gaze"):
+			pz["LeftEye"] = [sh["gaze"][0], sh["gaze"][1], 0]; pz["RightEye"] = [sh["gaze"][0], sh["gaze"][1], 0]
+		_pose(pz)
+		var tg: Array = sh.get("target", [0, 1.465, 0])
+		var frames: int = sh.get("frames", 1)
+		for f in frames:
+			var yaw_deg: float = sh.get("yaw", 0.0) + (360.0 * f / frames if frames > 1 else 0.0)
+			var t := Vector3(tg[0], tg[1], tg[2])
+			var dist: float = sh.get("dist", 2.2)
+			var p: Vector3 = t + _dir(yaw_deg, sh.get("pitch", 0.0)) * dist
+			if sh.has("pos"):
+				p = Vector3(sh["pos"][0], sh["pos"][1], sh["pos"][2])
+				yaw_deg = rad_to_deg(atan2(p.x - t.x, p.z - t.z))
+			if sh.has("ortho"):
+				cam.projection = Camera3D.PROJECTION_ORTHOGONAL; cam.size = sh["ortho"]
+			else:
+				cam.projection = Camera3D.PROJECTION_PERSPECTIVE; cam.keep_aspect = Camera3D.KEEP_HEIGHT
+				cam.fov = sh.get("fov", 20.0)
+				if sh.has("focal"): cam.fov = rad_to_deg(2.0 * atan(12.0 / float(sh["focal"])))
+			cam.near = sh.get("near", 0.05); cam.far = sh.get("far", 50.0)
+			cam.look_at_from_position(p, t)
+			if sh.has("roll"): cam.rotate_object_local(Vector3(0, 0, 1), deg_to_rad(sh["roll"]))
+			rig.rotation = Vector3(0, deg_to_rad((yaw_deg if sh.get("light_follow", true) else 0.0) + sh.get("light_yaw", 0.0)), 0)
+			for k in 4: await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			var img := get_viewport().get_texture().get_image()
+			var name: String = sh["name"] + ("_%03d" % f if frames > 1 else "")
+			img.save_png("%s/%s.png" % [args["out"], name])
+	get_tree().quit()

@@ -95,6 +95,9 @@ if os.path.exists(lp):
     for kb in kbs[1:]:
         cc = np.zeros(n * 3); kb.data.foreach_get('co', cc); dl = ((cc.reshape(-1, 3) - bb)[fi] * fw[:, :, None]).sum(1) * (lz['follow'][:, None] if 'follow' in lz else 1.0)
         if 'closure' in kb.name: dl = dl + np.array([0.0, 0.008, 0.0]) * (np.linalg.norm(dl, axis=1, keepdims=True) > 5e-4)   # closed eye: the open-eye card sinks 8 mm into the head (Blender +y = back); the lash line of the blink is in the skin texture
+        if 'closure' in kb.name and 'xb' in lz:   # r3 (Jade r18): the closed-eye cards come out with the MakeHuman closure key of their own side
+            xb = lz['xb']; sel = (np.abs(xb).sum(1) > 0) & ((co[:, 0] > 0) == ('left' in kb.name)); dl = dl.copy(); dl[sel] += np.stack([xb[:, 0], -xb[:, 2], xb[:, 1]], 1)[sel]
+        if 'sink' in lz and ('mouth-open' in kb.name): dl = dl + np.array([0.0, float(os.environ.get('MOUTHSINK', '0.012')), 0.0]) * lz['sink'][:, None]   # r3: the mouth decal card sinks into the mouth as it opens
         if np.abs(dl).max() > 2e-5: k2 = lo.shape_key_add(name=kb.name); k2.data.foreach_set('co', (co + dl).reshape(-1)); k2.value = 0; nk += 1
     print('LASH object', len(co), 'verts, group', gname, ', keys', nk)
 lash = bpy.data.objects.get('LashLine')

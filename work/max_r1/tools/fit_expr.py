@@ -42,6 +42,7 @@ for v, (base, init) in EXPR.items():
         loss.backward(); opt.step()
         with torch.no_grad(): w.clamp_(0, 1.3)
     ws = {names[i]: round(float(x), 3) for i, x in enumerate(w) if float(x) > 0.03}
+    if blink: ws['u_eye-left-closure'] = ws['u_eye-right-closure'] = 1.0   # r3: a blink is fully closed (the closed-eye cards ride these keys to 1.0); the solved .75-.85 only reflected the mesh lids
     print(v, f'photo {float(l_photo):.3f} sil {float(l_sil):.3f} eye {float(l_eye):.3f} lm {float(l_lm):.1f}', ws, flush=True)
     cam = {k: x.detach() for k, x in cam.items()}; g = np.degrees(gaze.detach().cpu().numpy())
     shot = cam_to_shot(cam, v, shapes=ws, extra=dict(gaze=[float(g[0]), float(g[1])])); shots.append(shot); out[v] = dict(shapes=ws, shot=shot)

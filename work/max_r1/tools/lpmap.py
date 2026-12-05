@@ -22,4 +22,4 @@ for t in tags:
     vals = {k: m[y0:y1, x0:x1].mean() for k, (x0, y0, x1, y1) in boxes.items()}; vals['ears'] = m[60:200][:, list(range(0, 50)) + list(range(206, 256))].mean()
     print(t, V, 'lpips %.4f map %.4f' % (o['lpips'], m.mean()), ' '.join('%s %.3f' % kv for kv in vals.items()), flush=True)
     rows.append(np.hstack([a, b, hm]))
-cv2.imwrite('/tmp/claude-1000/s/254031599280/scratchpad/lpmap.jpg', np.vstack(rows))
+cv2.imwrite('/home/jade/Documents/vibesong/work/max_r1/tmp/lpmap.jpg', np.vstack(rows))

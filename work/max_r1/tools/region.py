@@ -23,22 +23,35 @@ REGIONS = {   # centre (Godot coords, m), views. Frame = full-face ortho size / 
     'pface': (np.array([0.0, 1.425, 0.085]), ['head_profile_l', 'head_profile_r']),        # nose / lips / chin line
     'peye':  (np.array([0.0, 1.490, 0.070]), ['head_profile_l', 'head_profile_r']),        # the side-on eye and brow
     'pear':  (np.array([0.0, 1.455, -0.010]), ['head_profile_l', 'head_profile_r']),       # ear, jaw-to-ear line, temple hair edge
+    # r3 blink regions: expression shots (TAG_expr_shots.json); env SHAPES='k=v,..' overrides shape weights, LOOKX='{json}' merges into the look (debug: {"_env":{"hide_lash":true}})
+    'beye':  (ec[1] + np.array([0.0, 0.002, 0.0]), ['head_front_blink']),
+    'beye2': (ec[0] + np.array([0.0, 0.002, 0.0]), ['head_front_blink']),
+    'mouth': (np.array([0.0, 1.405, 0.10]), ['head_front', 'head_q34_l', 'head_q34_r']),
 }
 CORE = {'eye': (64, 64, 128)}   # scored / judged box inside the 256 px reference-scale frame (x0, y0, w); default = whole frame
 ctr, views = REGIONS[REG]; shots = {s['name']: s for s in json.load(open(f'{W15}/build/{TAG}_shots.json'))}; zs = []; info = {}
+if os.path.exists(f'{W15}/build/{TAG}_expr_shots.json'): shots.update({s['name']: s for s in json.load(open(f'{W15}/build/{TAG}_expr_shots.json'))})
+if os.environ.get('SHAPES'):
+    for v_ in views: shots[v_] = dict(shots[v_], shapes=dict(shots[v_].get('shapes', {}), **{k: float(x) for k, x in (kv.split('=') for kv in os.environ['SHAPES'].split(','))}))
+SFX = os.environ.get('RSFX', ''); REGO = REG + SFX
 for v in views:
     sh = shots[v]; cam = shot_to_cam(sh); _, pix, _ = project(T(ctr[None].astype(np.float32)), cam, 1024); px, py = [float(x) for x in pix[0]]
-    z = dict(sh, name=f'{REG}_{v}', target=[float(x) for x in ctr], ortho=sh['ortho'] / ZOOM); zs.append(z); info[v] = (px, py)
-json.dump([dict(zs[0], name='zz_settle')] + zs, open(f'{out}/{REG}_shots.json', 'w'), indent=1)
+    z = dict(sh, name=f'{REGO}_{v}', target=[float(x) for x in ctr], ortho=sh['ortho'] / ZOOM); zs.append(z); info[v] = (px, py)
+json.dump([dict(zs[0], name='zz_settle')] + zs, open(f'{out}/{REGO}_shots.json', 'w'), indent=1)
+LOOK = f'{W15}/build/{TAG}_look.json'
+if os.environ.get('LOOKX'):
+    lk = json.load(open(LOOK))
+    for k_, v_ in json.loads(os.environ['LOOKX']).items(): lk[k_] = dict(lk.get(k_, {}), **v_)
+    LOOK = f'{out}/_look_{REGO}.json'; json.dump(lk, open(LOOK, 'w'))
 if 'norender' not in sys.argv:
-    subprocess.run([f'{W15}/godot/render.sh', f'{W15}/build/{TAG}.glb', f'{out}/{REG}_shots.json', out, f'{W15}/build/{TAG}_look.json'], check=True)
+    subprocess.run([f'{W15}/godot/render.sh', f'{W15}/build/{TAG}.glb', f'{out}/{REGO}_shots.json', out, LOOK], check=True)
 res = {}; rows = []; jd = f'{out}/judge_{REG}'; os.makedirs(jd + '/_secret', exist_ok=True); key = []; rnd = random.Random(hash((TAG, REG)) & 0xffff); n = 0
 h = 1024 // ZOOM // 2
 for v in views:
     px, py = info[v]; raw = cv2.imread(f'{R2}/{v}.png'); clean = defreckle(raw, _cm(raw))[0]
     M = np.float32([[1, 0, h - px], [0, 1, h - py]]); crop = cv2.warpAffine(clean, M, (2 * h, 2 * h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     big = cv2.resize(crop, (1024, 1024), interpolation=cv2.INTER_LANCZOS4); cv2.imwrite(f'{out}/{REG}_{v}_ref.png', big)
-    ren = cv2.imread(f'{out}/{REG}_{v}.png'); rs = cv2.resize(ren, (2 * h, 2 * h), interpolation=cv2.INTER_AREA)
+    ren = cv2.imread(f'{out}/{REGO}_{v}.png'); rs = cv2.resize(ren, (2 * h, 2 * h), interpolation=cv2.INTER_AREA)
     # placement is the full-face landmark metric's job: the region score allows a rigid shift of up to 4 px (1 % of face height) before comparing detail
     best = (1e9, 0, 0); g0 = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY).astype(np.float32); g1 = cv2.cvtColor(rs, cv2.COLOR_BGR2GRAY).astype(np.float32)
     for dy in range(-4, 5):
@@ -60,5 +73,5 @@ for v in views:
         im = np.full((384 + 40, 384 * 2 + 30, 3), 255, np.uint8); im[40:, :384] = L; im[40:, 414:] = R
         cv2.putText(im, 'A', (180, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 0, 0), 2); cv2.putText(im, 'B', (594, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 0, 0), 2)
         cv2.imwrite(f'{jd}/pair_{n:02d}.png', im); key.append(dict(pair=n, view=v, box=[x0, y0, w], render='A' if left else 'B'))
-json.dump(key, open(f'{jd}/_secret/key.json', 'w'), indent=1); json.dump(res, open(f'{out}/{REG}_scores.json', 'w'), indent=1)
-cv2.imwrite(f'{out}/{REG}_sbs.jpg', cv2.resize(np.vstack(rows), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 92])
+json.dump(key, open(f'{jd}/_secret/key.json', 'w'), indent=1); json.dump(res, open(f'{out}/{REGO}_scores.json', 'w'), indent=1)
+cv2.imwrite(f'{out}/{REGO}_sbs.jpg', cv2.resize(np.vstack(rows), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 92])

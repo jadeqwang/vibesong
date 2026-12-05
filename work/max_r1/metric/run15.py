@@ -13,7 +13,7 @@ Model.PARTS = ['Body', 'Eyes', 'JadeHair', 'JadeJacket', 'JadeTop', 'Teeth', 'To
 class M15(Model):
     def __init__(s, path):
         D = load(path); D['Body']['mats'] = np.array(['MH_Skin', 'MH_Face', 'MH_Inner', 'MH_EyeBag']); D['Body']['tri_mat'] = np.zeros(len(D['Body']['tri']), np.int32)
-        np.savez('/tmp/claude-1000/s/254031599280/scratchpad/_m15.npz', **{f'{o}/{k}': v for o, d in D.items() for k, v in d.items()}); super().__init__('/tmp/claude-1000/s/254031599280/scratchpad/_m15.npz')
+        np.savez('/home/jade/Documents/vibesong/work/max_r1/tmp/_m15.npz', **{f'{o}/{k}': v for o, d in D.items() for k, v in d.items()}); super().__init__('/home/jade/Documents/vibesong/work/max_r1/tmp/_m15.npz')
 M = M15(f'{W15}/build/{tag}_base.npz')
 shots = json.load(open(f'{W15}/build/{tag}_shots.json')) if len(sys.argv) < 3 or not sys.argv[2].endswith('.json') else json.load(open(sys.argv[2]))
 def main():

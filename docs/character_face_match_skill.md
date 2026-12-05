@@ -79,6 +79,15 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
 - Subdivide the silhouette band once with curved placement (jawsub.py) for faceted outlines; density alone doesn't fix it.
 - Put view-dependent tone in a gated shader term, not albedo. Compare only against a same-minute baseline: shared hair or
   shader edits move LPIPS ~.005 during a round.
+- Probe first, every time (Max r3): hide-cards render, closure override, triangle picker (work/max_r1/tools/texpick.py),
+  card-atlas dump. The playbook's hypotheses were wrong for Max more than once.
+- Check topology before porting a mesh tool: Jade's nostril membrane didn't fit Max's denser base (pockets joined to the
+  mouth). Portable alternative: feature decal cards cut from front + both 3/4 drawings, cross-faded by angle
+  (featcard.py), mouth card sinking into the mouth as it opens.
+- Flakes under the eyes = folded skin triangles facing away (Godot culls them, eye bag shows through): unfold.py + texfill.py.
+- No fitted blink shape: ride the MakeHuman eye-closure keys with closed-eye cards; mid-blink tears, so snap the blink.
+- The drawing's hair mask can include the lip parting line: check masks around the mouth.
+- Don't edit a shell script while it runs (bash reads as it goes); `pkill -f` can match its own shell.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 
 ## Briefing agents

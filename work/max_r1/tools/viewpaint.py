@@ -15,6 +15,8 @@ for v in VIEWS_:
     p = T(st['cam_' + v]); B = cam_basis(p[0], p[1], p[2]); tgt = T(st['camt_' + v]) + p[4] * B[0] + p[5] * B[1]; cam = dict(yaw=p[0], pitch=p[1], roll=p[2], size=torch.exp(p[3]), target=tgt)
     t = target(v); clean = defreckle(t['raw'], t['masks'])[0]; m_ = t['masks']
     ok_ref = cv2.erode(t['face'].astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32); hairm = cv2.dilate(t['other'].astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
+    if A.get('noghostear') and 'profile' in v:   # r3 (Max): the drawn ear sits ~2 cm off the mesh ear; its pixels painted a ghost ear on the cheek/temple skin. Treat them as hair (clean skin fill)
+        ec_x = 622 if v.endswith('_l') else 450; em_ = np.zeros_like(hairm); cv2.ellipse(em_, (ec_x, 445), (int(A.get('earrx', 66)), int(A.get('earry', 90))), 0, 0, 360, 1.0, -1); hairm = np.maximum(hairm, em_)
     eyem = cv2.dilate(t['eye_in'].astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32); darkm = cv2.dilate((m_['dark'] & ~t['zone']).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)   # stray dark strands on skin (a wider near-black rule was tried: it erased the profile brows)
     Ve = S.eyes(T(st['ec']), T(st['es']), T(st['gaze_' + v])); fn = torch.cross(Vb[tri[:, 1]] - Vb[tri[:, 0]], Vb[tri[:, 2]] - Vb[tri[:, 0]], dim=1); front_t = ((fn @ B.T)[:, 2] > 0)
     Vall = torch.cat([Vb, Ve]); tri_all = torch.cat([tri[front_t], S.etri.long() + len(Vb)]).int(); clip, _, _ = project(Vall, cam, RZ); c = clip.clone(); c[:, 1] = -c[:, 1]

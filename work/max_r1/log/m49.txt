@@ -1,0 +1,32 @@
+EYEPUSH m49 dz -0.002 dx 0.0 scale 1.0 ec [[0.03400000184774399, 1.480299949645996, 0.0828000009059906], [-0.03400000184774399, 1.480299949645996, 0.08290000259876251]]
+LIDFIT iter 0 eye 0 opening px geo 1829 drawn 2155 IoU 0.809 max move mm 2.83
+LIDFIT iter 0 eye 1 opening px geo 2025 drawn 2143 IoU 0.809 max move mm 3.82
+LIDWRAP m49 skin verts pushed 5 max push mm 0.85
+LIDFIT iter 1 eye 0 opening px geo 2139 drawn 2155 IoU 0.955 max move mm 0.54
+LIDFIT iter 1 eye 1 opening px geo 2168 drawn 2143 IoU 0.945 max move mm 0.58
+LIDWRAP m49 skin verts pushed 2 max push mm 0.19
+LIDFIT final eye 0 IoU 0.963
+LIDFIT final eye 1 IoU 0.949
+GAZEFIT pupil uv 0.228 0.542 vertex 30 eye 0
+GAZEFIT pupil uv 0.765 0.553 vertex 316 eye 1
+GAZEFIT head_front err px 2.35 -> 2.09 gaze [0.225 0.021] -> [ 0.215 -0.007]
+GAZEFIT head_q34_l err px 8.46 -> 4.58 gaze [ 0.105 -0.093] -> [ 0.325 -0.293]
+GAZEFIT head_q34_r err px 8.32 -> 5.58 gaze [0.304 0.215] -> [0.186 0.37 ]
+GAZEFIT head_q34_high err px 6.22 -> 1.37 gaze [ 0.17  -0.208] -> [ 0.365 -0.378]
+GAZEFIT head_q34_low err px 5.39 -> 2.48 gaze [ 0.019 -0.119] -> [ 0.181 -0.324]
+LIDWRAP m49 skin verts pushed 25 max push mm 1.86
+UNFOLD m49 visible back-facing skin tris 63 [49, 63, 118, 1576, 1577, 1579, 1584, 1605, 1614, 1615, 1616, 1617, 1638, 8824, 8826, 8833, 9134, 9135, 9652, 9653, 9654, 9734, 9735, 9737, 9759, 13202, 13218, 13219, 13242, 13246, 13247, 13256, 13313, 13322, 13323, 13326, 13327, 14818, 14821, 14826]
+UNFOLD m49 iters 12 left 0 verts moved 94 max mm 3.23
+EXPORT m49 known texels 0.30167990922927856
+EYEAUTH m49 half 0 sclera [175. 193. 218.] far [145. 178. 232.] fitted iris centre 244.5,240.5 R 53.0 drawn centre [433.  403.8] R 18.5
+EYEAUTH m49 half 1 sclera [184. 201. 225.] far [145. 178. 232.] fitted iris centre 258.0,232.0 R 56.0 drawn centre [589.5 404. ] R 18.5
+APPLIED m49 tris 118181
+head_front       iou 0.977/0.983 head 0.936 lm  0.5% contour 0.34% lips 0.28% lpips 0.050 vgg 0.095 dE skin  0.4 cheek  0.1 lips  0.3 iris  4.7 brows  0.4 sclera  4.7 px  0.6 cover 0.95
+head_q34_l       iou 0.966/0.978 head 0.916 lm  0.9% contour 0.63% lips 0.70% lpips 0.085 vgg 0.148 dE skin  0.5 cheek  1.1 lips  1.8 iris  9.1 brows  9.2 sclera  4.0 px  1.6 cover 0.94
+head_q34_r       iou 0.962/0.979 head 0.930 lm  1.0% contour 0.55% lips 0.85% lpips 0.093 vgg 0.162 dE skin  0.3 cheek  0.7 lips  1.9 iris  9.9 brows  0.4 sclera 14.0 px  1.5 cover 0.95
+head_profile_l   iou 0.964/0.968 head 0.925 lm   - % contour 1.63% lips 0.23% lpips 0.082 vgg 0.098 dE skin  0.3 cheek   -  lips  1.4 iris  7.1 brows 52.2 sclera  0.0 px  0.5 cover 0.73
+head_profile_r   iou 0.957/0.964 head 0.926 lm   - % contour 1.60% lips 1.15% lpips 0.089 vgg 0.099 dE skin  0.6 cheek   -  lips  7.1 iris  3.5 brows 51.3 sclera  0.1 px  0.5 cover 0.72
+head_q34_high    iou 0.964/0.970 head 0.942 lm  0.8% contour 1.00% lips 0.99% lpips 0.073 vgg 0.126 dE skin  1.8 cheek  2.7 lips  3.5 iris 15.0 brows  6.3 sclera  8.6 px  2.2 cover 0.94
+head_q34_low     iou 0.955/0.967 head 0.935 lm  0.8% contour 0.79% lips 0.56% lpips 0.080 vgg 0.140 dE skin  1.1 cheek  1.8 lips  1.3 iris 13.8 brows  3.4 sclera  7.8 px  1.9 cover 0.95
+head_high_front  iou 0.900/0.927 head 0.823 lm  2.2% contour 1.16% lips 0.97% lpips 0.092 vgg 0.127 dE skin  1.0 cheek  0.8 lips  2.7 iris 38.8 brows 11.4 sclera 13.2 px  2.0 cover 0.85
+head_front_blink iou 0.970/0.979 head 0.913 lm  1.6% contour 1.51% lips 0.45% lpips 0.125 vgg 0.138 dE skin  0.8 cheek  1.4 lips  1.2 iris   -  brows  7.0 sclera   -  px  1.4 cover 0.96
