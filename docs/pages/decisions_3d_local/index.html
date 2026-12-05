@@ -39,7 +39,7 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 <body>
 <main>
 <h1>3D characters: open decisions</h1>
-<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05d</span></p>
+<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05e</span></p>
 <div id="cards"></div>
 </main>
 <div class="bar"><button id="copy">Copy answers</button><span id="ok"></span></div>
@@ -47,6 +47,10 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 <script>
 const I = (n, c) => ({src: 'img/' + n + '.jpg', cap: c});
 const CARDS = [
+ {id:'max_crown_key', who:'Max · hair', title:'Max crown height in profile: let the hair rise only in side views?',
+  ctx:"The drawings disagree: front, 3/4 and back allow about 3 cm of hair above the crown, the profiles want about 6 cm. No single hair shape fits both. Option A keeps one fixed shape (adopted now: shorter nape, crown as front/3/4; profile crown still ~2 cm under the drawing). Option B adds a shape key that raises the crown only as the camera goes side-on (profile whole-head overlap .927 to .946; front and 3/4 identical), so in a game his hair visibly grows a little taller as he turns. Columns: drawing | adopted | adopted + key.",
+  rows:[{lbl:'Profile & front', imgs:[I('max_crown_key','drawing | adopted (A) | with side-view key (B)')]}],
+  opts:['A: one fixed shape (crown stays lower in profile)','B: side-view crown key (matches every drawing, height changes as he turns)'], rec:null},
 ];
 const KEY = 'decisions3d';
 const st = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -73,7 +77,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') { const id = e.target.closest('.card').dataset.id; st[id] = st[id] || {}; st[id].note = e.target.value; save(); } });
 function save(){ localStorage.setItem(KEY, JSON.stringify(st)); }
 document.getElementById('copy').onclick = () => {
-  const lines = ['3D decisions (decisions-3d-2026-12-05d):'];
+  const lines = ['3D decisions (decisions-3d-2026-12-05e):'];
   for (const c of CARDS) { const a = st[c.id] || {}; if (a.pick == null && !a.note) continue;
     lines.push(`- ${c.title} ${a.pick != null ? c.opts[a.pick] : '(no pick)'}${a.note ? ' | ' + a.note : ''}`); }
   navigator.clipboard.writeText(lines.join('\n')).then(() => { document.getElementById('ok').textContent = 'Copied'; });
