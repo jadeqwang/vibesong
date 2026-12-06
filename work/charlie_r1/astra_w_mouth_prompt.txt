@@ -1,0 +1,11 @@
+Your usage has reset. New single problem for Charlie (approved full access for Charlie): the SING mouth corners.
+
+CONTEXT: since your last session, Opus covers 6-15 continued Charlie r1 (read the newest sections at the top of work/charlie_r1/OPUS_HANDOFF.md and the end of engine/checkpoints/charlie_char_r1.md; files have changed a lot). Current pinned build: see docs/pages/faces_local/pin_charlie.txt (p15x05 or later), recipe in its handoff section.
+
+THE PROBLEM: in front_sing and q34_sing the mouth corners read wrong. Opus cover 12 lost three times (p12m19 1-5, p12m23 1-5, p12m27 flap-only feathered cards 0-6): judges saw a dark card as a patch outside the lip line, or stripes. Cover 13 added a sing-only lip ring (won 6-0) but the corners were left. Opus's diagnosis: it needs real corner topology, with an inner-lip rim that rolls in as the jaw opens (not a painted or card fix). Current sing LPIPS front_sing ~.076, q34_sing ~.106.
+
+TASK: fix the sing corners in geometry (+ texture only where the geometry exposes new surface), keeping the closed/neutral mouth, smile and blink unchanged (39/39 primary cells; neutral front/q34 LPIPS must not rise more than ~.002). Use your own tags (aM*), work in work/charlie_r1/tmp/astra_mouth/, and don't write build/charlie_r1.glb or the page glb: hand back a candidate tag + recipe for the Opus lead to judge and deliver. An Opus lead (cover 15+, profile round) is working on Charlie's profile sections in parallel; it is told to stay off the mouth.
+
+HOW TO CHECK: render front_sing / q34_sing / smile / neutral zooms at 2x next to the drawings and the current pin; corners must read as lip rolling into the mouth, no card edge, no stripes, no dark patch outside the lip line.
+
+Write "Astra mouth <time> - HANDOFF:" lines to engine/checkpoints/charlie_char_r1.md early and often (your window may be short). Finish with work/charlie_r1/ASTRA_MOUTH_REPORT.md and touch work/charlie_r1/astra_mouth.done. Rules: GPU lock /tmp/vibesong-gpu.lock (godot/render.sh takes it itself, don't wrap it), Godot no_focus --position 7680,2160, own outputs only, no real photos, hair is hair and skin is skin, freckles stay. Disk is not tight anymore (3 TB drive).
