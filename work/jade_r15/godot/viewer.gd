@@ -399,7 +399,12 @@ func _ready():
 		for e in mats:
 			if e[1] == "paintlash": e[0].set_shader_parameter("gaze_deg", sqrt(float(gze[0]) * float(gze[0]) + float(gze[1]) * float(gze[1])))
 			if e[1] == "paintlash": e[0].set_shader_parameter("gaze_vec", Vector2(float(gze[0]), float(gze[1])))
-			if e[1] == "paintlash": e[0].set_shader_parameter("blink_w", float(sh.get("shapes", {}).get("x_blink", 0.0)))
+			if e[1] == "painteye": e[0].set_shader_parameter("gaze_vec", Vector2(float(gze[0]), float(gze[1])))   # r28 ring: paint_eye limbal ring where the card ring is cleared
+			var shp: Dictionary = sh.get("shapes", {})
+			var bw: float = max(float(shp.get("x_blink", 0.0)), max(float(shp.get("u_eye-left-closure", 0.0)), float(shp.get("u_eye-right-closure", 0.0))))   # r28: the MakeHuman closure keys blink too (neutral blink view)
+			if e[1] == "paintlash": e[0].set_shader_parameter("blink_w", bw)
+			if e[1] == "paint": e[0].set_shader_parameter("blink_w", bw)   # r28 blink: paint_skin lid term (lid_amount 0 = off)
+			if e[1] == "painteye": e[0].set_shader_parameter("blink_w", bw)   # r28 corner: paint_eye eyeball under the closed card (bk_amt 0 = off)
 		var tg: Array = sh.get("target", [0, 1.465, 0])
 		var frames: int = sh.get("frames", 1)
 		for f in frames:

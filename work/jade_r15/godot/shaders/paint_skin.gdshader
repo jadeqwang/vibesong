@@ -118,6 +118,53 @@ uniform float c29_f0 = 4.0;
 uniform float c29_f1 = 13.0;
 uniform float c29_y0 = 26.0;
 uniform float c29_y1 = 50.0;
+// r28 blink: 0 = OFF (default, r27oeB bit for bit). Half-blink lid: while x_blink (blink_w, set per shot by viewer.gd) rises, the upper-lid texels (lidn_tex.r = weight,
+// per-vertex from the x_blink displacement) take a normal pointing out of the eyeball sphere (lid_cl / lid_cr = eye pivots, model space: the closing lid wraps the globe;
+// the rest normals of the rolled-in lid face down / inwards and shaded grey) and the albedo of lidc_tex (clean lid skin, alpha = weight).
+uniform float lid_amount = 0.0;
+uniform float blink_w = 0.0;
+uniform sampler2D lidn_tex : hint_default_transparent, filter_linear, repeat_enable;
+uniform sampler2D lidc_tex : source_color, hint_default_transparent, filter_linear, repeat_enable;
+uniform vec3 lid_cl = vec3(0.0363, 1.4769, 0.0612);
+uniform vec3 lid_cr = vec3(-0.0392, 1.4771, 0.0636);
+uniform float lid_b0 = 0.0;
+uniform float lid_b1 = 0.3;
+uniform float lid_c0 = 0.0;
+uniform float lid_c1 = 0.3;
+uniform float lid_nk = 1.0;   // share of the globe normal at full weight (the rest normal keeps the rest)
+uniform float j28_amount = 0.0;   // r28 skin: 0 = OFF (default, r28m1 bit for bit). 3/4 jaw-outline form shadow: skin of the c29 zone (alpha of c29f_tex) whose view normal z lies in the turning band j28_nz0..j28_nz1 (soft) and that faces down (model normal -y j28_dn0..j28_dn1) darkens; camera-yaw gate on j28_y0..j28_y1, off again j28_y2..j28_y3 (front and profile untouched)
+uniform float j28_r = 0.9;
+uniform float j28_g = 1.2;
+uniform float j28_b = 1.5;
+uniform float j28_nz0 = 0.15;
+uniform float j28_nz1 = 0.6;
+uniform float j28_dn0 = -0.2;
+uniform float j28_dn1 = 0.3;
+uniform float j28_y0 = 6.0;
+uniform float j28_y1 = 14.0;
+uniform float j28_y2 = 40.0;
+uniform float j28_y3 = 60.0;
+uniform float sl28_amount = 0.0;   // r28 skin: 0 = OFF. Eye-socket lining uv block (u sl28_u0..u1, v sl28_v0..v1 in texture rows) darkens towards sl28_r/g/b (linear gain) as the camera turns past sl28_y0..sl28_y1 deg from the face axis (profile sliver in front of the iris; untouched up to ~yaw 70)
+uniform float sl28_u0 = 0.0703;
+uniform float sl28_u1 = 0.1089;
+uniform float sl28_v0 = 0.9302;
+uniform float sl28_v1 = 0.9688;
+uniform float sl28_r = 0.45;
+uniform float sl28_g = 0.36;
+uniform float sl28_b = 0.34;
+uniform float sl28_y0 = 74.0;
+uniform float sl28_y1 = 84.0;
+uniform float lb28_amount = 0.0;   // r28 lining: 0 = OFF. Eye-socket lining uv block (sl28_u/v) darkens towards lb28_r/g/b (linear gain) as blink_w passes lb28_b0..b1 (same hand-over as the closed cards / paint_eye bk): white lining wedges at the corners mid-blink
+uniform float lb28_r = 0.45;
+uniform float lb28_g = 0.36;
+uniform float lb28_b = 0.34;
+uniform float lb28_b0 = 0.45;
+uniform float lb28_b1 = 0.47;
+varying vec3 lid_nv;
+void vertex() {
+	vec3 lc = VERTEX.x >= 0.0 ? lid_cl : lid_cr;
+	lid_nv = (MODELVIEW_MATRIX * vec4(VERTEX - lc, 0.0)).xyz;
+}
 float gr_hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
 	p3 += dot(p3, p3.yzx + 33.33);
@@ -136,6 +183,12 @@ void fragment() {
 	vec3 n = normalize(NORMAL);
 	if (!FRONT_FACING) n = -n;
 	vec3 a = texture(albedo_tex, UV).rgb;
+	if (lid_amount > 0.0 && blink_w > 0.0) {
+		float lm = texture(lidn_tex, UV).r * lid_amount * lid_nk * smoothstep(lid_b0, lid_b1, blink_w);
+		n = normalize(mix(n, normalize(lid_nv), lm));
+		vec4 lcx = texture(lidc_tex, UV);
+		a = mix(a, lcx.rgb, lcx.a * lid_amount * smoothstep(lid_c0, lid_c1, blink_w));
+	}
 	float w28f = 0.0;
 	if (o28_flank > 0.0 && o24_lipopen > 0.0) {
 		vec2 o28dx = dFdx(UV); vec2 o28dy = dFdy(UV);
@@ -179,6 +232,21 @@ void fragment() {
 			float c29e = (1.0 - smoothstep(c29_nz0, c29_nz1, n.z)) * smoothstep(c29_dn0, c29_dn1, -c29n.y) * texture(c29f_tex, UV).a;
 			c *= exp(-c29_edge * mix(1.0, c29_eq, smoothstep(c29_f0, c29_f1, c29yaw)) * (1.0 - smoothstep(c29_y0, c29_y1, c29yaw)) * c29e * vec3(c29_er, c29_eg, c29_eb));
 		}
+	}
+	if (j28_amount > 0.0) {
+		vec3 jz = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;
+		float jyaw = degrees(abs(atan(jz.x, jz.z)));
+		vec3 jn = normalize((inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(n, 0.0)).xyz);
+		float jb = smoothstep(j28_nz0 - 0.15, j28_nz0, n.z) * (1.0 - smoothstep(j28_nz0, j28_nz1, n.z));
+		float je = jb * smoothstep(j28_dn0, j28_dn1, -jn.y) * texture(c29f_tex, UV).a * smoothstep(j28_y0, j28_y1, jyaw) * (1.0 - smoothstep(j28_y2, j28_y3, jyaw));
+		c *= exp(-j28_amount * je * vec3(j28_r, j28_g, j28_b));
+	}
+	if (sl28_amount > 0.0 && UV.x > sl28_u0 && UV.x < sl28_u1 && UV.y > sl28_v0 && UV.y < sl28_v1) {
+		vec3 sz = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;
+		c *= mix(vec3(1.0), vec3(sl28_r, sl28_g, sl28_b), sl28_amount * smoothstep(sl28_y0, sl28_y1, degrees(abs(atan(sz.x, sz.z)))));
+	}
+	if (lb28_amount > 0.0 && blink_w > 0.0 && UV.x > sl28_u0 && UV.x < sl28_u1 && UV.y > sl28_v0 && UV.y < sl28_v1) {
+		c *= mix(vec3(1.0), vec3(lb28_r, lb28_g, lb28_b), lb28_amount * smoothstep(lb28_b0, lb28_b1, blink_w));
 	}
 	if (pj_amount > 0.0) {
 		vec3 pz = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;

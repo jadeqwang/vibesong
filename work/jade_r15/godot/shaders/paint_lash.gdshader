@@ -37,6 +37,15 @@ uniform float bw_o0 = 0.55;
 uniform float bw_o1 = 0.75;
 uniform float bw_ap0 = 0.03;   // bw_on: open cards' eye opening (aperture mask) cleared from bw_ap0..bw_ap1 of blink (the cards ride down with the lid rim; their drawn white / iris slid over the lid)
 uniform float bw_ap1 = 0.15;
+// r28 blink (bw_on only; bw_lk1 <= bw_lk0 = off, the r27oeB look): while blinking, open cards (kinds 1-3) keep only their LASH texels (dark: luminance below
+// bw_l0..bw_l1); their drawn skin is cleared from bw_lk0..bw_lk1 of blink_w so the lid skin (paint_skin lid term) shows instead of torn card skin.
+uniform float bw_lk0 = 0.0;
+uniform float bw_lk1 = -1.0;
+uniform float bw_l0 = 0.18;
+uniform float bw_l1 = 0.32;
+uniform float bw_ks0 = 2.0;   // r28: closed cards (kind 0) keep only their lash texels below bw_ks0..bw_ks1 of blink_w (default 2 = off)
+uniform float bw_ks1 = 3.0;
+varying float lkw;
 // r27: kind 0 = the closed-lid (blink) cards, the ONLY closed-lid paint: r26 faded them out by yaw ~60-72 (3D dot 0.30-0.50) so a profile blink showed the bare grey
 // lid mesh. side_mode 1: near eye keeps its blink card to k0_near1 deg of head yaw; the far eye (behind the nose) fades k0_far0..k0_far1 (its card stuck out past the nose).
 // r27 silhouette fade: a card vertex whose head-ellipsoid normal (centre sil_c, radii sil_r, model space) turns away from the camera fades out (sil_lo..sil_hi of the
@@ -121,8 +130,17 @@ void vertex() {
 		fade *= 1.0 - sil_amt * (1.0 - smoothstep(sil_lo, sil_hi, dot(en, c)));
 	}
 	if (bw_on > 0.5 && kind > 0.5) apc = max(apc, ap_amt * smoothstep(bw_ap0, bw_ap1, blink_w));
+	lkw = (bw_on > 0.5 && kind > 0.5 && bw_lk1 > bw_lk0) ? smoothstep(bw_lk0, bw_lk1, blink_w) : 0.0;
+	if (bw_on > 0.5 && kind < 0.5 && bw_ks0 < 1.5) lkw = 1.0 - smoothstep(bw_ks0, bw_ks1, blink_w);
 	if (bw_on > 0.5) fade *= kind < 0.5 ? smoothstep(bw_c0, bw_c1, blink_w) : 1.0 - smoothstep(bw_o0, bw_o1, blink_w);
 	if (only_kind > -0.5 && abs(kind - only_kind) > 0.5) fade = 0.0;
 	fade = clamp(fade * fade_gain, 0.0, 1.0);
 }
-void fragment() { vec4 t = texture(albedo_tex, vec2(UV.x - kind, UV.y)); if (apc > 0.0) t.a *= 1.0 - apc * texture(ap_tex, vec2(UV.x - kind, UV.y)).r; if (apg > 0.0) t.a *= 1.0 - apg * texture(ap_gz_tex, vec2(UV.x - kind, UV.y)).r; ALBEDO = t.rgb; ALPHA = t.a * fade; }
+// r28 aperture fork: the gaze-error clear keeps the drawn white rim (ap_tex minus the eroded ap_gz_tex) along the lids; the drawn white is greyer than the
+// lifted 3D sclera, so the rim read as a grey crescent band at yaw 15-30 gaze 0. rim_gain lifts light rim texels (lum > rim_l0..rim_l1) toward the 3D white,
+// rim_fade lets the 3D sclera show through the rim. Both 0 / 1 = r28c3 look.
+uniform float rim_gain = 1.0;
+uniform float rim_fade = 0.0;
+uniform float rim_l0 = 0.45;
+uniform float rim_l1 = 0.6;
+void fragment() { vec4 t = texture(albedo_tex, vec2(UV.x - kind, UV.y)); if (apg > 0.0 && (rim_gain != 1.0 || rim_fade > 0.0)) { vec2 uq = vec2(UV.x - kind, UV.y); float rim = apg * clamp(texture(ap_tex, uq).r - texture(ap_gz_tex, uq).r, 0.0, 1.0); float lw = smoothstep(rim_l0, rim_l1, dot(t.rgb, vec3(0.299, 0.587, 0.114))); t.rgb = mix(t.rgb, min(t.rgb * rim_gain, vec3(1.0)), rim * lw); t.a *= 1.0 - rim_fade * rim * lw; } if (apc > 0.0) t.a *= 1.0 - apc * texture(ap_tex, vec2(UV.x - kind, UV.y)).r; if (apg > 0.0) t.a *= 1.0 - apg * texture(ap_gz_tex, vec2(UV.x - kind, UV.y)).r; if (lkw > 0.0) t.a *= 1.0 - lkw * smoothstep(bw_l0, bw_l1, dot(t.rgb, vec3(0.299, 0.587, 0.114))); ALBEDO = t.rgb; ALPHA = t.a * fade; }
