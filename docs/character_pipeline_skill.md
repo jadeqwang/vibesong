@@ -27,8 +27,9 @@ The team is heterogeneous, not a benchmark. Every model's lessons go into the me
 - **Cost:** minutes.
 
 ## Stage 1. Concept turnarounds (Fable orchestrating image models)
-- **Owner:** Fable. Image calls go through Cloudflare with tools/gen/cf.py (unified catalog, e.g. `openai/gpt-image-2`,
-  `google/nano-banana-pro`). Never use the ChatGPT/Codex plan for images: it is reserved for Astra.
+- **Owner:** Fable. Default: gpt-image through Codex on the ChatGPT plan (no 5-hour limits since Jade's 2026-12-06
+  upgrade; Astra's hard items still come first). Use Cloudflare with tools/gen/cf.py (unified catalog, e.g.
+  `openai/gpt-image-2.5-sunburst`, `google/nano-banana-pro`) when a call needs many reference images or a newer model.
 - **View list** (downstream needs all of these; 1024x1024 heads, light-grey bg, even light):
   head_front, head_q34_l/r, head_profile_l/r, head_q34_high/low, head_high_front, head_back,
   head_front_blink, head_front/q34_smile, head_front/q34_sing, head_front_surprised, body_turn, plus prop sheets
