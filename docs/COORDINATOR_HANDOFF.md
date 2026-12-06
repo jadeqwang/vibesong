@@ -1,5 +1,17 @@
 # Morning report (overnight 2026-12-05/06, coordinator Opus)
 
+## RESUME AFTER REBOOT (paused 2026-12-06 for drive install)
+Paused mid profile round (brief docs/briefs/profile_round_2026-12-06.md, Jade's call 10:58: section by section; Charlie eyes first). Background agents do not survive a shutdown; relaunch from checkpoints:
+1. Check: `df -h /` (new drive?), `rm -f /tmp/vibesong-gpu.lock` if stale (no godot running), `tmux ls` (astra-max can be ignored; Astra w2 is done).
+2. Relaunch three Opus leads with the same brief, each told to resume from its PAUSE handoff:
+   - Charlie cover 15 (p15*): "Opus cover 15 PAUSE" in engine/checkpoints/charlie_char_r1.md + top of work/charlie_r1/OPUS_HANDOFF.md; start build p14x02; p15x05 is READY TO DELIVER (profile L/R .088/.095 -> .073/.081, 39/39, whole-head 8-0-3): deliver it first per the handoff, then judge the brow fork p15b02.
+   - Max r12 (r12*): "r12 PAUSE" in engine/checkpoints/max_char_r1.md; start build r11a; merge r12m2 (jaw+nose+lips) judged 5-0 on drawing pack, orbit judges interrupted, eye r12e4 unjudged (layers h6f1 hair -> r10m3 ears -> r11a Astra eyes; Godot patch applied).
+   - Jade r32 (r32*): "r32 PAUSE" in engine/checkpoints/jade_char_r15.md; start build r31b1; r32x1 (profile hair fix, judged) was DELIVERED before the pause (rollback tmp/r32_lead/bak/jade_r15_r31b1.glb), so resume on r32x1.
+   Give them a new hard stop (about 3.5 h of work remained). New 4 TB drive: check where it mounts; if it is not /, decide with Jade whether to move work/*/build or tmp there (hard links do not cross filesystems, so move whole dirs, not single links) before lifting the 600 MB budgets.
+3. Optional: Astra (Max eyes) next window after 14:19: residual far-side nose-bridge translucent patch at yaw -55/-68 on aw2f/r11a.
+Pins at pause: Jade r32x1 (check pin_jade.txt), Max r11a, Charlie p14x02 (all 39/39, pushed).
+
+
 Ten Opus lead rounds ran across three characters, each with parallel region forks, plus one Astra problem. Every adopted change won fresh, position-balanced judges and kept 39/39 primary cells. All three builds are pinned on the faces page (docs/pages/faces_local/index.html), and every page has been republished.
 
 Usage limits paused all agents three times: 22:40-23:10, 00:15-00:27 (you used a reset), and 01:45-05:20. Every lead resumed from its saved state each time.

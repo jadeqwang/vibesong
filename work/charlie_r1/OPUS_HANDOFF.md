@@ -1,3 +1,32 @@
+# Opus cover 15 PAUSE 11:55 (Charlie r1 PROFILE round; lead tmp/p15, tags p15*) -- NOTHING DELIVERED YET; delivered/pinned build is still p14x02
+
+Start build p14x02. All work glb-level (no Blender): tmp/p15/glbtex.py, glbmesh.py, shots.py (eye/head orbits 60-100 x pitch -15/0/15), rend.sh, grid.py, nv.sh, abpack.py (A|DRAWING|B balanced), judge_prompt.txt; score with tmp/o8/abscore.py.
+Measured gaps (p14x02): profile LPIPS .0879/.0947, iou_head .878/.894, skin dE 2.27/.81; eye = pale edge-on Body lid 'lump' + doubled eye 65-80 deg; cap crown (profile drawings put cap ~25 mm higher than front/q34 -> not fixable without q34 loss); profile nose tip ~5 mm higher in the profile drawings than front/q34 (drawing disagreement, real warp p15s03 cost front/q34 LPIPS -> rejected).
+
+READY-TO-DELIVER CANDIDATE: **p15x05** (judged as p15x04, pixel-identical in Godot, max diff 1/255) = p14x02 + hair h07 + eye patch e16 + profile skin tone s07, 39/39, every non-profile view's LPIPS identical to p14x02;
+ profile LPIPS .0879/.0947 -> .0731/.0813, iou_head .878/.894 -> .889/.908, profile skin dE -> ~.3/.1. Whole-head judge p15x04 vs p14x02 (tmp/p15/jx04, seed 1594, A 10/22) **8-0-3** (splits = front/q34, where only outer hair changed).
+ Recipe (from work/charlie_r1):
+  .venv/bin/python tmp/p15s/glbcol.py p14x02 _m1 tmp/p15s/vg4.npy lin
+  .venv/bin/python tmp/p15h/glbedit.py build/_m1.glb build/_m2.glb hair=tmp/p15h/hopt1.json hairkw='{"fgate":[100,120,1.45,1.48]}'
+  .venv/bin/python tmp/p15e/patch.py _m2 _m3 tmp/p15/cfgQ.json      (cfgQ = eye fork's cfgP with tone ref metric/out/p15s07/head_profile_%s.png)
+  .venv/bin/python tmp/p15e/qsnap.py build/_m3.glb build/p15x04.glb ; rm build/_m1* build/_m2* build/_m3*
+  .venv/bin/python tmp/p15/col2uv.py build/p15x04.glb build/p15x05.glb   (moves Body COLOR_0 tone into TEXCOORD_1/2 so model-viewer doesn't darken the face)
+  look build/p15x05_look.json = p15e16 look (paintlash side_mode 1, side_ang [26.5,26.6]; JadeLashPaint_Patch render_priority -1) + p15s07 paint prof_* keys (prof_vtx 1) + paint.prof_vtx_uv 1.
+ Shared Godot code changed (all defaults = old behaviour): paint_lash.gdshader side_mode/side_ang (eye fork, backups tmp/p15e/*.orig), viewer.gd render_priority look key, paint_skin.gdshader prof_gain/prof_vtx/prof_dv/prof_lod (skin fork) + prof_vtx_uv/CUSTOM0 (lead; backup tmp/p15/paint_skin.gdshader.pre_vtxuv).
+ metric/out/p15x05 scored: 39/39, profile LPIPS .0731/.0814, other views identical to p14x02.
+ DELIVERY (not done): rollback copies (build/charlie_r1.glb -> tmp/p15/charlie_r1_pre_p15.glb, build/charlie_r1_look.json, page/notes.json); cp build/p15x05.glb to build/charlie_r1.glb + docs/pages/jade_char_local/media/3d/charlie_r1.glb; build/charlie_r1_look.json = p15x05_look.json (look CHANGES this time); page/publish.py p15x05 charlie-char-r1-2026-12-06h --base p14x02; pin docs/pages/faces_local/pin_charlie.txt = p15x05; tools/update_faces.sh.
+
+SECTIONS + JUDGES (all fresh Opus, balanced; biased runs discarded):
+ EYE (fork tmp/p15e, recipe tmp/p15e/RECIPE.txt): drawn-skin shell EyePatch (profile drawing projected via solved camera, heightfield 2 mm over rest/blink/smile/sing) + exclusive horizontal-yaw side-card hand-over + qsnap (side card snaps shut at first blink in-between) + EyeLid mesh (closed-lid line, zero-area at rest, expanded by blink morphs).
+  e06 vs p14x02 10-0 (pack_e06 s1515); e08 vs e06 5-5 (s1518); e13 vs e06 6-4-1 (s1520); e14 vs e06 2-4-4 (tmp/p15/je14 s1531; blink stub lost); **e16 vs e06 6-0-4** (pack_e16 s1532). Best p15e16: patch.py p14x02 _r tmp/p15e/cfgP.json ; qsnap.py build/_r.glb build/p15e16.glb.
+ HAIR (fork tmp/p15h, recipe tmp/p15h/RECIPE.txt): glb-level radial push of outer Ringlets/Scalp fitted to 8 drawings' silhouettes (tmp/p15h/hopt.py).
+  h01 vs p14x02 9-1 (tmp/p15/jh1b s1561; j1 discarded all-A); h03 temple lift lost 0-6-1 / 0-8-1 (pale skin patch under the sideburn); h07 (front-temple fade) vs h01 10 splits (biased) -> take h07 (front LPIPS identical). h04 brow lift parked (revealed skin dirty; probe tmp/p15h/reveal/).
+ SKIN (fork tmp/p15s, recipe tmp/p15s/RECIPE.txt): per-vertex profile tone gated 60/85/120/150 deg. s01 6-0 (judge measured colour), s06 vs p14x02 10 splits, s07 vs s06 10 splits -> below visibility, adopted as metric-only (profile dE/LPIPS). Optional unjudged: s08 left-pinna gated mip blur (pack pk_s02), s09 gated nose offset (pk_s09).
+ MERGES: x01 (h01+e06), x03 (h07+e16+s07) whole-head 3-1-5 (cheek band from patch tone vs untoned render) -> x04 fixed it (cfgQ) -> 8-0-3.
+ BROW (fork tmp/p15b, recipe tmp/p15b/RECIPE.txt; paused): p15b02 = glbedit p15h07 lift2=.015,.015,45,18,1.49,1.505,1.535,1.575,.02,.04 + glbtex JadeSkinPaint=tmp/p15b/a02.png (temple clean + brow tail) -- UNJUDGED; must be rebased onto p15x05 (lift2 + head-atlas swap) and judged vs p15x05 incl. q34 temple/sideburn crops before use.
+NEXT: (1) finish p15x05 scoring, deliver as above (judge result in hand), lessons into the skill; (2) brow p15b on top of p15x05, judge; (3) too hard: cap crown height (drawings disagree), profile nose/chin (drawings disagree), profile_r contour nan (hair over brow), eye jump ~1 cm at the 65-66 deg hand-over (drawing vs 3D eye position).
+Disk: own new ~420 MB (build p15e06/e14 json/e16, p15h07, p15s07, p15x04, p15x05, p15b02 + metric/out); deletable after delivery: p15e06, p15e14 leftovers, p15x04, metric/out of rejected tags.
+
 # Opus cover 14 (Charlie r1, 2026-12-06 09:10 -> ~10:05)
 
 Lead tmp/p14 (tags p14a* ear-front seam / p14x* merges), forks: sideburn tmp/p14s (p14s*), ear interior tmp/p14k (p14k*),
