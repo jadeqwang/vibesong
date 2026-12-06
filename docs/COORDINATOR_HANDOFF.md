@@ -42,7 +42,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Overnight coordinator (Opus) | 20:55 to 07:45 | Runs docs/OVERNIGHT_SWARM.md: Opus lead waves, Astra one too-hard item after 23:16, morning report at top of this file. |
 | Wave 1 Jade lead (Opus) | 21:00 to 23:45, tags r28* | from r27oeB: half-blink lids, gaze clip/sclera seam, 3/4 limbal ring, jaw/chin re-fit; region forks. |
 | Wave 1 Max lead (Opus) | 21:00 to 23:45, tags r7* | from r6M3f: pitch-aware eye cards, half-blink lid, chin facets/neck; current ear kept. |
-| Wave 1 Charlie lead (Opus cover 10) | 21:00 to 23:45, tags p10* | from p9f9: pitch-aware normalised eye cards (Charlie's own shader/viewer), half-blink, ear remodel; no freckles. |
+| Wave 1 Charlie lead (Opus cover 10) | part 1 DONE 21:55: p10e07 pinned; part 2 21:58 to 23:45 | part 2 judges blink r2 (p10b22+) / sideburn r2 (p10h08+), republishes page, then profile mid-blink / smile-sing eyes / under-chin. |
 | Astra | after 23:16 | one too-hard item (Charlie / Max eyes / Jade eyes), chosen at ~23:17. |
 
 ## On each report
@@ -61,7 +61,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 |---|---|---|---|
 | Jade | r27oeB (pinned; glb = r26bA, new look + eye shaders) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069 | Eyes fixed at every angle. Too-hard list in r27 HANDOFF. |
 | Max | r6M3f (pinned) | 39/39 primary; 3/4 .054/.055, profiles .093/.095 | r6 HANDOFF has recipe + too-hard list. |
-| Charlie | p9f9 (pinned) | 39/39; ID judge 42/46 | OPUS_HANDOFF 'Opus cover 9' too-hard list. |
+| Charlie | p10e07 (pinned) | 39/39; q34_high .061, q34_low .043, q34_sing .107; front_sing .083 (worse) | Cover 10: normalised pitch-aware eye cards, half-blink keys, sideburn shell. |
 
 ## Housekeeping
 - Disk: ~19 GB free (20:15) after Jade-approved cleanup of old jade_r15 metric/out + logs. Jade also approved deleting rejected Max/Charlie clones (only those checkpoints mark rejected) if space is needed.
