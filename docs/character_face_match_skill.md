@@ -264,6 +264,35 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
     p14x01 had been 38/46 at confidence 70. Read the tells and confidence, not only the count.
   - Smooth convexity + smoothed AO + bowl-depth shading beat the noisy procedural ear atlas 9-0-1 and 10-0, even though LPIPS rose
     (q34_r +.0018). Judges call AO speckle 'mottled/dirty'.
+- Charlie cover 15 (Opus, 2026-12-06; PROFILE round, work/charlie_r1/tmp/p15*; delivered p15x05: profile LPIPS .0879/.0947 -> .0731/.0813, every other view identical, whole head 8-0-3).
+  - Work at glb level when the change is texture/mesh/colour only (tmp/p15/glbtex.py, glbmesh.py, p15h/glbedit.py): no Blender round trip, and a re-render proves every untouched view pixel-identical.
+  - A pale 'lump' + a second iris in profile at 65-100 deg was the edge-on 3D lid seen beside the drawn side card. A thin drawn-skin shell (profile drawing projected through the solved camera, heightfield 2 mm over the max of rest/blink/smile/sing) hides it: 10-0. Gate the side card on HORIZONTAL yaw only and make the hand-over exclusive; give the closed lid its own zero-area mesh expanded by the blink morphs (a stub line lost 0-4 in blinks).
+  - Match a patch's edge tone to the FINAL toned render, not the untoned base: the merge lost 3-1-5 on a cheek band until the tone ref was swapped (8-0-3).
+  - View-gated profile skin tone (per-vertex, gated 60-150 deg) moved profile dE 2.27 -> .3 but was below judge visibility (two biased 10-split judges): adopt such changes as metric-only when every primary view stays pixel-identical.
+  - Profile drawings can disagree with the front/q34 ones (Charlie: cap ~25 mm higher, nose tip ~5 mm higher, brow ~15 mm higher in profile). Measure the disagreement in head theta-y coordinates before warping; following the profile drawing cost 2-5x its gain on q34.
+  - Old hair 'imprint' painted on skin acts as hair shadow next to hair edges: broad cleaning raised LPIPS on every view (q34_l +.0066). Clean only where the drawing shows bare skin.
+  - Machine reboots kill background forks: keep every candidate as a one-line recipe in RECIPE.txt so the next session re-renders and gets bit-identical scores (p15x05 maxdiff 0).
+- Max r12 (PROFILE round, Opus lead + 4 forks, 2026-12-06; delivered r12m3 = r11a + jaw/nose/lips/eye GLB tails, work/max_r1/r12): whole head 28-1-3, face zoom 26-0-8 vs r11a, 39/39, profile region LPIPS face .119/.145 -> .111/.137, nose .112/.121 -> .104/.111, jaw .195/.225 -> .189/.210.
+  - Check a failing profile cell before working on it: profile_l lips (contour 3.5 %, dE 11) was a metric artefact (no mediapipe mouth box in profile, so the lips mask took the drawn red inner ear).
+  - A white sliver at the profile nose bridge was drawing BACKGROUND cut into the view-gated profile eye card (the drawn bridge sits further back than the render's). Kill unsaturated bright texels connected to the card's transparent outside, un-mix partly covered ones, bleed RGB under alpha 0 (r12/e/bgkill.py): 17-0 orbit, 4-0 with the drawing, although profile LPIPS rose .0015. A pale outlined patch there was a brow-stub cover card with a dotted line drawn into it: repaint its RGB to the render-space skin (rgbset.py).
+  - Profile lips: a depth-only fit (z moves, 2 mm parting recess, flipped normals fixed) won 34-0; silhouette pulls of the throat corner lost 4-10 (that needs topology).
+  - Each fork = a GLB tail touching only its own vertex indices / images; the lead chains them and checks the merge element-wise against each fork (r12/union_check.py). That made the reboot resume a 5-minute replay. Normalise the "file" field of p1/p2 answers before scoring (a "p1/" prefix scored everything as split).
+- Jade r32 (Opus PROFILE round, 2026-12-06; delivered r32x3, work/jade_r15/tmp/r32_lead/recipe.sh): profile hair + ear, judged step by step.
+  - Measure the profile gap per cell first (tmp/r32_lead/lpocc.py: paste the drawing into a 4x4 grid cell, re-score). Then check where the drawings
+    DISAGREE before attacking a cell: Jade's profile drawings put the hair edge 23-50 mm behind the front/3/4 fringe, and the drawn ears sit elsewhere
+    (position ruling). Following the profile there cost primaries 5-10x what it gained (brow fork sweep k=.05 already broke the .002 guard; even an
+    oracle 'no hair + drawn brow' only took profile LPIPS .046/.069 -> .043/.068). Project the occluder's triangles into every scored camera first.
+  - Hair moves that clear an ear or a jaw edge win with judges while profile LPIPS rises (ear tuck 26/28; jaw edge 26/28 + 28/28; R sideburn to the
+    ear front 18/20 + 20/20 though profile_r +.005): the drawing's dark block over a misplaced ear is not something to copy. After uncovering skin,
+    re-solve the view-gated tone mask on the new skin (two Gauss-Newton passes), never paint.
+  - Ear high fidelity at a fixed position: stale ear normals (median 5, max ~100 deg off) -> smoothed geometric normals (front/back of the pinna apart)
+    + a yaw-gated (30-55+) form-shading gain from the geometry (ridges lighter, warm grooves/bowl, no drawing pixels). Judges preferred it in every
+    run that lost nothing (one valid run 25/28, 0 lost) while profile_l LPIPS rose .004.
+  - Painted features copied from the drawing read as holes at orbit angles (a dark mouth-corner slit lost 1-5); per-side lip colour gains to dE 3.5-3.9
+    were invisible to judges three times: stop a colour-only section after two invisible results.
+  - Judge layout bias moves with the layout: side-by-side packs drew right-side bias, A-over-B stacks drew TOP bias (22/6 twice) on subtle ear pairs.
+    Keep both layouts available; with subtle diffs expect about one valid judge in three; prompt judges to name one concrete difference before picking.
+    Packs whose diffs are mostly < 1000 px (lining paint, lip colour) give mostly splits: count lost states, not totals.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 - Jade r22 FINAL n5 (2026-12-05; nose, 3/4 eyes, open mouths, neck/tragus merged; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .051/.051, sing/surprised .054/.053.
   Judges 232/232 on the merge but less sure (eyes 76/74, open mouths 93); a second nose 8x judge on the final got 12/18 (took the drawing for the render in all right 3/4 pairs).

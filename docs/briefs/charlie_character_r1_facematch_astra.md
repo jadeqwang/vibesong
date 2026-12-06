@@ -157,6 +157,7 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
 - When a judge round splits by view family, rebuild with only the sub-change that won and prove its renders are pixel-identical to each winner, instead of re-judging (Charlie p10x02).
 - If three fresh judges all pick by position, the difference is below what they can see: record "no win" and stop.
 - Drawn smile/sing eyelids sit LOWER over the iris, not wider: move the 3D lid skin together with the eye card (Charlie tmp/p10x_cardfollow.py, front_sing .0827 -> .0777); widening scored worse.
+- Profile round (cover 15, p15x05): profile drawings put cap/brow/nose tip higher than front/q34; keep the q34 heights. Hide the edge-on 3D lid in profile with a drawn-skin shell; match patch edge tones to the final toned render; never broadly clean the temple hair-shadow imprint.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.
 
