@@ -228,6 +228,16 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
 - A tone fix that exposes a pale flap means the dark band hid a fold: relax the geometry, then paint; bake replacement colour as drawing divided by measured shading, not a gain on dark texels.
 - Straight-sided skin patches can be three causes at once: normals smoothed per edge hop across mixed triangle sizes (smooth in millimetres), a hard switch between two texture fills, binary masks.
 - Ear lumps and a dark concha pocket can be paint (a cavity term baked into a mask): render the ear in one flat tone first. A faceted ear outline can be the hair mass cutting the ear.
+- View-gated drawn eye cards (one card set per turnaround view, faded by camera angle) cause "weirdness only in some views": scan EVERY 5 deg of yaw, 3 pitches, each expression,
+  half-blinks and off-drawing gazes (scored views hide it). Jade r27 (Opus, from Astra's diagnosis): (1) two card sets gated by different rules overlapped (3/4 held to yaw 72, profile
+  from 53 on a 3D dot) = doubled iris: gate every set on ONE head-relative yaw, one hand-over per pair, narrow blend (0.4 deg), the outgoing set held slightly past the incoming start
+  (a gap = both half faded = muted lashes); (2) a card's drawn white / iris ring only fit the 3D eyeball near its own view AND its own drawn gaze (the 3/4 drawings have the eyes
+  turned ~10 deg): fade the card's eye opening (an artist-traced aperture mask on the card atlas) past ~40 deg and when gaze differs from the drawn gaze by 3-7 deg (viewer passes
+  gaze per shot), keep lashes / lid / skin; use an eroded mask for the gaze case so the drawn white rim hides the eyeball's sclera-band edge, and lift the eyeball's baked grey
+  sclera; (3) the closed-lid cards were the only closed-lid paint and faded out by yaw 65 (grey lid in profile blink). All look/shader-only (scored views unchanged); blind judges
+  24/24 x2. Debug by rendering each card kind alone (only_kind uniform) before changing anything. Look-json texture uniforms must end in '_tex' or the viewer passes a string and
+  the sampler reads white (cost one scoring run).
+- Still open (Jade r27): half-blinks break up (open-card lashes do not ride the lid; the lid's hidden texels are grey); needs lashes skinned to the lid margin.
 
 - Max r6 eyes (Opus lead, 2026-12-05; work/max_r1/r6/tools/eyetail.py, a GLB-level tail on top of Astra's orbit diagnosis): 33/39 -> 39/39, 3/4 .072/.071 -> .055/.058, q34_smile .149 -> .064.
   - The plain-glTF browser viewer shows EVERY view-gated card at once when the card atlas repeats in U (drawn profile eyes floated on Max's temples at front view in every delivered build).
@@ -279,3 +289,4 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
   Profile 'heavy jaw' was tone, not shape: overlay the outline without hair and render the albedo unlit from the side before sculpting. View-dependent drawn shading
   goes in a view-gated signed vertex term (work/jade_r15/tools/pjtone26.py), re-solved after any side-texture or hair change. Probes that pick landmarks by max/min
   must print them (a nose tip taken for the chin cost 20 minutes). Make judged look effects switchable without a rebuild.
+- Jade r27 SHIPPED r27oeB (2026-12-05, Opus): r26bA glb + eye-card look (build/r27oeB_look.json; godot/shaders/paint_lash + paint_eye + viewer.gd gaze/blink per shot): eyes one eye at every yaw / pitch / gaze; scored views unchanged; eye-orbit judges 24/24 x2. Open: half-blinks, ear, jaw/chin (smoothing lost 6/14), open mouth.
