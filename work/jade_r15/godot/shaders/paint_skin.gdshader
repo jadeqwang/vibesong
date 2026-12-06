@@ -5,10 +5,229 @@ render_mode unshaded, cull_back, depth_draw_opaque;
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 sh[9];
 uniform float light_amount = 1.0;   // 0 = flat (SH DC only), 1 = fitted light
+// ---- r19 skin (tools/tonefix.py writes these into look["paint"]); every *_amount defaults to 0 = OFF = the r15-r18 shader, bit for bit.
+// grain: paint grain / micro-variation, value-noise octaves in UV space (sticks to the skin, does not swim), each octave faded out before it aliases (far shots stay calm).
+uniform float grain_amount = 0.0;   // relative luminance std of the grain (about 0.01)
+uniform float grain_freq = 900.0;   // finest cells per unit u (900 = ~0.65 mm cells on the r15 spherical face UV)
+uniform float grain_aspect = 0.576; // v cells per u cell (metres per unit v / metres per unit u of the face UV), keeps the cells round
+uniform float grain_low = 0.5;      // weight of the coarser octaves (x2, x4, x8 cell size) relative to the finest: the brushy mottle
+uniform float grain_aa = 1.2;       // cells per screen pixel at which an octave is fully faded out (fade starts at half): lower = calmer far shots, higher = keeps pixel-size grain
+uniform float grain_iso = 0.0;      // r21: 1 = fade the grain where the UV map is stretched on screen (singular-value ratio of the UV Jacobian below 0.5 .. 0.25): the neck UV is stretched and turned the grain into vertical streaks. 0 = OFF (r19 behaviour)
+uniform float grain_chroma = 0.0;   // hue mottle: share of the grain that shifts red against green-blue
+// r23 skin2 pores: sparse small DARK dots (one candidate per cell, uv-anchored), monochrome and evenly spread (not freckles: no hue, no clusters). The drawing's fine band has negative skew /
+// positive kurtosis (sparse dark dots) where the gaussian grain above has none; judges read that as 'no pore texture'.
+uniform float pore_amount = 0.0;    // 0 = OFF (default, bit for bit the q4 shader); peak relative darkening of one pore (about 0.04)
+uniform float pore_freq = 700.0;    // cells per unit u (700 = ~0.84 mm cells)
+uniform float pore_density = 0.35;  // share of cells that hold a pore
+uniform float pore_size = 0.30;     // pore radius in cells
+// sheen: one soft view-space highlight lobe (the drawn sheen on nose bridge / tip, lower lip); direction = view-space normal that reflects it (x right, y up).
+uniform float sheen_amount = 0.0;   // added linear light at the lobe centre (about 0.03)
+uniform float sheen_power = 24.0;
+uniform float sheen_x = 0.0;
+uniform float sheen_y = 0.0;
+uniform float sheen_vmin = 0.0;     // fit v (= 1 - UV.y) gates (soft): the lobe only acts between sheen_vmin and sheen_vmax (keep it off the forehead / chin if wanted); 0..1 = everywhere
+uniform float sheen_vmax = 1.0;
+// edge: side-of-face shade seen from the front half only. The front and 3/4 drawings shade the jaw / cheek sides (hair shadow), the profile drawings paint the same
+// skin fully lit; so texels on the SIDE of the head (UV azimuth) darken as they turn away from the camera (view normal z) and are untouched seen square-on.
+uniform float edge_amount = 0.0;    // log darkening at full effect (about 0.3)
+uniform float edge_r = 1.0;         // per-channel weight of the darkening
+uniform float edge_g = 1.0;
+uniform float edge_b = 1.0;
+uniform float edge_az0 = 0.10;      // |u - 0.5| where it starts / is full (turns: 0.10 = 36 deg from the face centre line)
+uniform float edge_az1 = 0.14;
+uniform float edge_nz0 = 0.55;      // view normal z: full effect below nz0, none above nz1
+uniform float edge_nz1 = 0.85;
+uniform float edge_out = 0.30;      // softness of the outward-turn gate (view normal x towards the texel's own side of the head)
+uniform float edge_dn0 = 0.35;      // view normal -y where the effect starts to fade / is gone
+uniform float edge_dn1 = 0.70;
+uniform float edge_vmin = 0.17;     // fit v (= 1 - UV.y) where it starts (soft, +0.04): >= 0.17 keeps it off ear islands / swatches; ~0.38 = jaw line (neck excluded)
+// r21 neck: view-gated under-chin / neck shadow. The front and 3/4 drawings draw the neck deep in shadow, the profiles draw it lit. Albedo carries the lit neck; this term
+// darkens by the occlusion mask stored as (1 - alpha) of the skin texture, times a smooth gate on the camera yaw about the head (full in front, off towards profile).
+uniform float neck_amount = 0.0;    // 0 = OFF (default, bit for bit the r20 shader); 1 = the authored amount (tools/skinclean.py neckgate=.. writes the look keys)
+uniform float neck_r = 0.0;         // log darkening per channel at mask 1
+uniform float neck_g = 0.0;
+uniform float neck_b = 0.0;
+uniform float neck_yaw0 = 35.0;     // camera yaw from the face axis (deg): full effect below yaw0, none above yaw1
+uniform float neck_yaw1 = 65.0;
+uniform float ear_amount = 0.0;     // r24 ear: 0 = OFF (default, q10b bit for bit). Ear islands (UV.y > ear_v): the view-gated neck mask darkens with ear_r/g/b instead of neck_r/g/b (front / 3/4 ear shadow; clean albedo in profile)
+uniform float ear_v = 0.83;
+uniform float ear_u0 = 0.0;         // r24 eyes addendum: uv column range of the ear islands (defaults = whole width = u3); the ear law must not apply to other islands that cross the row ear_v (alar discs, muzzle: pale dash beside the nose)
+uniform float ear_u1 = 1.0;
+uniform float ear_bias = 0.0;       // mask value that is neutral on the ear islands (below it the term LIGHTENS: the old front paint is lighter than the clean albedo on a third of the ear)
+uniform float ear_r = 1.17;
+uniform float ear_g = 1.81;
+uniform float ear_b = 2.09;
+uniform float pj_amount = 0.0;      // r23 lead3: 0 = OFF (default, q8 bit for bit). PROFILE-gated under-jaw / neck shadow (tools/pjtone26.py): signed mask = (1 - COLOR.a - 0.5) * 2, log darkening per channel pj_r/g/b at mask 1, off below pj_yaw0, full above pj_yaw1 (camera yaw from the face axis, deg)
+uniform float pj_r = 1.0;
+uniform float pj_g = 1.0;
+uniform float pj_b = 1.0;
+uniform float pj_yaw0 = 50.0;
+uniform float pj_yaw1 = 78.0;
+uniform float pj_mode = 0.0;        // r24 tone (tools/delight27.py): 0 = yaw gate (default, q10b bit for bit); 1 = VIEW-NORMAL gate, the same at every camera yaw: full where the skin turns away from the camera (view normal z below pj_nz0), none where it faces it (above pj_nz1)
+uniform float pj_nz0 = 0.35;
+uniform float pj_nz1 = 0.85;
+uniform float o24_lipopen = 0.0;    // r23 open mouths: 0 = OFF (default, n5 bit for bit). Pose-driven upper-lip tone: the runtime sets it to the open-mouth key weight (viewer: look "_o24".lipopen_keys); mask = 1 - COLOR.r (Body colour attribute 'o24' from tools/sock24.py; meshes without colours read white = no effect)
+uniform float o24_lip_r = 0.0;      // log gain per channel at mask 1, weight 1
+uniform float o24_lip_g = 0.0;
+uniform float o24_lip_b = 0.0;
+uniform float o24_low_r = 0.0;      // same for the lower lip (mask = 1 - COLOR.g)
+uniform float o24_low_g = 0.0;
+uniform float o24_low_b = 0.0;
+uniform float o26_rim = 0.0;        // r23 open3: 0 = OFF (default, q8 bit for bit). Pose-driven (x o24_lipopen) fade of the inner lip-rim texels (mask = 1 - COLOR.b, tools/open26.py) into the cavity colour: soft opening edge
+uniform float o26_a0 = 0.15;
+uniform float o26_a1 = 0.85;
+uniform float o26_dr = 0.03;         // cavity colour (linear)
+uniform float o26_dg = 0.005;
+uniform float o26_db = 0.003;
+uniform float o28_flank = 0.0;      // r25 mouth: 0 = OFF (default, u5A bit for bit). Pose-driven (x o24_lipopen) albedo of the lip-rim grid island's CORNER columns (uv rect u 0.197..0.338, lower band UV.y 0.907..0.973, upper band 0.827..0.893; tools/rimclean23.py layout): closed-mouth commissure texels (brown) stretch into a wide band down the sides of the open mouth; while open they take the ring profile of the nearest clean column (same UV.y, u clamped) mixed with a flat lip tone
+uniform float o28_flat = 0.0;       // 0 = clean-column ring profile, 1 = drawn ring gradient: o28_ir/ig/ib at the parting ring H -> o28_r/g/b from ring fraction o28_k outwards (linear albedo)
+uniform float o28_r = 0.713;
+uniform float o28_g = 0.329;
+uniform float o28_b = 0.212;
+uniform float o28_ir = 0.40;
+uniform float o28_ig = 0.127;
+uniform float o28_ib = 0.076;
+uniform float o28_k = 0.55;
+uniform float o28_nofade = 0.0;     // share of the o26 rim fade removed on those corner columns (the drawn corner rings H..F are a soft lip shadow, not cavity colour)
+uniform float o28_lo0 = 0.2381;     // clean u range, lower band (columns 16.5..21.5 of 13..25)
+uniform float o28_lo1 = 0.2969;
+uniform float o28_up0 = 0.2323;     // clean u range, upper band (columns 31.5..44.5 of 25..51)
+uniform float o28_up1 = 0.3028;
+uniform float o28_ramp = 0.012;     // u width of the ramp outside the clean range
+uniform float o28_low = 1.0;        // band weights (lower / upper)
+uniform float o28_up = 1.0;
+uniform sampler2D o29_tex : filter_linear, repeat_disable;   // r26 mouth: OPEN-POSE GAIN LAYER (tools/open29.py; look paint.o29_tex = png path): rgb = 0.5 + log gain / 4, alpha = weight, Body uv layout
+uniform float o29_amount = 0.0;     // 0 = OFF (default, r25d bit for bit). While open (x o24_lipopen) the layer's texels (mouth corners) take the drawn open-mouth tone: c *= exp(amount * open * alpha * log gain)
+uniform float o29_mode = 0.0;       // 0 = gain layer, 1 = replacement layer (the texels take the layer colour)
+uniform float o29_nofade = 1.0;     // share of the o26 rim fade removed where the layer has weight (the bake is made with this value)
+uniform float c29_amount = 0.0;     // r26 chin: 0 = OFF (default, r25dA bit for bit). View-gated drawn tone of the lower chin / jaw underside / neck (tools/neck29.py): signed log gain textures (value 0.5 = neutral, x c29_scale): c29f = front drawings, c29ql / c29qr = 3/4 drawings per camera side; front -> 3/4 between yaw c29_f0..c29_f1, off towards profile c29_y0..c29_y1
+uniform sampler2D c29f_tex : hint_default_transparent, filter_linear, repeat_enable;
+uniform sampler2D c29ql_tex : hint_default_transparent, filter_linear, repeat_enable;
+uniform sampler2D c29qr_tex : hint_default_transparent, filter_linear, repeat_enable;
+uniform float c29_edge = 0.0;       // r26 chin: 0 = OFF. Soft jaw-over-neck contour: skin of the c29 zone (alpha of c29f_tex) that faces DOWN (model normal -y from c29_dn0..c29_dn1) darkens towards the neck shadow as it turns away from the camera (view normal z below c29_nz1, full at c29_nz0): the drawn chin turns under into a soft form shadow, the render had a crisp bright edge against the neck. Needs c29_amount > 0; same profile gate
+uniform float c29_eq = 0.0;         // share of the soft contour kept in the 3/4 views (0 = front only: in 3/4 the under-jaw shelf is seen broadly at grazing angles and the term draws streaks on it)
+uniform float c29_er = 0.94;
+uniform float c29_eg = 1.27;
+uniform float c29_eb = 1.64;
+uniform float c29_nz0 = 0.0;
+uniform float c29_nz1 = 0.55;
+uniform float c29_dn0 = 0.0;
+uniform float c29_dn1 = 0.35;
+uniform float c29_scale = 1.4;
+uniform float c29_f0 = 4.0;
+uniform float c29_f1 = 13.0;
+uniform float c29_y0 = 26.0;
+uniform float c29_y1 = 50.0;
+float gr_hash(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+float gr_noise(vec2 p) {   // value noise, zero mean, about unit std
+	vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	float a = mix(mix(gr_hash(i), gr_hash(i + vec2(1.0, 0.0)), f.x), mix(gr_hash(i + vec2(0.0, 1.0)), gr_hash(i + vec2(1.0, 1.0)), f.x), f.y);
+	return (a - 0.5) * 4.6;
+}
+float gr_oct(vec2 p, vec2 fw) {   // one octave, faded to 0 as its cells approach grain_aa cells per screen pixel
+	float px = max(fw.x, fw.y);   // cells per pixel
+	return gr_noise(p) * (1.0 - smoothstep(0.5 * grain_aa, grain_aa, px));
+}
 void fragment() {
 	vec3 n = normalize(NORMAL);
 	if (!FRONT_FACING) n = -n;
 	vec3 a = texture(albedo_tex, UV).rgb;
+	float w28f = 0.0;
+	if (o28_flank > 0.0 && o24_lipopen > 0.0) {
+		vec2 o28dx = dFdx(UV); vec2 o28dy = dFdy(UV);
+		if (UV.x > 0.197 && UV.x < 0.338 && UV.y > 0.827 && UV.y < 0.973) {
+			bool o28lowb = UV.y > 0.907; bool o28upb = UV.y < 0.893;
+			if (o28lowb || o28upb) {
+				float c0 = o28lowb ? o28_lo0 : o28_up0; float c1 = o28lowb ? o28_lo1 : o28_up1;
+				float w28 = max(smoothstep(0.0, o28_ramp, c0 - UV.x), smoothstep(0.0, o28_ramp, UV.x - c1)) * (o28lowb ? o28_low : o28_up);
+				float rf28 = o28lowb ? (0.973 - UV.y) / 0.066 : (0.893 - UV.y) / 0.066;   // 0 at the parting ring H, 1 at the outer ring Z
+				vec3 g28 = mix(vec3(o28_ir, o28_ig, o28_ib), vec3(o28_r, o28_g, o28_b), smoothstep(0.0, o28_k, rf28));
+				vec3 t28 = mix(textureGrad(albedo_tex, vec2(clamp(UV.x, c0, c1), UV.y), o28dx, o28dy).rgb, g28, o28_flat);
+				w28f = clamp(o28_flank * o24_lipopen * w28, 0.0, 1.0);
+				a = mix(a, t28, w28f);
+			}
+		}
+	}
 	vec3 s = sh[0] + light_amount * (sh[1] * n.y + sh[2] * n.z + sh[3] * n.x + sh[4] * n.x * n.y + sh[5] * n.y * n.z + sh[6] * (3.0 * n.z * n.z - 1.0) + sh[7] * n.x * n.z + sh[8] * (n.x * n.x - n.y * n.y));
-	ALBEDO = a * max(s, vec3(0.0));
+	vec3 c = a * max(s, vec3(0.0));
+	if (edge_amount > 0.0) {
+		float e = smoothstep(edge_az0, edge_az1, abs(UV.x - 0.5)) * (1.0 - smoothstep(edge_nz0, edge_nz1, n.z)) * smoothstep(edge_vmin, edge_vmin + 0.04, 1.0 - UV.y);
+		e *= 1.0 - smoothstep(edge_dn0, edge_dn1, -n.y);   // not on skin that faces down (jaw underside)
+		e *= smoothstep(0.0, edge_out, n.x * sign(UV.x - 0.5));   // only where the skin turns away OUTWARDS (camera in front of it), not when the camera is further round than the texel (profile)
+		c *= exp(-edge_amount * e * vec3(edge_r, edge_g, edge_b));
+	}
+	if (neck_amount > 0.0) {
+		float nm = 1.0 - texture(albedo_tex, UV).a;
+		vec3 cz = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;   // towards the camera, in model space (face axis = +z)
+		float gate = 1.0 - smoothstep(neck_yaw0, neck_yaw1, degrees(abs(atan(cz.x, cz.z))));
+		if (ear_amount > 0.0 && UV.y > ear_v && UV.x >= ear_u0 && UV.x <= ear_u1) c *= exp(-ear_amount * gate * (nm - ear_bias) * vec3(ear_r, ear_g, ear_b));   // r24 ear: the ear uv islands (UV.y > ear_v) use their own shadow colour for the same view-gated mask (tools/earpaint27.py)
+		else c *= exp(-neck_amount * gate * nm * vec3(neck_r, neck_g, neck_b));
+	}
+	if (c29_amount > 0.0) {
+		vec3 c29z = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;
+		float c29yaw = degrees(abs(atan(c29z.x, c29z.z)));
+		vec4 c29q = c29z.x < 0.0 ? texture(c29ql_tex, UV) : texture(c29qr_tex, UV);
+		vec4 c29m = mix(texture(c29f_tex, UV), c29q, smoothstep(c29_f0, c29_f1, c29yaw));
+		vec3 c29g = (c29m.rgb - 0.5) * c29_scale * step(0.002, c29m.a);   // alpha = zone weight: 0 outside the zone AND for an unbound sampler (default transparent) = exactly no gain
+		c *= exp(c29_amount * (1.0 - smoothstep(c29_y0, c29_y1, c29yaw)) * c29g);
+		if (c29_edge > 0.0) {
+			vec3 c29n = normalize((inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(n, 0.0)).xyz);
+			float c29e = (1.0 - smoothstep(c29_nz0, c29_nz1, n.z)) * smoothstep(c29_dn0, c29_dn1, -c29n.y) * texture(c29f_tex, UV).a;
+			c *= exp(-c29_edge * mix(1.0, c29_eq, smoothstep(c29_f0, c29_f1, c29yaw)) * (1.0 - smoothstep(c29_y0, c29_y1, c29yaw)) * c29e * vec3(c29_er, c29_eg, c29_eb));
+		}
+	}
+	if (pj_amount > 0.0) {
+		vec3 pz = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;
+		float pm = 1.0 - COLOR.a;   // 0.5 = neutral, 1 = full darkening, ~0 = full lightening; exactly 0 (no vertex colour) = untouched
+		float pgate = pj_mode > 0.5 ? 1.0 - smoothstep(pj_nz0, pj_nz1, n.z) : smoothstep(pj_yaw0, pj_yaw1, degrees(abs(atan(pz.x, pz.z))));
+		if (pm > 0.002) c *= exp(-pj_amount * pgate * (pm - 0.5) * 2.0 * vec3(pj_r, pj_g, pj_b));
+	}
+	if (o24_lipopen > 0.0) c *= exp(o24_lipopen * ((1.0 - COLOR.r) * vec3(o24_lip_r, o24_lip_g, o24_lip_b) + (1.0 - COLOR.g) * vec3(o24_low_r, o24_low_g, o24_low_b)));
+	if (o29_amount > 0.0 && o24_lipopen > 0.0) {
+		vec4 t29 = textureLod(o29_tex, UV, 0.0);
+		if (o29_mode > 0.5) c = mix(c, pow(t29.rgb, vec3(2.2)), clamp(o29_amount * o24_lipopen * t29.a, 0.0, 1.0));   // replacement: rgb = albedo ^ (1 / 2.2)
+		else c *= exp(o29_amount * o24_lipopen * t29.a * (t29.rgb - 0.5) * 4.0);
+		if (o26_rim > 0.0) c = mix(c, vec3(o26_dr, o26_dg, o26_db), (1.0 - o29_nofade * t29.a) * (1.0 - o28_nofade * w28f) * o26_rim * o24_lipopen * smoothstep(o26_a0, o26_a1, 1.0 - COLOR.b));   // the rim fade comes after the layer: o29_nofade < 1 keeps a soft cavity-edge shadow on the layer
+	} else {
+	if (w28f > 0.0) { if (o26_rim > 0.0) c = mix(c, vec3(o26_dr, o26_dg, o26_db), (1.0 - o28_nofade * w28f) * o26_rim * o24_lipopen * smoothstep(o26_a0, o26_a1, 1.0 - COLOR.b)); }
+	else if (o26_rim > 0.0 && o24_lipopen > 0.0) c = mix(c, vec3(o26_dr, o26_dg, o26_db), o26_rim * o24_lipopen * smoothstep(o26_a0, o26_a1, 1.0 - COLOR.b));
+	}
+	if (grain_amount > 0.0) {
+		vec2 p = UV * vec2(grain_freq, grain_freq * grain_aspect);
+		vec2 fw = fwidth(p);
+		float g0 = gr_oct(p, fw);
+		float g1 = gr_oct(p * 0.5 + 17.3, fw * 0.5);
+		float g2 = gr_oct(p * 0.25 + 41.7, fw * 0.25);
+		float g3 = gr_oct(p * 0.125 + 73.1, fw * 0.125);
+		float g = g0 + grain_low * (g1 + 0.8 * g2 + 0.6 * g3);
+		float h = gr_oct(p * 0.5 + 91.9, fw * 0.5) + grain_low * gr_oct(p * 0.2 + 7.7, fw * 0.2);
+		float giso = 1.0;
+		if (grain_iso > 0.0) {
+			vec2 ja = dFdx(p); vec2 jb = dFdy(p); float tr = dot(ja, ja) + dot(jb, jb); float dt = abs(ja.x * jb.y - ja.y * jb.x);
+			float s1 = 0.5 * (tr + sqrt(max(tr * tr - 4.0 * dt * dt, 0.0)));   // largest singular value squared; smallest = dt^2 / s1
+			giso = mix(1.0, smoothstep(0.25, 0.5, dt / max(s1, 1e-12)), grain_iso);
+		}
+		c *= 1.0 + giso * grain_amount * (g + grain_chroma * h * vec3(1.0, -0.5, -0.8));
+	}
+	if (pore_amount > 0.0) {
+		vec2 pp = UV * vec2(pore_freq, pore_freq * grain_aspect); vec2 pfw = fwidth(pp); vec2 pi = floor(pp); float pd = 0.0;
+		for (int oy = -1; oy <= 1; oy++) { for (int ox = -1; ox <= 1; ox++) {
+			vec2 cell = pi + vec2(float(ox), float(oy)); float h0 = gr_hash(cell + 13.7); float h1 = gr_hash(cell + 57.1); float h2 = gr_hash(cell + 101.3);
+			if (h2 < pore_density) { float r = length(pp - (cell + vec2(h0, h1))) / (pore_size * (0.7 + 0.6 * gr_hash(cell + 151.9))); pd = max(pd, (1.0 - smoothstep(0.3, 1.0, r)) * (0.5 + 0.5 * h2 / pore_density)); }
+		} }
+		vec2 pja = dFdx(pp); vec2 pjb = dFdy(pp); float ptr = dot(pja, pja) + dot(pjb, pjb); float pdt = abs(pja.x * pjb.y - pja.y * pjb.x);
+		float ps1 = 0.5 * (ptr + sqrt(max(ptr * ptr - 4.0 * pdt * pdt, 0.0)));
+		float pfade = (1.0 - smoothstep(0.5 * grain_aa, grain_aa, max(pfw.x, pfw.y))) * smoothstep(0.25, 0.5, pdt / max(ps1, 1e-12));   // no pores where they would alias or where the uv is stretched (neck)
+		c *= 1.0 - pore_amount * pfade * pd;
+	}
+	if (sheen_amount > 0.0) {
+		vec3 d = vec3(sheen_x, sheen_y, sqrt(max(1.0 - sheen_x * sheen_x - sheen_y * sheen_y, 0.0)));
+		float gate = smoothstep(sheen_vmin - 0.02, sheen_vmin + 0.02, 1.0 - UV.y) * (1.0 - smoothstep(sheen_vmax - 0.02, sheen_vmax + 0.02, 1.0 - UV.y));
+		c += sheen_amount * gate * pow(max(dot(n, d), 0.0), sheen_power);
+	}
+	ALBEDO = max(c, vec3(0.0));
 }

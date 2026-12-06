@@ -88,6 +88,7 @@ func _tex_from_file(p: String) -> Texture2D:
 	im.generate_mipmaps()
 	return ImageTexture.create_from_image(im)
 
+var look_tex := {}
 var white_tex: ImageTexture
 func _white() -> ImageTexture:
 	if white_tex == null:
@@ -147,6 +148,7 @@ func _build_materials():
 						fmt = mi.mesh.surface_get_format(s)
 						print("hair surface ", n, ": tangents rebuilt from vertex-colour flow")
 					m.set_shader_parameter("use_tangents", (fmt & Mesh.ARRAY_FORMAT_TANGENT) != 0)
+					if E.get("hide_hair", false): mi.visible = false   # r24 temple probe: look _env.hide_hair hides the hair (unset = unchanged)
 					m.set_meta("uv_per_m", _uv_per_metre(mi.mesh, s))
 					if mi.mesh is ArrayMesh and (mi.mesh.surface_get_format(s) & Mesh.ARRAY_FORMAT_TEX_UV2) != 0:
 						m.set_shader_parameter("depth_dark", 0.5)
@@ -220,6 +222,9 @@ func _apply_uniforms():
 						var pa := PackedVector3Array()
 						for c in v: pa.append(Vector3(c[0], c[1], c[2]))
 						m.set_shader_parameter("sh", pa); continue
+					if v is String and u.ends_with("_tex"):   # r22 eyes: a look value 'xxx_tex': '/path.png' is a raw (non-colour) texture uniform, e.g. painteye.warp_tex
+						if not look_tex.has(v): look_tex[v] = ImageTexture.create_from_image(Image.load_from_file(v))
+						m.set_shader_parameter(u, look_tex[v]); continue
 					if v is Array and v.size() == 2: v = Vector2(v[0], v[1])
 					elif v is Array:
 						v = Color(v[0], v[1], v[2]) if v.size() == 3 else Color(v[0], v[1], v[2], v[3])
@@ -380,10 +385,21 @@ func _ready():
 		var res: Array = sh.get("size", sh.get("res", [960, 960]))
 		get_window().size = Vector2i(res[0], res[1])
 		_set_shapes(sh.get("shapes", {}))
+		if L.has("_o24"):   # r23 open mouths (look key "_o24": {"lipopen_keys": {key: weight}}; absent = n5): pose-driven upper-lip tone, paint_skin o24_lipopen = max open-key weight of the shot
+			var o24w := 0.0
+			for kn in L["_o24"].get("lipopen_keys", {}): o24w = max(o24w, float(sh.get("shapes", {}).get(kn, 0.0)) * float(L["_o24"]["lipopen_keys"][kn]))
+			for e in mats:
+				if e[1] == "paint": e[0].set_shader_parameter("o24_lipopen", o24w)
 		var pz: Dictionary = sh.get("pose", {}).duplicate()
 		if sh.has("gaze"):
 			pz["LeftEye"] = [sh["gaze"][0], sh["gaze"][1], 0]; pz["RightEye"] = [sh["gaze"][0], sh["gaze"][1], 0]
 		_pose(pz)
+		# r27 eyes: eye-card aperture clear follows the eye rotation (paint_lash gaze_deg; the drawn white / iris ring of the cards is only right for gaze 0)
+		var gze: Array = pz.get("LeftEye", [0, 0, 0])
+		for e in mats:
+			if e[1] == "paintlash": e[0].set_shader_parameter("gaze_deg", sqrt(float(gze[0]) * float(gze[0]) + float(gze[1]) * float(gze[1])))
+			if e[1] == "paintlash": e[0].set_shader_parameter("gaze_vec", Vector2(float(gze[0]), float(gze[1])))
+			if e[1] == "paintlash": e[0].set_shader_parameter("blink_w", float(sh.get("shapes", {}).get("x_blink", 0.0)))
 		var tg: Array = sh.get("target", [0, 1.465, 0])
 		var frames: int = sh.get("frames", 1)
 		for f in frames:

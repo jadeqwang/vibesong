@@ -229,6 +229,23 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
 - Straight-sided skin patches can be three causes at once: normals smoothed per edge hop across mixed triangle sizes (smooth in millimetres), a hard switch between two texture fills, binary masks.
 - Ear lumps and a dark concha pocket can be paint (a cavity term baked into a mask): render the ear in one flat tone first. A faceted ear outline can be the hair mass cutting the ear.
 
+- Max r6 eyes (Opus lead, 2026-12-05; work/max_r1/r6/tools/eyetail.py, a GLB-level tail on top of Astra's orbit diagnosis): 33/39 -> 39/39, 3/4 .072/.071 -> .055/.058, q34_smile .149 -> .064.
+  - The plain-glTF browser viewer shows EVERY view-gated card at once when the card atlas repeats in U (drawn profile eyes floated on Max's temples at front view in every delivered build).
+    Split the card mesh: gated cards get their own primitive with a clamp sampler and a transparent last atlas column; Godot is unchanged (its shader offsets U itself). Check delivered GLBs in a plain viewer (Blender glTF import works: r6/bl_browser.py).
+  - A tent cross-fade between neighbouring drawings ghosts two drawings at once (two cards at ~.56 alpha at yaw +10): hand over half-way with a narrow band (paint_lash hand_mid/hand_w).
+  - A "beige eyeball" at 40-85 deg yaw was the socket-lining swatch seen past a globe that does not fill the lid opening, not the eye texture: probe the swatch colour first (paint it to a shadowed sclera tone; cover the profile wedge with drawn skin on the profile cards).
+  - Delete cards by atlas region, not by card kind: removing all kind-2 cards also deleted the nose/mouth 3/4 feature cards.
+  - Rigid lid/lash cards tear against small expression eye-closure weights (fit_expr put .08-.16 closure into smile/sing although the drawings keep the open eye): drop eye keys from expressions whose drawn eyes are neutral.
+  - Per-view 3/4 eye cards solid over the drawn opening (Charlie's EYEREACH_Q34 idea, Astra's draped cards) gave the 3/4 cells; gaze fragility was a pivot 11 mm in front of the sphere centre (Astra).
+  - A wrong expression camera can masquerade as a broken mouth (Max q34_smile: fit_expr drifted from the q34 camera; fixed yaw + landmark pre-solve took LPIPS .151 -> .075 and its gaze from -82 deg to sane).
+  - metric/run15.py's shared scratch npz races between agents scoring at once (BadZipFile): give each scorer its own scratch file (metric/run15_r6m.py).
+
+- Check view-gated cards on DENSE orbit sheets (1-5 deg steps) at three camera heights, not only the scored views (Max r6 late): the
+  scored views were perfect while a 75%-covered grey gap sat at +-10 deg (two half-faded cards), the profile card vanished whenever the
+  camera pitched (its fade used the full 3D dot, not the horizontal angle) and a 4 deg bare-eyeball window sat before profile. Fix: gate on
+  the horizontal angle; make each neighbour card FULL exactly where the other starts fading (per-side hand-over angles, the drawings are
+  not symmetric); where two drawings place the eye in different spots (3/4 vs profile), switch with no overlap: a 1 deg gap beats a double eye.
+
 ## Briefing agents
 - Hand art-judgement-heavy face/hair rounds to Fable, told they are an expert professional character artist (hair:
   expert stylised game-hair artist). One owner per area; face and hair agents never edit each other's files.

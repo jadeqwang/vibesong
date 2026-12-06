@@ -1,0 +1,32 @@
+Opus cover 9 lead (tmp/p9, tags p9*), 2026-12-05. From work/charlie_r1, TMPDIR=$PWD/tmp. tmp/p9/step.sh = tmp/o8t/step.sh, logs in tmp/p9.
+EAR (p9t2c = v810 + 4 steps; select by pinna material + distance, step 1 by pinna faces/loops -> run on a mesh whose pinna faces are o797's):
+ 1. .venv/bin/python tmp/o8w/gutter.py SRC tex_opus8e/pinna_bB.png tex_opus9/gt6.png tmp/p9/uv_gt6.npz f=.6 sig=.0012
+    NOEVAL=1 tmp/p9/step.sh SRC A1 tmp/o8e/setuv.py tmp/p9/uv_gt6.npz tex_opus9/gt6.png
+ 2. NOEVAL=1 tmp/p9/step.sh A1 A2 tmp/o8s8/shirtsmooth.py it=10 fade=.005 ymin=-10 mat=JadeSkinPaint_Pinna
+ 3. NOEVAL=1 tmp/p9/step.sh A2 A3 tmp/p9/tip2.py h=.008 p=1 k=.35 kh=.004 out=.0015     (NEW: lobe sides pulled down = round + full lobe)
+ 4. .venv/bin/python tmp/o8w/cavity.py A3 tex_opus9/gt6.png tex_opus9/cv_p9t2.png r=.006 a=.18 s=.002 lift=.03 warm=1.3,1.1,0.8
+    NOEVAL=1 tmp/p9/step.sh A3 A4 tmp/o8e/setpinna.py tex_opus9/cv_p9t2.png
+ q34_l IoU .9717 (v810 .9708; w807 .9704). Geometry-only IoU check without rendering: tmp/p9/ioudbg.py TAG [VIEW].
+SKIN TEXTURE (main JadeSkinPaint image; derives from v810's tex_opus8v/n4.png):
+ 5. .venv/bin/python tmp/p9/grain9.py tex_opus8v/n4.png tex_opus9/g3.png amp=.025 s1=1.0 s2=2.5   (finer pixel-scale non-freckle grain)
+ 6. .venv/bin/python tmp/p9/cheekseam.py A4 head_q34_r tex_opus9/g3.png tex_opus9/s1.png 470,380,560,580   (q34_r cheek/temple tone seam)
+    NOEVAL=1 tmp/p9/step.sh A4 p9s1 tmp/o7n/settex_o7.py tex_opus9/s1.png ; tmp/o6/nv.sh p9s1 p9s1
+Tools: tmp/p9/idbal.py + idscore.py (balanced identification pack: every pair both orders), tmp/p9/cells.py TAG.. (primary cells), tmp/p9/cmp.py A B.
+
+== REJECTED: grain9 extra grain (p9g03; judge v810 4/1), so steps 5 (grain) is NOT in the final; cheekseam runs on the plain texture.
+== MERGED CHAIN (p9f7), from v810, all NOEVAL=1 tmp/p9/step.sh SRC TAG SCRIPT args (intermediates deleted):
+ f1  tmp/p9e/cardfwd.py 0.0015 2,3 -40,-20                    (eye fork: q34_r lash card 1.5 mm forward -> no grey sliver at the iris rim)
+ f2  gutter.py p9f1 ... -> tmp/o8e/setuv.py tmp/p9/uv_gt6.npz tex_opus9/gt6.png      (identical outputs to the p9t2c run)
+ f3  tmp/o8s8/shirtsmooth.py it=10 fade=.005 ymin=-10 mat=JadeSkinPaint_Pinna
+ f4  tmp/p9/tip2.py h=.008 p=1 k=.35 kh=.004 out=.0015
+ f5  tmp/o8e/setpinna.py tex_opus9/cv_p9t2.png
+ f6  tmp/p9m/mouth9.py tilt=0 d=0,0,0 lo=.03                  (mouth fork: ONLY the teeth UV clamp; tongue tilt + subdiv corners lost the judge)
+ f7  tmp/o7n/settex_o7.py tex_opus9/f1.png  where f1 = ghostfix(all boxes) -> cheekseam -> browsharp of tex_opus8v/n4.png:
+       .venv/bin/python tmp/p9e/ghostfix.py tex_opus8v/n4.png A.png
+       .venv/bin/python tmp/p9/cheekseam.py p9s4 head_q34_r A.png B.png 470,380,560,580
+       .venv/bin/python tmp/p9/browsharp.py p9s4 B.png tex_opus9/f1.png head_front:360,280,720,380 head_q34_l:300,280,620,380 head_q34_r:380,280,700,380 amt=1.0 s=4
+     (cheekseam/browsharp only read geometry for the texel mapping; any build with v810's face geometry works as TAG)
+ f8  tmp/p9/setmattex.py JadeSkinPaint_Neck=tex_opus9/neck_g.png   (neck zone: CharlieNeckLow 8x cubic + grain9 amp .015 s1 1.5 s2 5 seed 11)
+ f9  tmp/p9h/bl_delta.py tmp/p9h/d_sh5_0.npy                         (shirt, hair fork; no overlap with the ear verts)  = DELIVERED p9f9
+Rejected after p9f9 (all judged or visibly no better): p9p01 ear reprojection (0/6), p9k1 ear-fold normal Taubin (1/5), p9g4 neck main-texture
+grain (invisible), p9c1/p9c2/p9c3 under-chin line (vertex Taubin / custom-normal smoothing / texture low-pass), p9w1 q34 openwarp alone.

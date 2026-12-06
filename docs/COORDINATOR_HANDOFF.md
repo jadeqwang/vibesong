@@ -31,7 +31,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 - **Faces page:** docs/pages/faces_local/index.html. Refresh with tools/update_faces.sh.
   - Pins: docs/pages/faces_local/pin_<char>.txt (jade q10b, max M4, charlie o797).
   - Optional preview_<char>.txt holds "TAG|label".
-- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. Open: max_profile_balance.
+- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. Open: max_profile_balance, max_ear_position, charlie_freckles.
 - **3D viewer:** docs/pages/jade_char_local/viewer.html.
 
 ## Running now
@@ -39,9 +39,6 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 |---|---|---|
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
 | Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
-| Charlie Opus cover 9 | until 21:45 | Jade asked. Re-runs ID judge on v810, ear re-judge, grain fineness, iris sliver, sing mouth. Writes OPUS_HANDOFF "Opus cover 9" + opus_handoff.done; too-hard list for Astra. |
-| Jade r27 Opus lead | until 21:45 | Eyes at every angle (Astra's orbit diagnosis: doubled iris at yaw 60, muted lashes at 10), then ear/jaw/mouth forks. HANDOFF incl. too-hard list. |
-| Max r6 Opus lead | until 21:45 | Eyes at every angle (Astra's 498-view audit), ear 2.4 cm forward, brow smudges, etc. First delivered build includes hair h4E1. |
 | Astra | resets 23:16 | Paused. Overnight coordinator gives it ONE too-hard item (see docs/OVERNIGHT_SWARM.md). |
 
 ## On each report
@@ -58,12 +55,12 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Latest builds
 | Character | Build | Scores | Agent / recipe |
 |---|---|---|---|
-| Jade | r26bA (shipped, pinned) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069 | tmp/r26_lead/a.sh + post.sh (hm9 via env). Keep tags r26b, r25d. |
-| Max | M4 | 33/39; 3/4 .072/.071 | Recipe in the max checkpoint (r5/merge). Eyes are Astra's. |
-| Charlie | v810 | 39/39 | ID judge still finds the render (21/23 on t815); re-run on v810. |
+| Jade | r27oeB (pinned; glb = r26bA, new look + eye shaders) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069 | Eyes fixed at every angle. Too-hard list in r27 HANDOFF. |
+| Max | r6M3f (pinned) | 39/39 primary; 3/4 .054/.055, profiles .093/.095 | r6 HANDOFF has recipe + too-hard list. |
+| Charlie | p9f9 (pinned) | 39/39; ID judge 42/46 | OPUS_HANDOFF 'Opus cover 9' too-hard list. |
 
 ## Housekeeping
-- Disk: ~20 GB free after Jade cleared the blend1 files and caches. Agents are told to stay lean.
+- Disk: ~19 GB free (20:15) after Jade-approved cleanup of old jade_r15 metric/out + logs. Jade also approved deleting rejected Max/Charlie clones (only those checkpoints mark rejected) if space is needed.
 - Never delete outside an agent's own scratch without asking Jade.
 - GPU lock: /tmp/vibesong-gpu.lock (blocking). Godot must be no_focus with --position 7680,2160.
 - Checkpoints: engine/checkpoints/{jade_char_r15, max_char_r1, charlie_char_r1}.md.
