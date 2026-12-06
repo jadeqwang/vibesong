@@ -1,0 +1,11 @@
+Your usage has reset (14:19). New single problem, same area (Max's eyes), building on your adopted aw2f.
+
+RESULT SO FAR: aw2f was ADOPTED (r11 lead) and is in the pinned build r11a (pin docs/pages/faces_local/pin_max.txt). The r11 judges named the next eye-surround tell: a soft, slightly translucent skin patch on the FAR-side nose bridge at signed yaw -55 and -68 (all pitches), coming from the aw2f skin/backing material. See engine/checkpoints/max_char_r1.md lines ~330-345 (r11 notes).
+
+THE TASK: remove that far-side nose-bridge patch at -55/-68 (and check the mirrored +55/+68 side) while keeping aw2f's motion win (no 3/4->profile pop, catchlight step <=~3 px/deg) and 39/39 primary cells.
+
+BASE: r11a (recipe in max_char_r1.md 'r12 PAUSE' START BUILD line; ./r11/aw/rebuild.sh is your aw2f tail). Use aw3 tags, work in work/max_r1/tmp/astra_w3/. Don't edit work/max_r1/godot or build/max_r1.* (patch only an isolated copy of the project, as your merge does). An Opus lead (r12, profile round) is working in parallel on Max's jaw/nose/lips and on the PROFILE eye/brow-stub cards (GLB images 7-12, yaw 80-90): don't touch those cards; your region is the far-side bridge at 55-68.
+
+HOW TO CHECK: render your own stills at yaw +-55/+-68 (and 40, 77) x pitch -15/0/+15 and look at them at 2x zoom against r11a: no patch edge, no translucency, no halo should be visible to a fresh eye. Prefer shrinking the backing to only the pixels that would otherwise expose socket over recolouring a large area.
+
+Write "Astra w3 <time> - HANDOFF:" lines to engine/checkpoints/max_char_r1.md early and often (your window may be short). Finish with work/max_r1/ASTRA_W3_REPORT.md (candidate tag, merge command, before/after still sheets, 39/39 table) and touch work/max_r1/astra_w3.done. Same rules: GPU lock /tmp/vibesong-gpu.lock (godot/render.sh takes it itself, don't wrap it), Godot no_focus, own outputs only, no real photos, keep Max's current ear and hair (h6f1). Disk is no longer tight (project is on a 3 TB drive).
