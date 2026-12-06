@@ -14,7 +14,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
   - Use parallel region sub-agents freely.
   - Tell agents they are expert professional character artists.
 - **If Astra runs out of usage:** Opus covers Charlie until Astra resumes.
-- **Astra full access:** approved for Charlie and for Max's eyes only.
+- **Astra full access:** approved for Charlie, Max's eyes and Jade's eyes (18:13).
 - **Rulings:**
   - No pore grain on Jade; grain is fine on Charlie.
   - Metric bars stay as written. Hair is hair and skin is skin; never paint one onto the other.
@@ -38,10 +38,9 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Who | What | Notes |
 |---|---|---|
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
-| Jade r26 face lead (Fable) | work/jade_r15 | Outer eye corner patches, open-pose mouth albedo, under-chin shadow, ear. Ships jade-char-r15-2026-12-05n (tags r26*). Merge hm9 after. |
 | Max hair r5 (Opus) | work/max_r1/hair2 | Profile balance per Jade: rounder crown-to-back, occiput volume, no flat top, fixed shape. Tags h5*. |
 | Charlie | Opus cover 8 DONE (v810, 39/39) | Astra resumes 18:15 from OPUS_HANDOFF "Opus cover 8". |
-| Background bash | starts at 18:15 | Waits for opus_handoff.done, then starts tmux astra-charlie (work/charlie_r1/astra_resume.sh) and, 5 minutes later, astra-max (work/max_r1/astra_eyes_resume.sh). It then waits for ASTRA_EXIT5 / ASTRA_EYES_EXIT2 in the logs. |
+| Astra (Codex) | from 18:16 | tmux astra-max (work/max_r1/astra_eyes_resume.sh, exit ASTRA_EYES_EXIT3) and astra-jade (work/jade_r15/astra_eyes.sh, exit ASTRA_JADE_EYES_EXIT; Jade: eyes weird only in some views). Charlie Astra (astra_resume.sh, ASTRA_EXIT5) after an eye job finishes (Jade: eyes first). |
 
 ## On each report
 1. Commit and push.
@@ -57,7 +56,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Latest builds
 | Character | Build | Scores | Agent / recipe |
 |---|---|---|---|
-| Jade | r25dA (shipped, pinned) | 39/39; front .028, 3/4 .038/.045, profiles .050/.064 | final23.sh defaults now hm8; keep tag r25d. |
+| Jade | r26bA (shipped, pinned) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069 | tmp/r26_lead/a.sh + post.sh (hm9 via env). Keep tags r26b, r25d. |
 | Max | M4 | 33/39; 3/4 .072/.071 | Recipe in the max checkpoint (r5/merge). Eyes are Astra's. |
 | Charlie | v810 | 39/39 | ID judge still finds the render (21/23 on t815); re-run on v810. |
 

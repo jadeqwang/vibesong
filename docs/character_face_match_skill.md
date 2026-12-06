@@ -220,6 +220,14 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
   merging; keep camera-yaw-faded hair out of builds that bones will pose.
 - A second iris ring can be two causes at once: a lid line baked into the eyeball texture, and the eyeball's limbus showing inside a card's drawn limbus. Check which views really have a
   drawn detail (two catchlights were in one 3/4 view only).
+- Jade r26 FINAL r26bA (2026-12-05; hair hm9 + open-mouth corner layer + eye-corner skin + ear repaint + neck tone; work/jade_r15/tmp/r26_lead/a.sh + post.sh): 39/39, front .029, 3/4 .036/.040,
+  profiles .048/.069, sing/surprised .058/.057; full-face judges 19, 19, 19 and 24 of 24 over four valid runs (conf 58-65; r25dA 24/24, 74).
+- A judge that answers one letter for every pair also invents a consistent left/right difference that is not in the images. Check the pack against its key by measurement (per-half grain and
+  saturation vs key, a normally judged pack as control) before blaming pack or model; never count such a run (50 % by construction reads as a pass). Mirror the same pairs for a second judge:
+  19/24 and 24/24 came from the same images, so one full-face run carries about 3 pairs of noise.
+- A tone fix that exposes a pale flap means the dark band hid a fold: relax the geometry, then paint; bake replacement colour as drawing divided by measured shading, not a gain on dark texels.
+- Straight-sided skin patches can be three causes at once: normals smoothed per edge hop across mixed triangle sizes (smooth in millimetres), a hard switch between two texture fills, binary masks.
+- Ear lumps and a dark concha pocket can be paint (a cavity term baked into a mask): render the ear in one flat tone first. A faceted ear outline can be the hair mass cutting the ear.
 
 ## Briefing agents
 - Hand art-judgement-heavy face/hair rounds to Fable, told they are an expert professional character artist (hair:

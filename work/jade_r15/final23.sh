@@ -28,6 +28,8 @@ export S24_NORM=${S24_NORM-1} S24_NECKALB=${S24_NECKALB--1.0}
 if [ -z "$E28_OFF" ]; then export E28_VIS=${E28_VIS-6} W27_NORM_ARGS="${W27_NORM_ARGS-x0=0.011 x1=0.015 it=60}" E23_WARP_ARGS="${E23_WARP_ARGS-grow=1.06}"
 [ -z "${E28_LOOK+x}" ] && export E28_LOOK="{'painteye': {'hl2_amount': 1.0, 'hl2_u': 0.7383, 'hl2_v': 0.4268, 'hl2_r': 0.011, 'hl2_ax': 1.6, 'hl2_yaw': -20.47}}"
 fi
+# r26 eyes (r26e6; E29_OFF=1 skips): mm-space normal smoothing lateral of the outer corner, soft far-eye hair keep-off, feathered nasal skin band (inner-corner fleck), temple27 field blur
+[ -z "$E29_OFF" ] && export E29_NORM=${E29_NORM-1} E29_OTHERSOFT=${E29_OTHERSOFT-3} E29_NASAL=${E29_NASAL-12,24} W27_TEMPLE_ARGS="${W27_TEMPLE_ARGS-tsm=14}"
 # r23 eyes (pc7; E24_OFF=1 skips): tilted iris plane in the eyeball + 3/4 gazes on the drawn limbus (prep, eyecap24), limbus-ellipse card holes, shader warp reduced to a top-up (E24_NOWARP=1 drops it)
 if [ -z "$E24_OFF" ] && [ -z "$E23_OFF" ]; then export E24_CAP=1 E24_ELL=1 E23_HOLEIN=${E24_HOLEIN:-5} E23_HOLESOFT=${E23_HOLESOFT-1.5} E23_WARP_ARGS="${E23_WARP_ARGS-grow=1.0}"; [ -n "$E24_NOWARP" ] && unset E23_WARP; fi
 # r23 skin2 (rd*): rounded lobe web (frozen displacement, tools/lobe25.py) + pore dots (paint_skin pore_amount); S25_LOBE= S25_LOOK= give back q4
@@ -54,9 +56,17 @@ export P26_PJTONE=${P26_PJTONE-$PWD/build/pjtone26_frozen.npz}
 if [ -z "$M27_OFF" ]; then export M27=1 M27_ARGS="${M27_ARGS-fwd=2 wf=0.1 rise=2.5 tip=0.5}" O26_ARGS="${M27_O26_ARGS-tup=1.0 r0=3.5 r1=8.5 cshift=0.2 cw=0.012 lowk=0.0 tsx=1.3}"
 [ -z "${M27_LOOK+x}" ] && export M27_LOOK="{'paint': {'o26_rim': 1.0, 'o26_dr': 0.021, 'o26_dg': 0.003, 'o26_db': 0.0015}, 'MH_Tongue': {'dark': [0.157, 0.04, 0.02], 'depth0': 0.0, 'depth1': 0.9, 'depth_amount': 1.0, 'side_amount': 0.9, 'side_w': 0.18}}"
 fi
+# r26 mouth (r26m1; M29_OFF=1 skips): corner relax of the open keys + open-pose replacement albedo layer (frozen build/open29_layer_r26.png, blended by o24_lipopen) + lower-lip pose tone + tongue side fade
+if [ -z "$M29_OFF" ]; then export M29=1 M29_ARGS="${M29_ARGS-}"
+[ -z "${M29_LOOK+x}" ] && export M29_LOOK="{'paint':{'o29_tex':'$PWD/build/open29_layer_r26.png','o29_amount':1.0,'o29_mode':1.0,'o29_nofade':0.6,'o24_low_r':-0.09,'o24_low_g':-0.30,'o24_low_b':-0.28},'MH_Tongue':{'side_w':0.08,'side_amount':1.0}}"
+fi
 # r24 eyes (ue2; E27_OFF=1 skips): drawn-opening mask + lower limbus half (lidfit target + card hole: round lower iris edge, lower lid ~1 mm down), wider opaque drawn-skin card band (crease tick, pale lid patch, tear-duct blob), multi-start 3/4 smile camera solve
 [ -z "$E27_OFF" ] && export E27_OPEN=${E27_OPEN-1} E27_BAND=${E27_BAND-16,24,8,14} E27_QCAM=${E27_QCAM-1}
 # r24 ear (ub11 / ub12; R27_OFF=1 skips): clean ear albedo x fine mesh cavity (frozen patch) with the old front / 3/4 look kept in the view-gated mask, ear islands with their own shadow colour + neutral bias (tools/earpaint27.py; paint_skin ear_*). R27_EAR (default EMPTY = no relief; build/ear27_disp_h4.npz = inward-only library relief, tools/ear25.py) is the lead's A/B
+# r26 ear (r26r5 patch b; R29_OFF=1 skips = r24 ear paint): drawn profile ear on a flat clean tone (earpaint29 solve, frozen) + frozen front / 3/4 ear mask (earmask29), ear_bias .5
+if [ -z "$R29_OFF" ]; then export R27_EARPAINT=${R27_EARPAINT-$PWD/build/ear29_paint_b.npz} R27_EARPAINT_ARGS="${R27_EARPAINT_ARGS-env=1.0 esig=1.5 ebias=0.5 ear_v=0.8645 ecol=1.67,2.60,2.99 eu=0.345,0.655}" R29_EARMASK=${R29_EARMASK-$PWD/build/ear29_mask_b.npz} R29_EARROOT=${R29_EARROOT-$PWD/build/earroot29_zone.npz} R29_EARROOT_ARGS="${R29_EARROOT_ARGS-rad=9}"
+[ -z "${R27_LOOK+x}" ] && export R27_LOOK="{'paint': {'ear_amount': 1.0, 'ear_bias': 0.5, 'ear_v': 0.8645, 'ear_r': 1.67, 'ear_g': 2.60, 'ear_b': 2.99, 'ear_u0': 0.345, 'ear_u1': 0.655}}"
+fi
 if [ -z "$R27_OFF" ]; then export R27_EARPAINT=${R27_EARPAINT-$PWD/build/ear27_paint_c.npz} R27_EARPAINT_ARGS="${R27_EARPAINT_ARGS-env=1.0 esig=1.5 ebias=0.3 ear_v=0.8645 ecol=1.67,2.60,2.99 eu=0.345,0.655}" R27_EAR=${R27_EAR-}
 [ -n "$R27_EARPAINT" ] && [ -z "${R27_LOOK+x}" ] && export R27_LOOK="{'paint': {'ear_amount': 1.0, 'ear_bias': 0.3, 'ear_v': 0.8645, 'ear_r': 1.67, 'ear_g': 2.60, 'ear_b': 2.99, 'ear_u0': 0.345, 'ear_u1': 0.655}}"
 fi
