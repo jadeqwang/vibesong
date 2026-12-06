@@ -43,7 +43,8 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Wave 1 Jade lead (Opus) | 21:00 to 23:45, tags r28* | from r27oeB: half-blink lids, gaze clip/sclera seam, 3/4 limbal ring, jaw/chin re-fit; region forks. |
 | Wave 1 Max lead (Opus) | 21:00 to 23:45, tags r7* | from r6M3f: pitch-aware eye cards, half-blink lid, chin facets/neck; current ear kept. |
 | Wave 1 Charlie lead (Opus cover 10) | DONE 22:12: p10x16 pinned | profile mid-blink card hide, lid follows eye card in smile/sing; sideburn r2 not adopted (judges position-biased). |
-| Astra | after 23:16 | one too-hard item (Charlie / Max eyes / Jade eyes), chosen at ~23:17. |
+| Charlie lead (Opus cover 11) | 22:15 to 01:50, tags p11* | from p10x16: ear GEOMETRY remodel (form, keep position), curl clumps off the helix, under-chin fold / neck outline. |
+| Astra | after 23:16 | Max eyes: 3/4->profile eye switch pop + eyeball not filling lid opening 45-75 deg (work/max_r1/astra_w1.sh, own godot copy tmp/astra_w1, tags aw1). |
 
 ## On each report
 1. Commit and push.
