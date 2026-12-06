@@ -49,6 +49,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Wave 3 Jade lead (Opus) | 00:07 to 03:25, tags r30* | from r29bx: full-face ID judge tells, profile lash strip / q34 wedge / lining, inner-mouth wall geometry + q34 sing key, ear concha. |
 | Wave 3 Charlie lead (Opus cover 12) | DONE 01:25: p12y33 pinned | left-ear bowl shading (5-0-1 x2 vs p11k26; 4-1-4 vs old painted ear), jaw/neck subdiv + normals 8-0, shirt fixes 5-0 / 11-0-1; sing corners lost. |
 | Wave 3 Max lead (Opus) | 00:55 to 03:55, tags r9* | from r8m5: full-face judge tells (region wins didn't move it: 23/23), under-chin/neck shading, card mouth-corner marks, profile chin, ghost-iris band; off Astra's region. |
+| Wave 4 Charlie lead (Opus cover 13) | 01:25 to 04:55, tags p13* | from p12y33: sing inner-lip corner rim geometry, left-ear flange subdivision, sideburn patch, collar ticks; disk footprint < 2 GB. |
 | Astra | 23:17-23:33, resumes 04:17 | Max eyes 40-90 deg orbit (switch pop + eyeball fill), isolated in work/max_r1/tmp/astra_w1 (aw1v1 39/39, aw1v4 WIP). Hit limit at 23:33; work/max_r1/astra_w2.sh fires at 04:18. |
 
 ## On each report
