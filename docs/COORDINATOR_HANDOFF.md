@@ -1,6 +1,6 @@
 # Coordinator handoff (3D characters face-match), 2026-12-05 ~13:30
 
-The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's 3D faces and hair, then commits and pushes after each report. Read this first after a context compaction.
+The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's 3D faces and hair, then commits and pushes after each report. Read this first after a context compaction. Overnight plan: docs/OVERNIGHT_SWARM.md (launch a fresh Opus coordinator with it at ~21:50).
 
 ## Standing instructions from Jade
 - **Goal:** each game-model face indistinguishable (within 1-2%) from its approved turnaround.
@@ -39,8 +39,10 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 |---|---|---|
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
 | Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
-| Charlie Opus cover 9 | until 22:30 latest | Jade asked. Re-runs ID judge on v810, ear re-judge, grain fineness, iris sliver, sing mouth. Writes OPUS_HANDOFF "Opus cover 9" + opus_handoff.done; a background watcher then starts Astra Charlie once an eye job has finished. |
-| Astra (Codex) | from 18:16 | tmux astra-max (work/max_r1/astra_eyes_resume.sh, exit ASTRA_EYES_EXIT3) and astra-jade (work/jade_r15/astra_eyes.sh, exit ASTRA_JADE_EYES_EXIT; Jade: eyes weird only in some views). Charlie Astra (astra_resume.sh, ASTRA_EXIT5) after an eye job finishes (Jade: eyes first). |
+| Charlie Opus cover 9 | until 21:45 | Jade asked. Re-runs ID judge on v810, ear re-judge, grain fineness, iris sliver, sing mouth. Writes OPUS_HANDOFF "Opus cover 9" + opus_handoff.done; too-hard list for Astra. |
+| Jade r27 Opus lead | until 21:45 | Eyes at every angle (Astra's orbit diagnosis: doubled iris at yaw 60, muted lashes at 10), then ear/jaw/mouth forks. HANDOFF incl. too-hard list. |
+| Max r6 Opus lead | until 21:45 | Eyes at every angle (Astra's 498-view audit), ear 2.4 cm forward, brow smudges, etc. First delivered build includes hair h4E1. |
+| Astra | resets 23:16 | Paused. Overnight coordinator gives it ONE too-hard item (see docs/OVERNIGHT_SWARM.md). |
 
 ## On each report
 1. Commit and push.
