@@ -40,7 +40,8 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
 | Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
 | Overnight coordinator (Opus) | 20:55 to 07:45 | Runs docs/OVERNIGHT_SWARM.md: Opus lead waves, Astra one too-hard item after 23:16, morning report at top of this file. |
-| Wave 1 Jade lead (Opus) | 21:00 to 23:45, tags r28* | from r27oeB: half-blink lids, gaze clip/sclera seam, 3/4 limbal ring, jaw/chin re-fit; region forks. |
+| Wave 1 Jade lead (Opus) | DONE 22:19: r28h2 delivered | half-blink lid, sclera seam/clip, 3/4 iris ring, blink hand-over, lining (all judged wins); jaw not adopted. |
+| Wave 2 Jade lead (Opus) | 22:22 to 01:50, tags r29* | ships r28h2 + republishes page, then in-between blink keys, yaw 65-75 eyeball fill, lower lid, open mouth, ear fidelity. |
 | Wave 1 Max lead (Opus) | 21:00 to 23:45, tags r7* | from r6M3f: pitch-aware eye cards, half-blink lid, chin facets/neck; current ear kept. |
 | Wave 1 Charlie lead (Opus cover 10) | DONE 22:12: p10x16 pinned | profile mid-blink card hide, lid follows eye card in smile/sing; sideburn r2 not adopted (judges position-biased). |
 | Charlie lead (Opus cover 11) | 22:15 to 01:50, tags p11* | from p10x16: ear GEOMETRY remodel (form, keep position), curl clumps off the helix, under-chin fold / neck outline. |
@@ -60,7 +61,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Latest builds
 | Character | Build | Scores | Agent / recipe |
 |---|---|---|---|
-| Jade | r27oeB (pinned; glb = r26bA, new look + eye shaders) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069 | Eyes fixed at every angle. Too-hard list in r27 HANDOFF. |
+| Jade | r28h2 (delivered; shipping by r29 lead; fallback r28d1) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069, high/low .055/.056 | r28 eye fixes; recipe work/jade_r15/tmp/r28_lead/recipe.sh. |
 | Max | r6M3f (pinned) | 39/39 primary; 3/4 .054/.055, profiles .093/.095 | r6 HANDOFF has recipe + too-hard list. |
 | Charlie | p10x16 (pinned; page charlie-char-r1-2026-12-05u) | 39/39; q34_high .061, q34_low .043, front_sing .078, q34_sing .107 | Cover 10: normalised pitch-aware eye cards, half-blink keys + profile hide, lid follows card in expressions, sideburn shell. |
 
