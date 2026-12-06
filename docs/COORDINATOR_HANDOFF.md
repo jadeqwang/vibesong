@@ -40,6 +40,10 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
 | Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
 | Overnight coordinator (Opus) | 20:55 to 07:45 | Runs docs/OVERNIGHT_SWARM.md: Opus lead waves, Astra one too-hard item after 23:16, morning report at top of this file. |
+| Wave 1 Jade lead (Opus) | 21:00 to 23:45, tags r28* | from r27oeB: half-blink lids, gaze clip/sclera seam, 3/4 limbal ring, jaw/chin re-fit; region forks. |
+| Wave 1 Max lead (Opus) | 21:00 to 23:45, tags r7* | from r6M3f: pitch-aware eye cards, half-blink lid, chin facets/neck; current ear kept. |
+| Wave 1 Charlie lead (Opus cover 10) | 21:00 to 23:45, tags p10* | from p9f9: pitch-aware normalised eye cards (Charlie's own shader/viewer), half-blink, ear remodel; no freckles. |
+| Astra | after 23:16 | one too-hard item (Charlie / Max eyes / Jade eyes), chosen at ~23:17. |
 
 ## On each report
 1. Commit and push.
