@@ -50,7 +50,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Wave 3 Charlie lead (Opus cover 12) | DONE 01:25: p12y33 pinned | left-ear bowl shading (5-0-1 x2 vs p11k26; 4-1-4 vs old painted ear), jaw/neck subdiv + normals 8-0, shirt fixes 5-0 / 11-0-1; sing corners lost. |
 | Wave 3 Max lead (Opus) | 00:55 to 03:55, tags r9* | from r8m5: full-face judge tells (region wins didn't move it: 23/23), under-chin/neck shading, card mouth-corner marks, profile chin, ghost-iris band; off Astra's region. |
 | Wave 4 Charlie lead (Opus cover 13) | 01:25 to 04:55, tags p13* | from p12y33: sing inner-lip corner rim geometry, left-ear flange subdivision, sideburn patch, collar ticks; disk footprint < 2 GB. |
-| Astra | 23:17-23:33, resumes 04:17 | Max eyes 40-90 deg orbit (switch pop + eyeball fill), isolated in work/max_r1/tmp/astra_w1 (aw1v1 39/39, aw1v4 WIP). Hit limit at 23:33; work/max_r1/astra_w2.sh fires at 04:18. |
+| Astra | DONE 04:40 (limit; next reset 09:18) | Max eyes 40-90 deg: aw1glint on r9c2 (39/39; socket exposure 304551->0 px; switch flash 59-78 -> <=3 px/deg). Report work/max_r1/ASTRA_W1_REPORT.md; patch aw1/aw1_eye.patch. Being judged/merged by Max r9 lead. |
 
 ## On each report
 1. Commit and push.
@@ -71,7 +71,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Charlie | p12y33 (pinned; page charlie-char-r1-2026-12-06d) | 39/39; LPIPS front .042, q34 .055/.049, q34_high .057, q34_low .045, HF .050; ID judge 45/46 | Cover 12; rollback tmp/p12/charlie_r1_pre_p12.glb; Body now 15077 verts (per-vertex steps before subdiv). |
 
 ## Housekeeping
-- **Usage pauses tonight:** 22:40-23:10 (5-hour limit) and 00:15-00:27 (weekly limit; Jade used a reset). All leads resumed both times. Astra w2 self-launches at 04:18 (marker work/max_r1/astra_w2.launched).
+- **Usage pauses tonight:** 22:40-23:10 (5-hour limit), 00:15-00:27 (weekly limit; Jade used a reset), 01:45-05:20 (5-hour limit). All leads resumed both times. Astra w2 self-launches at 04:18 (marker work/max_r1/astra_w2.launched).
 - **Night cleanup 23:25 (flag for Jade):** disk fell to 7 GB, so a cleanup agent freed 9.7 GB (now ~17 GB). Max: m52, er3 (marked REJECTED). Charlie: 41 tags marked rejected/not adopted (o4xx-o7xx, m858, w807, p9g4, p9k1, p9p01) AND 57 early c1-c97 tags that were superseded by later deliveries but not explicitly marked rejected: that goes beyond the letter of Jade's approval. Lists: work/{charlie_r1,max_r1}/tmp/cleanup_2026-12-05_night.txt. No delivered/pinned/recipe-input tags touched.
 - Disk: ~19 GB free (20:15) after Jade-approved cleanup of old jade_r15 metric/out + logs. Jade also approved deleting rejected Max/Charlie clones (only those checkpoints mark rejected) if space is needed.
 - Never delete outside an agent's own scratch without asking Jade.

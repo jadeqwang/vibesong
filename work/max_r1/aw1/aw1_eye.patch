@@ -1,0 +1,103 @@
+--- a/godot/shaders/paint_lash.gdshader
++++ b/godot/shaders/paint_lash.gdshader
+@@ -30,6 +30,12 @@
+ uniform float yaw_k_out = 0.0;      // same, camera further round than the drawing (towards profile)
+ uniform int yaw_kinds = 4;          // bit k: yaw slide acts on card kind k (default kind 2, the 3/4 cards); only when yaw_d != 0
+ uniform int kind_hide = 0;          // debug: bit k hides card kind k (0 = show all)
++uniform float aw_role = 0.0;
++uniform float aw_blink = 0.0;
++uniform vec2 aw_glint_q = vec2(.5,.42);
++uniform vec2 aw_glint_p = vec2(.5,.42);
++varying float aw_mix;
++varying float aw_angle;
+ varying float fade;
+ varying flat float kind;
+ void vertex() {
+@@ -62,6 +68,50 @@
+ 		vec3 offy = yaw_d * ce * vec3(sin(a2) - sin(an), 0.0, cos(a2) - cos(an));
+ 		VERTEX += (inverse(MODEL_MATRIX) * vec4(offy, 0.0)).xyz;
+ 	}
+-	if (kind_hide != 0 && ((kind_hide >> int(kind)) & 1) == 1) fade = 0.0;
++	aw_angle = degrees(abs(atan(c.x,c.z)));
++    aw_mix = smoothstep(46.0,85.0,aw_angle);
++    if (aw_role == 1.0 && ch.x*nh.x>0.0 && aw_angle>38.0) {
++        fade = 1.0-smoothstep(83.0,90.0,aw_angle);
++    }
++    if (aw_role == 2.0 || aw_role == 8.0) {
++        fade = (ch.x*nh.x>0.0 ? 1.0 : 0.0) * smoothstep(39.0,46.0,aw_angle)*(1.0-smoothstep(84.0,90.0,aw_angle));
++        VERTEX += vec3((UV2.x-.5)*.2,NORMAL.y/12.0,(UV2.y-.5)*.2)*aw_mix;
++        VERTEX += (inverse(MODEL_MATRIX)*vec4(c*(.0015+.012*sin(3.14159265*aw_mix)),0.)).xyz;
++    }
++    if ((aw_role == 5.0 || aw_role == 6.0) && ch.x*nh.x>0.0) fade = smoothstep(60.0,80.0,aw_angle);
++    if (aw_role == 4.0) fade = smoothstep(36.0,44.0,aw_angle)*(1.0-smoothstep(88.0,93.0,aw_angle));
++    if (aw_role == 7.0) {
++        fade = smoothstep(36.0,40.0,aw_angle)*(1.0-smoothstep(90.0,93.0,aw_angle));
++        VERTEX += (inverse(MODEL_MATRIX)*vec4(c*.005,0.)).xyz;
++    }
++    if (aw_role == 9.0) {
++        fade=(ch.x*nh.x>0.0 ? 1.0:0.0)*smoothstep(39.0,47.0,aw_angle)*(1.0-smoothstep(81.0,89.0,aw_angle))*smoothstep(0.05,0.45,aw_blink);
++        VERTEX += (inverse(MODEL_MATRIX)*vec4(c*.021,0.)).xyz;
++    }
++    if (kind_hide != 0 && ((kind_hide >> int(kind)) & 1) == 1) fade = 0.0;
+ }
+-void fragment() { vec4 t = texture(albedo_tex, vec2(UV.x - kind, UV.y)); ALBEDO = t.rgb; ALPHA = t.a * fade; }
++void fragment() {
++    vec2 uv = vec2(UV.x-kind,UV.y);
++    vec4 t;
++    if (aw_role == 8.0) {
++        float k=clamp(aw_blink,0.0,1.0)*4.0;
++        vec2 centre=mix(aw_glint_q,aw_glint_p,aw_mix);
++        float radius=length((uv-centre)/vec2(.152,.155));
++        float follow=(1.0-smoothstep(.38,1.0,radius))*(1.0-smoothstep(.04,.40,aw_blink));
++        vec2 uq=uv+(aw_glint_q-centre)*follow;
++        vec2 up=uv+(aw_glint_p-centre)*follow;
++        float k0=floor(k), k1=min(k0+1.0,4.0);
++        vec4 q=mix(texture(albedo_tex,vec2((k0+uq.x)*.2,.5*uq.y)),texture(albedo_tex,vec2((k1+uq.x)*.2,.5*uq.y)),fract(k));
++        vec4 p=mix(texture(albedo_tex,vec2((k0+up.x)*.2,.5+.5*up.y)),texture(albedo_tex,vec2((k1+up.x)*.2,.5+.5*up.y)),fract(k));
++        t=mix(q,p,aw_mix);
++    } else if (aw_role == 1.0 || aw_role == 2.0 || aw_role == 5.0) {
++        vec4 a=texture(albedo_tex,vec2(uv.x,.5*uv.y));
++        vec4 b=texture(albedo_tex,vec2(uv.x,.5+.5*uv.y));
++        float w = aw_role == 1.0 ? smoothstep(43.0,52.0,aw_angle) : aw_mix;
++        if (aw_role == 5.0) w=1.0-smoothstep(83.0,90.0,aw_angle);
++        t=mix(a,b,w);
++    } else {
++        t=texture(albedo_tex,uv);
++    }
++    ALBEDO=t.rgb; ALPHA=t.a*fade;
++}
+--- a/godot/viewer.gd
++++ b/godot/viewer.gd
+@@ -110,6 +110,8 @@
+ 	if n.contains("Hair"): return "hair"
+ 	return "soft"
+ 
++var aw1_eye_materials := {}
++
+ func _build_materials():
+ 	var eye_tex: Texture2D = null
+ 	if str(E["eye_tex"]) != "": eye_tex = _tex_from_file(E["eye_tex"])
+@@ -135,7 +137,13 @@
+ 				"painteye": m = _mat("paint_eye", tex)
+ 				"paintlash":
+ 					m = _mat("paint_lash", tex)
+-					if E.get("hide_lash", false): mi.visible = false   # r2 debug: look _env.hide_lash hides the eye cards
++					if n.begins_with("JadeLashPaintAaw1Bridge"): m.render_priority = 12
++					if n.begins_with("JadeLashPaintAaw1BlinkGuard"): m.render_priority = 11
++					if n in ["JadeLashPaintAaw1Bridgel","JadeLashPaintAaw1Bridger","JadeLashPaintAaw1BlinkGuardl","JadeLashPaintAaw1BlinkGuardr"]:
++						aw1_eye_materials[m] = "u_eye-left-closure" if n.ends_with("l") else "u_eye-right-closure"
++					if n.begins_with("JadeLashPaintAaw1Sleeve"): m.render_priority = -12
++					if n.begins_with("JadeLashPaintAaw1LidBacking"): m.render_priority = -11
++					if E.get("hide_lash", false) and not n.begins_with("JadeLashPaintAaw1Sleeve"): mi.visible = false   # r2 debug: look _env.hide_lash hides the eye cards
+ 				"skin": m = _mat("film_skin", tex, {"base_tint": Color.WHITE if has_tex else col})
+ 				"eye": m = _mat("film_eye", eye_tex if eye_tex else tex)
+ 				"flat": m = _mat("film_flat", null, {"tint": col})
+@@ -295,6 +303,8 @@
+ 	for c in n.get_children(): _collect(c)
+ 
+ func _set_shapes(d: Dictionary):
++	for mat in aw1_eye_materials:
++		mat.set_shader_parameter("aw_blink", float(d.get(aw1_eye_materials[mat], 0.0)))
+ 	for mi in meshes:
+ 		for i in mi.get_blend_shape_count():
+ 			var nm := str(mi.mesh.get_blend_shape_name(i))
