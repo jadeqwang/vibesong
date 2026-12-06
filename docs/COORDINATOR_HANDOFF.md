@@ -39,7 +39,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 |---|---|---|
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
 | Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
-| Charlie | Opus cover 8 DONE (v810, 39/39) | Astra resumes 18:15 from OPUS_HANDOFF "Opus cover 8". |
+| Charlie Opus cover 9 | until 22:30 latest | Jade asked. Re-runs ID judge on v810, ear re-judge, grain fineness, iris sliver, sing mouth. Writes OPUS_HANDOFF "Opus cover 9" + opus_handoff.done; a background watcher then starts Astra Charlie once an eye job has finished. |
 | Astra (Codex) | from 18:16 | tmux astra-max (work/max_r1/astra_eyes_resume.sh, exit ASTRA_EYES_EXIT3) and astra-jade (work/jade_r15/astra_eyes.sh, exit ASTRA_JADE_EYES_EXIT; Jade: eyes weird only in some views). Charlie Astra (astra_resume.sh, ASTRA_EXIT5) after an eye job finishes (Jade: eyes first). |
 
 ## On each report
