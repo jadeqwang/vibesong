@@ -49,7 +49,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Wave 3 Jade lead (Opus) | DONE ~06:00: r30g1 shipped + pinned | closed-eye skin tone, far eye at side angles, ear seam, open-mouth wall/corners, half-blink lid/lashes (all judged wins). |
 | Wave 3 Charlie lead (Opus cover 12) | DONE 01:25: p12y33 pinned | left-ear bowl shading (5-0-1 x2 vs p11k26; 4-1-4 vs old painted ear), jaw/neck subdiv + normals 8-0, shirt fixes 5-0 / 11-0-1; sing corners lost. |
 | Wave 3 Max lead (Opus) | 00:55 to 03:55, tags r9* | from r8m5: full-face judge tells (region wins didn't move it: 23/23), under-chin/neck shading, card mouth-corner marks, profile chin, ghost-iris band; off Astra's region. |
-| Wave 4 Charlie lead (Opus cover 13) | 01:25 to 04:55, tags p13* | from p12y33: sing inner-lip corner rim geometry, left-ear flange subdivision, sideburn patch, collar ticks; disk footprint < 2 GB. |
+| Wave 4 Charlie lead (Opus cover 13) | DONE 05:36: p13x04 pinned | sing lip ring (6-0 alone, 4-2 merged), left-ear bowl carve 5-1 x2, sideburn refill 4-0-1, collar fixes; whole head 8-0 vs p12y33; ID 45/46. |
 | Astra | DONE 04:40 (limit; next reset 09:18) | Max eyes 40-90 deg: aw1glint on r9c2 (39/39; socket exposure 304551->0 px; switch flash 59-78 -> <=3 px/deg). Report work/max_r1/ASTRA_W1_REPORT.md; patch aw1/aw1_eye.patch. Being judged/merged by Max r9 lead. |
 
 ## On each report
@@ -68,7 +68,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 |---|---|---|---|
 | Jade | r30g1 (pinned, shipped; page jade-char-r15-2026-12-06c) | 39/39; front .029, 3/4 .036/.041, profiles .045/.066, blink .023, sing .059 | r30 recipe tmp/r30_lead/recipe.sh; Body has TEXCOORD_1 + f30_tmp key driven by viewer.gd camera yaw. |
 | Max | r8m5 (pinned; page max-char-r1-2026-12-06a) | 39/39; F .043, 3/4 .054/.057, profiles .081/.082, q34_sing .084 | r8 HANDOFF; rollback ./r6/deliver.sh r8m4 r7c6 or r7m8 r7c6. |
-| Charlie | p12y33 (pinned; page charlie-char-r1-2026-12-06d) | 39/39; LPIPS front .042, q34 .055/.049, q34_high .057, q34_low .045, HF .050; ID judge 45/46 | Cover 12; rollback tmp/p12/charlie_r1_pre_p12.glb; Body now 15077 verts (per-vertex steps before subdiv). |
+| Charlie | p13x04 (pinned; page charlie-char-r1-2026-12-06e) | 39/39; LPIPS front .041, q34 .060/.049, q34_high .054, front_sing .076, q34_sing .107; ID 45/46 | Cover 13; rollback tmp/p13/charlie_r1_pre_p13.glb. |
 
 ## Housekeeping
 - **Usage pauses tonight:** 22:40-23:10 (5-hour limit), 00:15-00:27 (weekly limit; Jade used a reset), 01:45-05:20 (5-hour limit). All leads resumed both times. Astra w2 self-launches at 04:18 (marker work/max_r1/astra_w2.launched).

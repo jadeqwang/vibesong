@@ -1,3 +1,53 @@
+# Opus cover 13 (Charlie r1, overnight, 2026-12-06 01:25 -> 05:35; usage-limit stop 01:45-05:20)
+
+Lead tmp/p13 (judging, merges p13x*), forks: sing mouth tmp/p13m (p13m*), left ear tmp/p13k (p13k*), sideburn/collar tmp/p13s (p13s*).
+The lead ran every judge (fresh Opus, balanced: tmp/p13/abdiff.py = pixel-diff-centred zoom sheets, or tmp/o8/abbal.py; tmp/o8/abscore.py; own seed per
+pack; keys in tmp/p13/keys). Every judge below was unbiased (A 4-8 of 8-16).
+
+FINAL DELIVERED: **p13x04** = p12y33 + left-ear subdivision/bowl carve/procedural retex (k07) + sideburn skin refill (s05) + collar stripe flatten (s04)
++ collar zonecut + sing-only lip ring (m05 recipe regenerated on p13x03). Both glbs (build/charlie_r1.glb + docs/pages/jade_char_local/media/3d/charlie_r1.glb);
+look unchanged. Body 15077 -> 16061 (earsub) -> +zonecut verts -> + lip ring verts; zonecut and the lip ring select by geometry/regenerate indices.
+Rollbacks: tmp/p13/charlie_r1_pre_p13.glb (= p12y33), tmp/p13/charlie_r1_look_pre_p13.json, tmp/p13/notes_pre_opus13.json.
+Page: publish.py p13x04 charlie-char-r1-2026-12-06e --base p9f9 (39/39; notes.json "changed" has a Cover 13 entry). Chain: tmp/p13/RECIPE.txt.
+Kept in build/: p13k07 (retex source), p13x03 (pre-mouth), p13x04. All other p13 tags deleted.
+
+## Scores (same-session NVIDIA Godot renders, CPU scoring) — IoU unchanged to 4 dp everywhere, 39/39
+| LPIPS | p12y33 | p13x04 |
+|---|---|---|
+| front / q34_l / q34_r | .0424/.0554/.0487 | .0409/.0596/.0487 |
+| profile l / r | .0871/.0936 | .0900/.0936 |
+| q34_high / q34_low / high_front | .0570/.0449/.0497 | .0540/.0452/.0493 |
+| blink / smile / sing | .0409/.0532/.0801 | .0407/.0521/.0764 |
+| q34 smile / sing | .0865/.1132 | .0858/.1074 |
+q34_l/profile_l rise = sideburn refill (the drawing has a hair edge there; judges prefer the clean skin 4-0-1).
+## Judges
+- MOUTH p13m05 vs p12y33 6-0 (j5 seed 1305: p12y33 'torn lip flaps, skin wedges'); merged p13x04 vs p13x03 4-2 (j9 seed 1309: loses both FRONT corner zooms,
+  'dark speck hole + wedge flap'). m06 (14 mm push: teeth show), m07 (selective pull: pale wedges back) rejected by eye.
+- EAR p13k07 vs p12y33 5-1 TWICE (j3 seed 1303, j8 seed 1308): wins q34_l/high/low, front, high_front ('warm dark bowl'); loses profile_l both times
+  ('streaky smear in the bowl' = bowl shadow on the carved front flange). k12 (shadow moved off the flange) 3-3 (j6) -> not used.
+- SIDEBURN p13s05 vs p12y33 4-0-1 (j1 seed 1301; tell 'pale ragged patch with smudged ear-like blob under the hair tip').
+- COLLAR p13s04 vs p12y33 2-0-2 (j2) + 4-0 (j4); zonecut p13s07 vs p13x01 5-0 (j7 seed 1307: 'dark band with hard jagged edge under the rib').
+- WHOLE HEAD p13x04 vs p12y33 8-0 (j10 seed 1310; decided on the collar band and the sideburn patch).
+- ID judge (Opus, both orders, seed 1313): 45/46 sheets, 22/23 pairs (fail, same as p12y33). Tells: smooth skin / no freckles ~40 (canon pending,
+  charlie_freckles), ear 'smeared/stretched, streaked behind the ear, blurred bowl' 10, neck/lower face flat orange 7, eye outer-corner notch 4,
+  faceted jaw 3, nostril notch 2; lip-corner line weak (seen on both sides).
+## Lessons (also in the character-face-match skill)
+1. Open-mouth corners need geometry that carries the lip colour into the mouth: a sing-only lip ring hidden behind the skin in other keys beat
+   the torn flaps 6-0, where dark cards lost three times. Regenerate its indices per build and run it last.
+2. Carve a foreshortened bowl inside a hand-traced drawn polygon and re-run procedural shading (5-1 x2); watch the profile view (the carved
+   flange faces it head-on).
+3. 'Ragged patch' by a sideburn = old imprint baked into the albedo beyond the earlier blur radius: map the UV area first; LPIPS rises, judges win.
+4. Collar bands: flatten baked stripes, then cut the zone faces along the rib edge (material boundary = geometry, not paint).
+5. Fork rounds that return candidates and get resumed by message (SendMessage) work well: the lead judged 10 packs in ~1 h of active time.
+## Too hard / left
+1. Sing mouth FRONT corners: a small dark speck hole (a pulled opening vertex drags a skin triangle off its pixels) + dark bag-wall corner planes +
+   faint streak above the upper lip (render-derived margin texture). Next: pin the triangles next to the ring instead of pulling; bag-wall tone.
+2. Left ear profile_l smear (k07's bowl shadow on the carved flange) and the pale front-rim band/tragus: the tragus needs denser local geometry
+   on the flange's front edge (carve bump reached 12 verts/0.5 mm). Ear behind-ear streaks (ID judge).
+3. Collar corner ticks + ragged neckline outline: the neckline is a straight texture row over large triangles -> remesh the collar line.
+4. Light vertical seam on the nape (back view, both builds).
+5. Sharp chin-to-neck corner in profile (drawings disagree ~18 px); eye outer-corner notch and nostril notch (ID judge); freckles pending Jade.
+
 # Opus cover 12 (Charlie r1, overnight, 2026-12-06 00:08 -> 01:25; usage-limit stop ~00:15-00:27)
 
 Lead tmp/p12 (p12k*: left-ear concha; p12x*/p12y*: merges + shirt rebase), forks: jaw/neck tmp/p12j (p12j*), sing mouth tmp/p12m (p12m*),

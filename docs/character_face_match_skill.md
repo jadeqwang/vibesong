@@ -132,6 +132,13 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
   (Charlie p12s15, tmp/p12s/posenorm.py); geometry smoothing barely changed the render.
 - Sing mouth corners: dark 'corner cards' (zero-area except in x_sing) lost 1-5, 1-5, 0-6: a card follows the drawn opening, not the
   render's lips, so judges see a dark patch outside the lip line. Needs real corner topology (inner-lip rim rolling in as the jaw opens).
+- Sing mouth corners much better with a sing-only lip ring (a corner speck remains): a new grid (opening -> outer lip line -> skin margin) with lip texture, rolling back into
+  the mouth, hidden behind the skin in every other key (non-sing pixel-identical); originals pushed ~8 mm back in x_sing. 6-0 (Charlie p13m05,
+  work/charlie_r1/tmp/p13m: gen.py/addpatch.py/bagvis.py regenerate indices per build, so it runs LAST on any build). Pushing 14 mm shows the teeth.
+- A foreshortened ear bowl: subdivide the pinna, carve the bowl inside a hand-traced drawn-bowl polygon (no drawing pixels), re-run the procedural
+  shading: 5-1 twice (Charlie p13k07). Its shadow on the carved front flange reads as a 'streaky smear' in profile; gating it off lost the 3/4 bowl.
+- 'Ragged pale patch' by a sideburn can be an old drawn-ear/hair imprint baked wider than earlier blurs reached: map it in UV, refill harmonically
+  with grain (4-0-1, LPIPS rose). Bands under a collar rib: flatten baked stripes, then cut the zone faces along the rib edge (5-0).
 
 ### Lessons from Astra (Charlie)
 _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and nose/lip tiles in short sessions between usage limits (2026-12-04/05); Opus covers did the rest (work/charlie_r1/OPUS_HANDOFF.md). Source: work/charlie_r1/astra.log, tools and checkpoint._
