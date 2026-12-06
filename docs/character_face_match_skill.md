@@ -278,6 +278,19 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
   the horizontal angle; make each neighbour card FULL exactly where the other starts fading (per-side hand-over angles, the drawings are
   not symmetric); where two drawings place the eye in different spots (3/4 vs profile), switch with no overlap: a 1 deg gap beats a double eye.
 
+- Max r8 (Opus wave 2, 2026-12-06; build r8m5, work/max_r1/r8/{b,c,e,s,x,merge}): GLB-level tails chain in a fixed order:
+  earpaint (texture) -> blink in-betweens (shape keys) -> exprtex/look -> skin tail LAST (it duplicates verts and copies every morph present).
+  - In-between blink keys K_qNN (hat weights of K) only play if a driver sets them: godot/blink_driver.gd, called from viewer.gd _set_shapes
+    (no q keys = no-op). Draw order decided the design: the lash/card layer draws over the lid cards, so the cards must act as the lid.
+    Moving the closed-card hand-over later (.85) lost the c.75 frames; keep it at .75.
+  - Frozen triangle ids break after any topology change upstream (the chin subdivision renumbered Body tris): remap by exact vertex positions.
+  - Judges answered one letter for every sheet on 1x chin panels (<130 px change) twice; 3x zooms centred on the pixel-diff bbox, each crop in
+    both orders and SHUFFLED, gave consistent answers. Same for skin: 27-230 px changes judged at 1x were noise; zoom packs gave 18-6 twice.
+  - A fairing/subdivision zone whose border touches the silhouette makes a new notch there (first chin try lost); keep its border well inside.
+  - Ear "shards" can be paint plus hair: render flat-grey with hair hidden first (Max's ear mesh was clean; tells were reprojection paint).
+  - Exclusive eye-card hand-over: card normals are flat per card, so hand_mid/hand_w can be set by exact maths from 0.25-deg orbit strips.
+  - Painting a texel disc magenta in a throwaway GLB tells Body paint from card/mesh layers in one render.
+
 ## Briefing agents
 - Hand art-judgement-heavy face/hair rounds to Fable, told they are an expert professional character artist (hair:
   expert stylised game-hair artist). One owner per area; face and hair agents never edit each other's files.

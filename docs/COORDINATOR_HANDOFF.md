@@ -45,7 +45,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Wave 1 Max lead (Opus) | DONE 22:29: r7m8 pinned | pitch-aware eye cards, half-blink, chin/neck, profile brow + closed eye (judged wins). |
 | Wave 1 Charlie lead (Opus cover 10) | DONE 22:12: p10x16 pinned | profile mid-blink card hide, lid follows eye card in smile/sing; sideburn r2 not adopted (judges position-biased). |
 | Charlie lead (Opus cover 11) | DONE 00:15: p11k26 pinned | neck seam fix 8/8; MakeHuman ear remodel + procedural ear texture 5-3 twice (LPIPS front .038->.044 worse; ID judge 46/46); fallback p10x16 + p11c19 neck only. |
-| Wave 2 Max lead (Opus) | 23:12 to 02:20, tags r8* | from r7m8: in-between blink keys + Godot driver, chin 3/4 corners, full-face judge tells, q34_sing; stays off Astra's eye region. |
+| Wave 2 Max lead (Opus) | DONE 00:53: r8m5 pinned | blink in-between keys + godot/blink_driver.gd, chin subdiv, ear paint (current position), expression hand-over, skin cleanup (all judged wins); full-face judge unchanged 23/23. |
 | Wave 3 Jade lead (Opus) | 00:07 to 03:25, tags r30* | from r29bx: full-face ID judge tells, profile lash strip / q34 wedge / lining, inner-mouth wall geometry + q34 sing key, ear concha. |
 | Wave 3 Charlie lead (Opus cover 12) | 00:10 to 03:25, tags p12* | from p11k26: make the remodelled ear win in every view (left concha), faceted jaw/neck edge, sing corners; honest ship call vs p10x16+neck. |
 | Astra | 23:17-23:33, resumes 04:17 | Max eyes 40-90 deg orbit (switch pop + eyeball fill), isolated in work/max_r1/tmp/astra_w1 (aw1v1 39/39, aw1v4 WIP). Hit limit at 23:33; work/max_r1/astra_w2.sh fires at 04:18. |
@@ -65,7 +65,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Character | Build | Scores | Agent / recipe |
 |---|---|---|---|
 | Jade | r29bx (pinned, shipped 23:52; page jade-char-r15-2026-12-05q) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069 | r28 + r29 eye fixes; recipe work/jade_r15/tmp/r29_lead/recipe.sh; .blend still r26bA. |
-| Max | r7m8 (pinned; page max-char-r1-2026-12-05i) | 39/39; F .042, 3/4 .054/.055, profiles .079/.081, QH .055, QLo .069, HF .069 | r7 HANDOFF has recipe + too-hard list. |
+| Max | r8m5 (pinned; page max-char-r1-2026-12-06a) | 39/39; F .043, 3/4 .054/.057, profiles .081/.082, q34_sing .084 | r8 HANDOFF; rollback ./r6/deliver.sh r8m4 r7c6 or r7m8 r7c6. |
 | Charlie | p11k26 (pinned; page charlie-char-r1-2026-12-06a) | 39/39; IoU .979/.973/.972; LPIPS front .044, q34 .058/.049 (worse: ear), q34_high .060, HF .058 | Cover 11: remodelled ear (judges 5-3), neck seam. Rollback tmp/p11/charlie_r1_pre_p11.glb. |
 
 ## Housekeeping

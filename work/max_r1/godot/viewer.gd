@@ -1,4 +1,5 @@
 extends Node3D
+const BlinkDriver = preload("res://blink_driver.gd")
 # Jade film-look viewer (godot_d): loads a glb, applies the soft-lit 3D-film look, renders the shots in a JSON file.
 # godot --path . -- --glb ABS.glb --shots ABS.json --out ABS_DIR [--look ABS.json]
 #
@@ -298,6 +299,7 @@ func _set_shapes(d: Dictionary):
 		for i in mi.get_blend_shape_count():
 			var nm := str(mi.mesh.get_blend_shape_name(i))
 			mi.set_blend_shape_value(i, float(d.get(nm, 0.0)))
+		BlinkDriver.drive(mi)   # r8b: in-between keys K_qNN follow K (no-op without q keys)
 
 func _pose(d: Dictionary):
 	if skel == null: return
