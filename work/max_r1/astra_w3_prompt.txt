@@ -1,0 +1,13 @@
+Your usage has reset (09:18). New single problem, same area (Max's eyes, 40-90 deg orbit), building on your aw1glint.
+
+RESULT OF YOUR LAST SESSION: the r9 Opus lead judged aw1glint with fresh, position-balanced Opus vision judges (both A/B orders). In motion it won: continuity 12/12, the 3/4->profile pop is fixed. On STILL frames (yaw 55/68/77/81/85, both sides, pitch -15/0/15) judges chose the base r9c2 20-3 (6 split), so it was NOT adopted. Named defects, see tmp/r9_lead/aw1_defects.jpg and engine/checkpoints/max_char_r1.md lines 279-293:
+ 1. A dark rectangular band under the moved brow at 77-85 deg (aw1BridgeBrow* / profile brow backing, roles 2/5/6).
+ 2. Boxy / translucent skin patches at the nose bridge, temple and under the eye corner (aw1LidBacking* and aw1Sleeve* skin, roles 4/7).
+ 3. A light halo outline round the moved brow.
+The task: remove those three defects while keeping the motion win (no pop, catchlight step <=~3 px/deg) and 39/39.
+
+BASE: the delivered build is now r9e71 (pin docs/pages/faces_local/pin_max.txt), not r9c2. Rebuild on it with aw1/merge.sh r9e71 aw2<tag>. The r9 changes you must keep are listed in max_char_r1.md line 293 (Body image 0, Body NORMAL, Body POSITION, lash atlases 2+17, r6q34_r1, Upper0/Lower0/Upper1/Lower1). Use aw2 tags; work in tmp/astra_w2/; don't edit work/max_r1/godot or build/max_r1.* (apply your patch only to an isolated copy of the project, as merge.sh does).
+
+HOW TO CHECK: before claiming success, render your own still frames at the judged angles (the lead's packer is tmp/r9_lead/orbpack.py; base frames in tmp/r9_lead/orb_base) and look at them at 2x zoom against r9e71: no band, no patch edge, no halo should be visible to a fresh eye. Skin on backings should be sampled from the surrounding skin at the same view, lit the same way, and feathered; a hard-edged rectangle reads as a patch even when its average colour is right. If a backing can't be made invisible, prefer shrinking it to only the pixels that would otherwise expose socket.
+
+Write "Astra w2 <time> — HANDOFF:" lines to engine/checkpoints/max_char_r1.md early and often (your window may be short). Finish with work/max_r1/ASTRA_W2_REPORT.md (candidate tag, merge command, before/after still sheets at the judged angles, 39/39 table) and touch work/max_r1/astra_w2.done. Same rules as before: GPU lock (/tmp/vibesong-gpu.lock; godot/render.sh takes it itself, don't wrap it), no_focus, own outputs only, no real photos, keep Max's current ear and hair2.

@@ -124,12 +124,16 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 - **Faces page:** docs/pages/faces_local/index.html. Refresh with tools/update_faces.sh.
   - Pins: docs/pages/faces_local/pin_<char>.txt (jade q10b, max M4, charlie o797).
   - Optional preview_<char>.txt holds "TAG|label".
-- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. Open: max_profile_balance, max_ear_position, charlie_freckles.
+- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. No open cards (Jade answered all three 12-06: Max ear keep current; Charlie freckles add; Max hair crown spikes up+back with balanced front volume).
 - **3D viewer:** docs/pages/jade_char_local/viewer.html.
 
 ## Running now
 | Who | What | Notes |
 |---|---|---|
+| Max ears/sideburn lead (Opus, r10*) | RUNNING from 09:3x, hard stop 13:00 | Jade's call: ears + sideburn lowest-hanging fruit. Ear position NOT moved (max_ear_position open). |
+| Charlie ears/sideburn lead (Opus, p14*) | RUNNING from 09:3x, hard stop 13:00 | left-ear profile_l bowl smear, right ear, sideburn refill LPIPS. No freckles. |
+| Max hair r6 lead (Opus, h6*) | RUNNING, hard stop 13:30 | crown spikes up+back, slight overall volume, front balance kept (Jade 12-06). |
+| Astra w2 (Max eyes, aw2*) | launches 09:19 via work/max_r1/astra_w3.sh (tmux astra-max) | fix aw1 brow band / boxy patches / brow halo on r9e71. |
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
 | Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
 | Overnight coordinator (Opus) | 20:55 to 06:10, DONE | Runs docs/OVERNIGHT_SWARM.md: Opus lead waves, Astra one too-hard item after 23:16, morning report at top of this file. |
