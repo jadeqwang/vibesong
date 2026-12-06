@@ -21,7 +21,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
   - Jade's ear stays where it is but must look high-fidelity.
   - Max keeps the hair2 (m60) hair.
   - Jade has NO chest locks (hm7n).
-  - Profile tone: r24 builds a proper de-light alternative next to q10b's view-gated term; Jade will choose.
+  - Profile tone: A (view-gated side-view term) chosen 2026-12-05.
 - **Jade's latest feedback (13:15):**
   - Jade looks pretty good; the lowest-hanging fruit is her temples just outside the eyes.
   - Big improvements on Max and Charlie.
@@ -31,7 +31,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 - **Faces page:** docs/pages/faces_local/index.html. Refresh with tools/update_faces.sh.
   - Pins: docs/pages/faces_local/pin_<char>.txt (jade q10b, max M4, charlie o797).
   - Optional preview_<char>.txt holds "TAG|label".
-- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. Open: max_crown_key, jade_profile_tone.
+- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. None open (tone A chosen; Max crown fixed shape, balance via back of head).
 - **3D viewer:** docs/pages/jade_char_local/viewer.html.
 
 ## Running now
@@ -66,3 +66,4 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 - Never delete outside an agent's own scratch without asking Jade.
 - GPU lock: /tmp/vibesong-gpu.lock (blocking). Godot must be no_focus with --position 7680,2160.
 - Checkpoints: engine/checkpoints/{jade_char_r15, max_char_r1, charlie_char_r1}.md.
+  - Max crown: one fixed shape; balance the profile by a rounder back/crown, not a camera key.
