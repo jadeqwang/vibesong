@@ -315,6 +315,25 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
   - Exclusive eye-card hand-over: card normals are flat per card, so hand_mid/hand_w can be set by exact maths from 0.25-deg orbit strips.
   - Painting a texel disc magenta in a throwaway GLB tells Body paint from card/mesh layers in one render.
 
+- Max r9 (Opus wave 3, 2026-12-06; build r9m31, work/max_r1/r9/{n,m,e}): start every wave with two fresh full-face judges that NAME and RANK tells; attack the top three in parallel forks, then re-judge the merge (the tells move: under-chin seam and lip corners dropped out, silhouette facets and ears rose).
+  - Render with the Body texture flat first (tmp/r9_lead/flat): whatever still shows is cards or geometry. Max's neck streaks, hard under-chin crease and a line under the lower lip were VERTEX NORMALS (the chin edge turned 90 deg in 4-6 mm): geodesic normal smoothing (9 mm) below the jaw plane plus a drawing/render ratio bake into the neck won 6-0 and 17-7 where two paint-only tries were invisible. Fade the smoothing zone over 30-40 mm or its border draws a straight shadow edge.
+  - Lip-corner "frayed dashes" and cheek "hair strokes" were inner-mouth / fold Body triangles poking through skin and cards, not card texels: prove the layer with UV-coded renders, then push those vertices back until covered over the orbit (8-0, 10-0). Painting them fails (their UVs overlap the outer lip).
+  - A pale crescent under the lower lid was a lid card's alpha edge landing under the 3/4 card; fade the card alpha below the rim.
+  - Contour fitting/fairing cannot round a faceted sculpted chin rim (V chin or no change); it needs local subdivision, which breaks frozen texel/triangle maps downstream.
+  - Low-frequency colour matches and subtle shadow softening drew all-one-letter answers from judges twice: if a mirrored duplicate gets the same letter, the change is below visibility.
+  - Judge a moving-part change (eye card hand-over) on stills AND on frame strips: Astra's aw1 removed the 78-80 deg pop (12/12 continuity) but lost the stills 20-3 to added skin patches and a dark band under the moved brow.
+
+- Jade r31 (Opus wave 4, 2026-12-06; look-only r31b1, work/jade_r15/tmp/r31_lead/apply.sh): near-profile eye socket fixed at look level in minutes.
+  - Probe before building geometry: cards off + magenta sclera showed the grey wedge in front of the iris was neither cards nor sclera but an
+    older profile term (r28 sl28) darkening the white socket lining to grey. Recolouring it as lid skin (Astra's 'lid-coloured backing' idea,
+    as a gain) won 47/50 + 49/50. Check whether an earlier fix is now the artefact before adding sleeves/backings.
+  - A 0.8 deg cross-fade between drawings that place the iris in different spots is still visible on a fine yaw strip (0.25 deg): use ~0.05 deg.
+  - Mid-blink lash floating above the 3D lid: retune the existing in-between driver table (b29_cv knots) rather than new geometry; check for a
+    white sliver above the lash at the hand-over weight (too much push).
+  - Judges on full-width two-eye crops split (41/60, 40/60, 17-20 states split); per-eye 2.5x zooms centred low on the diff (lid edge in frame)
+    gave 65/72 + 66/72, 0 states lost. Big packs (72) overflow a judge's context: one judge answered 35 pairs from memory. Make judges write
+    picks every 8 images (jsonl) and discard any judge that reports memory picks.
+
 ## Briefing agents
 - Hand art-judgement-heavy face/hair rounds to Fable, told they are an expert professional character artist (hair:
   expert stylised game-hair artist). One owner per area; face and hair agents never edit each other's files.
