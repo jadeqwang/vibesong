@@ -1,3 +1,68 @@
+# Opus cover 11 (Charlie r1, overnight, 2026-12-05 22:12 -> 2026-12-06 01:45; usage-limit pause 22:40-23:10)
+
+Lead tmp/p11 (p11k*: ear remodel), forks: hair over the ear top tmp/p11h (p11h*), chin/neck tmp/p11c (p11c*). Forks couldn't spawn judges:
+the lead ran every judge (fresh Opus, tmp/o8/abbal.py + abscore.py, own seed per pack, pixel-diff first).
+
+FINAL DELIVERED: **p11k26** = p11c19 (neck) + ear remodel (both glbs; look unchanged = p10e07's = build/charlie_r1_look.json).
+Rollbacks: tmp/p11/charlie_r1_pre_p11.glb (= p10x16), tmp/p11/charlie_r1_look_pre_p11.json, tmp/p11/notes_pre_opus11.json.
+Page republished: publish.py p11k26 charlie-char-r1-2026-12-06a --base p9f9 (notes.json "changed" has a Cover 11 entry).
+
+## Scores (same-session NVIDIA Godot renders, CPU scoring)
+| | p10x16 | p11c19 (neck) | p11k22 (ear) | p11k26 (both) |
+|---|---|---|---|---|
+| cells | 39/39 | 39/39 | 39/39 | 39/39 |
+| IoU front / q34_l / q34_r | .9766/.9717/.9716 | .9782/.9731/.9714 | .9771/.9711/.9719 | .9787/.9725/.9718 |
+| LPIPS front / q34_l / q34_r | .0382/.0488/.0410 | .0390/.0491/.0428 | .0431/.0572/.0472 | .0439/.0575/.0490 |
+| profile l / r | .0863/.0887 | .0874/.0887 | .0867/.0921 | .0878/.0921 |
+| q34_high / q34_low / high_front | .0609/.0434/.0604 | .0544/.0426/.0578 | .0668/.0486/.0608 | .0604/.0477/.0583 |
+| blink / smile / sing | .0381/.0507/.0777 | .0386/.0515/.0785 | .0400/.0543/.0803 | .0405/.0551/.0811 |
+| q34 smile / sing | .0829/.1071 | .0830/.1075 | .0886/.1130 | .0887/.1135 |
+| ID judge (Opus, both orders, seed 1111) | 45/46 (p10m4, cover 10) | — | — | 46/46 sheets, 23/23 pairs (fail; judge spread) |
+LPIPS rises with the ear (the old pinna atlas was a reprojection of the drawings: LPIPS likes it, judges don't). p11k26 renders = p11c19 pixels
+outside the ear and p11k22 pixels outside the neck (pixel-diff = union, <=2 px elsewhere).
+
+## Judge results (balanced; win = same pick in both orders)
+- NECK p11c19 vs p10x16: 8/8 (pale band / patch outline gone). Geometry step alone (p11c19 vs p11c17): 2 wins, 6 splits, 0 losses.
+- EAR (all vs p10x16, 8 crops: q34_l/r, q34_high/low, profile_l/r, front L/R):
+  reprojected drawing on the new geometry p11k06 1-7 ("dull brown, mottled"); lighter p11k07 2-6; AO-synth + 30% reprojection p11k11 2-5-1;
+  smoothed mirrored geometry p11k15 0-7; flat-tone synth p11k18 2-6 / p11k19 2-6 ("grey specky concha"); warm cavity p11k20 3-5;
+  **p11k22 (brighter, flat per-ear tone x AO, warm cavity) 5-3 and again 5-3 with a second judge/seed** (wins profile_l/r, q34_r, front L/R;
+  loses q34_l/high/low: left ear "pale lumpy bowl, AO specks" vs p10x16's painted dark concha). Adding the drawing's low-pass shading back
+  (p11k23 0-8 "sooty smears"; p11k25 left only 3-5) lost. p11k27 (wider AO lowpass, left) = pixel-identical to k22 -> its judge answered
+  B 14/16 (biased, discarded).
+- HAIR over the right ear top (free locks, tmp/p11h/bl_overear.py): p11h07 4-4, p11h10 1-1, p11h15 2-1, p11h16 0-3 -> no consistent win,
+  not adopted (judges flip between "covers the ear top like the drawing" and "knot / notch on the ear").
+
+## Recipe (work/charlie_r1, TMPDIR=$PWD/tmp) — full detail tmp/p11/RECIPE.txt, tmp/p11c/RECIPE.txt, tmp/p11h/RECIPE.txt
+ neck: p10x16 -> p11c09 (tmp/p11c/bl_necknorm.py) -> p11c17 (necksmooth.py textures + settex2.py) -> p11c19 (necktaubin.py d_t5.npy cap=2 + bl_delta)
+ ear geometry: tmp/p11/drawmask.py ; tmp/p11/earfit.py tmp/p11/fit2.json draw=1 fev=500 delta=tmp/p11/d_fit2.npy ;
+   tmp/p11/fixflip.py p10x16 tmp/p11/d_fit2.npy tmp/p11/d_fit2s.npy it=0 taubin=10 ; NOEVAL=1 tmp/p11/step.sh p11c19 p11k26g tmp/p9h/bl_delta.py tmp/p11/d_fit2s.npy
+ ear texture (tone source = reprojection on the same geometry, only its per-ear median is used):
+   tmp/p10k/reproj2.py p11k19g tex_opus9/cv_p9t2.png tex_opus11/r19.png k=2 thr=.12 fill=.003 ps=.0012 pm=0 pr=.3 despeck=.003 dthr=10
+   tmp/p11/synth.py p11k19g tex_opus11/r19.png tex_opus11/t22.png aolo=.35 aog=1.2 aoglobal=1 aosig=.005 tint=1.2 tv=-.42,-.30,-.06 sig=.0015 flatall=1 smooth=1 gain=1.22,1.19,1.13 desat=.06
+   tmp/p11/tex.sh p11k26g p11k26 tex_opus11/t22.png
+ (p11k19g = p10x16 + d_fit2s; same ear geometry/UVs as p11k26g, so the atlas transfers.)
+ Body indices unchanged (MH ear has the same vertex indices as Body[:13380]); all neck steps select by position/material.
+
+## Lessons
+1. The wrapped pinna was a crushed MakeHuman ear: Body[:13380] keeps MH vertex order, so mpfb's base.obj ear (+ its ear targets) drops in
+   index-for-index (similarity fit, targets + translation fitted to the DRAWN q34 ear masks). Real forms in one step, no topology change.
+2. On remodelled geometry, NEVER reproject the drawing (5 variants lost: misregistered dark marks read as mottling/soot). A clean
+   procedural atlas (flat tone x AO x warm cavity tint) beat the old ear; judges reward clean over drawing-like.
+3. Judges pick ears on concha tone first: "warm smooth dark bowl" wins, "grey/specky/pale bowl" loses. Desaturated cavity tint reads grey.
+4. Wing-out (ear rotated off the head) shows the q34 concha like the drawing but fails front/q34 IoU (.9487): the drawn 3/4 concha is
+   texture, not geometry.
+5. Pixel-identical pairs exposed a biased judge again (B 14/16): always pixel-diff first.
+6. Stronger left-ear concha AO (p11k28) lost 0-4 to p11k22 ('muddy dark smudges'): the concha must be a soft warm gradient, not contrast.
+
+## Too hard / left
+1. Left ear in 3/4 (q34_l/high/low): the new concha bowl is foreshortened; needs a painted soft concha shadow that doesn't smear, or the
+   ear's concha opened toward the q34 camera without growing the outline.
+2. Hair locks over the ear top: judges inconsistent; maybe needs real curl cards matching the drawn lock shapes per view.
+3. Submental fold (chin underside line): outline already within 1-2 px; the remaining crease is faceted jaw-edge geometry (not done).
+4. ID tells on p11k26 (46/46): freckle speckle in the drawing (~36 sheets; canon pending Jade), ear still 'flat orange / smeared' in the
+   primary crops (10), flat faceted neck (6), nostril/lip smudges (4).
+
 # Opus cover 10 (Charlie r1, overnight wave 1, 2026-12-05 20:56 -> 21:55)
 
 Lead tmp/p10 (p10*), region forks: eye-card cross-fade tmp/p10e (p10e*), half-blink tmp/p10b (p10b*), ear remodel tmp/p10k (p10k*),
