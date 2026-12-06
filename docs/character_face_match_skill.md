@@ -204,6 +204,9 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
 - Once the closed-lid card takes over in a blink, paint everything the 3D lid hasn't covered yet (eyeball, socket lining) as lid skin on the same blink weight (Jade r28, judges 24/24, 18/18).
 - Look for faces collapsed onto one UV point: Jade's socket lining sat on one pale texel and showed as a seam at oblique angles; give it real UVs.
 - Judges answer by position when a pair differs by ~1000 px: build packs from zoomed crops where the change is clearly visible, and pixel-diff first.
+- Pitch-aware per-view eye cards (Max r7): hide/fade cards by camera pitch (pitch_fade_lo/hi) and push the card along pitch so it stays on the eyeball; QH sclera dE 21 -> 11, QLo brows 13 -> 5. Pitch push on 3/4 cards failed where the drawings disagree on sign.
+- Profile eye/brow colour: sample a frozen reference render of the profile brow and paint the card to it (Max r7 profbrow: profile brow dE 53 -> .5).
+- Chin/neck blotches: a 3D-smoothed neck colour field faded into the body swatch plus a jaw UV-seam blend (lips excluded) won 14/14 twice (Max r7c3f).
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 - Jade r22 FINAL n5 (2026-12-05; nose, 3/4 eyes, open mouths, neck/tragus merged; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .051/.051, sing/surprised .054/.053.
   Judges 232/232 on the merge but less sure (eyes 76/74, open mouths 93); a second nose 8x judge on the final got 12/18 (took the drawing for the render in all right 3/4 pairs).

@@ -1,0 +1,12 @@
+Your usage has reset (23:16). ONE problem this session, Max's eyes only (full access approved by Jade for Max's eyes). Write your handoff line early and often (engine/checkpoints/max_char_r1.md, dated, prefix "Astra w1"): usage windows are short (last two lasted 4-20 minutes).
+
+Since your last session two Opus leads delivered Max r6M3f and then r7m8 (read the "r6 HANDOFF" and "r7 HANDOFF" lines in engine/checkpoints/max_char_r1.md: recipe, eye look in godot/shaders/paint_lash.gdshader with new pitch_*/yaw_* uniforms + build/r7m8_look.json, orbit tools r6/orbdense.py, orbside.py). Start from r7m8 (the delivered build/max_r1.glb).
+
+THE PROBLEM (Opus tried and listed it as too hard):
+(a) The profile drawing puts Max's eye ~1 cm behind where the 3/4 drawings put it, so the 3/4 -> profile card switch at ~78-80 deg yaw pops, and at 1 deg of the switch bare eyeball shows.
+(b) The eyeball doesn't fill the lid opening at 45-75 deg yaw (currently hidden by the 3/4 card; visible if the card is removed).
+Goal: no pop and no bare eyeball anywhere from 40 to 90 deg yaw (both sides, pitch -15..+15), while front/q34/profile scores stay 39/39 primary and the look at the drawn angles is unchanged. Verify on 1-deg orbit sheets.
+
+WORK ISOLATION: a wave-2 Opus lead (tags r8*) may edit work/max_r1/godot and Max's chin/neck/blink tonight. Do NOT edit work/max_r1/godot or build/max_r1.* directly: copy the godot project to work/max_r1/tmp/astra_w1/godot and work there; use tags prefixed aw1. Deliver a build tag + an exact list of shader/look/mesh changes so the coordinator can merge it with r7. GPU: blocking lock /tmp/vibesong-gpu.lock, short holds; Godot no_focus, --position 7680,2160. Disk ~19 GB free: delete only your own aw1 outputs. Never send real photos anywhere. Keep Max's current ear and hair2 as they are.
+
+Finish with work/max_r1/ASTRA_W1_REPORT.md (what you changed, before/after orbit sheet paths, scores) and touch work/max_r1/astra_w1.done.

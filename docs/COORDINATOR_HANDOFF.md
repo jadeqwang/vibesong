@@ -41,8 +41,8 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
 | Overnight coordinator (Opus) | 20:55 to 07:45 | Runs docs/OVERNIGHT_SWARM.md: Opus lead waves, Astra one too-hard item after 23:16, morning report at top of this file. |
 | Wave 1 Jade lead (Opus) | DONE 22:19: r28h2 delivered | half-blink lid, sclera seam/clip, 3/4 iris ring, blink hand-over, lining (all judged wins); jaw not adopted. |
-| Wave 2 Jade lead (Opus) | 22:22 to 01:50, tags r29* | ships r28h2 + republishes page, then in-between blink keys, yaw 65-75 eyeball fill, lower lid, open mouth, ear fidelity. |
-| Wave 1 Max lead (Opus) | 21:00 to 23:45, tags r7* | from r6M3f: pitch-aware eye cards, half-blink lid, chin facets/neck; current ear kept. |
+| Wave 2 Jade lead (Opus) | 22:22 to 01:50 (paused 22:40-23:10 by usage limit), tags r29* | ships r28h2 + republishes page, then in-between blink keys, yaw 65-75 eyeball fill, lower lid, open mouth, ear fidelity. |
+| Wave 1 Max lead (Opus) | DONE 22:29: r7m8 pinned | pitch-aware eye cards, half-blink, chin/neck, profile brow + closed eye (judged wins). |
 | Wave 1 Charlie lead (Opus cover 10) | DONE 22:12: p10x16 pinned | profile mid-blink card hide, lid follows eye card in smile/sing; sideburn r2 not adopted (judges position-biased). |
 | Charlie lead (Opus cover 11) | 22:15 to 01:50, tags p11* | from p10x16: ear GEOMETRY remodel (form, keep position), curl clumps off the helix, under-chin fold / neck outline. |
 | Astra | after 23:16 | Max eyes: 3/4->profile eye switch pop + eyeball not filling lid opening 45-75 deg (work/max_r1/astra_w1.sh, own godot copy tmp/astra_w1, tags aw1). |
@@ -61,8 +61,8 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Latest builds
 | Character | Build | Scores | Agent / recipe |
 |---|---|---|---|
-| Jade | r28h2 (delivered; shipping by r29 lead; fallback r28d1) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069, high/low .055/.056 | r28 eye fixes; recipe work/jade_r15/tmp/r28_lead/recipe.sh. |
-| Max | r6M3f (pinned) | 39/39 primary; 3/4 .054/.055, profiles .093/.095 | r6 HANDOFF has recipe + too-hard list. |
+| Jade | r28h2 (pinned, shipped 22:24; page jade-char-r15-2026-12-05p) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069, high/low .055/.056 | r28 eye fixes; recipe work/jade_r15/tmp/r28_lead/recipe.sh. |
+| Max | r7m8 (pinned; page max-char-r1-2026-12-05i) | 39/39; F .042, 3/4 .054/.055, profiles .079/.081, QH .055, QLo .069, HF .069 | r7 HANDOFF has recipe + too-hard list. |
 | Charlie | p10x16 (pinned; page charlie-char-r1-2026-12-05u) | 39/39; q34_high .061, q34_low .043, front_sing .078, q34_sing .107 | Cover 10: normalised pitch-aware eye cards, half-blink keys + profile hide, lid follows card in expressions, sideburn shell. |
 
 ## Housekeeping
