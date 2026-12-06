@@ -137,3 +137,4 @@
 - 2026-12-05 15:54 Opus cover 8 DELIVERED v810 = u802 + blink-card push-back (tmp/o8v/blinkback.py 0.006) + neck texture de-blotch (tex_opus8v/n4.png via texpos/neckclean). Opus balanced neck judge 4/4 (neck front/q34_l/q34_r, jaw q34_low), eyes 2 ties. LPIPS front .0363 q34 .0500/.0404 profiles .0875/.0844; 39/39. Page charlie-char-r1-2026-12-05q.
 - 2026-12-05 15:55 Opus cover 8 HANDOFF: final v810 (both glbs, page charlie-char-r1-2026-12-05q); OPUS_HANDOFF.md top section updated; no Opus GPU jobs running; opus_handoff.done touched.
 - 2026-12-05 15:55:52 coordinator: cover 8 v810 delivered (39/39 incl. q34_l IoU .971; page q). Faces pin -> v810. Astra resumes 18:15 from OPUS_HANDOFF 'Opus cover 8' (re-run the ID judge on v810; ear builds w801/805/807 need a fresh judge).
+- 2026-12-05 18:26:23 coordinator: Jade: 'let Opus work on Charlie for a bit'. Opus cover 9 started on v810; Astra Charlie waits for opus_handoff.done and an eye job to finish.
