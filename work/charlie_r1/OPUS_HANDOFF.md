@@ -1,3 +1,150 @@
+# Opus cover 10 (Charlie r1, overnight wave 1, 2026-12-05 20:56 -> 21:55)
+
+Lead tmp/p10 (p10*), region forks: eye-card cross-fade tmp/p10e (p10e*), half-blink tmp/p10b (p10b*), ear remodel tmp/p10k (p10k*),
+chin/neck tmp/p10c (p10c*), sideburn hair tmp/p10h (p10h*). Forks can't spawn agents: the lead ran every judge (fresh Opus, abbal/abscore
+balanced, own seed per pack). NB abscore keys are sheet names WITHOUT ".jpg" (a judge writing filenames scores all TIE).
+Lead handed back early (21:55, harness); blink round 2 (p10b22+) and sideburn round 2 (p10h08+) forks were still building, UNJUDGED.
+
+FINAL DELIVERED: **p10e07** (build/charlie_r1.glb + docs/pages/jade_char_local/media/3d/charlie_r1.glb, clips HatOff/Blink/BlinkBare
+made by tmp/p10b/hat_clip_b.py; look build/p10e07_look.json = p9f9's + "paintlash" {fade_mode 1, norm_mode 2, pitch_w .5, card_push -.003,
+push_fade [6,12], card_push_hi .001}). Page NOT republished. Pre-cover copies tmp/p10/charlie_r1_pre_p10.glb (= p9f9), tmp/p10/notes_pre_opus10.json.
+The look needs Charlie's edited godot/shaders/paint_lash.gdshader (new uniforms default to the old tent; backup tmp/p10e/paint_lash.gdshader.bak).
+viewer.gd NOT edited (its uncommitted Twill/Ringlets/Crown/Scalp line untouched). three.js page viewer has no card fade (Godot-only fix).
+
+## Scores (same-session NVIDIA Godot renders, CPU scoring)
+| | p9f9 | p10e07 |
+|---|---|---|
+| cells | 39/39 | 39/39 |
+| IoU front / q34_l / q34_r | .9766/.9717/.9716 | same |
+| LPIPS front / q34_l / q34_r | .0380/.0489/.0410 | .0382/.0488/.0410 |
+| profile l / r | .0876/.0901 | .0863/.0887 |
+| q34_high / q34_low / high_front | .0638/.0498/.0620 | .0609/.0434/.0604 |
+| blink / smile / sing | .0406/.0522/.0766 | .0381/.0528/.0827 |
+| q34 smile / sing | .0865/.1169 | .0829/.1071 |
+| ID judge (Opus, both orders) | 42/46 (cover 9 judge) | 45/46 sheets, 22/23 pairs (fail; neutral primary views ~unchanged -> judge spread) |
+front_sing/smile LPIPS cost = smile/sing eyes no longer widened by the cards (judges prefer the clean lids, see below).
+
+## Judge results (Opus, balanced; win = same pick both orders)
+- Eye cross-fade p10e04 vs p9f9: 5 wins (q34_high/low/smile/sing, front_smile), 1 loss (high_front grey half-disc), 1 tie (identical).
+  Round 2 p10e05 (card_push_hi at high pitch) vs p10e04: high_front 2/2, control tie, q34_high split -> adopted.
+- Sideburn p10h07 vs p9f9: 6/6 side crops (q34_l/r, q34_high/low, profiles; skin pocket by the ear closed), 2 front-temple splits.
+- Half-blink p10b21 vs p9f9: 15/17 mid-blink frames (front, q34_l/r clean); lost profile_l x2 (eyeball/lashes float outside face).
+- Smile/sing lids: p10e07 (cards held, Body eye region held) vs p10m4 3 wins + 1 split; p10e09 (half card motion) 3 wins/1 loss;
+  p10e07 vs p10e09 2/2 front wins, q34 splits -> p10e07.
+- Ear p10k20 (lighting-divided pinna reprojection) vs p9f9: LOST 0/8 (seams, streaks, mottled concha) despite LPIPS q34 -.007.
+- Chin p10c14 (submental texel darken) 2/3 vs p9f9 (weak, contaminated second pass) -> no; neck edge-heal p10c16: judge position-
+  biased (all B) -> discarded, read as invisible -> no.
+- ID judge p10m4: 45/46. Tells: airbrushed/no pores (31), no freckles (25, canon pending Jade), ear smear (7), soft brows (5), orange neck (6).
+
+## Recipe (from work/charlie_r1, TMPDIR=$PWD/tmp)
+ p9f9 -> p10h07: NOEVAL=1 tmp/p10h/step.sh p9f9 p10h07 tmp/p10h/bl_sideburn.py off=.005 rad=.11 sub=4 erode=1 both=0 extra=1
+ -> p10m3: NOEVAL=1 tmp/p10/step.sh p10h07 p10m3 tmp/p10b/halfblink.py s1=.6 s2=.3 filler=0 lidcard=1 q0=1 collall=1 s0=.95  (step.sh uses tmp/p10b/hat_clip_b.py)
+ -> p10e07: tmp/p10e/step.sh p10m3 p10e07 tmp/p10e/cardexpr.py x_smile=0 x_sing=0 bodyhold=1 ; look = p10e05's (tmp/p10e/RECIPE.txt ROUNDS 1-3)
+ Order matters: sideburn (no indices) -> halfblink (needs p9f9 Lash layout / x_blink) -> cardexpr. Suggest promoting tmp/p10b/hat_clip_b.py
+ to tools/hat_clip.py (same clips when the in-between keys are absent). Fork recipes: tmp/p10{e,b,k,c,h}/RECIPE.txt.
+
+## Too hard / left
+1. ID bar: freckles/pores remain the top tell (Jade's charlie_freckles decision open). Grain stays .015.
+2. Ear: two reprojections now lost (p9p01 0/6, p10k20 0/8) even lighting-divided; height-field pinna sculpts barely show under the paint
+   shader and cost q34 IoU. Real fix = new ear mesh with more verts (current ~2.5 mm spacing) + texture rebaked to it. Profile drawings put
+   the ear ~29 mm further back than the model while the 3/4 outline matches (drawings inconsistent).
+3. Blink: profile mid-blink (side card squints then vanishes at .75; eyeball/lashes outside the face), q34_l skin block past the outer corner,
+   faint pale smear under the eye; open->.05 stripes. Round-2 fork (p10b22+) was working on this, unjudged.
+4. Sideburn: curls over the ear top and the hard straight front edge of the sideburn shell (q34_r): round-2 fork (p10h08+) unjudged.
+5. Chin underside line / neck pale band: the band sits where the drawing shows the crew collar (render collar ~30-50 px lower) -> shirt
+   geometry; submental line is the unfitted strip seen edge-on (texture darken helps q34_r only).
+6. Smile/sing eyes now read narrower than the drawing's widened eyes (LPIPS front_sing +.006); widening needs Body lid + card moved together.
+
+# Opus cover 9 (Charlie r1, 2026-12-05 18:26 -> 21:45)
+
+Ninth Opus 5.5 cover (Jade: "let Opus work on Charlie for a bit"; coordinator 18:42: stop 21:45, Astra no longer auto-resumes Charlie).
+Lead tmp/p9 (tags p9*), region forks: eye tmp/p9e (p9e*), mouth tmp/p9m (p9m*), hair/shirt tmp/p9h (p9h*), ear reprojection tmp/p9p.
+No Astra script or shared shader edited. All judges: fresh Opus, position-balanced (tmp/o8/abbal.py + abscore.py; identification
+packs every pair in both orders: tmp/p9/idbal.py + idscore.py).
+
+FINAL DELIVERED: **p9f9** (build/charlie_r1.glb + docs/pages/jade_char_local/media/3d/charlie_r1.glb, clips HatOff/Blink/BlinkBare;
+look build/p9f9_look.json = v810's; page charlie-char-r1-2026-12-05r, publish.py p9f9 --base v810). Pre-cover copies:
+tmp/p9/charlie_r1_pre_p9.glb (= v810), tmp/p9/notes_pre_opus9.json.
+
+## Scores (same-session NVIDIA Godot renders, CPU scoring)
+| | v810 | p9f9 |
+|---|---|---|
+| cells | 39/39 | 39/39 |
+| IoU front / q34_l / q34_r | .9769/.9708/.9719 | .9766/.9717/.9716 |
+| LPIPS front / q34_l / q34_r | .0363/.0500/.0404 | .0380/.0489/.0410 |
+| profile l / r | .0875/.0844 | .0876/.0901 |
+| q34_high / q34_low / high_front | .0621/.0498/.0586 | .0638/.0498/.0620 |
+| blink / smile / sing | .0411/.0507/.0743 | .0406/.0522/.0766 |
+| q34 smile / sing | .0874/.1173 | .0865/.1169 |
+| identification judge (Opus, both orders) | 45/46 sheets, 22/23 pairs | 42/46, 20/23 (bar <= 65%: fail) |
+LPIPS costs in front/profile_r/high_front come from the brow-top smudge lift (painted hair texels where the drawing has fringe tips:
+LPIPS liked them; judge 5/5 for the lift; Jade's rule hair is hair, skin is skin).
+
+## Judge results (all Opus, balanced; a win = same pick in both orders)
+- ID on v810: 45/46 found. Tells: ear smear, skin grain/freckles, soft brows, eye-white speck at q34_r iris rim, jaw seam, flat neck.
+- Ear: w805 6/6 and w807 6/6 vs u802 (= v810 ear); w801 no visible change. p9t2c (round full lobe, see recipe) vs w807 6/6 + 1 tie.
+- Grain: finer extra grain (grain9 amp .025 s1 1 s2 2.5) LOST 1/4 vs v810 (reads noisy) -> v810's .015 grain stays.
+- Cheek/temple de-seam p9s4 vs p9t2c: 2 wins (q34_r cheek, q34_r face), 2 ties.
+- Brow sharpen p9b1 vs p9s4: 6/6. amt=2 rejected by eye/LPIPS (noisy halo).
+- Eye fork p9e08 vs v810: 7/7; brow-top lift p9e06 vs p9e08: 5/5.
+- Mouth fork p9m05 vs v810: p9m05 wins front/q34 sing mouth (clean teeth), v810 wins both front corners (new subdiv corners: sliver,
+  blotch) and q34 lower lip (judge prefers the raised tongue tip) -> only the teeth UV clamp taken.
+- Neck zone grain p9n1 vs p9s4: 4/4.  Shirt p9h05 vs v810: 7/7.
+- ID on p9f7 (= p9f9 face): 42/46. Tells: drawing freckle speckle (canon: no freckles; Jade 09:30), front skin ~2 chroma more
+  orange than the drawing (q34 match), 3/4 ear texture smear, faint jaw/neck seam.
+
+## Recipe (from work/charlie_r1, TMPDIR=$PWD/tmp): tmp/p9/RECIPE.txt "MERGED CHAIN" + two steps:
+ v810 -> f1 eye card push (tmp/p9e/cardfwd.py) -> f2-f5 ear (gutter/setuv, pinna Taubin, tmp/p9/tip2.py, cavity/setpinna)
+ -> f6 teeth UV clamp (tmp/p9m/mouth9.py tilt=0 d=0,0,0 lo=.03) -> f7 skin texture tex_opus9/f1.png (ghostfix -> cheekseam -> browsharp of
+ tex_opus8v/n4.png) -> f8 tmp/p9/setmattex.py JadeSkinPaint_Neck=tex_opus9/neck_g.png (CharlieNeckLow x8 cubic + grain9 amp .015 s1 1.5
+ s2 5 seed 11) -> f9 tmp/p9h/bl_delta.py tmp/p9h/d_sh5_0.npy (shirt; recompute via tmp/p9h/RECIPE.txt if the Body moves).
+ Fork recipes: tmp/p9e/RECIPE.txt, tmp/p9m/RECIPE.txt (+replay.sh), tmp/p9h/RECIPE.txt.
+ Tools: tmp/p9/ioudbg.py TAG [VIEW] (q34 IoU masks from geometry, CPU, no render), tmp/p9/cells.py, tmp/p9/cmp.py,
+ tmp/p9/cheekseam.py / browsharp.py (render box -> texel mask via the review-shot perspective camera; CPU raster).
+ NB hair/score.project is ORTHOGRAPHIC; the review shots are perspective in places: use r15lib.project + shot_to_cam for pixel->texel picks.
+
+## Too hard / for Astra (tried, not cracked)
+1. ID judge bar (<= 65% found): 42/46 on p9f9. The dominant remaining tell is the drawing's fine freckle/pore speckle; canon (Jade 09:30)
+   says no freckles, and finer non-freckle grain LOST (grain9 amp .025 s1 1 s2 2.5 on face: v810 4/1, "noisy"; neck main-texture grain
+   p9g4: invisible, 3 splits). Unless Jade allows faint freckles, this bar may be unreachable by texture; needs Jade's call.
+2. Ear structure. Texture-side fixes are exhausted: gutters, Taubin, cavity tint, round lobe (adopted); smoother atlas (gutter sig 3 mm +
+   cavity .25: no visible change); full reprojection of the pinna atlas from the front/q34 drawings (tmp/p9p/reproj.py, p9p01): LPIPS
+   q34 -.003 but judge 0/6 (drawn antihelix/rim land on the wrong model forms -> pale wedge in the concha, seam through the bowl, lobe
+   rim line). Normal-only Taubin around the vertical fold (tmp/p9/regdelta.py mats=5 + bl_delta, p9k1) LOST 1/5 (narrower ear,
+   harder lower edge). The ear GEOMETRY doesn't match the drawn ear (flat paddle, vertical fold, profile ear ~30 mm forward of the profile
+   drawings). Real fix = remodel the pinna (helix rim, antihelix Y, concha bowl, fleshy lobe) to the 3/4 drawings, then reproject.
+3. Double iris / grey ghost rim in q34_high, q34_low, q34_smile (secondary views): paint_lash cross-fades per-view cards by a linear tent
+   on HORIZONTAL angle only (tent_deg 26); at yaw 18-22 the front and q34 cards both sit at ~.3/.7 so the eyeball iris (gazing elsewhere)
+   shows through. Fix needs a viewer/shader change (normalised weights or a plateau, e.g. 1-smoothstep(8,18,ang)): shared paint_lash /
+   viewer.gd, not edited. The three.js page viewer has no tent at all (Godot-only issue).
+4. Hair beside the neck / sideburn: the hair fork (tmp/p9h) showed the hair already ends at the drawn height (silhouette test, 9 cams);
+   the difference is curl STYLE (dense small curls vs a few big crescent clumps with background between) and a bare-skin sideburn patch in
+   front of the q34_l ear where the drawing has hair. Inner curl layer / under-hair shell filled only 100-450 px; nape push-back lost
+   LPIPS. Needs new lower side hair geometry (smaller clumps) + a sideburn card. Biggest visible piece (tmp/p9/sideburn.jpg): in both
+   3/4 views bare scalp skin shows above and in front of the ear (the drawing has curls down over the ear top and in front of it), so
+   the ear reads as pasted into a skin pocket. Hair cards there, never painted hair (Jade's rule).
+5. Sing mouth corners: the mouth fork's corner subdivision (tmp/p9m/subdiv9.py, closed shots unchanged) + q34 openwarp + tongue tip tilt
+   LOST the front corners (sliver/blotch at the new corners) and the q34 lower lip (judge wants the raised tongue tip). Only the teeth UV
+   clamp was taken. Left: pale slivers at the opened corners, lit inner-mouth wall where the drawing has lip on the q34 far side, brown
+   shards on the q34 lower-lip inner edge. The half q34 openwarp alone (mouth9 delta=owq5, p9w1) barely changes the q34 sing mouth;
+   the torn upper corner / lip edges need real lip geometry in x_sing.
+6. Under-chin midline line (q34_r jaw, "seam under jaw"): it sits on the submental midline (Godot x ~ -.015, y 1.377, z .03-.10).
+   Normal-only Taubin + recomputed normals (p9c1) made it WORSE (the custom normals are a multi-view fit; vertex normals facet the chin).
+   Smoothing the CUSTOM normals in place (tmp/p9/normsmooth.py, p9c2, verts unmoved) didn't remove it either and darkened the chin
+   underside; a texture-space low-pass along it (cheekseam s1=1 s2=10, p9c3) left it unchanged -> it is a geometric grazing fold at the
+   submental edge (probably from the 50% contour fit), so it needs a local reshaping of the submental surface, not texture/normals. Faceted chin silhouette
+   in q34_l needs chin silhouette subdivision (topology; run after all index-dependent steps).
+7. Neck zone boundary: CharlieNeckLow zone top edge is polygon-jagged (visible notches at both sides in front and pale flat patches on
+   the q34_r side); calibrated gains (o8n) match tone but not the jagged outline. Needs the zone boundary re-cut along a smooth curve or a
+   texture-space blend into the main skin.
+
+## Next steps
+1. Jade: decide whether faint freckles are allowed on Charlie (the ID judge keeps finding the drawing by its freckles).
+2. Ear remodel (item 2 above) is the biggest remaining identification tell that canon allows.
+3. Eye-card tent plateau in the viewer (item 3) if Jade is OK with a viewer change (Godot only).
+4. Shirt leftovers (tmp/p9h): front-deltoid shading dent in A-pose (judge noticed it even while preferring p9h05), sleeve-hem zigzag,
+   back-collar tag rectangle + pale band, collar-zone corner ticks.
+
 # Opus cover 8 (Charlie r1, 2026-12-05 13:24 -> 18:00)
 
 Eighth Opus 5.5 cover for Astra (usage limit 13:20, resumes 18:15). Lead (tmp/o8, tags o8*) scored Astra's ast801-805 and did

@@ -149,6 +149,11 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
 - Decal/projection tools must skip hidden (back-facing or inner-lip) triangles, or they leave holes along a parting that
   read as a jagged line (Charlie o797, cull=1). Card faces the shader culls (nape curls) need reversed copies.
 - Judge position bias (Charlie cover 8): Sonnet judges answered by position all day; Opus is usually unbiased but once picked B on 9 of 10 sheets. Always use balanced packs (both A/B orders must agree; work/charlie_r1/tmp/o8/abbal.py + abscore.py) and pixel-diff candidates before judging (identical pairs expose a biased judge). LPIPS rewards baked texture marks (painted hair smudges, streaks, seams) that blind judges flag: let judges decide clean-up steps.
+- Per-view eye cards need normalised plateau weights (weights sum to 1, e.g. 1-smoothstep(8,18,ang)) plus a pitch-dependent push so the card's iris hole stays on the eyeball iris; a linear tent on horizontal angle alone leaves a double iris at q34_high/low (Charlie p10e05, judges 5/1/1).
+- Card blinks need designed in-between keys (25/50/75 %), not one linear key: the linear key tears the lid mid-blink (Charlie p10b21, judges 15/17; profile mid-blink still open).
+- Eye cards moved by expression keys against the 3D lid tear the lids in smile/sing: hold the cards in expressions, or move lid and cards together (Charlie p10e07).
+- LPIPS rewarded two ear-atlas reprojections that judges rejected 0/6 and 0/8: never adopt ear texture work on LPIPS alone.
+- abscore keys are sheet names without ".jpg"; a judge that answers with filenames scores everything TIE. Forks can't spawn judges: the lead judges every pack.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.
 
