@@ -154,6 +154,9 @@ Fable (Jade) and Opus (Max) agents use the same RTX 3090 and have priority.
 - Eye cards moved by expression keys against the 3D lid tear the lids in smile/sing: hold the cards in expressions, or move lid and cards together (Charlie p10e07).
 - LPIPS rewarded two ear-atlas reprojections that judges rejected 0/6 and 0/8: never adopt ear texture work on LPIPS alone.
 - abscore keys are sheet names without ".jpg"; a judge that answers with filenames scores everything TIE. Forks can't spawn judges: the lead judges every pack.
+- When a judge round splits by view family, rebuild with only the sub-change that won and prove its renders are pixel-identical to each winner, instead of re-judging (Charlie p10x02).
+- If three fresh judges all pick by position, the difference is below what they can see: record "no win" and stop.
+- Drawn smile/sing eyelids sit LOWER over the iris, not wider: move the 3D lid skin together with the eye card (Charlie tmp/p10x_cardfollow.py, front_sing .0827 -> .0777); widening scored worse.
 - Don't wrap metric/run15.py or godot/render.sh in the GPU flock: render.sh locks itself (deadlock).
 - Long rounds exhaust context: write a handoff line before stopping.
 

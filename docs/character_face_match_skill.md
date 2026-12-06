@@ -196,6 +196,9 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
 - Eye cards moved by expression keys against the 3D lid tear the lids in smile/sing: hold the cards in expressions, or move lid and cards together (Charlie p10e07).
 - LPIPS rewarded two ear-atlas reprojections that judges rejected 0/6 and 0/8: never adopt ear texture work on LPIPS alone.
 - abscore keys are sheet names without ".jpg"; a judge that answers with filenames scores everything TIE. Forks can't spawn judges: the lead judges every pack.
+- When a judge round splits by view family, rebuild with only the sub-change that won and prove its renders are pixel-identical to each winner, instead of re-judging (Charlie p10x02).
+- If three fresh judges all pick by position, the difference is below what they can see: record "no win" and stop.
+- Drawn smile/sing eyelids sit LOWER over the iris, not wider: move the 3D lid skin together with the eye card (Charlie tmp/p10x_cardfollow.py, front_sing .0827 -> .0777); widening scored worse.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 - Jade r22 FINAL n5 (2026-12-05; nose, 3/4 eyes, open mouths, neck/tragus merged; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .051/.051, sing/surprised .054/.053.
   Judges 232/232 on the merge but less sure (eyes 76/74, open mouths 93); a second nose 8x judge on the final got 12/18 (took the drawing for the render in all right 3/4 pairs).

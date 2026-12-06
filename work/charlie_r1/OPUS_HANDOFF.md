@@ -55,6 +55,39 @@ front_sing/smile LPIPS cost = smile/sing eyes no longer widened by the cards (ju
    geometry; submental line is the unfitted strip seen edge-on (texture darken helps q34_r only).
 6. Smile/sing eyes now read narrower than the drawing's widened eyes (LPIPS front_sing +.006); widening needs Body lid + card moved together.
 
+## Part 2 (Opus lead, 2026-12-05 21:54 -> 22:12, tags p10x*/p10y*)
+
+FINAL DELIVERED: **p10x16** (build/charlie_r1.glb + docs/pages/jade_char_local/media/3d/charlie_r1.glb; build/charlie_r1_look.json now =
+p10e07's look (it had never received the paintlash block; old copy tmp/p10/charlie_r1_look_pre_p10x.json). Rollback tmp/p10/charlie_r1_pre_p10x.glb
+(= p10e07). Page republished: publish.py p10x16 charlie-char-r1-2026-12-05u --base p9f9 (notes.json "changed" gets a Cover 10 entry).
+Recipe (work/charlie_r1, TMPDIR=$PWD/tmp):
+ p10h07 -> p10x02: NOEVAL=1 tmp/p10b/step.sh p10h07 p10x02 tmp/p10b/halfblink.py s1=.6 s2=.3 filler=0 lidcard=1 q0=1 collall=1 s0=.95 side=hide sidew=.05
+ -> p10x16: NOEVAL=1 tmp/p10e/step.sh p10x02 p10x16 tmp/p10x_cardfollow.py x_smile=.5 x_sing=.5 k2f=.4 k3f=1 follow=2,3 ; look = build/p10e07_look.json
+| | p10e07 | p10x16 |
+|---|---|---|
+| cells | 39/39 | 39/39 |
+| all 8 neutral views + front_blink | — | pixel-identical renders |
+| front_smile / front_sing | .0528/.0827 | .0507/.0777 |
+| q34_smile / q34_sing | .0829/.1071 | .0829/.1071 |
+Judges (fresh Opus, balanced, own seed per pack):
+- Blink r2 p10b32 vs p10m4 (tmp/p10b/judge2): profiles 8/8 WINS but q34 10/10 + front 2 LOSSES (hc/sx harder lid-card ends, corner tabs).
+  -> hybrid p10x02 = only side=hide sidew=.05 (profile card tucks in): ez renders pixel-identical to p10m4 in front/q34 and to p10b32 in
+  profiles, i.e. the winner of every judged crop (no extra judge needed).
+- Sideburn r2 p10h15 (and p10y03 = sideburn2 chain on p10x03) NOT adopted: 3 judges, all position-biased (A 13/18; A 13/18+5 TIE; zoomed
+  own pack tmp/p10x_jsb A 10/12) -> no consistent pick; LPIPS q34_r .0410->.0421. Judges describe the curl-tip edge as "fuller but jagged".
+- Smile/sing: tmp/p10x_cardfollow.py = eye cards keep f x their x_smile/x_sing deltas and the Body eye region FOLLOWS the card motion (IDW of
+  nearest front-card verts, x/z plane) -> lid skin + drawn lash line move together. p10x12 (f .5, both kinds) vs p10x03 (cards held):
+  4 wins (all front crops: lid over the iris top like the drawing), 1 loss (q34_sing heavy-lidded), 1 split. p10x16 (q34 card kind 2 at .4 of
+  that) vs p10x12: 1 win (q34_sing), 2 front ties, 2 splits, 0 losses -> adopted. Kind 3 = front card, kind 2 = 3/4 card.
+  Rejected: f=1 (ragged lashes, q34_sing .1108), f=-.3 widening (LPIPS .0860: the drawing's lids are LOWER, not higher), kind 2 held + body
+  following kind 3 only (torn q34 lids).
+Lessons: (1) a mixed judge result (wins in one view family, losses in another) can often be split by parameter: rebuild with only the
+  sub-change aimed at the winning views and prove pixel identity to each winner instead of re-judging. (2) When three fresh judges are all
+  position-biased on a pair, the difference is below judge resolution: record "no win", don't keep re-judging. (3) "Widen the eyes" was the
+  wrong reading of the LPIPS loss: the drawing's smile/sing lids sit over the iris top; moving the 3D lid WITH the card fixed the tears.
+Too hard / left: sideburn curl clumps over the ear top (free curl geometry); jagged sideburn edge; q34_sing still slightly hooded vs the
+  drawing; neck pale band (texture patch outline; collar height already matches the drawing in front within ~5-13 px); ID tells (pores/freckles).
+
 # Opus cover 9 (Charlie r1, 2026-12-05 18:26 -> 21:45)
 
 Ninth Opus 5.5 cover (Jade: "let Opus work on Charlie for a bit"; coordinator 18:42: stop 21:45, Astra no longer auto-resumes Charlie).
