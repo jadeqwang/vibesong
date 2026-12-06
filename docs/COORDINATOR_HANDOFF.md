@@ -46,6 +46,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Wave 1 Charlie lead (Opus cover 10) | DONE 22:12: p10x16 pinned | profile mid-blink card hide, lid follows eye card in smile/sing; sideburn r2 not adopted (judges position-biased). |
 | Charlie lead (Opus cover 11) | 22:15 to 01:50 (paused 22:40-23:10 by usage limit), tags p11* | from p10x16: ear GEOMETRY remodel (form, keep position), curl clumps off the helix, under-chin fold / neck outline. |
 | Wave 2 Max lead (Opus) | 23:12 to 02:20, tags r8* | from r7m8: in-between blink keys + Godot driver, chin 3/4 corners, full-face judge tells, q34_sing; stays off Astra's eye region. |
+| Wave 3 Jade lead (Opus) | 00:07 to 03:25, tags r30* | from r29bx: full-face ID judge tells, profile lash strip / q34 wedge / lining, inner-mouth wall geometry + q34 sing key, ear concha. |
 | Astra | 23:17-23:33, resumes 04:17 | Max eyes 40-90 deg orbit (switch pop + eyeball fill), isolated in work/max_r1/tmp/astra_w1 (aw1v1 39/39, aw1v4 WIP). Hit limit at 23:33; work/max_r1/astra_w2.sh fires at 04:18. |
 
 ## On each report
