@@ -130,6 +130,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Running now
 | Who | What | Notes |
 |---|---|---|
+| Profile round (Jade's call 10:58), brief docs/briefs/profile_round_2026-12-06.md | RUNNING, hard stop 14:30 | Charlie cover 15 (p15*, eyes first per Jade), Max r12* (lips/eye/chin; ear+crown fixed), Jade r32* (outline, lips). Disk ~2.6 GB: 600 MB each. |
 | Max ears/sideburn lead (Opus, r10*) | DONE 09:50: r10m3 delivered + pinned | ear normals+tip, paint/card, hair nape edge; merge judge 31-1 + 5-0; PR .0844->.0802. Rollback ./r6/deliver.sh h6f1 r8c21. |
 | Max aw2f merge (Opus, r11*) | DONE ~10:00: r11a delivered + pinned | r10m3 + aw2f eyes; LPIPS 0 change, preservation audit passed. Rollback in r11 HANDOFF. |
 | Charlie ears/sideburn/freckles (Opus, p14*) | DONE: p14x02 delivered + pinned | freckles + R ear imprint/flap + L ear/sideburn; whole-head 8-0 x2. ID judge still finds render 46/46 (pair-duplication exploit; new tell = soft skin micro-detail). Rollback tmp/p14/charlie_r1_pre_p14.glb. |
