@@ -94,8 +94,17 @@ uniform float ap_k1_y0 = 74.0;
 uniform float ap_k1_y1 = 80.0;
 varying float apc;
 varying float fade;
+// r30 eyes (e30_*): closed-card (kind 0) lash thinning off the front: the closed lash drawn from the front reads as a thick bushy strip at head yaw 55-90.
+// alpha -> mix(a, smoothstep(e30_kt, 1, a), e30_ka * smoothstep(e30_ky0, e30_ky1, |head yaw|)). e30_ka 0 = OFF (r29bx bit for bit).
+uniform float e30_ka = 0.0;
+uniform float e30_kt = 0.5;
+uniform float e30_ky0 = 45.0;
+uniform float e30_ky1 = 65.0;
+varying float e30k;
 varying flat float kind;
 void vertex() {
+	e30k = 0.0;
+	if (e30_ka > 0.0 && floor(UV.x) < 0.5) { vec3 c30 = normalize(INV_VIEW_MATRIX[2].xyz); vec3 cm30 = normalize(transpose(MODEL_NORMAL_MATRIX) * c30); e30k = e30_ka * smoothstep(e30_ky0, e30_ky1, abs(degrees(atan(cm30.x, cm30.z)))); }
 	vec3 n = normalize(MODEL_NORMAL_MATRIX * NORMAL); vec3 c = normalize(INV_VIEW_MATRIX[2].xyz);   // camera +z = towards the viewer (CAMERA_DIRECTION_WORLD has the opposite sign with this ortho camera)
 	float d = dot(n, c);
 	kind = floor(UV.x);
@@ -154,4 +163,4 @@ uniform float rim_gain = 1.0;
 uniform float rim_fade = 0.0;
 uniform float rim_l0 = 0.45;
 uniform float rim_l1 = 0.6;
-void fragment() { vec4 t = texture(albedo_tex, vec2(UV.x - kind, UV.y)); if (apg > 0.0 && (rim_gain != 1.0 || rim_fade > 0.0)) { vec2 uq = vec2(UV.x - kind, UV.y); float rim = apg * clamp(texture(ap_tex, uq).r - texture(ap_gz_tex, uq).r, 0.0, 1.0); float lw = smoothstep(rim_l0, rim_l1, dot(t.rgb, vec3(0.299, 0.587, 0.114))); t.rgb = mix(t.rgb, min(t.rgb * rim_gain, vec3(1.0)), rim * lw); t.a *= 1.0 - rim_fade * rim * lw; } if (apc > 0.0) t.a *= 1.0 - apc * texture(ap_tex, vec2(UV.x - kind, UV.y)).r; if (apg > 0.0) t.a *= 1.0 - apg * texture(ap_gz_tex, vec2(UV.x - kind, UV.y)).r; if (lkw > 0.0) t.a *= 1.0 - lkw * smoothstep(bw_l0, bw_l1, dot(t.rgb, vec3(0.299, 0.587, 0.114))); ALBEDO = t.rgb; ALPHA = t.a * fade; }
+void fragment() { vec4 t = texture(albedo_tex, vec2(UV.x - kind, UV.y)); if (apg > 0.0 && (rim_gain != 1.0 || rim_fade > 0.0)) { vec2 uq = vec2(UV.x - kind, UV.y); float rim = apg * clamp(texture(ap_tex, uq).r - texture(ap_gz_tex, uq).r, 0.0, 1.0); float lw = smoothstep(rim_l0, rim_l1, dot(t.rgb, vec3(0.299, 0.587, 0.114))); t.rgb = mix(t.rgb, min(t.rgb * rim_gain, vec3(1.0)), rim * lw); t.a *= 1.0 - rim_fade * rim * lw; } if (apc > 0.0) t.a *= 1.0 - apc * texture(ap_tex, vec2(UV.x - kind, UV.y)).r; if (apg > 0.0) t.a *= 1.0 - apg * texture(ap_gz_tex, vec2(UV.x - kind, UV.y)).r; if (lkw > 0.0) t.a *= 1.0 - lkw * smoothstep(bw_l0, bw_l1, dot(t.rgb, vec3(0.299, 0.587, 0.114))); if (e30k > 0.0) t.a = mix(t.a, smoothstep(e30_kt, 1.0, t.a), e30k); ALBEDO = t.rgb; ALPHA = t.a * fade; }

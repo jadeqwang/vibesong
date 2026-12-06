@@ -46,7 +46,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 | Wave 1 Charlie lead (Opus cover 10) | DONE 22:12: p10x16 pinned | profile mid-blink card hide, lid follows eye card in smile/sing; sideburn r2 not adopted (judges position-biased). |
 | Charlie lead (Opus cover 11) | DONE 00:15: p11k26 pinned | neck seam fix 8/8; MakeHuman ear remodel + procedural ear texture 5-3 twice (LPIPS front .038->.044 worse; ID judge 46/46); fallback p10x16 + p11c19 neck only. |
 | Wave 2 Max lead (Opus) | DONE 00:53: r8m5 pinned | blink in-between keys + godot/blink_driver.gd, chin subdiv, ear paint (current position), expression hand-over, skin cleanup (all judged wins); full-face judge unchanged 23/23. |
-| Wave 3 Jade lead (Opus) | 00:07 to 03:25, tags r30* | from r29bx: full-face ID judge tells, profile lash strip / q34 wedge / lining, inner-mouth wall geometry + q34 sing key, ear concha. |
+| Wave 3 Jade lead (Opus) | DONE ~06:00: r30g1 shipped + pinned | closed-eye skin tone, far eye at side angles, ear seam, open-mouth wall/corners, half-blink lid/lashes (all judged wins). |
 | Wave 3 Charlie lead (Opus cover 12) | DONE 01:25: p12y33 pinned | left-ear bowl shading (5-0-1 x2 vs p11k26; 4-1-4 vs old painted ear), jaw/neck subdiv + normals 8-0, shirt fixes 5-0 / 11-0-1; sing corners lost. |
 | Wave 3 Max lead (Opus) | 00:55 to 03:55, tags r9* | from r8m5: full-face judge tells (region wins didn't move it: 23/23), under-chin/neck shading, card mouth-corner marks, profile chin, ghost-iris band; off Astra's region. |
 | Wave 4 Charlie lead (Opus cover 13) | 01:25 to 04:55, tags p13* | from p12y33: sing inner-lip corner rim geometry, left-ear flange subdivision, sideburn patch, collar ticks; disk footprint < 2 GB. |
@@ -66,7 +66,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Latest builds
 | Character | Build | Scores | Agent / recipe |
 |---|---|---|---|
-| Jade | r29bx (pinned, shipped 23:52; page jade-char-r15-2026-12-05q) | 39/39; front .029, 3/4 .036/.040, profiles .048/.069 | r28 + r29 eye fixes; recipe work/jade_r15/tmp/r29_lead/recipe.sh; .blend still r26bA. |
+| Jade | r30g1 (pinned, shipped; page jade-char-r15-2026-12-06c) | 39/39; front .029, 3/4 .036/.041, profiles .045/.066, blink .023, sing .059 | r30 recipe tmp/r30_lead/recipe.sh; Body has TEXCOORD_1 + f30_tmp key driven by viewer.gd camera yaw. |
 | Max | r8m5 (pinned; page max-char-r1-2026-12-06a) | 39/39; F .043, 3/4 .054/.057, profiles .081/.082, q34_sing .084 | r8 HANDOFF; rollback ./r6/deliver.sh r8m4 r7c6 or r7m8 r7c6. |
 | Charlie | p12y33 (pinned; page charlie-char-r1-2026-12-06d) | 39/39; LPIPS front .042, q34 .055/.049, q34_high .057, q34_low .045, HF .050; ID judge 45/46 | Cover 12; rollback tmp/p12/charlie_r1_pre_p12.glb; Body now 15077 verts (per-vertex steps before subdiv). |
 

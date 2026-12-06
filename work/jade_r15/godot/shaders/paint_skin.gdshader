@@ -117,6 +117,19 @@ uniform sampler2D e29ao_tex : hint_default_white, filter_linear_mipmap, repeat_d
 uniform float e29_r = 1.67;
 uniform float e29_g = 2.6;
 uniform float e29_b = 2.99;
+uniform float k30_amount = 0.0;     // r30 ear fork: 0 = OFF (default, r29bx bit for bit). YAW-GATED ear AO (tmp/r30_ear: earao29 png, R = ao, A = weight): c *= exp(-k30_amount * gate * side * a * (1 - ao) * k30_rgb); gate = smoothstep(k30_y0, k30_y1, camera yaw about the head) = profile-side only; side = k30_sL (uv u < .5 = L ear) / k30_sR
+uniform sampler2D k30ao_tex : hint_default_white, filter_linear_mipmap, repeat_disable;
+uniform float k30_y0 = 50.0;
+uniform float k30_y1 = 75.0;
+uniform float k30_sL = 1.0;
+uniform float k30_sR = 1.0;
+uniform float k30_r = 1.67;
+uniform float k30_g = 2.6;
+uniform float k30_b = 2.99;
+uniform float p30_amount = 0.0;     // r30 profile fork: 0 = OFF (default, r30x3 bit for bit). YAW-GATED profile texel gain (tmp/r30_profile/p30solve.py: rgb = log gain + 0.5, a = weight): c *= exp(p30_amount * gate * a * (rgb - 0.5)), gate = smoothstep(p30_y0, p30_y1, camera yaw from the face axis)
+uniform sampler2D p30_tex : hint_default_transparent, filter_linear_mipmap, repeat_disable;
+uniform float p30_y0 = 50.0;
+uniform float p30_y1 = 78.0;
 uniform sampler2D c29f_tex : hint_default_transparent, filter_linear, repeat_enable;
 uniform sampler2D c29ql_tex : hint_default_transparent, filter_linear, repeat_enable;
 uniform sampler2D c29qr_tex : hint_default_transparent, filter_linear, repeat_enable;
@@ -139,6 +152,13 @@ uniform float c29_y1 = 50.0;
 // the rest normals of the rolled-in lid face down / inwards and shaded grey) and the albedo of lidc_tex (clean lid skin, alpha = weight).
 uniform float lid_amount = 0.0;
 uniform float blink_w = 0.0;
+// r30 eyes (e30_*): closed-lid tone. e30_amt 0 = OFF (r29bx bit for bit). Body texels get a gain field e30_tex (rgb = log(gain) / 2 + 0.5, a = weight; baked from the drawn front blink
+// divided by the r29bx render, smoothed) on blink_w e30_b0..e30_b1 (the pale card patch / dark crease and the dark polygon under the closed lash). e30_dbg 1 / 2 = UV probe output (coarse / fract x32).
+uniform float e30_amt = 0.0;
+uniform sampler2D e30_tex : hint_default_transparent, filter_linear, repeat_enable;
+uniform float e30_b0 = 0.85;
+uniform float e30_b1 = 1.0;
+uniform float e30_dbg = 0.0;
 uniform sampler2D lidn_tex : hint_default_transparent, filter_linear, repeat_enable;
 uniform sampler2D lidc_tex : source_color, hint_default_transparent, filter_linear, repeat_enable;
 uniform vec3 lid_cl = vec3(0.0363, 1.4769, 0.0612);
@@ -176,6 +196,12 @@ uniform float lb28_g = 0.36;
 uniform float lb28_b = 0.34;
 uniform float lb28_b0 = 0.45;
 uniform float lb28_b1 = 0.47;
+uniform float f30_lw = 0.0;   // r30 eyes2: 0 = OFF (r30e bit for bit). Extra gain on the lb28-painted socket lining (half-blink, same blink hand-over) as the camera turns past f30_ly0..ly1 deg: the nasal-corner lining wedge at yaw 20-35 rendered ~30 % darker (linear) than the bk-painted eyeball beside it
+uniform float f30_lr = 1.0;
+uniform float f30_lg = 1.0;
+uniform float f30_lb = 1.0;
+uniform float f30_ly0 = 10.0;
+uniform float f30_ly1 = 20.0;
 varying vec3 lid_nv;
 void vertex() {
 	vec3 lc = VERTEX.x >= 0.0 ? lid_cl : lid_cr;
@@ -236,6 +262,8 @@ void fragment() {
 		if (ear_amount > 0.0 && UV.y > ear_v && UV.x >= ear_u0 && UV.x <= ear_u1) c *= exp(-ear_amount * gate * (nm - ear_bias) * vec3(ear_r, ear_g, ear_b));   // r24 ear: the ear uv islands (UV.y > ear_v) use their own shadow colour for the same view-gated mask (tools/earpaint27.py)
 		else c *= exp(-neck_amount * gate * nm * vec3(neck_r, neck_g, neck_b));
 	}
+	if (k30_amount > 0.0) { vec4 k30t = texture(k30ao_tex, UV); vec3 k30z = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz; float k30g = smoothstep(k30_y0, k30_y1, degrees(abs(atan(k30z.x, k30z.z)))); c *= exp(-k30_amount * k30g * (UV.x < 0.5 ? k30_sL : k30_sR) * k30t.a * (1.0 - k30t.r) * vec3(k30_r, k30_g, k30_b)); }
+	if (p30_amount > 0.0) { vec4 p30t = texture(p30_tex, UV); vec3 p30z = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz; float p30g = smoothstep(p30_y0, p30_y1, degrees(abs(atan(p30z.x, p30z.z)))); c *= exp(p30_amount * p30g * p30t.a * (p30t.rgb - 0.5)); }
 	if (e29_amount > 0.0) { vec4 e29t = texture(e29ao_tex, UV); c *= exp(-e29_amount * e29t.a * (1.0 - e29t.r) * vec3(e29_r, e29_g, e29_b)); }
 	if (c29_amount > 0.0) {
 		vec3 c29z = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;
@@ -264,6 +292,7 @@ void fragment() {
 	}
 	if (lb28_amount > 0.0 && blink_w > 0.0 && UV.x > sl28_u0 && UV.x < sl28_u1 && UV.y > sl28_v0 && UV.y < sl28_v1) {
 		c *= mix(vec3(1.0), vec3(lb28_r, lb28_g, lb28_b), lb28_amount * smoothstep(lb28_b0, lb28_b1, blink_w));
+		if (f30_lw > 0.0) { vec3 fz = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz; c *= mix(vec3(1.0), vec3(f30_lr, f30_lg, f30_lb), f30_lw * smoothstep(lb28_b0, lb28_b1, blink_w) * smoothstep(f30_ly0, f30_ly1, degrees(abs(atan(fz.x, fz.z))))); }
 	}
 	if (pj_amount > 0.0) {
 		vec3 pz = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;
@@ -321,5 +350,7 @@ void fragment() {
 		float gate = smoothstep(sheen_vmin - 0.02, sheen_vmin + 0.02, 1.0 - UV.y) * (1.0 - smoothstep(sheen_vmax - 0.02, sheen_vmax + 0.02, 1.0 - UV.y));
 		c += sheen_amount * gate * pow(max(dot(n, d), 0.0), sheen_power);
 	}
+	if (e30_amt > 0.0 && blink_w > 0.0) { vec4 eg = texture(e30_tex, UV); c *= mix(vec3(1.0), exp(eg.rgb * 2.0 - 1.0), eg.a * e30_amt * smoothstep(e30_b0, e30_b1, blink_w)); }
+	if (e30_dbg > 0.5) c = pow(e30_dbg > 1.5 ? vec3(fract(UV * 32.0), 0.0) : vec3(UV, 0.0), vec3(2.2));
 	ALBEDO = max(c, vec3(0.0));
 }

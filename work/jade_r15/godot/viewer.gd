@@ -348,6 +348,11 @@ func _set_shapes(d: Dictionary):
 				for j in range(ck.size() - 1):
 					if bwc >= float(ck[j]) and bwc <= float(ck[j + 1]): cval = lerp(float(cv[j]), float(cv[j + 1]), (bwc - float(ck[j])) / max(float(ck[j + 1]) - float(ck[j]), 1e-6))
 				mi.set_blend_shape_value(i, cval)
+			# r30 eyes2 DRIVER: Body morph f30_tmp (Taubin-smoothed temporal lid opening of the -x eye: jagged corner at yaw -50..-65) = look _f30.f30_amt x camera-yaw tent
+			# smoothstep(f30_y0, f30_y1, |yaw|) x (1 - smoothstep(f30_y2, f30_y3, |yaw|)); no _f30 / no key = 0 (r30e bit for bit). Scored views (|yaw| <= 21, >= 86) stay at 0.
+			if nm == "f30_tmp" and not d.has(nm):
+				var pf: Dictionary = L.get("_f30", {})
+				mi.set_blend_shape_value(i, float(pf.get("f30_amt", 0.0)) * smoothstep(float(pf.get("f30_y0", 38.0)), float(pf.get("f30_y1", 45.0)), b29_yaw) * (1.0 - smoothstep(float(pf.get("f30_y2", 70.0)), float(pf.get("f30_y3", 78.0)), b29_yaw)))
 
 func _pose(d: Dictionary):
 	if skel == null: return

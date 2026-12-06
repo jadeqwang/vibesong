@@ -227,6 +227,9 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
 - Eyeball not filling the socket at oblique yaw: a view-gated forward push of the near eyeball in the eye shader fills it; moving the eyeball in the glb broke card alignment (Jade r29w2, 24/24 x2).
 - Half-blinks: after the mid frames the lash must snap shut AHEAD of the lid; in-between blink morphs need a viewer.gd driver from blink_w or they never play (Jade r29b5 after 3 losing tries).
 - Re-render the baseline after every shared shader edit: a fork's paint_eye edit silently broke Jade's eyes for 40 min (r29).
+- build/TAG_tex_final.png can be RGBA with data in the alpha (Jade's neck mask): rewriting it as 3 channels pushed front LPIPS .029 -> .069. Preserve alpha in every texture step.
+- Pale/dark patches round a closed-lid card that itself matches the drawing are the SKIN around it: bake a tone correction (drawing / render) into the skin, gated to the closed state (Jade r30, 21/24, 22/24).
+- Open-mouth artefacts are geometry: texture-only wall/cavity darkening lost three times; reshaping the inner wall/corners won 17/18, 18/18 (Jade r30).
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 - Jade r22 FINAL n5 (2026-12-05; nose, 3/4 eyes, open mouths, neck/tragus merged; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .051/.051, sing/surprised .054/.053.
   Judges 232/232 on the merge but less sure (eyes 76/74, open mouths 93); a second nose 8x judge on the final got 12/18 (took the drawing for the render in all right 3/4 pairs).
