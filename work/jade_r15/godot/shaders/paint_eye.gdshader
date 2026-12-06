@@ -84,6 +84,14 @@ uniform float hl2_v = 0.5;
 uniform float hl2_r = 0.01;
 uniform float hl2_yaw = -20.0;
 uniform float blink_w = 0.0;   // r28 corner: per-shot blink weight from the viewer
+// r29 blink: the painted eyeball (bk) is unshaded but the lid skin around it darkens at oblique yaw: bk colour x mix(1, b29_kd * (b29_kr, b29_kg, b29_kb), smoothstep(b29_ky0, b29_ky1, |yaw|)). b29_kd 1 = off (r28h2).
+varying float b29y;
+uniform float b29_kd = 1.0;
+uniform float b29_kr = 1.0;   // per-channel tint with b29_kd (oblique lid skin is more saturated)
+uniform float b29_kg = 1.0;
+uniform float b29_kb = 1.0;
+uniform float b29_ky0 = 20.0;
+uniform float b29_ky1 = 55.0;
 uniform float bk_amt = 0.0;    // r28 corner: > 0 paints the eyeball as shadowed lid skin once the closed-lid cards take over (eyeball seen past the half-closed lid mesh read as white slivers under the closed lash line)
 uniform float bk_b0 = 0.44;
 uniform float bk_b1 = 0.48;
@@ -94,15 +102,35 @@ uniform float hl2_ax = 1.0;   // u stretch of the disc (the 3/4 warp squeezes u)
 varying float hg;
 varying float wa;
 varying float wb;
+uniform float w29_amt = 0.0;   // r29 eyeball fork: 0 = OFF (= r28h2). Forward push (m, head +z) of the globe's far side at oblique yaw (fills the lid opening)
+uniform float w29_y0 = 40.0;
+uniform float w29_y1 = 58.0;
+uniform float w29_y2 = 78.0;
+uniform float w29_y3 = 85.0;
+uniform float w29_f0 = 0.0;
+uniform float w29_f1 = 0.8;
+uniform float w29_farw = 0.0;   // weight on the eye away from the camera
+uniform float w29_up = 0.0;
+uniform float w29_n0 = -0.35;   // nasal gate on the eye's own x (-sign(cx)*u.x): keeps the temporal side (thin lid corner) unpushed
+uniform float w29_n1 = 0.15;
 void vertex() {
 	mpos = VERTEX;
 	vec3 cz = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;   // towards the camera, in model space (face axis = +z)
 	float yaw = degrees(atan(cz.x, cz.z));
+	b29y = abs(yaw);
 	wa = warp_amount * clamp(yaw / warp_yaw_a, 0.0, 1.0); wb = warp_amount * clamp(yaw / warp_yaw_b, 0.0, 1.0);
 	ig = iris_amt * smoothstep(iris_y0, iris_y1, abs(yaw));
 	vec2 gdr = abs(yaw) < 10.35 ? vec2(0.0) : (yaw > 0.0 ? gaze_q34_px : gaze_q34_nx);
 	rg = ring_amt * smoothstep(ring_g0, ring_g1, length(gaze_vec - gdr)) * smoothstep(ring_y0, ring_y1, abs(yaw)) * (1.0 - smoothstep(ring_y2, ring_y3, abs(yaw)));
 	hg = hl2_amount * smoothstep(0.35, 0.9, yaw / hl2_yaw);   // nothing within ~7 deg of the front (the front drawing has one catchlight), full from ~18 deg
+	if (w29_amt > 0.0) {   // r29 eyeball fork: at yaw w29_y0..w29_y3 the globe's FAR side (away from the camera; nasal on the near eye) is pushed forward (+z head) so it fills the lid opening (no socket lining past the globe)
+		vec3 c29 = VERTEX.x >= 0.0 ? vec3(eye_lx, eye_ly, eye_lz) : vec3(eye_rx, eye_ry, eye_rz); vec3 u29 = normalize(VERTEX - c29);
+		vec2 h29 = normalize(vec2(cz.x, cz.z) + vec2(1e-6, 0.0)); vec3 e29 = vec3(h29.y * sign(h29.x), 0.0, -abs(h29.x));   // image-horizontal, towards the back of the head
+		float far29 = smoothstep(w29_f0, w29_f1, -dot(u29, e29));
+		float near29 = step(0.0, yaw * c29.x);   // 1 = this eye is on the camera side
+		float g29 = w29_amt * smoothstep(w29_y0, w29_y1, abs(yaw)) * (1.0 - smoothstep(w29_y2, w29_y3, abs(yaw))) * far29 * mix(w29_farw, 1.0, near29) * (1.0 - w29_up * smoothstep(0.2, 0.8, u29.y)) * smoothstep(w29_n0, w29_n1, -sign(c29.x) * u29.x);
+		VERTEX += vec3(0.0, 0.0, g29);
+	}
 }
 void fragment() {
 	vec2 uv = UV;
@@ -118,7 +146,7 @@ void fragment() {
 		float wm = rg * smoothstep(ring_m0 - 0.08, ring_m0 + 0.08, rr) * (1.0 - smoothstep(ring_m1 - 0.08, ring_m1 + 0.08, rr));
 		ALBEDO *= (1.0 - ring_k * wr) * (1.0 + ring_mid * wm); }
 	if (hl2_amount > 0.0) { float d = length((uv - vec2(hl2_u, hl2_v)) * vec2(2.0 / hl2_ax, 1.0)); ALBEDO = mix(ALBEDO, vec3(1.0), hg * smoothstep(hl2_r, hl2_r * 0.55, d)); }
-	if (bk_amt > 0.0) { ALBEDO = mix(ALBEDO, vec3(bk_r, bk_g, bk_b), bk_amt * smoothstep(bk_b0, bk_b1, blink_w)); }
+	if (bk_amt > 0.0) { ALBEDO = mix(ALBEDO, vec3(bk_r, bk_g, bk_b) * mix(vec3(1.0), b29_kd * vec3(b29_kr, b29_kg, b29_kb), smoothstep(b29_ky0, b29_ky1, b29y)), bk_amt * smoothstep(bk_b0, bk_b1, blink_w)); }
 	if (lid_up + lid_lo + lid_side + lid_dbg > 0.0) {
 		vec3 c = mpos.x >= 0.0 ? vec3(eye_lx, eye_ly, eye_lz) : vec3(eye_rx, eye_ry, eye_rz); vec3 d = normalize(mpos - c); float sd = abs(d.x);
 		float sh = 1.0 - lid_up * smoothstep(lid_u0, lid_u1, d.y) - lid_lo * smoothstep(lid_l0, lid_l1, -d.y) - lid_side * smoothstep(lid_s0, lid_s1, sd);

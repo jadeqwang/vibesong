@@ -327,11 +327,27 @@ func _collect(n: Node):
 	if n is MeshInstance3D: meshes.append(n)
 	for c in n.get_children(): _collect(c)
 
+var b29_yaw := 0.0   # r29 blink: |camera yaw| of the shot (head-relative in these renders); a game port passes the head-relative camera yaw
 func _set_shapes(d: Dictionary):
 	for mi in meshes:
 		for i in mi.get_blend_shape_count():
 			var nm := str(mi.mesh.get_blend_shape_name(i))
 			mi.set_blend_shape_value(i, float(d.get(nm, 0.0)))
+			# r29 blink DRIVER: Lash morph b29_hide (open cards' upper half collapses as the closed-card lash takes over on the lid margin) follows the blink weight
+			# when the shot does not key it: smoothstep(look _b29.b29_h0, b29_h1 (default .03 / .08), max(x_blink, eye-closure keys)). Meshes without the key (r28h2 and older) = unchanged.
+			if nm == "b29_hide" and not d.has(nm):
+				var bwh: float = max(float(d.get("x_blink", 0.0)), max(float(d.get("u_eye-left-closure", 0.0)), float(d.get("u_eye-right-closure", 0.0))))
+				var pl: Dictionary = L.get("_b29", {})   # look section "_b29" (no material reads it)
+				var pg: float = 1.0 - smoothstep(float(pl.get("b29_py0", 999.0)), float(pl.get("b29_py1", 1000.0)), b29_yaw)   # profile: open-card lashes kept (as r28h2), closed cards late (paint_lash b29_pc*)
+				mi.set_blend_shape_value(i, pg * smoothstep(float(pl.get("b29_h0", 0.03)), float(pl.get("b29_h1", 0.08)), bwh))
+			# r29 blink in-between DRIVER: Lash morph b29_corr (closed-card lash pushed down by one lid-margin travel) = piecewise-linear table of the blink weight,
+			# look _b29.b29_ck (knot weights, ascending) / b29_cv (values); no table or no key = 0 (r28h2). Keeps the closed lash on the 3D lid margin at 5-35 %.
+			if nm == "b29_corr" and not d.has(nm):
+				var bwc: float = max(float(d.get("x_blink", 0.0)), max(float(d.get("u_eye-left-closure", 0.0)), float(d.get("u_eye-right-closure", 0.0))))
+				var pc: Dictionary = L.get("_b29", {}); var ck: Array = pc.get("b29_ck", []); var cv: Array = pc.get("b29_cv", []); var cval := 0.0
+				for j in range(ck.size() - 1):
+					if bwc >= float(ck[j]) and bwc <= float(ck[j + 1]): cval = lerp(float(cv[j]), float(cv[j + 1]), (bwc - float(ck[j])) / max(float(ck[j + 1]) - float(ck[j]), 1e-6))
+				mi.set_blend_shape_value(i, cval)
 
 func _pose(d: Dictionary):
 	if skel == null: return
@@ -384,6 +400,7 @@ func _ready():
 			await _calibrate_bg(_col(E["bg_out"])); last_cal = cal_key
 		var res: Array = sh.get("size", sh.get("res", [960, 960]))
 		get_window().size = Vector2i(res[0], res[1])
+		b29_yaw = abs(float(sh.get("yaw", 0.0)))   # r29 blink: profile gate for the b29_hide driver
 		_set_shapes(sh.get("shapes", {}))
 		if L.has("_o24"):   # r23 open mouths (look key "_o24": {"lipopen_keys": {key: weight}}; absent = n5): pose-driven upper-lip tone, paint_skin o24_lipopen = max open-key weight of the shot
 			var o24w := 0.0

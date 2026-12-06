@@ -100,7 +100,23 @@ uniform sampler2D o29_tex : filter_linear, repeat_disable;   // r26 mouth: OPEN-
 uniform float o29_amount = 0.0;     // 0 = OFF (default, r25d bit for bit). While open (x o24_lipopen) the layer's texels (mouth corners) take the drawn open-mouth tone: c *= exp(amount * open * alpha * log gain)
 uniform float o29_mode = 0.0;       // 0 = gain layer, 1 = replacement layer (the texels take the layer colour)
 uniform float o29_nofade = 1.0;     // share of the o26 rim fade removed where the layer has weight (the bake is made with this value)
+uniform float m29_cav = 0.0;        // r29 mouth: 0 = OFF (default, r28h2 bit for bit). Cavity colour gradient: the o26 cavity colour becomes mix(m29_top, m29_bot, smoothstep(m29_n0, m29_n1, world normal y)) x m29_cav (drawing: dark red-brown roof, warmer towards the tongue)
+uniform vec3 m29_top : source_color = vec3(0.188, 0.063, 0.035);   // sRGB (look json list)
+uniform vec3 m29_bot : source_color = vec3(0.275, 0.102, 0.063);
+uniform float m29_n0 = -0.4;
+uniform float m29_n1 = 1.0;
+uniform float m29b_amount = 0.0;     // r29 mouth2: 0 = OFF (default, r29bx bit for bit). Open-mouth inner cheek wall / cavity roof (Body UV2 from tmp/r29_mouth2/uv2wall.py: x = gate on the collapsed-uv wall verts, y = geodesic depth from the lip edge / 50 mm): c -> mix(m29b_edge, cavity colour, smoothstep(m29b_d0, m29b_d1, depth)) x amount x open x smoothstep(0, m29b_g1, gate); unlit like the o29 replacement
+uniform vec3 m29b_edge : source_color = vec3(0.353, 0.149, 0.118);   // lip-shadow colour at the lip edge (sRGB 90,38,30)
+uniform float m29b_d0 = 0.0;
+uniform float m29b_d1 = 0.2;
+uniform float m29b_g1 = 0.5;
+uniform float m29b_lit = 0.0;       // share of the fitted light (luminance of the SH term) applied to the wall colour
 uniform float c29_amount = 0.0;     // r26 chin: 0 = OFF (default, r25dA bit for bit). View-gated drawn tone of the lower chin / jaw underside / neck (tools/neck29.py): signed log gain textures (value 0.5 = neutral, x c29_scale): c29f = front drawings, c29ql / c29qr = 3/4 drawings per camera side; front -> 3/4 between yaw c29_f0..c29_f1, off towards profile c29_y0..c29_y1
+uniform float e29_amount = 0.0;     // r29 ear fork: 0 = OFF (default, r28h2 bit for bit). Geometry-derived ear ambient occlusion (tmp/r29_ear/earao29.py, hemisphere rays on the ear mesh): c *= exp(-e29_amount * a * (1 - ao) * e29_rgb), rgb = ao, a = ear weight
+uniform sampler2D e29ao_tex : hint_default_white, filter_linear_mipmap, repeat_disable;
+uniform float e29_r = 1.67;
+uniform float e29_g = 2.6;
+uniform float e29_b = 2.99;
 uniform sampler2D c29f_tex : hint_default_transparent, filter_linear, repeat_enable;
 uniform sampler2D c29ql_tex : hint_default_transparent, filter_linear, repeat_enable;
 uniform sampler2D c29qr_tex : hint_default_transparent, filter_linear, repeat_enable;
@@ -220,6 +236,7 @@ void fragment() {
 		if (ear_amount > 0.0 && UV.y > ear_v && UV.x >= ear_u0 && UV.x <= ear_u1) c *= exp(-ear_amount * gate * (nm - ear_bias) * vec3(ear_r, ear_g, ear_b));   // r24 ear: the ear uv islands (UV.y > ear_v) use their own shadow colour for the same view-gated mask (tools/earpaint27.py)
 		else c *= exp(-neck_amount * gate * nm * vec3(neck_r, neck_g, neck_b));
 	}
+	if (e29_amount > 0.0) { vec4 e29t = texture(e29ao_tex, UV); c *= exp(-e29_amount * e29t.a * (1.0 - e29t.r) * vec3(e29_r, e29_g, e29_b)); }
 	if (c29_amount > 0.0) {
 		vec3 c29z = (inverse(MODEL_MATRIX) * INV_VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;
 		float c29yaw = degrees(abs(atan(c29z.x, c29z.z)));
@@ -254,15 +271,22 @@ void fragment() {
 		float pgate = pj_mode > 0.5 ? 1.0 - smoothstep(pj_nz0, pj_nz1, n.z) : smoothstep(pj_yaw0, pj_yaw1, degrees(abs(atan(pz.x, pz.z))));
 		if (pm > 0.002) c *= exp(-pj_amount * pgate * (pm - 0.5) * 2.0 * vec3(pj_r, pj_g, pj_b));
 	}
+	vec3 o26col = vec3(o26_dr, o26_dg, o26_db);
+	if (m29_cav > 0.0) o26col = mix(o26col, mix(m29_top, m29_bot, smoothstep(m29_n0, m29_n1, (INV_VIEW_MATRIX * vec4(n, 0.0)).y)), m29_cav);
 	if (o24_lipopen > 0.0) c *= exp(o24_lipopen * ((1.0 - COLOR.r) * vec3(o24_lip_r, o24_lip_g, o24_lip_b) + (1.0 - COLOR.g) * vec3(o24_low_r, o24_low_g, o24_low_b)));
 	if (o29_amount > 0.0 && o24_lipopen > 0.0) {
 		vec4 t29 = textureLod(o29_tex, UV, 0.0);
 		if (o29_mode > 0.5) c = mix(c, pow(t29.rgb, vec3(2.2)), clamp(o29_amount * o24_lipopen * t29.a, 0.0, 1.0));   // replacement: rgb = albedo ^ (1 / 2.2)
 		else c *= exp(o29_amount * o24_lipopen * t29.a * (t29.rgb - 0.5) * 4.0);
-		if (o26_rim > 0.0) c = mix(c, vec3(o26_dr, o26_dg, o26_db), (1.0 - o29_nofade * t29.a) * (1.0 - o28_nofade * w28f) * o26_rim * o24_lipopen * smoothstep(o26_a0, o26_a1, 1.0 - COLOR.b));   // the rim fade comes after the layer: o29_nofade < 1 keeps a soft cavity-edge shadow on the layer
+		if (o26_rim > 0.0) c = mix(c, o26col, (1.0 - o29_nofade * t29.a) * (1.0 - o28_nofade * w28f) * o26_rim * o24_lipopen * smoothstep(o26_a0, o26_a1, 1.0 - COLOR.b));   // the rim fade comes after the layer: o29_nofade < 1 keeps a soft cavity-edge shadow on the layer
 	} else {
-	if (w28f > 0.0) { if (o26_rim > 0.0) c = mix(c, vec3(o26_dr, o26_dg, o26_db), (1.0 - o28_nofade * w28f) * o26_rim * o24_lipopen * smoothstep(o26_a0, o26_a1, 1.0 - COLOR.b)); }
-	else if (o26_rim > 0.0 && o24_lipopen > 0.0) c = mix(c, vec3(o26_dr, o26_dg, o26_db), o26_rim * o24_lipopen * smoothstep(o26_a0, o26_a1, 1.0 - COLOR.b));
+	if (w28f > 0.0) { if (o26_rim > 0.0) c = mix(c, o26col, (1.0 - o28_nofade * w28f) * o26_rim * o24_lipopen * smoothstep(o26_a0, o26_a1, 1.0 - COLOR.b)); }
+	else if (o26_rim > 0.0 && o24_lipopen > 0.0) c = mix(c, o26col, o26_rim * o24_lipopen * smoothstep(o26_a0, o26_a1, 1.0 - COLOR.b));
+	}
+	if (m29b_amount > 0.0 && o24_lipopen > 0.0 && UV2.x > 0.0) {
+		vec3 m29bt = mix(m29b_edge, o26col, smoothstep(m29b_d0, m29b_d1, UV2.y));
+		m29bt *= mix(1.0, dot(max(s, vec3(0.0)), vec3(0.2126, 0.7152, 0.0722)), m29b_lit);
+		c = mix(c, m29bt, clamp(m29b_amount * o24_lipopen * smoothstep(0.0, m29b_g1, UV2.x), 0.0, 1.0));
 	}
 	if (grain_amount > 0.0) {
 		vec2 p = UV * vec2(grain_freq, grain_freq * grain_aspect);

@@ -45,6 +45,14 @@ uniform float bw_l0 = 0.18;
 uniform float bw_l1 = 0.32;
 uniform float bw_ks0 = 2.0;   // r28: closed cards (kind 0) keep only their lash texels below bw_ks0..bw_ks1 of blink_w (default 2 = off)
 uniform float bw_ks1 = 3.0;
+// r29 blink: closed cards (kind 0) fade in on blink_w from bw_c0..bw_c1 near the front but from b29_pc0..b29_pc1 at head-relative camera yaw past b29_py0..b29_py1
+// (profile: the early lid-riding closed lash hangs in front of the face). b29_pc1 <= b29_pc0 = off (r28h2).
+uniform float b29_pc0 = 0.0;
+uniform float b29_pc1 = -1.0;
+uniform float b29_py0 = 66.0;
+uniform float b29_py1 = 72.0;
+uniform float b29_po0 = 0.46;   // r29: open cards fade out at b29_po0..b29_po1 in the profile window (r28h2 timing)
+uniform float b29_po1 = 0.47;
 varying float lkw;
 // r27: kind 0 = the closed-lid (blink) cards, the ONLY closed-lid paint: r26 faded them out by yaw ~60-72 (3D dot 0.30-0.50) so a profile blink showed the bare grey
 // lid mesh. side_mode 1: near eye keeps its blink card to k0_near1 deg of head yaw; the far eye (behind the nose) fades k0_far0..k0_far1 (its card stuck out past the nose).
@@ -132,7 +140,10 @@ void vertex() {
 	if (bw_on > 0.5 && kind > 0.5) apc = max(apc, ap_amt * smoothstep(bw_ap0, bw_ap1, blink_w));
 	lkw = (bw_on > 0.5 && kind > 0.5 && bw_lk1 > bw_lk0) ? smoothstep(bw_lk0, bw_lk1, blink_w) : 0.0;
 	if (bw_on > 0.5 && kind < 0.5 && bw_ks0 < 1.5) lkw = 1.0 - smoothstep(bw_ks0, bw_ks1, blink_w);
-	if (bw_on > 0.5) fade *= kind < 0.5 ? smoothstep(bw_c0, bw_c1, blink_w) : 1.0 - smoothstep(bw_o0, bw_o1, blink_w);
+	if (bw_on > 0.5) { float c0e = bw_c0, c1e = bw_c1;
+		float o0e = bw_o0, o1e = bw_o1;
+		if (b29_pc1 > b29_pc0) { vec3 cmb = normalize(transpose(MODEL_NORMAL_MATRIX) * c); float pw = smoothstep(b29_py0, b29_py1, abs(degrees(atan(cmb.x, cmb.z)))); c0e = mix(bw_c0, b29_pc0, pw); c1e = mix(bw_c1, b29_pc1, pw); o0e = mix(bw_o0, b29_po0, pw); o1e = mix(bw_o1, b29_po1, pw); }
+		fade *= kind < 0.5 ? smoothstep(c0e, c1e, blink_w) : 1.0 - smoothstep(o0e, o1e, blink_w); }
 	if (only_kind > -0.5 && abs(kind - only_kind) > 0.5) fade = 0.0;
 	fade = clamp(fade * fade_gain, 0.0, 1.0);
 }
