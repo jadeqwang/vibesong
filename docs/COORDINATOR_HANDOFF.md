@@ -39,7 +39,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 |---|---|---|
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
 | Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
-| Astra | resets 23:16 | Paused. Overnight coordinator gives it ONE too-hard item (see docs/OVERNIGHT_SWARM.md). |
+| Overnight coordinator (Opus) | 20:55 to 07:45 | Runs docs/OVERNIGHT_SWARM.md: Opus lead waves, Astra one too-hard item after 23:16, morning report at top of this file. |
 
 ## On each report
 1. Commit and push.
