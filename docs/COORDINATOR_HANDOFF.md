@@ -130,10 +130,11 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 ## Running now
 | Who | What | Notes |
 |---|---|---|
-| Max ears/sideburn lead (Opus, r10*) | RUNNING from 09:3x, hard stop 13:00 | Jade's call: ears + sideburn lowest-hanging fruit. Ear position NOT moved (max_ear_position open). |
+| Max ears/sideburn lead (Opus, r10*) | DONE 09:50: r10m3 delivered + pinned | ear normals+tip, paint/card, hair nape edge; merge judge 31-1 + 5-0; PR .0844->.0802. Rollback ./r6/deliver.sh h6f1 r8c21. |
+| Max aw2f merge (Opus, r11*) | DONE ~10:00: r11a delivered + pinned | r10m3 + aw2f eyes; LPIPS 0 change, preservation audit passed. Rollback in r11 HANDOFF. |
 | Charlie ears/sideburn lead (Opus, p14*) | RUNNING from 09:3x, hard stop 13:00 | left-ear profile_l bowl smear, right ear, sideburn refill LPIPS. No freckles. |
-| Max hair r6 lead (Opus, h6*) | RUNNING, hard stop 13:30 | crown spikes up+back, slight overall volume, front balance kept (Jade 12-06). |
-| Astra w2 (Max eyes, aw2*) | launches 09:19 via work/max_r1/astra_w3.sh (tmux astra-max) | fix aw1 brow band / boxy patches / brow halo on r9e71. |
+| Max hair r6 lead (Opus, h6*) | DONE: h6f1 delivered + pinned | overall 8/8, profile 8/8, front 4/8. Comparison work/max_r1/hair2/out/r6_crown_choice.jpg. |
+| Astra w2 (Max eyes, aw2*) | DONE 09:38 (limit; next reset 14:19) | aw2f judged WIN (stills 29-1/28-2, motion 12/12). Merge after r10 delivers. Next tell: far-side nose-bridge patch at -55/-68. |
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
 | Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
 | Overnight coordinator (Opus) | 20:55 to 06:10, DONE | Runs docs/OVERNIGHT_SWARM.md: Opus lead waves, Astra one too-hard item after 23:16, morning report at top of this file. |
