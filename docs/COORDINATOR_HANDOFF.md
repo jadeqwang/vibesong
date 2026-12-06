@@ -3,6 +3,7 @@
 ## RESUMED 2026-12-06 14:12 (after drive install)
 - /home/jade/Documents is now on the new 3.6 TB drive (3.0 TB free); / still 19 GB free but the repo no longer uses it. Jade: budgets LIFTED, NO hard stop.
 - Relaunched Opus leads (background subagents of the coordinator session): Charlie cover 15 (deliver p15x05 first, then brow fork), Max r12 (re-judge r12m2, finish r12e, deliver), Jade r32 (judge wave-2 h9/e2/n11 on r32x1, redeliver r32x2). All on docs/briefs/profile_round_2026-12-06.md.
+- Jade bun variant (14:22): Opus subagent making assets/concepts/jade_turn_r2_bun/ (same model as jade_turn_r2, pencils canon) + review page docs/pages/jade_bun_local/. On return: open the faces page and bun page for Jade.
 - ASTRA: one hard item at a time from docs/astra_queue.md (Jade 14:05). First: Max eyes far-side bridge patch (work/max_r1/astra_w4.sh, auto-launched 14:20, log work/max_r1/astra_eyes.log, exit marker ASTRA_EYES_EXIT8). When it exits, launch the next queued item.
 
 ## RESUME AFTER REBOOT (paused 2026-12-06 for drive install)
