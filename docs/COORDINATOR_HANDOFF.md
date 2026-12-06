@@ -31,14 +31,14 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 - **Faces page:** docs/pages/faces_local/index.html. Refresh with tools/update_faces.sh.
   - Pins: docs/pages/faces_local/pin_<char>.txt (jade q10b, max M4, charlie o797).
   - Optional preview_<char>.txt holds "TAG|label".
-- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. None open (tone A chosen; Max crown fixed shape, balance via back of head).
+- **Decisions page:** docs/pages/decisions_3d_local/index.html. Open cards only; edit the CARDS array there. Open: max_profile_balance.
 - **3D viewer:** docs/pages/jade_char_local/viewer.html.
 
 ## Running now
 | Who | What | Notes |
 |---|---|---|
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |
-| Max hair r5 (Opus) | work/max_r1/hair2 | Profile balance per Jade: rounder crown-to-back, occiput volume, no flat top, fixed shape. Tags h5*. |
+| Max hair r5 | DONE, not adopted | h5r4 on decision page (max_profile_balance). |
 | Charlie | Opus cover 8 DONE (v810, 39/39) | Astra resumes 18:15 from OPUS_HANDOFF "Opus cover 8". |
 | Astra (Codex) | from 18:16 | tmux astra-max (work/max_r1/astra_eyes_resume.sh, exit ASTRA_EYES_EXIT3) and astra-jade (work/jade_r15/astra_eyes.sh, exit ASTRA_JADE_EYES_EXIT; Jade: eyes weird only in some views). Charlie Astra (astra_resume.sh, ASTRA_EXIT5) after an eye job finishes (Jade: eyes first). |
 

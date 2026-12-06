@@ -39,7 +39,7 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 <body>
 <main>
 <h1>3D characters: open decisions</h1>
-<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05i</span></p>
+<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-05j</span></p>
 <div id="cards"></div>
 </main>
 <div class="bar"><button id="copy">Copy answers</button><span id="ok"></span></div>
@@ -47,6 +47,10 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 <script>
 const I = (n, c) => ({src: 'img/' + n + '.jpg', cap: c});
 const CARDS = [
+ {id:'max_profile_balance', who:'Max · hair', title:'Max profile balance: does the thinned-corner version read rounder to you?',
+  ctx:"Following your note, the hair artist measured hair thickness along the crown arc: the back of Max's head already matches the drawing (within 3 mm); the 'flat top' comes from the current hair being a uniform ~45 mm helmet, while the drawing is thickest at the crown and thinner toward front and back. h5r4 thins the front-top and back-top corners (up to 12 mm) so the crown reads as the peak. Front and 3/4 outlines improved slightly; blind judges couldn't see a difference at full-head size (19/48), so it's your eye. Sheet columns: drawing | current (r4) | thinned corners (h5r4) | outlines.",
+  rows:[{lbl:'Profiles, 3/4, front', imgs:[I('max_profile_balance','drawing | current | thinned corners | outlines')]}],
+  opts:['Thinned corners (h5r4) reads better','Keep current','Neither: try making the crown spikes stand up and back instead'], rec:null},
 ];
 const KEY = 'decisions3d';
 const st = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -73,7 +77,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') { const id = e.target.closest('.card').dataset.id; st[id] = st[id] || {}; st[id].note = e.target.value; save(); } });
 function save(){ localStorage.setItem(KEY, JSON.stringify(st)); }
 document.getElementById('copy').onclick = () => {
-  const lines = ['3D decisions (decisions-3d-2026-12-05i):'];
+  const lines = ['3D decisions (decisions-3d-2026-12-05j):'];
   for (const c of CARDS) { const a = st[c.id] || {}; if (a.pick == null && !a.note) continue;
     lines.push(`- ${c.title} ${a.pick != null ? c.opts[a.pick] : '(no pick)'}${a.note ? ' | ' + a.note : ''}`); }
   navigator.clipboard.writeText(lines.join('\n')).then(() => { document.getElementById('ok').textContent = 'Copied'; });
