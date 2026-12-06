@@ -1,3 +1,40 @@
+# Opus cover 14 (Charlie r1, 2026-12-06 09:10 -> ~10:05)
+
+Lead tmp/p14 (tags p14a* ear-front seam / p14x* merges), forks: sideburn tmp/p14s (p14s*), ear interior tmp/p14k (p14k*),
+FRECKLES tmp/p14f (p14f*; Jade decided charlie_freckles = MATCH THE DRAWING, light speckle). Start build p13x04.
+Tools: tmp/p14/earshots.py (ear orbit shots, both ears, yaw 30-110, pitch +-15), rend.sh TAG SHOTS OUT (own flock), mont.py, cmp.py,
+tex.sh SRC TAG TEX (texture swap; SETTER=tmp/p13s/sethead.py for the head atlas), lp.py (LPIPS table), headband.py, sideskin2.py (= p13s sideskin, side from c, keeplo option).
+FINAL DELIVERED: **p14x02** = p14x01 + pinna atlas tex_p14/pin_x02.png (right ear: fork r1 smooth convexity/AO/bowl shading + flap.py luminance recolour of the
+ flap in front of the ear; left ear: fork k05 clean atlas + sideburn-fork s07 boundary gains) + head atlas tex_p14/h02.png (adds s07 left contact shadow t07).
+ Texture-only on p13x04 (geometry, look unchanged). Both glbs; page charlie-char-r1-2026-12-06g; pin p14x02. Chain: tmp/p14/RECIPE.txt. 39/39.
+ Judges (all balanced, fresh Opus): right flap a12 8-2 (j1418), right interior 9-0-1 (j1419), merged right 10-0 (j1420), left combo 11-1 (j1421),
+ x02 vs x01 8-0-1 (j1422), whole head vs p13x04 8-0 (j1423).
+ ID judge (id2 seed 1424): 46/46, 23/23 pairs, confidence 60; decided by 'render slightly smoother' (measured) + the twin leak; ears 2 sheets (p14x01: 38/46, ears 10).
+| LPIPS | p13x04 | p14x02 |
+|---|---|---|
+| front / q34_l / q34_r | .0409/.0596/.0487 | .0412/.0573/.0490 |
+| profile l / r | .0900/.0936 | .0879/.0947 |
+| q34_high / q34_low / high_front | .0540/.0452/.0493 | .0530/.0443/.0498 |
+| blink / smile / sing | .0407/.0521/.0764 | .0419/.0528/.0760 |
+| q34 smile / sing | .0858/.1074 | .0846/.1057 |
+Too hard / left: right ear's flap is still a flat sheet in geometry (tragus missing; needs local remesh); pinna/head seam faint at the ear back; LPIPS rises
+ on right-ear views with the clean shading (judges prefer); sideburn retone alone never won; ID judge tells after the ear: nose/lip projection marks
+ (nostril ghost outline, upper-lip speck), brow-top smear, iris disc, stair-stepped lip line.
+
+DELIVERED so far: **p14x01** = p13x04 + head atlas tex_p14/h01.png (tmp/p14/mergehead.py tex_p14/h01.png tmp/p14/sr05.png --freck tmp/p14f/p14f08.png):
+ (1) right-ear front refill sr05 (tmp/p14/sideskin2.py p13x04 tmp/p14/tpR.npz tex_p13s/s03.png tmp/p14/sr05.png c=-0.070,1.465,0.025 rin=.036 hpclip=3 pin0=0 pin1=.0001 keeplo=.004 keepk=1;
+     tpR = texpos.py p13x04 0 -0.070,1.465,0.025 .045): judges 6-0 (j1 seed 1401), LPIPS neutral;
+ (2) freckles p14f08 (fork tmp/p14f/RECIPE.txt; positions from the drawings, procedural soft dots): 6-0 (j1406), merge confirm 8-0 (j1415).
+ Both glbs, look unchanged, 39/39 (q34_l .05997 vs bar .06 -- any q34_l rise fails a cell). ID judge 38/46 sheets, 19/23 pairs (was 45/46, 22/23);
+ top tell now the ear (10 sheets: 'flat orange, streaky, skin strip in front of the ear, dark flat conch'), then nose/lip projection marks, brow smear.
+ Page charlie-char-r1-2026-12-06f (--base p13x04). Rollback tmp/p14/charlie_r1_pre_p14.glb (= p13x04), charlie_r1_look_pre_p14.json, notes_pre_opus14.json.
+Rejected: sideburn shadow retone (fork tmp/p14s, tone.py/tone2.py; q34_l .0596->.0537) 0-4-6 and 0-2-8 (darker skin makes the ear edge pop) -> no win;
+ freckles f11 (darker bridge dots) 1-5 'dirt'; full right refill a04 (q34_r +.009); pinna-side ratio feather seam2.py (triangle patches); left flap (q34_l .0605 fails);
+ right flap recolour a10 (full head colour + keep .5) 0-10 'saturated orange stripe'. Testing a12 = flap.py lum-only.
+
+Diagnosis: the pale 'flap' with a hard edge in front of the RIGHT ear (q34_r, profile_r, every orbit view) = the old drawn-ear imprint baked into the
+HEAD atlas just outside the pinna material (dark crescent + pale strip), next to the smooth procedural pinna flap. Grey render: no geometric line.
+
 # Opus cover 13 (Charlie r1, overnight, 2026-12-06 01:25 -> 05:35; usage-limit stop 01:45-05:20)
 
 Lead tmp/p13 (judging, merges p13x*), forks: sing mouth tmp/p13m (p13m*), left ear tmp/p13k (p13k*), sideburn/collar tmp/p13s (p13s*).

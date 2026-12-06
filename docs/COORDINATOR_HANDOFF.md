@@ -132,7 +132,7 @@ The coordinator (Opus, main session) runs agent teams on Jade, Max and Charlie's
 |---|---|---|
 | Max ears/sideburn lead (Opus, r10*) | DONE 09:50: r10m3 delivered + pinned | ear normals+tip, paint/card, hair nape edge; merge judge 31-1 + 5-0; PR .0844->.0802. Rollback ./r6/deliver.sh h6f1 r8c21. |
 | Max aw2f merge (Opus, r11*) | DONE ~10:00: r11a delivered + pinned | r10m3 + aw2f eyes; LPIPS 0 change, preservation audit passed. Rollback in r11 HANDOFF. |
-| Charlie ears/sideburn lead (Opus, p14*) | RUNNING from 09:3x, hard stop 13:00 | left-ear profile_l bowl smear, right ear, sideburn refill LPIPS. No freckles. |
+| Charlie ears/sideburn/freckles (Opus, p14*) | DONE: p14x02 delivered + pinned | freckles + R ear imprint/flap + L ear/sideburn; whole-head 8-0 x2. ID judge still finds render 46/46 (pair-duplication exploit; new tell = soft skin micro-detail). Rollback tmp/p14/charlie_r1_pre_p14.glb. |
 | Max hair r6 lead (Opus, h6*) | DONE: h6f1 delivered + pinned | overall 8/8, profile 8/8, front 4/8. Comparison work/max_r1/hair2/out/r6_crown_choice.jpg. |
 | Astra w2 (Max eyes, aw2*) | DONE 09:38 (limit; next reset 14:19) | aw2f judged WIN (stills 29-1/28-2, motion 12/12). Merge after r10 delivers. Next tell: far-side nose-bridge patch at -55/-68. |
 | Jade hair r14 | DONE, no win | hm9 stays; hm10 optional variant. |

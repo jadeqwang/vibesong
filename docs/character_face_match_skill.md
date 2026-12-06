@@ -244,6 +244,26 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
   - A 'dashed line in the card image' was the Body helix poking through the card: paint the Body magenta before repainting a card.
   - Hair stair steps can be an inner opaque MASS layer seen through lock gaps, not the locks: render one hair layer at a time. Taubin the mass boundary keeping the radius, but sink each moved vert by its sideways move, or it pokes through a lower lock as a dark dot.
   - Write every pack's QUESTION neutrally (forks wrote ones naming the fix and the key path), move key.json out of the pack, and give p1 and p2 to two different judges: each sees 33 images, not 66.
+- Charlie cover 14 (Opus, 2026-12-06; work/charlie_r1/tmp/p14): ears and sideburn.
+  - Render an ear ORBIT (yaw 30-110, pitch +-15, both ears; tmp/p14/earshots.py + rend.sh) in three modes first: textured, flat grey, material-ID.
+    Grey showed clean ear geometry while the textured ear read 'flat, mottled'; material-ID showed the pinna material covers a flat strip of head
+    in front of the ear ('flap'). The bugs were all paint.
+  - A pale flap with a hard edge in front of an ear can be two things: an old drawn-ear imprint in the HEAD atlas just outside the pinna
+    (refill it and keep the original's low frequency, keeplo 4 mm: 6-0 at neutral LPIPS; a flat full refill cost q34_r +.009), and the pinna
+    texels next to the head boundary. Recolour those by surface-geodesic distance (kNN texel graph, Dijkstra) to the head LUMINANCE just across
+    the boundary, keep the pinna chroma, clamp that tone to p50-p70: 8-2. Taking the head's full colour gave an orange stripe and lost 0-10.
+    Per-vertex ratios on a sparse ear left triangle-shaped patches.
+  - LPIPS headroom is a budget: freckles cost q34_l +.0004 (.05997 vs the .06 bar), which blocked every clean left-ear atlas (+.0025). A
+    contact-shadow skin retone that lost on its own (0-4-6, 0-2-8: darker skin makes the pale ear edge pop) won 11-1 together with the clean ear,
+    and paid for it (q34_l .0573). Re-judge rejected pieces in combination when the tell they lost on is fixed by another piece.
+  - Freckles from the drawings: detect specks per view (DoG), map positions to 3D through the solved cameras, paint clean soft round dots at the
+    measured size and tone (no drawing pixels). Light, even dots won 6-0 and 8-0; a darker row on the nose bridge read as dirt (1-5).
+    ID judge 45/46 -> 38/46: the freckle tell (~40 mentions) disappeared and the ear became the top tell.
+  - ID packs from idbal.py show each pair twice, swapped: a judge that notices answers the twin consistently, so 'found in both orders' is
+    not independent there. Charlie p14x02 went 46/46 at confidence 60 on a measured 'render is slightly smoother' statistic (ears only 2 sheets);
+    p14x01 had been 38/46 at confidence 70. Read the tells and confidence, not only the count.
+  - Smooth convexity + smoothed AO + bowl-depth shading beat the noisy procedural ear atlas 9-0-1 and 10-0, even though LPIPS rose
+    (q34_r +.0018). Judges call AO speckle 'mottled/dirty'.
 - Agents run out of context on long rounds: make them write a handoff line to the checkpoint, then start a fresh agent.
 - Jade r22 FINAL n5 (2026-12-05; nose, 3/4 eyes, open mouths, neck/tragus merged; work/jade_r15/final23.sh): 39/39, front .028, 3/4 .051/.051, sing/surprised .054/.053.
   Judges 232/232 on the merge but less sure (eyes 76/74, open mouths 93); a second nose 8x judge on the final got 12/18 (took the drawing for the render in all right 3/4 pairs).
