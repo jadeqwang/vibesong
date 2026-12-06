@@ -119,6 +119,20 @@ _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (
   and apply the same correction to every shape key (Charlie o505, tools/unfold_o5.py).
 - Ragged lip/nostril lines made of sub-pixel quads need new topology along the seam, not paint.
 
+- A remodelled ear whose concha is foreshortened in 3/4 reads pale next to the drawing's warm bowl. Paint a soft bowl shadow FROM THE
+  GEOMETRY (depth below the pinna's lateral convex envelope + a soft 3D blob at the pinna point under the drawn bowl centre, warm tint),
+  and gate it off texels the FRONT camera faces head-on (else it shows as a dark front-edge streak in front views). Per ear: Charlie's
+  left ear won 5-0 twice; the same on the right ear (which already won) lost 1-3 (Charlie p12k09, work/charlie_r1/tmp/p12/conch.py).
+- "Faceted neck" bands can be lighting on wrap folds, not texture or silhouette: smooth only the neck-tube normals (>= 4 mm below the jaw
+  underside, so the under-chin shadow stays) by HARMONIC diffusion with the original normals as the boundary. Copying normals from a
+  Laplacian-smoothed duplicate creases at the region edge (judges: 'bright streak', 'hard facet down the neck'). Then one curved
+  subdivision of the jaw/neck outline band, last. 8-0 (Charlie p12j17, tmp/p12j/RECIPE.txt).
+- Godot skins the REST normal with the blended bone matrix; at shoulders with steep weight gradients the posed normal is ~15 deg off
+  (A-pose deltoid dent, pale arm blotch). Set rest custom normals to the average over the used poses of M_pose^-1 x (true posed normal)
+  (Charlie p12s15, tmp/p12s/posenorm.py); geometry smoothing barely changed the render.
+- Sing mouth corners: dark 'corner cards' (zero-area except in x_sing) lost 1-5, 1-5, 0-6: a card follows the drawn opening, not the
+  render's lips, so judges see a dark patch outside the lip line. Needs real corner topology (inner-lip rim rolling in as the jaw opens).
+
 ### Lessons from Astra (Charlie)
 _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and nose/lip tiles in short sessions between usage limits (2026-12-04/05); Opus covers did the rest (work/charlie_r1/OPUS_HANDOFF.md). Source: work/charlie_r1/astra.log, tools and checkpoint._
 - **Charlie's eyes (Jade liked them): Astra's eye stage plus the Opus interim's clean-up, one recipe** (work/charlie_r1/build_c.sh).

@@ -1,3 +1,77 @@
+# Opus cover 12 (Charlie r1, overnight, 2026-12-06 00:08 -> 01:25; usage-limit stop ~00:15-00:27)
+
+Lead tmp/p12 (p12k*: left-ear concha; p12x*/p12y*: merges + shirt rebase), forks: jaw/neck tmp/p12j (p12j*), sing mouth tmp/p12m (p12m*),
+shirt tmp/p12s (p12s*, fresh Opus). Forks can't spawn judges: the lead ran every judge (fresh Opus, tmp/o8/abbal.py + abscore.py or
+tmp/p12s/abclose.py for close shots, own seed per pack, pixel-diff first). All judges below unbiased (A 5-9 of 10-16) unless noted.
+
+FINAL DELIVERED: **p12y33** = p11k26 + left-ear concha shading + neck-tube normals + jaw/neck outline subdivision + shirt fixes
+(both glbs: build/charlie_r1.glb + docs/pages/jade_char_local/media/3d/charlie_r1.glb; look unchanged = build/charlie_r1_look.json).
+Body is now 15077 verts (jawsub): any future per-vertex-index step must be applied on a pre-jawsub build and jawsub re-run (RECIPE).
+Rollbacks: tmp/p12/charlie_r1_pre_p12.glb (= p11k26), tmp/p12/charlie_r1_look_pre_p12.json, tmp/p12/notes_pre_opus12.json.
+Page: publish.py p12y33 charlie-char-r1-2026-12-06d --base p9f9 (notes.json "changed" has a Cover 12 entry).
+Full chain: tmp/p12/RECIPE.txt ("DELIVERED CHAIN"); region recipes tmp/p12j/RECIPE.txt, tmp/p12s/RECIPE.txt, tmp/p12m/RECIPE.txt.
+
+## Scores (same-session NVIDIA Godot renders, CPU scoring)
+| | p11k26 | p12y33 |
+|---|---|---|
+| cells | 39/39 | 39/39 |
+| IoU front / q34_l / q34_r | .9787/.9725/.9718 | .9765/.9741/.9730 |
+| LPIPS front / q34_l / q34_r | .0439/.0575/.0490 | .0424/.0554/.0487 |
+| profile l / r | .0878/.0921 | .0871/.0936 |
+| q34_high / q34_low / high_front | .0604/.0477/.0583 | .0570/.0449/.0497 |
+| blink / smile / sing | .0405/.0551/.0811 | .0409/.0532/.0801 |
+| q34 smile / sing | .0887/.1135 | .0865/.1132 |
+| whole-head judge vs p11k26 (8 views, seed 1218) | | **8-0** (decided on neck/collar: p11k26 'neck notch at collar, broken collar patches, shoulder dent'; faces/ears 'almost the same' at full-head scale) |
+| ID judge (Opus, both orders, seed 1212) | 46/46 | 45/46 sheets, 22/23 pairs (fail; tells: freckles ~30, ear 'smeared/flat orange, seam at jaw' ~10, neck ~7, lips 4) |
+profile_r +.0015 = shirt back-collar/shoulder shading (judged better: backR 2x win).
+
+## 1. Ear (lead) — answer to "should the remodel ship": YES
+q34_l ear pixels in p11k26 were brighter and much flatter than the drawing (L p10/p50/p90 104/142/150 vs drawn 78/126/163; p10x16 80/125/155):
+the new concha is small/high and the lower-front of the pinna is a flat stretched sheet facing the q34 camera. tmp/p12/conch.py paints a
+soft warm bowl shadow from the geometry (depth below the pinna's lateral convex envelope + 3D gaussians at the pinna points under the drawn
+bowl centre / intertragic notch), LEFT ear only, gated off texels the FRONT camera faces more than q34_l.
+- ungated p12k03 vs p11k26 3-2-1 (wins all 3 q34; loses front/high_front: 'dark front-edge streak').
+- **gated p12k09 vs p11k26: 5-0-1 TWICE** (j3 seed 1203, j5 seed 1205: wins q34_l/high/low, front L, high_front L; profile_l split).
+- p12k09 vs p11c19 (old painted ear + neck): 4-1-4 (wins profile l/r, q34_r, front R; loses left high_front 'darker/too orange';
+  left q34s now splits, were losses). So remodel + k09 shading beats both.
+- right ear same treatment p12k13 LOST 1-3 ('dark tragus blotch'); softer AO (k12) ~identical; geometric concha deepening (k20: the
+  flange has only ~17 verts, 1.6 mm) no visible change -> deleted.
+## 2. Neck/jaw (fork p12j) — tmp/p12j/RECIPE.txt
+The faceted neck = lighting of wrap folds (custom normals), not texture. p12j11 (normals copied from a Laplacian-smoothed copy) 3-3-2
+('bright streak', 'hard facet down the neck front' = crease at region edge). Round 2: harmonic normal diffusion in the neck tube (>= 4 mm
+below the jaw underside; under-chin shadow kept) + dent fill on the +x neck side: p12j16 7-0-1; + jaw/neck outline subdivision
+(jawsub_s.py) p12j17 **8-0**. Merged with the ear: p12x02 (pixel diff = union).
+## 3. Sing mouth corners (fork p12m) — NOT fixed, too hard
+Pale corner slivers = lip-decal bridge polys that ARE the closed lip line in neutral (no texel change possible). Dark sing-only corner cards
+(zero area except x_sing; neutral pixel-identical): p12m19 1-5, p12m23 1-5, p12m27 (flap-only, feathered) 0-6: 'dark wedge/rectangle
+outside the lip line', stripes. Needs real corner topology (inner-lip rim rolling in as the jaw opens) + refit x_sing.
+## 4. Shirt (fork p12s, rebased by the lead) — tmp/p12s/RECIPE.txt
+Fork p12s15 (on p11k26): 5-0 metric collar crops, 10-1 close-ups. Deltoid dent = Godot skins the REST normal with the blended bone matrix
+(15 deg off at the shoulder in A-pose): posenorm.py pre-compensates rest normals over A 68 / arms 30 / T poses. Hem: 9 faces reassigned
+to one edge loop. Tag: 3 shirt faces -> zone material. Pale back band: zone charcoal faces -> shirt material (z2p .30) + 14-view gains.
+Rebased on p12x02: with foldfix (p12y15) only 3-2 (front/q34_l collar 'tick + dent'); z2p=0 (y25) 2-3; **without foldfix p12y33:
+5-0 metric (j9) + 11-0-1 close-ups (j10, t_side split)**. Changes only rows >= 690 in every metric view.
+
+## Lessons (also in the character-face-match skill)
+1. Foreshortened remodelled concha: paint the bowl shadow from geometry (envelope depth + blob at the drawn bowl), and gate it off
+   front-facing texels; per ear (the ear that already won lost with it).
+2. Faceted neck = normals; diffuse normals harmonically with the original normals as boundary (no crease), keep the under-chin band.
+3. Godot skins rest normals: pose-average them for shoulders (shirt dent).
+4. Re-judge a fork's chain after rebasing on a different base: foldfix that won on p11k26 lost on the subdivided build.
+5. Pixel-identical-elsewhere merges composed exactly (k09 + j17, x02 + shirt): judge the components, verify the union by pixel diff,
+   then one whole-head regression judge (8-0).
+6. Forks must not delete pack dirs while the lead judges them (lost j3's key once).
+
+## Too hard / left
+1. Sing mouth corners (see 3).
+2. Left ear 3/4 shape: the new pinna is narrower/pointier than the drawn round helix; the face-side flange is a flat stretched sheet with
+   ~17 verts (needs subdivision + a real tragus/concha extension; rotating out failed IoU in cover 11).
+3. Ghost bump + ragged pale skin below the left sideburn in q34_l/profile_l (geometry shading + hair alpha edge; head texture there is
+   already smooth: a 3D blur of it changed 0 rendered px).
+4. Front collar rib: faint lighter wedges at the zone/shirt boundary; collar-zone corner ticks remain (foldfix lost on this base).
+5. Sharp chin-to-neck corner in profile: the two drawn profiles disagree by ~18 px on the jaw underside.
+6. ID judge: freckles (canon pending Jade, charlie_freckles), ear 'flat orange', lips 'doubled line'.
+
 # Opus cover 11 (Charlie r1, overnight, 2026-12-05 22:12 -> 2026-12-06 01:45; usage-limit pause 22:40-23:10)
 
 Lead tmp/p11 (p11k*: ear remodel), forks: hair over the ear top tmp/p11h (p11h*), chin/neck tmp/p11c (p11c*). Forks couldn't spawn judges:
