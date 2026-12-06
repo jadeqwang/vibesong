@@ -8,6 +8,8 @@ description: Method for turning an approved 2D character turnaround (stylised-re
 _Master copy: /home/jade/Documents/vibesong/docs/character_face_match_skill.md (committed). The skill in
 ~/.claude/skills/character-face-match/ is a copy; update both._
 
+For the team/orchestration process (who does what, waves, Astra queue) see the character-pipeline skill (docs/character_pipeline_skill.md).
+
 ## The method (what is working, per Jade 2026-12-04: "I can really see the progress, and this process is working")
 
 1. **Approved turnaround first.** Head front, 3/4 L/R, profile L/R, high/low 3/4, back, expressions (smile, sing,
