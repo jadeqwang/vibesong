@@ -1,0 +1,3 @@
+[cf] openai/gpt-image-2 102.5s
+[cf] openai/gpt-image-2 -> work/jade_bun/v2/raw/head_q34_l_i.png  ($0.2384 est, 103.1s)
+['/home/jade/Documents/vibesong/work/jade_bun/v2/raw/head_q34_l_i.png']

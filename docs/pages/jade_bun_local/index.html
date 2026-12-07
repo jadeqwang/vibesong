@@ -1,32 +1,62 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Jade bun variant v1</title>
-<style>body{font-family:system-ui,sans-serif;background:#222;color:#eee;margin:20px} .pair{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+<!doctype html><html><head><meta charset="utf-8"><title>Jade bun variant v2</title>
+<style>body{font-family:system-ui,sans-serif;background:#222;color:#eee;margin:20px;max-width:1700px} .row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
 figure{margin:0} img{display:block;background:#ccc} figcaption{font-size:13px;color:#aaa;padding:4px 0} h2{font-size:16px;margin:28px 0 8px} small{color:#999;font-weight:normal}
-.ver{position:fixed;top:8px;right:12px;background:#444;padding:4px 8px;border-radius:4px;font-size:12px}</style></head><body>
-<div class="ver">v1 &middot; 202612061423</div>
-<h1>Jade: updo bun with two pencils (modelling-ref variant of jade_turn_r2)</h1>
-<p>Same model as r2 (openai/gpt-image-2 edit, now via Cloudflare). Bun images are 1024x1280: the bottom 1024 rows are the r2 frame (same scale and position, aligned to the face/ears), the top 256 rows are added headroom for the bun and pencils, so faces line up across each pair. Notes: assets/concepts/jade_turn_r2_bun/NOTES.md</p>
-<section><h2>head_front <small>front</small></h2><div class="pair">
-<figure><img src="../../../assets/concepts/jade_turn_r2/head_front.png?v=202612061423" style="width:360px"><figcaption>r2 (approved)</figcaption></figure>
-<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_front.png?v=202612061423" style="width:360px"><figcaption>bun variant</figcaption></figure></div></section>
-<section><h2>head_q34_l <small>3/4, nose to image-left</small></h2><div class="pair">
-<figure><img src="../../../assets/concepts/jade_turn_r2/head_q34_l.png?v=202612061423" style="width:360px"><figcaption>r2 (approved)</figcaption></figure>
-<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_q34_l.png?v=202612061423" style="width:360px"><figcaption>bun variant</figcaption></figure></div></section>
-<section><h2>head_q34_r <small>3/4, nose to image-right</small></h2><div class="pair">
-<figure><img src="../../../assets/concepts/jade_turn_r2/head_q34_r.png?v=202612061423" style="width:360px"><figcaption>r2 (approved)</figcaption></figure>
-<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_q34_r.png?v=202612061423" style="width:360px"><figcaption>bun variant</figcaption></figure></div></section>
-<section><h2>head_profile_l <small>profile, nose left (bun master)</small></h2><div class="pair">
-<figure><img src="../../../assets/concepts/jade_turn_r2/head_profile_l.png?v=202612061423" style="width:360px"><figcaption>r2 (approved)</figcaption></figure>
-<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_profile_l.png?v=202612061423" style="width:360px"><figcaption>bun variant</figcaption></figure></div></section>
-<section><h2>head_profile_r <small>profile, nose right</small></h2><div class="pair">
-<figure><img src="../../../assets/concepts/jade_turn_r2/head_profile_r.png?v=202612061423" style="width:360px"><figcaption>r2 (approved)</figcaption></figure>
-<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_profile_r.png?v=202612061423" style="width:360px"><figcaption>bun variant</figcaption></figure></div></section>
-<section><h2>head_back <small>back</small></h2><div class="pair">
-<figure><img src="../../../assets/concepts/jade_turn_r2/head_back.png?v=202612061423" style="width:360px"><figcaption>r2 (approved)</figcaption></figure>
-<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_back.png?v=202612061423" style="width:360px"><figcaption>bun variant</figcaption></figure></div></section>
-<section><h2>head_high_front <small>front from above</small></h2><div class="pair">
-<figure><img src="../../../assets/concepts/jade_turn_r2/head_high_front.png?v=202612061423" style="width:360px"><figcaption>r2 (approved)</figcaption></figure>
-<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_high_front.png?v=202612061423" style="width:360px"><figcaption>bun variant</figcaption></figure></div></section>
-<section><h2>body_turn <small>body turnaround</small></h2><div class="pair">
-<figure><img src="../../../assets/concepts/jade_turn_r2/body_turn.png?v=202612061423" style="width:540px"><figcaption>r2 (approved)</figcaption></figure>
-<figure><img src="../../../assets/concepts/jade_turn_r2_bun/body_turn.png?v=202612061423" style="width:540px"><figcaption>bun variant</figcaption></figure></div></section>
+table{border-collapse:collapse;font-size:13px} td,th{border:1px solid #555;padding:3px 7px;text-align:left} a{color:#9cf}
+.ver{position:fixed;top:8px;right:12px;background:#a33;padding:4px 8px;border-radius:4px;font-size:12px;z-index:9}</style></head><body>
+<div class="ver">v2 &middot; 202612061805</div>
+<h1>Jade: updo bun with two pencils, v2 (bun moved into the range of her other bun drawings)</h1>
+<p>Jade 2026-12-06 17:20: "the bun should be consistent (or within the range) of other depictions of Jade with 2 pencils in buns."
+Survey and measurements: <code>assets/concepts/jade_turn_r2_bun/BUN_RANGE.md</code>; notes: <code>NOTES.md</code>. Same model and method as r2 and v1
+(openai/gpt-image-2 edit via Cloudflare). All bun images are 1024x1280: the bottom 1024 rows are the r2 frame, aligned to the face.</p>
+<h2>Survey: every existing drawing of Jade with the bun and pencils <small>(rewind-take-two origin first; v1 at the end for comparison)</small></h2>
+<img src="../../../assets/concepts/jade_turn_r2_bun/survey_contact.jpg?v=202612061805" style="width:100%;max-width:1650px">
+<h2>v2 result</h2>
+<table><tr><th>measure</th><th>range in drawings</th><th>v2 (all views)</th><th>v1</th></tr>
+<tr><td>bun centre (H above chin)</td><td>profile 0.65-0.73; 3/4 0.80-0.85</td><td>0.72 ±3%</td><td>0.85</td></tr>
+<tr><td>bun diameter (H)</td><td>0.30-0.42</td><td>0.42 ±2%</td><td>0.40</td></tr>
+<tr><td>front: bun above the hair top</td><td>0.07-0.20</td><td>0.12</td><td>0.20</td></tr>
+<tr><td>eraser rise (H)</td><td>0.05-0.20</td><td>0.02-0.16 (varies)</td><td>0.23-0.30</td></tr>
+<tr><td>spread front/back · 3/4 · profile</td><td>80-95 · 60-80 · ~30</td><td>70-81 · 64-66 · 42-53</td><td>35 · ~40 · ~45</td></tr></table>
+<p>Canon audit crops (2x): <a href="../../../assets/concepts/jade_turn_r2_bun/audit_crops.jpg">audit_crops.jpg</a>. In every view the caps are up, there is one pink and one blue, they cross in an X with the crossing hidden in the bun, and the tips peek below the bun only in the side and back views.</p>
+
+<section><h2>head_front <small>front</small></h2><div class="row">
+<figure><img src="../../../assets/concepts/jade_turn_r2/head_front.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>r2 (approved, hair down)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/v1/head_front.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v1 (top-knot, rejected)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_front.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v2</figcaption></figure>
+</div></section>
+<section><h2>head_q34_l <small>3/4, nose to image-left</small></h2><div class="row">
+<figure><img src="../../../assets/concepts/jade_turn_r2/head_q34_l.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>r2 (approved, hair down)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/v1/head_q34_l.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v1 (top-knot, rejected)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_q34_l.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v2</figcaption></figure>
+</div></section>
+<section><h2>head_q34_r <small>3/4, nose to image-right</small></h2><div class="row">
+<figure><img src="../../../assets/concepts/jade_turn_r2/head_q34_r.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>r2 (approved, hair down)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/v1/head_q34_r.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v1 (top-knot, rejected)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_q34_r.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v2</figcaption></figure>
+</div></section>
+<section><h2>head_profile_l <small>profile, nose left (v2 bun master)</small></h2><div class="row">
+<figure><img src="../../../assets/concepts/jade_turn_r2/head_profile_l.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>r2 (approved, hair down)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/v1/head_profile_l.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v1 (top-knot, rejected)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_profile_l.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v2</figcaption></figure>
+</div></section>
+<section><h2>head_profile_r <small>profile, nose right</small></h2><div class="row">
+<figure><img src="../../../assets/concepts/jade_turn_r2/head_profile_r.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>r2 (approved, hair down)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/v1/head_profile_r.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v1 (top-knot, rejected)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_profile_r.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v2</figcaption></figure>
+</div></section>
+<section><h2>head_back <small>back</small></h2><div class="row">
+<figure><img src="../../../assets/concepts/jade_turn_r2/head_back.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>r2 (approved, hair down)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/v1/head_back.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v1 (top-knot, rejected)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_back.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v2</figcaption></figure>
+</div></section>
+<section><h2>head_high_front <small>front from above</small></h2><div class="row">
+<figure><img src="../../../assets/concepts/jade_turn_r2/head_high_front.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>r2 (approved, hair down)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/v1/head_high_front.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v1 (top-knot, rejected)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/head_high_front.png?v=202612061805" style="width:340px" loading="lazy"><figcaption>v2</figcaption></figure>
+</div></section>
+<section><h2>body_turn <small>body turnaround</small></h2><div class="row">
+<figure><img src="../../../assets/concepts/jade_turn_r2/body_turn.png?v=202612061805" style="width:520px" loading="lazy"><figcaption>r2 (approved, hair down)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/v1/body_turn.png?v=202612061805" style="width:520px" loading="lazy"><figcaption>v1 (top-knot, rejected)</figcaption></figure>
+<figure><img src="../../../assets/concepts/jade_turn_r2_bun/body_turn.png?v=202612061805" style="width:520px" loading="lazy"><figcaption>v2</figcaption></figure>
+</div></section>
 </body></html>

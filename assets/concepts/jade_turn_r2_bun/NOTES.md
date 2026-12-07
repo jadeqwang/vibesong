@@ -1,67 +1,61 @@
-# jade_turn_r2_bun: Jade with an updo bun and two pencils (hair variant of jade_turn_r2)
+# Jade r2 turnaround: bun + two pencils, v2
 
-Purpose: reference images for building the bun + pencils as a 3D hair variant. Modelling refs only, not shown on screen,
-so no line was added to docs/credits_models.md (add one if any of these ever appear in the video).
+v1 (a top-knot set too high, with bun size and pencils varying ~15% between views) is in `v1/` (notes in `v1/NOTES_v1.md`).
+v2 answers Jade's note of 2026-12-06 17:20: keep the bun within the range of her other two-pencil bun drawings.
 
-## How r2 was made, and how this was made
-- r2: `openai/gpt-image-2/edit` on fal.ai, image edit of each r1 view, prompts in work/jade_turn_r1/prompts/jade_r2/,
-  tool work/jade_turn_r1/gen.py (found in assets/concepts/jade_turn_r2/README.md + ledger.json + raw/*.json).
-- This set: the SAME model, `openai/gpt-image-2`, through the Cloudflare unified catalog (tools/gen/cf.py), quality high.
-  Codex was not used (Jade's change: the Codex plan is reserved for Astra).
-- Method: image edit of each r2 view. Each r2 file was padded with 256 px of background ON TOP (work/jade_bun/in/*_pad.png)
-  so the bun and pencils fit; refs = [padded r2 view, bun master, pencil drawing strip cropped from assets/sheets/refs/jade_bun_pencils.jpg].
-  Only drawings/renders were sent, no photos.
-- Bun master: head_profile_l (take b). Every other view used it as the second reference so the bun is the same bun.
-  Body sheet take b used a strip of four bun head views (work/jade_bun/in/bun_views_ref.png) instead.
-- Prompts: work/jade_bun/prompts/ (_base + view + _frame); script work/jade_bun/gen.py; full prompt per take in raw/*.json.
+## Method
+- **Survey:** `BUN_RANGE.md` and `survey_contact.jpg`. The rewind-take-two origin is weighted highest. Drawings only; no photo was looked at or sent.
+- **Generation:** openai/gpt-image-2 edits via Cloudflare (`tools/gen/cf.py`), quality high, 1024x1280. The script is `work/jade_bun/v2/gen.py`.
+  - References: the padded r2 view, a canonical bun crop for that view angle (`work/jade_bun/v2/in/canon_*.png`, built by `make_refs.py` from the RW origin sheet and the paper turnaround, with eraser hues swapped to one 3D layout), and `pencils_ref.png`.
+  - Prompts are in `work/jade_bun/v2/prompts/`.
+- **Alignment:**
+  - Face views use `work/jade_bun/tools/align.py` (edge correlation below the eyes).
+  - The back view was aligned by hand on the ears (`place.py`).
+  - Aligned takes are in `work/jade_bun/v2/al/`; the raw picks with their JSON are in `raw/`.
 
-## Framing (for the metric cameras)
-Every file here is 1024x1280 (body_turn 1536x1280). **The bottom 1024 rows are the r2 frame**: r2 pixel (x, y) = this file's (x, y+256).
-The model re-scaled the figure in most takes (0.8-0.97x), so each take was scaled and shifted back onto the r2 frame
-(work/jade_bun/tools/align.py, edge correlation of face/neck/jacket below the eye line; overlays checked by eye):
+## Picks (scale, dx, dy)
+- head_front = d (1.14, -80, -96)
+- head_high_front = c (1.07, -48, -76)
+- head_q34_l = j (1.24, -136, -208). This is a re-edit of take a. The face is slightly more frontal than r2, so there is mild ghosting in the blend.
+- head_q34_r = c (1.23, -156, -200)
+- head_profile_l = a (1.10, -44, -68). This is the bun master.
+- head_profile_r = c (1.23, -84, -184)
+- head_back = g (manual 1.204, -99, -181)
+- body_turn = b (1.00, 4, -4). In its side figure the X is narrow, with pink forward.
 
-| file | take | scale | shift | aligned on |
-|---|---|---|---|---|
-| head_front | a | 1.03 | -24, 0 | face+jacket |
-| head_q34_l | a | 1.18 | -112, -160 | face+jacket (eyes ghost ~10 px: head turned a little more than r2) |
-| head_q34_r | b | 1.11 | -84, -28 | face+jacket (same small yaw difference) |
-| head_profile_l | b | 1.17 | -80, -132 | face+jacket |
-| head_profile_r | a | 1.24 | -108, -180 | face+jacket |
-| head_back | b | 1.11 | -66, -131 | by hand on the EARS; the model drew the head ~10% narrower relative to the shoulders, so the shoulders/epaulets are ~10% wider than r2 here. Trust the head, not the jacket, in this view |
-| head_high_front | a | 1.05 | -32, -36 | face+jacket (r2's high_front was never normalised either) |
-| body_turn | b | 0.99 | +12, +20 | whole sheet (side figure is a few px off) |
+Rejected takes:
+- back h and i: the caps sat below the head top.
+- back k: oversized head.
+- Earlier q34_l takes: the face turned too frontal.
+- Other takes were discarded for bun height or size outliers.
 
-Raw takes (unaligned, with request json) are in raw/.
+## Pencil layout (one 3D arrangement)
+Pink leans to her right (slightly forward) and blue to her left (slightly back): a wide X across the head through the bun, with the crossing hidden inside it.
+- Front: pink L, blue R.
+- Back: blue L, pink R.
+- Both 3/4 views: pink L, blue R.
+- Profiles: pink on the face side.
+- Tips: hidden in front views; they peek below the bun at about ear height in side and back views. Blue has the rainbow core, pink the graphite core.
 
-## Takes and regenerations (12 calls, about $2.71 at list-price estimates, logged in media/genlog.jsonl, tags jade_bun_*)
-- head_profile_l a: pencils short, top of head a little flat. Prompt tightened (pencils show a third of their length,
-  3D diagonal X defined, keep the top-of-head height) -> take b = master.
-- head_q34_r a: pencil sides swapped (pink on the back side). Regenerated -> b passes.
-- head_back a: head drawn far too small for the shoulders (ears 20% too close). Regenerated with a size check -> b (still ~10% small, aligned on the ears).
-- body_turn a: came out as one big profile head (copied the master ref). Regenerated with a four-view strip ref and "same full-body sheet" first -> b.
-- All other views: one take.
+## Consistency
+See `BUN_RANGE.md`, section "Where v2 sits".
+- Bun diameter is 0.418 H ±2%; bun centre is 0.72 H ±3%.
+- Pencil eraser rise varies from 0.02 to 0.16 H, and spread varies by view. The pencils are less consistent than the bun.
+- For the 3D model, take the pencils from front + profile_l.
 
-## Bun spec used (same in every prompt)
-All hair up, no hair down the back or in front of the shoulders; same high centre-parted hairline and soft-black strand style;
-both ears clear. One neat round twisted bun, about 40-50% of the head width, high on the back of the crown (above the skull top from the front).
-Two yellow pencils as hair sticks crossing diagonally in 3D, crossing hidden inside the bun, erasers UP, tips down/hidden:
-PINK/ORANGE eraser leans up to HER RIGHT and slightly FORWARD; BLUE eraser leans up to HER LEFT and slightly BACKWARD.
-So: front = pink image-left, blue image-right; back = blue image-left, pink image-right; profiles = pink toward the face.
+## Audit
+`audit_crops.jpg` holds 2x crops of every head view. All pass:
+- caps up, one blue and one pink, never matching;
+- an X, not parallel, with the crossing hidden;
+- tips not in front of the face;
+- no loose long hair, no glasses, no freckles.
 
-## Audit (2-4x crops of bun/pencils and face)
-| view | erasers up, one blue + one pink | sides correct | X / not parallel, tips hidden | no loose long hair | face/jacket as r2 | result |
-|---|---|---|---|---|---|---|
-| head_front | yes | yes | V above the bun, tips hidden | yes | yes, freckles faded out (canon: none) | PASS |
-| head_q34_l | yes | yes | yes | yes | yes (slight yaw change) | PASS |
-| head_q34_r (b) | yes | yes | yes | yes | yes (slight yaw change) | PASS |
-| head_profile_l (b) | yes | yes | yes | yes | yes | PASS |
-| head_profile_r | yes | yes | yes | yes | yes | PASS |
-| head_back (b) | yes | yes | yes | yes, bare nape | head ~10% small vs shoulders (see framing) | PASS with note |
-| head_high_front | yes | yes | yes | yes | yes | PASS |
-| body_turn (b) | yes | front/3-4/back yes; side figure shows the two pencils almost overlapping and leaning BACK | side figure near-parallel | yes | yes | PARTIAL: take the bun from the head views |
+The faces were checked against r2 via the blend sheets in `work/jade_bun/v2/` (check.py).
 
-Pencil cores/tips are hidden in every view (as the canon asks), so the rainbow vs graphite core is not visible; the pencil strip reference fixes it for the modeller.
+## Spend
+42 gpt-image-2 calls tagged `jade_bun_v2_*` in `media/genlog.jsonl`, about $9.97.
 
-## Open for Jade
-- Bun height: these put it high on the crown (a top-knot from the front). A lower bun at the back of the head would hide more of it in the front view; say if she wants that.
-- Bun size and pencil length vary ~15% between views (back view pencils longest); the modeller should take head_profile_l (master) for size and angle.
+## Open items
+- The pencils are not as consistent as the bun.
+- q34_l shows slight face drift.
+- The bun is at the large end of the range; it could be shrunk to ~0.36 H in 3D if Jade prefers.

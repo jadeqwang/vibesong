@@ -1,0 +1,8 @@
+{"_doc": "r2 landmarks in the padded 1024x1280 frame (r2 y + 256), read by hand from gridded crops: chin y, top of hair dome y, ear centre (x,y). H = chin - top.",
+ "head_front": {"chin": 913, "top": 292, "ear": null},
+ "head_high_front": {"chin": 950, "top": 320, "ear": null},
+ "head_q34_l": {"chin": 930, "top": 283, "ear": [692, 733]},
+ "head_q34_r": {"chin": 920, "top": 286, "ear": [350, 730]},
+ "head_profile_l": {"chin": 925, "top": 308, "ear": [617, 750]},
+ "head_profile_r": {"chin": 920, "top": 254, "ear": [510, 730]},
+ "head_back": {"chin": 904, "top": 283, "ear": null}}

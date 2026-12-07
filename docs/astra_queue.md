@@ -8,6 +8,8 @@ While Astra works on an item, no Opus lead touches that region of that character
 - 17:42 (Jade upgraded the ChatGPT plan; launched early): CHARLIE sing mouth corners, work/charlie_r1/astra_w_mouth.sh, log work/charlie_r1/astra.log, marker ASTRA_MOUTH_EXIT.
 - JADE EYES region free (r32 eye fork done 2026-12-06 14:16): notch and lining-line items NOT fixed (untouched by the fork; r32e2 only repaints the socket-lining uv block a flat sclera tone at yaw 66-84 / lid-skin past 84 and the near eyeball past 84, look-only e32l_*/e32_amt). Start build r32x1, or r32e2 / the merged tag if the lead names one (Queued item 4).
 
+- JADE EYES HELD by Opus r33 lead (2026-12-06 17:50): r33 eye fork (tags r33e*, dir work/jade_r15/tmp/r33_eye) on 3/4 smile/sing gaze, profile eyeball bulge yaw 80-100, far-eye float/pop at the 60-66 hand-over. Queued item 4 stays queued; do not launch Astra on Jade eyes until this line is removed.
+
 ## Queued (top = next)
 1. (DONE 14:40, see Done) MAX EYES: far-side nose-bridge soft/translucent patch at yaw -55/-68 on aw2f / r11a (the r11 judges' next eye-surround tell). Astra's own aw2f work; resume Max eyes session. Start build r11a. Launcher work/max_r1/astra_w4.sh.
 2. (RUNNING since 17:42) CHARLIE: sing mouth corners. Opus cover 12 lost 3 times (p12m19 1-5, p12m23 1-5, p12m27 0-6: dark card reads as a patch outside the lip line, or stripes). Needs real corner topology with an inner-lip rim rolling in as the jaw opens. Start from Charlie's current pin.
