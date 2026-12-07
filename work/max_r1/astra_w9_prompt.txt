@@ -1,0 +1,20 @@
+Max EYES, item 14 (approved full access: Max eyes). Read the newest r23 lines in engine/checkpoints/max_char_r1.md and docs/astra_queue.md item 13 first. Opus r23 DELIVERED r23x1 = r22x1 + your aw8lash (7/8 blink: whole head 24-0-6, strips 18-0) + aw8mid (5/8: 11-0-16, strips 7-0-11). aw8edge and aw8corner were INVISIBLE at whole head (max 28-31 changed px at 640) and won nothing even at 2x; their switches are off.
+
+LESSON: judges cannot see changes of a few hundred pixels at 640 px; they then pick by position. A fix must be visible at whole-head size to win.
+
+TELLS LEFT in both builds (r23 judges), pick the ones that are VISIBLE at 640:
+(a) a grey/pale smear on the NEAR OPEN upper lid at 3/4;
+(b) a white fleck at the outer corner / temple;
+(c) a pale gap under the closed lash and a faint doubled outline at 8/8 near profile;
+(d) far-eye specks at the nose outline around 55-60;
+(e) the blocky far brow at 84-96;
+(f) the inner-corner grey stain.
+First measure which of these are visible at 640 (changed-pixel area, crops), then fix those. Separable tags per fix plus a combined one.
+
+START BUILD: r23x1 (pin_max.txt). Don't touch ears, ear cards, hair, sideburn, jaw, mouth. Compare A/B only from identical shot lists.
+
+GATES: 39/39, LPIPS no worse than +.002, high_front no worse than .05192. Judge yourself at WHOLE-HEAD 640 px FIRST; then strips and 2x. r21/r22/r23 prompts (work/max_r1/r21/prompts.py, tmp/r23) with the drawing.
+
+Tag prefix aw9*, folder work/max_r1/tmp/astra_w9. godot/render.sh takes the GPU lock itself. Isolated Godot copy; hand back runtime changes as a patch against the live aw8 runtime. Don't edit delivered glbs, pin files or the shared project. A collaborator's clothes agent works in work/max_r1/tmp/collab_clothes; leave it alone. Never send real photos (inputs/rna_band*) to any model.
+
+DELIVERABLE: work/max_r1/ASTRA_W9_REPORT.md: the visibility measurement, tags, recipes (byte-identical), patches, scores, whole-head sheets, strips, position-balanced blind packs. Don't deliver; Opus judges. If nothing visible is left to fix, say so.
