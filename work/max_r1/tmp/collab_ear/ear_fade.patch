@@ -1,0 +1,7 @@
+32a33,36
+> uniform float ear_lo = -1.0;       // COLLAB ears: profile EAR card only (kind 1, atlas x > ear_ux0): own horizontal fade smoothstep(ear_lo, ear_hi, dot); <0 = off (neutral)
+> uniform float ear_hi = -1.0;
+> uniform float ear_ux0 = 11000.0;
+> uniform float ear_atlas = 13220.0;
+178a183
+>     if (ear_lo >= 0.0 && abs(kind - 1.0) < 0.5 && (UV.x - kind) * ear_atlas > ear_ux0) fade = smoothstep(ear_lo, ear_hi, dot(nh, ch));

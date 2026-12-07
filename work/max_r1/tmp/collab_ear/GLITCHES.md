@@ -1,6 +1,17 @@
 # Max ear-junction glitch catalogue (COLLAB ears agent, base aw4w)
 
 ## RESUME (update every step)
+- ROUND 2 (coordinator 2026-12-07): on xm06 do (1) stop cap fade before the L130 back block, (2) A9 card skin tone -> 3D skin,
+  (3) A3 card pop 74/106 (isolated godot only, shader change = patch), (4) flat-grey probe A5. Whole-head pack: largest-change views,
+  pin-left exactly half. Tags xm07+.
+- (1) DONE-ish: xm07 = captail z0=-.005 z1=.010 (front-only gate) -> rootfix -> cardtail (recipe.sh to update). Visual: L130 back block
+  gone, front rectangles still gone. Unscored/unjudged yet.
+- (3) shader patch ear_fade.patch applied ONLY to tmp/collab_ear/godot/shaders/paint_lash.gdshader (orig paint_lash_orig.gdshader):
+  uniforms ear_lo/ear_hi (<0 = off) give the profile EAR card (kind 1, atlas x>11000) its own fade; set per look
+  "JadeLashPaintB": {"ear_lo":.94,"ear_hi":.97}. Running: neutrality check (pr_neutral vs r_aw4w), pop strips sh_pop (66-84, 98-114 step 2)
+  pop_xm07 vs pop_xm07e.
+- (2) A9 measured on R090: 3D skin behind the helix is 7-10% darker than the card rim; tongue region matches (ratio ~1); in front 3D is
+  6% lighter. Low value; try after (3).
 - Best candidate tag: xm06 (JUDGED: whole head 2-1-27 = invisible/no loss, 2x crops 21-1-8) = aw4w -> captail -> rootfix -> cardtail; full recipe in recipe.sh. Earlier: xm03 = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'
   (cap boundary alpha feather near the ears, front/top only). xm01/xm02 = earlier tries (xm02 had no back gate: bigger skin band in back views).
 - Baseline orbit DONE: r_aw4w/ (179 x 1280 png), crops c_aw4w/{wh,cr}. Sheets s_L_p0.jpg, s_R_p0.jpg.

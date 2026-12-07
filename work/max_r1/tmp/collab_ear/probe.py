@@ -4,7 +4,7 @@ D = os.path.dirname(os.path.abspath(__file__)); W = '/home/jade/Documents/vibeso
 TAG, OUT, NAMES = sys.argv[1:4]; A = dict(a.split('=', 1) for a in sys.argv[4:] if '=' in a)
 os.makedirs(OUT, exist_ok=True)
 allsh = {}
-for j in sorted(glob.glob(f'{D}/sh_orbit/b*.json')):
+for j in sorted(glob.glob(f'{D}/sh_*/b*.json')):
     for s in json.load(open(j)): allsh[s['name']] = s
 zs = [allsh[n] for n in NAMES.split(',')]
 LOOK = f'{W}/build/{TAG}_look.json'
