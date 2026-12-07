@@ -15,7 +15,12 @@
   pop into a visible still glitch. Not pursued further (would need mesh ear and card to agree in shape).
 - (4) RESULT: flat-grey Body probe (pr_grey, glb/code_bcw_aw4w.glb) at 120-150: shelf, diagonal line and dark smudge all GONE -> A5 is
   Body PAINT. Fix xm09 = xm07 + backfix.py (hand ellipses in R120/L120 crops -> texels via uv maps, frozen data/backmask.npz (binary,
-  not committed; backfix.py rebuilds it if missing), smooth reference). Rendering pr_xm09.
+  not committed; backfix.py rebuilds it if missing), smooth reference). pr_xm09: R120 smudge/shelf/line gone, L120 smudge reduced. Scoring + full orbit r_xm09 running.
+- mkpack.py now puts the pin on the left in exactly half the pairs.
+- xm09: 39/39, LPIPS = xm06 (q34_r .0565=, profile_l .0814, profile_r .0743; max rise 0). Recipe: recipe.sh (xm07 chain + backfix).
+  Judging: jd/wh09 (24 whole-head views with largest change, 12 pin-left) + jd/cr09 (30 stratified crops: front-top, back, card, expr).
+- (2) A9 NOT attempted: the darker band is 3D skin behind the helix where the drawings put hair (K2); lightening it to match the card
+  would make the band read more, darkening the card ear = 'pale ears' direction (r17 tried ear shading, lost 0-2-21). Needs hair geometry.
 - (2) A9 measured on R090: 3D skin behind the helix is 7-10% darker than the card rim; tongue region matches (ratio ~1); in front 3D is
   6% lighter. Low value; try after (3).
 - Best candidate tag: xm06 (JUDGED: whole head 2-1-27 = invisible/no loss, 2x crops 21-1-8) = aw4w -> captail -> rootfix -> cardtail; full recipe in recipe.sh. Earlier: xm03 = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'

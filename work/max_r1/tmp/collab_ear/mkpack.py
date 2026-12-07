@@ -19,7 +19,7 @@ cands.sort(reverse=True); sel = sorted(n for _, n in cands[:MX]); rnd.shuffle(se
 key = {}
 for p in ('p1', 'p2'): os.makedirs(f'{OUT}/{p}', exist_ok=True)
 for i, n in enumerate(sel):
-    f = f'{i:02d}.jpg'; L = rnd.choice('AB'); key[f] = dict(name=n, p1_left=L)
+    f = f'{i:02d}.jpg'; L = 'AB'[i % 2]; key[f] = dict(name=n, p1_left=L)   # exactly half pin-left (order already shuffled)
     for p, left in (('p1', L), ('p2', 'B' if L == 'A' else 'A')):
         im = {'A': get(BD, n), 'B': get(CD, n)}; l, r = im[left], im['B' if left == 'A' else 'A']
         sep = np.full((l.shape[0], 12, 3), 255, np.uint8); row = np.hstack([l, sep, r])
