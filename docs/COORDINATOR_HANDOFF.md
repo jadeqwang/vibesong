@@ -1,5 +1,7 @@
 # START HERE (2026-12-06 23:45): read docs/handoff_2026-12-06_evening.md first (pins Jade r34x1 / Max aw4w / Charlie p19e3; Astra running on Charlie fringe; open decisions for Jade).
 
+- 09:40 12-07: MAX r25x1 DELIVERED (r24x1 + Astra aw10partial 31-0-17, blink 17-0-7 + aw10shut 19-0-5); aw10profile (halo at 2x) and aw10far (wins +15, loses level) not shipped. Backup r25/godot_backup_pre_aw10*. Pins: Jade r37x1 / Max r25x1 / Charlie p29x1. Astra on Max item 16.
+
 - 09:00 12-07: CHARLIE p29x1 DELIVERED (Astra aM7K 75-deg smile corner notch; everything else pixel-identical; whole head 0-0-4 split (too small), 2x 3-0; runtime patch installed, backup tmp/p29/godot_pre_p29). Pins: Jade r37x1 / Max r24x1 / Charlie p29x1. Astra on Max item 15.
 
 - 08:40 12-07: MAX r24x1 DELIVERED (r23x1 + Astra aw9lidlocal near-profile closed lid: whole head 65-1-30, 2x 83-2-11, blink strips 21-0-3; + aw9rim far-brow margin 16-0-9); aw9reg no preference, off. Backup r24/godot_backup_pre_aw9*. Pins: Jade r37x1 / Max r24x1 / Charlie p27x1 (cover 29 judging aM7K).

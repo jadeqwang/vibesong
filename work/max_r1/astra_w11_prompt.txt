@@ -1,0 +1,16 @@
+Max EYES, item 16 (approved full access: Max eyes). Read the newest r25 lines in engine/checkpoints/max_char_r1.md and docs/astra_queue.md item 15 first; tally work/max_r1/tmp/r25/tally.txt. Opus r25 DELIVERED r25x1 = r24x1 + your aw10partial (31-0-17, blink 17-0-7) + aw10shut (19-0-5). Not shipped: aw10profile (invisible whole head 1-0-24; at 2x a pale/pink halo where the brow meets the forehead outline at 104-115: 2-5-39) and aw10far (splits by pitch: at +15 wins whole head 8-0 and 2x 7-2; at LEVEL pitch loses 2x 0-7, judges call the far iris a "grey ghost").
+
+TASKS, in order, separable tags + combined:
+(1) aw11far: aw10far gated to RAISED pitch only (keep the +15 win, pin behaviour at level and below), or fix what makes it a grey ghost at level.
+(2) far-eye dark speck / lash spike past the nose-bridge outline at 54-62 (both builds);
+(3) the white sliver still under the lid at 6/8-7/8 in some near-profile views, and the lash knot/notch at the inner corner of the half-open lid;
+(4) the pale hard-edged box around the closed lid.
+Skip the profile brow trim unless you can do it with no halo. Measure visibility at 640 first; fix only what's visible.
+
+START BUILD: r25x1. Don't touch ears, ear cards, hair, sideburn, jaw, mouth. Compare A/B only from identical shot lists; audit with 300x240 eye windows.
+
+GATES: 39/39, LPIPS no worse than +.002, high_front no worse than .05192. Whole head 640 first, then strips and 2x. r25's prompts with the drawing.
+
+Tag prefix aw11*, folder work/max_r1/tmp/astra_w11. godot/render.sh takes the GPU lock itself. Isolated Godot copy; patch against the live aw10 runtime. Don't edit delivered glbs, pin files or the shared project. Leave work/max_r1/tmp/collab_clothes alone. Never send real photos (inputs/rna_band*) to any model.
+
+DELIVERABLE: work/max_r1/ASTRA_W11_REPORT.md: visibility survey, tags, recipes (byte-identical), patches, scores, sheets, strips, position-balanced blind packs. Don't deliver; Opus judges. If nothing visible is left, say so.
