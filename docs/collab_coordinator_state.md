@@ -29,3 +29,11 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Max ears round 2: xm09 = visible whole-head win (11-2-11, crops 19-0-11, 39/39, no LPIPS rise). L130 fixed, A5 (paint) fixed. A9 needs hair geometry, A3 card-fade patch rejected (double ear). Round 3 launched: A4 lobe card strip.
 - Max ears round 3 DONE: xm10 replaces xm09 (vs xm09: whole head 11-0-13, crops 22-4-4; 39/39; profile_l .0793, profile_r .0702, no rises). Recipe work/max_r1/tmp/collab_ear/recipe.sh. Remaining (A8 lock ends, K1 concha, A3 pop, K2 hair behind ear) need hair/geometry: stopped. Both ear candidates (xc09, xm10) await coordinator delivery.
 - 04:37 reset check: all 4 agents had finished normally before the limit; none to resume. Approvals page v5 complete. Waiting for Jade's answers (M1-M8, C1-C9); ear candidates xc09/xm10 with coordinator.
+
+## Jade's decisions 2026-12-07 (morning)
+- "yes to both. give Max a male body, and put Charlie's shirt where you're expecting."
+  - M7: Max gets a MALE torso (option a). Built as a COLLAB candidate on the current pin (r24x1), below-neck only, head pixels identical (39/39, all head LPIPS identical); hand back to the Max lead/coordinator for delivery (Astra w10 is on Max eyes on r24x1: no eye/head region edits).
+  - C8: Charlie's real tee neckband covers the painted neck collar exactly; no head repaint; 39 cells untouched.
+  - The remaining questions (M1-M6, M8, C1-C7, C9) were not answered one by one; going ahead with the page's recommendations (both callouts approved as refs). Jade can override any of them.
+- Current pins: Max r24x1 (includes xm10 ears via r20x1), Charlie p29x1 (includes xc09 ears).
+- Clothes phase 2 launched (resumed both clothes agents).
