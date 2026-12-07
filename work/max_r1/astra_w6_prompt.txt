@@ -1,0 +1,16 @@
+New single problem for Max (approved full access: Max EYES). Read the newest lines of engine/checkpoints/max_char_r1.md (your aw4w delivery by the r19 lead at 2026-12-06 23:15, and the COLLAB ear handoffs after it) and docs/astra_queue.md first.
+
+START BUILD: the current pin (docs/pages/faces_local/pin_max.txt; aw4w now). An Opus Max lead is judging the collaborator's ear candidate xm10 (Body texels near the ear tops, ear-card image 17, cap-hole alpha near the ears) right now; if pin_max.txt changes while you work, rebase onto it. Don't touch ears, ear cards, hair, sideburn, jaw, mouth.
+
+THE PROBLEM: the r19 judges' leftover EYE tells after aw4w:
+(a) a torn/doubled far brow tail and lash fragments at the bridge outline at yaw 56-76 on some views;
+(b) comb-like striped lashes on the far eye in near-profile;
+(c) a white fleck at the outer eye corner;
+(d) a triangular skin flap at the near-eye outer corner (present on both aw4w and r18x5).
+Look at tmp/r19 packs (pk_st, pk_tt, pk_wh) and their answers (tmp/r19/ans) to see them.
+
+GATES: 39/39 primary cells, LPIPS no worse than +.002 on every view, high_front kept at or below .05252. Judge yourself at WHOLE-HEAD 640 px FIRST (yaw 40-100 both sides, pitch -15/0/+15, plus blink/smile/sing at 45/60/75), then 2x eye crops and a turntable strip. Whole-head scale is the gate: several close-up wins lost the whole head this week.
+
+Tag prefix aw6*, folder work/max_r1/tmp/astra_w6. godot/render.sh takes the GPU lock itself. Isolated Godot copy; hand back runtime changes as a patch against the live aw4 runtime. Don't edit delivered glbs, pin files or the shared project. Never send real photos (inputs/rna_band*) to any model.
+
+DELIVERABLE: work/max_r1/ASTRA_W6_REPORT.md: tag, recipe (byte-identical rebuild), patch, scores, whole-head sheets, motion strips, and a position-balanced blind pack for Opus. Don't deliver; Opus judges.
