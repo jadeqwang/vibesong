@@ -1,0 +1,32 @@
+New single problem for Charlie (approved full access for Charlie): the FRINGE and SIDEBURN LOCK ENDS in the near-profile and profile views (yaw 62-100 deg, both sides). Read the newest lines of engine/checkpoints/charlie_char_r1.md (covers 16-21, plus your aE19/ear2 lines) and docs/astra_queue.md items 7 and 9 first. Your ear follow-up aR210 is with Opus cover 21 for judging, so don't touch the ears.
+
+START BUILD: the current pin (docs/pages/faces_local/pin_charlie.txt; p19e3 unless cover 21 has delivered aR210 by the time you start; check the file, and rebase if it changes). p19e3 = your aE19 eye hand-over, with the pin's fringe-trim snap at 66 deg (x_proflift_l/r [26.5,26.6]) and brow fade restored.
+
+THE PROBLEM:
+(a) In gated profile views, the trimmed fringe and sideburn locks end in hard straight or stepped cut edges (the judges' main remaining hair tell), plus a flat skin patch at the R temple at 70-80 deg.
+(b) Your eased fringe lift in aE19 left floating curl shards and a smeared brow at 62-80 deg, and lost the whole head. So the pin's abrupt 66-deg trim is back, and with it a >500 px^2 iris uncover in one half-degree step at R+15.
+(c) Opus's shader hair ends (p16h11d, godot/shaders/paint_hairend*.gdshader, off) got no clean win.
+
+TASK: real curl-tip geometry. The lock ends should curl back with a soft taper and clear the eye and brow smoothly through 62-80 deg, with no snap, no floating shards and no skin gaps under the brim. The drawn brow must stay visible in the profiles. Keep:
+- 39/39 primary cells;
+- the profile LPIPS gains (profiles .0620/.0770 or better);
+- the cap;
+- the eyes as delivered.
+Use aF* tags in work/charlie_r1/tmp/astra_fringe/. Don't write the canonical glbs. Self-check at whole-head scale (640 px full views) AND 2x: the previous ear lost because only close-ups were checked.
+
+HAND BACK:
+- the candidate tag and recipe;
+- a 0.5-deg sweep strip of 60-82 deg;
+- whole-head sheets;
+- a position-balanced blind pack that includes whole-head views.
+
+Write "Astra fringe <time> - HANDOFF:" lines to engine/checkpoints/charlie_char_r1.md early and often. Finish with work/charlie_r1/ASTRA_FRINGE_REPORT.md, then touch work/charlie_r1/astra_fringe.done.
+
+Rules:
+- GPU lock: godot/render.sh takes it itself; don't wrap it.
+- Godot no_focus.
+- Write only your own outputs.
+- No real photos.
+- Hair is hair, skin is skin.
+- Freckles stay.
+- Don't touch the mouth.
