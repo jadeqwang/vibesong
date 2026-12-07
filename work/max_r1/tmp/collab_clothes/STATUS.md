@@ -25,5 +25,5 @@ Phase: pre-approval (cameras, callout sheet, library survey). NO garment modelli
 
 ## RESUME (update each step)
 Done: ART_READ.md; callout a+b (b = candidate); floor; model cam solve v6; residuals.
-Half-done: library survey subagent -> library_draft.md (if missing after a reset, redo the survey: shirt/jeans/sneakers MPFB/CC0 + Strat-style guitar, URL+licence).
+Done: library survey -> library_draft.md (top picks: male_casualsuit03 CC0, punkduck_male_classic_jeans CC-BY, punkduck_tennis_shoes CC-BY, krio302 Strat CC BY 4.0).
 Next: commit text only; final report to coordinator; WAIT for Jade's callout approval + Body questions before any modelling.
