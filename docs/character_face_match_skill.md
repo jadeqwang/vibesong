@@ -431,6 +431,9 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
 
 - **Keep the judge prompt fixed across covers (2026-12-07).** Charlie cover 22 judged aF11 a win at 70-100 deg; cover 23, re-judging the same pixels with the drawing included and "hair spilling over the ear or eye" named as a flaw, had the pin winning 2-20. Same renders, opposite verdict. Copy the previous cover's judge prompt verbatim (save it next to the pack) and always include the drawing; change criteria only on purpose, and then re-judge the old winner too.
 
+- **Godot renders depend on the shot list (2026-12-07, Max r21).** The same shot rendered inside a different batch list differed by up to 77 levels. Only compare A/B renders produced from identical shot lists; neutrality checks too.
+- **Drop near-identical pairs before judging (r21).** Judges shown pairs with almost no visible difference anchor on position (many runs discarded at 70-100% one side this week). Drop pairs below a changed-pixel floor (r21 used <40 px at 640) and report the selection rule.
+
 ## Briefing agents
 - Hand art-judgement-heavy face/hair rounds to Fable, told they are an expert professional character artist (hair:
   expert stylised game-hair artist). One owner per area; face and hair agents never edit each other's files.
