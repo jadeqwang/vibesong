@@ -162,3 +162,13 @@ Judge whole body + turntable first, then close-ups. Licences -> docs/credits_mod
   single-sided) shows no dark strips -> they were texture: UV-island borders dark (black atlas bleed) -> texclamp.py (lum clamp +
   24 px edge padding) -> tex/*_p6.png, spec_c6.json -> build/xcc14.glb (garments_i, look_xcc_i).
 - RESUME: candidate xcc14. Next: view/tt14.jpg; re-judge xcc14 vs xcc12 (turntable + panels); milestone report.
+- JUDGED xcc14 vs xcc12 (judge14/): xcc14 wins every view + turntable in both orders (10/10, conf 3-4). Remaining tells: boots
+  (interim model), bust-like chest in profile (drawing: straight boxy tee), ragged hem/sleeve edges, faint jeans back pockets.
+  rom_i: tee exposed 148-277 (rest 148: crotch inside jeans + painted collar zone mostly), legs 33-51.
+- hang.py (front only): tee front falls straight from the chest's most forward point (slope .10) -> garments_j, tex/tee_p7
+  (re-projected + texclamp), spec_c7 -> build/xcc15.glb (look_xcc_i; masks_i still valid: tee only moved outward <= 16 mm).
+- C8 audit of xcc14 running (audit_xcc14.log) -> compare with xcc_pinrescore.
+- RESUME: candidates xcc14 (judged) / xcc15 (pending profile check view/prof15.jpg + judges). Then milestone report.
+- JUDGED xcc15 vs xcc14 (judge15/): xcc14 wins in both orders (hang.py added a V crease on the chest; profile bulge = tie, it is
+  the Body's own chest shape under the tee). xcc15 rejected. hang.py kept for reference (front only).
+- RESUME: BEST = xcc14 (garments_i + spec_c6 + look_xcc_i). Waiting for audit_xcc14 -> milestone report "garments fitted".
