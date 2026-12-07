@@ -1,0 +1,458 @@
+{
+ "_env": {
+  "paint": true,
+  "tonemap": "linear",
+  "exposure": 1.0,
+  "white": 1.0,
+  "ssao": false,
+  "eye_tex": ""
+ },
+ "paint": {
+  "sh": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    0.16583962738513947,
+    0.17721229791641235,
+    0.1886565387248993
+   ],
+   [
+    0.03985592722892761,
+    0.00857232790440321,
+    -0.03507757559418678
+   ],
+   [
+    0.14246968924999237,
+    0.156021386384964,
+    0.15929658710956573
+   ],
+   [
+    -0.02266806550323963,
+    0.00899127870798111,
+    0.029148122295737267
+   ],
+   [
+    -0.06214122101664543,
+    0.05037549510598183,
+    0.10618691146373749
+   ],
+   [
+    0.1372103989124298,
+    0.18083220720291138,
+    0.22453801333904266
+   ],
+   [
+    -0.02778255008161068,
+    0.0619090236723423,
+    0.11480986326932907
+   ],
+   [
+    -0.032627131789922714,
+    -0.0422971248626709,
+    -0.05305669829249382
+   ]
+  ],
+  "prof_vtx": 1.0,
+  "prof_vtx_uv": 1.0,
+  "prof_dv2": 1.0
+ },
+ "hair": {
+  "adapt_spm": 2000.0,
+  "strand_stretch": 2.3,
+  "flow_from_color": true,
+  "strand_spec": 0.75,
+  "strand_sharp": 2.0,
+  "strand_shift": 0.07,
+  "spec1_gloss": 90.0
+ },
+ "MH_Tongue": {
+  "spec_amount": 0.03,
+  "wrap": 0.6
+ },
+ "MH_Teeth": {
+  "wrap": 0.8,
+  "shadow_amount": 0.7,
+  "spec_amount": 0.1
+ },
+ "Charlie_Charcoal_Proxy": {
+  "wrap": 0.5,
+  "spec_amount": 0.0,
+  "env_specular": 0.05,
+  "roughness": 1.0,
+  "fuzz_amount": 0.05
+ },
+ "paintlash": {
+  "fade_mode": 1,
+  "norm_mode": 2,
+  "pitch_w": 0.5,
+  "card_push": -0.003,
+  "push_fade": [
+   6,
+   12
+  ],
+  "card_push_hi": 0.001,
+  "side_mode": 1,
+  "side_ang": [
+   26.5,
+   26.6
+  ]
+ },
+ "JadeLashPaint_Patch": {
+  "render_priority": -1,
+  "shell_lit": 1.0,
+  "sh": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    0.16583962738513947,
+    0.17721229791641235,
+    0.1886565387248993
+   ],
+   [
+    0.03985592722892761,
+    0.00857232790440321,
+    -0.03507757559418678
+   ],
+   [
+    0.14246968924999237,
+    0.156021386384964,
+    0.15929658710956573
+   ],
+   [
+    -0.02266806550323963,
+    0.00899127870798111,
+    0.029148122295737267
+   ],
+   [
+    -0.06214122101664543,
+    0.05037549510598183,
+    0.10618691146373749
+   ],
+   [
+    0.1372103989124298,
+    0.18083220720291138,
+    0.22453801333904266
+   ],
+   [
+    -0.02778255008161068,
+    0.0619090236723423,
+    0.11480986326932907
+   ],
+   [
+    -0.032627131789922714,
+    -0.0422971248626709,
+    -0.05305669829249382
+   ]
+  ],
+  "side_ang": [
+   14,
+   53
+  ]
+ },
+ "view_shapes": {
+  "x_proflift_l": [
+   92.11,
+   26.5,
+   26.6
+  ],
+  "x_proflift_r": [
+   -92.74,
+   14.739999999999995,
+   32.239999999999995
+  ],
+  "x_fareye_n": [
+   50,
+   4,
+   10
+  ],
+  "x_fareye_p": [
+   -53,
+   3,
+   9
+  ],
+  "x_neck_p": [
+   57,
+   13,
+   24
+  ],
+  "x_neck_n": [
+   -57,
+   13,
+   24
+  ],
+  "x_lockseat_r": [
+   -92.74,
+   29.739999999999995,
+   38.239999999999995
+  ],
+  "x_sideburn_r": [
+   -92.74,
+   14.239999999999995,
+   26.14
+  ],
+  "x_nest_r": [
+   -64.25,
+   0,
+   5.75
+  ],
+  "x_hold_curl_r": [
+   -59.736,
+   0,
+   4.749
+  ],
+  "x_temple_curls_r": [
+   -88,
+   18.400000000000006,
+   22
+  ],
+  "x_temple_under_r": [
+   -88,
+   11,
+   22
+  ],
+  "x_temple_seat_r": [
+   -71,
+   0.45,
+   5
+  ],
+  "x_crown_settle_r": [
+   -90,
+   14,
+   20.400000000000006
+  ],
+  "x_hide_right_curls": [
+   90,
+   93,
+   115
+  ]
+ },
+ "JadeLashPaint_Brow": {
+  "render_priority": -2,
+  "shell_lit": 1.0,
+  "sh": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    0.16583962738513947,
+    0.17721229791641235,
+    0.1886565387248993
+   ],
+   [
+    0.03985592722892761,
+    0.00857232790440321,
+    -0.03507757559418678
+   ],
+   [
+    0.14246968924999237,
+    0.156021386384964,
+    0.15929658710956573
+   ],
+   [
+    -0.02266806550323963,
+    0.00899127870798111,
+    0.029148122295737267
+   ],
+   [
+    -0.06214122101664543,
+    0.05037549510598183,
+    0.10618691146373749
+   ],
+   [
+    0.1372103989124298,
+    0.18083220720291138,
+    0.22453801333904266
+   ],
+   [
+    -0.02778255008161068,
+    0.0619090236723423,
+    0.11480986326932907
+   ],
+   [
+    -0.032627131789922714,
+    -0.0422971248626709,
+    -0.05305669829249382
+   ]
+  ]
+ },
+ "JadeSkinPaint": {
+  "ovl_on": 1
+ },
+ "JadeLashPaint_Lid": {
+  "shell_lit": 1.0,
+  "sh": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    0.16583962738513947,
+    0.17721229791641235,
+    0.1886565387248993
+   ],
+   [
+    0.03985592722892761,
+    0.00857232790440321,
+    -0.03507757559418678
+   ],
+   [
+    0.14246968924999237,
+    0.156021386384964,
+    0.15929658710956573
+   ],
+   [
+    -0.02266806550323963,
+    0.00899127870798111,
+    0.029148122295737267
+   ],
+   [
+    -0.06214122101664543,
+    0.05037549510598183,
+    0.10618691146373749
+   ],
+   [
+    0.1372103989124298,
+    0.18083220720291138,
+    0.22453801333904266
+   ],
+   [
+    -0.02778255008161068,
+    0.0619090236723423,
+    0.11480986326932907
+   ],
+   [
+    -0.032627131789922714,
+    -0.0422971248626709,
+    -0.05305669829249382
+   ]
+  ],
+  "side_ang": [
+   12,
+   19
+  ]
+ },
+ "Charlie_Twill": {
+  "_shader": "paint_eye_bf",
+  "back_mul": 0.4
+ },
+ "JadeEyePaint_Orbit_L": {
+  "_shader": "c5_orbital_lid_packed",
+  "side": 1,
+  "render_priority": 3,
+  "clearance": 0.009,
+  "debug_mode": 0.0
+ },
+ "JadeEyePaint_Orbit_R": {
+  "_shader": "astra_orbital",
+  "side": -1,
+  "render_priority": 3,
+  "clearance": 0.009,
+  "debug_mode": 0.0
+ },
+ "JadeLashPaint_Angled": {
+  "side_ang": [
+   10,
+   20
+  ]
+ },
+ "JadeEyePaint_LegacyJadeLashPaint": {
+  "fade_mode": 1,
+  "norm_mode": 2,
+  "pitch_w": 0.5,
+  "card_push": -0.003,
+  "push_fade": [
+   6,
+   12
+  ],
+  "card_push_hi": 0.001,
+  "side_mode": 1,
+  "side_ang": [
+   26.5,
+   26.6
+  ],
+  "_shader": "astra_lash"
+ },
+ "JadeEyePaint_LegacyJadeLashPaint_Angled": {
+  "fade_mode": 1,
+  "norm_mode": 2,
+  "pitch_w": 0.5,
+  "card_push": -0.003,
+  "push_fade": [
+   6,
+   12
+  ],
+  "card_push_hi": 0.001,
+  "side_mode": 1,
+  "side_ang": [
+   13,
+   22
+  ],
+  "_shader": "astra_lash"
+ },
+ "JadeEyePaint_LegacyJadeEyePaint": {
+  "_shader": "astra_globe"
+ },
+ "JadeEyePaint_OrbitEnvelope_L": {
+  "_shader": "astra_envelope",
+  "side": 1,
+  "render_priority": 1
+ },
+ "JadeEyePaint_OrbitEnvelope_R": {
+  "_shader": "astra_envelope",
+  "side": -1,
+  "render_priority": 1
+ },
+ "JadeSkinPaint_Lip": {
+  "_shader": "paint_lip_native",
+  "_shape_uniform": "x_smile"
+ },
+ "JadeSkinPaint_Decal": {
+  "_shader": "paint_lip_native",
+  "_shape_uniform": "x_smile"
+ },
+ "JadeSkinPaint_Bag": {
+  "_shader": "paint_lip_native",
+  "_shape_uniform": "x_smile"
+ },
+ "JadeSkinPaint_SingLip": {
+  "_shader": "paint_lip_native",
+  "_shape_uniform": "x_smile"
+ },
+ "JadeSkinPaint_Commissure": {
+  "_shader": "paint_lip_native",
+  "_shape_uniform": "x_smile"
+ },
+ "xcc_hide": {
+  "Charlie_Charcoal_Proxy": "/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/masks_h/hide_Charlie_Charcoal_Proxy.png",
+  "Charlie_Denim_Proxy": "all"
+ },
+ "XCC_Tee": {
+  "wrap": 0.5,
+  "spec_amount": 0.0,
+  "env_specular": 0.04,
+  "roughness": 1.0,
+  "fuzz_amount": 0.06
+ },
+ "XCC_Denim": {
+  "wrap": 0.4,
+  "spec_amount": 0.01,
+  "env_specular": 0.03,
+  "roughness": 1.0,
+  "fuzz_amount": 0.03
+ },
+ "XCC_Boots": {
+  "wrap": 0.3,
+  "spec_amount": 0.08,
+  "env_specular": 0.05,
+  "roughness": 0.75
+ }
+}

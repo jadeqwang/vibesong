@@ -140,3 +140,25 @@ Judge whole body + turntable first, then close-ups. Licences -> docs/credits_mod
   (keeps the fitted widths). garments_h = drape(garments_g, tee 60 it, lam .5, 4 mm, lowpass 400). tex/tee_p4.png re-projected
   on garments_h (stretched sleeves), spec_c4.json -> build/xcc12.glb, masks_h, look_xcc_h.json.
 - RESUME: candidate = xcc12 (garments_h + spec_c4 + look_xcc_h). Compare view/close12.jpg (xcc12 4 views + xcc11 front/q34).
+- JUDGED (judge12/, judgesheet.py, drawing in the middle, both orders, fresh agents): xcc12 beats the pin in every view and the
+  turntable, 10/10 votes at confidence 5. Shared flaws: (1) boots melted/no laces (interim toigo; need the real work boot),
+  (2) tee reads glossy and lumpy, clings to chest, (3) ragged sleeve/hem edges and dark gaps at the right side seam /
+  right thigh (yaw 315). Diagnosing (3) with build/xcc12dbg.glb (flat colours, single-sided, proxy hidden all) -> view/dbg12.jpg.
+- C8 AUDIT xcc12 (audit_xcc12.log, metric/out/xcc12/c8_audit.json, view/c8diff.jpg): pixel maxdiff inside the metric crop = 0 in 10/13
+  views; high_front (12061 px, rows 736-816), profile_r (71 px, rows 722-726), q34_high (347 px, rows 721-729) change ONLY tee pixels
+  at the crop's bottom edge (the pin's crop already contains the proxy shirt there). No face/skin/hair/cap pixel changes.
+  pinref (pin re-rendered by my copy) == official pin renders except 4 expr views (maxdiff <= 8, render noise).
+  Score rows: 0/13 identical, but all deltas ~1e-5..1e-4 incl. views with 0 crop pixels changed -> testing scorer determinism by
+  re-scoring the official pin renders as tag xcc_pinrescore.
+- look_xcc_h2/look_xcc_i: matte per-material entries (XCC_Tee like Charcoal_Proxy: spec 0, env_spec .04, rough 1, fuzz .06; denim;
+  boots) -> fixes the glossy read (film_soft default spec .05 / env .2).
+- garments_i = drape(garments_g, 150 it, lowpass 1500) + tex/tee_p5 (hp 1.5), spec_c5 -> build/xcc13.glb, masks_i, look_xcc_i.json.
+- RESUME: candidate xcc13. Pending: view/close13.jpg + view/tt13.jpg, rescore noise result, then milestone report.
+- C8 resolved baseline: recorded pin scores differ from a re-score of the SAME official pin renders by ~1e-5 (tag xcc_pinrescore).
+  xcc12 vs re-scored pin: LPIPS identical in 10/13 rows; profile_r +3.7e-5 (71 tee px at crop bottom); q34_smile/q34_sing 1e-6/3e-6
+  (render noise of my godot copy: pinref vs official maxdiff <= 8 in 4 expr views). lm/lm_med shift <= .043 (whole-image mediapipe
+  sees the tee; values .39-1.55 %, far from bars). c8_audit.json (vs re-score) + c8_audit_vs_recorded_pin.json.
+- xcc13: matte look killed the gloss AND the back dome (it was env specular on film_soft defaults). Debug build (flat colours,
+  single-sided) shows no dark strips -> they were texture: UV-island borders dark (black atlas bleed) -> texclamp.py (lum clamp +
+  24 px edge padding) -> tex/*_p6.png, spec_c6.json -> build/xcc14.glb (garments_i, look_xcc_i).
+- RESUME: candidate xcc14. Next: view/tt14.jpg; re-judge xcc14 vs xcc12 (turntable + panels); milestone report.
