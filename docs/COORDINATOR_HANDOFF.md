@@ -1,5 +1,7 @@
 # START HERE (2026-12-06 23:45): read docs/handoff_2026-12-06_evening.md first (pins Jade r34x1 / Max aw4w / Charlie p19e3; Astra running on Charlie fringe; open decisions for Jade).
 
+- 07:15 12-07: MAX r23x1 DELIVERED (r22x1 + Astra aw8lash (7/8 blink: whole head 24-0-6, strips 18-0) + aw8mid (5/8: 11-0-16, strips 7-0-11)); aw8edge/aw8corner invisible, switched off. Backup r23/godot_backup_pre_aw8*. Pins: Jade r37x1 / Max r23x1 / Charlie p27x1.
+
 - 06:50 12-07: CHARLIE p27x1 DELIVERED (Astra aE53 left upper-lid crease + lashes 62-76: whole head 0-0-23 tie, 2x 23-1, motion 0-0-3; LPIPS +0; shader c5_orbital_lid_packed installed, backup tmp/p27/godot_pre_p27). aM5H mouth NOT delivered (closed-lip orbit pin 31-1: paler broken parting line; smile notch fix won 5-1) -> queue 8 retry. Pins: Jade r37x1 / Max r22x1 / Charlie p27x1.
 
 - 06:10 12-07: MAX r22x1 DELIVERED (Astra aw7j 45-deg far closed lid: whole head 40-0-20, 2x 47-0-13, blink strips 6-0; 60 deg and open eyes pixel-identical). Backup r22/godot_backup_pre_aw7*. Pins: Jade r37x1 / Max r22x1 / Charlie p26x1. Astra on Charlie 8+9b; Max item 13 queued.
