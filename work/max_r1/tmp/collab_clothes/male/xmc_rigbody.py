@@ -13,7 +13,7 @@ sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/male'); import xmc_skel as xs
 xmc_glb.NC['MAT4'] = 16
 from scipy.spatial import cKDTree
-IN, RIG, OUT = sys.argv[1:4]; P = dict(z0=1.30, z1=1.36, dy=0.0, dx=0.0, base='', grow=0.0, split=1.0)
+IN, RIG, OUT = sys.argv[1:4]; P = dict(z0=1.30, z1=1.36, dy=0.0, dx=0.0, base='', grow=0.0, split=1.0, attach=0.0, ra0=1.37, ra1=1.40, s=0.0, dz=0.0, smooth=0.0)
 for kv in sys.argv[4:]:
     k, v = kv.split('='); P[k] = v if k == 'base' else float(v)
 g = GLB(IN); pr = g.J['meshes'][0]['primitives'][0]; assert g.J['meshes'][0]['name'] == 'Body'
@@ -29,11 +29,17 @@ BASE = P['base'] or IN.replace('.glb', '_base.npz')
 Bv = np.load(BASE)['Body/V'].astype(float); dmap, imap = cKDTree(Bv).query(Pg); inb = (imap < NB) & (dmap < 5e-4)
 # --- similarity: scale about the floor, x/y shift from the neck tube at the seam (same base indices in both)
 floor = V[:, 2].min()
-s = (JB['Neck'][2] - floor) / RH[rn.index('Neck')][2]
+s = P['s'] or (JB['Neck'][2] - floor) / RH[rn.index('Neck')][2]
 Ms = M * s; RHs = RH * s; Ms[:, 2] += floor; RHs[:, 2] += floor
-ring = inb & (V[:, 2] > P['z0'] + 0.01) & (V[:, 2] < P['z1']) & (np.abs(V[:, 0]) < 0.06)
-bi = imap[ring]
-sh = np.r_[(V[ring, :2] - Ms[bi, :2]).mean(0) + np.array([P['dx'], P['dy']]), 0.0]
+if P['attach']:
+    # round 3c (standard practice): put the head ON the body's own neck: align the MPFB upper-neck ring (same vertex indices)
+    # with Max's upper-neck ring under the jaw in x, y AND z; the body keeps its natural neck length below it
+    ring = inb & (V[:, 2] > P['ra0']) & (V[:, 2] < P['ra1']) & (np.abs(V[:, 0]) < 0.07)
+    bi = imap[ring]; sh = (V[ring] - Ms[bi]).mean(0) + np.array([P['dx'], P['dy'], P['dz']])
+else:
+    ring = inb & (V[:, 2] > P['z0'] + 0.01) & (V[:, 2] < P['z1']) & (np.abs(V[:, 0]) < 0.06)
+    bi = imap[ring]
+    sh = np.r_[(V[ring, :2] - Ms[bi, :2]).mean(0) + np.array([P['dx'], P['dy']]), 0.0]
 Ms = Ms + sh; RHs = RHs + sh
 # --- blend weight per glb vertex: 1 = MPFB, 0 = Max original
 sm = lambda t: (lambda c: c * c * (3 - 2 * c))(np.clip(t, 0, 1))
@@ -49,8 +55,22 @@ if um.any():
     kd = cKDTree(V[inb]); dd, ii = kd.query(V[um], k=8); iw = 1 / np.maximum(dd, 1e-4); iw /= iw.sum(1, keepdims=True)
     D[um] = (D[inb][ii] * iw[:, :, None]).sum(1)
 w[w < 1e-4] = 0
-NV = V + w[:, None] * D
-moved = w > 0
+E = w[:, None] * D
+if P.get('smooth', 40) > 0:
+    # round 3c: harmonic smoothing of the seam displacement inside the band (pure head w=0 and pure body w=1 fixed): per-index
+    # blending of two different necks (+ IDW for the head-edited verts) folded a few neck-side triangles
+    key = np.unique(np.round(V, 6), axis=0, return_inverse=True)[1].ravel(); K = key.max() + 1
+    from scipy.sparse import coo_matrix
+    e = np.r_[np.c_[key[F[:, 0]], key[F[:, 1]]], np.c_[key[F[:, 1]], key[F[:, 2]]], np.c_[key[F[:, 2]], key[F[:, 0]]]]
+    Adj = coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(K, K)).tocsr(); Adj = ((Adj + Adj.T) > 0).astype(float)
+    deg = np.asarray(Adj.sum(1)).ravel() + 1e-9
+    Ek = np.zeros((K, 3)); np.add.at(Ek, key, E); cnt = np.bincount(key, minlength=K)[:, None]; Ek /= np.maximum(cnt, 1)
+    wk = np.zeros(K); np.maximum.at(wk, key, w); free = (wk > 0) & (wk < 1)
+    for _ in range(int(P.get('smooth', 40))):
+        En = (Adj @ Ek) / deg[:, None]; Ek[free] = En[free]
+    E = Ek[key]
+NV = V + E
+moved = (w > 0) | (np.abs(E).sum(1) > 0)
 assert NV[~moved].tolist() == V[~moved].tolist()
 assert (V[moved & (z > P['z1'] + 0.006), :]).size == 0, 'moved above the seam'
 # --- weights: MPFB rig weights (by name) blended with the original by w
@@ -128,7 +148,7 @@ if MAXBODY is not None:
 # --- report
 fn0 = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
 JBn = {jn[k]: bl(newG[j][None, :3, 3])[0] for k, j in enumerate(sk['joints'])}
-rep = dict(maxbody_tris=(0 if MAXBODY is None else int(len(MAXBODY['F']))), body_tris_kept=(int(len(F)) if MAXBODY is None else int(len(Fb))), params=P, scale=float(s), shift_xy=sh[:2].round(4).tolist(), mapped=int(inb.sum()), moved=int(moved.sum()),
+rep = dict(feet_above_floor_cm=round(float((Ms[:, 2].min() - floor) * 100), 2), maxbody_tris=(0 if MAXBODY is None else int(len(MAXBODY['F']))), body_tris_kept=(int(len(F)) if MAXBODY is None else int(len(Fb))), params=P, scale=float(s), shift_xy=sh[:2].round(4).tolist(), mapped=int(inb.sum()), moved=int(moved.sum()),
            zmax_moved=float(z[moved].max()), max_disp=float(np.linalg.norm(NV - V, axis=1).max()), bbox_clipped=grew.tolist(),
            joints={n: np.round(JBn[n], 4).tolist() for n in ('Hips', 'Spine2', 'Neck', 'Head', 'LeftShoulder', 'LeftArm', 'RightArm', 'LeftForeArm', 'LeftUpLeg', 'LeftFoot')},
            shoulder_joint_spacing=float(JBn['LeftArm'][0] - JBn['RightArm'][0]), kept_bones=sorted(KEEP))

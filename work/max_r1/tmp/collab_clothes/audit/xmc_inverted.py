@@ -52,6 +52,7 @@ def inverted(X, J):
     area = np.linalg.norm(n, axis=1) > 1e-10
     inv = ((n * sn).sum(1) / np.maximum(np.linalg.norm(n, axis=1) * np.linalg.norm(sn, axis=1), 1e-12) < -0.2) & area
     zA = J['LeftArm'][1]; box = (np.abs(c[:, 0]) > 0.04) & (np.abs(c[:, 0]) < 0.30) & (c[:, 1] > zA - 0.12) & (c[:, 1] < zA + 0.12)
+    if 'where' in sys.argv[-1:]: print('  folded tri centres (glTF x,y,z):', np.round(c[inv & box], 3)[:20].tolist())
     return int((inv & box & (c[:, 0] > 0)).sum()), int((inv & box & (c[:, 0] < 0)).sum())
 X0, J0 = skin({})
 res = {'rest': inverted(X0, J0)}

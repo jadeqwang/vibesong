@@ -114,3 +114,16 @@ Also found (round 3, before 3b): shirt shoulders lopsided 2-3 cm in the A-pose =
   (arms 46 deg down, forearms bent fwd 55 deg rel. to the old rest, legs 9 deg out); Neck/Head unchanged.
 - NEXT: Godot sheet (bodysheet r24x1,xmc31,xmc42,charlie) + shoulder close-ups; report the body milestone; then refit garments onto xmc42
   (garment scripts read meshes[0] Body only -> need Body+MaxBody combined).
+
+## RESUME (round 3c: neck, current) 2026-12-07
+Jade: neck abnormally long + shoulders below the turnaround's. Standard practice: head sits ON the body's natural neck; move the body, not the neck.
+- male/xmc_rigbody.py new params: attach=1 (align MPFB upper-neck ring z 1.37-1.40 to Max's in x,y,z), s= (fixed scale), dz=, smooth=N (harmonic seam-displacement smoothing; fixed the neck-side folds).
+- Rig k = rig h + measure-napetowaist-dist-incr .24 + measure-waisttohip-dist-incr .24 (torso lengthened, no scaling) -> feet on floor.
+- build/xmc45.glb = r24x1 + rig k, attach=1 s=0.9418 z0=1.345 z1=1.40 dz=-0.008 smooth=80. Body raised ~3.5 cm.
+  chin->shoulder line front 4.5 cm (drawing 4.8, xmc42 7.6); nape->shoulder back 7.3 (drawing 6.3, xmc42 10.4)
+  shoulder-top offset (audit/xmc_shtop.py, + = body below drawing): front -0.2/-0.4, back +1.1/+0.9, q34 -1.0/+1.5 (xmc42: +2.8, +4.1, +2.1/+4.5)
+  bideltoid 1.95 hh, trap 26, 6.95 hh tall, chin-crotch/crotch-floor .90 (drawing .90). Folds rest 0/1.
+  Head proof: face pixels identical above the jaw; CELLS 37/39 (q34_l/r lpips .0604/.0607 vs bar .06): raised shoulders + neck enter the head frames.
+- OPEN: seam band under the jaw looks crumpled (texture compressed) + ridge at the back of the neck in profile (audit/xmc45_neck_renders.jpg). Fix next, then trims/refit.
+- Sheets: audit/xmc45_ba_overlay.jpg, audit/xmc45_neck_closeup.jpg, audit/xmc45_neck_renders.jpg. Tools: audit/xmc_neck.py (auto, unreliable), audit/xmc_shtop.py.
+- Arm check done (no trim: shoulder->wrist 1.98 hh vs drawing 2.0-2.1; overreach was lateral from the shared pose + width).
