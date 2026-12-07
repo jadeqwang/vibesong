@@ -54,3 +54,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Charlie xcc_b12: MPFB own rig, shoulders within 1 cm all views, bust gone, 0 folds, face identical 39/39. Garment refit running. Page v15.
 - Jade: neck join should be a rigid DOCKING (match head neck ring to body neck loop, same size/shape), no notch. Both agents told: rigid ICP/Procrustes dock of body+skeleton, short loft only. If Opus fails -> hand to Astra or Fable (Jade approved).
 - Page split: approvals = open decisions only (D1, B2); FYI pictures on docs/pages/clothes_progress_local (newest only).
+- Max dock: rigid xmc57 trades profile stack (chest 12 mm back) for join; both xmc55/57 still show ring/crease + tone band. Sent: keep torso, pivot body neck at its base to meet head ring, radial taper, wider tone feather; else Fable/Astra.
