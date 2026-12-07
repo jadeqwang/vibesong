@@ -71,6 +71,18 @@ Pin: r24x1. Milestones to report: male torso done / garments fitted / guitar pos
   Head guard tool: audit/xmc_cells.py (bar primary cells from page/publish.py) -> r24x1 39/39, xmc5 39/39.
   Judges round j2: judge/j2 (xmc11b vs xmc22, packs AB/BA, key.json); 4 fresh sonnet judges dispatched.
 
-## RESUME (phase 2, current)
+## RESUME (phase 2, superseded by round 3)
 CANDIDATE round 2: build/xmc22.glb. Rebuild: xmc_crisp.py build/xmc5.glb garm/xmc_suit_fit.npz garm/xmc_suit_crisp.npz -> xmc_straight.py ... garm/xmc_suit_crisp2.npz -> xmc_tex.py garm/xmc_suit_crisp2.npz garm/tex -> xmc_dress.py build/xmc5.glb garm/xmc_suit_crisp2.npz garm/xmc_shoes_max2.npz build/xmc22.glb
 NEXT: judge tally (judge/j2), ROM renders audit/out/xmc22/rom (log audit/run22r.log), head scored render + xmc_score + xmc_cells on the handed-back glb, then report to the coordinator.
+
+## RESUME (round 3, current: clean male body transplant)
+- Coordinator round 3: replace the edited female torso with a clean MPFB male below the neck; head pixel-identical; sheet; then refit garments + round-2 fixes.
+- male/xmc_male_body.py (CPU Blender MPFB): `blender -b --offline-mode --factory-startup -P male/xmc_male_body.py -- OUT.npz ['{"weight":..}']` -> OUT.npz + OUT_settings.json (exact sliders).
+  - a: gender 1, age .5, muscle .45, weight .42, asian 1, no extra targets (height 1.629 before scale).
+  - b: same but weight .36, muscle .50  <- preferred (slimmer, flatter chest).
+- male/xmc_transplant.py IN.glb MALE.npz OUT.glb [z0 z1]: glb->base NN map via build/r24x1_base.npz, neck-ring scale (0.9765), per-joint Procrustes, smoothstep band z0..z1, asserts nothing moves above z1 (zmax_moved 1.2348), bbox clipped.
+  - build/xmc30.glb = r24x1 + male a, band 1.12-1.235.
+  - build/xmc31.glb = r24x1 + male b, band 1.17-1.235  <- candidate body.
+- Body sheet: audit/body_sheet_xmc31.jpg (r24x1 | xmc5 | xmc30 | xmc31 | Charlie p29x1 ref). bodysheet.py cols now y0/45/90/180 + torso.
+- Head proof xmc31: run_audit scored+orbit, maxdiff vs r24x1 (audit/out/xmc31_*_diff.json), score_pair -> scores_head.json, xmc_cells (need 39/39).
+- Next: refit garments onto xmc31 (transfer -> shirtfit sh_out=.012 -> crisp -> straight -> tex -> shoes -> dress BODY=build/xmc31.glb), judge vs xmc23, ROM (audit/rom.json). Guitar on hold.
