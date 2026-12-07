@@ -1,0 +1,11 @@
+Charlie fringe, item 7e (approved full access). Read the newest cover-24 and cover-25 HANDOFF lines in engine/checkpoints/charlie_char_r1.md and docs/astra_queue.md items 7d/7e first.
+
+STATUS: the pin is now p25x1 = p19e3 + the collaborator's ear textures xc09 (texture-only, both ears; whole head 32-0). Your aF356 RIGHT side has won every time (cover 24: R070-R100 13-0, right motion 3-0; cover 25 again: right motion 3-0, R075 expressions). Every LEFT redo has lost (aF356 left, aF4L left: pin 18-3 near profile, left motion 0-3; tells: a dark see-through mass over the brow tail, the brow pops during the turn, a blocky jagged sideburn end). Cover 25's comparison: work/charlie_r1/tmp/p25/look_L_pin_356_p25a.jpg.
+
+TASK: a ship candidate aF5R = the pin p25x1 + aF356's RIGHT side only. The LEFT side must stay the pin's. In 7d you found pixel-exact separation impossible from the source builds; this time aim for near-exact: report the max and the count of changed pixels on left-side views (L000-L180 x3 pitches and the L expressions) vs p25x1, and explain any remaining left diffs (shared meshes, gates, the 55-66 hand-over). If a left change is unavoidable, prefer whichever variant keeps the left brow fully visible. Rebuild on p25x1's textures (the xc09 ear textures must be kept exactly; the freckle texels must be unchanged).
+
+GATES: 39/39 primary cells, LPIPS no worse than +.002 vs p25x1. Judge yourself at WHOLE-HEAD 640 px first: right 55-100 x3 pitches + right expressions at 75 vs p25x1, and the left views to confirm no visible change; plus motion strips 60-80 both sides. Use cover 25's prompts (tmp/p25/jp_*.txt) with the drawing.
+
+Tag prefix aF5*, folder work/charlie_r1/tmp/astra_fringe5. godot/render.sh takes the GPU lock itself. Isolated Godot copy; don't edit the shared project, delivered glbs or pin files. A collaborator's clothes agent works in work/charlie_r1/tmp/collab_clothes; leave it alone. Never send real photos to any model.
+
+DELIVERABLE: work/charlie_r1/ASTRA_FRINGE5_REPORT.md: tag, recipe (byte-identical rebuild), the left-side diff audit, scores, whole-head sheets, motion strips, and a position-balanced blind pack for Opus. Don't deliver; Opus judges.
