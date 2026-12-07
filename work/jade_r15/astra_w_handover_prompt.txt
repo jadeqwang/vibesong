@@ -1,0 +1,16 @@
+Follow-up on YOUR eye candidate aG39 (Jade eyes, approved full access). Opus lead r35 judged aG39 against pin r34x1 and did NOT deliver it. Read the newest r35 lines in engine/checkpoints/jade_char_r15.md and docs/astra_queue.md items 10 and 10c first. r35's packs and judge files are in work/jade_r15/tmp/r35_lead/.
+
+RESULT OF JUDGING (whole head 640 px, fresh Opus judges, both A/B orders):
+- LOST overall: left 4-19-16, right 1-22-13, expressions 0-16 (surprised 0-12).
+- The upper-lid corrective reads "heavy, hooded, sleepy" at every 40-77 deg view and in every expression.
+- The 41% iris-art blend reads "lighter, muddier brown"; judges prefer the pin's dark iris (closer to the drawing). This was the reason they gave most.
+- R 79-84 the iris reads "pale grey, glassy".
+- The ONLY views it won in both orders were L079 p-15, L080 p0, L081 p0 and L084 p-15: the LEFT 79-81 HAND-OVER (darker, crisper iris).
+
+TASK (10c): a candidate that is the pin r34x1 PLUS ONLY the left 79-81 hand-over fix (the incoming card seated 5.25 mm deeper with the 0.25 mm lateral shift, the pitch fit, and the 1.45 deg transition at 79.2). NO upper-lid corrective (shape weights off), NO iris art blend (the pin's iris texture exactly), nothing on the right side unless it is the matching hand-over and it is free of the grey/glassy look. Check that the transition stays dark and crisp without the iris blend. Leave the scleral shadow terms off.
+
+GATES: 39/39 primary cells, LPIPS no worse than +.002. Outside L 74-92 deg the renders should match r34x1 pixel for pixel; prove it. Judge yourself at WHOLE-HEAD 640 px first, L 74-92 at pitches -15/0/+15 plus the expressions at L80, against r34x1 and aG39. Then 2x crops and a 0.1-deg sweep 77.5-81.5.
+
+Use tag prefix aH* and folder work/jade_r15/tmp/astra_handover. Use godot/render.sh (it takes the GPU lock itself). Isolated Godot copy only; hand any runtime change back as a patch against the live aJ21 runtime. Don't edit delivered glbs, pin files or the shared project. Don't touch hair, skin, jacket or any other part of Jade. Never send real photos to any model.
+
+DELIVERABLE: work/jade_r15/ASTRA_HANDOVER_REPORT.md with the candidate tag, recipe, patch, scores, a pixel-equality proof outside 74-92, whole-head sheets, motion numbers and a position-balanced blind pack for Opus. Don't deliver; Opus judges.
