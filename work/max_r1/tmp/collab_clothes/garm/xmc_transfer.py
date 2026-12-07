@@ -11,7 +11,7 @@ BODY, OUT = sys.argv[1], sys.argv[2]; CLEAR = 0.004
 KW = dict(a.split('=', 1) for a in sys.argv[3:])
 Z = np.load(KW.get('src', f'{D}/garm/xmc_suit_mh.npz'), allow_pickle=True)
 BV, BT, SV = Z['BV'], Z['BT'], Z['SV']; SF = list(Z['SF']); SUV = list(Z['SUV'])
-FB = np.load(f'{D}/torso/base/xmc_fb_clamp.npz')['V']
+import os; FB = np.load(os.environ.get('XMC_FB', f'{D}/torso/base/xmc_fb_clamp.npz'))['V']   # round 3c: XMC_FB = fit body of the build (xmc_tbody.py)
 mh = trimesh.Trimesh(BV, BT, process=False); mx = trimesh.Trimesh(FB, BT, process=False)
 # suit vertex normals (polygon fan)
 stri = np.array([(f[0], f[k], f[k + 1]) for f in SF for k in range(1, len(f) - 1)])

@@ -9,7 +9,7 @@ D = '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes'
 BODY, OUT = sys.argv[1], sys.argv[2]; KW = dict(a.split('=', 1) for a in sys.argv[3:]); CLEAR = 0.002
 Z = np.load(f'{D}/garm/xmc_shoes_mh.npz', allow_pickle=True)
 BV, BT, SV = Z['BV'], Z['BT'], Z['SV']; SF = [list(map(int, f)) for f in Z['SF']]; SUV = [np.array(u, float) for u in Z['SUV']]
-FB = np.load(f'{D}/torso/base/xmc_fb_clamp.npz')['V']
+import os; FB = np.load(os.environ.get('XMC_FB', f'{D}/torso/base/xmc_fb_clamp.npz'))['V']   # round 3c: XMC_FB = fit body of the build (xmc_tbody.py)
 def sim(A, B):   # Umeyama similarity A->B
     ma, mb = A.mean(0), B.mean(0); a, b = A - ma, B - mb
     U, S, Vt = np.linalg.svd(b.T @ a); d = np.sign(np.linalg.det(U @ Vt)); E = np.diag([1, 1, d])

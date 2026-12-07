@@ -8,12 +8,14 @@
 #    the rest pose is now MPFB's A-pose -> shot pose dicts written for the old T-pose rest must go through male/xmc_posefix.py
 #  - bbox of the Body POSITION accessor never grows (Godot quantisation)
 # usage: xmc_rigbody.py IN.glb RIG.npz OUT.glb [z0=1.30 z1=1.36 dy=0 dx=0 base=PATH]
-import sys, json, numpy as np, trimesh
+import sys
+from scipy.spatial.transform import Rotation as Rot
+import json, numpy as np, trimesh
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/torso/tools'); import xmc_glb; from xmc_glb import GLB
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/male'); import xmc_skel as xs
 xmc_glb.NC['MAT4'] = 16
 from scipy.spatial import cKDTree
-IN, RIG, OUT = sys.argv[1:4]; P = dict(z0=1.30, z1=1.36, dy=0.0, dx=0.0, base='', grow=0.0, split=1.0, attach=0.0, ra0=1.37, ra1=1.40, s=0.0, dz=0.0, smooth=0.0, uvres=0.0, uvw=0.05, uvd=0.015, tzb=0.0, loft=0.0, smv=0.0, tex='')
+IN, RIG, OUT = sys.argv[1:4]; P = dict(z0=1.30, z1=1.36, dy=0.0, dx=0.0, base='', grow=0.0, split=1.0, attach=0.0, ra0=1.37, ra1=1.40, s=0.0, dz=0.0, smooth=0.0, uvres=0.0, uvw=0.05, uvd=0.015, tzb=0.0, loft=0.0, smv=0.0, tex='', dock=0.0, dockrep=0.0, docklam=0.02)
 for kv in sys.argv[4:]:
     k, v = kv.split('='); P[k] = v if k in ('base', 'tex') else float(v)
 g = GLB(IN); pr = g.J['meshes'][0]['primitives'][0]; assert g.J['meshes'][0]['name'] == 'Body'
@@ -41,6 +43,40 @@ else:
     bi = imap[ring]
     sh = np.r_[(V[ring, :2] - Ms[bi, :2]).mean(0) + np.array([P['dx'], P['dy']]), 0.0]
 Ms = Ms + sh; RHs = RHs + sh
+DOCK = {}
+if P['dock'] or P.get('dockrep', 0):
+    # round 3c "docking": rigid-align the body's neck tube to the head's fixed seam ring (z1..z1+8 mm), point-to-plane ICP with
+    # 4 DOF (tilt rx, ry + horizontal tx, ty about the ring centre); a tube can't fix vertical slide/spin, so the shoulder-fit
+    # height is kept. Reports the ring residual before/after.
+    import trimesh
+    BF = np.load('/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/torso/base/xmc_fb_clamp.npz')['F']
+    Qm = (V[:, 2] >= P['z1']) & (V[:, 2] < P['z1'] + 0.008)
+    c0 = V[Qm & (np.abs(V[:, 0]) < 0.08)].mean(0); Qm &= np.linalg.norm(V[:, :2] - c0[:2], axis=1) < 0.075
+    Q = V[Qm]; cz = c0.copy()
+    nz = (np.abs(Ms[BF].mean(1)[:, 2] - P['z1']) < 0.04) & (np.abs(Ms[BF].mean(1)[:, 0]) < 0.10)
+    def resid(Mx):
+        tm = trimesh.Trimesh(Mx, BF[nz], process=False); cp, d, t = trimesh.proximity.closest_point(tm, Q)
+        sgn = np.sign(((Q - cp) * tm.face_normals[t]).sum(1)); return cp, d * sgn, tm.face_normals[t]
+    cp, d0, _ = resid(Ms); Rtot = np.eye(3); ttot = np.zeros(3)
+    if P['dock']:
+        for it in range(30):
+            cp, d, n = resid(Ms)
+            # minimise sum (n . (R p + t - q))^2 linearised: R ~ I + [w]x, w = (rx, ry, 0), t = (tx, ty, 0); p about cz
+            pc = cp - cz; Jr = np.cross(pc, n)      # d/dw of n.(w x p) = (p x n)
+            Aj = np.c_[Jr[:, 0], Jr[:, 1], n[:, 0], n[:, 1]]; b = ((Q - cp) * n).sum(1)
+            lam = P.get('docklam', 0.02)    # tilt is weakly constrained by a tube: damp it (Tikhonov), cap the total at 6 deg
+            x = np.linalg.solve(Aj.T @ Aj + np.diag([lam, lam, 1e-6, 1e-6]) * len(Aj), Aj.T @ b)
+            tot = Rot.from_matrix(Rot.from_rotvec([x[0], x[1], 0]).as_matrix() @ Rtot).as_rotvec()
+            if np.linalg.norm(tot) > np.radians(6): x[:2] = 0
+            Rm = Rot.from_rotvec([x[0], x[1], 0]).as_matrix(); tt = np.array([x[2], x[3], 0])
+            Ms = (Ms - cz) @ Rm.T + cz + tt; RHs = (RHs - cz) @ Rm.T + cz + tt
+            Rtot = Rm @ Rtot; ttot = Rm @ ttot + tt
+            if np.abs(x).max() < 1e-6: break
+    cp, d1, _ = resid(Ms)
+    DOCK = dict(ring_verts=int(Qm.sum()), before_mm=dict(rms=round(float(np.sqrt((d0 ** 2).mean()) * 1000), 2), mean=round(float(d0.mean() * 1000), 2), max=round(float(np.abs(d0).max() * 1000), 2)),
+                after_mm=dict(rms=round(float(np.sqrt((d1 ** 2).mean()) * 1000), 2), mean=round(float(d1.mean() * 1000), 2), max=round(float(np.abs(d1).max() * 1000), 2)),
+                rot_deg=round(float(np.degrees(np.linalg.norm(Rot.from_matrix(Rtot).as_rotvec()))), 2), shift_mm=(np.round(ttot * 1000, 1)).tolist())
+    print('DOCK', DOCK)
 # --- blend weight per glb vertex: 1 = MPFB, 0 = Max original
 sm = lambda t: (lambda c: c * c * (3 - 2 * c))(np.clip(t, 0, 1))
 z = V[:, 2]

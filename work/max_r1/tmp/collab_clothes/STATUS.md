@@ -146,3 +146,14 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - CELLS 39/39, head lpips = r24x1 (q34 .0538/.0565). Neck-zone folds: 3 sub-3 mm slivers at the ring. Sheet audit/xmc54_neck_sheet.jpg (audit/neck.json shots).
 - Fold audit: xmc_inverted.py takes za=Z (box centre); old xmc42 numbers never covered the neck (box ended z 1.338).
 - NOTE: audit/scored.json arm pose is old-T semantics (head proof unaffected); neck/body/rom sets are posefixed per build.
+### 3c update 3 (tone, refit, docking)
+- xmc55 = xmc54 + body tone = face lit skin (forehead+cheek texels), blend only ~3 cm under the ring (bodytex zlo=1.33).
+- Refit plumbing (works): male/xmc_tbody.py BUILD BUILD_maxbody.npz BUILD_T.glb (T-space proxy + _skin.npz + _fb.npz);
+  export XMC_FB=build/xmcNNT_fb.npz (garm/xmc_transfer.py + xmc_shoes.py read the build's fit body; default = old xmc_fb_clamp = OLD Max legs/feet -> holes/bare heels);
+  chain on the proxy (xmc_straight crotch_z=0.69 knee_z=0.44 for MPFB) -> garm/xmc_dress.py -> male/xmc_redress.py BUILD maxbody skin DRESSED_T OUT (inverse LBS + hidden tris to Body/MaxBody).
+  build/xmc56.glb = dressed xmc55 (legs covered, shoes on, CELLS 39/39). Log audit/refit56.log.
+- Docking (Jade): xmc_rigbody dock=1 docklam=1000 = translation-only ICP of the body neck tube to the head seam ring:
+  ring residual rms 7.5 -> 5.1 mm (mean -4.1 -> +0.8), body shift 13 mm back + 3 mm x; shoulder tops still <=1.2 cm; ear +4 -> +17 mm fwd of chest (drawing +5).
+  Tilt ICP (docklam .02) tilts the legs (knee/ankle +26 mm) -> rejected. build/xmc57.glb = docked xmc55 (bare), CELLS 39/39.
+  Packs: audit/xmc57_dock_pack.jpg (xmc55 vs xmc57, own), audit/xmc57_neck_jade.jpg (drawing + newest only, Jade rule).
+- Jade presentation rule: her sheets = drawing + NEWEST only (no r24x1/old tries); overlays = new outline only.
