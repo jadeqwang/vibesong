@@ -429,6 +429,8 @@ _GPT-6.2-Astra (Codex) ran Charlie's wrap, fit, first eye stage, hair/cap and no
     gave 65/72 + 66/72, 0 states lost. Big packs (72) overflow a judge's context: one judge answered 35 pairs from memory. Make judges write
     picks every 8 images (jsonl) and discard any judge that reports memory picks.
 
+- **Keep the judge prompt fixed across covers (2026-12-07).** Charlie cover 22 judged aF11 a win at 70-100 deg; cover 23, re-judging the same pixels with the drawing included and "hair spilling over the ear or eye" named as a flaw, had the pin winning 2-20. Same renders, opposite verdict. Copy the previous cover's judge prompt verbatim (save it next to the pack) and always include the drawing; change criteria only on purpose, and then re-judge the old winner too.
+
 ## Briefing agents
 - Hand art-judgement-heavy face/hair rounds to Fable, told they are an expert professional character artist (hair:
   expert stylised game-hair artist). One owner per area; face and hair agents never edit each other's files.
