@@ -3,7 +3,9 @@
 ## RESUME (update every step)
 - ROUND 3 (A4 tongue only, on xm09): tonguefade.py xm09 xm10 k=1 / xm11 k=.6 (card skin tongue alpha fade by luminance, lobe kept).
   pr_xm10 (k=1): pale strip behind/under both lobes gone, lobe outline kept; k=.6 partial (xm11 deleted). xm10: 39/39, LPIPS profile_l .0825->.0793, profile_r .0753->.0702 (vs xm09 .0814/.0743), rest =; recipe bit-exact.
-  Judging xm10 vs xm09 (jd/wh10 24 balanced, jd/cr10 30 balanced); then balanced wh + cr packs vs aw4w (and vs xm09). If no win: xm09 is FINAL.
+  JUDGED xm10 vs xm09: whole head (jd/wh10, 24 balanced) first pair 5-4-15 (judges left-biased 17/7, 18/6), fresh re-judge pair 11-0-13;
+  crops (jd/cr10, 30 balanced) 22-4-4. xm10 = ROUND 3 WINNER, hand back. A4 status: FIXED (tongue faded; residual: thin seam under lobe in
+  a few crops, R090/R095/L105). NEXT if more rounds: A6/A10 coordinator; A8 lock ends; K1 concha. Older plan text below kept for history: balanced wh + cr packs vs aw4w (and vs xm09). If no win: xm09 is FINAL.
 - ROUND 2 (coordinator 2026-12-07): on xm06 do (1) stop cap fade before the L130 back block, (2) A9 card skin tone -> 3D skin,
   (3) A3 card pop 74/106 (isolated godot only, shader change = patch), (4) flat-grey probe A5. Whole-head pack: largest-change views,
   pin-left exactly half. Tags xm07+.
@@ -65,7 +67,7 @@ Status: OPEN / FIXING / FIXED(tag) / WONTFIX(reason) / NOTMINE(owner)
   (probe glb/dbg_tick.glb magenta/green). L mirror box holds a pale strip (small pale rectangle at L ear top L055-L070). - FIXING (xm05 rootfix)
 - A3 profile-card hand-over pop 75->80 deg both ears: mesh ear (pale, 3/4 shading) swaps to drawn profile-card ear
   (different shape/tone). Card fade side_lo/hi .80/.93. - OPEN (shader territory, isolated copy only)
-- A4 ears 85-110: pale vertical stripe behind/below the lobe with a straight vertical + horizontal edge = the profile ear CARD's
+- A4 [FIXED xm10 tonguefade] ears 85-110: pale vertical stripe behind/below the lobe with a straight vertical + horizontal edge = the profile ear CARD's
   skin tongue under the lobe (image 17 'lash_gated', hard alpha edge; card skin lighter than 3D skin). Plus a separate faint diagonal
   pale scratch below the lobe (Body paint, present with cards hidden). - FIXING (xm04 cardtail: subtle)
 - A5 back views 115-160 both sides: pale shelf + faint diagonal pale line under the lobe, dark smudge behind ear at scalp.
