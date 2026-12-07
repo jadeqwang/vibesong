@@ -116,3 +116,12 @@ Judge whole body + turntable first, then close-ups. Licences -> docs/credits_mod
 - rend.sh: no outer timeout any more (the gate can wait long: another collab agent + the main session share the GPU).
 - RESUME: current best = garments_c.npz + spec_c2.json -> build/xcc05.glb. Next: look at r_xcc05/r_xcc05d, fix exposures,
   run audit.sh xcc05, then milestone report (garments fitted) + ask for Sketchfab access (WorkBoot CC-BY, Yamaha F310 CC-BY).
+- xcc06/xcc07: hidemask.py now hides the proxy only where covered in all ROM poses AND rest |x| < 0.15 (never inside sleeves:
+  discard there showed see-through gaps), margin 22 texels; projtex --hp 3 (flat class median x fine detail) -> tex/*_p3.png, spec_c3.
+  xcc07 close-ups still show sharp dark blotches: the tee texture is clean, so they are proxy poke-through. Cause: tee edges 30-55 mm,
+  chord sag under the convex chest/shoulder exceeds the per-vertex 2.5 mm clearance.
+- subdiv.py: midpoint subdivision + Taubin smoothing (boundaries smoothed along their own loop -> rounder neckline).
+  garments_d = garments_c with tee x2 levels (7 mm edges), jeans x1 -> build/xcc08.glb (spec_c3). rom_d: tee exposed 228-352 (was 268-393).
+- NOTE: the session scratchpad is shared with other agents: write views to ./view/, not the scratchpad.
+- RESUME: current best candidate = garments_d + spec_c3 -> build/xcc08.glb (render r_xcc08, view/close8.jpg). Next: check blotches gone,
+  then sleeve length vs proxy sleeve (dark band below the tee sleeve = proxy sleeve longer than tee), audit.sh, judges, milestone report.
