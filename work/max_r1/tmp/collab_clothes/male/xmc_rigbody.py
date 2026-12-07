@@ -98,7 +98,54 @@ if P['tzb']:
     w = np.where(pin, 1.0, np.where(below, 0.5, 0.0)); w = np.maximum(w, np.where(below & inb, lat, 0))
 w[w < 1e-4] = 0
 E = w[:, None] * D
-if P['loft']:
+if P['loft'] == 2:
+    # round 3c "anatomical docking": the neck between the body's neck-base loop (z0, MPFB targets) and the head's fixed seam ring
+    # (z1) is a per-angle cubic Hermite tube: end tangents = Max's neck axis at the ring and the MPFB neck direction at the base
+    # (the neck pivots at its base instead of shearing), cross-section tapers smoothly; Max's own surface detail fades out
+    # below the ring and the MPFB targets' detail fades in above the base, so both ends join exactly.
+    z0, z1 = P['z0'], P['z1']; tg = V + D
+    c0 = V[(np.abs(z - z1) < 0.004) & (np.abs(V[:, 0]) < 0.08)].mean(0)
+    th = np.arctan2(V[:, 1] - c0[1], V[:, 0] - c0[0])
+    nk = np.linalg.norm(V[:, :2] - c0[:2], axis=1) < 0.085
+    def loop(sel, X, ang):
+        a = th[sel]; Xs = X[sel]; dd = np.abs(((ang[:, None] - a[None, :]) + np.pi) % (2 * np.pi) - np.pi)
+        ww = np.exp(-(dd / 0.12) ** 2) + 1e-12; return (ww @ Xs) / ww.sum(1, keepdims=True)
+    band = (z >= z0) & (z < z1) & nk
+    ab = th[band]
+    Lt = loop(nk & (np.abs(z - z1) < 0.004), V, ab); Lu = loop(nk & (np.abs(z - (z1 + 0.012)) < 0.004), V, ab)
+    sb = nk & inb & (np.abs(z - z0) < 0.005); sb2 = nk & inb & (np.abs(z - (z0 - 0.012)) < 0.005)
+    Lb = loop(sb, tg, ab); Lb2 = loop(sb2, tg, ab)
+    ch = np.linalg.norm(Lb - Lt, axis=1, keepdims=True)
+    # tube AXIS directions (same for every angle): Max neck axis at the ring, MPFB neck axis at the base (loop centroids)
+    su = nk & inb & (np.abs(z - (z0 + 0.015)) < 0.005)
+    cX = [V[nk & (np.abs(z - hh) < 0.004) & (np.linalg.norm(V[:, :2] - c0[:2], axis=1) < 0.06)].mean(0) for hh in (z1 - 0.005, z1 - 0.035)]
+    at = cX[1] - cX[0]; at /= np.linalg.norm(at)            # Max's own neck axis just below the ring, pointing down
+    hb = tg[sb][:, 2].mean(); cM = []
+    for hh in (hb, hb + 0.025):     # MPFB neck axis from slices of the placed MPFB mesh itself (radius < 7 cm of the ring centre)
+        mm = (np.abs(Ms[:, 2] - hh) < 0.004) & (np.linalg.norm(Ms[:, :2] - c0[:2], axis=1) < 0.05); cM.append(Ms[mm].mean(0))
+    ab_ = cM[0] - cM[1]; ab_ /= np.linalg.norm(ab_)        # pointing down the MPFB neck
+    if P.get('axistan', 0):
+        dt = np.tile(at, (len(Lt), 1)); db = np.tile(ab_, (len(Lt), 1))
+    else:   # per-angle surface tangents (C1 with Max's neck just below the ring and with the MPFB surface below the base)
+        Ld = loop(nk & (np.abs(z - (z1 - 0.012)) < 0.004), V, ab)
+        dt = Ld - Lt; dt /= np.linalg.norm(dt, axis=1, keepdims=True); db = Lb2 - Lb; db /= np.linalg.norm(db, axis=1, keepdims=True)
+    mt, mb = dt * ch * P.get('tan', 1.0), db * ch * P.get('tan', 1.0)
+    sP = ((z1 - z[band]) / (z1 - z0))[:, None]
+    h00 = 2 * sP ** 3 - 3 * sP ** 2 + 1; h10 = sP ** 3 - 2 * sP ** 2 + sP; h01 = -2 * sP ** 3 + 3 * sP ** 2; h11 = sP ** 3 - sP ** 2
+    Pc = h00 * Lt + h10 * mt + h01 * Lb + h11 * mb
+    # detail terms: Max's own deviation from its smooth loop (top), target's deviation from the base loop (bottom)
+    Vb = V[band]; zb = z[band]; cand = np.flatnonzero(nk & (z >= z0 - 0.01) & (z < z1 + 0.01))
+    dth = np.abs(((ab[:, None] - th[cand][None, :]) + np.pi) % (2 * np.pi) - np.pi); dzz = zb[:, None] - z[cand][None, :]
+    ww = np.exp(-(dth / 0.12) ** 2 - (dzz / 0.004) ** 2) + 1e-12; Qs = (ww @ V[cand]) / ww.sum(1, keepdims=True)
+    ftop = 1 - sm(sP[:, 0] / 0.35); fbot = 1 - sm((1 - sP[:, 0]) / 0.35)
+    tb = tg[band]; Lbv = loop(sb, tg, ab)
+    newp = Pc + ftop[:, None] * (Vb - Qs) + fbot[:, None] * np.where(inb[band][:, None], tb - Lbv, 0)
+    E = w[:, None] * D; E[band] = newp - Vb
+    w[band] = np.maximum(sm(sP[:, 0]), 1e-4); w[(z < z0)] = 1.0
+    w[(z >= z0) & (z < z1) & ~nk] = np.maximum(w[(z >= z0) & (z < z1) & ~nk], lat[(z >= z0) & (z < z1) & ~nk])
+    E[(z >= z0) & (z < z1) & ~nk] = w[(z >= z0) & (z < z1) & ~nk, None] * D[(z >= z0) & (z < z1) & ~nk]
+    print('LOFT2 band', int(band.sum()), 'chord mm mean %.1f' % (ch.mean() * 1000), 'axis angle top/base deg %.1f' % np.degrees(np.arccos(np.clip((dt * db).sum(1).mean(), -1, 1))), 'at', at.round(2), 'ab', ab_.round(2))
+elif P['loft']:
     # round 3c: monotonic neck loft between Max's fixed ring (z1) and the real MPFB displacement at the lower ring (z0),
     # interpolated by angle around the neck axis; profile s(t) slope <= 1.2 so the squeeze never inverts the height order.
     z0, z1 = P['z0'], P['z1']

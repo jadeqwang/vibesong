@@ -158,3 +158,13 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   Packs: audit/xmc57_dock_pack.jpg (xmc55 vs xmc57, own), audit/xmc57_neck_jade.jpg (drawing + newest only, Jade rule).
 - Jade presentation rule: her sheets = drawing + NEWEST only (no r24x1/old tries); overlays = new outline only.
 - OPEN (dressed): collar fails the open-collar check on xmc56 (crumpled stand, leaf flaps out in profile, V narrower than drawing) - audit/xmc56_neck_dressed.jpg. Pre-existing (xmc32 too). Next: rebuild collar in garm/xmc_crisp.py (stand + leaf laid on the new neck, top two buttons open V to sternum), after coordinator picks xmc55 vs xmc57 body.
+### 3c update 4: anatomical docking attempt (coordinator: pivot the body neck, taper, feather) -> NOT clean, escalated
+- xmc_rigbody loft=2 (per-angle cubic Hermite tube from MPFB base loop to head ring, tangents per-angle surface or axis (axistan=1), tan=,
+  Max detail fade below ring, target detail fade above base). build/xmc58.glb (tan .5): WORSE than xmc55 (crumpled base band, throat collapses in profile).
+  Axis estimates from slices are unstable (neck not isolated from clavicle/trapezius; MPFB slice axis flips sign with radius).
+- Root constraints found: (1) the visible neck between ring and base is MAX topology (band verts), so MPFB's neck tube can't simply be pivoted
+  and used; Max's extra 3.5 cm of neck has to be squeezed by index correspondence; (2) head-side tone feather impossible without editing the head
+  texture (forbidden) or moving head-textured tris into MaxBody (they'd lose the head atlas detail under the jaw = LPIPS crop).
+- Best so far remains xmc55 (loft=1): faint ring/crease front+q34, small back shelf in profile, hard tone stop at the ring.
+- male/xmc_build2.sh TAG args... = two-pass build (geometry -> bodytex -> textured). Pack (own): audit/xmc58_vs_xmc55_neck_pack.jpg.
+- Redress PAUSED (coordinator). Collar plan approved but must go on the settled neck.
