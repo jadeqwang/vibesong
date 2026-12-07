@@ -23,7 +23,7 @@
   would make the band read more, darkening the card ear = 'pale ears' direction (r17 tried ear shading, lost 0-2-21). Needs hair geometry.
 - (2) A9 measured on R090: 3D skin behind the helix is 7-10% darker than the card rim; tongue region matches (ratio ~1); in front 3D is
   6% lighter. Low value; try after (3).
-- Best candidate tag: xm06 (JUDGED: whole head 2-1-27 = invisible/no loss, 2x crops 21-1-8) = aw4w -> captail -> rootfix -> cardtail; full recipe in recipe.sh. Earlier: xm03 = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'
+- Best candidate tag: xm09 (JUDGED vs aw4w: whole head 11-2-11, 2x crops 19-0-11). Previous: xm06 (2-1-27 / 21-1-8) = aw4w -> captail -> rootfix -> cardtail; full recipe in recipe.sh. Earlier: xm03 = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'
   (cap boundary alpha feather near the ears, front/top only). xm01/xm02 = earlier tries (xm02 had no back gate: bigger skin band in back views).
 - Baseline orbit DONE: r_aw4w/ (179 x 1280 png), crops c_aw4w/{wh,cr}. Sheets s_L_p0.jpg, s_R_p0.jpg.
 - Tools (all in this folder): shots.py (orbit batches sh_orbit/b*.json), render_all.sh GLB SHOTDIR OUT LOOK godot/render.sh,
@@ -86,3 +86,10 @@ Status: OPEN / FIXING / FIXED(tag) / WONTFIX(reason) / NOTMINE(owner)
 ## Remaining (not fixed)
 K1 ghost concha 40-75 (cell cost, r10b), K2/A9 skin band behind ear (card vs 3D skin tone), K3 pale ears, A3 card hand-over pop 74/106,
 A5 lobe-neck shelf/line at 115-160 (geometry?), A8 blocky lock ends behind ear 85-105, A6/A10 NOTMINE (floating specks at +-10, far brow card from behind).
+
+## Judges xm09 vs aw4w (round 2; fresh agents, p1/p2 different judges, pin left in exactly half)
+- Whole head 640 (jd/wh09: 24 views with the largest change, mostly 85-120 deg + expr at 90): cand 11, base 2, split 11.
+  Side counts p1 17/7 (the candidate sat on side 2 in 12 of 24), p2 12/12: usable. Base wins R100_p+00, R105_p-15: both judges call out a
+  pale vertical skin strip with a hard edge behind/below the R lobe = the profile ear card's skin tongue (A4), still there in xm09.
+- 2x crops (jd/cr09: 30 stratified views, front-top / back / card / expr): cand 19, base 0, split 11.
+- NEXT: A4 remainder: retone or fade the card tongue (image 17, R card local x~120-300, y~560-760) toward the 3D skin; then A9/K2 via hair.
