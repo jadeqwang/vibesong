@@ -30,7 +30,7 @@ def shortest(a, b):
 Rb = {}
 for n in names:                                   # parents first (glTF joint order lists parents before children here)
     p = parent[n]
-    if n.endswith('Shoulder'):                    # clavicle keeps the body's own rest angle (the old 8 deg was Jade-rig squeeze)
+    if n.endswith('Shoulder') or n.endswith(('Foot', 'ToeBase')):   # clavicle + feet keep the body's own rest angle (old r24x1 foot pitched 29 deg down vs MPFB 17: heels lifted)
         Rb[n] = Rot.identity()
     elif any(t in n for t in LIMB) and not n.startswith('Spring') and child[n]:
         Rb[n] = shortest(PN[child[n]] - PN[n], PO[child[n]] - PO[n])

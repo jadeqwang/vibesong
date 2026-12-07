@@ -168,3 +168,10 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - Best so far remains xmc55 (loft=1): faint ring/crease front+q34, small back shelf in profile, hard tone stop at the ring.
 - male/xmc_build2.sh TAG args... = two-pass build (geometry -> bodytex -> textured). Pack (own): audit/xmc58_vs_xmc55_neck_pack.jpg.
 - Redress PAUSED (coordinator). Collar plan approved but must go on the settled neck.
+### 3c update 5: non-neck garment work on xmc55 body (neck -> Fable, neck_fable/ xmn*; don't touch)
+- build/xmc60.glb = xmc55 + refit: jeans straight (xmc_straight ease_knee .013 ease_thigh .010 hem_scale .92 hem_drop .035 break_amp .010), shoes sole .028,
+  yoke_z 1.225; posefix now keeps FEET at the body's own rest angle (old r24x1 foot pitch 29 deg vs MPFB 17 lifted the heels) -> shoe fit rot 0.3 deg, rms 0.5 mm.
+  Pose sets audit/body_x60.json / rom_x60.json (feet fix). Judge pack audit/xmc60_judge_full.jpg (renders flank the drawing).
+- Open: shoe asset looks melted (puffy slipper, collapsed dark heel from behind; same in xmc32) -> needs a better CC0/CC-BY shoe or a rebuilt sole/heel;
+  rolled-cuff ragged bits (shirtfit roll band); shirt back hem bulges over the seat; white stripes brighter than drawing's cream (period OK: 31-38 vs 31-35 mm).
+- Collar waits for Fable's neck; then redress onto its candidate with the xmc60 settings (tbody -> chain -> dress -> redress, XMC_FB).
