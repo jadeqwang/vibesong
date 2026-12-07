@@ -1,6 +1,8 @@
 # Max ear-junction glitch catalogue (COLLAB ears agent, base aw4w)
 
 ## RESUME (update every step)
+- ROUND 3 (A4 tongue only, on xm09): tonguefade.py xm09 xm10 k=1 / xm11 k=.6 (card skin tongue alpha fade by luminance, lobe kept).
+  Rendering pr_xm10/pr_xm11; then score, orbit, balanced wh + cr packs vs aw4w (and vs xm09). If no win: xm09 is FINAL.
 - ROUND 2 (coordinator 2026-12-07): on xm06 do (1) stop cap fade before the L130 back block, (2) A9 card skin tone -> 3D skin,
   (3) A3 card pop 74/106 (isolated godot only, shader change = patch), (4) flat-grey probe A5. Whole-head pack: largest-change views,
   pin-left exactly half. Tags xm07+.
