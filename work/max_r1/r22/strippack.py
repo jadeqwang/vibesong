@@ -1,0 +1,30 @@
+# r22 copy. # r21/strippack.py BASEDIR CANDDIR OUT SEED kind=t|b : eye-cam strips. t = far-eye turntable (yaw 40-100/4 per side x pitch, 2 rows of 8);
+# b = blink progression closure 0..8/8 (one row of 9) per angle. Build 1 block on top, build 2 below; p1/p2 swapped; exactly half pin-top in p1.
+# env R21_SKIP=name,name drops strips (r21: blink 75 strips dropped, diff <70 px over 18 frames = invisible)
+# Key -> OUT/../keys/<pack>.json {pairNN: {name, p1_left}} (p1_left = which build is '1'/top in p1).
+import sys, os, json, random, glob, numpy as np, cv2
+A, B, out, seed, kind = sys.argv[1:6]; kind = kind.split('=')[1]; rnd = random.Random(int(seed))
+for p in ('p1', 'p2'): os.makedirs(f'{out}/{p}', exist_ok=True)
+sets = {}
+if kind == 't':
+    for sg, sd in ((1, 'L'), (-1, 'R')):
+        for p in (-15, 0, 15): sets[f'{sd}_p{p:+d}'] = [(f't_{sg*y:+04d}_p{p:+d}', f'{sg*y:+d}') for y in range(40, 101, 4)]
+else:
+    for f in sorted(glob.glob(f'{A}/b_*_c0.png')):
+        n = os.path.basename(f)[:-7]; sets[n[2:]] = [(f'{n}_c{c}', f'{c}/8') for c in range(9)]
+names = [n for n in sets if n not in os.environ.get('R21_SKIP', '').split(',')]; rnd.shuffle(names); key = {}
+def block(D, fr, per):
+    t = [cv2.resize(cv2.imread(f'{D}/{n}.png'), (200, 200), interpolation=cv2.INTER_AREA) for n, _ in fr]
+    for k, (_, lab) in enumerate(fr): cv2.putText(t[k], lab, (4, 16), 0, .5, (255, 255, 255), 2); cv2.putText(t[k], lab, (4, 16), 0, .5, (0, 0, 0), 1)
+    rows = [t[i:i + per] for i in range(0, len(t), per)]; rows = [r + [np.full_like(t[0], 255)] * (per - len(r)) for r in rows]
+    return np.vstack([np.hstack(r) for r in rows])
+def lab(g, s):
+    bar = np.full((30, g.shape[1], 3), 255, np.uint8); cv2.putText(bar, s, (8, 23), 0, .8, (0, 0, 255), 2); return np.vstack([bar, g])
+for i, n in enumerate(names):
+    per = 8 if kind == 't' else 9; ga, gb = block(A, sets[n], per), block(B, sets[n], per); L = 'AB'[i % 2]
+    top, bot = (ga, gb) if L == 'A' else (gb, ga)
+    for p, (u, d) in (('p1', (top, bot)), ('p2', (bot, top))):
+        cv2.imwrite(f'{out}/{p}/pair{i:02d}.jpg', np.vstack([lab(u, '1 (top)'), np.full((14, u.shape[1], 3), 255, np.uint8), lab(d, '2 (bottom)')]), [cv2.IMWRITE_JPEG_QUALITY, 92])
+    key[f'pair{i:02d}'] = {'name': n, 'p1_left': L, 'diff_px': int((np.abs(ga.astype(int) - gb).sum(2) > 12).sum())}
+pk = os.path.basename(out.rstrip('/')); os.makedirs(f'{os.path.dirname(out.rstrip("/"))}/keys', exist_ok=True)
+json.dump(key, open(f'{os.path.dirname(out.rstrip("/"))}/keys/{pk}.json', 'w'), indent=1); print('PACK', out, len(names))
