@@ -1,0 +1,14 @@
+Charlie mouth, item 8, third try (approved full access). Read the newest cover-28 HANDOFF line in engine/checkpoints/charlie_char_r1.md and docs/astra_queue.md item 8 (CHARLIE) first. Cover 28's files: work/charlie_r1/tmp/p28 (look_seam.jpg = pin | aM68 | diff, packs, shot list tmp/p28/shots).
+
+STATUS: pin p27x1. Your aM68 was NOT delivered, though it fixed the neutral line (118/123 closed views pixel-exact) and sing (27/27 exact):
+- Smile whole head 4-3-14-6, smile 2x 6-11-8-2 (pin won most front, 20, 45 and 60 smiles).
+- aM68 won the notch views (L075 and R075 at -15 and 0).
+- TELL: in front and 3/4 smiles aM68 has a broken, dashed dark seam with specks along the lower edge of the upper lip; the pin's line there is soft and continuous. The smile reseat and the lining change the whole parting, not just the corner.
+
+TASK aM7*: keep aM68's neutral and sing identity and the 75-deg notch fix, but CONFINE the smile change to the lip corner, so front, 20, 45 and 60 smiles render pixel-identical (or within a few px) to the pin. Prove it: changed pixels per smile view vs p27x1 from identical shot lists, and the upper-lip seam continuity measure on smiles. If the teeth-speck lining is what dashes the seam in smile, drop it from the smile (or entirely) rather than harm the seam; the notch is the priority, teeth specks are secondary.
+
+GATES: 39/39, LPIPS no worse than +.002; ear textures, freckles, aE53 lid unchanged. Judge yourself at WHOLE-HEAD 640 first (smiles 0-75 both sides x3 pitches, closed orbit, sing strips), then 2x. Cover 28's prompts with the drawing.
+
+Folder work/charlie_r1/tmp/astra_m7. godot/render.sh takes the GPU lock itself. Isolated Godot copy. Don't edit the shared project, delivered glbs or pin files. Leave work/charlie_r1/tmp/collab_clothes alone. Never send real photos to any model.
+
+DELIVERABLE: work/charlie_r1/ASTRA_M7_REPORT.md: tag, recipe (byte-identical), the per-view identity proof, seam measure, scores, whole-head sheets, strips, position-balanced blind pack. Don't deliver; Opus judges.
