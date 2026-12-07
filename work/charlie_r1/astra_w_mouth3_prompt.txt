@@ -1,0 +1,14 @@
+Charlie mouth, item 8 retry (approved full access). Read the newest cover-27 HANDOFF line in engine/checkpoints/charlie_char_r1.md and docs/astra_queue.md item 8 (CHARLIE) first. Cover 27's files: work/charlie_r1/tmp/p27 (look_closed.jpg, packs, prompts, all.json shot list).
+
+STATUS: the pin is now p27x1 = p26x1 + your aE53 left lid (shader c5_orbital_lid_packed installed in work/charlie_r1/godot). Your aM5H was NOT delivered:
+- Closed-mouth orbit 0-100 at pitch -15: PIN won 31-1-9. aM5H changes 60-170 px in every neutral view; judges preferred the pin's darker, UNBROKEN lip parting line; aM5H's is paler and broken.
+- Smile: aM5H won 5-1 (incl. L075 at -15 and 0, the notch).
+- Sing: identical to the pin at weight 1.0 (good).
+
+TASK: aM6* on p27x1: keep the smile L075 notch fix and the tooth-speck backing, but the NEUTRAL closed-mouth lip line must stay exactly the pin's (pixel-identical neutral orbit if possible; if the backing is needed in neutral, it must not lighten or break the parting line; prove with the enamel test AND a parting-line darkness/continuity measure). Teeth specks gone is the goal but secondary to the line.
+
+GATES: 39/39, LPIPS no worse than +.002 vs p27x1; ear textures, freckles and the aE53 lid unchanged. Judge yourself at WHOLE-HEAD 640 px FIRST: closed-mouth orbit 0-100 both sides at pitch -15/0, smile 45/60/75 both sides x3 pitches, sing strips; vs p27x1 from identical shot lists. Use cover 27's prompts with the drawing.
+
+Folder work/charlie_r1/tmp/astra_m6. godot/render.sh takes the GPU lock itself. Isolated Godot copy; don't edit the shared project, delivered glbs or pin files. A collaborator's clothes agent works in work/charlie_r1/tmp/collab_clothes; leave it alone. Never send real photos to any model.
+
+DELIVERABLE: work/charlie_r1/ASTRA_M6_REPORT.md: tag, recipe (byte-identical rebuild), scores, the neutral-line proof, whole-head sheets, strips, and a position-balanced blind pack for Opus. Don't deliver; Opus judges.
