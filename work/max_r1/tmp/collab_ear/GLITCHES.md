@@ -1,7 +1,7 @@
 # Max ear-junction glitch catalogue (COLLAB ears agent, base aw4w)
 
 ## RESUME (update every step)
-- Best candidate tag: xm06 (judging) = aw4w -> captail -> rootfix -> cardtail; full recipe in recipe.sh. Earlier: xm03 = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'
+- Best candidate tag: xm06 (JUDGED: whole head 2-1-27 = invisible/no loss, 2x crops 21-1-8) = aw4w -> captail -> rootfix -> cardtail; full recipe in recipe.sh. Earlier: xm03 = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'
   (cap boundary alpha feather near the ears, front/top only). xm01/xm02 = earlier tries (xm02 had no back gate: bigger skin band in back views).
 - Baseline orbit DONE: r_aw4w/ (179 x 1280 png), crops c_aw4w/{wh,cr}. Sheets s_L_p0.jpg, s_R_p0.jpg.
 - Tools (all in this folder): shots.py (orbit batches sh_orbit/b*.json), render_all.sh GLB SHOTDIR OUT LOOK godot/render.sh,
@@ -55,3 +55,12 @@ Status: OPEN / FIXING / FIXED(tag) / WONTFIX(reason) / NOTMINE(owner)
   no cut locks by t). Not cheap. - OPEN
 - A9 skin band behind the ear at 85-110 = 3D skin (darker orange) between the card's lighter skin and the hair: tone mismatch at the
   card boundary. - OPEN
+
+## Judges xm06 vs aw4w (fresh agents, p1/p2 different judges, both orders must agree)
+- Whole head 640 (jd/wh06, 30 views with the largest diffs, 338-465 px changed): cand 2, base 1 (L085_p+00), split 27.
+  Both judges side-biased (picked side 1 24/30 and 26/30): the changes are below whole-head visibility. No loss.
+- 2x ear-root crops (jd/cr06, 30): cand 21, base 1, split 8. Side counts p1 18/12, p2 15/11/4T (unbiased).
+  Only base win L130_p-15: lighter angular skin block above the ear top behind the ear (cap feather at the back gate edge) -> next fix.
+## Remaining (not fixed)
+K1 ghost concha 40-75 (cell cost, r10b), K2/A9 skin band behind ear (card vs 3D skin tone), K3 pale ears, A3 card hand-over pop 74/106,
+A5 lobe-neck shelf/line at 115-160 (geometry?), A8 blocky lock ends behind ear 85-105, A6/A10 NOTMINE (floating specks at +-10, far brow card from behind).
