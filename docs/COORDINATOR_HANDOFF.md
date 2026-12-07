@@ -1,5 +1,7 @@
 # START HERE (2026-12-06 23:45): read docs/handoff_2026-12-06_evening.md first (pins Jade r34x1 / Max aw4w / Charlie p19e3; Astra running on Charlie fringe; open decisions for Jade).
 
+- 05:05 12-07: CHARLIE p25x1 DELIVERED (collab xc09 ear textures on p19e3: whole head 32-0-29, 2x 45-0-17, freckles 0 texels changed, max LPIPS rise +.0016). aF4L fringe NOT delivered (left loses again: pin 18-3 near profile, left motion 0-3; aF356 right side keeps winning). Rollback tmp/p25/charlie_r1_pre_p25.glb. Pins: Jade r37x1 / Max r20x1 / Charlie p25x1.
+
 - 04:40 12-07: MAX r20x1 DELIVERED (collab xm10 ears: cap-hole feather, ear-top roots, card tongue, back-of-ear paint; whole head 45-1-78, 2x 18-2-28; profiles .0825/.0753 -> .0793/.0702, max rise 0). Rollback in max checkpoint. Pins: Jade r37x1 / Max r20x1 / Charlie p19e3. Astra on Max eyes w6 (told to rebase on pin); cover 25 judging Charlie aF4L + xc09.
 
 - 03:40 12-07: JADE r37x1 DELIVERED (Astra aH212 left 79.2 single-frame hand-over; motion eye strips 6-0, whole-head strips 5-0-1, L80 expr 10-1-7; LPIPS +0; Godot runtime only, page glb unchanged). Rollback tmp/r37_lead/bak/jade_r15_look_r34x1.json. Pins: Jade r37x1 / Max aw4w / Charlie p19e3. Astra running Charlie fringe 7d.
