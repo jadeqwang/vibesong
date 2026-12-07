@@ -41,3 +41,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Jade asked for a real male body, not an edited female one. Max clothes agent told to transplant a clean default MPFB male (gender 1.0, Max's height) below the neck by vertex index; fallback is Charlie's below-neck body. xmc5 superseded.
 - Max body: xmc31 = clean MPFB male (w.36 m.50) transplanted below neck; head identical (orbit audit pending in GPU queue). Agent refitting garments onto xmc31. Page v8.
 - Jade: shoulders look weird; wants standard references for head-body connection. Research agent launched -> work/body_refs/REPORT.md (shoulder cause per character + CC0/CC-BY stylised reference figures + numeric standard + base-body recommendation).
+- Jade: head/shoulders not centred on the body. Max clothes agent told to overlay + fix the body placement under the fixed head; research agent measures all three characters.
