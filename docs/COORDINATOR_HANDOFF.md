@@ -1,5 +1,7 @@
 # START HERE (2026-12-06 23:45): read docs/handoff_2026-12-06_evening.md first (pins Jade r34x1 / Max aw4w / Charlie p19e3; Astra running on Charlie fringe; open decisions for Jade).
 
+- 03:40 12-07: JADE r37x1 DELIVERED (Astra aH212 left 79.2 single-frame hand-over; motion eye strips 6-0, whole-head strips 5-0-1, L80 expr 10-1-7; LPIPS +0; Godot runtime only, page glb unchanged). Rollback tmp/r37_lead/bak/jade_r15_look_r34x1.json. Pins: Jade r37x1 / Max aw4w / Charlie p19e3. Astra running Charlie fringe 7d.
+
 # Morning report (overnight 2026-12-05/06, coordinator Opus)
 
 ## RESUMED 2026-12-06 14:12 (after drive install)
