@@ -127,3 +127,10 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - OPEN: seam band under the jaw looks crumpled (texture compressed) + ridge at the back of the neck in profile (audit/xmc45_neck_renders.jpg). Fix next, then trims/refit.
 - Sheets: audit/xmc45_ba_overlay.jpg, audit/xmc45_neck_closeup.jpg, audit/xmc45_neck_renders.jpg. Tools: audit/xmc_neck.py (auto, unreliable), audit/xmc_shtop.py.
 - Arm check done (no trim: shoulder->wrist 1.98 hh vs drawing 2.0-2.1; overreach was lateral from the shared pose + width).
+### 3c update: xmc50 = current candidate (seam fixed)
+- Rig m = rig k + measure-neck-circ-decr .6 + neck-scale-horiz-decr .5 (neck 0.59 cranium, shoulders unchanged).
+- build/xmc50.glb = r24x1 + rig m, attach=1 s=0.9418 z0=1.31 z1=1.36 dz=-0.008 smooth=600 (harmonic squeeze of Max's neck 1.31-1.36; skin above 1.36 untouched).
+- CELLS 39/39, q34 lpips .0538/.0563 (r24x1 .0539/.0565). LPIPS crop = brow..chin+0.06FH, so ANY change under the jaw costs score: keep z1<=1.36.
+- Rejected: xmc45/46/47/49 (band up to 1.40 -> under-jaw crumple; UV spatial resample crossed seams / tone steps; z0 1.29-1.30 flattens trapezius; neck-height-incr drops shoulders +2 cm).
+- Residue: squeeze ring at neck base (z~1.345-1.36), folds rest 8/2 on neck sides, under collar. Sheets audit/xmc50_ba_overlay.jpg, xmc50_neck_closeup.jpg, xmc50_neck_renders.jpg.
+- NEXT: refit garments on xmc50 (T-space plan), judges, turntable, ROM.

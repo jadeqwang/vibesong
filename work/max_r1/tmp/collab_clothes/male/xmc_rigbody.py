@@ -13,7 +13,7 @@ sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/male'); import xmc_skel as xs
 xmc_glb.NC['MAT4'] = 16
 from scipy.spatial import cKDTree
-IN, RIG, OUT = sys.argv[1:4]; P = dict(z0=1.30, z1=1.36, dy=0.0, dx=0.0, base='', grow=0.0, split=1.0, attach=0.0, ra0=1.37, ra1=1.40, s=0.0, dz=0.0, smooth=0.0)
+IN, RIG, OUT = sys.argv[1:4]; P = dict(z0=1.30, z1=1.36, dy=0.0, dx=0.0, base='', grow=0.0, split=1.0, attach=0.0, ra0=1.37, ra1=1.40, s=0.0, dz=0.0, smooth=0.0, uvres=0.0, uvw=0.05, uvd=0.015)
 for kv in sys.argv[4:]:
     k, v = kv.split('='); P[k] = v if k == 'base' else float(v)
 g = GLB(IN); pr = g.J['meshes'][0]['primitives'][0]; assert g.J['meshes'][0]['name'] == 'Body'
@@ -108,6 +108,27 @@ if P['split']:
     ia = pr['indices']; g.J['accessors'][ia]['count'] = int(Fb.size); g.put(ia, Fb.reshape(-1, 1).astype(np.dtype(xmc_glb.CT[g.J['accessors'][ia]['componentType']])))
     um_ = np.unique(Fm); remap = -np.ones(len(V), int); remap[um_] = np.arange(len(um_))
     UVa = g.get(A['TEXCOORD_0']).astype(float)
+    if P['uvres']:
+        # round 3c: the seated head's neck is shorter than Max's own neck, so index-matched verts squeeze Max's lower-neck/
+        # clavicle shading up under the jaw. Both necks now occupy the same space -> re-sample the texture SPATIALLY: each moved
+        # neck vertex takes the UV of the ORIGINAL Max surface point nearest to its new position (head verts w=0 untouched).
+        import trimesh
+        NVb = NV; zc = V[F].mean(1)
+        tsel = (zc[:, 2] > 1.20) & (zc[:, 2] < 1.43) & (np.abs(zc[:, 0]) < 0.13)
+        # only within the vertex's own UV island (glb verts are split at UV seams -> index connectivity = island), else seams jump
+        from scipy.sparse import coo_matrix as _coo
+        from scipy.sparse.csgraph import connected_components
+        ee = np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]
+        _, isl = connected_components(_coo((np.ones(len(ee)), (ee[:, 0], ee[:, 1])), shape=(len(V), len(V))), directed=False)
+        sel = moved & (w > P.get('uvw', 0.05)) & (NVb[:, 2] > 1.22) & (NVb[:, 2] < 1.42) & (np.abs(NVb[:, 0]) < 0.11)
+        UVa = UVa.copy(); nd = []; tisl = isl[F[:, 0]]
+        for I in np.unique(isl[sel]):
+            ts = tsel & (tisl == I); vs = np.flatnonzero(sel & (isl == I))
+            if not ts.any(): continue
+            tm = trimesh.Trimesh(V, F[ts], process=False); cp, dist, tid = trimesh.proximity.closest_point(tm, NVb[vs])
+            ok = dist < P.get('uvd', 0.015); Ft = F[ts][tid[ok]]; bc = trimesh.triangles.points_to_barycentric(V[Ft], cp[ok])
+            UVa[vs[ok]] = (bc[:, :, None] * UVa[Ft]).sum(1); nd.append(int(ok.sum()))
+        g.put(A['TEXCOORD_0'], UVa.astype('<f4')); print('UVRES verts', int(sel.sum()), 'resampled', sum(nd), 'islands', len(nd))
     MAXBODY = dict(name='MaxBody', V=Pn[um_].astype(float), N=Nn[um_], F=remap[Fm], UV=UVa[um_], J=J4[um_], W=W4[um_], material_index=pr['material'])
 else:
     grew = (Pn.min(0) < lo) | (Pn.max(0) > hi)

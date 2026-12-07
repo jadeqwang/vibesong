@@ -1,0 +1,32 @@
+{
+ "macro": {
+  "gender": 1.0,
+  "age": 0.5,
+  "muscle": 0.5,
+  "weight": 0.36,
+  "proportions": 0.5,
+  "height": 0.5,
+  "cupsize": 0.5,
+  "firmness": 0.5,
+  "race": {
+   "asian": 1.0,
+   "caucasian": 0.0,
+   "african": 0.0
+  }
+ },
+ "extra_targets": {
+  "l-upperarm-shoulder-muscle-incr": 0.2,
+  "r-upperarm-shoulder-muscle-incr": 0.2,
+  "measure-shoulder-dist-decr": 0.35,
+  "torso-scale-horiz-decr": 0.15,
+  "measure-napetowaist-dist-incr": 0.24,
+  "measure-waisttohip-dist-incr": 0.24,
+  "measure-neck-circ-decr": 0.6,
+  "neck-scale-horiz-decr": 0.5
+ },
+ "rig": "mpfb standard mixamo (weights.mixamo.json)",
+ "scale": 0.1,
+ "feet_on_ground": true,
+ "body_verts": 13380,
+ "mpfb": "bl_ext.user_default.mpfb (Blender 4.5)"
+}
