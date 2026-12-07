@@ -1,3 +1,5 @@
+# START HERE (2026-12-06 23:45): read docs/handoff_2026-12-06_evening.md first (pins Jade r34x1 / Max aw4w / Charlie p19e3; Astra running on Charlie fringe; open decisions for Jade).
+
 # Morning report (overnight 2026-12-05/06, coordinator Opus)
 
 ## RESUMED 2026-12-06 14:12 (after drive install)
