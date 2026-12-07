@@ -24,3 +24,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - 00:05 claimed ears; 00:20 claimed clothes; 00:40 placeholder approvals page opened.
 - Max clothes phase 1 DONE (callout b, questions M1-M8 on approvals page v1). Waiting for Jade. Bust issue (M7) needs coordinator if (a).
 - Charlie clothes phase 1 DONE (callout v1, questions C1-C9 on approvals page v2). Waiting for Jade. C8 collar overlap needs coordinator.
+- Charlie ears DONE: candidate xc09 (whole head 39-1-5, 2x 27-0-19, 39/39, +.0016 max). Recipe in checkpoint COLLAB line. Coordinator to deliver; re-run xc_apply.py on top of Astra fringe glb if that lands first.
