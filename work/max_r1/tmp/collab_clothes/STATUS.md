@@ -23,7 +23,34 @@ Phase: pre-approval (cameras, callout sheet, library survey). NO garment modelli
   FINDING: Body's torso has a female bust (side view: chest front at z 1.1-1.2 m is 5 cm proud of the belly; Body inherited from Jade's base?). Must be resolved before shirt fitting (not my mesh: ask coordinator).
 - Callout take b: callout/xmc_callout_b.png = CANDIDATE for Jade (narrower stripes ~20 across, yoke stripes horizontal). Take a kept for comparison.
 
-## RESUME (update each step)
+## RESUME (phase 1, superseded)
 Done: ART_READ.md; callout a+b (b = candidate); floor; model cam solve v6; residuals.
 Done: library survey -> library_draft.md (top picks: male_casualsuit03 CC0, punkduck_male_classic_jeans CC-BY, punkduck_tennis_shoes CC-BY, krio302 Strat CC BY 4.0).
 Next: commit text only; final report to coordinator; WAIT for Jade's callout approval + Body questions before any modelling.
+
+## PHASE 2 (approved 2026-12-07 by Jade via coordinator)
+Decisions: male torso on Body (option a, candidate under xmc*, below-neck only, head pixel-identical vs r24x1 proven by maxdiff audit on scored shots + whole-head orbit; Astra w10 on eyes: touch nothing above collar);
+callout b approved; cream sneakers; horizontal yoke stripes; sleeves mid-forearm; shoulders built out to drawing; keep dark line under collar; gold topstitch; library picks approved.
+Pin: r24x1. Milestones to report: male torso done / garments fitted / guitar posed.
+
+### Phase 2 log
+- Body diagnosis: Max Body below the neck = male MH squeezed onto Jade's r12 skeleton (r13/tools_c/fit_body.py: spine cross-sections .84-.87, torso_dy) and CLAMPED inside Jade's crop top (midriff z .90-1.22 pulled in up to 5.4 cm) -> chest 17 cm forward of the neck line with a 6 cm undercut = the bust read.
+- Torso tools (torso/tools): xmc_glb.py (in-place GLB accessor patch, every other byte kept), xmc_torso.py (spatial transfer of fit_body unclamp/male fields; rejected: unclamp barely helps, 'male' refit pushes the chest past the bbox),
+  xmc_torso2.py (CHOSEN approach: front-half depth rescale per height to a slim male front profile, z .88-1.24 only, side fade |x| .10-.19, normals rotated, bbox kept), xmc_cpuview.py (CPU preview).
+- Candidates: build/xmc0.glb = r24x1 round-trip through xmc_glb (control), build/xmc3.glb = torso2 default (chest -0.150, belly -0.125): 646 verts, max 4.2 cm, nothing moved above z 1.237.
+- Audit: audit/run_audit.sh TAG GLB [scored orbit body] (gpu_yield + isolated godot_xmc copy of work/max_r1/godot taken 2026-12-07; shots audit/{scored(14 = 9 scored + 5 expr), orbit(30), body(12)}.json, look = build/r24x1_look.json). Running: audit/run1.log.
+- Garment sources found locally (MPFB system assets, CC0, "explicitly released as CC0 in september 2020"): male_casualsuit03 = striped button-up + jeans in one asset (use for BOTH shirt and jeans). Sneakers: system shoes01-06 unsuitable -> punkduck_tennis_shoes (CC-BY, free MH asset pack download) still to fetch.
+
+- Torso iterations (CPU preview torso/tools/xmc_cpuview.py; side-silhouette vs drawing): xmc3 chest -.150 (still bust-ish), xmc4 chest -.125/belly -.110 (pec still proud at 1.10), xmc5 = xmc4 + prot=1 (profile = most protruding point over |x|<.08) -> flat male side profile. CANDIDATE = xmc5:
+  `../../.venv/bin/python torso/tools/xmc_torso2.py ../../build/r24x1.glb build/xmc5.glb chest=-0.125 belly=-0.110 prot=1` (637 verts, max 5.7 cm, nothing at/above z 1.237).
+- Audit so far: control xmc0 (round-trip) vs r24x1: ALL_IDENTICAL on the 13 scored/expr renders (renderer deterministic). xmc5 renders queued (audit/after1.sh -> audit/run2.log). Compare: `../../.venv/bin/python audit/xmc_maxdiff.py audit/out/r24x1/<set> audit/out/xmc5/<set> audit/out/xmc5_<set>_diff.json`.
+- BUG fixed: cv2.fillPoly over a list of overlapping triangles cancels overlaps (wireframe holes) -> per-triangle fillConvexPoly. Phase-1 silhouette IoUs were understated: body-vs-clothed now .63/.66/.69/.64, head region .83/.90/.79/.90 (cams unchanged).
+- Garments (garm/): xmc_mh_suit.py (CPU Blender: MH male cfg_b + MPFB male_casualsuit03 -> xmc_suit_mh.npz), xmc_transfer.py (bind to MH body w/ normal agreement -> fit_body Max space -> re-anchor on candidate glb body, ease cap shirt 2 cm / jeans 1.2 cm, 4 mm clearance),
+  xmc_shirtfit.py (sleeve roll fold at 48 % elbow->wrist, roll band, shoulder build-out 2.5 cm), xmc_posed.py + xmc_fitcheck.py (A-pose LBS at solved cams, IoU vs drawing class masks).
+  fit_v5 (xmc5 + suit_fit): shirt IoU .71/.74/.62/.72, jeans .64/.68/.55/.64 (front/q34/side/back). Known: side view model ~4 cm deeper than the drawing (drawn Max slimmer front-back); jeans legs narrower than drawn straight leg.
+- Sneakers: dl/shoes02 (MH pack shoes02_ccby.zip) -> punkduck_tennis_shoes, CC BY 3.0, author punkduck (white, sock to drop, repaint cream).
+- Guitar: Sketchfab picks need a login (no sign-ups allowed) -> look for a login-free CC0/CC-BY source or ask.
+
+## RESUME (phase 2, current)
+1. When audit/run2.log shows xmc5 done: maxdiff vs r24x1 for scored/orbit/body -> report "male torso done" milestone.
+2. Garments: jeans widen (straight leg), shoes (punkduck tennis), stripe UV + textures, glb append (garments as extra skinned meshes on the same skin, head bytes untouched), Godot render via audit/run_audit.sh.

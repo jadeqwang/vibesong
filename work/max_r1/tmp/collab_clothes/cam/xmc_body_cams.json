@@ -24,8 +24,8 @@
     13,
     15
    ],
-   "sil_iou_body_vs_clothed": 0.442,
-   "sil_iou_head_region": 0.83,
+   "sil_iou_body_vs_clothed": 0.633,
+   "sil_iou_head_region": 0.833,
    "top_px_drawn_vs_model": [
     46,
     48
@@ -49,7 +49,7 @@
     13,
     15
    ],
-   "sil_iou_body_vs_clothed": 0.47,
+   "sil_iou_body_vs_clothed": 0.664,
    "sil_iou_head_region": 0.896,
    "top_px_drawn_vs_model": [
     50,
@@ -74,8 +74,8 @@
     25,
     11
    ],
-   "sil_iou_body_vs_clothed": 0.592,
-   "sil_iou_head_region": 0.793,
+   "sil_iou_body_vs_clothed": 0.691,
+   "sil_iou_head_region": 0.792,
    "top_px_drawn_vs_model": [
     50,
     44
@@ -99,7 +99,7 @@
     32,
     15
    ],
-   "sil_iou_body_vs_clothed": 0.449,
+   "sil_iou_body_vs_clothed": 0.644,
    "sil_iou_head_region": 0.9,
    "top_px_drawn_vs_model": [
     49,

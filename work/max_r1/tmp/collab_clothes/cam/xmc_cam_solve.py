@@ -49,6 +49,8 @@ def local_rots(q):
     R['RightArm'] = axrot('x', q[4]) @ axrot('y', -q[3])
     R['LeftForeArm'] = axrot('z', q[2]); R['RightForeArm'] = axrot('z', -q[5])   # elbow bend (forearm forward)
     R['LeftUpLeg'] = axrot('y', -q[6]); R['RightUpLeg'] = axrot('y', q[7])
+    if len(q) > 10:   # posture: Spine1 pitch (+ = lean back) and Neck pitch (+ = nod forward), optional
+        R['Spine1'] = axrot('x', -q[9]); R['Neck'] = axrot('x', q[10])
     return R
 def pose_transforms(q):
     Rl = local_rots(q); Gs, Gt = [None] * len(names), [None] * len(names)
@@ -122,8 +124,8 @@ if __name__ == '__main__':
             pv = project(Vp, p).numpy(); ph = project(Hp, p).numpy()
         e = np.linalg.norm(r, axis=1); ok = w > 0; allr += list(e[ok])
         m = np.zeros(im.shape[:2], np.uint8)
-        cv2.fillPoly(m, [np.round(t * 4).astype(np.int32) for t in pv[F]], 255, lineType=cv2.LINE_8, shift=2)
-        cv2.fillPoly(m, [np.round(t * 4).astype(np.int32) for t in ph[HF]], 255, lineType=cv2.LINE_8, shift=2)
+        for t in np.round(pv[F] * 4).astype(np.int32): cv2.fillConvexPoly(m, t, 255, lineType=cv2.LINE_8, shift=2)   # per triangle: fillPoly over a list cancels overlaps
+        for t in np.round(ph[HF] * 4).astype(np.int32): cv2.fillConvexPoly(m, t, 255, lineType=cv2.LINE_8, shift=2)
         dm = cv2.imread(f'{D}/xmc_mask_{v}.png', 0) > 0; mm = m > 0
         iou = (dm & mm).sum() / (dm | mm).sum()
         ys_d = np.flatnonzero(dm.any(1)); ys_m = np.flatnonzero(mm.any(1))

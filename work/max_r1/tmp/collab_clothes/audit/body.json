@@ -1,0 +1,398 @@
+[
+{
+"name": "body_y+000",
+"yaw": 0,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+0.86,
+0
+],
+"res": [
+768,
+1024
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 1.85,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "torso_y+000",
+"yaw": 0,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+1.15,
+0
+],
+"res": [
+768,
+768
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 0.75,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "body_y-024",
+"yaw": 24,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+0.86,
+0
+],
+"res": [
+768,
+1024
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 1.85,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "torso_y-024",
+"yaw": 24,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+1.15,
+0
+],
+"res": [
+768,
+768
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 0.75,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "body_y-085",
+"yaw": 85,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+0.86,
+0
+],
+"res": [
+768,
+1024
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 1.85,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "torso_y-085",
+"yaw": 85,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+1.15,
+0
+],
+"res": [
+768,
+768
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 0.75,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "body_y+180",
+"yaw": 180,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+0.86,
+0
+],
+"res": [
+768,
+1024
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 1.85,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "torso_y+180",
+"yaw": 180,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+1.15,
+0
+],
+"res": [
+768,
+768
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 0.75,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "body_y+045",
+"yaw": 45,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+0.86,
+0
+],
+"res": [
+768,
+1024
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 1.85,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "torso_y+045",
+"yaw": 45,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+1.15,
+0
+],
+"res": [
+768,
+768
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 0.75,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "body_y+090",
+"yaw": 90,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+0.86,
+0
+],
+"res": [
+768,
+1024
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 1.85,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "torso_y+090",
+"yaw": 90,
+"pitch": 0,
+"roll": 0,
+"target": [
+0,
+1.15,
+0
+],
+"res": [
+768,
+768
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 0.75,
+"gaze": [
+0,
+0
+]
+}
+]

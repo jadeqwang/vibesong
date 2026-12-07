@@ -1,0 +1,330 @@
+{
+ "_env": {
+  "paint": true,
+  "tonemap": "linear",
+  "exposure": 1.0,
+  "white": 1.0,
+  "ssao": false,
+  "eye_tex": ""
+ },
+ "paint": {
+  "sh": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    0.16323502361774445,
+    0.2428147792816162,
+    0.30968010425567627
+   ],
+   [
+    0.13950245082378387,
+    0.02405480295419693,
+    -0.11004585772752762
+   ],
+   [
+    0.10872360318899155,
+    0.11677119880914688,
+    0.10966484248638153
+   ],
+   [
+    -0.017858419567346573,
+    0.008348457515239716,
+    0.014591346494853497
+   ],
+   [
+    -0.05525796860456467,
+    0.11096406728029251,
+    0.2377704381942749
+   ],
+   [
+    0.042107004672288895,
+    0.11050460487604141,
+    0.1796751171350479
+   ],
+   [
+    -0.07852364331483841,
+    -0.019238201901316643,
+    0.037036146968603134
+   ],
+   [
+    -0.021437233313918114,
+    -0.026534046977758408,
+    -0.05260584503412247
+   ]
+  ]
+ },
+ "hair": {
+  "flow_from_color": true,
+  "adapt_spm": 2000.0,
+  "strand_stretch": 2.3,
+  "strand_spec": 0.75,
+  "strand_sharp": 2.0,
+  "strand_shift": 0.07,
+  "spec1_gloss": 90.0,
+  "mx_root": 0.25,
+  "mx_root_dark": 0.5,
+  "mx_mass": 1.0,
+  "mx_strand_amt": 0.5,
+  "mx_tip0": 0.88,
+  "mx_tip_a": 0.4,
+  "mx_edge": 0.45,
+  "mx_crevice": [
+   0.022,
+   0.019,
+   0.016
+  ],
+  "mx_body": [
+   0.125,
+   0.115,
+   0.105
+  ],
+  "mx_sheen": [
+   0.2,
+   0.195,
+   0.195
+  ],
+  "mx_edge_dark": 0.3,
+  "mx_strands": 15.0,
+  "mx_look": 1.0,
+  "mx_mass2": 0.75,
+  "mx_mass_strand": 0.8,
+  "mx_mass_dens": 150.0,
+  "mx_mass_sheen": 0.5,
+  "mx_mass_gloss": 14.0,
+  "mx_mass_face0": 0.5,
+  "mx_mass_face1": 0.9
+ },
+ "paintlash": {
+  "hand_mid": 9.2,
+  "hand_w": 0.15,
+  "side_lo": 0.96,
+  "side_hi": 0.963,
+  "side_h": 1.0,
+  "pitch_kinds": 8,
+  "pitch_fade_lo": 6.5,
+  "pitch_fade_hi": 9.5,
+  "pitch_fade_dn": 0.0
+ },
+ "JadeLashPaintAr6q34_l0": {
+  "hand_mid": 13.2,
+  "hand_mid_out": 56.6,
+  "hand_w": 0.5,
+  "pitch_kinds": 4,
+  "pitch_d": 0.012,
+  "pitch_k_up": 0.0,
+  "pitch_fade_lo": -1.0,
+  "yaw_d": 0.01,
+  "aw4_inset": 0,
+  "aw4_trim": 1,
+  "aw4_far": 1.0,
+  "aw4_surface": 1.0,
+  "aw6_far_q": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintAr6q34_l1": {
+  "hand_mid": 13.2,
+  "hand_mid_out": 56.6,
+  "hand_w": 0.5,
+  "pitch_kinds": 4,
+  "pitch_d": 0.012,
+  "pitch_k_up": 0.0,
+  "pitch_fade_lo": -1.0,
+  "yaw_d": 0.01,
+  "aw_role": 1.0,
+  "aw9_outline": 1.0
+ },
+ "JadeLashPaintAr6q34_r0": {
+  "hand_mid": 15.0,
+  "hand_mid_out": 53.9,
+  "hand_w": 0.5,
+  "pitch_kinds": 4,
+  "pitch_d": 0.012,
+  "pitch_k_up": 0.0,
+  "pitch_fade_lo": -1.0,
+  "yaw_d": 0.01,
+  "aw_role": 1.0,
+  "aw9_outline": 1.0
+ },
+ "JadeLashPaintAr6q34_r1": {
+  "hand_mid": 15.0,
+  "hand_mid_out": 53.9,
+  "hand_w": 0.5,
+  "pitch_kinds": 4,
+  "pitch_d": 0.012,
+  "pitch_k_up": 0.0,
+  "pitch_fade_lo": -1.0,
+  "yaw_d": 0.01,
+  "aw4_inset": 0,
+  "aw4_trim": 1,
+  "aw4_far": 1.0,
+  "aw4_surface": 1.0,
+  "aw6_far_q": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintAaw1BridgeBrowl": {
+  "aw_role": 2.0
+ },
+ "JadeLashPaintAr7pbrowprofile_l": {
+  "aw_role": 5.0
+ },
+ "JadeLashPaintAr7pstubprofile_l": {
+  "aw_role": 6.0
+ },
+ "JadeLashPaintAaw1BlinkGuardl": {
+  "aw_role": 9.0
+ },
+ "JadeLashPaintAaw1Bridgel": {
+  "aw_role": 8.0,
+  "aw_glint_q": [
+   0.547959152720013,
+   0.4075231253600685
+  ],
+  "aw_glint_p": [
+   0.48333897479406,
+   0.43871503666571926
+  ],
+  "aw3_bridge_trim": 1.0,
+  "aw8_register_shut": 1.0,
+  "aw8_register_half": 1.0,
+  "aw9_profile_shut": 1.0
+ },
+ "JadeLashPaintAr6profile_l1": {
+  "aw_role": 3.0
+ },
+ "JadeLashPaintAaw1BridgeBrowr": {
+  "aw_role": 2.0
+ },
+ "JadeLashPaintAr7pbrowprofile_r": {
+  "aw_role": 5.0
+ },
+ "JadeLashPaintAr7pstubprofile_r": {
+  "aw_role": 6.0
+ },
+ "JadeLashPaintAaw1BlinkGuardr": {
+  "aw_role": 9.0
+ },
+ "JadeLashPaintAaw1Bridger": {
+  "aw_role": 8.0,
+  "aw_glint_q": [
+   0.4744122045378125,
+   0.4290942673550101
+  ],
+  "aw_glint_p": [
+   0.48602863892629494,
+   0.4283266676182623
+  ],
+  "aw3_bridge_trim": 1.0,
+  "aw8_register_shut": 1.0,
+  "aw8_register_half": 1.0,
+  "aw9_profile_shut": 1.0
+ },
+ "JadeLashPaintAr6profile_r0": {
+  "aw_role": 3.0
+ },
+ "JadeLashPaintAaw1Sleevel": {
+  "aw_role": 4.0,
+  "aw3_bridge_trim": 1.0,
+  "aw3_sleeve_side": 1.0,
+  "aw4_far_layer": 1.0,
+  "aw6_lid_backing": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintAaw1Sleever": {
+  "aw_role": 4.0,
+  "aw3_bridge_trim": 1.0,
+  "aw3_sleeve_side": -1.0,
+  "aw4_far_layer": -1.0,
+  "aw6_lid_backing": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintAaw1LidBackingl": {
+  "aw_role": 7.0,
+  "aw3_bridge_trim": 1.0,
+  "aw4_far_layer": 1.0,
+  "aw6_lid_backing": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintAaw1LidBackingr": {
+  "aw_role": 7.0,
+  "aw3_bridge_trim": 1.0,
+  "aw4_far_layer": -1.0,
+  "aw6_lid_backing": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintAaw2OrbitalSkin": {
+  "aw_role": 10.0
+ },
+ "JadeLashPaintAaw4Highr": {
+  "aw4_high": 1.0,
+  "aw6_high_center": 1.1
+ },
+ "JadeLashPaintAaw4Highl": {
+  "aw4_high": 1.0,
+  "aw6_high_center": 1.1
+ },
+ "JadeSkinPaint": {
+  "aw4_surface_enabled": 1.0,
+  "aw6_lid": 1.0
+ },
+ "JadeEyePaint": {
+  "aw4_surface_enabled": 1.0,
+  "aw6_lid": 1.0
+ },
+ "JadeLashPaintAUpper1": {
+  "aw4_far_layer": 1.0,
+  "aw6_lid_backing": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintALower1": {
+  "aw4_far_layer": 1.0,
+  "aw6_lid_backing": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintAUpper0": {
+  "aw4_far_layer": -1.0,
+  "aw6_lid_backing": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintALower0": {
+  "aw4_far_layer": -1.0,
+  "aw6_lid_backing": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintAaw4Socketl": {
+  "aw_role": 14.0,
+  "aw4_shell_side": 1.0,
+  "aw4_surface_enabled": 1.0,
+  "aw6_lid": 1.0
+ },
+ "JadeLashPaintAaw4Socketr": {
+  "aw_role": 14.0,
+  "aw4_shell_side": -1.0,
+  "aw4_surface_enabled": 1.0,
+  "aw6_lid": 1.0
+ },
+ "JadeLashPaint": {
+  "aw6_stock_eye": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintB": {
+  "aw6_stock_eye": 1.0,
+  "aw7_blink": 1.0
+ },
+ "JadeLashPaintAaw6Lidl": {
+  "aw6_lid": 1.0,
+  "aw4_shell_side": 1.0,
+  "aw4_surface_enabled": 1.0,
+  "aw6_lid_bias": 0.0019,
+  "aw7_fold": 1.0
+ },
+ "JadeLashPaintAaw6Lidr": {
+  "aw6_lid": 1.0,
+  "aw4_shell_side": -1.0,
+  "aw4_surface_enabled": 1.0,
+  "aw6_lid_bias": 0.0019,
+  "aw7_fold": 1.0
+ }
+}
