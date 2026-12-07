@@ -6,7 +6,7 @@
 import sys, numpy as np, cv2
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/torso/tools'); from xmc_glb import GLB
 from scipy.sparse import coo_matrix
-SRC, MB, OUT = sys.argv[1:4]; P = dict(zlo=1.20, hfband=0.0, sig=6.0)
+SRC, MB, OUT = sys.argv[1:4]; P = dict(zlo=1.33, hfband=0.0, sig=6.0, face=1.0)
 for kv in sys.argv[4:]: k, v = kv.split('='); P[k] = float(v)
 g = GLB(SRC); bv = g.J['bufferViews'][g.J['images'][0]['bufferView']]
 off = bv.get('byteOffset', 0); A = cv2.imdecode(np.frombuffer(bytes(g.bin[off:off + bv['byteLength']]), np.uint8), cv2.IMREAD_UNCHANGED)
@@ -40,6 +40,12 @@ for v, cols in acc.items():
 nv = (~mall) & (V0a[:, 2] > 1.365) & (V0a[:, 2] < 1.385) & (np.abs(V0a[:, 0]) < 0.05) & (V0a[:, 1] < 0)
 neck_tone = np.median(samp(I, UVb[nv]), 0); chest = (V0[:, 2] > 1.00) & (V0[:, 2] < 1.22) & (np.abs(V0[:, 0]) < 0.15)
 gain = neck_tone / np.median(c[chest], 0); neck = ring
+if P.get('face', 1):
+    # coordinator 3c: body base tone = the face's LIT skin (forehead + cheeks), not the shadow-painted neck
+    fr = V0a[:, 1] < np.percentile(V0a[(~mall) & (V0a[:, 2] > 1.45), 1], 30)
+    fh = (~mall) & fr & (V0a[:, 2] > 1.56) & (V0a[:, 2] < 1.60) & (np.abs(V0a[:, 0]) < 0.035)
+    ck = (~mall) & fr & (V0a[:, 2] > 1.46) & (V0a[:, 2] < 1.50) & (np.abs(V0a[:, 0]) > 0.035) & (np.abs(V0a[:, 0]) < 0.055)
+    neck_tone = np.median(samp(I, UVb[fh | ck]), 0); print('face lit tone (BGR)', neck_tone.round(1), 'forehead', int(fh.sum()), 'cheek', int(ck.sum()))
 print('neck LF (BGR)', c[neck].mean(0).round(1), 'chest LF', c[chest].mean(0).round(1), 'gain', gain.round(3))
 # Max's body below the neck is UV-collapsed onto one flat swatch texel, so the atlas can't carry a blend: MaxBody gets its own
 # ramp texture. UV = (angle around the neck axis over two periods, harmonic blend a): a=0 on the seam ring (colour = head texels
