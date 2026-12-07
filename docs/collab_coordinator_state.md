@@ -50,3 +50,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Max xmc45: body raised 3.5 cm under fixed head, MPFB natural neck (front 4.5 cm vs drawing 4.8), shoulders on drawing. Cells 37/39 (q34 lpips .0604/.0607 from neck in frame) -> told: no masking, fix seam texture first, re-score; neck width to ~0.60. Page v12.
 - Jade APPROVED B1 (own skeleton per character): Max continuing (xmc45 line); Charlie agent told to rebuild body same way (MPFB own rig, head on natural neck, shoulders within 1 cm), then refit. Jade is creating a Sketchfab account (D1 pending).
 - Max xmc50: seam fix, 39/39 back, neck 0.59. But visible jagged ring + profile ledge at neck base and body-vs-neck tone step; open collar shows it -> sent back to clean + tone-match before refit.
+- Max xmc54: clean neck join (own ramp skin texture, monotonic loft), 39/39. Told: lighten body tone to face's lit peach; refit underway. Page v14.
