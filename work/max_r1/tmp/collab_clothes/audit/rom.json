@@ -1,0 +1,902 @@
+[
+{
+"name": "rom_tpose_y+000",
+"yaw": 0,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_tpose_y+045",
+"yaw": 45,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_tpose_y+180",
+"yaw": 180,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_apose_y+000",
+"yaw": 0,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_apose_y+045",
+"yaw": 45,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_apose_y+180",
+"yaw": 180,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_armsup_y+000",
+"yaw": 0,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+60
+],
+"RightArm": [
+0,
+0,
+-60
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_armsup_y+045",
+"yaw": 45,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+60
+],
+"RightArm": [
+0,
+0,
+-60
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_armsup_y+180",
+"yaw": 180,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+60
+],
+"RightArm": [
+0,
+0,
+-60
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_armsfwd_y+000",
+"yaw": 0,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+-90,
+0
+],
+"RightArm": [
+0,
+90,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_armsfwd_y+045",
+"yaw": 45,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+-90,
+0
+],
+"RightArm": [
+0,
+90,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_armsfwd_y+180",
+"yaw": 180,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+-90,
+0
+],
+"RightArm": [
+0,
+90,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_elbows_y+000",
+"yaw": 0,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-40
+],
+"RightArm": [
+0,
+0,
+40
+],
+"LeftForeArm": [
+0,
+-100,
+0
+],
+"RightForeArm": [
+0,
+100,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_elbows_y+045",
+"yaw": 45,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-40
+],
+"RightArm": [
+0,
+0,
+40
+],
+"LeftForeArm": [
+0,
+-100,
+0
+],
+"RightForeArm": [
+0,
+100,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_elbows_y+180",
+"yaw": 180,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-40
+],
+"RightArm": [
+0,
+0,
+40
+],
+"LeftForeArm": [
+0,
+-100,
+0
+],
+"RightForeArm": [
+0,
+100,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_sit_y+000",
+"yaw": 0,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+],
+"LeftUpLeg": [
+-75,
+0,
+0
+],
+"RightUpLeg": [
+-75,
+0,
+0
+],
+"LeftLeg": [
+85,
+0,
+0
+],
+"RightLeg": [
+85,
+0,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_sit_y+045",
+"yaw": 45,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+],
+"LeftUpLeg": [
+-75,
+0,
+0
+],
+"RightUpLeg": [
+-75,
+0,
+0
+],
+"LeftLeg": [
+85,
+0,
+0
+],
+"RightLeg": [
+85,
+0,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_sit_y+180",
+"yaw": 180,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+],
+"LeftUpLeg": [
+-75,
+0,
+0
+],
+"RightUpLeg": [
+-75,
+0,
+0
+],
+"LeftLeg": [
+85,
+0,
+0
+],
+"RightLeg": [
+85,
+0,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_twist_y+000",
+"yaw": 0,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+],
+"Spine1": [
+0,
+20,
+0
+],
+"Spine2": [
+0,
+15,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_twist_y+045",
+"yaw": 45,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+],
+"Spine1": [
+0,
+20,
+0
+],
+"Spine2": [
+0,
+15,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_twist_y+180",
+"yaw": 180,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"LeftArm": [
+0,
+0,
+-68
+],
+"RightArm": [
+0,
+0,
+68
+],
+"Spine1": [
+0,
+20,
+0
+],
+"Spine2": [
+0,
+15,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_guitar_y+000",
+"yaw": 0,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"RightArm": [
+0,
+25,
+70
+],
+"RightForeArm": [
+0,
+80,
+0
+],
+"LeftArm": [
+0,
+-35,
+-45
+],
+"LeftForeArm": [
+0,
+-100,
+30
+],
+"Head": [
+15,
+0,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_guitar_y+045",
+"yaw": 45,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"RightArm": [
+0,
+25,
+70
+],
+"RightForeArm": [
+0,
+80,
+0
+],
+"LeftArm": [
+0,
+-35,
+-45
+],
+"LeftForeArm": [
+0,
+-100,
+30
+],
+"Head": [
+15,
+0,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+},
+{
+"name": "rom_guitar_y+180",
+"yaw": 180,
+"pitch": 0,
+"target": [
+0,
+0.9,
+0
+],
+"res": [
+640,
+800
+],
+"pose": {
+"RightArm": [
+0,
+25,
+70
+],
+"RightForeArm": [
+0,
+80,
+0
+],
+"LeftArm": [
+0,
+-35,
+-45
+],
+"LeftForeArm": [
+0,
+-100,
+30
+],
+"Head": [
+15,
+0,
+0
+]
+},
+"shapes": {},
+"ortho": 2.0,
+"gaze": [
+0,
+0
+]
+}
+]

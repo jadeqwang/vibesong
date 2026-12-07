@@ -22,6 +22,15 @@ for sg, nm in ((1, 'L'), (-1, 'R')):
     X[sm] = s * SV[sm] @ R.T + t
     info[nm] = dict(scale=round(float(s), 4), rot_deg=round(float(np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))), 2), foot_verts=int(fm.sum()),
                     fit_rms_mm=round(float(np.sqrt((((s * BV[fm] @ R.T + t) - FB[fm]) ** 2).sum(1).mean()) * 1000), 1))
+# round 2: drawing check (side view: shoe 147 px at 545 px/m = 0.27 m vs 0.235 m; sole ~4.5 cm incl. foxing):
+# lengthen about the heel, widen a little, thicken the sole downward (the shoe raises the figure; root offset = sole)
+LS, WS, SOLE = float(KW.get('len_s', 1.0)), float(KW.get('wid_s', 1.0)), float(KW.get('sole', 0.0))
+for sg in (1, -1):
+    sm = np.sign(X[:, 0]) == sg
+    heel = X[sm, 1].max(); cxm = X[sm, 0].mean(); zmin = X[sm, 2].min()
+    X[sm, 1] = heel + (X[sm, 1] - heel) * LS; X[sm, 0] = cxm + (X[sm, 0] - cxm) * WS
+    hz = X[sm, 2] - zmin; X[np.flatnonzero(sm), 2] -= SOLE * np.clip(1 - hz / 0.014, 0, 1)
+info.update(len_s=LS, wid_s=WS, sole_mm=SOLE * 1000)
 # components; drop the sock (the tall pieces)
 e = np.array([(a, b) for f in SF for a, b in zip(f, f[1:] + f[:1])]); n = len(SV)
 nc, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)
