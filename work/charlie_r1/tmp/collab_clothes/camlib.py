@@ -21,11 +21,13 @@ def raster(uv, F, shape, sc=1.0):
     """Silhouette by dense point splatting + 3x3 close (cv2.fillPoly on many overlapping triangles is even-odd:
     overlaps cancel). IoU .99 against per-triangle fillConvexPoly at half res."""
     uv = uv*sc; P = uv[F]
-    pts = [uv, P.mean(1), (P[:, 0]+P[:, 1])/2, (P[:, 1]+P[:, 2])/2, (P[:, 2]+P[:, 0])/2]
-    big = np.max(np.linalg.norm(P-np.roll(P, 1, 1), axis=2), 1) > 1.5
-    Q = P[big]
-    for a, b in [(.6, .2), (.2, .6), (.2, .2)]:
-        pts.append(a*Q[:, 0]+b*Q[:, 1]+(1-a-b)*Q[:, 2])
+    pts = [uv[np.unique(F)], P.mean(1)]          # only referenced verts (primitives may carry unused verts)
+    L = np.max(np.linalg.norm(P-np.roll(P, 1, 1), axis=2), 1)
+    n = np.clip(np.ceil(L/0.8).astype(int), 1, 64)  # barycentric grid with spacing < 1 px per triangle
+    for k in np.unique(n):
+        Q = P[n == k]; t = np.arange(k+1)/k
+        a, b = np.meshgrid(t, t); m_ = (a+b) <= 1+1e-9; a, b = a[m_], b[m_]
+        pts.append((a[None, :, None]*Q[:, None, 0]+b[None, :, None]*Q[:, None, 1]+(1-a-b)[None, :, None]*Q[:, None, 2]).reshape(-1, 2))
     p = np.round(np.vstack(pts)).astype(int)
     ok = (p[:, 0] >= 0) & (p[:, 0] < shape[1]) & (p[:, 1] >= 0) & (p[:, 1] < shape[0])
     m = np.zeros(shape, np.uint8); m[p[ok, 1], p[ok, 0]] = 1

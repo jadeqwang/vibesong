@@ -1,0 +1,3 @@
+{"macro": {"gender": 1.0, "age": 0.5, "muscle": 0.35, "weight": 0.25, "height": 0.209, "race": {"asian": 0.0, "caucasian": 1.0, "african": 0.0}},
+ "targets": {"measure-shoulder-dist-decr": 1.0, "torso-scale-horiz-decr": 0.50, "l-upperarm-scale-horiz-decr": 0.3, "r-upperarm-scale-horiz-decr": 0.3,
+             "measure-napetowaist-dist-incr": 0.24, "measure-waisttohip-dist-incr": 0.24}}

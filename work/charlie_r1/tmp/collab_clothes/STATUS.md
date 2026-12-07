@@ -187,3 +187,23 @@ Judge whole body + turntable first, then close-ups. Licences -> docs/credits_mod
      per-character skeletons (B1); if yes, Charlie's body below the neck is rebuilt and garments refitted (recipe_xcc14.sh from
      fitall). DO NOT polish chest/garments further.
 - RESUME: PAUSED after the fallback search (fallback_assets.md). Wait for: Jade's Sketchfab downloads and the B1 skeleton decision.
+
+## B1: Charlie's own skeleton and body (Jade approved B1, 2026-12-07; candidate only)
+Method = Max's agent's xmc42-45 (copied tools into male/, renamed xcc_*). Reports go to "main" via SendMessage.
+- male/xcc_male_rig.py (MPFB male + mixamo rig/weights, CPU Blender), rig_*.json slider sets -> male/xcc_rig_*.npz.
+- male/xcc_rigbody.py IN.glb RIG.npz OUT.glb [z0 z1 ra0 ra1 dx dy dz(GODOT axes: dy up, dz forward) smooth lat grow untangle]:
+  ring align at scale 1, harmonic seam band, CharlieBody separate skinned mesh, Body prims keep seam tris (face skin prim 0
+  always clipped to its bbox; grow=1,6 lets proxy shirt/neck paint grow), untangle = welded Laplacian on folded tris -> 0 folds.
+- male/xcc_posefix.py converts pose dicts to the new rest (A-pose). male/xcc_bodymeas.py = CPU silhouette measures vs body_turn
+  (camlib.raster now a dense barycentric splat: no holes, no wings). male/xcc_folds.py = folded tris + bideltoid/neck/trap.
+  male/xcc_ba_overlay.py = before/after overlay with numbers in the header (zoom=1 neck close-up).
+- audit_body.sh TAG GLB PIN = head proof for a new-body build (posefixes the head shots; pin rendered with its own shots).
+- Slider rounds: rig_a..rig_i. Best so far rig_h (gender 1, age .5, muscle .35, weight .25, height .185, shoulder-dist-decr 1,
+  torso-horiz-decr .6, upperarm-horiz-decr .6, napetowaist +.24, waisttohip +.24, neck-height-decr .5, neck-horiz-decr .3,
+  upperleg-height-incr .13, torso-depth-decr .15) attached dy=.004 dz=.019 z0=1.24 smooth=200 grow=1,6 -> build/xcc_b8.glb:
+  shoulder top cm front L+0.1 R+0.8, q34 L-0.6 R+1.0, back L+0.2 R+0.6; profile depth front 0.0 back -0.2 (p29x1: -3.9/-3.1);
+  chin->shoulder 6.8 vs 6.3; nape->shoulder 6.7 vs 6.2; bideltoid (silhouette) 1.55 hh vs drawn tee 1.53; folds at rest 0
+  (p29x1 had 18); feet y 0.000. Neck 0.73 of cranium (target .55-.65 not met: drawn neck is ~10 cm = .65; MPFB neck-horiz-decr .6
+  (b9) made it WORSE at the seam). Trapezius 25 deg. Joint bideltoid (xcc_folds, A-pose mesh extent) 1.73 hh.
+- RESUME: audit_body.sh xcc_b8 running (audit_b8.log) -> auditcmp vs xcc_pinrescore; then overlays view/ba_b8*.jpg -> SendMessage
+  report to main (step 5); then refit garments (recipe_xcc14.sh chain from fitall on xcc_b8, must include CharlieBody), judges, TT, ROM.
