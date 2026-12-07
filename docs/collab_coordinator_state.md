@@ -53,3 +53,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Max xmc54: clean neck join (own ramp skin texture, monotonic loft), 39/39. Told: lighten body tone to face's lit peach; refit underway. Page v14.
 - Charlie xcc_b12: MPFB own rig, shoulders within 1 cm all views, bust gone, 0 folds, face identical 39/39. Garment refit running. Page v15.
 - Jade: neck join should be a rigid DOCKING (match head neck ring to body neck loop, same size/shape), no notch. Both agents told: rigid ICP/Procrustes dock of body+skeleton, short loft only. If Opus fails -> hand to Astra or Fable (Jade approved).
+- Page split: approvals = open decisions only (D1, B2); FYI pictures on docs/pages/clothes_progress_local (newest only).
