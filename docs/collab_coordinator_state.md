@@ -1,0 +1,24 @@
+# COLLAB coordinator state (Opus session started 2026-12-07 ~00:00)
+
+Account note (Jade 00:45): 5-hour usage reset at 04:30. If this session hits its limit, resume after 04:30 from this file.
+
+## Agents launched (background subagents of this session; if gone, check their STATUS/GLITCHES files)
+| Work | Model | Folder | Tag | Progress file |
+|---|---|---|---|---|
+| Max ear junctions | Opus | work/max_r1/tmp/collab_ear | xm* | GLITCHES.md |
+| Charlie ear junctions (both ears) | Fable | work/charlie_r1/tmp/collab_ear | xc* | GLITCHES.md |
+| Max clothes phase 1 | Opus | work/max_r1/tmp/collab_clothes | xmc* | STATUS.md |
+| Charlie clothes phase 1 | Opus | work/charlie_r1/tmp/collab_clothes | xcc* | STATUS.md |
+
+Briefs: docs/briefs/ears_collab_2026-12-07.md, docs/briefs/clothes_collab_2026-12-07.md.
+Jade's ear direction: orbit every angle, fix glitches where the ear joins face/hair/neck first, NOT the ear interior.
+GPU: other Claude has priority; all GPU calls go through tools/collab/gpu_yield.sh.
+Clothes stop at the approval gate (callout sheet + art questions + library licences).
+
+## To do when agents report
+- Fill docs/pages/clothes_approve_local/index.html (open decisions only, newest on top; cache-bust ?v=N; version label) and open it in the browser.
+- Relay ear candidates + tallies; hand to coordinator, never deliver.
+- Commit text only, push fast-forward.
+
+## Log
+- 00:05 claimed ears; 00:20 claimed clothes; 00:40 placeholder approvals page opened.
