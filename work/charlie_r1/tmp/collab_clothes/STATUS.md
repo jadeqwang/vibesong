@@ -103,3 +103,16 @@ Judge whole body + turntable first, then close-ups. Licences -> docs/credits_mod
   gf_tee1 (hem 6.6 cm, sleeve 5.4 cm), gf_jeans1. Boots: toigo is a slim Chelsea boot; the drawn boots are chunky lace-up work boots
   -> need a real work-boot model (Sketchfab WorkBoot CC-BY needs a logged-in download; Poly Haven has none). Ask coordinator.
 - xcc03 = suit04 tee/jeans fitted + toigo boots (render r_xcc03, debug r_xcc03d).
+- projtex.py: projects the drawing onto each garment's UV through the solved cams (z-buffer of Body+garments, drawn class only,
+  facing^2 weights, large-scale de-light, inpaint fill). tex/{tee,jeans,boots}_p2.png (not in git). Jeans picks up the drawn pockets,
+  seams and topstitching; tee the heather and hem stitching. suit04's own texture is NOT used (logo, faded denim, branded patch).
+- neckfit.py: tee neck opening snapped to the lower edge of the painted collar zone (JadeSkinPaint_Neck / Charcoal_Proxy shared
+  verts, y 1.30-1.35), 1.5 mm out, 6 cm falloff (moves 25 mm mean: suit04's neckline was a low scoop).
+- rom.py: CPU range-of-motion coverage test (8 poses incl. sit, stride, reach, approx guitar): Body proxy verts not hit by a ray along
+  their normal into a garment within 6 cm = exposed. garments_c: tee 268-393 of 2365 exposed (sleeve underside / shoulder top /
+  around the neck, to locate), legs 38-63 of 3191.
+- audit.sh TAG GLB: C8 head audit (registers xcc TAG in build/, renders TAG + pin with the same isolated copy, run15 scores, auditcmp.py
+  = row-by-row identity + pixel maxdiff in each view's crop -> metric/out/TAG/c8_audit.json).
+- rend.sh: no outer timeout any more (the gate can wait long: another collab agent + the main session share the GPU).
+- RESUME: current best = garments_c.npz + spec_c2.json -> build/xcc05.glb. Next: look at r_xcc05/r_xcc05d, fix exposures,
+  run audit.sh xcc05, then milestone report (garments fitted) + ask for Sketchfab access (WorkBoot CC-BY, Yamaha F310 CC-BY).

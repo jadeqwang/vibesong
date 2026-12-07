@@ -1,0 +1,6 @@
+{"layers": [["boots_toigo", "boots", 0.0025], ["suit04_jeans", "denim", 0.0025], ["suit04_tee", "tee", 0.0025]],
+ "images": [["xcc_tee", "tex/tee_p2.png"], ["xcc_jeans", "tex/jeans_p2.png"], ["xcc_boots", "tex/boots_p2.png"]],
+ "materials": {
+  "tee":   {"name": "XCC_Tee", "tex": 0, "pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 0.95}, "doubleSided": true},
+  "denim": {"name": "XCC_Denim", "tex": 1, "pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 0.9}, "doubleSided": true},
+  "boots": {"name": "XCC_Boots", "tex": 2, "pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 0.7}, "doubleSided": true}}}

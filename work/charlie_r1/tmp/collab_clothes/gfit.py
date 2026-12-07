@@ -41,7 +41,10 @@ if 'sleeve' in extras:
     slw = np.clip(1 - (xe-ax)/0.05, 0, 1)*(ax > 0.17)
 else:
     slw = np.zeros(len(V0))
-npar = K + int('hem' in extras) + int('sleeve' in extras)
+npar = K + int('hem' in extras) + int('sleeve' in extras) + 4*int('affine' in extras)
+# affine (boots): per-side scale about the boot's own ground-centre (symmetric): sx, sy, sz (log) + z shift
+side = np.sign(V0[:, 0]); ctr = {sd: np.r_[V0[side == sd][:, 0].mean(), V0[:, 1].min(), V0[side == sd][:, 2].mean()] for sd in (-1, 1)}
+CT = np.array([ctr[1] if sd > 0 else ctr[-1] for sd in side])
 
 
 def deform(p):
@@ -51,6 +54,8 @@ def deform(p):
     if 'hem' in extras: V = V + np.outer(hemw*p[k], [0, -1, 0]); k += 1
     if 'sleeve' in extras:
         sx = np.sign(V0[:, 0]); V = V + np.outer(slw*p[k], [1, 0, 0])*sx[:, None]; k += 1
+    if 'affine' in extras:
+        V = CT + (V-CT)*np.exp(p[k:k+3]) + np.array([0, 0, p[k+3]]); k += 4
     return V
 
 
@@ -85,7 +90,8 @@ def loss(p, full=False):
 
 p0 = np.zeros(npar)
 L0, i0 = loss(p0, True); print('start', round(L0, 4), i0, flush=True)
-r = minimize(loss, p0, method='Powell', options=dict(maxiter=6000, xtol=1e-4, ftol=1e-5, direc=np.eye(npar)*0.01))
+bnds = [(-0.04, 0.08)]*K + [(-0.02, 0.12)]*(npar-K-4*int('affine' in extras)) + [(0, 0.5), (0, 0.3), (0, 0.4), (-0.03, 0.03)]*int('affine' in extras)
+r = minimize(loss, p0, method='Powell', bounds=bnds, options=dict(maxiter=6000, xtol=1e-4, ftol=1e-5, direc=np.eye(npar)*0.01))
 L1, i1 = loss(r.x, True); print('end', round(L1, 4), i1, 'params', np.round(r.x, 4).tolist(), flush=True)
 np.savez(out, V=deform(r.x), params=r.x, C=C, start=L0, end=L1)
 json.dump(dict(start=float(L0), end=float(L1), start_panels=i0, end_panels=i1, params=r.x.tolist(), extras=extras),

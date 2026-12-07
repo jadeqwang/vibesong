@@ -1,0 +1,90 @@
+{
+ "rest_T": {
+  "suit04_tee": {
+   "covered": 2365,
+   "exposed": 279
+  },
+  "legs": {
+   "covered": 3191,
+   "exposed": 42,
+   "exposed_below_18cm": 4
+  }
+ },
+ "apose_drawing": {
+  "suit04_tee": {
+   "covered": 2365,
+   "exposed": 343
+  },
+  "legs": {
+   "covered": 3191,
+   "exposed": 42,
+   "exposed_below_18cm": 4
+  }
+ },
+ "arms_down": {
+  "suit04_tee": {
+   "covered": 2365,
+   "exposed": 335
+  },
+  "legs": {
+   "covered": 3191,
+   "exposed": 42,
+   "exposed_below_18cm": 4
+  }
+ },
+ "arms_up45": {
+  "suit04_tee": {
+   "covered": 2365,
+   "exposed": 268
+  },
+  "legs": {
+   "covered": 3191,
+   "exposed": 42,
+   "exposed_below_18cm": 4
+  }
+ },
+ "reach_fwd": {
+  "suit04_tee": {
+   "covered": 2365,
+   "exposed": 304
+  },
+  "legs": {
+   "covered": 3191,
+   "exposed": 42,
+   "exposed_below_18cm": 4
+  }
+ },
+ "stride": {
+  "suit04_tee": {
+   "covered": 2365,
+   "exposed": 359
+  },
+  "legs": {
+   "covered": 3191,
+   "exposed": 38,
+   "exposed_below_18cm": 4
+  }
+ },
+ "sit": {
+  "suit04_tee": {
+   "covered": 2365,
+   "exposed": 393
+  },
+  "legs": {
+   "covered": 3191,
+   "exposed": 63,
+   "exposed_below_18cm": 0
+  }
+ },
+ "guitar_approx": {
+  "suit04_tee": {
+   "covered": 2365,
+   "exposed": 347
+  },
+  "legs": {
+   "covered": 3191,
+   "exposed": 42,
+   "exposed_below_18cm": 4
+  }
+ }
+}

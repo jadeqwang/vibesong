@@ -1,0 +1,15 @@
+--- ../../../godot/viewer.gd	2026-12-07 08:57:21.164224992 -0600
++++ viewer.gd	2026-12-07 09:18:37.251066327 -0600
+@@ -153,6 +153,12 @@
+ 					if mi.mesh is ArrayMesh and (mi.mesh.surface_get_format(s) & Mesh.ARRAY_FORMAT_TEX_UV2) != 0:
+ 						m.set_shader_parameter("depth_dark", 0.5)
+ 				_: m = _mat("film_soft", tex, {"base_tint": Color.WHITE if has_tex else col})
++			if L.has("xcc_hide") and L["xcc_hide"].has(n):   # xcc: load-time proxy hide under the garments
++				var sp: String = m.shader.resource_path
++				m.shader = load(sp.get_base_dir() + "/xcc_mask_" + sp.get_file())
++				var hv = L["xcc_hide"][n]
++				if str(hv) == "all": m.set_shader_parameter("xcc_hide_all", true)
++				else: m.set_shader_parameter("xcc_hide_mask", _tex_from_file(str(hv)))
+ 			var bp := {}
+ 			for u in m.shader.get_shader_uniform_list():
+ 				var val = m.get_shader_parameter(u["name"])
