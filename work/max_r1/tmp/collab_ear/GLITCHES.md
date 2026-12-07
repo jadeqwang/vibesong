@@ -7,7 +7,10 @@
 - Tools (all in this folder): shots.py (orbit batches sh_orbit/b*.json), render_all.sh GLB SHOTDIR OUT LOOK godot/render.sh,
   crops.py RENDERDIR OUT, sheet.py, probe.py TAG OUT names lookx=.. glb=.., pair.py OUT A B names.., earlib.py.
   Renders ONLY via isolated godot copy ./godot (copied from live 2026-12-07 00:2x) + tools/collab/gpu_yield.sh.
-- Half-done: scoring xm03 (score15.py -> metric/out/xm03; log score_xm03.log). Then whole-head + crop judges vs aw4w.
+- xm03 scored: 39/39, LPIPS identical to aw4w on all 13 views (lpcmp.py aw4w xm03).
+- xm05 = xm03 + 'rootfix.py xm03 xm05' (ear-top root texel clean: A2 tick/blot + L pale strip). Scoring running (score_xm05.log).
+- xm04 = aw4w + cardtail.py (profile ear-card tongue back-edge alpha blur, sig 14): effect subtle, not yet in chain.
+- Next: score xm05 -> render full orbit of the best chain -> whole-head judges (both orders) then 2x crop judges.
 - Next steps: A4 lobe stripe (Body paint), A2 speck (texel ~1080,1060?), A5 back-view dark line; then judge.
 - Debug tools: uvcode.py + uv/ (decoded texel maps uv/uv_NAME.npz for 12 p0 views), uvgrid.py, hairov.py (hair class boundaries),
   dbgglb.py (nocap/nomass), captail.py (the fix).
@@ -30,12 +33,18 @@ Status: OPEN / FIXING / FIXED(tag) / WONTFIX(reason) / NOTMINE(owner)
   CAUSE: scalp CAP (JadeHair cls 2, UV.x 2000+, glTF UV.y = 1-alpha^(1/1.6)) has a stair-stepped hole cut round the ear
   (gen.py earcap); boundary verts above/in front of the ear are OPAQUE -> hard dark wedge with a right-angle notch.
   Proven by dbg nocap render (gone) / nomass (stays). - FIXING (xm03: boundary + ring-2 alpha feather, gated to front/top)
-- A2 tiny dark tick/speck at the R ear top root (R040-R080). - OPEN
+- A2 tiny dark tick/speck at the R ear top root (R040-R080) = Body image 0 dark stroke/blot texels ~(1075,985) and (1075-1120,1065-1090)
+  (probe glb/dbg_tick.glb magenta/green). L mirror box holds a pale strip (small pale rectangle at L ear top L055-L070). - FIXING (xm05 rootfix)
 - A3 profile-card hand-over pop 75->80 deg both ears: mesh ear (pale, 3/4 shading) swaps to drawn profile-card ear
   (different shape/tone). Card fade side_lo/hi .80/.93. - OPEN (shader territory, isolated copy only)
-- A4 R ear 80-110: pale vertical stripe below the lobe on the neck/jaw behind the ear, hard stepped edges (r10b
-  'pale stripe remnant under R lobe'). Present with cards hidden -> Body paint/geometry. L side fainter. - OPEN
+- A4 ears 85-110: pale vertical stripe behind/below the lobe with a straight vertical + horizontal edge = the profile ear CARD's
+  skin tongue under the lobe (image 17 'lash_gated', hard alpha edge; card skin lighter than 3D skin). Plus a separate faint diagonal
+  pale scratch below the lobe (Body paint, present with cards hidden). - FIXING (xm04 cardtail: subtle)
 - A5 back views 115-160 both sides: dark line from lobe down the neck + dark smudge behind ear at scalp. - OPEN
 - A6 two floating skin-coloured specks in the background at yaw +-10 (p0, p-15 only), ~1 m from head (moves 660 px
   with pitch). Not ear geometry; likely an eye/lash card (Astra region). - NOTMINE (report to coordinator)
-- A7 stair-stepped rectangular hair-edge notch above the R ear front at R085-R105. - OPEN
+- A7 stair-stepped rectangular hair-edge notch above the R ear front at R085-R105. - partly cap (xm03 softens).
+- A8 blocky black stair-step lock ends behind the ear at 85-105 (both sides): LOCK geometry (class 3; gone only in nohair probe;
+  no cut locks by t). Not cheap. - OPEN
+- A9 skin band behind the ear at 85-110 = 3D skin (darker orange) between the card's lighter skin and the hair: tone mismatch at the
+  card boundary. - OPEN
