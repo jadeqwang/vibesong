@@ -128,3 +128,6 @@ docs/pages/faces_local/img/
 docs/pages/faces_local/faces.js
 work/*/tmp/
 docs/pages/decisions_3d_local/img/
+
+# COLLAB approvals page media (hard links)
+docs/pages/clothes_approve_local/media/

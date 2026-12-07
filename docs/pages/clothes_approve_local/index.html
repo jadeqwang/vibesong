@@ -1,13 +1,46 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Max + Charlie clothes: approvals</title>
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2em auto;padding:0 1em;color:#222}
-.pending{background:#fff7e0;border-left:4px solid #e0a800;padding:.8em 1em}h2{margin-top:2em}</style></head>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:1200px;margin:2em auto;padding:0 1em;color:#222}
+.pending{background:#fff7e0;border-left:4px solid #e0a800;padding:.8em 1em}
+.q{background:#f3f6fb;border-left:4px solid #4a78c2;padding:.6em 1em;margin:.8em 0}
+.q b{display:block}.rec{color:#2a6a2a}.warn{background:#fde8e8;border-left:4px solid #c23a3a;padding:.6em 1em;margin:.8em 0}
+img{max-width:100%;border:1px solid #ddd}.row{display:flex;gap:12px;align-items:flex-start}.row>*{flex:1}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;font-size:14px}
+h2{margin-top:2.2em;border-bottom:2px solid #ddd}</style></head>
 <body>
 <h1>Max + Charlie clothes: what needs your OK</h1>
-<p><small>v0 · 2026-12-07 00:40 · open decisions only, newest on top</small></p>
-<div class="pending">
-<b>Nothing to approve yet.</b> The two clothes agents are still solving body cameras and drawing the callout sheets.
-When they're done, this page will show, per character: the callout sheet next to the turnaround, a few yes/no questions where the drawings are ambiguous, and the library models (clothing bases + guitar) with licences.
-Reload this page in the morning.
+<p><small>v1 · 2026-12-07 · open decisions only, newest on top · answer in chat with the question numbers (e.g. "M1 yes, M2 cream, …"); my recommendation is in green</small></p>
+
+<h2>Charlie</h2>
+<div class="pending">Still working (cameras + callout sheet). This section fills in when the agent reports.</div>
+
+<h2>Max</h2>
+<div class="row">
+  <div><p><b>Callout sheet, take b (candidate)</b></p><a href="media/max_callout_b.png"><img src="media/max_callout_b.png?v=1"></a></div>
+  <div><p><b>Your turnaround (source)</b></p><a href="media/max_body_turn.png"><img src="media/max_body_turn.png?v=1"></a></div>
 </div>
+<p><small>Take a (stripes ~1.5x too wide, vertical stripes on the yoke) was fixed into b: <a href="media/max_callout_a.png">take a</a>. Read from the art: vertical equal blue/white stripes, ~33 mm per blue+white pair, blue #ADB9D1 / white #E4D9D4, point collar with top two buttons open, chest pocket on his left, rolled sleeves, curved hem, back yoke with horizontal stripes. No logos. Only body_turn.png was sent to the image model.</small></p>
+
+<div class="q"><b>M1. Approve callout b as the modelling reference?</b><span class="rec">Rec: yes.</span></div>
+<div class="q"><b>M2. Sneakers: cream (what the art shows, RGB 213,199,188) or white (the canon text)?</b><span class="rec">Rec: cream, as drawn.</span></div>
+<div class="q"><b>M3. Keep the horizontal stripes on the back yoke?</b> The art shows them; a common shirt detail.<span class="rec">Rec: yes.</span></div>
+<div class="q"><b>M4. Sleeve roll height: mid-forearm (body_turn) or near the elbow (<a href="media/max_body_guitar.png">body_guitar</a>)?</b><span class="rec">Rec: mid-forearm (the turnaround is the modelling ref); one fixed height for the whole video.</span></div>
+<div class="q"><b>M5. Proportions: build the garments out to the drawing's wider shoulders (~5 cm each side) and lower-hanging arms, or stay on the current body?</b><span class="rec">Rec: follow the drawing for shoulders (shirt can carry that); arm hang comes from the pose, not the cloth.</span></div>
+<div class="q"><b>M6. Small details:</b> keep the thin dark line under the back collar? Jeans topstitching gold or tonal?<span class="rec">Rec: keep the line; gold topstitching (standard jeans, reads at distance).</span></div>
+
+<div class="warn"><b>M7. Max's body mesh has a female bust</b> (about 5 cm proud of the belly in side view, probably inherited from Jade's MakeHuman base). See the pink mesh in the <a href="media/max_overlay_side.jpg">side overlay</a>. The shirt can't fit over it and the clothes agent isn't allowed to edit the Body.
+Options: (a) a head/body lead flattens the torso to male proportions in the Body (touches the pinned build, coordinator's call); (b) the clothes agent fits the shirt over a separate male torso proxy and the hidden body under the shirt is masked out.
+<span class="rec">Rec: (a) — a male torso is canon anyway and matters as soon as he moves; the face/neck stays pixel-identical, checked with the 39-cell metric.</span></div>
+
+<p><b>M8. Library picks</b> (all free; licences checked on the source pages; credits go to docs/credits_models.md after approval):</p>
+<table><tr><th>Item</th><th>Pick</th><th>Licence</th><th>Notes</th></tr>
+<tr><td>Shirt</td><td>MakeHuman male_casualsuit03</td><td>CC0</td><td>striped, collared, fits the body natively; sleeves need rolling; may need splitting from its trousers. Alts: elvs_male_shirt_untucked_bd1 (CC-BY), NIXO "Shirt Rolled Up Sleeves" (CC BY 4.0, has a logo to paint over)</td></tr>
+<tr><td>Jeans</td><td>punkduck_male_classic_jeans</td><td>CC-BY</td><td>fits MakeHuman; back pockets to check. Backup elvs_jeans_straight_leg (CC-BY)</td></tr>
+<tr><td>Sneakers</td><td>punkduck_tennis_shoes</td><td>CC-BY</td><td>remove the sock and blue side print</td></tr>
+<tr><td>Guitar</td><td>krio302 "electric Guitar Strat Type" (Sketchfab)</td><td>CC BY 4.0</td><td>no logo; retexture natural wood with Poly Haven CC0 ash/maple + rosewood; scale to 990 mm</td></tr>
+</table>
+<p><small>Paid options not used (for reference only): Marvelous Designer ~$39/mo or $280/yr; CLO 3D $50/mo or $450/yr; a $10 Strat on the Sketchfab Store. Rec: stay free; no paid tool needed yet.</small></p>
+<div class="q"><b>M8. OK the library picks?</b><span class="rec">Rec: yes.</span></div>
+
+<p><small>Camera solve: the drawings agree with themselves to 0.64 % of figure height (~11 mm). Cameras fit the head silhouettes at IoU 0.79-0.90; the remaining body error is proportions (shoulders, arm hang, toe-out), not the cameras. Files: work/max_r1/tmp/collab_clothes/ (STATUS.md, ART_READ.md, library_draft.md).</small></p>
 </body></html>
