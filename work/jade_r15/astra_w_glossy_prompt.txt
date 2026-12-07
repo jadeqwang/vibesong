@@ -1,0 +1,43 @@
+New single problem on Jade's EYES (you have approved full access for Jade's eyes). Your lid fix aJ21 was judged and delivered as r34x1. It won 18-1-5, 24-0, 19-0-5 x2, sequences 12-0-2, your pack 20-0-4, and whole head 12-3-12. Your runtime.patch is now live in work/jade_r15/godot.
+
+Before you start, read:
+- the newest lines of engine/checkpoints/jade_char_r15.md (r34);
+- docs/astra_queue.md item 10.
+
+START BUILD: r34x1 (the pin; recipe tmp/r34_lead/recipe.sh).
+
+THE PROBLEM:
+(b) MAIN: at |yaw| 40-79 the Body eyeball reads as a GLOSSY SPHERE. This is the judges' #3 tell on Jade.
+- An upper/lower lid shadow on the white (the paint_eye s34_* terms, off) won 2x crops 38-0, but lost the whole head 1-35. The judge called it a grey AO smudge, and the drawing's whites are clean.
+- So the answer is SHAPE, not tone. Try:
+  - lids that overlap the globe more;
+  - the eyeball set deeper, or flatter in its visible part;
+  - lid thickness that occludes the sphere's silhouette;
+  - a specular/rim treatment that reads as a drawn eye.
+- Keep the whites clean and bright.
+(a) SECONDARY: on the LEFT side at 79-81 deg (worst at pitch +15), your aJ21 spatial hand-over shows the side card's brown iris and a heavy lash, with a vertical cut through the iris, beside the pin's black glossy 3/4 iris at 77. Its timing is baked into the aJ21_span/flow textures.
+
+TASK:
+- Fix (b), and (a) if it is within reach.
+- Keep 39/39, and keep scored LPIPS within +.002.
+- Jade's rulings still apply: no pore grain; ear stays where it is; hair is hair, skin is skin.
+
+WORK RULES:
+- Use aG* tags in work/jade_r15/tmp/astra_glossy/.
+- Patch only an isolated Godot copy.
+- Don't write build/jade_r15.glb or the page glb.
+
+SELF-CHECK at WHOLE-HEAD scale (640 px full views) FIRST, then 2x. Tone fixes have lost at head scale before.
+
+HAND BACK:
+- the candidate tag and recipe;
+- whole-head sheets plus dense 2x sheets at yaw 40-100 x 3 pitches;
+- a position-balanced blind pack that includes whole-head views.
+
+Write "Astra glossy <time> - HANDOFF:" lines to engine/checkpoints/jade_char_r15.md early and often. Finish with work/jade_r15/ASTRA_GLOSSY_REPORT.md and touch work/jade_r15/astra_glossy.done.
+
+SHARED RULES:
+- godot/render.sh takes the GPU lock itself; don't wrap it.
+- Godot runs no_focus.
+- Write only your own outputs.
+- No real photos.
