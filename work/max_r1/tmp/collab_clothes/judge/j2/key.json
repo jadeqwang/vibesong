@@ -1,0 +1,10 @@
+{
+ "pack_AB.jpg": {
+  "LEFT": "xmc11b",
+  "RIGHT": "xmc22"
+ },
+ "pack_BA.jpg": {
+  "LEFT": "xmc22",
+  "RIGHT": "xmc11b"
+ }
+}

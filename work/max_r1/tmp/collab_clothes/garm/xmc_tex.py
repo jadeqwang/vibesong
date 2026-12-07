@@ -1,4 +1,5 @@
 # Bake Max's garment textures on the MPFB suit UV layout (CC0 male_casualsuit03):
+# period 0.039: calibrated so the RENDERED front chest stripe period matches the drawing's (36 mm at the solved 545 px/m; FFT of the blue-red channel, audit 12-07: 0.033 -> 28.9 mm, 0.0445 -> 43.3 mm)
 #  shirt: blue (#ADB9D1) / off-white (#E4D9D4) stripes of equal width, 33 mm per pair, following each pattern piece's own
 #         grain (detected from the source texture), the back yoke (back, above the yoke line) turned horizontal; buttons kept
 #         from the source; the source AO multiplied in softly.
@@ -6,7 +7,7 @@
 # usage: xmc_tex.py SUIT.npz OUTDIR [yoke_z=1.255]
 import sys, json, numpy as np, cv2
 SRC = '/home/jade/.config/blender/4.5/extensions/.user/user_default/mpfb/data/clothes/male_casualsuit03/male_casualsuit03'
-SUIT, OD = sys.argv[1], sys.argv[2]; P = dict(yoke_z=1.255, period=0.033, N=2048, pk_x0=0.040, pk_x1=0.150, pk_z0=1.105, pk_z1=1.240)
+SUIT, OD = sys.argv[1], sys.argv[2]; P = dict(yoke_z=1.255, period=0.039, N=2048, pk_x0=0.040, pk_x1=0.150, pk_z0=1.105, pk_z1=1.240)
 for kv in sys.argv[3:]: k, v = kv.split('='); P[k] = float(v)
 N = int(P['N'])
 S = np.load(SUIT, allow_pickle=True); X = S['X']; lab = S['lab']; SF = [[int(i) for i in f] for f in S['SF']]; SUV = [np.array(u, dtype=float) for u in S['SUV']]
@@ -14,18 +15,20 @@ shirt = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
 dif = cv2.resize(cv2.imread(SRC + '_diffuse.png'), (N, N)); ao = cv2.resize(cv2.imread(SRC + '_ao.png', 0), (N, N)).astype(float) / 255
 def px(uv): return np.stack([uv[:, 0] * N, (1 - uv[:, 1]) * N], 1)
 # islands = connected components of the rasterised UV layout (per garment)
-isl = -np.ones(len(SF), int)
+isl = -np.ones(len(SF), int); CF = set(S['collarF'].tolist()) if 'collarF' in S else set()
 for gid in (shirt, 1 - shirt):
     mm = np.zeros((N, N), np.uint8)
-    fl = [fi for fi, f in enumerate(SF) if lab[f[0]] == gid]
+    fl = [fi for fi, f in enumerate(SF) if lab[f[0]] == gid and fi not in CF]
     for fi in fl: cv2.fillConvexPoly(mm, np.round(px(SUV[fi]) * 4).astype(np.int32), 255, shift=2)
     nl, cc = cv2.connectedComponents(cv2.dilate(mm, np.ones((3, 3), np.uint8)))
     for fi in fl:
         q = px(SUV[fi]).mean(0).astype(int); isl[fi] = gid * 10000 + cc[min(q[1], N - 1), min(q[0], N - 1)]
+if CF: isl[list(CF)] = -5
 out = dif.copy(); info = {}
 B = np.array([0xD1, 0xB9, 0xAD], float); Wc = np.array([0xD4, 0xD9, 0xE4], float)   # BGR
 gray = cv2.cvtColor(dif, cv2.COLOR_BGR2GRAY).astype(float)
 for I in np.unique(isl):
+    if I < 0: continue
     fs = np.flatnonzero(isl == I)
     if lab[SF[fs[0]][0]] != shirt: continue
     m = np.zeros((N, N), np.uint8)
@@ -76,6 +79,12 @@ for I in np.unique(isl):
     # keep the source buttons: small bright round blobs on the dark source stripes
     out[yy, xx] = np.clip(col, 0, 255).astype(np.uint8)
     info[int(I)] = dict(faces=int(len(fs)), ppm=round(float(ppm), 1), period_px=round(float(per), 1), grain_deg=round(float(np.degrees(th)), 1), yoke_texels=int(isy.sum()))
+# collar patch (garm/xmc_crisp.py collarUV): vertical stripes across the collar band
+if 'collarUV' in S:
+    cx0, cy0, cppm, cw, ch = S['collarUV']; xs_ = np.arange(int(cx0) - 4, min(int(cx0 + cw) + 4, N)); ys_ = np.arange(int(cy0) - 4, int(cy0 + ch) + 4)
+    XX, YY = np.meshgrid(xs_, ys_); t = ((XX - cx0) / (P['period'] * cppm)) % 1.0
+    wgt = np.clip((np.abs(t - 0.5) - 0.25) / 0.06 + 0.5, 0, 1)[..., None]
+    out[YY, XX] = np.clip(wgt * B + (1 - wgt) * Wc, 0, 255).astype(np.uint8)
 # chest pocket on the wearer's left (+x) front: texel -> 3D position map, pocket box in 3D; stripes inside run on, shifted
 # a quarter period (a real patch pocket rarely matches), soft shadow under its bottom / outer edges, top hem band + gold topstitch
 pos = np.zeros((N, N, 3), np.float32); hit = np.zeros((N, N), bool)

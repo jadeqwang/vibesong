@@ -54,6 +54,21 @@ def clear_push(X, faces, CLEAR=0.005, its=5):
         X += Dv
     return X, hist
 X, hist = clear_push(X, SF); print('CLEAR shirt+jeans (n, max mm) per iteration', hist)
+# shirt worn OVER the jeans (untucked, as drawn): shirt verts below the waistband go radially outside the jeans + 4 mm
+shirt_ = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
+JF3 = np.array([(f[0], f[k], f[k + 1]) for f in SF if lab[f[0]] != shirt_ for k in range(1, len(f) - 1)])
+jm_ = trimesh.Trimesh(X, JF3, process=False)
+sv_ = np.flatnonzero((lab == shirt_) & (X[:, 2] < 1.04))
+ybar = X[lab != shirt_][X[lab != shirt_][:, 2] > 0.85, 1].mean()
+moved = 0
+for it in range(3):
+    cpj, dj, tj = trimesh.proximity.closest_point(jm_, X[sv_])
+    rp = np.hypot(X[sv_, 0], X[sv_, 1] - ybar); rj = np.hypot(cpj[:, 0], cpj[:, 1] - ybar)
+    need = (rj + 0.004 - rp) * (dj < 0.03)
+    k_ = need > 0; moved = max(moved, int(k_.sum()))
+    sc = (rp[k_] + need[k_]) / np.maximum(rp[k_], 1e-6)
+    X[sv_[k_], 0] *= sc; X[sv_[k_], 1] = ybar + (X[sv_[k_], 1] - ybar) * sc
+print('SHIRT over jeans: verts moved', moved)
 # weights from the Body point under each FINAL cloth vertex (nearest triangle whose normal agrees with the cloth normal);
 # the transfer anchors came from fit_body space and put shoulder-blade / armpit cloth on arm weights -> poke-through in A-pose
 if 'wmode=anchor' not in sys.argv:
@@ -96,11 +111,14 @@ if 'hide=0' not in sys.argv:
         cp, d, t = trimesh.proximity.closest_point(cm, Bv)
         inside = (((cp - Bv) * bm.vertex_normals).sum(1) > -0.002) | (((cp - Bv) * cm.face_normals[t]).sum(1) > -0.002)
         db = cKDTree(Xc[bnd]).query(Bv)[0]
-        return (inside | (d < 0.015)) & (d < 0.05) & (db > margin)
+        thr = np.where((G[:, 2] > 1.25) & (G[:, 1] > -0.02), min(margin, 0.015), margin)   # the neckline is covered by the collar
+        return (inside | (d < 0.015)) & (d < 0.05) & (db > thr)
     KWd = dict(a.split("=") for a in sys.argv[5:] if "=" in a); mg = float(KWd.get('margin', 0.05))
     # rest pose AND the solved A-pose (CPU LBS with the same weights): hide only what the cloth covers in both
     GP = xp.pose_points(G, dense_cs(GJ, GW)); XP = xp.pose_points(X, dense_cs(J4, W4))
-    cov = (covered(G, X, SF, mg) & covered(GP, XP, SF, mg)) | covered(G, XS, HF, 0.03)
+    cR, cP = covered(G, X, SF, mg), covered(GP, XP, SF, mg)
+    upper = (G[:, 2] > 1.12) & (G[:, 2] < 1.33) & (np.abs(G[:, 0]) < 0.2) & (G[:, 1] > -0.02)   # upper back: A-pose LBS bulge
+    cov = np.where(upper, cR | cP, cR & cP) | covered(G, XS, HF, 0.03)
     cov &= G[:, 2] < ZMAX
     keep = ~cov[GF].all(1)
     gh = GLB(BODY); ai = pr['indices']; newI = GF[keep].reshape(-1)

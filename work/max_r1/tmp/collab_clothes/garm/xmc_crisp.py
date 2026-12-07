@@ -31,11 +31,19 @@ info = dict(collar=sorted(collar), sleeve=sorted(sleeve), panel=sorted(panel))
 n = len(X); e = np.array([(a, b) for f in SF for a, b in zip(f, f[1:] + f[:1])])
 A = csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)); A = ((A + A.T) > 0).astype(float); deg = np.maximum(A.sum(1).A1, 1)
 ed = np.sort(e, 1); u, c = np.unique(ed, axis=0, return_counts=True); bnd = np.zeros(n, bool); bnd[np.unique(u[c == 1])] = True
+# ---- A0. longer shirt with a curved shirt-tail hem (drawing: hem near the crotch at centre front/back, higher at the sides)
+PA = verts_of(panel); zh = X[PA, 2].min(); ztop_s = 1.00
+angA = np.arctan2(X[PA, 1], X[PA, 0]); side = np.abs(np.cos(angA)) ** 2
+ext = P.get('hem_ext', 0.075) * (1 - 0.55 * side)
+m_ = X[PA, 2] < ztop_s
+f_ = (ztop_s - X[PA, 2]) / (ztop_s - zh)
+X[PA[m_], 2] = X[PA[m_], 2] - (ext * f_)[m_]
+info['hem_before'] = round(float(zh), 3); info['hem_after'] = round(float(X[PA, 2].min()), 3)
 # ---- A. panels: polar field
-torso = (np.abs(G[:, 0]) < 0.22) & (G[:, 2] > 0.80) & (G[:, 2] < 1.30)
+torso = (np.abs(G[:, 0]) < 0.22) & (G[:, 2] > 0.68) & (G[:, 2] < 1.30)
 bm = trimesh.Trimesh(G, GF, process=False)
 PV = verts_of(panel); PV = PV[X[PV, 2] < P['z_top'] + P['blend']]
-zs = np.arange(0.80, P['z_top'] + P['blend'] + 0.011, 0.01); th = np.radians(np.arange(-180, 180, 5))
+zs = np.arange(0.70, P['z_top'] + P['blend'] + 0.011, 0.01); th = np.radians(np.arange(-180, 180, 5))
 cx = np.array([G[torso & (np.abs(G[:, 2] - z) < 0.01), 0].mean() for z in zs]); cy = np.array([G[torso & (np.abs(G[:, 2] - z) < 0.01), 1].mean() for z in zs])
 RB = np.zeros((len(zs), len(th)))
 for i, z in enumerate(zs):
@@ -72,39 +80,104 @@ for it in range(int(P['taubin'])):
     for lam in (0.55, -0.57):
         L = (A @ X) / deg[:, None] - X
         X[~fix] += lam * L[~fix]
-# ---- C. standing point collar
-if len(CV):
+# ---- C. standing point collar: the flat MakeHuman collar faces are dropped; a new collar strip is built on the shirt's
+# neckline (stand up the neck, fold, leaf down over it, points at the front), UVs mirrored inside a plain-stripe part of
+# the back panel so the stripes run across the collar band (callout).
+if len(CV) and P.get('newcollar', 1):
+    import cv2
     neck = (G[:, 2] > 1.36) & (G[:, 2] < 1.42) & (np.abs(G[:, 0]) < 0.09)
     ncx, ncy = G[neck, 0].mean(), G[neck, 1].mean()
+    NL = np.array([v for v in CV if vis[v] & panel])
+    phiN = np.arctan2(X[NL, 1] - ncy, X[NL, 0] - ncx)
+    # collar span: everything except the front opening; front = -y = phi -90 deg. Unwrap from the front.
+    rel = (phiN + np.pi / 2) % (2 * np.pi)                     # 0 at the front centre, increasing toward +x... around
+    o = np.argsort(rel); rel, NLs = rel[o], NL[o]
+    gap = np.radians(P.get('gap_deg', 26))                      # front opening (top buttons open)
+    K = 64; rs = np.linspace(gap / 2, 2 * np.pi - gap / 2, K)
+    Bx = np.interp(rs, rel, X[NLs, 0], period=2 * np.pi); By = np.interp(rs, rel, X[NLs, 1], period=2 * np.pi); Bz = np.interp(rs, rel, X[NLs, 2], period=2 * np.pi)
+    phi = rs - np.pi / 2
     def neck_r(phi, z):
-        o = np.stack([np.full_like(phi, ncx), np.full_like(phi, ncy), z], 1); d = np.stack([np.cos(phi), np.sin(phi), 0 * phi], 1)
-        loc, ri, _ = bm.ray.intersects_location(o, d, multiple_hits=True); out = np.full(len(phi), 0.055)
+        o_ = np.stack([np.full_like(phi, ncx), np.full_like(phi, ncy), z], 1); d = np.stack([np.cos(phi), np.sin(phi), 0 * phi], 1)
+        loc, ri, _ = bm.ray.intersects_location(o_, d, multiple_hits=True); out = np.full(len(phi), 0.06)
         for k in range(len(phi)):
             h = loc[ri == k]
-            if len(h): out[k] = np.linalg.norm(h[:, :2] - o[k, :2], axis=1).min()
+            if len(h): out[k] = np.linalg.norm(h[:, :2] - o_[k, :2], axis=1).min()
         return out
-    # neckline = collar verts shared with panel faces; t = distance from the neckline / max at that angle
-    NL = np.array([v for v in CV if vis[v] & panel])
-    from scipy.spatial import cKDTree
-    dn, jn = cKDTree(X[NL]).query(X[CV])
-    phi = np.arctan2(X[CV, 1] - ncy, X[CV, 0] - ncx)
-    pb = np.round(np.degrees(phi) / 15).astype(int); t = np.zeros(len(CV))
-    for b in np.unique(pb): m = pb == b; t[m] = dn[m] / max(dn[m].max(), 1e-6)
-    base = X[NL][jn]                                       # neckline point (already moved with the panels)
-    zb = base[:, 2]
-    rneck = neck_r(phi, zb + 0.015) + 0.009
-    front = np.clip(-np.sin(phi), 0, 1)                    # 1 at the front (-y)
-    ts = 0.42                                              # stand fraction of the collar width
-    hs = P['stand_h'] * (1 - 0.5 * front)                 # lower stand at the front (top buttons open)
-    zt = zb + hs                                           # fold line height
-    stand = t <= ts
-    zz = np.where(stand, zb + hs * t / ts, zt - (P['leaf_drop_back'] + (P['leaf_drop_front'] - P['leaf_drop_back']) * front) * (t - ts) / (1 - ts))
-    rr = np.where(stand, rneck, rneck + 0.004 + 0.022 * np.clip((t - ts) / (1 - ts), 0, 1) ** 1.3 * (0.6 + 0.8 * front))
-    inner = np.array([bool(vis[v] & {min(collar)}) and len(collar) > 1 and cnt[min(collar)] < cnt[max(collar)] for v in CV])
-    rr = rr - 0.0015 * inner
-    newC = np.stack([ncx + rr * np.cos(phi), ncy + rr * np.sin(phi), zz], 1)
-    keepnl = np.isin(CV, NL)
-    X[CV[~keepnl]] = newC[~keepnl]
-    info['collar_verts'] = int(len(CV)); info['collar_top_z'] = round(float(zz.max()), 3)
+    front = np.cos(rs / 2) ** 2                                  # 1 at the opening, 0 at the back centre
+    rB = np.hypot(Bx - ncx, By - ncy)
+    rN = np.maximum(neck_r(phi, Bz + 0.02) + 0.006, rB - 0.004)
+    hs = P['stand_h'] * (1 - 0.45 * front)
+    back = (1 - front) ** 2
+    hs = np.clip(hs + back * np.clip(P.get('neck_z', 1.372) + 0.75 * hs - (Bz + hs), 0, None), 0, 0.06)   # at the back the stand reaches up the neck
+    drop = P['leaf_drop_back'] + (P['leaf_drop_front'] - P['leaf_drop_back']) * front ** 2
+    # rows: stand (4 rows) then leaf (5 rows); each row = (radius, z)
+    rows = []
+    for t in np.linspace(0, 1, 4): rows.append((rB + (rN - rB) * t, Bz + hs * t))
+    # leaf rows lie on the shirt surface below the fold (ray cast from the neck axis to the shirt panels, + 3 mm)
+    T3 = np.array([(f[0], f[k], f[k + 1]) for fi, f in enumerate(SF) if isl[fi] in panel or isl[fi] in sleeve for k in range(1, len(f) - 1)])
+    shm = trimesh.Trimesh(X, T3, process=False)
+    def to_surf(tgt):
+        cpp, dd_, tt_ = trimesh.proximity.closest_point(shm, tgt); nrm = shm.face_normals[tt_]
+        outw = np.sign((((cpp - [ncx, ncy, 0]) * [1, 1, 0]) * nrm).sum(1))[:, None]; return cpp + 0.003 * nrm * outw, dd_
+    Ftop = np.stack([ncx + (rN + 0.005) * np.cos(phi), ncy + (rN + 0.005) * np.sin(phi), Bz + hs], 1)
+    Eraw = np.stack([ncx + (rN + 0.03) * np.cos(phi), ncy + (rN + 0.03) * np.sin(phi), Bz - drop], 1)
+    E, _ = to_surf(Eraw); Dl = E - Ftop; Dl /= np.linalg.norm(Dl, axis=1, keepdims=True)
+    Lleaf = P.get('leaf_len', 0.042) + 0.022 * front ** 2
+    for t in np.linspace(0, 1, 6)[1:]:
+        tgt = Ftop + Dl * (Lleaf * t)[:, None]; on, dd_ = to_surf(tgt)
+        pt_ = np.where((dd_ < 0.02)[:, None], on, tgt)
+        rows.append((np.hypot(pt_[:, 0] - ncx, pt_[:, 1] - ncy), pt_[:, 2]))
+    # the leaf points: extend the last ring forward/down at the two ends
+    V = []; 
+    for (rr, zz) in rows: V.append(np.stack([ncx + rr * np.cos(phi), ncy + rr * np.sin(phi), zz], 1))
+    V = np.array(V)                                              # (R, K, 3)
+    pt = np.exp(-((np.arange(K) - 0) / 3.0) ** 2) + np.exp(-((np.arange(K) - (K - 1)) / 3.0) ** 2)
+    V[-1, :, 2] -= 0.012 * pt; V[-1, :, 1] -= 0.008 * pt
+    nR = V.shape[0]; base = len(X)
+    Xn = np.concatenate([X, V.reshape(-1, 3)]); idx = lambda r_, k: base + r_ * K + k
+    newF = []
+    for r_ in range(nR - 1):
+        for k in range(K - 1):
+            q = [idx(r_, k), idx(r_, k + 1), idx(r_ + 1, k + 1), idx(r_ + 1, k)]
+            newF.append(q)
+    # orient faces so their normals point away from the neck axis
+    def fnorm(f):
+        p = Xn[f]; return np.cross(p[1] - p[0], p[2] - p[0])
+    for i, f in enumerate(newF):
+        c3 = Xn[f].mean(0); out_ = np.array([c3[0] - ncx, c3[1] - ncy, 0])
+        if fnorm(f) @ out_ < 0: newF[i] = f[::-1]
+    # UVs: back panel, plain-stripe zone below the yoke; u = arc length from the back centre (mirrored), v = row distance
+    BPI = max(panel, key=lambda i: (cen[i][1], cnt[i]))
+    NT = 2048; mk = np.zeros((NT, NT), np.uint8)
+    for fi in np.flatnonzero(isl == BPI):
+        if X[SF[fi]].mean(0)[2] < 1.22: cv2.fillConvexPoly(mk, np.round(np.stack([SUV[fi][:, 0] * NT, (1 - SUV[fi][:, 1]) * NT], 1) * 4).astype(np.int32), 1, shift=2)
+    mk = cv2.erode(mk, np.ones((15, 15), np.uint8)); ys, xs = np.nonzero(mk)
+    # px per metre of the back panel (stripes across x) from its faces
+    a2 = a3 = 0.0
+    for fi in np.flatnonzero(isl == BPI):
+        q = np.stack([SUV[fi][:, 0] * NT, SUV[fi][:, 1] * NT], 1); p3 = X[SF[fi]]
+        a2 += 0.5 * abs((q[1] - q[0])[0] * (q[2] - q[0])[1] - (q[1] - q[0])[1] * (q[2] - q[0])[0]); a3 += 0.5 * np.linalg.norm(np.cross(p3[1] - p3[0], p3[2] - p3[0]))
+    ppm = np.sqrt(a2 / a3) * 1.07
+    arc = np.concatenate([[0], np.cumsum(np.hypot(np.diff(V[0, :, 0]), np.diff(V[0, :, 1])))]); arc = np.abs(arc - arc[K // 2])
+    dv = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(V[:, K // 2], axis=0), axis=1))])
+    # own texture patch in an empty corner of the 2048 suit texture (top right); xmc_tex.py paints stripes there
+    x0, y0 = 1688, 12; cy_ = [0]; ppm = min(1550.0, (2048 - x0 - 8) / arc.max(), 380 / dv[-1])
+    S['collarUV'] = np.array([x0, y0, ppm, arc.max() * ppm + 4, dv[-1] * ppm + 4])
+    newUV = []
+    for f in newF:
+        uv = []
+        for vi in f:
+            r_, k = divmod(vi - base, K); px_ = x0 + arc[k] * ppm; py_ = y0 + dv[r_] * ppm
+            uv.append((px_ / NT, 1 - py_ / NT))
+        newUV.append(np.array(uv))
+    ok = float(np.mean([mk[int(min(NT - 1, (1 - u[1]) * NT)), int(min(NT - 1, u[0] * NT))] for f in newUV for u in f])); info['collar_window_found'] = bool(len(cy_))
+    # replace the collar faces
+    keepf = [i for i in range(len(SF)) if isl[i] not in collar]
+    SF = [SF[i] for i in keepf] + newF; SUV = [SUV[i] for i in keepf] + newUV
+    lab = np.concatenate([lab, np.full(nR * K, shirt)]); X = Xn
+    for key in ('t_an', 'bca', 'sd', 'X0', 'Xfb'):
+        if key in S and len(S[key]) == base: S[key] = np.concatenate([S[key], np.repeat(S[key][NL[:1]], nR * K, 0)])
+    S['SF'] = np.array(SF, dtype=object); S['SUV'] = np.array(SUV, dtype=object); S['lab'] = lab; S['collarF'] = np.arange(len(keepf), len(SF))
+    info.update(collar_new_verts=int(nR * K), collar_faces=len(newF), collar_uv_inside_frac=round(ok, 3), collar_top_z=round(float(V[:, :, 2].max()), 3), back_ppm=round(float(ppm), 1))
 S['X'] = X; S['Xcrisp_info'] = np.array(str(info))
 np.savez(OUT, **S); print('CRISP', info)
