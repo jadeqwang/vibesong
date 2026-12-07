@@ -10,7 +10,8 @@
 - xm03 scored: 39/39, LPIPS identical to aw4w on all 13 views (lpcmp.py aw4w xm03).
 - xm05 = xm03 + 'rootfix.py xm03 xm05' (ear-top root texel clean: A2 tick/blot + L pale strip). Scoring running (score_xm05.log).
 - xm04 = aw4w + cardtail.py (profile ear-card tongue back-edge alpha blur, sig 14): effect subtle, not yet in chain.
-- Next: score xm05 -> render full orbit of the best chain -> whole-head judges (both orders) then 2x crop judges.
+- xm05 scored: 39/39, LPIPS max rise 0 (q34_r .0565->.0564).
+- xm06 = xm05 + 'cardtail.py xm05 xm06' (running: score + full orbit r_xm06). Then judges: mkpack.py (wh then cr), score.py.
 - Next steps: A4 lobe stripe (Body paint), A2 speck (texel ~1080,1060?), A5 back-view dark line; then judge.
 - Debug tools: uvcode.py + uv/ (decoded texel maps uv/uv_NAME.npz for 12 p0 views), uvgrid.py, hairov.py (hair class boundaries),
   dbgglb.py (nocap/nomass), captail.py (the fix).
@@ -40,7 +41,11 @@ Status: OPEN / FIXING / FIXED(tag) / WONTFIX(reason) / NOTMINE(owner)
 - A4 ears 85-110: pale vertical stripe behind/below the lobe with a straight vertical + horizontal edge = the profile ear CARD's
   skin tongue under the lobe (image 17 'lash_gated', hard alpha edge; card skin lighter than 3D skin). Plus a separate faint diagonal
   pale scratch below the lobe (Body paint, present with cards hidden). - FIXING (xm04 cardtail: subtle)
-- A5 back views 115-160 both sides: dark line from lobe down the neck + dark smudge behind ear at scalp. - OPEN
+- A5 back views 115-160 both sides: pale shelf + faint diagonal pale line under the lobe, dark smudge behind ear at scalp.
+  NOT cards (kind-1 hide changes only the far brow), shelf texels (tx 800-850, ty 1050-1135) are smooth in the atlas -> likely
+  geometry/shading at the lobe-neck fold. Needs a flat-grey render to confirm. - OPEN (not cheap)
+- A10 far-side profile BROW card (JadeLashPaintAr7pbrowprofile_r, aw_role 5, fade smoothstep(60,80) with no upper limit) shows at the
+  face silhouette from behind (R120). - NOTMINE (eye/brow = Astra items; report)
 - A6 two floating skin-coloured specks in the background at yaw +-10 (p0, p-15 only), ~1 m from head (moves 660 px
   with pitch). Not ear geometry; likely an eye/lash card (Astra region). - NOTMINE (report to coordinator)
 - A7 stair-stepped rectangular hair-edge notch above the R ear front at R085-R105. - partly cap (xm03 softens).
