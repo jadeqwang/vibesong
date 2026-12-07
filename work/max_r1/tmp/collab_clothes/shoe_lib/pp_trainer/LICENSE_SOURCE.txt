@@ -1,0 +1,6 @@
+Title: Trainer
+Author: jeremy
+Licence: CC-BY 3.0 (poly.pizza lists Creative Commons Attribution)
+Source: https://poly.pizza/m/cs7k_ENAZjQ
+GLB: https://static.poly.pizza/74850c2b-016a-4446-8ba2-2b55235b2706.glb
+Date: 2026-12-07

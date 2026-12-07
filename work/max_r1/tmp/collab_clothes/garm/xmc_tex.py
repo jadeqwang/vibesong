@@ -8,7 +8,7 @@
 import sys, json, numpy as np, cv2
 SRC = '/home/jade/.config/blender/4.5/extensions/.user/user_default/mpfb/data/clothes/male_casualsuit03/male_casualsuit03'
 SUIT, OD = sys.argv[1], sys.argv[2]; P = dict(yoke_z=1.255, period=0.039, N=2048, pk_x0=0.040, pk_x1=0.150, pk_z0=1.105, pk_z1=1.240)
-for kv in sys.argv[3:]: k, v = kv.split('='); P[k] = float(v)
+for kv in sys.argv[3:]: k, v = kv.split('='); P[k] = v if ',' in v else float(v)
 N = int(P['N'])
 S = np.load(SUIT, allow_pickle=True); X = S['X']; lab = S['lab']; SF = [[int(i) for i in f] for f in S['SF']]; SUV = [np.array(u, dtype=float) for u in S['SUV']]
 shirt = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
@@ -25,7 +25,9 @@ for gid in (shirt, 1 - shirt):
         q = px(SUV[fi]).mean(0).astype(int); isl[fi] = gid * 10000 + cc[min(q[1], N - 1), min(q[0], N - 1)]
 if CF: isl[list(CF)] = -5
 out = dif.copy(); info = {}
-B = np.array([0xD1, 0xB9, 0xAD], float); Wc = np.array([0xD4, 0xD9, 0xE4], float)   # BGR
+# round 3c: cream warmed to the drawing (body_turn front chest cream BGR 220/225/236, R-B 16; the viewer lights the front ~1.16x
+# and clipped the old #E4D9D4 to near-white): white BGR 198/205/218 (R-B 20), blue a touch darker so stripe contrast holds
+B = np.array([float(v) for v in str(P.get('blue', '203,181,169')).split(',')]); Wc = np.array([float(v) for v in str(P.get('cream', '198,205,218')).split(',')])   # BGR
 gray = cv2.cvtColor(dif, cv2.COLOR_BGR2GRAY).astype(float)
 for I in np.unique(isl):
     if I < 0: continue
@@ -106,7 +108,7 @@ if pk.any():
     sh = int(round(0.25 * info[min(info, key=lambda k: abs(info[k]['grain_deg']))]['period_px']))
     shifted = np.roll(out, sh, axis=1); out[pk] = shifted[pk]
     def band(cond): return hit & cond
-    e = 0.004; dark = np.array([0.80, 0.80, 0.82])
+    e = 0.0025; dark = np.array([0.93, 0.93, 0.94])   # j2: the grey box outline read as a drawn box
     edge = band((np.abs(px3 - P['pk_x0']) < e) | (np.abs(px3 - P['pk_x1']) < e) | (np.abs(pz3 - P['pk_z0']) < e)) & (pz3 > P['pk_z0'] - e) & (pz3 < P['pk_z1']) & (px3 > P['pk_x0'] - e) & (px3 < P['pk_x1'] + e)
     out[edge] = (out[edge] * dark).astype(np.uint8)
     hem = pk & (pz3 > P['pk_z1'] - 0.018); out[hem] = (out[hem] * 0.95).astype(np.uint8)

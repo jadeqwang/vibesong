@@ -1,0 +1,6 @@
+Title: Shoes
+Author: Poly by Google
+Licence: CC-BY 3.0
+Source: https://poly.pizza/m/0ASn5OTnrkz
+GLB: https://static.poly.pizza/1ff5c477-e9c2-4e72-bfe7-5aaf0d2f85bb.glb
+Date: 2026-12-07

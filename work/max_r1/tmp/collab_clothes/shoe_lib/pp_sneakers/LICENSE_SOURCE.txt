@@ -1,0 +1,6 @@
+Title: Sneakers
+Author: Poly by Google
+Licence: CC-BY 3.0
+Source: https://poly.pizza/m/2cAXk_gG3Eh
+GLB: https://static.poly.pizza/adc3db5f-4ca5-475e-885a-d118bc7c608b.glb
+Date: 2026-12-07

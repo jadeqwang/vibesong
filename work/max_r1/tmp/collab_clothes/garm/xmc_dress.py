@@ -69,6 +69,23 @@ for it in range(3):
     sc = (rp[k_] + need[k_]) / np.maximum(rp[k_], 1e-6)
     X[sv_[k_], 0] *= sc; X[sv_[k_], 1] = ybar + (X[sv_[k_], 1] - ybar) * sc
 print('SHIRT over jeans: verts moved', moved)
+# round 3c: the shirt hangs straight from its widest point (seat / hips) to the hem instead of following the jeans back
+# in under the seat (read as a bulge): per vertex below HANG_Z, radius about the jeans axis = max radius of the shirt at the
+# same angle (+-ang) anywhere between it and HANG_Z (a descending running max), then a light smoothing of the added offset.
+KWh = dict(a.split('=', 1) for a in sys.argv[5:] if '=' in a)
+if float(KWh.get('hang', 1)) > 0:
+    HZ = float(KWh.get('hang_z', 1.02)); ANG = np.radians(float(KWh.get('hang_ang', 5)))
+    sv = np.flatnonzero((lab == shirt_) & (X[:, 2] < HZ + 0.06))
+    th = np.arctan2(X[sv, 1] - ybar, X[sv, 0]); rr = np.hypot(X[sv, 0], X[sv, 1] - ybar); zz = X[sv, 2]
+    dth = np.abs((th[:, None] - th[None, :] + np.pi) % (2 * np.pi) - np.pi)
+    ok = (dth < ANG) & (zz[None, :] >= zz[:, None]) & (zz[None, :] <= HZ)
+    rmax = np.maximum(rr, np.where(ok, rr[None, :], 0).max(1))
+    add_ = np.where(zz < HZ, rmax - rr, 0)
+    nb = (dth < 2 * ANG) & (np.abs(zz[:, None] - zz[None, :]) < 0.03)
+    add_ = np.maximum(add_, 0.5 * (nb * add_[None, :]).sum(1) / nb.sum(1))      # smooth, never below the running max
+    sc = (rr + add_) / np.maximum(rr, 1e-6)
+    X[sv, 0] *= sc; X[sv, 1] = ybar + (X[sv, 1] - ybar) * sc
+    print('HANG shirt verts moved', int((add_ > 5e-4).sum()), 'max mm', round(float(add_.max() * 1000), 1))
 # weights from the Body point under each FINAL cloth vertex (nearest triangle whose normal agrees with the cloth normal);
 # the transfer anchors came from fit_body space and put shoulder-blade / armpit cloth on arm weights -> poke-through in A-pose
 if 'wmode=anchor' not in sys.argv:
@@ -109,7 +126,7 @@ H = np.load(SHOES, allow_pickle=True); XS = H['X']; HF = [list(map(int, f)) for 
 cp, d, t = trimesh.proximity.closest_point(gb, XS); bc = trimesh.triangles.points_to_barycentric(gb.triangles[t], cp)
 J5, W5 = weights_at(t, np.clip(bc, 0, 1) / np.clip(bc, 0, 1).sum(1, keepdims=True))
 gar.append(build('MaxShoes', XS, HF, HUV, J5, W5, dict(tex=1, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=0.8), doubleSided=True)))
-ims = [('max_suit', open(f'{D}/garm/tex/xmc_suit_diffuse.png', 'rb').read()), ('max_shoes', open(f'{D}/garm/tex/xmc_shoes_diffuse.png', 'rb').read())]
+ims = [('max_suit', open(f'{D}/garm/tex/xmc_suit_diffuse.png', 'rb').read()), ('max_shoes', open(dict(a.split('=', 1) for a in sys.argv[5:] if '=' in a).get('shoetex', f'{D}/garm/tex/xmc_shoes_diffuse.png'), 'rb').read())]   # shoetex= library shoe palette (xmc_libshoe.py)
 # hide Body triangles fully covered by the cloth (standard game practice: no skin can poke through in any pose).
 # Vertex count, UVs, weights, morphs untouched; only the index list of the Body primitive shrinks. Head/neck (z >= ZMAX)
 # never hidden; a margin keeps skin near cuffs / collar / hem / shoe tops.
@@ -130,7 +147,7 @@ if 'hide=0' not in sys.argv:
         cp, d, t = trimesh.proximity.closest_point(cm, Bv)
         inside = (((cp - Bv) * bm.vertex_normals).sum(1) > -0.002) | (((cp - Bv) * cm.face_normals[t]).sum(1) > -0.002)
         db = cKDTree(Xc[bnd]).query(Bv)[0]
-        thr = np.where((G[:, 2] > 1.25) & (G[:, 1] > -0.02), min(margin, 0.015), margin)   # the neckline is covered by the collar
+        thr = np.where((G[:, 2] > 1.25) & (G[:, 1] > -0.02) & (np.abs(G[:, 0]) < 0.15), min(margin, 0.015), margin)   # the neckline is covered by the collar (|x| < .15: in the T-proxy the forearms are at z 1.27 too -> holes below the cuffs)
         return (inside | (d < 0.015)) & (d < 0.05) & (db > thr)
     KWd = dict(a.split("=") for a in sys.argv[5:] if "=" in a); mg = float(KWd.get('margin', 0.05))
     # rest pose AND the solved A-pose (CPU LBS with the same weights): hide only what the cloth covers in both
@@ -138,6 +155,16 @@ if 'hide=0' not in sys.argv:
     cR, cP = covered(G, X, SF, mg), covered(GP, XP, SF, mg)
     upper = (G[:, 2] > 1.12) & (G[:, 2] < 1.33) & (np.abs(G[:, 0]) < 0.2) & (G[:, 1] > -0.02)   # upper back: A-pose LBS bulge
     cov = np.where(upper, cR | cP, cR & cP) | covered(G, XS, HF, 0.03)
+    # library shoes have an open throat under the laces: hide the foot below the shoe collar inside the shoe footprint
+    if 'hidefoot' in KWd:
+        from matplotlib.path import Path as MPath
+        hz = float(KWd['hidefoot'])
+        for sg in (1, -1):
+            sm = np.sign(XS[:, 0]) == sg
+            import scipy.spatial as ssp
+            hull = ssp.ConvexHull(XS[sm][:, :2]); poly = MPath(XS[sm][hull.vertices][:, :2])
+            fm = (np.sign(G[:, 0]) == sg) & (G[:, 2] < hz) & poly.contains_points(G[:, :2])
+            cov |= fm
     cov &= G[:, 2] < ZMAX
     keep = ~cov[GF].all(1)
     gh = GLB(BODY); ai = pr['indices']; newI = GF[keep].reshape(-1)

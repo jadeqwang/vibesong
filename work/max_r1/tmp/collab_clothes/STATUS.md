@@ -175,3 +175,16 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - Open: shoe asset looks melted (puffy slipper, collapsed dark heel from behind; same in xmc32) -> needs a better CC0/CC-BY shoe or a rebuilt sole/heel;
   rolled-cuff ragged bits (shirtfit roll band); shirt back hem bulges over the seat; white stripes brighter than drawing's cream (period OK: 31-38 vs 31-35 mm).
 - Collar waits for Fable's neck; then redress onto its candidate with the xmc60 settings (tbody -> chain -> dress -> redress, XMC_FB).
+### 3c update 6: library shoes, clean cuffs, straight back hem, cream (xmc61 = xmc55 body; neck untouched)
+- SHOES: "Shoes" by Poly by Google, CC-BY 3.0, https://poly.pizza/m/0ASn5OTnrkz (shoe_lib/pp_shoes, CREDIT REQUIRED).
+  garm/xmc_libshoe.py BODY_T OUT.npz TEX [len=.27 sole_add=0 clear=.004 its=16]: one shoe of the pair (mirrored for the other foot),
+  rigid onto the T-proxy foot, 270 mm, sole ~36 mm under the foot; palette texture repainted cream (no logos in the source).
+  dress: shoetex=garm/tex/xmc_shoes_lib_diffuse.png hidefoot=0.065 (the shoe throat is open -> foot hidden inside the footprint).
+  Other candidates (shoe_lib/pp_sneakers = high-top, pp_trainer = 474 tris) rejected.
+- CUFFS: garm/xmc_cuff.py (after xmc_symm): folded faces dropped, end ring snapped flat, separate roll-band tube (UVs borrowed per column).
+- dress: neckline 15 mm hide margin limited to |x|<.15 (T-proxy forearms at z 1.27 had holes below the cuffs); hang=1 straight back hem.
+- TEX: cream BGR 198/205/218, blue 203/181/169 (drawing chest cream 220/225/236 at front light ~1.16x).
+- Chain: xmc_cuff symm55b -> cuff55; xmc_tex cuff55 yoke_z=1.225; xmc_libshoe; xmc_dress ... shoetex= hidefoot=0.065; redress -> build/xmc61.glb (log audit/refit61.log).
+- Head: pixels identical above the shirt (diff starts at row 657 of 1024, shirt only); CELLS 37/39: q34 lpips .068/.076 vs .06 because
+  the warmer shirt enters the LPIPS frame (xmc56 .054/.057). Flagged to coordinator.
+- Sheet for Jade: audit/xmc61_jade_sheet.jpg (drawing | xmc61, 4 views). ROM audit/out/xmc61/rom_x60.
