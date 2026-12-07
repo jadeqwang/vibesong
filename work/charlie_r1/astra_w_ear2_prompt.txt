@@ -1,0 +1,39 @@
+Follow-up on your right ear aR12 for Charlie (approved full access for Charlie).
+
+RESULT: the Opus cover 20 judged aR12 against the pin p19e3.
+- Close-ups loved it: your pack 30-0, the 2x ear orbit 36-0. It passed 39/39 and the LPIPS improved.
+- It LOST the whole head 0-29-1: two balanced fresh judges on 30 full 640-px views (R020-R100 x 3 pitches, L000, smile R045, sing R075; pack tmp/p20/pk_wh s2002).
+- What the judges saw at head scale:
+  (1) The inner folds read blotchy and muddy: several faint folds, where the pin shows one clean dark concha.
+  (2) The ear reads wider and a more saturated orange than the cheek.
+  (3) A pale flat seam or notch where the lobe meets the cheek.
+  (4) A white sliver on the helix top at R020-030: background showing between the rim and the hair, where the pin covered it.
+  (5) Dark streaks along the back edge at R080-100.
+The details are in docs/astra_queue.md item 11 and the cover 20 lines of engine/checkpoints/charlie_char_r1.md.
+
+TASK: keep aR12's outline, lobe and closed back (what won the close-ups) and fix (1)-(5):
+- Simplify the interior read at 640 px: one dark warm concha, softer antihelix contrast.
+- Match the pinna tone and saturation to the adjacent skin.
+- Close the top-rim gap under the hair.
+- Clean the lobe-cheek join and the back-edge streaks.
+- Keep 39/39 and keep the LPIPS gains.
+
+Build rules:
+- Start from p19e3, using aR12 as the starting geometry.
+- Use aR2* tags in work/charlie_r1/tmp/astra_ear2/.
+- Don't write the canonical glbs.
+
+Self-check at WHOLE-HEAD scale (640 px full views, same angles as pk_wh) as well as at 2x.
+
+Hand back:
+- the candidate tag and recipe;
+- side-by-side whole-head sheets vs p19e3;
+- a position-balanced blind pack that includes whole-head views.
+
+Write "Astra ear2 <time> - HANDOFF:" lines to engine/checkpoints/charlie_char_r1.md early and often. Finish with work/charlie_r1/ASTRA_EAR2_REPORT.md, then touch work/charlie_r1/astra_ear2.done.
+
+Rules:
+- GPU lock: godot/render.sh takes it itself, so don't wrap it.
+- Godot runs with no_focus.
+- Write only your own outputs. No real photos.
+- Keep the freckles. Don't touch the eyes or the mouth.
