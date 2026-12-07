@@ -1,7 +1,7 @@
 # Max ear-junction glitch catalogue (COLLAB ears agent, base aw4w)
 
 ## RESUME (update every step)
-- Best candidate tag: xm03 (unjudged; scoring running) = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'
+- Best candidate tag: xm06 (judging) = aw4w -> captail -> rootfix -> cardtail; full recipe in recipe.sh. Earlier: xm03 = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'
   (cap boundary alpha feather near the ears, front/top only). xm01/xm02 = earlier tries (xm02 had no back gate: bigger skin band in back views).
 - Baseline orbit DONE: r_aw4w/ (179 x 1280 png), crops c_aw4w/{wh,cr}. Sheets s_L_p0.jpg, s_R_p0.jpg.
 - Tools (all in this folder): shots.py (orbit batches sh_orbit/b*.json), render_all.sh GLB SHOTDIR OUT LOOK godot/render.sh,
@@ -11,7 +11,9 @@
 - xm05 = xm03 + 'rootfix.py xm03 xm05' (ear-top root texel clean: A2 tick/blot + L pale strip). Scoring running (score_xm05.log).
 - xm04 = aw4w + cardtail.py (profile ear-card tongue back-edge alpha blur, sig 14): effect subtle, not yet in chain.
 - xm05 scored: 39/39, LPIPS max rise 0 (q34_r .0565->.0564).
-- xm06 = xm05 + 'cardtail.py xm05 xm06' (running: score + full orbit r_xm06). Then judges: mkpack.py (wh then cr), score.py.
+- xm06 = xm05 + 'cardtail.py xm05 xm06': 39/39; LPIPS q34_r .0565->.0564, profile_l .0825->.0814, profile_r .0753->.0743, rest =.
+  Full orbit r_xm06 done. Packs jd/wh06 (30 whole-head 640, seed 11) + jd/cr06 (30 2x crops, seed 12), keys jd/*_key.json.
+  Judges (4 fresh agents) writing jd/ans_{wh06,cr06}_{p1,p2}.jsonl; score: score.py jd/wh06_key.json jd/ans_wh06_p1.jsonl jd/ans_wh06_p2.jsonl
 - Next steps: A4 lobe stripe (Body paint), A2 speck (texel ~1080,1060?), A5 back-view dark line; then judge.
 - Debug tools: uvcode.py + uv/ (decoded texel maps uv/uv_NAME.npz for 12 p0 views), uvgrid.py, hairov.py (hair class boundaries),
   dbgglb.py (nocap/nomass), captail.py (the fix).
