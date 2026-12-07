@@ -56,3 +56,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Page split: approvals = open decisions only (D1, B2); FYI pictures on docs/pages/clothes_progress_local (newest only).
 - Max dock: rigid xmc57 trades profile stack (chest 12 mm back) for join; both xmc55/57 still show ring/crease + tone band. Sent: keep torso, pivot body neck at its base to meet head ring, radial taper, wider tone feather; else Fable/Astra.
 - Max neck: Opus pivot attempt xmc58 worse; handed to FABLE agent (neck_fable/, tags xmn*): retopo bridge between head ring and MPFB neck base with projected texture. Max Opus agent continues non-neck garment items on xmc56; collar waits for Fable neck.
+- Jade approved B2 fetch: research agent fetching Snow/Rain/Jay into work/body_refs/dl/ (autoexec off) + measuring vs xmc55 and Charlie b*. D1: Jade's browser Claude downloading the 3 Sketchfab models to ~/Downloads (glTF); I move them when listed.
