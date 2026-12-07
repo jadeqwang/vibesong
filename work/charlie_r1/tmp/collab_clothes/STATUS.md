@@ -58,3 +58,19 @@ Floor: drawing's vertical landmarks agree to ~1 % of figure height across panels
 ortho views must share one scale -> width/depth inconsistency between the drawn views is ~3-4 %, the practical silhouette floor.
 Next: joint solve with ONE shared scale + mediapipe landmarks to pin the 3/4 near arm; GPU check of the CPU skinning convention
 (val_cam2/ via gpu_yield, isolated godot copy in ./godot).
+- GPU check DONE (gpu_yield + isolated ./godot copy, 4 shots): val_cam2/xcc_body_p*.png, side-by-side val_cam2_sbs.jpg (drawing | render | blend).
+  Godot render pixels inside the drawn silhouette: front .968, 3/4 .962, profile .917, back .966 -> CPU skinning/camera convention matches
+  Godot; the profile is the weak view (model torso deeper than the drawn one, figure sits ~2-3 cm forward of the drawing).
+  Side note for the head team: in the default look the Denim proxy renders dark charcoal-grey, not blue.
+
+## Open questions for Jade (art ambiguities)
+1. Boot height: the drawing hides the shaft under the jeans; the callout drew 6-inch work boots with a padded collar. OK, or lower (chukka)?
+2. Waist: the tee covers the waistband in every view. Belt or no belt (callout: belt loops, one button, no belt)?
+3. Tee fabric: keep the visible heather speckle/pilling texture of the drawing, or a cleaner flat charcoal?
+4. Jeans length: one soft break resting on the boot (callout), or more stacking?
+5. Boot wear: keep the scuffed, lighter toes from the drawing?
+6. Charlie in profile is drawn thinner front-to-back than the 3D body; fit the garments to the front/back widths and accept a fuller profile, or slim the profile?
+
+## RESUME
+Phase 1 complete; waiting at the approval gate (callout/xcc_callout_v1.png). After approval: joint camera solve with one shared scale +
+landmarks; MPFB2 garment bases (library_draft.md); fit; weights from Body; ROM incl. body_guitar pose; guitar (CC-BY Sketchfab) at real size.
