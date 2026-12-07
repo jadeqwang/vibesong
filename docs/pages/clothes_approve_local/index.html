@@ -9,10 +9,32 @@ table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-
 h2{margin-top:2.2em;border-bottom:2px solid #ddd}</style></head>
 <body>
 <h1>Max + Charlie clothes: what needs your OK</h1>
-<p><small>v1 · 2026-12-07 · open decisions only, newest on top · answer in chat with the question numbers (e.g. "M1 yes, M2 cream, …"); my recommendation is in green</small></p>
+<p><small>v2 · 2026-12-07 · open decisions only, newest on top · answer in chat with the question numbers (e.g. "M1 yes, M2 cream, …"); my recommendation is in green</small></p>
 
 <h2>Charlie</h2>
-<div class="pending">Still working (cameras + callout sheet). This section fills in when the agent reports.</div>
+<div class="row">
+  <div><p><b>Callout sheet v1 (candidate)</b></p><a href="media/charlie_callout_v1.png"><img src="media/charlie_callout_v1.png?v=2"></a></div>
+  <div><p><b>Your turnaround (source)</b></p><a href="media/charlie_body_turn.png"><img src="media/charlie_body_turn.png?v=2"></a></div>
+</div>
+<p><small>Drawings only went to the image model (no photos). One typo on the sheet ("SOLE TREAID"), harmless for a modelling ref. Cap and hair are head work and not on this sheet.</small></p>
+<div class="q"><b>C1. Approve callout v1 as the modelling reference?</b><span class="rec">Rec: yes.</span></div>
+<div class="q"><b>C2. Boot height: 6-inch work boots (sheet) or lower chukka?</b> The jeans hide the shaft in every drawn view, so it only shows if he sits or the jeans ride up.<span class="rec">Rec: keep the sheet's work boot (matches the drawn chunky cap-toe + lug sole).</span></div>
+<div class="q"><b>C3. Belt or no belt?</b> The tee covers the waistband in every view; sheet has belt loops, no belt.<span class="rec">Rec: no belt.</span></div>
+<div class="q"><b>C4. Tee fabric: the drawing's heather speckle, or flat charcoal?</b><span class="rec">Rec: heather, as drawn.</span></div>
+<div class="q"><b>C5. Jeans length: one soft break on the boot (sheet), or more stacking?</b><span class="rec">Rec: one soft break, as drawn.</span></div>
+<div class="q"><b>C6. Boots: keep the scuffed, lighter toes from the drawing?</b><span class="rec">Rec: yes.</span></div>
+<div class="q"><b>C7. Profile depth: the drawing is slimmer front-to-back than his body. Fit the front/back widths and accept a slightly fuller profile, or slim the profile?</b> (<a href="media/charlie_cam_sbs.jpg">camera check</a>)<span class="rec">Rec: fit front/back, accept the fuller profile (no body edits).</span></div>
+<div class="warn"><b>C8. Collar overlap with the head work.</b> The real tee's neckband lands exactly on the collar already painted into Charlie's neck texture, which is inside the head metric. Either the neckband covers that painted zone exactly, or the head lead repaints it. <span class="rec">Rec: neckband covers it exactly (no head repaint); clothes agent checks the 39 cells are untouched. Coordinator to confirm.</span></div>
+<p><b>C9. Library picks</b> (free; nothing downloaded yet):</p>
+<table><tr><th>Item</th><th>Pick</th><th>Licence</th><th>Notes</th></tr>
+<tr><td>T-shirt</td><td>MakeHuman elvs_crude_t-shirt_male</td><td>CC0</td><td>fitted on a clean MakeHuman base, then wrapped onto Charlie's body (his head is subdivided so MH clothes can't bind directly)</td></tr>
+<tr><td>Jeans</td><td>punkduck_male_classic_jeans or elvs_jeans_straight_leg</td><td>CC-BY</td><td>no long CC0 jeans exist; same base as Max's jeans</td></tr>
+<tr><td>Boots</td><td>toigo_ankle_boots_male</td><td>CC0</td><td>brown repaint + lug sole. Fallback: Sketchfab "WorkBoot" by JMDavis (CC-BY)</td></tr>
+<tr><td>Guitar</td><td>Sketchfab "Yamaha F310 Acoustic Guitar Lowpoly" by Ivan_WSK</td><td>CC BY 4.0</td><td>~9k faces, scale to ~104 cm; brand name to be removed from the headstock if present</td></tr>
+<tr><td>Strap</td><td>simple strap mesh, CC0 leather texture</td><td>—</td><td>no usable library strap</td></tr>
+</table>
+<p><small>Paid option not proposed: BlenderKit Full $9.90/mo. The painted shirt stand-in gets hidden under the real garments by a material override at load time (no body edits). Aside for the head team: the denim stand-in renders charcoal, not blue, in the default look. Files: work/charlie_r1/tmp/collab_clothes/ (STATUS.md, library_draft.md).</small></p>
+<div class="q"><b>C9. OK the library picks?</b><span class="rec">Rec: yes.</span></div>
 
 <h2>Max</h2>
 <div class="row">
