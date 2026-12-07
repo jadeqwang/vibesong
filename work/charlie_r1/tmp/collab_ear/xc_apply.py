@@ -6,7 +6,7 @@ S3 ovl   : profile-only overlay (JadeSkinPaint_Ovl) within 50-65 mm of the ear: 
 S2 join  : albedo continuity across the welded pinna/skin join: per loop vertex target t = mean of both sides, weight 1 for steps < step0 fading to 0 at step0+step1 (bigger steps are the fold's contact shadow); offsets
            decay over ds mm on h02 (and the overlay rgb) and dp mm on pin_x02.
 Freckles: texels of tmp/p14f/p14f08_mask.png (dilated) are never changed in h02 and never covered by new overlay.
-keys: s1=1 s2=1 s3=1 sig=45 thr=14 ds=3.5 dp=2.5 step0=30 step1=30 close=60 feather=48 dbg=PREFIX"""
+keys (sig/thr also per side as sig_R, sig_L, thr_R, thr_L): rad=45 s1=1 s2=1 s3=1 sig=45 thr=14 ds=3.5 dp=2.5 step0=30 step1=30 close=60 feather=48 dbg=PREFIX"""
 import sys,json,struct,cv2,numpy as np
 sys.path.insert(0,'/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_ear'); sys.path.insert(0,'/home/jade/Documents/vibesong/work/charlie_r1/tmp/p13m'); sys.path.insert(0,'/home/jade/Documents/vibesong/work/charlie_r1/tmp/p15')
 from topo import *
@@ -15,6 +15,7 @@ from atlas import img
 from lib import zbuf
 import glbtex
 src,dst=sys.argv[1:3]; o=dict(a.split('=') for a in sys.argv[3:]); g=lambda k,d: float(o.get(k,d))
+gs=lambda k,side,d: float(o.get(f'{k}_{side}',o.get(k,d)))   # per-side override, e.g. sig_R=45 sig_L=22
 def ss(t): t=np.clip(t,0,1); return t*t*(3-2*t)
 def nconv(f,valid,sg):
     v=valid.astype(np.float32); num=cv2.GaussianBlur(f*v[...,None],(0,0),sg); den=cv2.GaussianBlur(v,(0,0),sg)[...,None]; return num/np.maximum(den,1e-4),den[...,0]
@@ -34,8 +35,8 @@ for side in 'RL':
         filled,_=nconv(c,ok,6); filled=np.where(ok[...,None],c,filled)
         lum=cv2.cvtColor(filled.clip(0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY); sm=cv2.resize(lum,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA)
         med=cv2.resize(cv2.medianBlur(sm,101),(lum.shape[1],lum.shape[0]),interpolation=cv2.INTER_LINEAR).astype(np.float32)
-        outl=np.abs(cv2.GaussianBlur(lum.astype(np.float32),(0,0),2)-med)>g('thr',14); outl=cv2.dilate(outl.astype(np.uint8),np.ones((15,15),np.uint8))>0
-        low,den=nconv(c,ok&~outl,g('sig',45)); low2,den2=nconv(c,ok&~outl,160); low3,_=nconv(c,ok,160); q2=ss(den2/.05)[...,None]; low2=low2*q2+low3*(1-q2); q=ss(den/.3)[...,None]; low=low*q+low2*(1-q)
+        outl=np.abs(cv2.GaussianBlur(lum.astype(np.float32),(0,0),2)-med)>gs('thr',side,14); outl=cv2.dilate(outl.astype(np.uint8),np.ones((15,15),np.uint8))>0
+        low,den=nconv(c,ok&~outl,gs('sig',side,45)); low2,den2=nconv(c,ok&~outl,160); low3,_=nconv(c,ok,160); q2=ss(den2/.05)[...,None]; low2=low2*q2+low3*(1-q2); q=ss(den/.3)[...,None]; low=low*q+low2*(1-q)
         grain=(c-cv2.GaussianBlur(c,(0,0),3)).clip(-5,5)*(~outl)[...,None]
         T[sl]=c*(1-w[...,None])+(low+grain)*w[...,None]; log[f'S1_{side}']=dict(texels=int((w>.05).sum()),outlier=int((outl&(w>.5)).sum()),mean_abs=float(np.abs(T[sl]-T0[sl])[w>.5].mean()))
     # ---- S3
