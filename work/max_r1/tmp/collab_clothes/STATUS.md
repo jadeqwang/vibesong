@@ -58,7 +58,12 @@ Pin: r24x1. Milestones to report: male torso done / garments fitted / guitar pos
 - Dress: garm/xmc_dress.py (uses garm/xmc_glbappend.py, copied from the Charlie xcc agent) -> build/xmc6.glb = xmc5 + MaxShirt/MaxJeans/MaxShoes skinned on skin 0, weights from the Body at each anchor. Render: audit/run_audit.sh xmc6 build/xmc6.glb body (log audit/run3.log).
 - Guitar: no login-free Strat found (Sketchfab needs login; poly.pizza only low-poly CC-BY; Smithsonian API: Frankenstein record CC0 but no 3D file link). ASK: Jade downloads Sketchfab krio302 Strat (CC BY 4.0) into dl/guitar/, or approve poly.pizza low-poly.
 
+- HEAD METRIC (audit/xmc_score.py, run15 metric on the renders): r24x1 vs xmc5, 13 rows: iou, head, contour, lips, lpips, vgg, all dE, px, cover IDENTICAL. Only MediaPipe 'lm'/'lm_med' move by <= 0.009 percentage points (the face-landmark detector sees the whole frame, so chest pixels at the frame bottom nudge it). Overlay audit/xmc5_headdiff_overlay.jpg: changed pixels all on the chest.
+- Dress iterations: xmc6 (first dress) -> skin showed through at the front armpits and back shoulder blades. xmc8: weights from the Body under each FINAL cloth vertex (fixed the armpits). xmc9/10: hid Body triangles under the cloth (index list only; vertex count/UV/weights/morphs unchanged; head never touched, zmax 1.36). xmc11: the hide test is (cloth outward by body normal OR cloth within 15 mm) AND (rest AND CPU A-pose), with a 5 cm margin from cloth openings. 7189/35948 tris hidden. Godot render clean: audit/xmc11_sheet.jpg (audit/out/xmc11b/body).
+- CPU poke check in pose: garm/xmc_posedz.py GLB OUT.jpg [1].
+- Credits written: docs/credits_models.md (male_casualsuit03 CC0; punkduck tennis shoes CC BY 3.0, credit required).
+
 ## RESUME (phase 2, current)
-1. audit/score1.log -> compare scores_head.json r24x1 vs xmc5 (must be identical row by row) -> report "male torso done".
-2. audit/run3.log -> look at audit/out/xmc6/body (sheet), fix garment problems (body poke-through, sleeves, collar), then turntable + judges.
-3. Pipeline to rebuild: transfer (garm/xmc_transfer.py build/xmc5.glb garm/xmc_suit_max.npz) -> xmc_shirtfit.py -> xmc_tex.py -> xmc_shoes.py -> xmc_dress.py.
+CANDIDATES: torso build/xmc5.glb; dressed build/xmc11.glb (= xmc5 + MaxShirt/MaxJeans/MaxShoes + hidden under-cloth body tris).
+Rebuild: xmc_transfer.py build/xmc5.glb garm/xmc_suit_max.npz -> xmc_shirtfit.py garm/xmc_suit_max.npz garm/xmc_suit_fit.npz -> xmc_tex.py garm/xmc_suit_fit.npz garm/tex -> xmc_shoes.py build/xmc5.glb garm/xmc_shoes_max.npz inflate=0 (+ xmc_shoetex.py) -> xmc_dress.py build/xmc5.glb garm/xmc_suit_fit.npz garm/xmc_shoes_max.npz build/xmcN.glb
+NEXT: (1) collar (flat MH collar wings -> standing point collar), chest pocket, cuff roll cleanup; (2) turntable + fresh position-balanced judges (whole body first); (3) ROM test incl. body_guitar pose; (4) guitar: waiting on the source decision.
