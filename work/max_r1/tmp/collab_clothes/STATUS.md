@@ -63,7 +63,10 @@ Pin: r24x1. Milestones to report: male torso done / garments fitted / guitar pos
 - CPU poke check in pose: garm/xmc_posedz.py GLB OUT.jpg [1].
 - Credits written: docs/credits_models.md (male_casualsuit03 CC0; punkduck tennis shoes CC BY 3.0, credit required).
 
+- ROUND 2 (coordinator 2026-12-07: xmc5 + hidden-under-cloth approved; guitar on hold): crisp shirt, standing collar, pocket, cuffs, looser straight jeans + break, chunkier longer sneakers, 4 cm profile depth; then turntable + judges + ROM.
+  garm/xmc_crisp.py (panels: polar radius field that hangs straight below z 1.22; Taubin smoothing; collar re-laid as stand + leaf), garm/xmc_straight.py (jeans straight leg + break), xmc_shoes.py len_s=1.15 wid_s=1.08 sole=0.018 (drawing: shoe 0.27 m, sole ~4.5 cm; the sole now goes 2.6 cm below the old floor = root offset), xmc_tex.py (stripe ppm along the stripe normal, chest pocket on +x with gold topstitch, collar islands without AO), audit/rom.json (8 poses x 3 views, Godot model-space Euler per bone), audit/sheet.py TAG.
+  xmc13 = first round-2 build (collar too tall/grey, front slit); xmc14 = collar lowered + AO fix (rendering body+rom, log audit/run14.log).
+
 ## RESUME (phase 2, current)
-CANDIDATES: torso build/xmc5.glb; dressed build/xmc11.glb (= xmc5 + MaxShirt/MaxJeans/MaxShoes + hidden under-cloth body tris).
-Rebuild: xmc_transfer.py build/xmc5.glb garm/xmc_suit_max.npz -> xmc_shirtfit.py garm/xmc_suit_max.npz garm/xmc_suit_fit.npz -> xmc_tex.py garm/xmc_suit_fit.npz garm/tex -> xmc_shoes.py build/xmc5.glb garm/xmc_shoes_max.npz inflate=0 (+ xmc_shoetex.py) -> xmc_dress.py build/xmc5.glb garm/xmc_suit_fit.npz garm/xmc_shoes_max.npz build/xmcN.glb
-NEXT: (1) collar (flat MH collar wings -> standing point collar), chest pocket, cuff roll cleanup; (2) turntable + fresh position-balanced judges (whole body first); (3) ROM test incl. body_guitar pose; (4) guitar: waiting on the source decision.
+Rebuild chain (round 2): xmc_transfer -> xmc_shirtfit -> xmc_crisp.py build/xmc5.glb garm/xmc_suit_fit.npz garm/xmc_suit_crisp.npz -> xmc_straight.py build/xmc5.glb garm/xmc_suit_crisp.npz garm/xmc_suit_crisp2.npz -> xmc_tex.py garm/xmc_suit_crisp2.npz garm/tex -> xmc_shoes.py build/xmc5.glb garm/xmc_shoes_max2.npz inflate=0 len_s=1.15 wid_s=1.08 sole=0.018 -> xmc_dress.py build/xmc5.glb garm/xmc_suit_crisp2.npz garm/xmc_shoes_max2.npz build/xmcN.glb
+NEXT: look at audit/xmc14_sheet.jpg + audit/out/xmc14/rom; judges (xmc11 vs best round-2, drawing in the middle, both orders); head 39/39 + rows check on the handed-back glb (scored set render + xmc_score).
