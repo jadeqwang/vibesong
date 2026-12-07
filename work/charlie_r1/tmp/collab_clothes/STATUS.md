@@ -172,3 +172,9 @@ Judge whole body + turntable first, then close-ups. Licences -> docs/credits_mod
 - JUDGED xcc15 vs xcc14 (judge15/): xcc14 wins in both orders (hang.py added a V crease on the chest; profile bulge = tie, it is
   the Body's own chest shape under the tee). xcc15 rejected. hang.py kept for reference (front only).
 - RESUME: BEST = xcc14 (garments_i + spec_c6 + look_xcc_i). Waiting for audit_xcc14 -> milestone report "garments fitted".
+- C8 AUDIT xcc14 (metric/out/xcc14/c8_audit.json, vs re-scored pin xcc_pinrescore): LPIPS identical in 10/13 rows incl. all
+  primary views (front .0415, q34 .0586/.0497); profile_r +3.4e-5 (71 tee px at crop bottom); q34_smile/sing +1e-6/+3e-6 (render
+  noise of the isolated copy). profile_l fully identical. Crop pixels: 0 in 10 views; high_front 11167 / q34_high 276 / profile_r 71,
+  all tee pixels at the crop's bottom edge. No face/skin/hair/cap pixel changes. lm shifts <= .02 in primary views (lm .38/.59/.81 %).
+- MILESTONE "garments fitted" reported: BEST xcc14, recipe_xcc14.sh.
+- RESUME: next phase = guitar (needs Sketchfab answer) + real work boots; ROM incl. body_guitar pose; strap physics (Rapier/Jolt).
