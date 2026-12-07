@@ -1,0 +1,15 @@
+Max EYES, item 17 (approved full access: Max eyes). Read the newest r26 lines in engine/checkpoints/max_char_r1.md and docs/astra_queue.md item 16 first; tally work/max_r1/tmp/r26. Opus r26 DELIVERED r26x1 = r25x1 + your aw11far (+15 only), aw11arc, aw11skin. aw11taper LOST 0-44 at whole head (judge: "broken/pale lash tip"); any inner-tip fix must keep a dark, continuous lash.
+
+r26's verdict: open eyes are done at whole head EXCEPT the far iris greying as it passes behind the nose bridge at LEVEL pitch, 54-60 deg. Blinks are close; the 6/8-7/8 white sliver / outer-corner hook under the closing lash still shows in some 3/4 blink views.
+
+TASKS (separable tags + combined):
+(1) aw12occ: at level (and low) pitch 54-60, hide the far iris behind the nose bridge by OCCLUSION (the bridge silhouette covering it, as a real nose would), not by fading/greying. Keep aw11far's +15 behaviour.
+(2) aw12sliver: the 6/8-7/8 white sliver / outer-corner hook in 3/4 blink views (45-70).
+Measure visibility at 640 first; fix only what's visible. If neither is reachable cleanly, say so.
+
+START BUILD: r26x1. Don't touch ears, ear cards, hair, sideburn, jaw, mouth. Identical shot lists for A/B; 300x240 eye-window audit.
+GATES: 39/39, LPIPS no worse than +.002, high_front no worse than .05192. Whole head 640 first, then strips and 2x. r26's prompts with the drawing.
+
+Tag prefix aw12*, folder work/max_r1/tmp/astra_w12. godot/render.sh takes the GPU lock itself. Isolated Godot copy; patch against the live aw11 runtime. Don't edit delivered glbs, pin files or the shared project. Leave work/max_r1/tmp/collab_clothes alone. Never send real photos (inputs/rna_band*) to any model.
+
+DELIVERABLE: work/max_r1/ASTRA_W12_REPORT.md: visibility survey, tags, recipes (byte-identical), patches, scores, sheets, strips, position-balanced blind packs. Don't deliver; Opus judges.
