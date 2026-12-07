@@ -1,14 +1,16 @@
 # Max ear-junction glitch catalogue (COLLAB ears agent, base aw4w)
 
 ## RESUME (update every step)
-- Best candidate tag: none yet (base = aw4w, pin). No candidate glbs written yet.
+- Best candidate tag: xm03 (unjudged; scoring running) = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'
+  (cap boundary alpha feather near the ears, front/top only). xm01/xm02 = earlier tries (xm02 had no back gate: bigger skin band in back views).
 - Baseline orbit DONE: r_aw4w/ (179 x 1280 png), crops c_aw4w/{wh,cr}. Sheets s_L_p0.jpg, s_R_p0.jpg.
 - Tools (all in this folder): shots.py (orbit batches sh_orbit/b*.json), render_all.sh GLB SHOTDIR OUT LOOK godot/render.sh,
   crops.py RENDERDIR OUT, sheet.py, probe.py TAG OUT names lookx=.. glb=.., pair.py OUT A B names.., earlib.py.
   Renders ONLY via isolated godot copy ./godot (copied from live 2026-12-07 00:2x) + tools/collab/gpu_yield.sh.
-- Half-done: identifying the UV source of A1 (pale rectangle at R ear top front) -> next: UV code render
-  (r10/b/mkcode.py idea, but write glbs into ./glb/, not build/), then decide paint fix.
-- Next steps: A1 trim/blend, A4 lobe stripe, A2 speck; then judge (whole head first).
+- Half-done: scoring xm03 (score15.py -> metric/out/xm03; log score_xm03.log). Then whole-head + crop judges vs aw4w.
+- Next steps: A4 lobe stripe (Body paint), A2 speck (texel ~1080,1060?), A5 back-view dark line; then judge.
+- Debug tools: uvcode.py + uv/ (decoded texel maps uv/uv_NAME.npz for 12 p0 views), uvgrid.py, hairov.py (hair class boundaries),
+  dbgglb.py (nocap/nomass), captail.py (the fix).
 
 Method: shots.py aw4w sh_orbit (yaw 0,10,20..120 step 5,130..160 x pitch -15/0/+15, both ears, + smile/sing at 30-90),
 1280 renders; crops.py -> 640 whole head (wh/) + 2x ear-root crops (cr/, 384 px native around ear centre).
@@ -24,7 +26,10 @@ Status: OPEN / FIXING / FIXED(tag) / WONTFIX(reason) / NOTMINE(owner)
 ## Found in the orbit (aw4w)
 - A1 R ear, yaw R030-R080 all pitches: pale flat rectangle at the ear-top front (hard horizontal top edge + vertical
   right edge) between ear top and hair. NOT the profile card (kind_hide=2 probe pr_nocard keeps it). Likely a Body paint box
-  edge. Most visible junction glitch on R. L side: check (weaker / absent). - OPEN (investigating UV)
+  edge. Most visible junction glitch on R. L side smaller (L055-L070).
+  CAUSE: scalp CAP (JadeHair cls 2, UV.x 2000+, glTF UV.y = 1-alpha^(1/1.6)) has a stair-stepped hole cut round the ear
+  (gen.py earcap); boundary verts above/in front of the ear are OPAQUE -> hard dark wedge with a right-angle notch.
+  Proven by dbg nocap render (gone) / nomass (stays). - FIXING (xm03: boundary + ring-2 alpha feather, gated to front/top)
 - A2 tiny dark tick/speck at the R ear top root (R040-R080). - OPEN
 - A3 profile-card hand-over pop 75->80 deg both ears: mesh ear (pale, 3/4 shading) swaps to drawn profile-card ear
   (different shape/tone). Card fade side_lo/hi .80/.93. - OPEN (shader territory, isolated copy only)
