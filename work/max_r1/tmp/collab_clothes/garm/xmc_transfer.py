@@ -1,14 +1,15 @@
 # Transfer the MPFB-fitted suit from MakeHuman space onto Max: bind each suit vertex to the nearest MH-body triangle
 # (barycentric + offset along the interpolated normal), evaluate on the fit_body Max Body (same vertex order), then
 # keep >= CLEAR mm outside the candidate glb Body (torso candidate). Splits shirt / jeans by connected component.
-# usage: xmc_transfer.py BODY.glb OUT.npz
+# usage: xmc_transfer.py BODY.glb OUT.npz [src=MH.npz] [cap=none]
 import sys, numpy as np, trimesh
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse import coo_matrix
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/torso/tools'); from xmc_glb import GLB
 D = '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes'
 BODY, OUT = sys.argv[1], sys.argv[2]; CLEAR = 0.004
-Z = np.load(f'{D}/garm/xmc_suit_mh.npz', allow_pickle=True)
+KW = dict(a.split('=', 1) for a in sys.argv[3:])
+Z = np.load(KW.get('src', f'{D}/garm/xmc_suit_mh.npz'), allow_pickle=True)
 BV, BT, SV = Z['BV'], Z['BT'], Z['SV']; SF = list(Z['SF']); SUV = list(Z['SUV'])
 FB = np.load(f'{D}/torso/base/xmc_fb_clamp.npz')['V']
 mh = trimesh.Trimesh(BV, BT, process=False); mx = trimesh.Trimesh(FB, BT, process=False)
@@ -55,6 +56,7 @@ bca = trimesh.triangles.points_to_barycentric(gb.triangles[t_an], cpa)
 na = (gb.vertex_normals[gb.faces[t_an]] * bca[:, :, None]).sum(1); na /= np.linalg.norm(na, axis=1, keepdims=True)
 # ease cap (Max is drawn slimmer in depth than MH + MPFB ease): offsets above CAP shrink to 30 %
 CAP = np.where(lab == np.argmax([X_fb[lab == c, 2].mean() for c in range(lab.max() + 1)]), 0.020, 0.012)
+if KW.get('cap') == 'none': CAP = np.full(len(off), 1e9)
 offc = np.where(off > CAP, CAP + 0.3 * (off - CAP), off)
 X = cpa + offc[:, None] * na + tang
 cp2, d2, t2 = trimesh.proximity.closest_point(gb, X)

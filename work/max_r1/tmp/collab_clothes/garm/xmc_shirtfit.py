@@ -4,7 +4,7 @@
 import sys, json, numpy as np
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/cam'); import xmc_cam_solve as cs
 IN, OUT = sys.argv[1], sys.argv[2]
-P = dict(cut=0.48, roll_len=0.055, roll_thick=0.008, sh_out=0.025, sh_peak=0.17, sh_in=0.09, sh_end=0.32)
+P = dict(jk=0.0075, jh=0.0175, cut=0.48, roll_len=0.055, roll_thick=0.008, sh_out=0.025, sh_peak=0.17, sh_in=0.09, sh_end=0.32)
 for kv in sys.argv[3:]: k, v = kv.split('='); P[k] = float(v)
 S = dict(np.load(IN, allow_pickle=True)); X = S['X'].copy(); lab = S['lab']; SF = list(S['SF'])
 shirt = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)])); sh = lab == shirt
@@ -41,6 +41,17 @@ for sd, sg in (('Left', 1), ('Right', -1)):
     X[np.flatnonzero(band)[:, None], [1, 2]] = c + r / np.maximum(rn, 1e-6) * (rn + 0.5 * P['roll_thick'])
     out[sd] = dict(x_cut=round(float(xc), 3), folded=int(past.sum()), band=int(band.sum()), shoulder=int(mm.sum()))
     S.setdefault('folded', np.zeros(len(X), bool)); S['folded'] = S['folded'] | past
+# (4) jeans: straight leg as drawn: widen each leg laterally (x only; the side view already matches) from 0 at the crotch
+# to +jk per side at the knee and +jh per side at the hem
+jn = lab != shirt
+for sd, sg in (('Left', 1), ('Right', -1)):
+    u = H[bi[sd + 'UpLeg']]; k = H[bi[sd + 'Leg']]; f = H[bi[sd + 'Foot']]
+    m = jn & (np.sign(X[:, 0]) == sg) & (X[:, 2] < u[2] - 0.05)
+    z = X[m, 2]
+    amt = np.where(z > k[2], P['jk'] * (u[2] - 0.05 - z) / (u[2] - 0.05 - k[2]), P['jk'] + (P['jh'] - P['jk']) * (k[2] - z) / (k[2] - f[2]))
+    cx = np.interp(z, [f[2], k[2], u[2]], [f[0], k[0], u[0]])
+    d = X[m, 0] - cx; X[np.flatnonzero(m), 0] += np.sign(d) * np.clip(np.abs(d) / 0.05, 0, 1) * amt
+    out[sd + '_jeans'] = int(m.sum())
 # re-wind faces lying wholly in the folded part (they were mirrored along the arm)
 fold = S['folded']; SF2 = [list(f)[::-1] if fold[list(f)].all() else list(f) for f in SF]
 S['X'] = X; S['SF'] = np.array(SF2, dtype=object); S['fit_params'] = json.dumps(P)

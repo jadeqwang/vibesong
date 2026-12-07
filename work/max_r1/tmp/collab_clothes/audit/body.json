@@ -66,7 +66,7 @@
 ]
 },
 {
-"name": "body_y-024",
+"name": "body_y+024",
 "yaw": 24,
 "pitch": 0,
 "roll": 0,
@@ -99,7 +99,7 @@
 ]
 },
 {
-"name": "torso_y-024",
+"name": "torso_y+024",
 "yaw": 24,
 "pitch": 0,
 "roll": 0,
@@ -132,7 +132,7 @@
 ]
 },
 {
-"name": "body_y-085",
+"name": "body_y+085",
 "yaw": 85,
 "pitch": 0,
 "roll": 0,
@@ -165,7 +165,7 @@
 ]
 },
 {
-"name": "torso_y-085",
+"name": "torso_y+085",
 "yaw": 85,
 "pitch": 0,
 "roll": 0,

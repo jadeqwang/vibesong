@@ -5,7 +5,8 @@ addon_utils.enable("bl_ext.user_default.mpfb", default_set=True)
 from bl_ext.user_default.mpfb.services import HumanService, TargetService
 U = os.path.expanduser('~/.config/blender/4.5/extensions/.user/user_default/mpfb/data')
 CFG = json.load(open('/home/jade/Documents/vibesong/work/max_r1/r13/base/cfg_b.json'))
-OUT = '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/garm/xmc_suit_mh.npz'
+ASSET = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else os.path.join(U, 'clothes/male_casualsuit03/male_casualsuit03.mhclo')
+OUT = sys.argv[sys.argv.index('--') + 2] if '--' in sys.argv else '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/garm/xmc_suit_mh.npz'
 for _o in list(bpy.data.objects): bpy.data.objects.remove(_o)
 mac = TargetService.get_default_macro_info_dict(); m = CFG.get('macro', {})
 mac.update(gender=m.get('gender', 0.0), age=m.get('age', 0.45), weight=m.get('weight', 0.4), muscle=m.get('muscle', 0.4),
@@ -20,7 +21,7 @@ bodyg = base.vertex_groups['body'].index
 zmin = min(v.co.z for v in base.data.vertices if any(g.group == bodyg for g in v.groups))
 for v in base.data.vertices: v.co.z -= zmin
 before = set(bpy.data.objects)
-HumanService.add_mhclo_asset(os.path.join(U, 'clothes/male_casualsuit03/male_casualsuit03.mhclo'), base, asset_type='Clothes', subdiv_levels=0,
+HumanService.add_mhclo_asset(ASSET, base, asset_type='Clothes', subdiv_levels=0,
                              material_type='MAKESKIN', set_up_rigging=False, interpolate_weights=False, import_weights=False)
 suit = [x for x in bpy.data.objects if x not in before][0]
 dg = bpy.context.evaluated_depsgraph_get()

@@ -51,6 +51,14 @@ Pin: r24x1. Milestones to report: male torso done / garments fitted / guitar pos
 - Sneakers: dl/shoes02 (MH pack shoes02_ccby.zip) -> punkduck_tennis_shoes, CC BY 3.0, author punkduck (white, sock to drop, repaint cream).
 - Guitar: Sketchfab picks need a login (no sign-ups allowed) -> look for a login-free CC0/CC-BY source or ask.
 
+- TORSO AUDIT (xmc5 vs r24x1, same renderer, control xmc0 = ALL_IDENTICAL): scored 13 renders: diffs ONLY in the bottom rows (chest below the collar, rows >= 899/1024; red-overlay check /tmp scratch); head_high_front 0 px. Orbit 30: all 20 pitch-0 / +-15-at-0/180 frames identical; the +-15 pitch frames at 45/90 differ only in rows >= 715/768 (chest). Head LPIPS rows: audit/xmc_score.py (run15 metric on existing renders, private scratch npz) via audit/score_pair.sh -> audit/out/{r24x1,xmc5}/scored/scores_head.json (queued behind other GPU users, log audit/score1.log).
+- Jeans: straight-leg widening in xmc_shirtfit.py (jk .0075 knee, jh .0175 hem per side, x only) -> fit_v6 jeans IoU front .685 (was .635), q34 .735, back .70.
+- Textures (garm/xmc_tex.py -> garm/tex/xmc_suit_diffuse.png): MPFB suit UV islands (raster CCs), stripe grain from the source structure tensor, 33 mm pairs per island (UV px/m from area), back yoke (back panel above z 1.255) horizontal, AO multiplied, buttons redrawn, jeans recoloured to stonewash, back label patch inpainted.
+- Shoes: garm/xmc_mh_suit.py now takes `-- ASSET.mhclo OUT.npz`; xmc_shoes.py = per-foot similarity MH foot -> Max foot (rms 1.6 mm, pitch 13.9 deg), socks dropped, local smoothed push out of the body (inside_after 4). garm/xmc_shoetex.py: cream, all prints (blue dp logos, sole lettering) painted out.
+- Dress: garm/xmc_dress.py (uses garm/xmc_glbappend.py, copied from the Charlie xcc agent) -> build/xmc6.glb = xmc5 + MaxShirt/MaxJeans/MaxShoes skinned on skin 0, weights from the Body at each anchor. Render: audit/run_audit.sh xmc6 build/xmc6.glb body (log audit/run3.log).
+- Guitar: no login-free Strat found (Sketchfab needs login; poly.pizza only low-poly CC-BY; Smithsonian API: Frankenstein record CC0 but no 3D file link). ASK: Jade downloads Sketchfab krio302 Strat (CC BY 4.0) into dl/guitar/, or approve poly.pizza low-poly.
+
 ## RESUME (phase 2, current)
-1. When audit/run2.log shows xmc5 done: maxdiff vs r24x1 for scored/orbit/body -> report "male torso done" milestone.
-2. Garments: jeans widen (straight leg), shoes (punkduck tennis), stripe UV + textures, glb append (garments as extra skinned meshes on the same skin, head bytes untouched), Godot render via audit/run_audit.sh.
+1. audit/score1.log -> compare scores_head.json r24x1 vs xmc5 (must be identical row by row) -> report "male torso done".
+2. audit/run3.log -> look at audit/out/xmc6/body (sheet), fix garment problems (body poke-through, sleeves, collar), then turntable + judges.
+3. Pipeline to rebuild: transfer (garm/xmc_transfer.py build/xmc5.glb garm/xmc_suit_max.npz) -> xmc_shirtfit.py -> xmc_tex.py -> xmc_shoes.py -> xmc_dress.py.
