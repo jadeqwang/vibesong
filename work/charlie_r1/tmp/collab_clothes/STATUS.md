@@ -205,5 +205,18 @@ Method = Max's agent's xmc42-45 (copied tools into male/, renamed xcc_*). Report
   chin->shoulder 6.8 vs 6.3; nape->shoulder 6.7 vs 6.2; bideltoid (silhouette) 1.55 hh vs drawn tee 1.53; folds at rest 0
   (p29x1 had 18); feet y 0.000. Neck 0.73 of cranium (target .55-.65 not met: drawn neck is ~10 cm = .65; MPFB neck-horiz-decr .6
   (b9) made it WORSE at the seam). Trapezius 25 deg. Joint bideltoid (xcc_folds, A-pose mesh extent) 1.73 hh.
-- RESUME: audit_body.sh xcc_b8 running (audit_b8.log) -> auditcmp vs xcc_pinrescore; then overlays view/ba_b8*.jpg -> SendMessage
-  report to main (step 5); then refit garments (recipe_xcc14.sh chain from fitall on xcc_b8, must include CharlieBody), judges, TT, ROM.
+- FIXES: glbpose.bone_mats composed chained poses wrong (q applied after the parent); now viewer.gd semantics
+  (global = Qparent*q*rest). Earlier CPU checks with chained poses (ROM) used the old maths.
+  male/xcc_posematch.py: after posefix, re-aims Arm/UpLeg so Hand/Foot land on the ray to the old solved positions (wider
+  shoulders/hips otherwise splay the limbs). bodymeas: legs_out_pct = bare-leg px (y .70-.12) outside the drawn figure.
+- Head proof xcc_b8: CELLS 39/39 (pin re-score 39/39); diff images metric/out/xcc_b8/dbg_*: changed pixels are neck/body only,
+  face + hair + cap identical (first changed row under the jaw in every view).
+- rig_j/k: slimmer hips/thighs/calves (legs_out 20% -> 3%). rig_l: upperleg-height 0, lowerleg-height-decr .15 -> feet y .022-.025
+  (room for the boot sole; drawing sole at floor).
+- CANDIDATE xcc_b13 = rig_l, dy=.007 dz=.019 z0=1.24 smooth=200 grow=1,6: shoulder tops front -0.2/+0.5, q34 -0.8/+0.7,
+  back -0.2/+0.3 cm; profile depth front 0.0 back -0.2 (pin -3.9/-3.1 = the bust); chin->sh 6.6 vs 6.3; nape->sh 6.5 vs 6.2;
+  bideltoid silhouette 1.54 vs drawn tee 1.53 hh; neck width at the jaw 10.2 vs drawn 10.2 cm (= .66 cranium, drawing's own
+  ratio); trapezius 24 deg; legs_out <= 2.9%; folds rest 0. Views: view/ba_b13.jpg, view/neck_b13.jpg, view/close_b13.jpg.
+  Proxy paint flaws (covered by garments): dark square collar-zone patch at the front neck, small chest notch in profile.
+- RESUME: audit_body.sh xcc_b13 running -> audit_b13_summary.txt; then SendMessage report to main (step 5); then step 6 refit
+  garments on xcc_b13 (recipe_xcc14.sh chain, garment scripts must read Body + CharlieBody; new xcc_hide masks), judges, TT, ROM.

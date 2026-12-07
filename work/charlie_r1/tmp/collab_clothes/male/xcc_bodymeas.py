@@ -80,6 +80,9 @@ for r in cams:
             hm = np.flatnonzero(hair[:, c0]); nape_m = hm.max() if len(hm) else None
             o['nape_to_shoulder_cm'] = dict(model=round(float((shm-nape_m)/s*100), 1) if nape_m is not None else None,
                                             drawing=round(float((shd-nape_d)/s*100), 1) if nape_d is not None else None)
+    # legs: % of bare-body pixels between y 0.70 (below the hands) and the ankles (y 0.12) that fall OUTSIDE the drawn jeans/figure
+    yh = int(prj([0, 0.70, 0])[1]); ya = int(prj([0, 0.12, 0])[1])
+    lb = body[yh:ya] & ~hair[yh:ya]; o['legs_out_pct'] = round(float((lb & ~figall[yh:ya]).sum()/max(lb.sum(), 1)*100), 1)
     res[v] = o
 np.savez(OUT, **masks)
 json.dump(dict(label=LABEL, views=res), open(OUT.replace('.npz', '.json'), 'w'), indent=1)

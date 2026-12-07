@@ -96,11 +96,11 @@ def bone_mats(D, pose):
         par = D['jparent'][k]
         Dk = delta[par].copy() if par >= 0 else np.eye(4)
         name = D['jnames'][k]
-        if name in pose:
-            o = (Dk @ D['Grest'][k])[:3, 3]
+        if name in pose:   # viewer.gd: global = Qparent * q * rest_g, i.e. q about the REST origin, then carried by the parent
+            o = D['Grest'][k][:3, 3]   # (fixed 2026-12-07: was q applied after the parent = wrong for chained poses)
             R = np.eye(4); R[:3, :3] = _rot(pose[name])
             T1 = np.eye(4); T1[:3, 3] = o; T2 = np.eye(4); T2[:3, 3] = -o
-            Dk = T1 @ R @ T2 @ Dk
+            Dk = Dk @ T1 @ R @ T2
         delta[k] = Dk
     return np.array([delta[k] @ D['Grest'][k] @ D['IBM'][k] for k in range(nj)])
 
