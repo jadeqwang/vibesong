@@ -22,3 +22,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 
 ## Log
 - 00:05 claimed ears; 00:20 claimed clothes; 00:40 placeholder approvals page opened.
+- Max clothes phase 1 DONE (callout b, questions M1-M8 on approvals page v1). Waiting for Jade. Bust issue (M7) needs coordinator if (a).
