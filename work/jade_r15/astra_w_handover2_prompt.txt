@@ -1,0 +1,15 @@
+Follow-up on YOUR left hand-over candidate aH03 (Jade eyes, approved full access). Opus lead r36 judged aH03 and did NOT deliver it. Read the newest r36 lines in engine/checkpoints/jade_char_r15.md and docs/astra_queue.md items 10c/10d first. r36's files: work/jade_r15/tmp/r36_lead/ (judge_s361*_v*.json, jp_*.txt judge prompts, mp4/turn_{r34x1,r36x1}_p*.mp4, lead_zoom_check.png).
+
+RESULT:
+- Whole-head stills: no signal (12-11-13; one judge saw no clear difference on 34 of 36).
+- L80 expressions: 6-5-1 (pin won sing at +/-15 and surprised at -15).
+- MOTION (eye filmstrips 76-84 and 78-80.4 at each pitch): aH03 LOST 0-6 in both orders, on look and on "alert", at every pitch.
+- THE TELL: mid cross-fade, about 79.0-79.6 deg at every pitch, the outgoing and incoming lashes overlap and leave a pale grey ghost lash/smudge over the eye ("grey smear mid-turn", "washed-out grey eye"). In motion the pin's hard cut reads as a steadier, darker eye.
+
+TASK (10d): a left 79-81 hand-over with NO overlapping lash edges and no grey mid-state. Options: (a) a hard swap in one frame with both lashes and iris registered on the same line (your seated card), or (b) fade the outgoing lash fully out before the incoming one fades in, over a dark iris backing, so no frame shows two lashes or a lightened eye. Pick by motion. Everything else stays the pin r34x1 exactly (GLB, iris atlas, look, no lid correctives, no iris blend, no scleral shadow).
+
+GATES: 39/39 primary cells, LPIPS +0. Pixel identity with r34x1 outside L 74-92; prove it. Judge yourself on MOTION FIRST: 640 px whole-head turn mp4s and eye filmstrips 76-84 at -15/0/+15 against r34x1 (use r36's layouts and judge prompts verbatim, with the drawing). Then whole-head stills and the L80 expressions.
+
+Tag prefix aH2*, folder work/jade_r15/tmp/astra_handover2. godot/render.sh takes the GPU lock itself. Isolated Godot copy; hand back any runtime change as a patch against the live runtime. Don't edit delivered glbs, pin files or the shared project. Don't touch hair, skin, jacket. Never send real photos to any model.
+
+DELIVERABLE: work/jade_r15/ASTRA_HANDOVER2_REPORT.md: tag, recipe, patch, scores, pixel-identity proof, motion mp4s and strips, and a position-balanced blind pack (stills and motion) for Opus. Don't deliver; Opus judges.
