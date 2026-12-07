@@ -23,6 +23,7 @@ While Astra works on an item, no Opus lead touches that region of that character
 
 ## Needs Jade's approval (outside Astra's approved scope)
 - (18:30 Jade APPROVED all Max items here: temple sideburn, crown strands/matte, jaw length/V chin, throat corner, mouth leftovers -> Max r18 lead (Opus). Jaw: deliver only at 39/39, else back to Jade as a decision.)
+  - r18 RESULT (delivered r18x5): sideburn, crown strands/holes and the pitch -15 lip slit DONE. Jaw/V chin: no win and no 39/39-losing candidate (drawn contour already matches; notched chin edge needs chin-band subdivision) -> no decision needed now. Throat corner: no win (judges prefer the straight neck line; needs a Blender neck remodel). Mouth: upper-lip lump x+6..11 mm, L needle, R sliver, stair-step seam, profile_r lip layer still open (seam topology).
 - (17:20 Jade: profile JAWLINE is the low-hanging fruit for Jade: approved and given to the r33 lead as its first section; the chin-bottom part of the item below is lifted, lips are not.)
 - MAX: profile chin 4-5 mm high, nose tip ~3 mm low, upper-lip border ~6 mm high vs drawings (drawings conflict; yaw-driven profile shape keys + viewer driver); throat-corner rounding (topology); profile ala/nostril slit.
 - JADE: hair over the drawn brow in profile; R sideburn block; nostril wing crease; drawn brow length.
