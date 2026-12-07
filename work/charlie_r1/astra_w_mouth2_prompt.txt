@@ -1,0 +1,14 @@
+Charlie, two small items in one run (approved full access: Charlie anything). Read docs/astra_queue.md items 8 (CHARLIE) and 9 (b) and the newest lines of engine/checkpoints/charlie_char_r1.md first.
+
+START BUILD: the pin p26x1 (docs/pages/faces_local/pin_charlie.txt) = p19e3 + collab ear textures xc09 + your aF356 right fringe (aF5R). Keep all of that exactly.
+
+ITEM 8 (mouth): a small white notch/gap at the lip corner in SMILE at yaw 75 (e_smile_L075), new with your aM34 sing corners; it was the only sheet aM34 lost (2 of 2 judges, both orders). Also white tooth specks through the closed lip line at some pitch -15 orbit views (better than before, not gone).
+ITEM 9b (left eye): LEFT side only, 66-72 deg: the registered eye shows a heavy dark upper-lid smudge with no crease or lashes, where p18x03's profile card had lashes + a crease (hand-over pack tmp/p19/pk_e3h lost L066_pp0, L068_pp0, L072 x3; the right side won everything). Don't touch the left fringe/sideburn (parked) or the eye hand-over timing.
+
+Do them as separable changes (tags aM5* for the mouth, aE5* for the eye, and a combined aC5*) so Opus can deliver either alone.
+
+GATES: 39/39, LPIPS no worse than +.002 vs p26x1; xc09 ear textures and freckle texels unchanged. Judge yourself at WHOLE-HEAD 640 px FIRST (smile/sing/blink at 45/60/75 both sides x3 pitches + orbit 0-100 at pitch -15 for the teeth; left 60-80 x3 pitches + a left motion strip 60-80 for the eye), then 2x crops. Compare only renders from identical shot lists (Godot renders vary with the batch). Use cover 26's prompts (tmp/p26) with the drawing.
+
+Folder work/charlie_r1/tmp/astra_c5. godot/render.sh takes the GPU lock itself. Isolated Godot copy; hand back runtime changes as a patch. Don't edit the shared project, delivered glbs or pin files. A collaborator's clothes agent works in work/charlie_r1/tmp/collab_clothes; leave it alone. Never send real photos to any model.
+
+DELIVERABLE: work/charlie_r1/ASTRA_C5_REPORT.md: tags, recipes (byte-identical rebuilds), patches, scores, whole-head sheets, strips, and position-balanced blind packs per item for Opus. Don't deliver; Opus judges.
