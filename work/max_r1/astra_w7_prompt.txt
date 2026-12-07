@@ -1,0 +1,15 @@
+Max EYES, item 12 (approved full access: Max eyes). Read the newest r21 lines in engine/checkpoints/max_char_r1.md and docs/astra_queue.md item 12 first. Opus r21 DELIVERED your aw6m as r21x1 (pin now): whole head 38-5-41, 2x 32-9-43, far strips 5-0-1, blink strips 5-0-3. Your runtime patch is live in work/max_r1/godot.
+
+THE ONE LOSS: the FULL BLINK at 45 deg. The far closed eye reads as a thin grey-blue lash line floating on a pale grey patch ("ghost lid"); whole-head judges preferred the old bulging lid 4-2. The 60 deg blink won 6-0: keep it. Half blink 5-0-7: keep it.
+Secondary, both builds (only if within reach and clean): a dark triangular wedge under the near-eye outer corner at 40-48; the far eye as a bare dark bead / white sliver at the bridge outline in some 3/4 views; a grey stain at the near inner corner; a blocky far brow at 84-96.
+r21's packs, keys and answers: work/max_r1/tmp/r21 (prompts via work/max_r1/r21/prompts.py).
+
+START BUILD: r21x1 (pin_max.txt). Don't touch ears, ear cards, hair, sideburn, jaw, mouth.
+
+NOTE: Godot renders depend on the shot list in a batch (up to 77 levels for the same shot in different lists). Compare A/B only from identical shot lists.
+
+GATES: 39/39, LPIPS no worse than +.002, high_front no worse than .05198. Judge yourself at WHOLE-HEAD 640 px FIRST: blink and half blink at 35-55 both sides x3 pitches, plus the open-eye set, vs r21x1; then blink strips (closure 0-8/8) and 2x crops.
+
+Tag prefix aw7*, folder work/max_r1/tmp/astra_w7. godot/render.sh takes the GPU lock itself. Isolated Godot copy; hand back runtime changes as a patch against the live aw6 runtime. Don't edit delivered glbs, pin files or the shared project. A collaborator's clothes agent works in work/max_r1/tmp/collab_clothes; leave it alone. Never send real photos (inputs/rna_band*) to any model.
+
+DELIVERABLE: work/max_r1/ASTRA_W7_REPORT.md: tag, recipe (byte-identical rebuild), patch, scores, whole-head sheets, blink strips, and a position-balanced blind pack for Opus. Don't deliver; Opus judges.
