@@ -178,3 +178,12 @@ Judge whole body + turntable first, then close-ups. Licences -> docs/credits_mod
   all tee pixels at the crop's bottom edge. No face/skin/hair/cap pixel changes. lm shifts <= .02 in primary views (lm .38/.59/.81 %).
 - MILESTONE "garments fitted" reported: BEST xcc14, recipe_xcc14.sh.
 - RESUME: next phase = guitar (needs Sketchfab answer) + real work boots; ROM incl. body_guitar pose; strap physics (Rapier/Jolt).
+- COORDINATOR DECISIONS (after the garments-fitted milestone):
+  1. C8 ACCEPTED: the only changed pixels inside the crops are tee pixels at the bottom edge; no head pixel moves.
+  2. Proxy-hide viewer patch stays a patch (patch/viewer_xcc_hide.patch + mkshader twins); coordinator delivers it with the build.
+  3. Sketchfab: agents cannot log in; Jade asked to download WorkBoot + Yamaha F310. Meanwhile: login-free CC0/CC-BY fallbacks
+     (brown work boots, acoustic guitar) -> fallback_assets.md. No paid downloads.
+  4. Chest bulge root cause = Charlie's male body squeezed onto Jade's r12 skeleton (work/body_refs/REPORT.md). Jade asked about
+     per-character skeletons (B1); if yes, Charlie's body below the neck is rebuilt and garments refitted (recipe_xcc14.sh from
+     fitall). DO NOT polish chest/garments further.
+- RESUME: PAUSED after the fallback search (fallback_assets.md). Wait for: Jade's Sketchfab downloads and the B1 skeleton decision.
