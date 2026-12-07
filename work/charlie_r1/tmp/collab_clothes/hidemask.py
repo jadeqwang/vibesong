@@ -22,7 +22,7 @@ def acc(i):
 
 Vg = rom.pushed(G, spec, D)
 names = [l[0] for l in spec['layers']]
-MARGIN = {'Charlie_Charcoal_Proxy': 10, 'Charlie_Denim_Proxy': 10}
+MARGIN = {'Charlie_Charcoal_Proxy': 22, 'Charlie_Denim_Proxy': 10}
 prims = {p['mat']: k for k, p in enumerate(D['meshes']['Body'])}
 for mat in ('Charlie_Charcoal_Proxy', 'Charlie_Denim_Proxy'):
     k = prims[mat]; P = D['meshes']['Body'][k]
@@ -42,6 +42,8 @@ for mat in ('Charlie_Charcoal_Proxy', 'Charlie_Denim_Proxy'):
         yy, xx = np.nonzero(m); tid[yy+y0, xx+x0] = t; bary[yy+y0, xx+x0] = b[yy, xx]
     ty, tx = np.nonzero(tid >= 0); bb = bary[ty, tx]; Fi = F[tid[ty, tx]]
     hide = np.ones(len(ty), bool)
+    R3 = np.einsum('nk,nkj->nj', bb, P['V'][Fi])
+    hide &= np.abs(R3[:, 0]) < 0.15   # never hide inside the sleeves: the arm shows through the opening
     for pn, pose in rom.POSES.items():
         S = g.bone_mats(D, pose)
         Mv = np.einsum('nj,jab->nab', np.zeros((len(P['V']), S.shape[0])), S) if False else None

@@ -15,6 +15,7 @@ RES = int(sys.argv[5]) if len(sys.argv) > 5 and sys.argv[5].isdigit() else 2048
 others = []
 if '--others' in sys.argv: others = sys.argv[sys.argv.index('--others')+1].split(',')
 FLAT = '--flat' in sys.argv
+HP = float(sys.argv[sys.argv.index('--hp')+1]) if '--hp' in sys.argv else 0   # high-pass sigma (px): flat class colour x fine detail only
 ref = cv2.imread('../../../../assets/concepts/charlie_turn_r1/body_turn.png')[:, :, ::-1].astype(np.float32)/255
 seg = np.load('seg_body_turn.npz')['cls']
 cam = json.load(open('xcc_cam2.json'))
@@ -115,6 +116,11 @@ for r in cam:
     bl = cv2.GaussianBlur(lum*msk, (0, 0), 20)/np.maximum(cv2.GaussianBlur(msk, (0, 0), 20), 1e-3)
     tgt = np.median(lum[seg == CLS])
     col = ref if FLAT else ref*(tgt/np.maximum(bl, 1e-3))[..., None]
+    if HP > 0:
+        base = np.median(ref[seg == CLS], 0)
+        bs = cv2.GaussianBlur(lum*msk, (0, 0), HP)/np.maximum(cv2.GaussianBlur(msk, (0, 0), HP), 1e-3)
+        detail = np.clip((lum - bs)/np.maximum(bs, 1e-3), -0.6, 0.6)
+        col = base[None, None, :]*(1 + 1.0*detail)[..., None]
     # bilinear sample
     sel = np.where(w > 0)[0]
     from scipy.ndimage import map_coordinates
@@ -131,5 +137,12 @@ hole = ((island > 0) & (have == 0)).astype(np.uint8)
 pad = cv2.dilate(island, np.ones((17, 17), np.uint8))
 fillmask = ((pad > 0) & (have == 0)).astype(np.uint8)
 t8 = cv2.inpaint(t8, fillmask, 6, cv2.INPAINT_TELEA)
+if HP > 0:   # give inpainted texels the same fine grain as the painted ones (no smooth patches)
+    det = (t8.astype(np.float32) - cv2.GaussianBlur(t8.astype(np.float32), (0, 0), 3))
+    sd = det[have > 0].std(0) if (have > 0).any() else np.zeros(3)
+    nz = np.random.default_rng(0).normal(0, 1, t8.shape[:2]).astype(np.float32)
+    nz = cv2.GaussianBlur(nz, (0, 0), 0.8); nz /= nz.std()
+    f = (fillmask > 0)
+    t8 = np.where(f[..., None], np.clip(t8 + nz[..., None]*sd.mean(), 0, 255), t8).astype(np.uint8)
 cv2.imwrite(out, t8)
 np.save(out.replace('.png', '_have.npy'), have)

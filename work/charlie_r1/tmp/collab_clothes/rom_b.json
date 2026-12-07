@@ -1,0 +1,138 @@
+{
+ "rest_T": {
+  "suit04_tee": {
+   "covered": 2365,
+   "outside": 248,
+   "worst_mm": 38.7
+  },
+  "suit04_jeans": {
+   "covered": 945,
+   "outside": 98,
+   "worst_mm": 40.0
+  },
+  "boots_toigo": {
+   "covered": 2246,
+   "outside": 7,
+   "worst_mm": 4.8
+  }
+ },
+ "apose_drawing": {
+  "suit04_tee": {
+   "covered": 2365,
+   "outside": 426,
+   "worst_mm": 47.1
+  },
+  "suit04_jeans": {
+   "covered": 945,
+   "outside": 98,
+   "worst_mm": 40.0
+  },
+  "boots_toigo": {
+   "covered": 2246,
+   "outside": 7,
+   "worst_mm": 4.8
+  }
+ },
+ "arms_down": {
+  "suit04_tee": {
+   "covered": 2365,
+   "outside": 428,
+   "worst_mm": 42.4
+  },
+  "suit04_jeans": {
+   "covered": 945,
+   "outside": 98,
+   "worst_mm": 40.0
+  },
+  "boots_toigo": {
+   "covered": 2246,
+   "outside": 7,
+   "worst_mm": 4.8
+  }
+ },
+ "arms_up45": {
+  "suit04_tee": {
+   "covered": 2365,
+   "outside": 228,
+   "worst_mm": 38.7
+  },
+  "suit04_jeans": {
+   "covered": 945,
+   "outside": 98,
+   "worst_mm": 40.0
+  },
+  "boots_toigo": {
+   "covered": 2246,
+   "outside": 7,
+   "worst_mm": 4.8
+  }
+ },
+ "reach_fwd": {
+  "suit04_tee": {
+   "covered": 2365,
+   "outside": 336,
+   "worst_mm": 38.7
+  },
+  "suit04_jeans": {
+   "covered": 945,
+   "outside": 98,
+   "worst_mm": 40.0
+  },
+  "boots_toigo": {
+   "covered": 2246,
+   "outside": 7,
+   "worst_mm": 4.8
+  }
+ },
+ "stride": {
+  "suit04_tee": {
+   "covered": 2365,
+   "outside": 430,
+   "worst_mm": 47.1
+  },
+  "suit04_jeans": {
+   "covered": 945,
+   "outside": 19,
+   "worst_mm": 17.7
+  },
+  "boots_toigo": {
+   "covered": 2246,
+   "outside": 7,
+   "worst_mm": 4.8
+  }
+ },
+ "sit": {
+  "suit04_tee": {
+   "covered": 2365,
+   "outside": 442,
+   "worst_mm": 47.1
+  },
+  "suit04_jeans": {
+   "covered": 945,
+   "outside": 136,
+   "worst_mm": 40.0
+  },
+  "boots_toigo": {
+   "covered": 2246,
+   "outside": 7,
+   "worst_mm": 4.8
+  }
+ },
+ "guitar_approx": {
+  "suit04_tee": {
+   "covered": 2365,
+   "outside": 402,
+   "worst_mm": 47.9
+  },
+  "suit04_jeans": {
+   "covered": 945,
+   "outside": 98,
+   "worst_mm": 40.0
+  },
+  "boots_toigo": {
+   "covered": 2246,
+   "outside": 7,
+   "worst_mm": 4.8
+  }
+ }
+}
