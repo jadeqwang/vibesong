@@ -1,0 +1,15 @@
+Third follow-up on YOUR fringe work (Charlie, approved full access). Opus cover 24 judged aF356 and did NOT deliver it: the result splits BY SIDE. Read the newest cover-24 HANDOFF line in engine/checkpoints/charlie_char_r1.md and docs/astra_queue.md items 7c/7d first. Cover 24's files: work/charlie_r1/tmp/p24 (packs, keys, judge prompts jp_*.txt, scores.txt, look_L_pin_vs_p24a.jpg, look_R_pin_vs_p24a.jpg, sweeps sw_*).
+
+RESULT:
+- RIGHT side WINS: whole head vs pin, every R070-R100 view at all pitches + e_sing_R075 (13-0, 15 split); vs aF207 26-0 at 70-100; right motion strips 3-0. KEEP aF356's right side exactly.
+- LEFT side LOSES to the pin at L070 (all pitches), L080 and L090, and the left motion strips 0-3. Tells: a skin-coloured strip under the brim above the brow (your L68-70 gap, lasting to about 90 deg); a bare temple with a single thin hard-cut sideburn strand in front of the ear and loose wisps under the brim. Judges preferred the pin's fuller left sideburn.
+
+TASK (7d), two candidates:
+(1) SAFE HYBRID aF4h: the pin p19e3's left side (exactly, pixel-identical left-side renders) + aF356's right side (exactly). Only if the deformers/gates separate cleanly per side; prove pixel identity per side (left vs p19e3, right vs aF356) including front and high views where both sides show. If the sides cannot be separated cleanly, say so and skip.
+(2) LEFT REDO aF4L: aF356's right side exactly + a new left side at 66-100: hair down to the brim so no skin shows above the brow, a left sideburn with real curl volume ending in a tapered curl in front of a visible ear, no loose wisps, brow tail visible as in the drawing. Keep the 55-66 behaviour (aF207's smear fix) and no snap at 66.
+
+GATES: 39/39 primary cells, LPIPS no worse than +.002 vs p19e3. Judge yourself at WHOLE-HEAD 640 px FIRST on L060-L100 at -15/0/+15 plus left motion strips 60-80, using cover 24's prompts verbatim with the drawing, against p19e3 and aF356. Then 2x crops and a 0.5-deg sweep. Don't touch ear geometry/texture, mouth, eyes, freckles, cap shape. Hair is hair, skin is skin.
+
+Tag prefix aF4*, folder work/charlie_r1/tmp/astra_fringe4. godot/render.sh takes the GPU lock itself. Isolated Godot copy; don't edit the shared project, delivered glbs or pin files. Never send real photos to any model.
+
+DELIVERABLE: work/charlie_r1/ASTRA_FRINGE4_REPORT.md: both tags (or why the hybrid isn't possible), recipes, scores, per-side pixel-identity proofs, whole-head sheets and motion strips with the drawing, and position-balanced blind packs for Opus. Don't deliver; Opus judges.
