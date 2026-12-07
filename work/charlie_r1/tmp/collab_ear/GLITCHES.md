@@ -30,12 +30,9 @@ Diagnosis tools (all in this folder): `idmap.py` (render | primitive id | raw al
 
 Mesh joins themselves are clean (welded, equal normals); no z-fighting found; no shading pops between neighbouring yaws except the overlay gate switching on at 66 deg (L3).
 
-## RESUME (updated 2026-12-06 23:58)
-- Pin p19e3 unchanged. No candidate built yet. Nothing of mine in build/ or metric/out/.
-- Done: dense orbit of the pin (orb_p19e3, 196 shots), sheets (sh_p19e3), diagnosis (dg/), catalogue above.
-- Half-done: writing `xc_apply.py IN.glb OUT.glb` (texture-only junction fixes, re-appliable to any later pin):
-  S1 heal h02 under both lobes (outlier-rejecting low-pass + grain, 3D box mask from the lobe join, freckle mask tmp/p14f/p14f08_mask.png excluded);
-  S2 make albedo continuous across the pinna/skin join (target = mean of both sides at each loop vertex, offsets decaying over ~3.5 mm on h02 and ~2.5 mm on pin_x02, overlay rgb near the join moved to the same target);
-  S3 overlay near the ear: fill the L slot (h02 + interpolated difference so freckles stay), feather alpha edges ~3 mm except right at the join.
-- Next: build xc01 -> render the same orbit via rend.sh (GPU gate) -> self-check sheets (sheets.py A B) -> metric 39/39 + LPIPS -> whole-head judge pack (two fresh judges, both orders) -> 2x pack -> HANDOFF line in engine/checkpoints/charlie_char_r1.md.
+## RESUME (updated 2026-12-07 00:20)
+- Pin p19e3 unchanged. Current candidate: **xc02** = `.venv/bin/python tmp/collab_ear/xc_apply.py build/p19e3.glb tmp/collab_ear/xc02.glb` (texture-only: S1 under-lobe heal of h02, S3 overlay gap fill + alpha feather near the ears, S2 albedo continuity across the pinna join; geometry, hair, cap, eyes, mouth untouched; freckle texels asserted unchanged). Uses the pin look build/p19e3_look.json. xc01 (first try, dark dot left in the L heal) deleted.
+- In flight (background, through the GPU gate): orbit render `tmp/collab_ear/rend.sh tmp/collab_ear/xc02.glb build/p19e3_look.json tmp/collab_ear/orb_xc02 tmp/collab_ear/orb`; scoring `tmp/collab_ear/score.sh xc02` (writes build/xc02* and metric/out/xc02; then tmp/p14/lp.py p19e3 xc02 and tmp/p9/cells.py xc02).
+- Next: self-check sheets `sheets.py orb_p19e3 sh_xc02 orb_xc02`; whole-head blind pack `mkpack.py pk_wh orb_p19e3 orb_xc02 SEED 640 o_...` -> two fresh judges (p1, p2 = opposite orders) -> `mkpack.py score`; then 2x pack with e_ names at 448; then HANDOFF line in engine/checkpoints/charlie_char_r1.md + update the status column above.
+- Not yet tried: R3 (profile gain blob on the R pinna), R4 (lobe corner).
 - Astra's fringe run also edits the profile overlay at the R temple: re-apply xc_apply.py on its result rather than merging images by hand.
