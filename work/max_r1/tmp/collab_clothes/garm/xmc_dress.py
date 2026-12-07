@@ -76,5 +76,38 @@ cp, d, t = trimesh.proximity.closest_point(gb, XS); bc = trimesh.triangles.point
 J5, W5 = weights_at(t, np.clip(bc, 0, 1) / np.clip(bc, 0, 1).sum(1, keepdims=True))
 gar.append(build('MaxShoes', XS, HF, HUV, J5, W5, dict(tex=1, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=0.8), doubleSided=True)))
 ims = [('max_suit', open(f'{D}/garm/tex/xmc_suit_diffuse.png', 'rb').read()), ('max_shoes', open(f'{D}/garm/tex/xmc_shoes_diffuse.png', 'rb').read())]
-ga.append(BODY, OUT, gar, images=ims)
+# hide Body triangles fully covered by the cloth (standard game practice: no skin can poke through in any pose).
+# Vertex count, UVs, weights, morphs untouched; only the index list of the Body primitive shrinks. Head/neck (z >= ZMAX)
+# never hidden; a margin keeps skin near cuffs / collar / hem / shoe tops.
+SRC = BODY
+if 'hide=0' not in sys.argv:
+    from scipy.spatial import cKDTree
+    ZMAX = float(dict(a.split("=") for a in sys.argv[5:] if "=" in a).get("zmax", 1.36))
+    import xmc_posed as xp
+    jmap = np.array([xp.cs.bi.get(g.J['nodes'][j]['name'], -1) for j in g.J['skins'][0]['joints']])
+    def dense_cs(J, W):
+        Wd = np.zeros((len(J), len(xp.cs.names)))
+        for k in range(4): np.add.at(Wd, (np.arange(len(J)), np.maximum(jmap[J[:, k]], 0)), W[:, k] * (jmap[J[:, k]] >= 0))
+        return Wd / np.maximum(Wd.sum(1, keepdims=True), 1e-9)
+    def covered(Bv, Xc, Fc, margin):
+        T3 = np.array([(f[0], f[k], f[k + 1]) for f in Fc for k in range(1, len(f) - 1)])
+        cm = trimesh.Trimesh(Xc, T3, process=False); bm = trimesh.Trimesh(Bv, GF, process=False)
+        ed = np.sort(cm.edges, 1); u, c = np.unique(ed, axis=0, return_counts=True); bnd = np.unique(u[c == 1])
+        cp, d, t = trimesh.proximity.closest_point(cm, Bv)
+        inside = (((cp - Bv) * bm.vertex_normals).sum(1) > -0.002) | (((cp - Bv) * cm.face_normals[t]).sum(1) > -0.002)
+        db = cKDTree(Xc[bnd]).query(Bv)[0]
+        return (inside | (d < 0.015)) & (d < 0.05) & (db > margin)
+    KWd = dict(a.split("=") for a in sys.argv[5:] if "=" in a); mg = float(KWd.get('margin', 0.05))
+    # rest pose AND the solved A-pose (CPU LBS with the same weights): hide only what the cloth covers in both
+    GP = xp.pose_points(G, dense_cs(GJ, GW)); XP = xp.pose_points(X, dense_cs(J4, W4))
+    cov = (covered(G, X, SF, mg) & covered(GP, XP, SF, mg)) | covered(G, XS, HF, 0.03)
+    cov &= G[:, 2] < ZMAX
+    keep = ~cov[GF].all(1)
+    gh = GLB(BODY); ai = pr['indices']; newI = GF[keep].reshape(-1)
+    full = gh.get(ai).reshape(-1); full[:len(newI)] = newI; full[len(newI):] = 0
+    gh.put(ai, full.reshape(-1, 1)); gh.J['accessors'][ai]['count'] = int(len(newI))
+    SRC = OUT + '.hide.glb'; gh.save(SRC)
+    print('HIDE body tris', int((~keep).sum()), 'of', len(GF), 'max z of hidden verts', round(float(G[cov, 2].max()), 3))
+ga.append(SRC, OUT, gar, images=ims)
+if SRC != BODY: import os; os.remove(SRC)
 print('DRESS', [(x['name'], len(x['V']), len(x['F'])) for x in gar], '->', OUT)
