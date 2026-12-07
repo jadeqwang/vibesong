@@ -125,3 +125,18 @@ Judge whole body + turntable first, then close-ups. Licences -> docs/credits_mod
 - NOTE: the session scratchpad is shared with other agents: write views to ./view/, not the scratchpad.
 - RESUME: current best candidate = garments_d + spec_c3 -> build/xcc08.glb (render r_xcc08, view/close8.jpg). Next: check blotches gone,
   then sleeve length vs proxy sleeve (dark band below the tee sleeve = proxy sleeve longer than tee), audit.sh, judges, milestone report.
+- xcc09: sleeve extension (sleevext.py) removed the dark band under the sleeves but per-bin moves made a zigzag hem.
+  xcc10: garments_f = garments_c -> subdiv tee:2:40 jeans:1:6 (garments_f0) -> sleevext v2 (straight hem perpendicular to the arm
+  at proxy end + 1 cm, smooth per-angle remap) ; masks_f, look_xcc_f.json. Zigzag + most blotches gone; sleeves puffy (30-37 mm gap).
+  romwhere.py: rest exposures = crotch inside jeans (66, invisible), painted collar zone above the neckband (67, by C8 design),
+  armpit/torso 28, arm 3.
+- taper.py: sleeve gap blended to 16 mm (garments_g -> build/xcc11.glb, masks_g, look_xcc_g.json). Render r_xcc11 + r_pinback
+  (bare pin, close back: checks whether the dark dome on the upper back is the head/cap shadow of the pin look, not the tee).
+- RESUME: current best candidate = garments_g + spec_c3 + look_xcc_g -> build/xcc11.glb. Next: view/close11.jpg, valcmp sbs,
+  classcmp (debug colours), audit.sh xcc11 build/xcc11.glb p29x1 look_xcc_g.json, judges, milestone report.
+- xcc11 (taper 16 mm): sleeves now fitted like the drawing. r_pinback: the bare pin shows the same dark dome on the upper back ->
+  it is the pin look's lighting (head/cap shadow), not the tee.
+- drape.py: Laplacian contraction + push (cloth spans concavities, no pec/rib clinging) with the low-frequency change restored
+  (keeps the fitted widths). garments_h = drape(garments_g, tee 60 it, lam .5, 4 mm, lowpass 400). tex/tee_p4.png re-projected
+  on garments_h (stretched sleeves), spec_c4.json -> build/xcc12.glb, masks_h, look_xcc_h.json.
+- RESUME: candidate = xcc12 (garments_h + spec_c4 + look_xcc_h). Compare view/close12.jpg (xcc12 4 views + xcc11 front/q34).

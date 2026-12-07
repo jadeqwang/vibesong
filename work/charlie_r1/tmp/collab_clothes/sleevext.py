@@ -19,16 +19,23 @@ for side in ('Left', 'Right'):
     tv, rv, av = cyl(V); sl = (tv > T0) & (rv < 0.12)
     hem = sl & isb & (tv > 0.09) & (rv < 0.09)
     bp = ((ap+np.pi)/(2*np.pi)*NB).astype(int) % NB; bv = ((av+np.pi)/(2*np.pi)*NB).astype(int) % NB
-    need = np.zeros(NB); ht = np.zeros(NB)
+    ctr = (np.arange(NB)+0.5)/NB*2*np.pi-np.pi
+    pmax = np.full(NB, np.nan); hmean = np.full(NB, np.nan)
     for k in range(NB):
         pm = tp[mp & (bp == k)]; hm = tv[hem & (bv == k)]
-        if len(hm) == 0: continue
-        ht[k] = hm.mean()
-        if len(pm): need[k] = max(0.0, pm.max()-hm.mean()+MARGIN)
-    # circular smoothing
-    need = np.maximum(need, (np.roll(need, 1)+np.roll(need, -1))/2)
-    hts = np.where(ht > 0, ht, ht[ht > 0].mean())
-    w = np.clip((tv-T0)/(hts[bv]-T0), 0, 1)
-    V[sl] += (need[bv]*w)[sl, None]*u
-    print(side, 'need mm', (need*1000).round(0).astype(int).tolist())
+        if len(pm): pmax[k] = pm.max()
+        if len(hm): hmean[k] = hm.mean()
+    def per_interp(y, x):     # periodic interpolation over the angle bins, nan bins skipped
+        ok = ~np.isnan(y); xc, yc = ctr[ok], y[ok]
+        xc = np.r_[xc-2*np.pi, xc, xc+2*np.pi]; yc = np.r_[yc, yc, yc]; return np.interp(x, xc, yc)
+    target = np.maximum(per_interp(pmax, av), per_interp(hmean, av)-0.0) + MARGIN   # never shorten
+    target = np.full_like(target, np.nanmax(pmax)+MARGIN)                            # straight cut, perpendicular to the arm
+    target = np.maximum(target, per_interp(hmean, av))
+    h = per_interp(hmean, av)
+    w = np.clip((tv-T0)/(h-T0), 0, None)
+    newt = np.where(sl, T0+w*(target-T0), tv)
+    newt = np.where(sl & (tv > h), tv + (target-h), newt)   # verts past the hem line shift with it
+    V += ((newt-tv)*sl)[:, None]*u
+    need = target-h
+    print(side, 'hem moved mm min/median/max', np.round(np.percentile(need[hem]*1000, [0, 50, 100]), 0))
 G[name+'/V'] = V; np.savez(OUT, **G)
