@@ -1,0 +1,18 @@
+Follow-up on YOUR fringe candidate aF11 (Charlie, approved full access). Opus cover 22 judged aF11 against pin p19e3 and did NOT deliver it. Read the newest cover-22 HANDOFF line in engine/checkpoints/charlie_char_r1.md and docs/astra_queue.md items 7 and 7b first.
+
+RESULT OF JUDGING (fresh Opus judges, whole head 640 px, both A/B orders):
+- aF11 WINS 70-100 deg both sides (curl tips beat the pin's hard sideburn wedge) and e_sing_R075; your smooth 66-deg hand-over removed the pop. Keep all of that.
+- aF11 LOSES 60-66 deg both sides (L060, L065 all pitches, L066_pm15, L070_pm15, R060 all pitches, R065/R066 pp0 and pp15):
+  * LEFT: a translucent grey-black smear under the FRONT of the cap brim (looks like a frontal return / semi-transparent card).
+  * RIGHT: the lower sideburn locks spill over and HIDE THE FRONT OF THE EAR, with jagged ends.
+- Packs: work/charlie_r1/tmp/p22/pk_wh (seed 2201) and pk_np (seed 2202); 1-deg sweeps tmp/p22/sw_L_pp0.jpg, sw_R_pp0.jpg.
+
+START BUILD: aF11 (your recipe in work/charlie_r1/tmp/astra_fringe). Check docs/pages/faces_local/pin_charlie.txt is still p19e3; rebase if it changed.
+
+TASK: fix the 60-66 deg deployment on both sides without losing the 70-100 wins or the smooth 66 hand-over. No smear or translucency under the brim, ear front visible and clean at 60-66 (sideburn ends taper in front of the ear, not over it), no jagged ends, no skin gaps under the brim, drawn brow visible. Don't touch the ears' own geometry/texture, mouth, eyes, freckles or the cap shape. Hair is hair, skin is skin.
+
+GATES (same as before): 39/39 primary cells, LPIPS no worse than +.002 on any view. Judge yourself at WHOLE-HEAD 640 px FIRST over 55-100 deg both sides at pp0/pm15/pp15 against p19e3 AND aF11, then 2x and a 0.5-deg sweep 55-80.
+
+Use a new tag prefix aF2* and folder work/charlie_r1/tmp/astra_fringe2. Use godot/render.sh (it takes the GPU lock itself). Isolated Godot copy only; don't edit the shared project or delivered glbs/pin files. Never send real photos to any model.
+
+DELIVERABLE: work/charlie_r1/ASTRA_FRINGE2_REPORT.md with candidate tag, recipe, scores vs p19e3 and aF11, whole-head sheets for the 60-66 views, and a position-balanced blind pack for Opus. Don't deliver; Opus judges.

@@ -7,7 +7,7 @@ While Astra works on an item, no Opus lead touches that region of that character
 ## Running
 - 2026-12-07 00:20: COLLAB opus-clothes: Max clothes (xmc*, work/max_r1/tmp/collab_clothes) + Charlie clothes (xcc*, work/charlie_r1/tmp/collab_clothes). Low GPU priority via tools/collab/gpu_yield.sh. Callout sheets go to Jade before modelling.
 - 2026-12-07 00:05: COLLAB opus-ears: Max ears (xm*, work/max_r1/tmp/collab_ear) + Charlie right ear (xc*, work/charlie_r1/tmp/collab_ear). Low GPU priority via tools/collab/gpu_yield.sh. No delivery without coordinator. UPDATE: Charlie ears DONE, candidate xc09 handed back (see charlie checkpoint COLLAB line); Max ears still running.
-- 00:03 12-07: JADE EYES glossy-sphere shape + L 79-81 hand-over (item 10), work/jade_r15/astra_w_glossy.sh, log work/jade_r15/astra_eyes.log, marker ASTRA_GLOSSY_EXIT.
+- 00:39 12-07: CHARLIE fringe follow-up 7b on aF11 (60-66 fix), work/charlie_r1/astra_w_fringe2.sh, log work/charlie_r1/astra.log, marker ASTRA_FRINGE2_EXIT, report ASTRA_FRINGE2_REPORT.md.
 - JADE EYES region free (r32 eye fork done 2026-12-06 14:16): notch and lining-line items NOT fixed (untouched by the fork; r32e2 only repaints the socket-lining uv block a flat sclera tone at yaw 66-84 / lid-skin past 84 and the near eyeball past 84, look-only e32l_*/e32_amt). Start build r32x1, or r32e2 / the merged tag if the lead names one (Queued item 4).
 
 
@@ -47,6 +47,7 @@ While Astra works on an item, no Opus lead touches that region of that character
 - JADE (r33 lead 2026-12-06): COLLAR / JACKET HEIGHT (neck length). The drawn profiles and front show ~28 mm more neck than the model (jacket and turtleneck sit right under the chin); the 3/4 drawings keep the collar where it is. r33n4/n8/n9 (tmp/r33_neck/apply.sh: jacket + shoulders + Spine2 down 28 mm, taller collar stand at the sides, turtleneck y-map; face pixels unchanged) won head-and-shoulders crops 27/28 + 28/28 but lost or split the whole-head metric framing (n9 5/16 vs 12/16) and the 2x orbit packs (6/20 x2: the jacket's flat pale epaulettes and tab come into frame and read as blocks). Needs Jade's call: lower the jacket (and accept the 3/4 mismatch), and if so the jacket's epaulettes/tab need modelling love first. Candidate kept: r33n9 (glb md5 dab6b52c).
 
 ## Done
+- 00:03-00:38 Astra Jade glossy eye (item 10): aG39 on r34x1, 39/39, scored images identical to pin; upper-iris lid cover 7.7%->37.7%; L 79 catchlight step 3.6/4.6 -> 0.4 px; report work/jade_r15/ASTRA_GLOSSY_REPORT.md. To Opus Jade lead r35.
 - 14:20-14:40 Astra w3 (Max eyes, far-side bridge patch): candidate aw3i (tmp/astra_w3/rebuild.sh r11a TAG), 39/39, report work/max_r1/ASTRA_W3_REPORT.md. Usage limit hit 14:40 (reset 19:20). Handed to Max r12 lead to judge with fresh Opus + fold in.
 - 17:42-19:00 Astra mouth (Charlie sing corners): aM34 on p18x02, 39/39, front_sing .0760->.0642, q34_sing .1055->.1013; report work/charlie_r1/ASTRA_MOUTH_REPORT.md. Ended normally (no usage limit). Handed to cover 18 to judge.
 - 19:03-20:20 Astra eye (Charlie 50-66 deg hand-over): aE19 on p18x03 (+ aE19_runtime.zip look + 4 shaders), 39/39, scored views pixel-identical; eye centre max step 73.9 -> 2.6 px, iris-area step 926 -> 37 px^2; report work/charlie_r1/ASTRA_EYE_REPORT.md. Ended normally. To Charlie cover 19 to judge.
