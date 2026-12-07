@@ -3,10 +3,10 @@ S1 heal  : h02 head texture under each lobe (3D box from the lobe join: dy [-50,
            (texels >thr luma away from a 25 mm median are ignored) + clipped fine grain. Removes necksmooth block edges (R) and hair painted on skin (L).
 S3 ovl   : profile-only overlay (JadeSkinPaint_Ovl) within 50-65 mm of the ear: close gaps < ~2*close texels (the L slot at lobe height, the strip
            between overlay and the pinna join) with the overlay's own extended colour, then feather its outer alpha edges (not at the join).
-S2 join  : albedo continuity across the welded pinna/skin join: per loop vertex target t = pinna + clamp((skin-pinna)/2, -dark, +light); offsets
+S2 join  : albedo continuity across the welded pinna/skin join: per loop vertex target t = mean of both sides, weight 1 for steps < step0 fading to 0 at step0+step1 (bigger steps are the fold's contact shadow); offsets
            decay over ds mm on h02 (and the overlay rgb) and dp mm on pin_x02.
 Freckles: texels of tmp/p14f/p14f08_mask.png (dilated) are never changed in h02 and never covered by new overlay.
-keys: s1=1 s2=1 s3=1 sig=45 thr=14 ds=3.5 dp=2.5 dark=12 light=40 close=60 feather=48 dbg=PREFIX"""
+keys: s1=1 s2=1 s3=1 sig=45 thr=14 ds=3.5 dp=2.5 step0=30 step1=30 close=60 feather=48 dbg=PREFIX"""
 import sys,json,struct,cv2,numpy as np
 sys.path.insert(0,'/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_ear'); sys.path.insert(0,'/home/jade/Documents/vibesong/work/charlie_r1/tmp/p13m'); sys.path.insert(0,'/home/jade/Documents/vibesong/work/charlie_r1/tmp/p15')
 from topo import *
@@ -30,7 +30,7 @@ for side in 'RL':
     # ---- S1
     if g('s1',1):
         c=T[sl]; dy=(P[...,1]-lobe[1])*1e3; dz=(P[...,2]-lobe[2])*1e3; F=6.
-        w=ss((dy+50+F)/F)*ss((3+F-dy)/F)*ss((dz+32+F)/F)*ss((14+F-dz)/F)*kp
+        w=ss((dy+50+F)/F)*ss((3+F-dy)/F)*ss((dz+32+F)/F)*ss((14+F-dz)/F)*kp*(1-ss((np.linalg.norm(P-lobe,axis=2)*1e3-g('rad',45))/10))*g('s1',1)   # rad: stay near the lobe (xc04 also touched the under-jaw)
         filled,_=nconv(c,ok,6); filled=np.where(ok[...,None],c,filled)
         lum=cv2.cvtColor(filled.clip(0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY); sm=cv2.resize(lum,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA)
         med=cv2.resize(cv2.medianBlur(sm,101),(lum.shape[1],lum.shape[0]),interpolation=cv2.INTER_LINEAR).astype(np.float32)
@@ -68,8 +68,8 @@ for side in 'RL':
         d=np.linalg.norm(L[:,None]-L[None],axis=2); Wm=np.exp(-.5*(d/.0015)**2)
         def smooth(v):
             okv=~np.isnan(v[:,0]); return (Wm[:,okv]@v[okv])/Wm[:,okv].sum(1,keepdims=True)
-        cs=smooth(cs); cp=smooth(cp); t=cp+np.clip((cs-cp)/2,-g('dark',12),g('light',40)); dsk=t-cs; dpn=t-cp
-        hasov=~np.isnan(co[:,0]); dov=np.where(hasov[:,None],t-np.nan_to_num(co),0)
+        cs=smooth(cs); cp=smooth(cp); stp=np.abs(cs-cp).mean(1,keepdims=True); wg=1-ss((stp-g('step0',30))/g('step1',30)); t=(cs+cp)/2; dsk=(t-cs)*wg; dpn=(t-cp)*wg   # big steps = contact shadow in the fold: left alone (xc02 lesson: pulling skin to the dark fold smeared the L ear front, q34_l +.006)
+        hasov=~np.isnan(co[:,0]); dov=np.where(hasov[:,None],t-np.nan_to_num(co),0); dov*=wg*(1-ss((np.abs(dov).mean(1,keepdims=True)-30)/30))
         def apply(imgc,pos,valid,dist,delta,D,wext=None):
             ys,xs=np.nonzero(valid&(dist<D)); dd,kk=lt.query(pos[ys,xs],k=3); wk=1/np.maximum(dd,1e-5)**2; wk/=wk.sum(1,keepdims=True)
             off=(delta[kk]*wk[...,None]).sum(1)*((1-dist[ys,xs]/D)**2)[:,None]

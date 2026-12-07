@@ -30,9 +30,21 @@ Diagnosis tools (all in this folder): `idmap.py` (render | primitive id | raw al
 
 Mesh joins themselves are clean (welded, equal normals); no z-fighting found; no shading pops between neighbouring yaws except the overlay gate switching on at 66 deg (L3).
 
-## RESUME (updated 2026-12-07 00:20)
-- Pin p19e3 unchanged. Current candidate: **xc02** = `.venv/bin/python tmp/collab_ear/xc_apply.py build/p19e3.glb tmp/collab_ear/xc02.glb` (texture-only: S1 under-lobe heal of h02, S3 overlay gap fill + alpha feather near the ears, S2 albedo continuity across the pinna join; geometry, hair, cap, eyes, mouth untouched; freckle texels asserted unchanged). Uses the pin look build/p19e3_look.json. xc01 (first try, dark dot left in the L heal) deleted.
-- In flight (background, through the GPU gate): orbit render `tmp/collab_ear/rend.sh tmp/collab_ear/xc02.glb build/p19e3_look.json tmp/collab_ear/orb_xc02 tmp/collab_ear/orb`; scoring `tmp/collab_ear/score.sh xc02` (writes build/xc02* and metric/out/xc02; then tmp/p14/lp.py p19e3 xc02 and tmp/p9/cells.py xc02).
-- Next: self-check sheets `sheets.py orb_p19e3 sh_xc02 orb_xc02`; whole-head blind pack `mkpack.py pk_wh orb_p19e3 orb_xc02 SEED 640 o_...` -> two fresh judges (p1, p2 = opposite orders) -> `mkpack.py score`; then 2x pack with e_ names at 448; then HANDOFF line in engine/checkpoints/charlie_char_r1.md + update the status column above.
-- Not yet tried: R3 (profile gain blob on the R pinna), R4 (lobe corner).
+## Candidate log
+| tag | recipe (xc_apply.py keys) | cells | LPIPS notes vs p19e3 | verdict |
+|---|---|---|---|---|
+| xc02 | all steps, first S2 (pull to pinna) | 38/39 | q34_l .0573->.0634, q34_r +.0020, prof_l +.0021, prof_r -.0020 | rejected: S2 smeared the L ear front dark |
+| xc03 | all steps, S2 = mean target, big steps left | 38/39 | q34_l .0634 | rejected (S1 is the cost) |
+| xc04 | s2=0 s3=0 (S1 heal only, outlier-rejecting) | 38/39 | q34_l +.0062, q34_r +.0020, prof_l +.0027, prof_r -.0020 | S1 as built removes the brown strip on the neck edge under the L lobe, which stands in for the drawn hair shadow at yaw 25 |
+| xc05 | s1=0 s3=0 (S2 only) | 39/39 | all within -.0003..0 | free |
+| xc06 | s1=0 s2=0 (S3 only) | 39/39 | prof_r -.0004, rest equal | free |
+| xc07 | thr=999 sig=45 (plain blur heal, no outlier rejection) + S2 + S3 | scoring | | |
+| xc08 | thr=999 sig=22 + S2 + S3 | scoring | | |
+
+## RESUME (updated 2026-12-07 00:40)
+- Pin p19e3 unchanged. Best SAFE candidate so far: S2+S3 only (= `xc_apply.py build/p19e3.glb OUT.glb s1=0`), 39/39, no LPIPS rise; fixes L3 (overlay line), part of L2/R2.
+- S1 (under-lobe heal: R1, L1) is the visible 2x win (dg/ab_R_a.jpg, dg/ab_L_a.jpg) but costs q34_l LPIPS when it removes the dark strip; testing plain-blur variants xc07/xc08 (scores via `tmp/p14/lp.py p19e3 xc07 xc08`, `tmp/p9/cells.py xc07`). xc_apply.py now also has rad=45 (S1 stays within 45-55 mm of the lobe).
+- My tags in build/ and metric/out/: xc02-xc08 (only mine; delete individually when done). Orbit renders: orb_p19e3 (pin), orb_xc02.
+- Next: pick the S1 variant that keeps 39/39 and <= +.002 -> final tag -> orbit render (rend.sh) -> whole-head blind pack (mkpack.py, two fresh judges, opposite orders) -> 2x pack -> HANDOFF line in engine/checkpoints/charlie_char_r1.md.
+- Not tried: R3 (ear paler than cheek: tone is steady across yaws, no pop; leave), R4 (lobe corner, geometry).
 - Astra's fringe run also edits the profile overlay at the R temple: re-apply xc_apply.py on its result rather than merging images by hand.
