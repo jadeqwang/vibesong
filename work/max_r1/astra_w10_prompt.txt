@@ -1,0 +1,16 @@
+Max EYES, item 15 (approved full access: Max eyes). Read the newest r24 lines in engine/checkpoints/max_char_r1.md and docs/astra_queue.md item 14 first. Opus r24 DELIVERED r24x1 = r23x1 + your aw9lidlocal (whole head 65-1-30, 2x 83-2-11, blink strips 21-0-3) + aw9rim (16-0-9). aw9reg was visible (up to 1,333 px) but judges had no preference (0-0-22); it stays off. Your aw9 runtime is live.
+
+TELLS LEFT (r24 judges, both builds), visible at 640:
+(a) near eye at 6/8-7/8 closure near profile: a white sliver under the lid and a faint second crease above the lash (aw9lidlocal's two losses: R055 +15 and the L090 6/8 half blink);
+(b) a pale fin poking out of the brow-ridge / nose-bridge outline in profile at some angles and all pitches (aw9rim only trims elevated 78-87), plus the square brow stub at 90;
+(c) far eye: a grey sliver past the nose at 54-58;
+(d) full blink at 55-60 is a split: look for what judges see.
+Measure visibility at 640 first (as you did in w9), fix only what's visible, separable tags + combined.
+
+START BUILD: r24x1. Don't touch ears, ear cards, hair, sideburn, jaw, mouth. Compare A/B only from identical shot lists. Note r24's lesson: the 192 px eye window is too tight at near profile; audit with 300x240 (work/max_r1/r24/audit.py).
+
+GATES: 39/39, LPIPS no worse than +.002, high_front no worse than .05192. Whole head 640 first, then strips and 2x. r24's prompts (work/max_r1/r21/prompts.py, tmp/r24) with the drawing.
+
+Tag prefix aw10*, folder work/max_r1/tmp/astra_w10. godot/render.sh takes the GPU lock itself. Isolated Godot copy; hand back runtime changes as a patch against the live aw9 runtime. Don't edit delivered glbs, pin files or the shared project. Leave work/max_r1/tmp/collab_clothes alone. Never send real photos (inputs/rna_band*) to any model.
+
+DELIVERABLE: work/max_r1/ASTRA_W10_REPORT.md: visibility survey, tags, recipes (byte-identical), patches, scores, whole-head sheets, strips, position-balanced blind packs. Don't deliver; Opus judges. If nothing visible is left, say so.
