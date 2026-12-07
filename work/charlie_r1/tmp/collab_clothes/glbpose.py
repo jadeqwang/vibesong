@@ -33,11 +33,12 @@ def load(path, meshes=None):
     nb = os.environ.get('XCC_BODY')
     if nb and (path.endswith('p29x1.glb') or os.path.realpath(path) == os.path.realpath(nb)):
         D = _load(nb, None if meshes is None else list(meshes)+['CharlieBody'])
-        for p in D['meshes'].pop('CharlieBody', []):   # CharlieBody prims share one vertex set: compact each to its own verts
+        def compact(p):   # keep only referenced verts (CharlieBody prims share one vertex set; Body seam prims keep stale verts)
             u, inv = np.unique(p['F'], return_inverse=True); n = len(p['V']); q = dict(p)
             for k, v in p.items():
                 if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == n and k != 'F': q[k] = v[u]
-            q['F'] = inv.reshape(p['F'].shape); D['meshes'].setdefault('Body', []).append(q)
+            q['F'] = inv.reshape(p['F'].shape); return q
+        D['meshes']['Body'] = [compact(p) for p in D['meshes'].get('Body', [])] + [compact(p) for p in D['meshes'].pop('CharlieBody', [])]
         return D
     return _load(path, meshes)
 

@@ -20,7 +20,7 @@ xcc_glb.NC['MAT4'] = 16; xcc_glb.CT[5121] = 'u1'
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
 IN, RIG, OUT = sys.argv[1:4]
-P = dict(z0=1.28, z1=1.33, ra0=1.33, ra1=1.36, dx=0.0, dy=0.0, dz=0.0, smooth=80.0, lat=1.0, grow='', untangle=60.0)
+P = dict(z0=1.28, z1=1.33, ra0=1.33, ra1=1.36, dx=0.0, dy=0.0, dz=0.0, smooth=80.0, lat=1.0, grow='', untangle=60.0, dock=0.0, hc=1.36, pmax=8.0, lam=0.0005, ty=0.0, uvres=0.0, uv_lo=1.27, uv_x=0.11)
 for kv in sys.argv[4:]:
     k, v = kv.split('='); P[k] = v if k == 'grow' else float(v)
 GROW = {int(x) for x in str(P['grow']).split(',') if x != ''}   # primitives allowed to grow their bbox (body/neck surfaces, NOT the face skin)
@@ -48,6 +48,30 @@ y = V[:, 1]
 ring = inb & (y > P['ra0']) & (y < P['ra1']) & (np.abs(V[:, 0]) < 0.07)
 sh = (V[ring]-M[imap[ring]]).mean(0)+np.array([P['dx'], P['dy'], P['dz']])
 Ms = M+sh; RHs = RH+sh
+DOCK = None
+if P['dock']:   # rigid docking (Jade 12-07): MPFB neck cross-section loop matched to Charlie's neck ring at y=hc
+    sys.path.insert(0, '/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/dock'); from necklib import neck_loop
+    from scipy.spatial.transform import Rotation as Rot
+    Bf = np.load(IN.replace('.glb', '_base.npz')); Fb = Bf['Body/tri']; Fh = Fb[(Fb < NB).all(1)]
+    lc = neck_loop(Bv, Fb, P['hc']); lc2 = neck_loop(Bv, Fb, P['hc']+0.01); ax_c = lc2['c']-lc['c']; ax_c /= np.linalg.norm(ax_c)
+    piv = neck_loop(M, Fh, 1.32)['c']; best = None
+    for a in np.arange(-P['pmax'], P['pmax']+1e-9, 1.0):
+        Rr = Rot.from_euler('x', a, degrees=True).as_matrix(); Mr = (M-piv) @ Rr.T + piv
+        for hm in ([P["hc"]-P["ty"]] if P["ty"] > 0 else np.arange(1.29, 1.3501, 0.0025)):   # ty fixes the lift (shoulder height)
+            try: lm = neck_loop(Mr, Fh, hm); lm0 = neck_loop(Mr, Fh, hm-0.01)
+            except Exception: continue
+            if P["ty"] <= 0 and lm["per"] < 0.2 or lm["per"] > 0.45 or lm["w"] > 0.14 or lm["d"] > 0.13: continue
+            ax_m = lm['c']-lm0['c']; ax_m /= np.linalg.norm(ax_m)
+            e = np.sqrt(np.mean((lc['R']-lm['R'])**2)); ang = np.degrees(np.arccos(np.clip(ax_c @ ax_m, -1, 1)))
+            cost = e + P['lam']*ang
+            if best is None or cost < best[0]: best = (cost, a, hm, e, ang, lm['c'].copy(), lm['per'])
+    cost, a, hm, e, ang, cm, perm = best
+    Rr = Rot.from_euler('x', a, degrees=True).as_matrix(); t = lc['c']-cm; t[0] = 0.0   # no sideways shift (both symmetric)
+    t += np.array([P['dx'], P['dy'], P['dz']])
+    Ms = (M-piv) @ Rr.T + piv + t; RHs = (RH-piv) @ Rr.T + piv + t; sh = t
+    DOCK = dict(hc=P['hc'], hm=float(hm), pitch_deg=float(a), ring_rms_mm=round(e*1000, 2), axis_angle_deg=round(float(ang), 1),
+                per_head_cm=round(lc['per']*100, 2), per_body_cm=round(perm*100, 2), t=np.round(t, 4).tolist())
+    print('DOCK', json.dumps(DOCK))
 # ---- blend weight: 1 = MPFB, 0 = Charlie original
 sm = lambda t: (lambda c: c*c*(3-2*c))(np.clip(t, 0, 1))
 w = sm((P['z1']-y)/(P['z1']-P['z0']))
@@ -161,6 +185,66 @@ for (k, Fm) in cb_prims:
     cbF.append((remap[Fm]+base, prims[k]['material'])); base += len(u)
 CB = dict(name='CharlieBody', V=np.vstack(cbV), N=np.vstack(cbN), J=np.vstack(cbJ), W=np.vstack(cbW), UV=np.vstack(cbUV),
           UVS={nm: np.vstack(v) for nm, v in cbUVS.items()}, prims=cbF)
+UVRES = None
+if P['uvres']:   # neck texture resample (Jade 12-07 docking): CharlieBody neck verts take the ORIGINAL surface's material + all UV sets
+    # at the same height and angle around the neck axis (cylindrical lookup), so the head's neck paint continues undistorted
+    import trimesh
+    sys.path.insert(0, '/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/dock'); from necklib import neck_loop
+    allUV = {nm: [g.get(prims[k]['attributes'][nm]) if nm in prims[k]['attributes'] else np.zeros((len(PP[k]), 2)) for k in range(len(prims))]
+             for nm in ['TEXCOORD_0']+uvnames}
+    pmat = [prims[k]['material'] for k in range(len(prims))]
+    Vo = np.vstack(PP); Fo = np.vstack([FF[k]+off[k] for k in range(len(prims))]); fprim = np.concatenate([np.full(len(FF[k]), k) for k in range(len(prims))])
+    keep_o = np.array([pmat[k] in [m for m in pmat] for k in fprim])
+    to = trimesh.Trimesh(Vo, Fo, process=False)
+    V0 = CB['V']; Fall = [f for f, _ in CB['prims']]; Mall = [m for _, m in CB['prims']]
+    FC = np.vstack(Fall); MC = np.concatenate([np.full(len(f), m) for f, m in zip(Fall, Mall)])
+    hi = P['hc']+0.012 if P['dock'] else P['z1']+0.012
+    # region verts
+    rv = (V0[:, 1] > P['uv_lo']) & (V0[:, 1] < hi) & (np.abs(V0[:, 0]) < P['uv_x'])
+    Fcb_new = np.vstack(Fall); allF = np.vstack([FF[k]+off[k] for k in range(len(prims))])
+    # neck centres (z) per height for the new surface (CB + Body moved) and the original
+    def cz_of(VV, FFF, y):
+        try: return neck_loop(VV, FFF, y, xmax=0.09)['c'][2]
+        except Exception: return np.nan
+    ys = np.arange(P['uv_lo']-0.005, hi+0.006, 0.005)
+    czn = np.array([cz_of(NV, F, y) for y in ys]); czo = np.array([cz_of(V, F, y) for y in ys])
+    ok = ~np.isnan(czn) & ~np.isnan(czo); czn = np.interp(ys, ys[ok], czn[ok]); czo = np.interp(ys, ys[ok], czo[ok])
+    X = V0[rv]; th = np.arctan2(X[:, 0], X[:, 2]-np.interp(X[:, 1], ys, czn))
+    org = np.c_[np.zeros(len(X)), X[:, 1], np.interp(X[:, 1], ys, czo)]; dirs = np.c_[np.sin(th), np.zeros(len(X)), np.cos(th)]
+    loc, ri, ti = to.ray.intersects_location(org, dirs, multiple_hits=True)
+    far = np.full(len(X), -1.0); hitp = np.zeros((len(X), 3)); hitf = -np.ones(len(X), int)
+    dd = np.linalg.norm(loc-org[ri], axis=1)
+    for a, b, c, d in zip(ri, ti, loc, dd):
+        if d > far[a]: far[a] = d; hitf[a] = b; hitp[a] = c
+    good = hitf >= 0
+    vprim = -np.ones(len(V0), int); vhit = np.zeros((len(V0), 3)); idx = np.flatnonzero(rv)
+    vprim[idx[good]] = fprim[hitf[good]]; vhit[idx[good]] = hitp[good]
+    # triangle materials: majority of the source prims of its region verts
+    reg_t = (vprim[FC] >= 0).all(1)
+    tprim = np.array([np.bincount(vprim[t]).argmax() if r else -1 for t, r in zip(FC, reg_t)])
+    # rebuild: non-region tris keep their verts; region tris use per-(vert, prim) duplicates with UVs from that prim
+    subm = {}
+    def uv_at(k, pts):
+        if k not in subm: subm[k] = trimesh.Trimesh(PP[k], FF[k], process=False)
+        cp, dist, tid = trimesh.proximity.closest_point(subm[k], pts)
+        T3 = PP[k][FF[k][tid]]; bc = trimesh.triangles.points_to_barycentric(T3, cp)
+        return {nm: np.einsum('nk,nkj->nj', bc, allUV[nm][k][FF[k][tid]]) for nm in allUV}, dist
+    newV = [CB['V']]; newN = [CB['N']]; newJ = [CB['J']]; newW = [CB['W']]; newUV = [CB['UV']]; newUVS = {nm: [CB['UVS'][nm]] for nm in uvnames}
+    nb = len(CB['V']); prim_tris = {}; maxd = 0.0
+    for t in np.flatnonzero(~reg_t): prim_tris.setdefault(MC[t], []).append(FC[t])
+    for k in np.unique(tprim[reg_t]):
+        tt = np.flatnonzero(reg_t & (tprim == k)); vs = np.unique(FC[tt]); rm = {v: nb+i for i, v in enumerate(vs)}
+        uvs, dist = uv_at(k, vhit[vs]); maxd = max(maxd, float(dist.max()))
+        newV.append(CB['V'][vs]); newN.append(CB['N'][vs]); newJ.append(CB['J'][vs]); newW.append(CB['W'][vs])
+        newUV.append(uvs['TEXCOORD_0'])
+        for nm in uvnames: newUVS[nm].append(uvs[nm])
+        for t in tt: prim_tris.setdefault(prims[k]['material'], []).append(np.array([rm[v] for v in FC[t]]))
+        nb += len(vs)
+    CB = dict(name='CharlieBody', V=np.vstack(newV), N=np.vstack(newN), J=np.vstack(newJ), W=np.vstack(newW), UV=np.vstack(newUV),
+              UVS={nm: np.vstack(v) for nm, v in newUVS.items()}, prims=[(np.array(f), m) for m, f in prim_tris.items()])
+    UVRES = dict(region_verts=int(rv.sum()), hit=int(good.sum()), region_tris=int(reg_t.sum()), max_proj_mm=round(maxd*1000, 2),
+                 mats={g.J['materials'][m]['name']: int(((tprim == k) & reg_t).sum()) for k, m in ((k, prims[k]['material']) for k in np.unique(tprim[reg_t]))})
+    print('UVRES', json.dumps(UVRES))
 # ---- skeleton: move body joints to the rig joints; head bones keep their global rest
 KEEP = {'Neck', 'Head', 'LeftEye', 'RightEye', 'HeadTop_End'}
 Gm = xs.node_globals(g.J); N = g.J['nodes']; par = {c: i for i, n in enumerate(N) for c in n.get('children', [])}
@@ -184,7 +268,7 @@ g.save(OUT)
 ga.append(OUT, OUT, [CB])
 # ---- report
 JG = {jn[kk]: newG[j][:3, 3] for kk, j in enumerate(sk['joints'])}
-rep = dict(folds_before_untangle=nfold0, folds_after=nfold1, untangle_iters=it, params=P, shift=np.round(sh, 4).tolist(), feet_y=float(Ms[:, 1].min()), mapped=int(inb.sum()), moved=int(moved.sum()),
+rep = dict(dock=DOCK, uvres=UVRES, folds_before_untangle=nfold0, folds_after=nfold1, untangle_iters=it, params=P, shift=np.round(sh, 4).tolist(), feet_y=float(Ms[:, 1].min()), mapped=int(inb.sum()), moved=int(moved.sum()),
            body_prims_kept=len(body_prims), charliebody_tris=int(sum(len(f) for f, _ in cbF)), clipped_verts=clipped,
            ymax_moved=float(y[moved].max()), joints={n: np.round(JG[n], 4).tolist() for n in ('Hips', 'Spine2', 'Neck', 'Head', 'LeftShoulder', 'LeftArm', 'RightArm', 'LeftUpLeg', 'LeftFoot')},
            arm_joint_spacing=float(JG['LeftArm'][0]-JG['RightArm'][0]))

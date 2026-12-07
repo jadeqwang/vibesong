@@ -8,8 +8,9 @@ import glbpose as g
 G = dict(np.load(sys.argv[1])); name = sys.argv[3] if len(sys.argv) > 3 else 'suit04_tee'
 D = g.load('../../build/p29x1.glb', meshes=['Body'])
 P = {p['mat']: p for p in D['meshes']['Body']}
-Vn = P['JadeSkinPaint_Neck']['V']; Vc = P['Charlie_Charcoal_Proxy']['V']
-d, _ = cKDTree(Vc).query(Vn); L = Vn[d < 1e-6]
+Vn = np.vstack([p['V'][np.unique(p['F'])] for p in D['meshes']['Body'] if p['mat'] == 'JadeSkinPaint_Neck'])
+Vc = np.vstack([p['V'][np.unique(p['F'])] for p in D['meshes']['Body'] if p['mat'] == 'Charlie_Charcoal_Proxy'])   # B1: all prims
+d, _ = cKDTree(Vc).query(Vn); L = np.unique(np.round(Vn[d < 2e-5], 6), axis=0)
 # order the loop by angle around the neck axis and densify
 c = L.mean(0); ang = np.arctan2(L[:, 0]-c[0], L[:, 2]-c[2]); L = L[np.argsort(ang)]
 Ld = np.vstack([np.linspace(L[k], L[(k+1) % len(L)], 8, endpoint=False) for k in range(len(L))])

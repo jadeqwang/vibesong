@@ -228,5 +228,17 @@ Method = Max's agent's xmc42-45 (copied tools into male/, renamed xcc_*). Report
   into 'Body', compacted); XCC_CAM=male/xcc_cam2_b12.json (posefix+posematch shots); XCC_ROMPOSES=male/rom_b12.json (rom poses
   posefixed); fitall_b.py TAG GLB RIG (MPFB hm08 body + rig weights); hidemask_b.py (all prims per material via UV).
   garments_b12a (fitall_b) -> gfit gf_b12_tee (end .29, start .39; old body .78->.31), gf_b12_jeans (.49), gf_b12_boots (1.25).
-- RESUME: report step 5 sent? (see below). Next: applyfit b12a->b12b, neckfit -> b12c, then the recipe_xcc14 chain with the env
-  vars (subdiv, sleevext, taper, drape, projtex, texclamp, dress onto build/xcc_b12.glb, hidemask_b), render, judges, TT, ROM.
+- Step 5 report SENT. Coordinator: Jade wants RIGID DOCKING (no blend notch); sheets for Jade = drawing + newest only.
+  Garment refit PAUSED (chain got to garments_b12i + build/xcc_b12d.glb; glbpose compaction fix; neckfit uses all prims).
+- DOCKING (male/xcc_rigbody.py dock=1 hc ty pmax lam uvres; dock/necklib.py, dock/try.sh, dock/profile.py, dock/skinreview.py,
+  dock/necksheet.py): MPFB neck cross-section loop matched to Charlie's neck ring at y=hc (radial profile rms), translation only
+  (pitch tilts the feet: -2 deg = 4.5 cm; kept 0), ty fixes the lift (shoulder height) and the MPFB neck length comes from sliders.
+  Finding: index-ring attach (b12) left MPFB's neck ~3 cm forward of Charlie's at the jaw -> the notch.
+  rig_q = rig_l - neck-height-decr + measure-neck-height-incr 1.0 + neck-trans-backward .8 -> xcc_dq (hc 1.36, ty .016, z0 1.345,
+  z1 1.36, lat 0): ring rms 4.9 mm, perimeter 31.1 vs 32.0; shoulder tops front -0.6/+0.3 q34 -1.0/+0.9 back -0.4/0.0;
+  chin->sh 6.3 (6.3) nape->sh 6.2 (6.2); depth +0.6/+0.2; folds 0; feet .016; trapezius 33 deg. Profile curves smooth (zf/zb).
+  Head proof dq: cells 36/39 (lpips front .066, q34 .067/.068 > .06) because the proxy shirt paint rides up the longer neck
+  (turtleneck); above the jaw max diff 1 on ~20 px. view/neck_dq.jpg.
+- uvres=1 (xcc_dqu): cylindrical lookup of the original surface material+UVs restores the neck skin, but sawtooth at the collar
+  (whole-triangle material switch on tall MPFB tris) + a seam at the band top. NEXT: bake one neck texture (new material
+  JadeSkinPaint_XccNeck, own cylindrical UV, colours sampled from the original surface) -> no teeth, no seam.
