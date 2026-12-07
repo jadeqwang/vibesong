@@ -86,3 +86,4 @@ NEXT: judge tally (judge/j2), ROM renders audit/out/xmc22/rom (log audit/run22r.
 - Body sheet: audit/body_sheet_xmc31.jpg (r24x1 | xmc5 | xmc30 | xmc31 | Charlie p29x1 ref). bodysheet.py cols now y0/45/90/180 + torso.
 - Head proof xmc31: run_audit scored+orbit, maxdiff vs r24x1 (audit/out/xmc31_*_diff.json), score_pair -> scores_head.json, xmc_cells (need 39/39).
 - Next: refit garments onto xmc31 (transfer -> shirtfit sh_out=.012 -> crisp -> straight -> tex -> shoes -> dress BODY=build/xmc31.glb), judge vs xmc23, ROM (audit/rom.json). Guitar on hold.
+- xmc31 head proof (scored): pixel diffs only in frame rows >=936/1024 (chest; profile max 81); 278 metric values, 18 differ, all MediaPipe lm/lm_med, max 0.0023; CELLS 39/39. Orbit render still queued on GPU (bfj076y6h chain) - check audit/out/xmc31_orbit_diff.json.
