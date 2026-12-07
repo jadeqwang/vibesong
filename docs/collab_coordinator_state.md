@@ -38,3 +38,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Current pins: Max r24x1 (includes xm10 ears via r20x1), Charlie p29x1 (includes xc09 ears).
 - Clothes phase 2 launched (resumed both clothes agents).
 - Max clothes: xmc5 male torso (head identical) + xmc11 garments first pass. Hidden under-cloth tris approved by coordinator (me). Garment round 2 sent. G1 guitar source asked to Jade (Sketchfab login).
+- Jade asked for a real male body, not an edited female one. Max clothes agent told to transplant a clean default MPFB male (gender 1.0, Max's height) below the neck by vertex index; fallback is Charlie's below-neck body. xmc5 superseded.
