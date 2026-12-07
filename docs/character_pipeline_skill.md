@@ -171,6 +171,7 @@ N. <CHAR> <REGION>: <tell, views>. Opus tried: <tag tally, tag tally>. Why hard:
 - **Judges biased by position** (3 of 4 picked "A" on many-small-edge changes): both orders must agree, discard
   >70 % one side, stack A-over-B for small regions, pixel-diff first.
 - **Leads running out of context:** short tool output, delegate render/score loops to forks, cover leads from HANDOFF.
+- **Orphan forks after a lead ends:** a lead's forks keep running after it stops and collide with the cover's new forks (same tag prefix, `rm -f build/TAG*` deleted the other's builds; Charlie 2026-12-06). Before launching a cover, list running agents and stop or adopt the old forks; give every fork a unique tag prefix; never glob-delete another prefix.
 - **Renders differing between runs:** freeze each fork's result as data (npz), rebuild bit-exact, pixel-diff the
   untouched views, pin by tag.
 - **Drawings that conflict between views** (Max throat corner, chin height; Jade throat tab): record it in the
