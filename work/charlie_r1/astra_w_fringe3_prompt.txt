@@ -1,0 +1,16 @@
+Second follow-up on YOUR fringe work (Charlie, approved full access). Opus cover 23 judged aF207 and did NOT deliver it. Read the newest cover-23 HANDOFF line in engine/checkpoints/charlie_char_r1.md and docs/astra_queue.md items 7b/7c first. Cover 23's packs, judge prompts (jp_*.txt) and answers are in work/charlie_r1/tmp/p23; its side-by-side is tmp/p23/look_pin_vs_p23a.jpg.
+
+RESULT:
+- aF207 vs aF11 at 58-68 deg both sides: 21-0 for aF207. Your 60-66 fix works (no smear under the L brim, R ear front clean). KEEP IT.
+- aF207 vs pin p19e3, near profile: 2-20 for the PIN. The pin wins L066 all pitches, L060 p0, L070-L100 every pitch, and the 75 deg blink/sing/smile on the right plus blink on the left. Past 70 deg aF207 = aF11: the profile curls cover the drawn BROW TAIL and the FRONT OF THE EAR with a dark mass ending in a hard diagonal wedge, and curls hide the TOP of the right ear in the 75 deg expressions. Judges preferred the pin's straight sideburn block in front of a CLEAN ear, though they still called that block hard-edged.
+- Note: cover 22 had aF11 winning 70-100 with a judge prompt that did not include the drawing. Cover 23's prompt includes the drawing (brow and ear clear) and names "hair spilling over the ear or eye" as a flaw. Cover 23's criteria are the gate now. Look at the drawings (assets/concepts/charlie_turn_r1 head_profile_l/r, head_q34_*) yourself.
+
+START BUILD: aF207 (tmp/astra_fringe2). Check docs/pages/faces_local/pin_charlie.txt is still p19e3.
+
+TASK (7c): keep aF207 at 55-66 exactly. From 66 to 100 deg re-pose the profile curls and sideburn so that, as in the drawing, the brow tail and the WHOLE ear front (and the ear top in the 75 deg expressions) stay visible, and the sideburn ends in soft tapered curl tips in front of the ear instead of the pin's hard straight block or aF11's dark diagonal wedge. No snap at 66, no floating shards, no skin gaps under the brim. Don't touch ear geometry/texture, mouth, eyes, freckles, cap shape. Hair is hair, skin is skin.
+
+GATES: 39/39 primary cells, LPIPS no worse than +.002 (keep the profile gains if you can). Judge yourself at WHOLE-HEAD 640 px FIRST using cover 23's pk_np and pk_wh layouts and judge criteria, against p19e3 AND aF207, then 2x and a 0.5-deg sweep 55-100.
+
+Tag prefix aF3*, folder work/charlie_r1/tmp/astra_fringe3. godot/render.sh takes the GPU lock itself. Isolated Godot copy; don't edit the shared project, delivered glbs or pin files. Never send real photos to any model.
+
+DELIVERABLE: work/charlie_r1/ASTRA_FRINGE3_REPORT.md: tag, recipe, scores vs p19e3 and aF207, whole-head sheets 60-100 both sides with the drawing, motion numbers, and a position-balanced blind pack for Opus. Don't deliver; Opus judges.
