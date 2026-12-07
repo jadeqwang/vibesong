@@ -157,3 +157,4 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   Tilt ICP (docklam .02) tilts the legs (knee/ankle +26 mm) -> rejected. build/xmc57.glb = docked xmc55 (bare), CELLS 39/39.
   Packs: audit/xmc57_dock_pack.jpg (xmc55 vs xmc57, own), audit/xmc57_neck_jade.jpg (drawing + newest only, Jade rule).
 - Jade presentation rule: her sheets = drawing + NEWEST only (no r24x1/old tries); overlays = new outline only.
+- OPEN (dressed): collar fails the open-collar check on xmc56 (crumpled stand, leaf flaps out in profile, V narrower than drawing) - audit/xmc56_neck_dressed.jpg. Pre-existing (xmc32 too). Next: rebuild collar in garm/xmc_crisp.py (stand + leaf laid on the new neck, top two buttons open V to sternum), after coordinator picks xmc55 vs xmc57 body.
