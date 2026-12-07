@@ -6,7 +6,7 @@ While Astra works on an item, no Opus lead touches that region of that character
 
 ## Running
 - 2026-12-07 00:20: COLLAB opus-clothes: Max clothes (xmc*, work/max_r1/tmp/collab_clothes) + Charlie clothes (xcc*, work/charlie_r1/tmp/collab_clothes). Low GPU priority via tools/collab/gpu_yield.sh. Callout sheets go to Jade before modelling.
-- 2026-12-07 00:05: COLLAB opus-ears: Max ears (xm*, work/max_r1/tmp/collab_ear) + Charlie right ear (xc*, work/charlie_r1/tmp/collab_ear). Low GPU priority via tools/collab/gpu_yield.sh. No delivery without coordinator. UPDATE: Charlie ears DONE, candidate xc09 handed back (see charlie checkpoint COLLAB line); Max ears still running.
+- 2026-12-07 00:05: COLLAB opus-ears: Max ears (xm*, work/max_r1/tmp/collab_ear) + Charlie right ear (xc*, work/charlie_r1/tmp/collab_ear). Low GPU priority via tools/collab/gpu_yield.sh. No delivery without coordinator. DONE: candidates xc09 (Charlie) + xm10 (Max) handed back, see checkpoint COLLAB lines; ears region FREE.
 - 01:31 12-07: CHARLIE fringe 7c re-pose 66-100 on aF207, work/charlie_r1/astra_w_fringe3.sh, log work/charlie_r1/astra.log, marker ASTRA_FRINGE3_EXIT, report ASTRA_FRINGE3_REPORT.md.
 - JADE EYES region free (r32 eye fork done 2026-12-06 14:16): notch and lining-line items NOT fixed (untouched by the fork; r32e2 only repaints the socket-lining uv block a flat sclera tone at yaw 66-84 / lid-skin past 84 and the near eyeball past 84, look-only e32l_*/e32_amt). Start build r32x1, or r32e2 / the merged tag if the lead names one (Queued item 4).
 
