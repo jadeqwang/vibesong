@@ -1,0 +1,290 @@
+{
+ "_doc": "Jade bun + two pencils: 3D proxy (v3, 2026-12-06/07). Fixes ONE 3D pencil layout and paints guides for every view.\n- Head: work/jade_r15/build/r34x1.glb (Body mesh = skull/skin; used for the head silhouette in the guides).\n- Cameras: cams.py (solved r2 turnaround cameras of r34x1, padded 1024x1280 frame of the bun images).\n- Bun: ellipsoid. Centre and radii fitted to the v2 bun as drawn in profile_l, profile_r (side extent) and back (width).\n- Pencils: fitted to the APPROVED v2 front and back views (caps, image angles, back crossing and tips) = the pinned views.\n  Depth (which front/back cannot see) is set by Jade's 23:55 note: the pencils go in LOW at the bun BASE, where the bun\n  meets the head, crossing inside the lower bun next to the skull; pink tilts slightly forward, blue slightly back.\nusage: proxy.py  -> proxy.json, proxy.glb, guides/VIEW_guide.png (+ VIEW_over.jpg overlay on the v2 image)",
+ "units": "metres, glTF/Godot frame of r34x1: +x her left, +y up, +z forward (face)",
+ "bun": {
+  "centre": [
+   -0.0014,
+   1.554,
+   -0.1262
+  ],
+  "radii_xyz": [
+   0.0711,
+   0.0612,
+   0.0575
+  ]
+ },
+ "cross_point": [
+  -0.0001,
+  1.5425,
+  -0.0946
+ ],
+ "pencil_length": 0.2,
+ "pencil_radius": 0.0042,
+ "pencils": {
+  "pink": {
+   "cap": [
+    -0.0919,
+    1.668,
+    -0.0784
+   ],
+   "tip": [
+    0.0256,
+    1.5075,
+    -0.0991
+   ],
+   "dir": [
+    -0.5875,
+    0.8026,
+    0.1036
+   ],
+   "deg_from_vertical": 36.6
+  },
+  "blue": {
+   "cap": [
+    0.0937,
+    1.6664,
+    -0.1111
+   ],
+   "tip": [
+    -0.0263,
+    1.5079,
+    -0.09
+   ],
+   "dir": [
+    0.6,
+    0.7929,
+    -0.1058
+   ],
+   "deg_from_vertical": 37.5
+  }
+ },
+ "spread_deg": 74.2,
+ "fit_rms_px": 17.5,
+ "skull_clearance_min_m": {
+  "pink": 0.0121,
+  "blue": 0.0069
+ },
+ "view_shift_px": {
+  "head_q34_l": [
+   205,
+   -27
+  ],
+  "head_q34_r": [
+   -199,
+   -15
+  ]
+ },
+ "_shift_doc": "The v2 3/4 drawings place the bun ~200 px further behind the head than a single 3D bun can be under the solved 3/4 cameras (they draw it as if from ~45-50 deg). Jade asked to keep each drawn bun, so the 3/4 guides move bun+pencils TOGETHER by this 2D shift: the pencils keep the same relation to the bun as in 3D. Not a 3D property; the 3D model follows front/back/profiles.",
+ "views": {
+  "head_front": {
+   "pink": {
+    "cap_px": [
+     289.4,
+     225.6
+    ],
+    "tip_px": [
+     571.1,
+     605.9
+    ]
+   },
+   "blue": {
+    "cap_px": [
+     729.9,
+     227.9
+    ],
+    "tip_px": [
+     448.0,
+     605.5
+    ]
+   },
+   "cross_px": [
+    509.6,
+    523.0
+   ],
+   "bun_centre_px": [
+    505.7,
+    497.5
+   ]
+  },
+  "head_high_front": {
+   "pink": {
+    "cap_px": [
+     340.3,
+     319.0
+    ],
+    "tip_px": [
+     569.0,
+     631.4
+    ]
+   },
+   "blue": {
+    "cap_px": [
+     707.4,
+     318.0
+    ],
+    "tip_px": [
+     466.5,
+     631.8
+    ]
+   },
+   "cross_px": [
+    519.1,
+    563.2
+   ],
+   "bun_centre_px": [
+    516.7,
+    532.7
+   ]
+  },
+  "head_q34_l": {
+   "pink": {
+    "cap_px": [
+     557.0,
+     194.6
+    ],
+    "tip_px": [
+     844.1,
+     574.4
+    ]
+   },
+   "blue": {
+    "cap_px": [
+     1001.6,
+     189.7
+    ],
+    "tip_px": [
+     719.9,
+     575.9
+    ]
+   },
+   "cross_px": [
+    781.4,
+    491.5
+   ],
+   "bun_centre_px": [
+    805.0,
+    465.3
+   ]
+  },
+  "head_q34_r": {
+   "pink": {
+    "cap_px": [
+     67.1,
+     182.9
+    ],
+    "tip_px": [
+     319.1,
+     584.0
+    ]
+   },
+   "blue": {
+    "cap_px": [
+     468.4,
+     194.1
+    ],
+    "tip_px": [
+     207.0,
+     581.1
+    ]
+   },
+   "cross_px": [
+    264.1,
+    496.5
+   ],
+   "bun_centre_px": [
+    233.9,
+    469.5
+   ]
+  },
+  "head_profile_l": {
+   "pink": {
+    "cap_px": [
+     752.8,
+     272.5
+    ],
+    "tip_px": [
+     777.9,
+     621.9
+    ]
+   },
+   "blue": {
+    "cap_px": [
+     806.3,
+     245.8
+    ],
+    "tip_px": [
+     762.9,
+     629.5
+    ]
+   },
+   "cross_px": [
+    772.4,
+    545.7
+   ],
+   "bun_centre_px": [
+    845.9,
+    520.9
+   ]
+  },
+  "head_profile_r": {
+   "pink": {
+    "cap_px": [
+     335.5,
+     216.6
+    ],
+    "tip_px": [
+     321.5,
+     618.0
+    ]
+   },
+   "blue": {
+    "cap_px": [
+     288.9,
+     257.7
+    ],
+    "tip_px": [
+     334.6,
+     606.7
+    ]
+   },
+   "cross_px": [
+    324.6,
+    530.4
+   ],
+   "bun_centre_px": [
+    248.8,
+    506.6
+   ]
+  },
+  "head_back": {
+   "pink": {
+    "cap_px": [
+     737.3,
+     216.6
+    ],
+    "tip_px": [
+     455.6,
+     594.4
+    ]
+   },
+   "blue": {
+    "cap_px": [
+     296.9,
+     214.9
+    ],
+    "tip_px": [
+     578.7,
+     595.1
+    ]
+   },
+   "cross_px": [
+    517.1,
+    512.0
+   ],
+   "bun_centre_px": [
+    521.0,
+    482.8
+   ]
+  }
+ }
+}
