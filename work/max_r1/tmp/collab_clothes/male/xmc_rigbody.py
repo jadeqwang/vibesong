@@ -13,9 +13,9 @@ sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/male'); import xmc_skel as xs
 xmc_glb.NC['MAT4'] = 16
 from scipy.spatial import cKDTree
-IN, RIG, OUT = sys.argv[1:4]; P = dict(z0=1.30, z1=1.36, dy=0.0, dx=0.0, base='', grow=0.0, split=1.0, attach=0.0, ra0=1.37, ra1=1.40, s=0.0, dz=0.0, smooth=0.0, uvres=0.0, uvw=0.05, uvd=0.015)
+IN, RIG, OUT = sys.argv[1:4]; P = dict(z0=1.30, z1=1.36, dy=0.0, dx=0.0, base='', grow=0.0, split=1.0, attach=0.0, ra0=1.37, ra1=1.40, s=0.0, dz=0.0, smooth=0.0, uvres=0.0, uvw=0.05, uvd=0.015, tzb=0.0, loft=0.0, smv=0.0, tex='')
 for kv in sys.argv[4:]:
-    k, v = kv.split('='); P[k] = v if k == 'base' else float(v)
+    k, v = kv.split('='); P[k] = v if k in ('base', 'tex') else float(v)
 g = GLB(IN); pr = g.J['meshes'][0]['primitives'][0]; assert g.J['meshes'][0]['name'] == 'Body'
 A = pr['attributes']; Pg = g.get(A['POSITION']).astype(float); Ng = g.get(A['NORMAL']).astype(float); F = g.get(pr['indices']).reshape(-1, 3)
 Jg = g.get(A['JOINTS_0']).astype(int); Wg = g.get(A['WEIGHTS_0']).astype(float)
@@ -54,8 +54,29 @@ D = np.zeros_like(V); D[inb] = tgt[inb] - V[inb]
 if um.any():
     kd = cKDTree(V[inb]); dd, ii = kd.query(V[um], k=8); iw = 1 / np.maximum(dd, 1e-4); iw /= iw.sum(1, keepdims=True)
     D[um] = (D[inb][ii] * iw[:, :, None]).sum(1)
+if P['tzb']:
+    # round 3c: adaptive band: a vertex below the fixed head ring is pure body only once its MPFB target lies below tzb; the rest
+    # of the neck between is free (harmonic), so the squeeze is monotonic at every angle (fixed z0 folded the neck sides)
+    tz = z + D[:, 2]; below = z < P['z1']
+    pin = below & inb & (tz < P['tzb'])             # only REAL MPFB targets can be pinned (unmapped head-edited verts: IDW guess)
+    w = np.where(pin, 1.0, np.where(below, 0.5, 0.0)); w = np.maximum(w, np.where(below & inb, lat, 0))
 w[w < 1e-4] = 0
 E = w[:, None] * D
+if P['loft']:
+    # round 3c: monotonic neck loft between Max's fixed ring (z1) and the real MPFB displacement at the lower ring (z0),
+    # interpolated by angle around the neck axis; profile s(t) slope <= 1.2 so the squeeze never inverts the height order.
+    z0, z1 = P['z0'], P['z1']
+    rg = inb & (np.abs(z - z0) < 0.006) & (np.abs(V[:, 0]) < 0.09)
+    c0 = V[rg, :2].mean(0); ang = lambda X: np.arctan2(X[:, 1] - c0[1], X[:, 0] - c0[0])
+    ar = ang(V[rg]); Dr = D[rg]
+    band = (z >= z0) & (z < z1)
+    da = np.abs(((ang(V[band])[:, None] - ar[None, :]) + np.pi) % (2 * np.pi) - np.pi)
+    iwl = np.exp(-(da / 0.25) ** 2) + 1e-9; iwl /= iwl.sum(1, keepdims=True); Er = iwl @ Dr
+    t = (z1 - z[band]) / (z1 - z0); st = 0.6 * t + 0.4 * sm(t)
+    latb = np.where(inb[band], lat[band], 0.0)[:, None]
+    E[band] = latb * D[band] + (1 - latb) * st[:, None] * Er
+    w[band] = np.maximum(st, latb[:, 0]); w[band & (w < 1e-4)] = 1e-4
+    w[(z < z0)] = np.maximum(w[z < z0], 1.0)
 if P.get('smooth', 40) > 0:
     # round 3c: harmonic smoothing of the seam displacement inside the band (pure head w=0 and pure body w=1 fixed): per-index
     # blending of two different necks (+ IDW for the head-edited verts) folded a few neck-side triangles
@@ -101,7 +122,9 @@ lo, hi = Pg.min(0).astype('<f4'), Pg.max(0).astype('<f4')
 pa = A['POSITION']; mn, mx = g.J['accessors'][pa]['min'], g.J['accessors'][pa]['max']
 if P['split']:
     pure = w >= 1 - 1e-6
-    tb = ~pure[F].any(1); Fb, Fm = F[tb], F[~tb]
+    tb = ~pure[F].any(1)
+    if P['smv']: tb = ~moved[F].any(1)      # round 3c: every moved triangle -> MaxBody (own skin material); Body = untouched skin only
+    Fb, Fm = F[tb], F[~tb]
     ref = np.unique(Fb); Pb = Pg.astype('<f4').copy(); Pb[ref] = Pn[ref]
     grew = (Pb.min(0) < lo) | (Pb.max(0) > hi); Pb = np.clip(Pb, lo, hi)
     g.put(pa, Pb); g.J['accessors'][pa]['min'], g.J['accessors'][pa]['max'] = mn, mx
@@ -130,6 +153,12 @@ if P['split']:
             UVa[vs[ok]] = (bc[:, :, None] * UVa[Ft]).sum(1); nd.append(int(ok.sum()))
         g.put(A['TEXCOORD_0'], UVa.astype('<f4')); print('UVRES verts', int(sel.sum()), 'resampled', sum(nd), 'islands', len(nd))
     MAXBODY = dict(name='MaxBody', V=Pn[um_].astype(float), N=Nn[um_], F=remap[Fm], UV=UVa[um_], J=J4[um_], W=W4[um_], material_index=pr['material'])
+    np.savez(OUT.replace('.glb', '_maxbody.npz'), V=bl(MAXBODY['V']), V0=V[um_], UV=MAXBODY['UV'], F=MAXBODY['F'], moved=moved[um_], w=w[um_], z1=P['z1'], idx=um_, moved_all=moved, V0_all=V)
+    if P['tex']:   # own skin material: tone-matched copy of the atlas (male/xmc_bodytex.py), head material untouched
+        R2 = np.load(P['tex'].replace('.png', '_uv.npz')); dup = R2['dup']
+        for k_ in ('V', 'N', 'J', 'W'): MAXBODY[k_] = np.r_[MAXBODY[k_], MAXBODY[k_][dup]] if len(dup) else MAXBODY[k_]
+        MAXBODY['UV'] = R2['UV']; MAXBODY['F'] = R2['F']
+        MAXBODY.pop('material_index'); MAXBODY['material'] = dict(tex=0, name='JadeSkinPaintMaxBody', doubleSided=True, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=0.6))
 else:
     grew = (Pn.min(0) < lo) | (Pn.max(0) > hi)
     if P['grow']:   # bigger box: head quantisation changes (round 3b test: 1-3 levels in the face, metric rows move) -> not used
@@ -165,7 +194,7 @@ IBn[same] = IB[same]                      # unchanged joints keep their ORIGINAL
 g.put(ibm_a, IBn.reshape(-1, 16).astype('<f4'))
 g.save(OUT)
 if MAXBODY is not None:
-    import xmc_glbappend2 as ga; ga.append(OUT, OUT, [MAXBODY])
+    import xmc_glbappend2 as ga; ga.append(OUT, OUT, [MAXBODY], images=([('max_body_skin', open(P['tex'], 'rb').read())] if P['tex'] else ()))
 # --- report
 fn0 = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
 JBn = {jn[k]: bl(newG[j][None, :3, 3])[0] for k, j in enumerate(sk['joints'])}

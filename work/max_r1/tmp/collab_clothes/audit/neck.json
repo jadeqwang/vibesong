@@ -1,0 +1,134 @@
+[
+ {
+  "name": "neck_front",
+  "yaw": 0,
+  "pitch": -4,
+  "roll": 0,
+  "target": [
+   0,
+   1.31,
+   0.03
+  ],
+  "res": [
+   768,
+   768
+  ],
+  "pose": {
+   "LeftArm": [
+    0,
+    0,
+    -68
+   ],
+   "RightArm": [
+    0,
+    0,
+    68
+   ]
+  },
+  "shapes": {},
+  "ortho": 0.3,
+  "gaze": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "neck_q34_l",
+  "yaw": 21,
+  "pitch": -4,
+  "roll": 0,
+  "target": [
+   0,
+   1.31,
+   0.03
+  ],
+  "res": [
+   768,
+   768
+  ],
+  "pose": {
+   "LeftArm": [
+    0,
+    0,
+    -68
+   ],
+   "RightArm": [
+    0,
+    0,
+    68
+   ]
+  },
+  "shapes": {},
+  "ortho": 0.3,
+  "gaze": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "neck_profile_l",
+  "yaw": 95,
+  "pitch": -4,
+  "roll": 0,
+  "target": [
+   0,
+   1.31,
+   0.03
+  ],
+  "res": [
+   768,
+   768
+  ],
+  "pose": {
+   "LeftArm": [
+    0,
+    0,
+    -68
+   ],
+   "RightArm": [
+    0,
+    0,
+    68
+   ]
+  },
+  "shapes": {},
+  "ortho": 0.3,
+  "gaze": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "neck_q34_r",
+  "yaw": -25,
+  "pitch": -4,
+  "roll": 0,
+  "target": [
+   0,
+   1.31,
+   0.03
+  ],
+  "res": [
+   768,
+   768
+  ],
+  "pose": {
+   "LeftArm": [
+    0,
+    0,
+    -68
+   ],
+   "RightArm": [
+    0,
+    0,
+    68
+   ]
+  },
+  "shapes": {},
+  "ortho": 0.3,
+  "gaze": [
+   0,
+   0
+  ]
+ }
+]

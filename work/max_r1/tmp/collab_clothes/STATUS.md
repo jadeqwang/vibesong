@@ -134,3 +134,15 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - Rejected: xmc45/46/47/49 (band up to 1.40 -> under-jaw crumple; UV spatial resample crossed seams / tone steps; z0 1.29-1.30 flattens trapezius; neck-height-incr drops shoulders +2 cm).
 - Residue: squeeze ring at neck base (z~1.345-1.36), folds rest 8/2 on neck sides, under collar. Sheets audit/xmc50_ba_overlay.jpg, xmc50_neck_closeup.jpg, xmc50_neck_renders.jpg.
 - NEXT: refit garments on xmc50 (T-space plan), judges, turntable, ROM.
+### 3c update 2: xmc54 = current candidate (clean open-collar neck)
+- Recipe (2 passes): xmc_rigbody.py r24x1.glb male/xmc_rig_m.npz P1.glb attach=1 s=0.9418 z0=1.31 z1=1.36 dz=-0.008 loft=1 smv=1
+  -> male/xmc_bodytex.py r24x1.glb P1_maxbody.npz garm/tex/xmc_maxbody_skin.png (ramp + _uv.npz)
+  -> xmc_rigbody.py ... build/xmc54.glb (same args) tex=$PWD/garm/tex/xmc_maxbody_skin.png
+- loft=1: monotonic neck loft (displacement s(t)*E_ring(angle), slope<=1.2) replaced graph-harmonic smoothing (that lifted verts past the ring -> folds).
+- smv=1: every moved triangle -> MaxBody; Body = untouched skin only.
+- Max's body below z1.30 is UV-COLLAPSED onto one flat swatch texel -> triangles mixing head-atlas and swatch UVs smeared the atlas = the jagged ring.
+  MaxBody now has its own ramp texture (u = angle around neck, v = harmonic blend): head-ring colour by angle -> neck tone (body graded to neck tone).
+- Material MUST be named JadeSkinPaint* (viewer.gd picks the paint_skin shader by name prefix; other names -> film_skin = wrong tone).
+- CELLS 39/39, head lpips = r24x1 (q34 .0538/.0565). Neck-zone folds: 3 sub-3 mm slivers at the ring. Sheet audit/xmc54_neck_sheet.jpg (audit/neck.json shots).
+- Fold audit: xmc_inverted.py takes za=Z (box centre); old xmc42 numbers never covered the neck (box ended z 1.338).
+- NOTE: audit/scored.json arm pose is old-T semantics (head proof unaffected); neck/body/rom sets are posefixed per build.
