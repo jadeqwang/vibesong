@@ -1,0 +1,38 @@
+[
+ {
+  "x0": 75,
+  "x1": 416,
+  "ytop": 64,
+  "ybot": 946,
+  "jeans_top": 497,
+  "jeans_bot": 883,
+  "shirt_top": 226
+ },
+ {
+  "x0": 455,
+  "x1": 749,
+  "ytop": 71,
+  "ybot": 953,
+  "jeans_top": 499,
+  "jeans_bot": 888,
+  "shirt_top": 227
+ },
+ {
+  "x0": 845,
+  "x1": 1009,
+  "ytop": 71,
+  "ybot": 949,
+  "jeans_top": 497,
+  "jeans_bot": 894,
+  "shirt_top": 226
+ },
+ {
+  "x0": 1094,
+  "x1": 1427,
+  "ytop": 67,
+  "ybot": 945,
+  "jeans_top": 498,
+  "jeans_bot": 895,
+  "shirt_top": 227
+ }
+]
