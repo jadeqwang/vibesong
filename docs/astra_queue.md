@@ -5,6 +5,7 @@ Scope (approved full access): Charlie anything; Max EYES; Jade EYES. Anything el
 While Astra works on an item, no Opus lead touches that region of that character.
 
 ## Running
+- 2026-12-07 00:20: COLLAB opus-clothes: Max clothes (xmc*, work/max_r1/tmp/collab_clothes) + Charlie clothes (xcc*, work/charlie_r1/tmp/collab_clothes). Low GPU priority via tools/collab/gpu_yield.sh. Callout sheets go to Jade before modelling.
 - 2026-12-07 00:05: COLLAB opus-ears: Max ears (xm*, work/max_r1/tmp/collab_ear) + Charlie right ear (xc*, work/charlie_r1/tmp/collab_ear). Low GPU priority via tools/collab/gpu_yield.sh. No delivery without coordinator.
 - 23:17: CHARLIE fringe/sideburn curl tips (items 7 + 9a), work/charlie_r1/astra_w_fringe.sh, log work/charlie_r1/astra.log, marker ASTRA_FRINGE_EXIT.
 - JADE EYES region free (r32 eye fork done 2026-12-06 14:16): notch and lining-line items NOT fixed (untouched by the fork; r32e2 only repaints the socket-lining uv block a flat sclera tone at yaw 66-84 / lid-skin past 84 and the near eyeball past 84, look-only e32l_*/e32_amt). Start build r32x1, or r32e2 / the merged tag if the lead names one (Queued item 4).
