@@ -1,5 +1,7 @@
 # START HERE (2026-12-06 23:45): read docs/handoff_2026-12-06_evening.md first (pins Jade r34x1 / Max aw4w / Charlie p19e3; Astra running on Charlie fringe; open decisions for Jade).
 
+- 12:20 12-07: MAX r27x1 DELIVERED (r26x1 + Astra aw12sliver: whole head 27-10-11 (6/8 23-0-2, 7/8 4-10-9: finer 7/8 lash reads faint), blink strips 25-0-10, 2x 33-0-15). aw12occ NOT shipped (far iris pops at 56-58 in motion, 0-4). Max eye loop PAUSED: open eyes done at whole head; far iris only with a 6-8 deg slide behind the bridge. Pins: Jade r37x1 / Max r27x1 / Charlie p29x1. Astra idle.
+
 - 10:55 12-07: MAX r26x1 DELIVERED (r25x1 + Astra aw11far (+15 only, 8-1-14), aw11arc (6/8 aperture, 20-0-28, blink 9-0-15), aw11skin (closed-lid box, 2x 16-0-20, no valid whole-head run: judgement call)); aw11taper lost 0-44. Backup r26/godot_backup_pre_aw11*. Pins: Jade r37x1 / Max r26x1 / Charlie p29x1. Open eyes ~done at whole head except level-pitch far iris 54-60.
 
 - 09:40 12-07: MAX r25x1 DELIVERED (r24x1 + Astra aw10partial 31-0-17, blink 17-0-7 + aw10shut 19-0-5); aw10profile (halo at 2x) and aw10far (wins +15, loses level) not shipped. Backup r25/godot_backup_pre_aw10*. Pins: Jade r37x1 / Max r25x1 / Charlie p29x1. Astra on Max item 16.
