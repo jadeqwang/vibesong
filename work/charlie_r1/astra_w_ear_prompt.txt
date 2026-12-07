@@ -1,0 +1,23 @@
+New single problem for Charlie (you have approved full access for Charlie): the RIGHT EAR's geometry.
+
+CONTEXT: your eye candidate aE19 was judged and delivered as p19e3. Opus kept your eye and restored the pin's fringe-trim and brow-fade look values. Your four shaders are now in Charlie's godot/shaders. Read the newest lines of engine/checkpoints/charlie_char_r1.md (covers 14-19) and the top of work/charlie_r1/OPUS_HANDOFF.md before you start. Current pin: docs/pages/faces_local/pin_charlie.txt (p19e3).
+
+THE PROBLEM:
+- The right ear's flap is still a flat sheet in geometry. It has no tragus, and there is a faint pinna/head seam at the back of the ear.
+- Opus cover 14 recoloured the flap (tmp/p14/flap.py; judged 8-2), but the shape is still missing.
+- Opus cover 11 remodelled the LEFT ear: a MakeHuman base ear placed by similarity fit, MH ear targets fitted to the drawn q34 ear masks, and the pinna atlas reprojected (tmp/p11/earfit.py, tmp/p10k/reproj2.py). That left-ear remodel and its shading are delivered and judged. Use them as a reference.
+
+TASK:
+- Give the right ear real form: a tragus, a concha bowl, antihelix relief and a clean ear-back join. It must match the drawings that show that ear, keep its current position, and keep the cap/hair over it as is.
+- Keep 39/39 primary cells, and keep scored LPIPS within +.002.
+- Use your own tags (aR*) in work/charlie_r1/tmp/astra_ear/. Don't write build/charlie_r1.glb or the page glb.
+- Hand back: a candidate tag, a recipe, 2x stills of the ear from yaw 20 to 100 at three pitches next to p19e3, and a position-balanced blind pack.
+
+Write "Astra ear <time> - HANDOFF:" lines to engine/checkpoints/charlie_char_r1.md early and often. Finish with work/charlie_r1/ASTRA_EAR_REPORT.md, then touch work/charlie_r1/astra_ear.done.
+
+Rules:
+- GPU lock: godot/render.sh takes /tmp/vibesong-gpu.lock itself; don't wrap it.
+- Godot runs no_focus, --position 7680,2160.
+- Write only your own outputs.
+- Don't use real photos.
+- Hair is hair and skin is skin. Freckles stay. Don't touch the eyes or the mouth.
