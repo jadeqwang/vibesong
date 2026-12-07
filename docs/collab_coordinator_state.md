@@ -37,3 +37,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
   - The remaining questions (M1-M6, M8, C1-C7, C9) were not answered one by one; going ahead with the page's recommendations (both callouts approved as refs). Jade can override any of them.
 - Current pins: Max r24x1 (includes xm10 ears via r20x1), Charlie p29x1 (includes xc09 ears).
 - Clothes phase 2 launched (resumed both clothes agents).
+- Max clothes: xmc5 male torso (head identical) + xmc11 garments first pass. Hidden under-cloth tris approved by coordinator (me). Garment round 2 sent. G1 guitar source asked to Jade (Sketchfab login).
