@@ -51,3 +51,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Jade APPROVED B1 (own skeleton per character): Max continuing (xmc45 line); Charlie agent told to rebuild body same way (MPFB own rig, head on natural neck, shoulders within 1 cm), then refit. Jade is creating a Sketchfab account (D1 pending).
 - Max xmc50: seam fix, 39/39 back, neck 0.59. But visible jagged ring + profile ledge at neck base and body-vs-neck tone step; open collar shows it -> sent back to clean + tone-match before refit.
 - Max xmc54: clean neck join (own ramp skin texture, monotonic loft), 39/39. Told: lighten body tone to face's lit peach; refit underway. Page v14.
+- Charlie xcc_b12: MPFB own rig, shoulders within 1 cm all views, bust gone, 0 folds, face identical 39/39. Garment refit running. Page v15.
