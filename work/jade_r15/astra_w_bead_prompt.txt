@@ -1,0 +1,13 @@
+Jade EYES, glossy-bead retry (approved full access: Jade eyes). Read the newest r35/r36/r37 lines in engine/checkpoints/jade_char_r15.md and docs/astra_queue.md items 10/10c/10d first.
+
+STATUS: the pin is r37x1 = r34x1 + your aH212 left 79.2 single-frame hand-over (motion 6-0). Your runtime patch is live in work/jade_r15/godot; the hand-over is switched on in build/jade_r15_look.json.
+
+THE PROBLEM (unchanged): at 3/4 angles (yaw 40-79) the eyeball still reads as a glossy bead (judges' tell). Your aG39 lowered the upper lid over the iris (cover 7.7% -> 37.7%) + a 41% iris-art blend; r35 rejected it 0-16 on expressions: the lid read "heavy, hooded, sleepy, drowsy" at every 40-77 view and every expression (surprised 0-12), and the blend read "lighter, muddier brown" (judges prefer the pin's dark iris, closer to the drawing). R 79-84 the iris read "pale grey, glassy".
+
+CONSTRAINTS FROM THAT: keep the FULL drawn eye opening (lid line touching the top of the iris, as in the drawing, not covering it), keep the pin's dark iris pigment, keep alertness, especially in surprised. So the bead has to be fixed by something else: e.g. the shape/size/position of the baked reflection and catchlight, the iris-to-sclera edge (limbal ring), the sclera shading near the lids, or how the eyeball surface curvature reads at 3/4. First diagnose what makes it read as a bead at 640 px (material-ID renders, ablations), then fix the cause. Don't touch lid geometry openness, hair, skin, jacket. Keep the aH212 hand-over exactly.
+
+GATES: 39/39, LPIPS no worse than +.002. Judge yourself at WHOLE-HEAD 640 px FIRST: yaw 30-80 both sides x3 pitches + expressions (smile, sing, surprised, blink) at front, 45, 60, against r37x1, asking judges explicitly about alertness. Use r35's prompts (work/jade_r15/tmp/r35_lead/jp_*.txt) with the drawing. Compare only renders from identical shot lists.
+
+Tag prefix aB*, folder work/jade_r15/tmp/astra_bead. godot/render.sh takes the GPU lock itself. Isolated Godot copy; hand back runtime changes as a patch against the live runtime. Don't edit delivered glbs, pin files or the shared project. Never send real photos to any model.
+
+DELIVERABLE: work/jade_r15/ASTRA_BEAD_REPORT.md: diagnosis, tag, recipe, patch, scores, whole-head sheets with the drawing, and a position-balanced blind pack for Opus. Don't deliver; Opus judges. If you conclude no fix keeps the constraints, say so with evidence rather than forcing one.
