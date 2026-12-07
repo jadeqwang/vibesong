@@ -1,0 +1,40 @@
+{
+ "max_xmc31": {
+  "top": 1.606,
+  "chin": 1.376,
+  "head_h": 0.23,
+  "head_w": 0.16,
+  "head_w_at": 1.514,
+  "neck_w": 0.099,
+  "neck_min_y": 1.366,
+  "neck_base_y": 1.308,
+  "shoulder_w": 0.342,
+  "shoulder_w_y": 1.256,
+  "acromion_y": 1.279,
+  "trap_deg": 20.196,
+  "sh_over_headw": 2.142,
+  "sh_over_headh": 1.487,
+  "neckw_over_headw": 0.622,
+  "neck_len_over_headh": 0.295,
+  "height_in_heads": 6.978
+ },
+ "charlie_p29x1": {
+  "top": 1.605,
+  "chin": 1.37,
+  "head_h": 0.235,
+  "head_w": 0.159,
+  "head_w_at": 1.511,
+  "neck_w": 0.114,
+  "neck_min_y": 1.359,
+  "neck_base_y": 1.332,
+  "shoulder_w": 0.313,
+  "shoulder_w_y": 1.279,
+  "acromion_y": 1.304,
+  "trap_deg": 30.358,
+  "sh_over_headw": 1.965,
+  "sh_over_headh": 1.329,
+  "neckw_over_headw": 0.715,
+  "neck_len_over_headh": 0.163,
+  "height_in_heads": 6.819
+ }
+}
