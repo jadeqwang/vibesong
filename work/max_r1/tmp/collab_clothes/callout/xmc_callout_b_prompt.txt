@@ -1,0 +1,9 @@
+Use your built-in image generation tool (gpt-image) to EDIT the first attached image (a costume callout sheet) and save the PNG exactly to:
+/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/callout/xmc_callout_b.png
+Do not write any other files and do not modify anything else. The second attached image is the character turnaround drawing the sheet must match.
+
+Keep the whole layout, panels, labels, lighting, jeans, hem panel and sneakers exactly as they are in image 1. Make ONLY these corrections to the shirt so it matches image 2:
+1. NARROWER STRIPES everywhere on the shirt (all shirt panels, collar, cuff roll and the STRIPE 1:1 swatch): the stripes must be about two-thirds of their current width, so the front of the torso shows about 20-22 stripes across (10-11 blue + 10-11 off-white), still exactly equal width blue (#ADB9D1) and off-white (#E4D9D4), as in image 2.
+2. SHIRT BACK panel: the shoulder YOKE (the band across the shoulders above the yoke seam) has HORIZONTAL stripes, running left-right, exactly like the back view in image 2; below the yoke seam the stripes stay vertical. The back of the collar also shows horizontal stripes.
+3. SHIRT SIDE panel: show the yoke's horizontal stripes at the top of the shoulder too.
+Everything else unchanged. No logos, no extra text, no person.

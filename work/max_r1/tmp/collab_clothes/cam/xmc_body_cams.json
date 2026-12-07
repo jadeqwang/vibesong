@@ -1,0 +1,117 @@
+{
+ "pose_deg": {
+  "abdL": 67.8,
+  "flexL": 4.6,
+  "elbowL": -10.5,
+  "abdR": 67.9,
+  "flexR": 0.7,
+  "elbowR": 7.4,
+  "legL": 4.6,
+  "legR": 5.0
+ },
+ "views": {
+  "front": {
+   "yaw": -0.59,
+   "pitch": -2.09,
+   "roll": 0.43,
+   "scale_px_per_m": 544.92,
+   "tx": 231.13,
+   "ty": 956.08,
+   "lm_rms_pct": 2.94,
+   "lm_max_pct": 5.35,
+   "worst": [
+    32,
+    13,
+    15
+   ],
+   "sil_iou_body_vs_clothed": 0.442,
+   "sil_iou_head_region": 0.83,
+   "top_px_drawn_vs_model": [
+    46,
+    48
+   ],
+   "bottom_px_drawn_vs_model": [
+    960,
+    951
+   ]
+  },
+  "q34": {
+   "yaw": -23.87,
+   "pitch": -2.14,
+   "roll": -0.86,
+   "scale_px_per_m": 543.57,
+   "tx": 585.77,
+   "ty": 957.32,
+   "lm_rms_pct": 2.79,
+   "lm_max_pct": 4.74,
+   "worst": [
+    32,
+    13,
+    15
+   ],
+   "sil_iou_body_vs_clothed": 0.47,
+   "sil_iou_head_region": 0.896,
+   "top_px_drawn_vs_model": [
+    50,
+    51
+   ],
+   "bottom_px_drawn_vs_model": [
+    966,
+    954
+   ]
+  },
+  "side": {
+   "yaw": -85.07,
+   "pitch": 1.78,
+   "roll": -0.15,
+   "scale_px_per_m": 544.44,
+   "tx": 898.51,
+   "ty": 952.98,
+   "lm_rms_pct": 2.13,
+   "lm_max_pct": 3.97,
+   "worst": [
+    15,
+    25,
+    11
+   ],
+   "sil_iou_body_vs_clothed": 0.592,
+   "sil_iou_head_region": 0.793,
+   "top_px_drawn_vs_model": [
+    50,
+    44
+   ],
+   "bottom_px_drawn_vs_model": [
+    962,
+    952
+   ]
+  },
+  "back": {
+   "yaw": 179.27,
+   "pitch": 0.42,
+   "roll": 0.33,
+   "scale_px_per_m": 547.64,
+   "tx": 1273.38,
+   "ty": 965.26,
+   "lm_rms_pct": 3.52,
+   "lm_max_pct": 7.12,
+   "worst": [
+    31,
+    32,
+    15
+   ],
+   "sil_iou_body_vs_clothed": 0.449,
+   "sil_iou_head_region": 0.9,
+   "top_px_drawn_vs_model": [
+    49,
+    51
+   ],
+   "bottom_px_drawn_vs_model": [
+    960,
+    962
+   ]
+  }
+ },
+ "ALL_lm_rms_pct": 2.89,
+ "model_height_m": 1.664,
+ "camera_model": "scaled orthographic; model Z-up facing -Y (Blender coords of aw4w.glb import); image x = rotated X * s + tx, image y = -rotated Z * s + ty; R = Ry(roll) Rx(pitch) Rz(yaw)"
+}

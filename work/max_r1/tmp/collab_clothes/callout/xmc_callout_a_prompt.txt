@@ -1,0 +1,18 @@
+Use your built-in image generation tool (gpt-image) to make ONE image, then save the PNG exactly to:
+/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/callout/xmc_callout_a.png
+Do not write any other files and do not modify anything else. Reference image: the attached character turnaround (a drawing). Use it as the ONLY design source; copy its rendering style, colours and garment details exactly.
+
+IMAGE TO MAKE: a costume CALLOUT SHEET for a 3D modeller, landscape 1536x1024, plain light-grey paper background, even soft studio light, same soft stylised-3D illustration style as the reference. NO person, NO face, NO body: show the garments alone as if on an invisible mannequin, in neat separate panels with thin grey divider lines and very short plain English labels in small dark sans-serif capitals (labels only, no paragraphs).
+
+Panels (left to right, top to bottom):
+1. "SHIRT FRONT": the long-sleeve button-up shirt, untucked, full front. Vertical stripes of EQUAL width, soft cornflower blue (#ADB9D1) alternating with warm off-white (#E4D9D4), about 16 stripes across the front of the torso. Soft point collar on a collar band, top two buttons OPEN (collar falls open in a small V). Front placket with small off-white buttons. ONE chest patch pocket on the wearer's left side only (viewer's right), no flap, slightly pointed bottom, its stripes lined up with the shirt's. Curved shirttail hem, higher at the side seams. Sleeves rolled up to mid-forearm in about two neat turns, stripes visible on the rolled band.
+2. "SHIRT BACK": the same shirt from behind: a shoulder yoke whose stripes run HORIZONTALLY, the body below with vertical stripes, collar band, curved hem longer at the back, rolled sleeves.
+3. "SHIRT SIDE": side view, showing the hem curve (shorter at the side seam), rolled sleeve and collar.
+4. "COLLAR": close-up of the open point collar and collar band with the top two buttons undone, stripe direction on the collar.
+5. "CUFF ROLL": close-up of one sleeve rolled up two turns, showing the inside of the cuff and the stripes on the roll.
+6. "STRIPE 1:1": a flat square swatch of the fabric: equal-width vertical stripes, blue #ADB9D1 and off-white #E4D9D4, crisp straight edges, subtle cotton weave.
+7. "JEANS FRONT" and "JEANS BACK": straight-leg medium stonewash blue jeans (#5A7396 with light fading on the thighs), classic five-pocket: front scoop pockets, small coin pocket, belt loops, button and zip fly with orange-gold topstitching; back patch pockets with plain double topstitching and a small pointed bottom; no belt; no brand patch, no logo, no decorative stitching on the pockets.
+8. "HEM + BREAK": close-up of one jeans hem resting on the sneaker with a single soft break fold, hem covering the shoe's collar.
+9. "SNEAKER SIDE" and "SNEAKER FRONT 3/4": plain low-top lace-up sneaker, off-white/white smooth canvas-leather upper, six or seven eyelets, white flat laces, rounded toe, flat cupsole with a fine textured band around the sole; NO logo, NO stripes, NO brand marks anywhere.
+
+Strictly: no text other than the panel labels; no logos, brand names or emblems on any garment; no extra accessories (no belt, no watch, no jewellery); nothing in the picture that the reference does not show. Keep all proportions consistent with the reference.
