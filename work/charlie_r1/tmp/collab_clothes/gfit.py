@@ -12,7 +12,7 @@ import glbpose as g
 from camlib import cam_axes, raster, TGT
 
 G = np.load(sys.argv[1]); name = sys.argv[2]; CLS = int(sys.argv[3]); out = sys.argv[4]; extras = sys.argv[5:]
-cam = json.load(open('xcc_cam2.json')); seg = np.load('seg_body_turn.npz')['cls']
+cam = json.load(open(__import__('os').environ.get('XCC_CAM', 'xcc_cam2.json'))); seg = np.load('seg_body_turn.npz')['cls']
 D = g.load('../../build/p29x1.glb', meshes=['Body'])
 V0 = G[name+'/V']; F = G[name+'/F']; Wd = G[name+'/Wdense']
 

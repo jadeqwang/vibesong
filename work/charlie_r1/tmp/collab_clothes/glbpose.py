@@ -27,6 +27,22 @@ def _local(n):
 
 
 def load(path, meshes=None):
+    """B1 switch: env XCC_BODY=build/xcc_b13.glb redirects every load of the pin (p29x1.glb) to that glb, and the CharlieBody
+    primitives (new MPFB body) are listed under 'Body' too, so the garment scripts see the whole new body unchanged."""
+    import os
+    nb = os.environ.get('XCC_BODY')
+    if nb and (path.endswith('p29x1.glb') or os.path.realpath(path) == os.path.realpath(nb)):
+        D = _load(nb, None if meshes is None else list(meshes)+['CharlieBody'])
+        for p in D['meshes'].pop('CharlieBody', []):   # CharlieBody prims share one vertex set: compact each to its own verts
+            u, inv = np.unique(p['F'], return_inverse=True); n = len(p['V']); q = dict(p)
+            for k, v in p.items():
+                if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == n and k != 'F': q[k] = v[u]
+            q['F'] = inv.reshape(p['F'].shape); D['meshes'].setdefault('Body', []).append(q)
+        return D
+    return _load(path, meshes)
+
+
+def _load(path, meshes=None):
     f = open(path, 'rb'); f.read(12)
     l, _ = struct.unpack('<II', f.read(8)); j = json.loads(f.read(l))
     l2, _ = struct.unpack('<II', f.read(8)); binb = f.read(l2)
@@ -71,7 +87,8 @@ def load(path, meshes=None):
             F = acc(p['indices']).reshape(-1, 3).astype(np.int64)
             Jn = acc(p['attributes']['JOINTS_0']).astype(np.int64) if 'JOINTS_0' in p['attributes'] else None
             Wn = acc(p['attributes']['WEIGHTS_0']).astype(np.float64) if 'WEIGHTS_0' in p['attributes'] else None
-            prims.append(dict(V=V, F=F, mat=mats[p['material']] if 'material' in p else '', J=Jn, W=Wn,
+            UV = acc(p['attributes']['TEXCOORD_0']).astype(np.float64) if 'TEXCOORD_0' in p['attributes'] else None
+            prims.append(dict(V=V, F=F, mat=mats[p['material']] if 'material' in p else '', J=Jn, W=Wn, UV=UV,
                               skinned='skin' in n, node_M=G[i]))
         out[n['name']] = prims
     Gj = np.array([G[k] for k in joints])

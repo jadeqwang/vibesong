@@ -218,5 +218,15 @@ Method = Max's agent's xmc42-45 (copied tools into male/, renamed xcc_*). Report
   bideltoid silhouette 1.54 vs drawn tee 1.53 hh; neck width at the jaw 10.2 vs drawn 10.2 cm (= .66 cranium, drawing's own
   ratio); trapezius 24 deg; legs_out <= 2.9%; folds rest 0. Views: view/ba_b13.jpg, view/neck_b13.jpg, view/close_b13.jpg.
   Proxy paint flaws (covered by garments): dark square collar-zone patch at the front neck, small chest notch in profile.
-- RESUME: audit_body.sh xcc_b13 running -> audit_b13_summary.txt; then SendMessage report to main (step 5); then step 6 refit
-  garments on xcc_b13 (recipe_xcc14.sh chain, garment scripts must read Body + CharlieBody; new xcc_hide masks), judges, TT, ROM.
+- b13 (dy .007) FAILS face identity: ~970 px above the jaw change (hair/cap speckle, face skin max diff 14) though cells 39/39.
+  b8/b11/b12 (dy .004) are pixel-identical above the jaw (r_hp_* test). Cause not isolated (dy .007 only); -> CANDIDATE = xcc_b12.
+- CANDIDATE xcc_b12 = rig_l, dy=.004 dz=.019 z0=1.24 smooth=200 grow=1,6. Head proof: CELLS 39/39 (pin 39/39); every one of the
+  13 views identical down to the jaw (first changed row 514-623 = neck; q34_high 351 = neck in the high view).
+  Shoulder tops front -0.1/+0.6, q34 -0.6/+0.9, back 0.0/+0.4; profile depth 0.0/-0.2; chin->sh 6.7 vs 6.3; nape->sh 6.6 vs 6.2;
+  bideltoid 1.54 vs 1.53 hh; neck at jaw 10.2 = drawn 10.2 cm; trap 25 deg; folds rest 0; feet y .022. view/ba_b12.jpg, neck_b12.jpg.
+- STEP 6 tooling: env XCC_BODY=build/xcc_b12.glb makes glbpose load the new body for every p29x1 load (CharlieBody prims merged
+  into 'Body', compacted); XCC_CAM=male/xcc_cam2_b12.json (posefix+posematch shots); XCC_ROMPOSES=male/rom_b12.json (rom poses
+  posefixed); fitall_b.py TAG GLB RIG (MPFB hm08 body + rig weights); hidemask_b.py (all prims per material via UV).
+  garments_b12a (fitall_b) -> gfit gf_b12_tee (end .29, start .39; old body .78->.31), gf_b12_jeans (.49), gf_b12_boots (1.25).
+- RESUME: report step 5 sent? (see below). Next: applyfit b12a->b12b, neckfit -> b12c, then the recipe_xcc14 chain with the env
+  vars (subdiv, sleevext, taper, drape, projtex, texclamp, dress onto build/xcc_b12.glb, hidemask_b), render, judges, TT, ROM.

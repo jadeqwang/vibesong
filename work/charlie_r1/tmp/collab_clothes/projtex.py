@@ -18,7 +18,7 @@ FLAT = '--flat' in sys.argv
 HP = float(sys.argv[sys.argv.index('--hp')+1]) if '--hp' in sys.argv else 0   # high-pass sigma (px): flat class colour x fine detail only
 ref = cv2.imread('../../../../assets/concepts/charlie_turn_r1/body_turn.png')[:, :, ::-1].astype(np.float32)/255
 seg = np.load('seg_body_turn.npz')['cls']
-cam = json.load(open('xcc_cam2.json'))
+cam = json.load(open(__import__('os').environ.get('XCC_CAM', 'xcc_cam2.json')))
 D = g.load('../../build/p29x1.glb', meshes=['Body'])
 V = G[name+'/V']; F = G[name+'/F']; FT = G[name+'/FT']; VT = G[name+'/VT']; Wd = G[name+'/Wdense']
 Wn = Wd/np.maximum(Wd.sum(1, keepdims=True), 1e-9)

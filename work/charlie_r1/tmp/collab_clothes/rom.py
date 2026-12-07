@@ -18,6 +18,10 @@ POSES = {
     'guitar_approx': {'LeftArm': [0, -45, -40], 'LeftForeArm': [0, -80, 0], 'RightArm': [0, 35, 60], 'RightForeArm': [0, 70, 0]},
 }
 
+import os
+if os.environ.get('XCC_ROMPOSES'):   # B1: the same poses converted to the new rest (xcc_posefix)
+    POSES = {k['name']: k['pose'] for k in json.load(open(os.environ['XCC_ROMPOSES']))}
+
 
 def vnormals(V, F):
     n = np.cross(V[F[:, 1]]-V[F[:, 0]], V[F[:, 2]]-V[F[:, 0]]); N = np.zeros_like(V)
