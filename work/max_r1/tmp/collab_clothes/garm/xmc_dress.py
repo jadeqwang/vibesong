@@ -38,6 +38,34 @@ def build(name, X, SF, SUV, J4, W4, mat):
 S = np.load(SUIT, allow_pickle=True); X = S['X']; lab = S['lab']; SF = [list(map(int, f)) for f in S['SF']]; SUV = [np.array(u, float) for u in S['SUV']]
 assert (S['gfaces'] == GF).all(), 'suit anchors were made on another body'
 J4, W4 = weights_at(S['t_an'], S['bca'])
+# final clearance (after the shirt fit moved vertices): smoothed outward push so no Body point is within CLEAR of the cloth
+from scipy.sparse import csr_matrix
+def clear_push(X, faces, CLEAR=0.005, its=5):
+    e = np.array([(a, b) for f in faces for a, b in zip(f, f[1:] + f[:1])]); n = len(X)
+    A = csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)); A = ((A + A.T) > 0).astype(float); deg = np.maximum(A.sum(1).A1, 1)[:, None]
+    X = X.copy(); hist = []
+    for it in range(its):
+        cp, d, t = trimesh.proximity.closest_point(gb, X); sd = np.sign(((X - cp) * gb.face_normals[t]).sum(1)) * d
+        need = np.where(sd > -0.012, np.clip(CLEAR - sd, 0, None), 0)   # deeper = mis-signed (crotch / armpit neighbours), leave
+        hist.append((int((need > 0).sum()), round(float(need.max() * 1000), 1)))
+        if need.max() < 5e-4: break
+        Dv = need[:, None] * gb.face_normals[t]
+        for k in range(3): Dv = np.where(need[:, None] > 0, Dv, 0.6 * (A @ Dv) / deg)
+        X += Dv
+    return X, hist
+X, hist = clear_push(X, SF); print('CLEAR shirt+jeans (n, max mm) per iteration', hist)
+# weights from the Body point under each FINAL cloth vertex (nearest triangle whose normal agrees with the cloth normal);
+# the transfer anchors came from fit_body space and put shoulder-blade / armpit cloth on arm weights -> poke-through in A-pose
+if 'wmode=anchor' not in sys.argv:
+    from scipy.spatial import cKDTree
+    T3 = np.array([(f[0], f[k], f[k + 1]) for f in SF for k in range(1, len(f) - 1)])
+    cn = trimesh.Trimesh(X, T3, process=False).vertex_normals
+    kd = cKDTree(gb.triangles_center); dd, ii = kd.query(X, k=24); tri = np.empty(len(X), int)
+    for r in range(len(X)):
+        ok = (gb.face_normals[ii[r]] @ cn[r]) > 0.3
+        tri[r] = ii[r][np.argmax(ok)] if ok.any() else ii[r][0]
+    cpw = trimesh.triangles.closest_point(gb.triangles[tri], X); bcw = np.clip(trimesh.triangles.points_to_barycentric(gb.triangles[tri], cpw), 0, 1)
+    J4, W4 = weights_at(tri, bcw / bcw.sum(1, keepdims=True))
 shirt = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
 gar = []
 for gid, nm in ((shirt, 'MaxShirt'), (1 - shirt, 'MaxJeans')):
