@@ -1,0 +1,17 @@
+Max EYES, item 13 (approved full access: Max eyes). Read the newest r22 lines in engine/checkpoints/max_char_r1.md and docs/astra_queue.md item 13 first. Opus r22 DELIVERED your aw7j as r22x1 (pin now): whole head 40-0-20, 2x 47-0-13, blink strips 6-0. Your aw7 runtime is live in work/max_r1/godot.
+
+TELLS LEFT, in priority order (r22 judges + your report):
+(a) a pinkish/tan lid crescent on the NEAR eye at 7/8 closure, at every angle (both builds);
+(b) a faint far-eye ghost/sliver at the face outline around 55 deg (what r22's splits were about);
+(c) the near-eye outer-corner dark triangular wedge at 40-48;
+then if within reach: the inner-corner grey stain, the blocky far brow at 84-96, the square iris edge at -45/+15 at 5/8 closure.
+Do them as separable changes where you can (tags per fix plus a combined one) so Opus can deliver parts.
+
+START BUILD: r22x1 (pin_max.txt). Don't touch ears, ear cards, hair, sideburn, jaw, mouth.
+NOTE: Godot renders depend on the shot list in a batch; compare A/B only from identical shot lists.
+
+GATES: 39/39, LPIPS no worse than +.002, high_front no worse than .05192. Judge yourself at WHOLE-HEAD 640 px FIRST (blink closures 0-8/8 at 0/20/45/60 both sides x3 pitches; open yaw 40-100 both sides x3 pitches; expressions), then blink strips and 2x crops. Use r21/r22 prompts (work/max_r1/r21/prompts.py, tmp/r22) with the drawing.
+
+Tag prefix aw8*, folder work/max_r1/tmp/astra_w8. godot/render.sh takes the GPU lock itself. Isolated Godot copy; hand back runtime changes as a patch against the live aw7 runtime. Don't edit delivered glbs, pin files or the shared project. A collaborator's clothes agent works in work/max_r1/tmp/collab_clothes; leave it alone. Never send real photos (inputs/rna_band*) to any model.
+
+DELIVERABLE: work/max_r1/ASTRA_W8_REPORT.md: tags, recipes (byte-identical), patches, scores, whole-head sheets, strips, and position-balanced blind packs for Opus. Don't deliver; Opus judges.
