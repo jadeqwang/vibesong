@@ -1,0 +1,4 @@
+{"materials": {
+  "tee":   {"pbrMetallicRoughness": {"baseColorFactor": [0.9, 0.02, 0.02, 1], "metallicFactor": 0, "roughnessFactor": 1}, "doubleSided": true},
+  "denim": {"pbrMetallicRoughness": {"baseColorFactor": [0.02, 0.9, 0.02, 1], "metallicFactor": 0, "roughnessFactor": 1}, "doubleSided": true},
+  "boots": {"pbrMetallicRoughness": {"baseColorFactor": [0.02, 0.02, 0.9, 1], "metallicFactor": 0, "roughnessFactor": 1}, "doubleSided": true}}}

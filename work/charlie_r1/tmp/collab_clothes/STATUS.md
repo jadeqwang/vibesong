@@ -74,3 +74,32 @@ Next: joint solve with ONE shared scale + mediapipe landmarks to pin the 3/4 nea
 ## RESUME
 Phase 1 complete; waiting at the approval gate (callout/xcc_callout_v1.png). After approval: joint camera solve with one shared scale +
 landmarks; MPFB2 garment bases (library_draft.md); fit; weights from Body; ROM incl. body_guitar pose; guitar (CC-BY Sketchfab) at real size.
+
+# PHASE 2 (approved by Jade via coordinator, 2026-12-07)
+Decisions: callout v1 approved; 6-inch work boots; no belt; heather tee; one soft break; scuffed lighter toes; fit to front/back widths
+(fuller profile accepted); library picks approved (CC-BY Yamaha with brand removed; simple strap + CC0 leather).
+C8: tee neckband sits exactly over the painted neck-texture collar; NO head repaint; prove 39/39 + every head LPIPS row identical to the
+pin + maxdiff render audit. Build on pin p29x1. Route: MPFB2 fit on clean MH base -> surface deform/shrinkwrap onto Charlie Body
+(>= 2.5 mm) -> separate skinned meshes, weights from Body -> proxy hidden by load-time material override in the garment attach step
+(viewer changes only as a patch) -> ROM incl. body_guitar pose -> guitar real size, hard-shots contact, strap physics (Rapier/Jolt).
+Judge whole body + turntable first, then close-ups. Licences -> docs/credits_models.md. Milestone reports: garments fitted; guitar posed.
+## Phase 2 log
+- MH packs downloaded (public, no login) to ~/opt/dl/mhpacks_xcc (shirts01 CC0, pants02 CC-BY, shoes01 CC0). MPFB2 v2.0.18 already
+  installed; its system clothes (male_casualsuit01-06, CC0) also available.
+- KEY FINDING: Charlie Body (p14x02 blend, and p29x1 glb: 0 of 13380 verts moved) keeps MakeHuman hm08 vertex order for verts 0..13379,
+  so .mhclo bindings apply directly (mhclo.py: own numpy fitter; helpers = MPFB default + IDW body displacement). No MPFB runtime needed.
+  mpfb_base.npz = MPFB default human (bl/mpfb_probe.py); ch14.npz = p14x02 Body dump (bl/dump_groups.py).
+- fitall.py TAG GLB -> garments_TAG.npz (Godot coords); garments.json lists candidates.
+- dress.py: clearance push (>= 2.5 mm, layers body<boots<jeans<tee, only within 3 cm), weights = IDW of 6 nearest Body verts (top 4),
+  per-corner UV split; glbappend.py appends garment nodes (skin 0) to the pinned glb without changing its existing JSON/bin.
+- rend.sh GLB SHOTS OUT: gpu_yield + isolated godot copy, look = build/p29x1_look.json.
+- xcc01 = p29x1 + boots_toigo + jeans_pd + tee_crude, flat colours (build/xcc01.glb, not in git). Rendering r_xcc01.
+- Guitar: Sketchfab downloads need a logged-in account/API token -> ask coordinator (or Jade's Chrome session).
+- Weights now via the mhclo binding (fitall.py Wdense: sum of binding weights x Body weights of the bound MH verts) -> inner-thigh
+  verts follow the correct leg (xcc01's IDW made the jeans a skirt when legs spread).
+- Variant compare (debug colours, classcmp.py = per-class IoU vs drawn tee/jeans/boots at the solved cams):
+  A crude tee + punkduck jeans: tee .554 jeans .705 boots .404; B MPFB male_casualsuit04 (CC0, split into tee + jeans): .667/.764/.400 -> B.
+- gfit.py: silhouette fit of each garment (symmetric RBF normal offsets + hem drop + sleeve extension), panel weights F1 Q.7 P.25 B1.
+  gf_tee1 (hem 6.6 cm, sleeve 5.4 cm), gf_jeans1. Boots: toigo is a slim Chelsea boot; the drawn boots are chunky lace-up work boots
+  -> need a real work-boot model (Sketchfab WorkBoot CC-BY needs a logged-in download; Poly Haven has none). Ask coordinator.
+- xcc03 = suit04 tee/jeans fitted + toigo boots (render r_xcc03, debug r_xcc03d).
