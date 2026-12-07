@@ -72,3 +72,37 @@ Not done: measuring the Blender Studio rigs (scripted download blocked by permis
    neck 0.55-0.65 cranium width, trapezius 15-25 deg, rounded deltoid cap (bulge ~1/3 down the upper arm), no ledge. Check against Snow/Jay/Rain.
 3. Attach the head with the existing transplant approach (head band untouched), seam in the lower neck; refit garments after.
 4. Interim for the current Max pin: port Charlie's p9h pleat repair - removes the epaulette/grey jag, does not widen the shoulders.
+
+## 5. Head / neck / shoulder / pelvis alignment vs the body turnarounds (coordinator item)
+Method: models = Godot side render silhouettes (audit/out/*/body/body_y+090.png, 1.807 mm/px) + rest-pose 3D landmarks (tools/align.py -> align.json:
+skeleton joints, head-locked vertex bbox, ear = most lateral head verts); drawings = assets/concepts/{max,charlie}_turn_r1/body_turn.png and
+jade_turn_r2/body_turn.png profile figure, silhouette rows (tools/profsil.py, img/rows_*.txt, img/sil_max_pair.png) + hand-read ear / arm column on
+gridded crops (img/crop_*_prof.png); drawing scale from eye-to-chin = model eye-to-chin (Max 1.8, Charlie ~2.5, Jade ~2.0 mm/px; +-10 %).
+Offsets are forward (+) / back (-) relative to the torso centre at chest (armpit) level, in mm. Hand-read values +-5-10 mm.
+
+| | ear | neck centre (mid) | neck base | shoulder joint | hip/pelvis | neck lean (fwd) |
+|---|---|---|---|---|---|---|
+| Max drawing | +5 | +5 | ~0 | -31 | +29 (jeans) | ~10 deg |
+| Max xmc31 | **-45** | **-57** | **-74** | -53 | -4 | 22 deg (silhouette), 32 (3D) |
+| Charlie drawing | 0 | +20 | ~+10 | -48 | +28 | ~20 deg |
+| Charlie p29x1 | **-53** | **-51** | **-69** | -55 | -19 | 27 deg (silhouette), 36 (3D) |
+| Jade drawing | -19 | (hair) | | | | |
+| Jade r38x1 (jacket) | **-44** | | -31 | -45 | -19 | 29 deg (3D) |
+
+Left-right: everything is centred within 4 mm (Max neck base -4 mm, side lean 3.3 deg; Charlie <=2.4 mm; Jade 0). The misalignment is front-back only.
+
+Reading: in the drawings the ear and neck sit over the middle of the chest; in the models the head and neck are 4.5-5.5 cm BEHIND the chest centre
+(Max, Charlie; ~2.5 cm more than drawn for Jade) and the neck leaves the torso from its back third, slanting forward to the head.
+Ear-over-shoulder-joint is about right in the models (ear +8 / +2 / +1 mm vs the joint in 3D); what is off is that the torso
+(ribcage/chest) sits ~5 cm in front of the skeleton's shoulder/neck line: the shoulder joints are 53-55 mm behind the chest centre
+(drawings 31-48; anatomy: joint near the mid-axillary line, ~0-2 cm behind mid-depth).
+Standard (posture plumb line used in anatomy/physio and figure drawing): ear lobe - acromion - greater trochanter - just in front of the knee - just in front of the ankle
+on one vertical; neck axis leans forward ~15-25 deg; neck base centred over the top of the ribcage. Craniovertebral angle (C7 -> tragus vs horizontal) is normal in
+both models (~70 deg, drawing ~63 deg; forward-head posture < ~50), so the head is not "poking"; the chest is in the wrong place under it.
+
+Likely cause: two frames glued together. The head is placed rigidly by stylize.SIM (J_MH -> J_FIN, fitted to the face drawings), the body by
+fit_body's per-bone shears onto Jade's r12 spine (Spine2 z -0.012, Neck z +0.026, Head z +0.017); the MPFB male ribcage is deeper and sits
+forward of that spine line (fit_body only moves it back torso_dy 13 mm / neck_dy 12 mm), and the neck shear bridges the gap diagonally.
+Later steps keep it: xmc5 front-only depth rescale, and the round-3 transplant's neck-ring scale + per-joint Procrustes onto the same skeleton.
+Charlie inherits the same fit. Fix direction (for the Max clothes agent): move the upper torso back ~4-5 cm under the neck (or the neck base/
+shoulder joints forward), i.e. re-derive the skeleton from the body rather than squeezing the body onto Jade's skeleton (section 4).
