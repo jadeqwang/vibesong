@@ -10,6 +10,12 @@
   uniforms ear_lo/ear_hi (<0 = off) give the profile EAR card (kind 1, atlas x>11000) its own fade; set per look
   "JadeLashPaintB": {"ear_lo":.94,"ear_hi":.97}. Running: neutrality check (pr_neutral vs r_aw4w), pop strips sh_pop (66-84, 98-114 step 2)
   pop_xm07 vs pop_xm07e.
+- (3) RESULT: patch is neutral (aw4w re-render maxdiff <=1 on 5 views). Actual base switch is at ~80-82 deg (card normals not exactly
+  +-x). Crossfade ear_lo .94/.97 spreads it to 78-82 but frame 80 shows a DOUBLE EAR (card + mesh ghost) -> rejected: a dissolve turns a
+  pop into a visible still glitch. Not pursued further (would need mesh ear and card to agree in shape).
+- (4) RESULT: flat-grey Body probe (pr_grey, glb/code_bcw_aw4w.glb) at 120-150: shelf, diagonal line and dark smudge all GONE -> A5 is
+  Body PAINT. Fix xm09 = xm07 + backfix.py (hand ellipses in R120/L120 crops -> texels via uv maps, frozen data/backmask.npz (binary,
+  not committed; backfix.py rebuilds it if missing), smooth reference). Rendering pr_xm09.
 - (2) A9 measured on R090: 3D skin behind the helix is 7-10% darker than the card rim; tongue region matches (ratio ~1); in front 3D is
   6% lighter. Low value; try after (3).
 - Best candidate tag: xm06 (JUDGED: whole head 2-1-27 = invisible/no loss, 2x crops 21-1-8) = aw4w -> captail -> rootfix -> cardtail; full recipe in recipe.sh. Earlier: xm03 = 'cd work/max_r1; .venv/bin/python tmp/collab_ear/captail.py aw4w xm03 r0=.075 r1=.095 ring=2 a2=.4 z0=-.025 z1=-.005'
