@@ -26,5 +26,14 @@ for spec in "jade:Jade:work/jade_r15/metric/out:assets/concepts/jade_turn_r2" "m
     fi
   fi
 done
+# Jade bun variant (concept turnaround, not modelled yet): r2 drawing | bun v2 drawing
+B=assets/concepts/jade_turn_r2_bun; BJS="window.BUN=["
+for v in head_front head_q34_l head_q34_r head_profile_l head_profile_r head_back head_high_front; do
+  [ -f $B/$v.png ] || continue
+  ffmpeg -v error -y -i $B/$v.png -vf scale=640:-2 -q:v 3 $P/img/bun_$v.jpg
+  ffmpeg -v error -y -i assets/concepts/jade_turn_r2/$v.png -vf scale=640:-2 -q:v 3 $P/img/bun_r2_$v.jpg
+  BJS="$BJS'$v',"
+done
+JS="$JS];$BJS"
 echo "$JS];window.FACES_UPDATED='$(date '+%b %d %H:%M')';" > $P/faces.js
 cat $P/faces.js
