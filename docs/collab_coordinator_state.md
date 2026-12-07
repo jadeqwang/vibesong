@@ -25,3 +25,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Max clothes phase 1 DONE (callout b, questions M1-M8 on approvals page v1). Waiting for Jade. Bust issue (M7) needs coordinator if (a).
 - Charlie clothes phase 1 DONE (callout v1, questions C1-C9 on approvals page v2). Waiting for Jade. C8 collar overlap needs coordinator.
 - Charlie ears DONE: candidate xc09 (whole head 39-1-5, 2x 27-0-19, 39/39, +.0016 max). Recipe in checkpoint COLLAB line. Coordinator to deliver; re-run xc_apply.py on top of Astra fringe glb if that lands first.
+- Max ears round 1: candidate xm06 (2x ear crops 21-1-8, whole head 2-1-27 = changes too small to see at head scale, 39/39, LPIPS improves). Sent back for round 2 (L130 cap block, A9 card tone, A3 card pop, A5 probe). For coordinator: A6 floating skin specks at yaw +-10 (~1 m from head, eye/lash card?), A10 far profile brow card visible from behind at 120 deg (fade has no upper yaw limit).
