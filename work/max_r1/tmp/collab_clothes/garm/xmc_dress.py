@@ -81,6 +81,25 @@ if 'wmode=anchor' not in sys.argv:
         tri[r] = ii[r][np.argmax(ok)] if ok.any() else ii[r][0]
     cpw = trimesh.triangles.closest_point(gb.triangles[tri], X); bcw = np.clip(trimesh.triangles.points_to_barycentric(gb.triangles[tri], cpw), 0, 1)
     J4, W4 = weights_at(tri, bcw / bcw.sum(1, keepdims=True))
+    if 'wsym=0' not in sys.argv:
+        # round 3: one-triangle lookups gave lopsided shoulders (Max's left shoulder top 0.92 LeftArm vs right 0.69 RightArm ->
+        # the left shirt shoulder dropped 2.6 cm more in the A-pose). Smooth the weights over the cloth graph, then average each
+        # vertex with its x-mirror partner (Left<->Right joints swapped).
+        Wd = np.zeros((len(X), NJ))
+        for k in range(4): np.add.at(Wd, (np.arange(len(X)), J4[:, k]), W4[:, k])
+        A = csr_matrix((np.ones(len(T3) * 6), (np.r_[T3[:, 0], T3[:, 1], T3[:, 2], T3[:, 1], T3[:, 2], T3[:, 0]],
+                                                np.r_[T3[:, 1], T3[:, 2], T3[:, 0], T3[:, 0], T3[:, 1], T3[:, 2]])), shape=(len(X), len(X)))
+        A.data[:] = 1.0; deg = np.asarray(A.sum(1)).ravel() + 1e-9
+        for _ in range(3): Wd = 0.5 * Wd + 0.5 * (A @ Wd) / deg[:, None]
+        jn = [g.J['nodes'][j]['name'] for j in g.J['skins'][0]['joints']]
+        sw = lambda n: n.replace('Left', '#').replace('Right', 'Left').replace('#', 'Right')
+        perm = np.array([jn.index(sw(n)) if sw(n) in jn else i for i, n in enumerate(jn)])[:NJ]
+        dm, pm = cKDTree(X * np.array([-1.0, 1.0, 1.0])).query(X)
+        ok = dm < 0.015
+        Wm = Wd[pm][:, perm]
+        Wd[ok] = 0.5 * (Wd[ok] + Wm[ok])
+        J4 = np.argsort(-Wd, 1)[:, :4]; W4 = np.take_along_axis(Wd, J4, 1); W4 /= W4.sum(1, keepdims=True)
+        print('WSYM mirrored', int(ok.sum()), 'of', len(X))
 shirt = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
 gar = []
 for gid, nm in ((shirt, 'MaxShirt'), (1 - shirt, 'MaxJeans')):

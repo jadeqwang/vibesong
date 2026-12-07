@@ -87,3 +87,30 @@ NEXT: judge tally (judge/j2), ROM renders audit/out/xmc22/rom (log audit/run22r.
 - Head proof xmc31: run_audit scored+orbit, maxdiff vs r24x1 (audit/out/xmc31_*_diff.json), score_pair -> scores_head.json, xmc_cells (need 39/39).
 - Next: refit garments onto xmc31 (transfer -> shirtfit sh_out=.012 -> crisp -> straight -> tex -> shoes -> dress BODY=build/xmc31.glb), judge vs xmc23, ROM (audit/rom.json). Guitar on hold.
 - xmc31 head proof (scored): pixel diffs only in frame rows >=936/1024 (chest; profile max 81); 278 metric values, 18 differ, all MediaPipe lm/lm_med, max 0.0023; CELLS 39/39. Orbit render still queued on GPU (bfj076y6h chain) - check audit/out/xmc31_orbit_diff.json.
+- ROUND 3 refit (coordinator: xmc31 approved as working body, on Jade's page): chain on build/xmc31.glb ->
+  xmc_transfer.py build/xmc31.glb garm/xmc_suit_max31.npz -> xmc_shirtfit.py ... garm/xmc_suit_fit31.npz sh_out=0.012 -> xmc_crisp.py build/xmc31.glb garm/xmc_suit_fit31.npz garm/xmc_suit_crisp31.npz -> xmc_straight.py build/xmc31.glb garm/xmc_suit_crisp31.npz garm/xmc_suit_crisp2_31.npz -> xmc_tex.py garm/xmc_suit_crisp2_31.npz garm/tex -> xmc_shoes.py build/xmc31.glb garm/xmc_shoes_max31.npz inflate=0 len_s=1.15 wid_s=1.08 sole=0.018 -> xmc_dress.py build/xmc31.glb garm/xmc_suit_crisp2_31.npz garm/xmc_shoes_max31.npz build/xmc32.glb
+  xmc32 = first dressed build on the male body (7822 tris hidden). CPU posedz similar/cleaner than xmc23. Rendering body set (audit/run32.log). Then: judges (xmc32 vs xmc23), ROM, turntable, head proof on xmc32.
+
+## RESUME (round 3b, current: MPFB male on ITS OWN skeleton; candidate, NOT delivered)
+Coordinator 3b (body_refs/REPORT.md): epaulette = inverted pleat ring from fit_body squeezing MPFB onto Jade's r12 skeleton (joints 0.216 m apart);
+torso ~5 cm in front of the head/neck. Build the body on MPFB's own Mixamo rig; seam in the lower neck; head proof; ROM; sheet. Garment polish paused.
+Also found (round 3, before 3b): shirt shoulders lopsided 2-3 cm in the A-pose = asymmetric shirt WEIGHTS (one-triangle lookups: L .92 vs R .69 Arm);
+ fixed in garm/xmc_dress.py (graph-smoothed + mirror-averaged weights, 'wsym=0' to disable) + garm/xmc_symm.py (geometry mirror) -> tilt 13 px -> 6 px.
+- male/xmc_male_rig.py: MPFB male + mixamo rig + weights -> male/xmc_rig_c.npz (+_settings.json): macros gender 1, age .5, muscle .50, weight .36,
+  asian 1; targets l/r-upperarm-shoulder-muscle-incr .35, measure-shoulder-dist-incr .15.
+- male/xmc_rigbody.py r24x1.glb RIG.npz OUT.glb [z0=1.30 z1=1.36 dy dx split=1]: scale (Neck z - floor)/MPFB Neck z = 0.942, xy-shift so the MPFB
+  neck tube is centred on Max's neck at the seam (+3.9 cm back, dy -0.008 fwd tweak); seam blend z 1.30-1.36 (+ lateral |x|>7-11 cm pure MPFB);
+  weights MPFB (names map 1:1 to the glb skin); body joints moved to MPFB joints; Neck/Head/eyes/HeadTop/Spring_* keep original bits
+  (node TRS + IBM float32 bits) -> head skinning bit-identical. split=1: Body primitive keeps only head+band tris inside its ORIGINAL bbox
+  (Godot quantises in the surface AABB; growing it = 1-3 level face noise, tested xmc40), rest -> new skinned mesh 'MaxBody' (same skin+material).
+- male/xmc_posefix.py OLD.glb NEW.glb IN.json OUT.json: shot pose dicts (written for the T-pose rest) -> new A-pose rest (limbs only; clavicle,
+  spine, neck, head R=I). Verified: limb directions identical (0.0 deg) in all ROM shots. audit/body_x42.json, rom_x42.json.
+- build/xmc42.glb = candidate body. 3D stack (audit/xmc_align3d.py, mm fwd of chest centre @armpit): ear +7 neck +2 (drawing +5/+5; r24x1 -52/-58).
+  audit/xmc_shoulders.py (A-pose): bideltoid 2.06 hh, joints 0.339 m, trapezius 22 deg, neck 0.59 cranium. audit/xmc_inverted.py: rest 0/0 folds (r24x1 56/40).
+  Head proof (scored): face pixel-identical (only 12-29 hair-tip px at 1-2 levels); neck below the jaw + chest change by design; CELLS 39/39;
+  metric rows that include neck pixels move slightly (mean iou +.0002, lpips -.0001, l1 +.0085, dE +.012; lm <=.08 pp).
+- Sheet: audit/xmc42_ba_overlay.jpg (audit/xmc_ba_overlay.py; masks from audit/xmc_stack.py ... _masks.npz). Renders: audit/out/xmc42/{body_x42,rom_x42,orbit}.
+- Skeleton differences vs the shared r12 skeleton (for Godot retarget by name): same 62 joint names/order; body joint POSITIONS = MPFB; rest = A-pose
+  (arms 46 deg down, forearms bent fwd 55 deg rel. to the old rest, legs 9 deg out); Neck/Head unchanged.
+- NEXT: Godot sheet (bodysheet r24x1,xmc31,xmc42,charlie) + shoulder close-ups; report the body milestone; then refit garments onto xmc42
+  (garment scripts read meshes[0] Body only -> need Body+MaxBody combined).

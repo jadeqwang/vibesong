@@ -1,0 +1,135 @@
+# Round 3b: Max's fixed head on a clean MPFB male body WITH THAT BODY'S OWN SKELETON (Mixamo names; MPFB A-pose rest).
+#  - body (below a seam in the lower neck) = MPFB male (male/xmc_male_rig.py npz), uniform scale s = Max Neck z / MPFB Neck z
+#    (about the floor), translated in x/y so the MPFB neck tube (same vertex indices) is centred on Max's neck tube at the seam
+#  - head + upper neck = r24x1 verbatim (positions, normals, weights); seam band z0..z1 (Max z) blends positions + weights;
+#    shoulder/trapezius verts lateral of the neck (|x| > 7-11 cm, z < z1) are pure MPFB (the old pleat ring is not kept)
+#  - skeleton: every body joint moved to the MPFB rig's joint (same transform); Neck/Head/eyes/HeadTop_End/Spring_* untouched,
+#    so the head's global rest (and every head mesh) is unchanged. Node rotations unchanged (rest is still identity-oriented);
+#    the rest pose is now MPFB's A-pose -> shot pose dicts written for the old T-pose rest must go through male/xmc_posefix.py
+#  - bbox of the Body POSITION accessor never grows (Godot quantisation)
+# usage: xmc_rigbody.py IN.glb RIG.npz OUT.glb [z0=1.30 z1=1.36 dy=0 dx=0 base=PATH]
+import sys, json, numpy as np, trimesh
+sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/torso/tools'); import xmc_glb; from xmc_glb import GLB
+sys.path.insert(0, '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/male'); import xmc_skel as xs
+xmc_glb.NC['MAT4'] = 16
+from scipy.spatial import cKDTree
+IN, RIG, OUT = sys.argv[1:4]; P = dict(z0=1.30, z1=1.36, dy=0.0, dx=0.0, base='', grow=0.0, split=1.0)
+for kv in sys.argv[4:]:
+    k, v = kv.split('='); P[k] = v if k == 'base' else float(v)
+g = GLB(IN); pr = g.J['meshes'][0]['primitives'][0]; assert g.J['meshes'][0]['name'] == 'Body'
+A = pr['attributes']; Pg = g.get(A['POSITION']).astype(float); Ng = g.get(A['NORMAL']).astype(float); F = g.get(pr['indices']).reshape(-1, 3)
+Jg = g.get(A['JOINTS_0']).astype(int); Wg = g.get(A['WEIGHTS_0']).astype(float)
+bl = lambda X: np.stack([X[:, 0], -X[:, 2], X[:, 1]], 1); gl = lambda X: np.stack([X[:, 0], X[:, 2], -X[:, 1]], 1)
+V = bl(Pg); NB = 13380
+R = np.load(RIG); M = R['V'].astype(float); rn = list(R['names']); RH = R['heads'].astype(float); RW = R['W'].astype(float)
+sk = g.J['skins'][0]; jn = [g.J['nodes'][j]['name'] for j in sk['joints']]; NJ = len(jn)
+JB = xs.joints_blender(g.J)
+# --- glb -> MPFB base index map (exact positions in the pin's base npz)
+BASE = P['base'] or IN.replace('.glb', '_base.npz')
+Bv = np.load(BASE)['Body/V'].astype(float); dmap, imap = cKDTree(Bv).query(Pg); inb = (imap < NB) & (dmap < 5e-4)
+# --- similarity: scale about the floor, x/y shift from the neck tube at the seam (same base indices in both)
+floor = V[:, 2].min()
+s = (JB['Neck'][2] - floor) / RH[rn.index('Neck')][2]
+Ms = M * s; RHs = RH * s; Ms[:, 2] += floor; RHs[:, 2] += floor
+ring = inb & (V[:, 2] > P['z0'] + 0.01) & (V[:, 2] < P['z1']) & (np.abs(V[:, 0]) < 0.06)
+bi = imap[ring]
+sh = np.r_[(V[ring, :2] - Ms[bi, :2]).mean(0) + np.array([P['dx'], P['dy']]), 0.0]
+Ms = Ms + sh; RHs = RHs + sh
+# --- blend weight per glb vertex: 1 = MPFB, 0 = Max original
+sm = lambda t: (lambda c: c * c * (3 - 2 * c))(np.clip(t, 0, 1))
+z = V[:, 2]
+w = sm((P['z1'] - z) / (P['z1'] - P['z0']))
+lat = sm((np.abs(V[:, 0]) - 0.07) / 0.04) * (z < P['z1'] + 0.005)
+w = np.maximum(w, lat)
+tgt = V.copy(); tgt[inb] = Ms[imap[inb]]
+# unmapped glb verts (head/neck edited after the base, z >= 1.33): displacement from the nearest mapped verts (IDW)
+um = ~inb
+D = np.zeros_like(V); D[inb] = tgt[inb] - V[inb]
+if um.any():
+    kd = cKDTree(V[inb]); dd, ii = kd.query(V[um], k=8); iw = 1 / np.maximum(dd, 1e-4); iw /= iw.sum(1, keepdims=True)
+    D[um] = (D[inb][ii] * iw[:, :, None]).sum(1)
+w[w < 1e-4] = 0
+NV = V + w[:, None] * D
+moved = w > 0
+assert NV[~moved].tolist() == V[~moved].tolist()
+assert (V[moved & (z > P['z1'] + 0.006), :]).size == 0, 'moved above the seam'
+# --- weights: MPFB rig weights (by name) blended with the original by w
+def dense(J4, W4):
+    Wd = np.zeros((len(J4), NJ))
+    for k in range(4): np.add.at(Wd, (np.arange(len(J4)), J4[:, k]), W4[:, k])
+    return Wd
+Wold = dense(Jg, Wg)
+col = np.array([jn.index(n) if n in jn else -1 for n in rn]); assert (col >= 0).all(), 'rig bone missing in the glb skeleton'
+Wm = np.zeros((len(V), NJ)); Wb = np.zeros((NB, NJ)); np.add.at(Wb.T, col, RW.T)
+Wm[inb] = Wb[imap[inb]]
+if um.any(): Wm[um] = (Wm[inb][ii] * iw[:, :, None]).sum(1)
+Wn = w[:, None] * Wm + (1 - w[:, None]) * Wold
+J4 = np.argsort(-Wn, 1)[:, :4]; W4 = np.take_along_axis(Wn, J4, 1); W4 /= W4.sum(1, keepdims=True)
+J4[~moved], W4[~moved] = Jg[~moved], Wg[~moved]
+# --- normals: area-weighted, welded by position, only for moved verts
+key = np.unique(np.round(NV, 6), axis=0, return_inverse=True)[1].ravel()
+fn = np.cross(NV[F[:, 1]] - NV[F[:, 0]], NV[F[:, 2]] - NV[F[:, 0]])
+acc = np.zeros((key.max() + 1, 3))
+for c in range(3): np.add.at(acc, key[F[:, c]], fn)
+NN = acc[key]; NN /= np.maximum(np.linalg.norm(NN, axis=1, keepdims=True), 1e-12)
+Nn = Ng.copy(); Nn[moved] = gl(NN[moved])
+# --- write mesh. split=1 (default): the Body primitive keeps ONLY the triangles that touch the head/neck band (all verts w < 1),
+# positions inside its ORIGINAL bbox (Godot quantises positions in the surface AABB: same box -> head bit-identical);
+# every triangle with a pure-MPFB vertex goes to a new skinned mesh 'MaxBody' (same skin + same material), seam verts duplicated.
+Pn = gl(NV).astype('<f4'); Pn[~moved] = Pg[~moved].astype('<f4')
+lo, hi = Pg.min(0).astype('<f4'), Pg.max(0).astype('<f4')
+pa = A['POSITION']; mn, mx = g.J['accessors'][pa]['min'], g.J['accessors'][pa]['max']
+if P['split']:
+    pure = w >= 1 - 1e-6
+    tb = ~pure[F].any(1); Fb, Fm = F[tb], F[~tb]
+    ref = np.unique(Fb); Pb = Pg.astype('<f4').copy(); Pb[ref] = Pn[ref]
+    grew = (Pb.min(0) < lo) | (Pb.max(0) > hi); Pb = np.clip(Pb, lo, hi)
+    g.put(pa, Pb); g.J['accessors'][pa]['min'], g.J['accessors'][pa]['max'] = mn, mx
+    ia = pr['indices']; g.J['accessors'][ia]['count'] = int(Fb.size); g.put(ia, Fb.reshape(-1, 1).astype(np.dtype(xmc_glb.CT[g.J['accessors'][ia]['componentType']])))
+    um_ = np.unique(Fm); remap = -np.ones(len(V), int); remap[um_] = np.arange(len(um_))
+    UVa = g.get(A['TEXCOORD_0']).astype(float)
+    MAXBODY = dict(name='MaxBody', V=Pn[um_].astype(float), N=Nn[um_], F=remap[Fm], UV=UVa[um_], J=J4[um_], W=W4[um_], material_index=pr['material'])
+else:
+    grew = (Pn.min(0) < lo) | (Pn.max(0) > hi)
+    if P['grow']:   # bigger box: head quantisation changes (round 3b test: 1-3 levels in the face, metric rows move) -> not used
+        g.put(pa, Pn)
+    else:
+        Pn = np.clip(Pn, lo, hi); g.put(pa, Pn); g.J['accessors'][pa]['min'], g.J['accessors'][pa]['max'] = mn, mx
+    MAXBODY = None
+g.put(A['NORMAL'], Nn.astype('<f4')); g.put(A['JOINTS_0'], J4.astype('u1')); g.put(A['WEIGHTS_0'], W4.astype('<f4'))
+# --- skeleton: move body joints to the rig (global translation only), recompute local TRS + inverse bind matrices
+KEEP = {'Neck', 'Head', 'LeftEye', 'RightEye', 'HeadTop_End'}
+Gm = xs.node_globals(g.J); N = g.J['nodes']; par = {c: i for i, n in enumerate(N) for c in n.get('children', [])}
+newG = {i: Gm[i].copy() for i in Gm}
+for k, j in enumerate(sk['joints']):
+    n = jn[k]
+    if n in KEEP or n not in rn: continue
+    p = RHs[rn.index(n)]; newG[j][:3, 3] = gl(p[None])[0]
+# Spring_* (unweighted strap helpers) and the head bones keep their global rest; recompute every joint's local from globals
+order = list(sk['joints'])
+for j in order:
+    if j in par:
+        L = np.linalg.inv(newG[par[j]]) @ newG[j]
+    else:
+        L = newG[j]
+    if np.array_equal(newG[j], Gm[j]) and (j not in par or np.array_equal(newG[par[j]], Gm[par[j]])): continue   # untouched: keep original bits
+    N[j]['translation'] = [float(x) for x in L[:3, 3]]
+    Rm = L[:3, :3]; assert np.allclose(Rm, Gm[j][:3, :3] if j not in par else (np.linalg.inv(Gm[par[j]]) @ Gm[j])[:3, :3], atol=1e-5)
+ibm_a = sk['inverseBindMatrices']; IB = g.get(ibm_a).reshape(-1, 4, 4)
+# check the old IBMs are inv(global) (column-major)
+assert np.allclose(IB[jn.index('Head')].T, np.linalg.inv(Gm[sk['joints'][jn.index('Head')]]), atol=1e-4)
+IBn = np.array([np.linalg.inv(newG[j]).T for j in sk['joints']])
+same = [k for k, j in enumerate(sk['joints']) if np.array_equal(newG[j], Gm[j])]
+IBn[same] = IB[same]                      # unchanged joints keep their ORIGINAL float32 IBM bits (head skinning bit-identical)
+g.put(ibm_a, IBn.reshape(-1, 16).astype('<f4'))
+g.save(OUT)
+if MAXBODY is not None:
+    import xmc_glbappend2 as ga; ga.append(OUT, OUT, [MAXBODY])
+# --- report
+fn0 = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+JBn = {jn[k]: bl(newG[j][None, :3, 3])[0] for k, j in enumerate(sk['joints'])}
+rep = dict(maxbody_tris=(0 if MAXBODY is None else int(len(MAXBODY['F']))), body_tris_kept=(int(len(F)) if MAXBODY is None else int(len(Fb))), params=P, scale=float(s), shift_xy=sh[:2].round(4).tolist(), mapped=int(inb.sum()), moved=int(moved.sum()),
+           zmax_moved=float(z[moved].max()), max_disp=float(np.linalg.norm(NV - V, axis=1).max()), bbox_clipped=grew.tolist(),
+           joints={n: np.round(JBn[n], 4).tolist() for n in ('Hips', 'Spine2', 'Neck', 'Head', 'LeftShoulder', 'LeftArm', 'RightArm', 'LeftForeArm', 'LeftUpLeg', 'LeftFoot')},
+           shoulder_joint_spacing=float(JBn['LeftArm'][0] - JBn['RightArm'][0]), kept_bones=sorted(KEEP))
+json.dump(rep, open(OUT.replace('.glb', '_rigbody.json'), 'w'), indent=1); print('RIGBODY', json.dumps(rep)[:900])
