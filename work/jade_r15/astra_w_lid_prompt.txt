@@ -1,0 +1,22 @@
+New single problem on Jade's EYES (approved full access for Jade's eyes, 2026-12-05). Much has changed since your last session: read the newest lines of engine/checkpoints/jade_char_r15.md (r32 and r33 rounds) and docs/astra_queue.md item 4 (full Opus history and tallies) first.
+
+START BUILD: r33x6 (pinned; build/jade_r15.glb + build/jade_r15_look.json; recipe work/jade_r15/tmp/r33_lead/recipe.sh).
+
+THE PROBLEM (yaw 74-100, both sides, pitch -15/0/+15, neutral and blink):
+(a) a temporal notch / stepped Body lid edge at the upper-outer corner of the eye opening at yaw 77-83 (a cards-off probe shows it is Body geometry);
+(b) a faint horizontal line at the lining/eyeball boundary (skin_fill and a wider uv box did not remove it);
+(c) a pale socket-wall flap and a dark iris bracket on the side card at yaw 95-100;
+(d) a small yellow speck under the front eye corner (not yet identified).
+Opus r32e1/r32e2 lost or split (15/32 x2; 13/24, 15/24, lost at yaw 83). r33's judges also named the profile eyeball reading as a glossy sphere, and the far eye at the 60-66 deg hand-over.
+
+TASK: fix (a)-(d) and, if within reach, the glossy-sphere profile eyeball, keeping 39/39 and scored LPIPS (+.002 max). Ruling: her ear stays in place; no pore grain; hair is hair, skin is skin.
+- Use your own tags (aJ*) in work/jade_r15/tmp/astra_lid/.
+- Patch only an isolated copy of the Godot project.
+- Don't write build/jade_r15.glb or the page glb.
+- Hand back a candidate tag, a recipe, a dense still sheet (yaw 74-100 every 1-2 deg x 3 pitches, 2x zoom, next to r33x6) and a position-balanced blind pack for Opus to judge and deliver.
+
+Write "Astra lid <time> - HANDOFF:" lines to engine/checkpoints/jade_char_r15.md early and often. Finish with work/jade_r15/ASTRA_LID_REPORT.md and touch work/jade_r15/astra_lid.done.
+Rules:
+- GPU lock /tmp/vibesong-gpu.lock (godot/render.sh takes it itself; don't wrap it).
+- Godot no_focus, --position 7680,2160.
+- Own outputs only. No real photos.
