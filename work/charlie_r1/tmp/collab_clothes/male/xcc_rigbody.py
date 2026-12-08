@@ -20,7 +20,7 @@ xcc_glb.NC['MAT4'] = 16; xcc_glb.CT[5121] = 'u1'
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
 IN, RIG, OUT = sys.argv[1:4]
-P = dict(z0=1.28, z1=1.33, ra0=1.33, ra1=1.36, dx=0.0, dy=0.0, dz=0.0, smooth=80.0, lat=1.0, grow='', untangle=60.0, dock=0.0, hc=1.36, pmax=8.0, lam=0.0005, ty=0.0, uvres=0.0, uv_lo=1.27, uv_x=0.11)
+P = dict(z0=1.28, z1=1.33, ra0=1.33, ra1=1.36, dx=0.0, dy=0.0, dz=0.0, smooth=80.0, lat=1.0, grow='', untangle=60.0, dock=0.0, hc=1.36, pmax=8.0, lam=0.0005, ty=0.0, uvres=0.0, uv_lo=1.27, uv_x=0.11, blend=0.03, radial=0.0, rad_lo=0.0, nsmooth=0.0, ns_lo=1.29, ns_x=0.10)
 for kv in sys.argv[4:]:
     k, v = kv.split('='); P[k] = v if k == 'grow' else float(v)
 GROW = {int(x) for x in str(P['grow']).split(',') if x != ''}   # primitives allowed to grow their bbox (body/neck surfaces, NOT the face skin)
@@ -52,7 +52,7 @@ DOCK = None
 if P['dock']:   # rigid docking (Jade 12-07): MPFB neck cross-section loop matched to Charlie's neck ring at y=hc
     sys.path.insert(0, '/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/dock'); from necklib import neck_loop
     from scipy.spatial.transform import Rotation as Rot
-    Bf = np.load(IN.replace('.glb', '_base.npz')); Fb = Bf['Body/tri']; Fh = Fb[(Fb < NB).all(1)]
+    Bf = np.load(IN.replace('.glb', '_base.npz')); Fb = Bf['Body/tri']; Fh = np.load('/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/male/hm08_tris.npy')   # MPFB's own hm08 triangles
     lc = neck_loop(Bv, Fb, P['hc']); lc2 = neck_loop(Bv, Fb, P['hc']+0.01); ax_c = lc2['c']-lc['c']; ax_c /= np.linalg.norm(ax_c)
     piv = neck_loop(M, Fh, 1.32)['c']; best = None
     for a in np.arange(-P['pmax'], P['pmax']+1e-9, 1.0):
@@ -82,6 +82,33 @@ if um.any():   # verts not in the MH base (Charlie's edited/extra head geometry)
     kd = cKDTree(V[inb]); dd, ii = kd.query(V[um], k=8); iw = 1/np.maximum(dd, 1e-4); iw /= iw.sum(1, keepdims=True)
     D[um] = (D[inb][ii]*iw[:, :, None]).sum(1)
 w[w < 1e-4] = 0
+RADIAL = None
+if P['dock'] and P['radial']:   # band verts: radial (same height, same angle) projection onto the docked MPFB surface, no index shear
+    import trimesh
+    Fh2 = Fh
+    tm = trimesh.Trimesh(Ms, Fh2, process=False)
+    rlo = P['rad_lo'] if P['rad_lo'] > 0 else P['z0']-0.02
+    band = (y > rlo) & (y < P['z1']+0.006) & (np.abs(V[:, 0]) < 0.09)
+    ysb = np.arange(rlo-0.01, P['z1']+0.02, 0.005)
+    def czs(VV, FFF):
+        o_ = []
+        for yy in ysb:
+            try: o_.append(neck_loop(VV, FFF, yy, xmax=0.09)['c'][2])
+            except Exception: o_.append(np.nan)
+        o_ = np.array(o_); ok_ = ~np.isnan(o_); return np.interp(ysb, ysb[ok_], o_[ok_])
+    czc = czs(V, F)   # Charlie axis (use the same axis for both: rays from Charlie's neck axis)
+    Xb = V[band]; czb = np.interp(Xb[:, 1], ysb, czc); th = np.arctan2(Xb[:, 0], Xb[:, 2]-czb)
+    org = np.c_[np.zeros(len(Xb)), Xb[:, 1], czb]; dr = np.c_[np.sin(th), np.zeros(len(Xb)), np.cos(th)]
+    loc, ri, ti = tm.ray.intersects_location(org, dr, multiple_hits=True)
+    far = np.full(len(Xb), -1.0); tgt = Xb.copy(); dd_ = np.linalg.norm(loc-org[ri], axis=1)
+    for a_, c_, d_ in zip(ri, loc, dd_):
+        if d_ < 0.12 and d_ > far[a_]: far[a_] = d_; tgt[a_] = c_
+    hitb = far > 0; idxb = np.flatnonzero(band)
+    near = hitb & (np.linalg.norm(tgt-Xb, axis=1) < 0.012)          # neck-wall verts only (jaw underside etc. stay put)
+    a_ = np.clip((Xb[:, 1]-rlo)/0.02, 0, 1); a_ = (a_*a_*(3-2*a_))[:, None]   # index map below rlo -> radial over 2 cm
+    Dr = np.where(near[:, None], tgt-Xb, 0.0); D[idxb[hitb]] = ((1-a_)*D[idxb]+a_*Dr)[hitb]
+    RADIAL = dict(band_verts=int(band.sum()), hit=int(hitb.sum()), near=int(near.sum()), max_mm=round(float(np.abs(tgt[hitb]-Xb[hitb]).max())*1000, 1))
+    print('RADIAL', json.dumps(RADIAL))
 E = w[:, None]*D
 if P['smooth'] > 0:   # harmonic smoothing of the seam displacement inside the band, welded across primitives
     key = np.unique(np.round(V, 6), axis=0, return_inverse=True)[1].ravel(); K = key.max()+1
@@ -94,6 +121,20 @@ if P['smooth'] > 0:   # harmonic smoothing of the seam displacement inside the b
         En = (Adj @ Ek)/deg[:, None]; Ek[free] = En[free]
     E = Ek[key]
 NV = V+E
+if P['nsmooth'] > 0:   # Taubin smoothing of the docked neck wall (no lumps): welded, moved verts with y in ns_lo..z1, |x| < ns_x
+    keyS = np.unique(np.round(V, 6), axis=0, return_inverse=True)[1].ravel(); KS = keyS.max()+1
+    eS = np.r_[np.c_[keyS[F[:, 0]], keyS[F[:, 1]]], np.c_[keyS[F[:, 1]], keyS[F[:, 2]]], np.c_[keyS[F[:, 2]], keyS[F[:, 0]]]]
+    AS = coo_matrix((np.ones(len(eS)), (eS[:, 0], eS[:, 1])), shape=(KS, KS)).tocsr(); AS = ((AS+AS.T) > 0).astype(float)
+    dS = np.asarray(AS.sum(1)).ravel()+1e-9
+    Xs = np.zeros((KS, 3)); np.add.at(Xs, keyS, NV); Xs /= np.maximum(np.bincount(keyS, minlength=KS)[:, None], 1)
+    selk = np.zeros(KS, bool); m_ = (w > 0) & (V[:, 1] > P['ns_lo']) & (V[:, 1] < P['z1']) & (np.abs(V[:, 0]) < P['ns_x'])
+    np.logical_or.at(selk, keyS, m_)
+    allk = np.ones(KS, bool); np.logical_and.at(allk, keyS, (w > 0))   # every copy movable
+    selk &= allk
+    for it_ in range(int(P['nsmooth'])):
+        for lam_ in (0.5, -0.53):
+            L_ = (AS @ Xs)/dS[:, None]-Xs; Xs[selk] += lam_*L_[selk]
+    NV = np.where(m_[:, None], Xs[keyS], NV)
 moved = (w > 0) | (np.abs(E).sum(1) > 0)
 # ---- untangle: folded triangles (per primitive: face normal opposes its vertices' summed normals) in the moved region are
 # relaxed with a welded Laplacian (fold verts + 1-ring), head verts (not moved) fixed, until none are left
@@ -174,11 +215,11 @@ for k, p in enumerate(prims):
         cb_prims.append((k, Fm))
 g.J['meshes'][0]['primitives'] = body_prims
 # CharlieBody: one shared vertex set = union of the moved primitives' verts used by CharlieBody triangles
-cbF, cbV, cbN, cbJ, cbW, cbUV, cbUVS, mats = [], [], [], [], [], [], {}, []
+cbF, cbV, cbN, cbJ, cbW, cbUV, cbUVS, mats = [], [], [], [], [], [], {}, []; cbVo = []; cbPu = []
 base = 0; uvnames = ['TEXCOORD_1', 'TEXCOORD_2', 'TEXCOORD_3', 'TEXCOORD_4']
 for (k, Fm) in cb_prims:
     o = off[k]; A = prims[k]['attributes']; u = np.unique(Fm); remap = -np.ones(len(PP[k]), int); remap[u] = np.arange(len(u))
-    cbV.append(NV[o+u]); cbN.append(Nn[o+u]); cbJ.append(J4[o+u]); cbW.append(W4[o+u])
+    cbV.append(NV[o+u]); cbN.append(Nn[o+u]); cbJ.append(J4[o+u]); cbW.append(W4[o+u]); cbVo.append(V[o+u]); cbPu.append(pure[o+u])
     cbUV.append(g.get(A['TEXCOORD_0'])[u])
     for nm in uvnames:
         cbUVS.setdefault(nm, []).append(g.get(A[nm])[u] if nm in A else np.zeros((len(u), 2)))
@@ -186,7 +227,10 @@ for (k, Fm) in cb_prims:
 CB = dict(name='CharlieBody', V=np.vstack(cbV), N=np.vstack(cbN), J=np.vstack(cbJ), W=np.vstack(cbW), UV=np.vstack(cbUV),
           UVS={nm: np.vstack(v) for nm, v in cbUVS.items()}, prims=cbF)
 UVRES = None
-if P['uvres']:   # neck texture resample (Jade 12-07 docking): CharlieBody neck verts take the ORIGINAL surface's material + all UV sets
+if P['uvres'] == 2:   # neck texture BAKE (see dock/neckbake.py)
+    sys.path.insert(0, '/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/dock'); import neckbake
+    CB, BAKE_PNG, UVRES = neckbake.bake(g, prims, PP, FF, off, V, NV, F, CB, np.vstack(cbVo), P, uvnames, OUT, purev=np.concatenate(cbPu))
+elif P['uvres']:   # neck texture resample (Jade 12-07 docking): CharlieBody neck verts take the ORIGINAL surface's material + all UV sets
     # at the same height and angle around the neck axis (cylindrical lookup), so the head's neck paint continues undistorted
     import trimesh
     sys.path.insert(0, '/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/dock'); from necklib import neck_loop
@@ -265,10 +309,10 @@ same = [kk for kk, j in enumerate(sk['joints']) if np.array_equal(newG[j], Gm[j]
 IBn[same] = IB[same]
 g.put(ibm_a, IBn.reshape(-1, 16).astype('<f4'))
 g.save(OUT)
-ga.append(OUT, OUT, [CB])
+ga.append(OUT, OUT, [CB], images=([('xcc_neckbake', BAKE_PNG)] if P['uvres'] == 2 else ()))
 # ---- report
 JG = {jn[kk]: newG[j][:3, 3] for kk, j in enumerate(sk['joints'])}
-rep = dict(dock=DOCK, uvres=UVRES, folds_before_untangle=nfold0, folds_after=nfold1, untangle_iters=it, params=P, shift=np.round(sh, 4).tolist(), feet_y=float(Ms[:, 1].min()), mapped=int(inb.sum()), moved=int(moved.sum()),
+rep = dict(radial=RADIAL, dock=DOCK, uvres=UVRES, folds_before_untangle=nfold0, folds_after=nfold1, untangle_iters=it, params=P, shift=np.round(sh, 4).tolist(), feet_y=float(Ms[:, 1].min()), mapped=int(inb.sum()), moved=int(moved.sum()),
            body_prims_kept=len(body_prims), charliebody_tris=int(sum(len(f) for f, _ in cbF)), clipped_verts=clipped,
            ymax_moved=float(y[moved].max()), joints={n: np.round(JG[n], 4).tolist() for n in ('Hips', 'Spine2', 'Neck', 'Head', 'LeftShoulder', 'LeftArm', 'RightArm', 'LeftUpLeg', 'LeftFoot')},
            arm_joint_spacing=float(JG['LeftArm'][0]-JG['RightArm'][0]))

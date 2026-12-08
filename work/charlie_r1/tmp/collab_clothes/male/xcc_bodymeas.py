@@ -60,7 +60,14 @@ for r in cams:
                 x = int(hc[0]+side*d*s); a, b = first(body & ~hair, x), first(fig, x)
                 if a is not None and b is not None: dm.append(a); dd.append(b)
             o['L' if side < 0 else 'R'] = round(float(np.median(np.array(dm)-np.array(dd))/s*100), 1) if dm else None
-    if v in ('front', 'back'):
+    if v in ('front', 'back'):   # trapezius slope (deg) between 7.5 and 12.5 cm from the head centre, both sides, model vs drawing
+        tm, td = [], []
+        for sd in (-1, 1):
+            a0, a1 = first(body & ~hair, int(hc[0]+sd*0.075*s)), first(body & ~hair, int(hc[0]+sd*0.125*s))
+            b0, b1 = first(fig, int(hc[0]+sd*0.075*s)), first(fig, int(hc[0]+sd*0.125*s))
+            if None not in (a0, a1): tm.append(np.degrees(np.arctan2(a1-a0, 0.05*s)))
+            if None not in (b0, b1): td.append(np.degrees(np.arctan2(b1-b0, 0.05*s)))
+        o['trap_deg'] = dict(model=round(float(np.mean(tm)), 1) if tm else None, drawing=round(float(np.mean(td)), 1) if td else None)
         shm = np.median([first(body & ~hair, int(hc[0]+sd*d*s)) or 0 for sd in (-1, 1) for d in (0.10, 0.12)])
         shd = np.median([first(fig, int(hc[0]+sd*d*s)) or 0 for sd in (-1, 1) for d in (0.10, 0.12)])
         if v == 'front':

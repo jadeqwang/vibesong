@@ -242,3 +242,19 @@ Method = Max's agent's xmc42-45 (copied tools into male/, renamed xcc_*). Report
 - uvres=1 (xcc_dqu): cylindrical lookup of the original surface material+UVs restores the neck skin, but sawtooth at the collar
   (whole-triangle material switch on tall MPFB tris) + a seam at the band top. NEXT: bake one neck texture (new material
   JadeSkinPaint_XccNeck, own cylindrical UV, colours sampled from the original surface) -> no teeth, no seam.
+- NECK BAKE (uvres=2, dock/neckbake.py): region tris (y>1.27, |x|<.11) get a cylindrical UV + one baked texture sampled from the
+  ORIGINAL surface; source point = lerp(original vertex pos, outermost radial hit, r), r = smoothstep(surface geodesic distance from
+  the verts shared with the kept head tris / blend .02) -> colours equal the head paint on the shared edges (torn edge gone).
+  Shader class per triangle by baked content (skin -> JadeSkinPaint_XccNeck paint shader; shirt-only -> duplicate
+  'Charlie_Charcoal_Proxy' with the bake texture, extras.xcc_neckbake) -> no shading-step zigzag. Outermost-layer ray sampling +
+  skin islands not connected to the head -> shirt (removed shoulder specks). Review png _neckbake_skin.png + json (skinreview.py:
+  paint-class constant fill). Geometry: radial=1 rad_lo=1.305 (band verts projected radially onto the docked MPFB, no index shear;
+  MPFB's own hm08 tris from male/hm08_tris.npy via male/xcc_hm08_tris.py -> axis angle 17.2 -> 0.4 deg, ring rms 4.45 mm),
+  nsmooth=60 (Taubin on the neck wall, folds 0 before untangle).
+- CANDIDATE xcc_dnb = rig_t, dock=1 hc=1.36 pmax=0 lam=0 ty=.016 z0=1.345 z1=1.36 lat=0 smooth=200 grow=1,6 radial=1 rad_lo=1.305
+  nsmooth=60 uvres=2 blend=0.02. SH front -0.6/+0.4 q34 -0.9/+0.7 back -0.5/0.0; chin-sh 6.3 (6.3) nape-sh 6.1 (6.2); folds rest 0.
+  Trapezius: silhouette 6.5-14.3 cm 25.4/26.2 (drawing 26.5/27.3); bodymeas 7.5-12.5 cm 21.3/23.3 (drawing 28.3/26.8); the old
+  "33 deg" was xcc_folds' 3D neck-side->arm-joint metric (dnb 34), neck-dominated, not the silhouette.
+  Neck lean (dock/lean.py, profile silhouette y 1.31-1.355): centre 22.5 deg vs drawing 27.4 (front edge 7.3 vs 6.3) -> not more
+  forward than the drawing. Head proof dn6 (same geometry) CELLS 39/39, first changed row >= 514 (neck only). Sheet view/neck_dnb.jpg.
+- RESUME: report dnb (SendMessage main), commit text; then garment refit onto dnb (XCC_BODY chain, step 7 list in this file).

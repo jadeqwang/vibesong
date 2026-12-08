@@ -16,6 +16,6 @@ for r, v in zip(cams, ['front', 'q34', 'side', 'back']):
         t = g[int(384-(Y0-1.33)*k):int(384-(Y1-1.33)*k), int(384-HW*k):int(384+HW*k)]; tiles.append(cv2.resize(t, (Wd, H)))
     col = np.vstack([np.pad(t, ((0, 4), (0, 4), (0, 0)), constant_values=255) for t in tiles]); cv2.putText(col, v, (6, 22), 0, 0.65, (0, 0, 0), 2); cols.append(col)
 sheet = np.hstack(cols); hdr = np.full((56, sheet.shape[1], 3), 255, np.uint8)
-cv2.putText(hdr, f'Neck join, same world box (y 1.20-1.47 m): rows = drawing | {T} bare skin (flat review colour below the head paint) | {T} as built (proxy paint)', (6, 20), 0, 0.48, (0, 0, 0), 1)
+cv2.putText(hdr, f'Neck join, same world box (y 1.20-1.47 m): rows = drawing | {T} bare skin (shirt removed for review, plain skin fill) | {T} as built', (6, 20), 0, 0.48, (0, 0, 0), 1)
 cv2.putText(hdr, HDR, (6, 44), 0, 0.44, (230, 90, 0), 1)
 cv2.imwrite(OUT, np.vstack([hdr, sheet]), [cv2.IMWRITE_JPEG_QUALITY, 90]); print('SHEET', OUT)
