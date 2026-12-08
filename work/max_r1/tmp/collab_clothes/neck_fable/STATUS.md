@@ -1,3 +1,18 @@
+## FIXED BODY FOR CHARLIE
+- Body glb: work/max_r1/tmp/collab_clothes/neck_fable/build/xmn20.glb (meshes MaxBody + MaxNeckTop; npz build/xmn20_maxbody.npz: V, F, UV, base_idx, J, W;
+  build/xmn20_rigbody.json: joints + "tilt"). Dressed: build/xmn20c.glb (= xmn20 + Opus's build/xmc84T.glb garments).
+- Exact build command (from neck_fable/): ./xmn_build.sh xmn20 zm=1.335 thsig=0.02 pitch=5 pvy=0.0129 pvz=1.36
+  dressed: XMC_HIDE_BELOW=0.105 ./xmn_redress.sh xmn20 $PWD/../build/xmc84T.glb xmn20c ; renders + proofs: ./round2.sh xmn20 xmn20c
+- WHAT CHANGED vs xmn10: the body SHAPE is the same MPFB body. It is now pitched 5 deg nod-down (rotation about +x, Blender frame x right / y back / z up)
+  about the pivot (0, 0.0129, 1.36) = centre of Max's head neck ring, so that the body's up-axis is the head's up-axis. To get the UPRIGHT body back:
+  rotate V and the joints by -5 deg about that pivot (xmn10's build/xmn10_maxbody.npz is that upright body, except the neck strip and 88 stray tris).
+- For Charlie do NOT copy 5 deg: measure Charlie's own head nod first = mean of his solved neutral head cameras (front + q34 pitch, profile |roll|; Max:
+  -6.55, -4.16/-5.06, +5.13/-4.22 -> 5.0) and check it with xmn_stack.py (face IoU at the body cameras must rise). Charlie's drawn neck leans more (27 deg).
+- Also fixed here, needed for any MPFB transplant: xmn_neck.py now drops MPFB HEAD triangles further than 13 cm from the neck axis (nose/brow/chin);
+  xmn10 hid 88 of them inside Max's nose, a pitched body pushes 855 through the face (skin patches over eyes and mouth).
+- Body shots of a pitched build: xmn_tiltshots.py IN.json OUT.json BUILD_rigbody.json cam (camera tilted with the body). Never un-tilt by posing Hips for
+  Godot (hid the eye cards before the junk-tri fix; untested since). Head-proof shots: mode head. CPU class maps (xmn_stack.py): mode pose.
+
 # neck_fable (Fable): Max neck dock, tags xmn*
 
 ## Approach (2026-12-07)
@@ -53,3 +68,63 @@ Pending: j2 tallies, audit/proof_xmn7.log CELLS, final report. Commit: git add -
   male/xmc_tbody.py / xmc_redress.py read the OLD maxbody.npz fields (idx, V0, moved...) -> need a small adapter before redressing on xmn10.
 ## RESUME
 DONE. Candidate build/xmn10.glb awaiting coordinator/Jade review. Nothing pending.
+
+# ROUND 2 (2026-12-07 late): head/body STACK (Jade: "Max's head and body could be better aligned where the head meets the body")
+## Measure (tools: xmn_stack.py = head-anchored 4-view stack at the solved body cameras; xmn_axis.py = 3D sagittal midline)
+- xmn_stack.py GLB OUT_PREFIX label POSE.json: anchors the model's FACE skin on the drawn face (translation, IoU), then measures neck / shoulder row /
+  chest row / waist centres + front/back edges, cm, model minus drawing (+ = image right; side view + = BACK). Use audit/body_x63.json (xmn skeleton pose).
+- BEFORE (xmc70 dressed, side view): face anchor needs the model head moved 17 px (3.1 cm) BACK and 11 px up to sit on the drawn face at the body
+  camera; then torso vs head: shoulder row +2.7 cm back, chest +1.7, ribs +1.4, waist +0.1; collar top 2.9 cm higher than drawn. Bare xmn10: sho +1.7,
+  chest +1.5, neck (narrowest row) +3.9 back. Side rows (bare, head-anchored): drawn neck 880..930 px, model 893..945 = 2.3 cm back; drawn face line
+  brow->chin 21.5 deg, model 27.8 deg (model head nodded ~6 deg). Front/back views: centred within 0.6 cm (no left-right problem).
+- 3D (xmn_axis.py xmn10): neck z 1.28-1.36 centre -19..-10 mm, chest centre -6 mm, neck itself leans only 6 deg -> the BODY is upright and stacked;
+  it is the HEAD that is nodded.
+- CAUSE: the fixed head's rest orientation is nodded ~5 deg chin-down relative to the level head of the drawings. Evidence: every solved neutral HEAD camera
+  compensates for it (audit/scored.json: head_front pitch -6.55, q34 pitch -4.16/-5.06, profiles ROLL +5.13/-4.22 = mean 5.0 deg); posing Head -6 deg
+  (chin up) at the body cameras raises the face IoU in all 3 face views (front .722->.750, q34 .826->.854, side .707->.755) and brings shoulder/chest to
+  +0.6/+0.4 cm. The body was stood world-upright under that nodded head (r24x1 and every xmc/xmn body), so at a level body camera the face tips down
+  and forward, the head's own rigid neck tube swings back at its base and the torso docks ~2 cm behind where the drawing has it.
+- FIX (plan): pitch the body + skeleton 5 deg under the fixed head about the head's neck-ring centre (xmn_rigbody.py pitch=), re-dock with xmn_neck.
+  The head bytes/cameras stay as they are (head proof unchanged); the glb's rest then leans 5 deg in world: body shots/game add the inverse on Hips
+  (xmn_tiltshots.py converts shot pose dicts), delivery = one root rotation (or bake + rotate the head cameras).
+## RESUME
+In progress: add pitch= to xmn_rigbody.py -> build xmn20 -> xmn_stack (converted pose) -> proof.sh -> redress with build/xmc70T.glb (garments reused,
+skin matrices x tilt^-1) -> sheets. Nothing built yet.
+- xmn20 BUILT: ./xmn_build.sh xmn20 zm=1.335 thsig=0.02 pitch=5 pvy=0.0129 pvz=1.36   (pitch 5 deg nod-down about the seam-loop centre C; pivot at the
+  under-jaw attach ring (default) lifted the body 6 mm, so the pivot is given). Body primitive: POSITION/UV/J/W/indices/morph targets/bbox byte-identical
+  to xmn10, normals identical on used verts; MaxNeckTop identical; IBM bits kept for Neck/Head/eyes. Folds 6 = the fixed-head ones (same as xmn10).
+  Dock strip gap max 10 mm (xmn10 6.9), warp max 21 mm (22.6).
+- xmn_tiltshots.py IN OUT RIGBODY.json mode: cam (Godot body shots: camera tilted with the body; posing Hips hid the eye cards), pose (CPU xmn_stack),
+  head (head-proof shots: limb poses conjugated only). xmn_redress.sh XMN_TAG DRESSED_T.glb OUT_TAG: reuses a dressed T proxy (garments unchanged, the
+  body in its own frame is the xmn10 body), un-posing matrices x tilt^-1. Dressed candidate build/xmn20c.glb = xmn20 + build/xmc84T.glb (Opus's newest:
+  collar fix, sneakers; XMC_HIDE_BELOW=0.105).
+- round2.sh BARE DRESSED [steps body base proof dressed] -> audit/r2_BARE.log. Don't pkill -f with a pattern that is in your own command line (killed my shell).
+- Stack after (CPU, xmn_stack, pose mode): side face IoU .707 -> .758; dressed xmc70 -> xmn20c: neck +1.3 -> +0.4, shoulder row +2.7 -> +1.2..1.6, chest +1.7 -> +0.6,
+  ribs +1.4 -> +0.4 cm (+ = body behind the drawing's, relative to the face).
+## RESUME
+Running: ./round2.sh xmn20 xmn20c (log audit/r2_xmn20.log; GPU gate is slow, 3 collab agents queue). Then: ./round2.sh xmn20 xmn20c body (cam-mode body
+shots), audit/stack_sheet.py -> audit/xmn20_stack_jade.jpg, FIXED BODY FOR CHARLIE block at the top, commit text.
+- BUG found + fixed (cost 40 min): first xmn20 renders had skin patches over the eyes/nose/mouth = 855 MPFB head triangles (never cut: > 13 cm from the
+  neck axis) pushed through the face by the pitch. xmn_neck.py drops them now (info head_junk_tris_dropped). xmn21 = unpitched control with the same code.
+- xmn20 = CANDIDATE (bare). Head proof (audit/r2_xmn20.log; shots audit/scored_xmn20.json = scored_x63 with conjugated limb poses):
+  CELLS 39/39; lpips front .0406, q34 .0539/.0564 (= xmn10). Head pixels (rows < 450, all 13 shots): IDENTICAL to the pin r24x1 (0 px). NB xmn10/xmc55 were
+  NOT identical to the pin there (384-793 px per shot, mostly 1 level, hair edges up to 66): float32 rounding of the bone chain puts their head 1 ulp
+  (1.2e-7 m) off; xmn20's chain happens to round like r24x1's (float32 emulation agrees). Not shadows/SSAO (tested, same counts). A param change re-rolls
+  this: re-check `r24x1 vs TAG rows<450` after every rebuild (or nudge the Neck local translation by an ulp until the float32 chain matches).
+- xmn20c = xmn20 + xmc84 garments (drawn collar, sneakers, jeans; reused through xmn_redress.sh, no chain rerun). Garment head proof: pixel diff vs bare
+  xmn20 = 0 above the collar line in all 13 shots (<= 7 px > 8 below it outside the cloth mask; audit/xmn20c_headproof_pixels.json);
+  UNMASKED 39/39, MASKED 39/39 (front .0403, q34 .0539/.0564).
+- STACK numbers (xmn_stack.py, dressed, head-anchored, cm, + = body behind the drawing's in the side view), xmc84 (same clothes, old body) -> xmn20c:
+  side: shoulder row +2.3 -> +1.0, chest +1.7 -> +0.5, ribs +1.4 -> +0.05, neck (narrowest skin row) +3.9 -> +2.8; face-anchor IoU .707 -> .748;
+  face shift needed at the body camera 3.1 cm -> (camera now follows the body); front: face 15 px low -> 3 px; front/back centring unchanged (<= 0.5 cm).
+  q34 shoulder/chest numbers are dominated by the arm pose (model arms more abducted than drawn) -> not usable; q34 face IoU .826 -> .852.
+  Left over: collar top still ~2.5 cm higher than drawn (neck short by ~2 cm, body_refs REPORT s6; not stretched, Jade's rule), back of the torso ~1 cm deep.
+- Sheet for Jade: audit/xmn20_stack_jade.jpg (drawing + xmn20 only, 4 views; bottom row = model outline on the drawing, faces aligned).
+- Judges j4 (xmc84 vs xmn20c body shots, 4 fresh sonnet, both orders, judge/j4 + judge/j4_key.json): NOT a valid result. All four picked RIGHT overall
+  in both orders (position bias); AB judges 6 views xmn20c / 2 tie, BA judges 3 xmc84 / 4 tie / 1 xmn20c. Record: no judged win; by eye the profile is clear.
+- FOR THE HEAD COORDINATOR (delivery): the rest pose of xmn20 leans 5 deg in world (head kept where the head cameras expect it). Deliver either with one
+  root rotation of -5 deg about x (node above Armature; then rotate the head cameras with it), or keep as is and tilt the body cameras (xmn_tiltshots cam).
+  Old world-level body shots of this head always showed it nodded 5 deg: that was the misalignment.
+## RESUME
+DONE (round 2). Candidate bare build/xmn20.glb, dressed build/xmn20c.glb, sheet audit/xmn20_stack_jade.jpg. Open: valid judges (use zoomed head-and-shoulder
+profile crops, opus), collar height, optional ulp-exact Neck chain. Nothing running.

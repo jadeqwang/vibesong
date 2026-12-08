@@ -176,6 +176,9 @@ def build(V, F, N, UV, Wold, keep, Ms, BF, Wb, atlas, P):
     a2, b2, t2, Fm = clip(zf, BF, zm, False)
     Pm = lerp(B, a2, b2, t2); Wm = lerp(Wb, a2, b2, t2); zfm = lerp(zf[:, None], a2, b2, t2)[:, 0]
     area = np.linalg.norm(np.cross(Pm[Fm[:, 1]] - Pm[Fm[:, 0]], Pm[Fm[:, 2]] - Pm[Fm[:, 0]]), axis=1); Fm = Fm[area > 1e-13]
+    # round 2: MPFB HEAD parts further than 13 cm from the neck axis (nose tip, brow, chin) were never cut (88 tris hidden inside Max's nose in
+    # xmn10; with a pitched body they poke through the face). Nothing of the body is above the cut near the midline: drop them.
+    junk = (Pm[Fm][:, :, 2].max(1) > zm + 0.03) & (np.abs(Pm[Fm][:, :, 0]).mean(1) < 0.14); info['head_junk_tris_dropped'] = int(junk.sum()); Fm = Fm[~junk]
     oncm = (np.abs(zfm - zm) < 1e-9) & (rad(Pm) < 0.12)
     Lg = boundary_loop(Pm, Fm, oncm); Lg = [gp[0] for gp in Lg]; Lp = Pm[Lg]; thL = ang(Lp)
     if ((np.diff(np.unwrap(thL)) > 0).mean() < 0.5): Lg = Lg[::-1]; thL = thL[::-1]

@@ -1,0 +1,118 @@
+{
+ "feet_above_floor_cm": -0.71,
+ "maxbody_tris": 19726,
+ "body_tris_kept": 17394,
+ "params": {
+  "z0": 1.31,
+  "z1": 1.36,
+  "dy": 0.0,
+  "dx": 0.0,
+  "base": "",
+  "grow": 0.0,
+  "split": 1.0,
+  "attach": 1.0,
+  "ra0": 1.37,
+  "ra1": 1.4,
+  "s": 0.9418,
+  "dz": -0.008,
+  "smooth": 0.0,
+  "uvres": 0.0,
+  "uvw": 0.05,
+  "uvd": 0.015,
+  "tzb": 0.0,
+  "loft": 1.0,
+  "smv": 1.0,
+  "tex": "build/xmn20_skin.png",
+  "dock": 0.0,
+  "dockrep": 0.0,
+  "docklam": 0.02,
+  "bridge": 1.0,
+  "zm": 1.335,
+  "thsig": 0.02,
+  "pitch": 5.0,
+  "pvy": 0.0129,
+  "pvz": 1.36
+ },
+ "scale": 0.9418,
+ "shift_xy": [
+  -0.0004,
+  0.0256
+ ],
+ "mapped": 13054,
+ "moved": 9303,
+ "zmax_moved": 1.359357237815857,
+ "max_disp": 0.5337193165640779,
+ "bbox_clipped": [
+  false,
+  false,
+  false
+ ],
+ "joints": {
+  "Hips": [
+   -0.0018,
+   0.0678,
+   0.867
+  ],
+  "Spine2": [
+   -0.0004,
+   0.0956,
+   1.1623
+  ],
+  "Neck": [
+   -0.0002,
+   0.0259,
+   1.313
+  ],
+  "Head": [
+   -0.0002,
+   0.0167,
+   1.4042
+  ],
+  "LeftShoulder": [
+   0.0554,
+   0.0263,
+   1.3157
+  ],
+  "LeftArm": [
+   0.1561,
+   0.0255,
+   1.2543
+  ],
+  "RightArm": [
+   -0.1569,
+   0.0255,
+   1.2543
+  ],
+  "LeftForeArm": [
+   0.3035,
+   0.0421,
+   1.0865
+  ],
+  "LeftUpLeg": [
+   0.0956,
+   0.0872,
+   0.8159
+  ],
+  "LeftFoot": [
+   0.1698,
+   0.1301,
+   0.0759
+  ]
+ },
+ "shoulder_joint_spacing": 0.3130700043916702,
+ "kept_bones": [
+  "Head",
+  "HeadTop_End",
+  "LeftEye",
+  "Neck",
+  "RightEye"
+ ],
+ "tilt": {
+  "pitch_deg": 5.0,
+  "pivot_blender": [
+   0.0,
+   0.0129,
+   1.36
+  ]
+ }
+}

@@ -44,6 +44,17 @@ else:
     bi = imap[ring]
     sh = np.r_[(V[ring, :2] - Ms[bi, :2]).mean(0) + np.array([P['dx'], P['dy']]), 0.0]
 Ms = Ms + sh; RHs = RHs + sh
+TILT = None
+if P.get('pitch'):
+    # round 2 (Fable, 12-07 stack fix): the fixed head's rest is nodded ~5 deg chin-down relative to the drawings' level head (every solved head camera
+    # compensates). Pitch the placed body + its joints by the same angle about the head's neck-ring centre, so the body's up-axis is the head's
+    # up-axis; the head bytes stay. + = nod-down (feet go back). The glb rest then leans by `pitch` in world: un-tilt on Hips (xmn_tiltshots.py).
+    piv = V[ring].mean(0).copy(); piv[0] = 0.0
+    if P.get('pvz'): piv[2] = P['pvz']
+    if P.get('pvy') is not None and 'pvy' in P: piv[1] = P['pvy']
+    a_ = np.radians(P['pitch']); Rx = np.array([[1, 0, 0], [0, np.cos(a_), -np.sin(a_)], [0, np.sin(a_), np.cos(a_)]])
+    Ms = (Ms - piv) @ Rx.T + piv; RHs = (RHs - piv) @ Rx.T + piv
+    TILT = dict(pitch_deg=float(P['pitch']), pivot_blender=[float(x) for x in piv]); print('NECK TILT', json.dumps(TILT))
 DOCK = {}
 if P['dock'] or P.get('dockrep', 0):
     # round 3c "docking": rigid-align the body's neck tube to the head's fixed seam ring (z1..z1+8 mm), point-to-plane ICP with
@@ -308,4 +319,4 @@ rep = dict(feet_above_floor_cm=round(float((Ms[:, 2].min() - floor) * 100), 2), 
            zmax_moved=float(z[moved].max()), max_disp=float(np.linalg.norm(NV - V, axis=1).max()), bbox_clipped=grew.tolist(),
            joints={n: np.round(JBn[n], 4).tolist() for n in ('Hips', 'Spine2', 'Neck', 'Head', 'LeftShoulder', 'LeftArm', 'RightArm', 'LeftForeArm', 'LeftUpLeg', 'LeftFoot')},
            shoulder_joint_spacing=float(JBn['LeftArm'][0] - JBn['RightArm'][0]), kept_bones=sorted(KEEP))
-json.dump(rep, open(OUT.replace('.glb', '_rigbody.json'), 'w'), indent=1); print('RIGBODY', json.dumps(rep)[:900])
+rep['tilt'] = TILT; json.dump(rep, open(OUT.replace('.glb', '_rigbody.json'), 'w'), indent=1); print('RIGBODY', json.dumps(rep)[:900])
