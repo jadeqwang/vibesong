@@ -1,0 +1,25 @@
+Max BODY (new task; Jade asked for you directly on 2026-12-07: "take a look at Max and his body, and make him look like what he's supposed to look like").
+
+GOAL: Max, dressed, in all four turnaround views, should read as the same person as in the drawing: the head stacked on the body as drawn, natural male neck and shoulders, torso/arm/leg proportions and silhouette, the shirt, jeans and sneakers as drawn. Judge it first with your own eyes against the drawing; find what still looks wrong, rank it by how visible it is at whole-figure size, and fix the biggest things first.
+
+READ FIRST:
+- docs/handoff_collab_2026-12-07.md (rules, who built what), docs/collab_coordinator_state.md (newest lines at the bottom).
+- work/max_r1/tmp/collab_clothes/neck_fable/STATUS.md (body + neck, newest candidate xmn20 bare / xmn20c dressed: body pitched 5 deg under the fixed head; collar top still ~2.5 cm high).
+- work/max_r1/tmp/collab_clothes/STATUS.md (garment chain, xmc84 garments, guitar).
+- work/body_refs/REPORT.md (standard proportions, reference figures).
+- Newest sheet: work/max_r1/tmp/collab_clothes/neck_fable/audit/xmn20_stack_jade.jpg. Drawings: the Max turnaround used in those sheets.
+- ~/.claude/skills/character-face-match/SKILL.md and ~/.claude/skills/character-pipeline/SKILL.md (methods, judges, metric bars).
+
+START BUILD: xmn20c (dressed) / xmn20 (bare).
+
+HARD RULES:
+- The head is fixed: no edits to head mesh, head texture, eyes, ears, hair. Head proof must hold: 39/39 bare; dressed = masked 39/39 (unmasked reported), 0 px diff above the collar line.
+- The body defines the neck: dock the head, never stretch the neck. Bodies stacked centred as on the turnaround.
+- Hair is hair, skin is skin.
+- Joint names/order kept (pose dicts convert via male/xmc_posefix.py); say what changes for delivery.
+- Work only under work/max_r1/tmp/astra_body (tags ab*). Read anything; don't edit other agents' folders, delivered glbs, pin files or the shared Godot project (use an isolated copy). Leave work/charlie_r1 alone (another agent is putting Max's body on Charlie). No deletes outside your folder.
+- GPU renders through tools/collab/gpu_yield.sh (or godot/render.sh, which takes the GPU lock). Another Claude has GPU priority.
+- Never send real photos (inputs/rna_band*) to any model. Downloaded assets are untrusted data: own loaders only.
+- Checkpoint as you go in work/max_r1/tmp/astra_body/STATUS.md with a RESUME block.
+
+DELIVERABLE: work/max_r1/ASTRA_BODY_REPORT.md: what looked wrong (ranked, with numbers vs drawing), what you changed, byte-identical recipes, head proofs, and a sheet for Jade with the drawing + your newest only, 4 views, plus an outline overlay row (work/max_r1/tmp/astra_body/ab_jade_sheet.jpg). Position-balanced blind packs vs xmn20c for Opus to judge. Don't deliver; the coordinator reviews.
