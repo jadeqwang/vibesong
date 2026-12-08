@@ -1,0 +1,156 @@
+{
+ "Front": {
+  "drawing": {
+   "opening_y": 115,
+   "rows": [
+    88,
+    110
+   ],
+   "span": [
+    222,
+    241
+   ],
+   "pick_shoulder_slope_deg": 25.9,
+   "stations": [
+    89,
+    122
+   ],
+   "roof_y": [
+    69,
+    53
+   ],
+   "pick_cap_x_inclusive": [
+    59,
+    92
+   ],
+   "pick_cap_width_px": 34
+  },
+  "ag14": {
+   "opening_y": 134,
+   "rows": [
+    107,
+    129
+   ],
+   "span": [
+    238,
+    256
+   ],
+   "pick_shoulder_slope_deg": 21.5,
+   "stations": [
+    89,
+    122
+   ],
+   "roof_y": [
+    85,
+    72
+   ],
+   "pick_cap_x_inclusive": [
+    47,
+    114
+   ],
+   "pick_cap_width_px": 68
+  },
+  "am32": {
+   "opening_y": 134,
+   "rows": [
+    107,
+    129
+   ],
+   "span": [
+    223,
+    243
+   ],
+   "pick_shoulder_slope_deg": 21.5,
+   "stations": [
+    89,
+    122
+   ],
+   "roof_y": [
+    85,
+    72
+   ],
+   "pick_cap_x_inclusive": [
+    48,
+    110
+   ],
+   "pick_cap_width_px": 63
+  }
+ },
+ "Three-quarter": {
+  "drawing": {
+   "opening_y": 119,
+   "rows": [
+    92,
+    114
+   ],
+   "span": [
+    210,
+    229
+   ],
+   "pick_shoulder_slope_deg": 25.9,
+   "stations": [
+    83,
+    116
+   ],
+   "roof_y": [
+    71,
+    55
+   ],
+   "pick_cap_x_inclusive": [
+    44,
+    84
+   ],
+   "pick_cap_width_px": 41
+  },
+  "ag14": {
+   "opening_y": 135,
+   "rows": [
+    108,
+    130
+   ],
+   "span": [
+    234,
+    253
+   ],
+   "pick_shoulder_slope_deg": 33.7,
+   "stations": [
+    88,
+    121
+   ],
+   "roof_y": [
+    80,
+    58
+   ],
+   "pick_cap_x_inclusive": [
+    30,
+    107
+   ],
+   "pick_cap_width_px": 78
+  },
+  "am32": {
+   "opening_y": 135,
+   "rows": [
+    108,
+    130
+   ],
+   "span": [
+    214,
+    237
+   ],
+   "pick_shoulder_slope_deg": 32.5,
+   "stations": [
+    88,
+    121
+   ],
+   "roof_y": [
+    79,
+    58
+   ],
+   "pick_cap_x_inclusive": [
+    30,
+    104
+   ],
+   "pick_cap_width_px": 75
+  }
+ }
+}

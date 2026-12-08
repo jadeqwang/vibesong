@@ -1,0 +1,80 @@
+{
+ "cedar": {
+  "standing_front.png": [
+   "before",
+   "new"
+  ],
+  "standing_q34.png": [
+   "new",
+   "before"
+  ],
+  "standing_side.png": [
+   "before",
+   "new"
+  ],
+  "standing_back.png": [
+   "new",
+   "before"
+  ],
+  "playing_Front.png": [
+   "before",
+   "new"
+  ],
+  "playing_Three-quarter.png": [
+   "new",
+   "before"
+  ]
+ },
+ "spruce": {
+  "standing_front.png": [
+   "new",
+   "before"
+  ],
+  "standing_q34.png": [
+   "before",
+   "new"
+  ],
+  "standing_side.png": [
+   "new",
+   "before"
+  ],
+  "standing_back.png": [
+   "before",
+   "new"
+  ],
+  "playing_Front.png": [
+   "new",
+   "before"
+  ],
+  "playing_Three-quarter.png": [
+   "before",
+   "new"
+  ]
+ },
+ "hazel": {
+  "standing_front.png": [
+   "new",
+   "new"
+  ],
+  "standing_q34.png": [
+   "new",
+   "new"
+  ],
+  "standing_side.png": [
+   "new",
+   "new"
+  ],
+  "standing_back.png": [
+   "new",
+   "new"
+  ],
+  "playing_Front.png": [
+   "new",
+   "new"
+  ],
+  "playing_Three-quarter.png": [
+   "new",
+   "new"
+  ]
+ }
+}

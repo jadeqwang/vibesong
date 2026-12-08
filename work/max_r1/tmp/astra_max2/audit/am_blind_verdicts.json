@@ -1,0 +1,8 @@
+{
+  "standing":"am31 against ah10c",
+  "playing":"am32 against ag14",
+  "order":["standing_front","standing_q34","standing_front_identical","standing_profile","standing_back","playing_front","playing_front_identical","playing_q34"],
+  "flint":[["B",3,"Longer slope into the upper sleeve"],["B",3,"Straighter near shoulder-to-cuff line"],["tie",4,"Same breadth and caps"],["A",3,"More nearly vertical drop in profile"],["A",2,"Smoother rear yoke-to-sleeve turn"],["A",4,"Closer guitar, wrist and headstock heights"],["tie",5,"Same eyes, hands and guitar"],["A",5,"Visible pupils toward fretboard, raised guitar"]],
+  "willow":[["B",4,"More breadth before the shoulder turns into the sleeve"],["A",4,"More gradual slope to the elbow"],["tie",5,"Same breadth, caps, cuffs and stance"],["A",3,"Smoother front of sleeve, shallower armpit crease"],["A",3,"Steadier diagonal from shoulder to cuff"],["B",4,"Raised guitar and fretting hand, farther-out picking elbow"],["tie",5,"Same playing figure and expression"],["B",5,"Irises and lowered upper lids toward fretboard, closer hand height"]],
+  "aspen":[["tie",5,"Equal breadth and rounded caps"],["tie",5,"Same cap fullness and armhole fold"],["tie",5,"Same slope and sleeve width"],["tie",5,"Same rear shoulder and front fold"],["tie",5,"Same yoke and shoulder breadth"],["tie",5,"Same eyes, elbows and guitar"],["tie",5,"Same hands and guitar angle"],["tie",5,"Same gaze, lids and hands"]]
+}

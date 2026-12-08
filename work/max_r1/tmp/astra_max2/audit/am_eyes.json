@@ -1,0 +1,32 @@
+{
+ "drawing": [
+  {
+   "dark_iris_width_pct_of_canthus_span": 31.5,
+   "dark_center_pct_from_left": 74.8
+  },
+  {
+   "dark_iris_width_pct_of_canthus_span": 39.3,
+   "dark_center_pct_from_left": 49.8
+  }
+ ],
+ "ag14": [
+  {
+   "dark_iris_width_pct_of_canthus_span": 0.0,
+   "dark_center_pct_from_left": null
+  },
+  {
+   "dark_iris_width_pct_of_canthus_span": 0.0,
+   "dark_center_pct_from_left": null
+  }
+ ],
+ "am32": [
+  {
+   "dark_iris_width_pct_of_canthus_span": 34.6,
+   "dark_center_pct_from_left": 73.6
+  },
+  {
+   "dark_iris_width_pct_of_canthus_span": 40.1,
+   "dark_center_pct_from_left": 51.0
+  }
+ ]
+}

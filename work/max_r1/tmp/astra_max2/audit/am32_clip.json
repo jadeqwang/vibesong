@@ -1,0 +1,23 @@
+{
+ "clip": "Max Guitar Hold",
+ "channels": 58,
+ "max_joint_error_mm": 2.4468049980160598e-05,
+ "active_optical_shapes": {
+  "Eyes": 1,
+  "MaxFretSclera": 1,
+  "MaxFretIrisRightEye": 1,
+  "MaxFretIrisLeftEye": 1,
+  "MaxFretLidRightEye": 1,
+  "MaxFretLidLeftEye": 1
+ },
+ "shoulders": {
+  "MaxBody": {
+   "vertices": 1351,
+   "max_shoulder_displacement_between_rests_mm": 0.0
+  },
+  "MaxShirt": {
+   "vertices": 1915,
+   "max_shoulder_displacement_between_rests_mm": 0.0
+  }
+ }
+}

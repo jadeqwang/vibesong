@@ -1,0 +1,425 @@
+{
+ "eyes": {
+  "eye_-16_0": {
+   "collar_row": 360,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 3031,
+   "changed_bbox": [
+    264,
+    173,
+    481,
+    223
+   ],
+   "components": [
+    [
+     422,
+     173,
+     60,
+     45,
+     1003
+    ],
+    [
+     264,
+     176,
+     82,
+     48,
+     2026
+    ]
+   ]
+  },
+  "eye_0_0": {
+   "collar_row": 360,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 17,
+   "changed_bbox": [
+    463,
+    174,
+    479,
+    182
+   ],
+   "components": [
+    [
+     463,
+     177,
+     10,
+     6,
+     15
+    ]
+   ]
+  },
+  "eye_24_0": {
+   "collar_row": 360,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 3,
+   "changed_bbox": [
+    429,
+    179,
+    431,
+    180
+   ],
+   "components": []
+  },
+  "eye_-35_0": {
+   "collar_row": 360,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 562,
+   "changed_bbox": [
+    356,
+    173,
+    478,
+    223
+   ],
+   "components": [
+    [
+     441,
+     173,
+     38,
+     35,
+     482
+    ],
+    [
+     380,
+     198,
+     4,
+     6,
+     10
+    ],
+    [
+     357,
+     208,
+     15,
+     14,
+     68
+    ]
+   ]
+  },
+  "eye_-60_0": {
+   "collar_row": 360,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 0,
+   "changed_bbox": [],
+   "components": []
+  },
+  "eye_48_0": {
+   "collar_row": 360,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 415,
+   "changed_bbox": [
+    150,
+    172,
+    336,
+    212
+   ],
+   "components": [
+    [
+     172,
+     172,
+     58,
+     35,
+     399
+    ],
+    [
+     332,
+     200,
+     3,
+     2,
+     4
+    ],
+    [
+     227,
+     209,
+     4,
+     4,
+     6
+    ]
+   ]
+  },
+  "eye_85_0": {
+   "collar_row": 360,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 551,
+   "changed_bbox": [
+    167,
+    172,
+    288,
+    218
+   ],
+   "components": [
+    [
+     167,
+     172,
+     31,
+     47,
+     384
+    ],
+    [
+     259,
+     173,
+     30,
+     26,
+     167
+    ]
+   ]
+  },
+  "eye_-16_12": {
+   "collar_row": 360,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 2502,
+   "changed_bbox": [
+    264,
+    174,
+    481,
+    248
+   ],
+   "components": [
+    [
+     473,
+     174,
+     7,
+     9,
+     27
+    ],
+    [
+     422,
+     179,
+     60,
+     40,
+     736
+    ],
+    [
+     264,
+     209,
+     82,
+     40,
+     1737
+    ]
+   ]
+  },
+  "eye_-16_-12": {
+   "collar_row": 360,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 1696,
+   "changed_bbox": [
+    285,
+    145,
+    467,
+    218
+   ],
+   "components": [
+    [
+     307,
+     152,
+     2,
+     3,
+     4
+    ],
+    [
+     285,
+     156,
+     54,
+     38,
+     1089
+    ],
+    [
+     309,
+     159,
+     2,
+     6,
+     7
+    ],
+    [
+     440,
+     186,
+     28,
+     33,
+     593
+    ]
+   ]
+  }
+ },
+ "match": {
+  "mt_front": {
+   "collar_row": 91,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 6,
+   "changed_bbox": [
+    458,
+    4,
+    461,
+    7
+   ],
+   "components": [
+    [
+     458,
+     4,
+     4,
+     4,
+     6
+    ]
+   ]
+  },
+  "mt_m16": {
+   "collar_row": 88,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 436,
+   "changed_bbox": [
+    382,
+    4,
+    459,
+    22
+   ],
+   "components": [
+    [
+     382,
+     5,
+     30,
+     18,
+     283
+    ],
+    [
+     438,
+     4,
+     22,
+     17,
+     152
+    ]
+   ]
+  },
+  "body_guitar_y+000": {
+   "collar_row": 222,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 17,
+   "changed_bbox": [
+    398,
+    178,
+    438,
+    182
+   ],
+   "components": [
+    [
+     436,
+     179,
+     3,
+     4,
+     6
+    ],
+    [
+     429,
+     180,
+     3,
+     3,
+     5
+    ]
+   ]
+  },
+  "body_guitar_y-016": {
+   "collar_row": 221,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 137,
+   "changed_bbox": [
+    413,
+    178,
+    451,
+    187
+   ],
+   "components": [
+    [
+     413,
+     178,
+     15,
+     10,
+     87
+    ],
+    [
+     441,
+     179,
+     11,
+     8,
+     50
+    ]
+   ]
+  },
+  "body_guitar_y+085": {
+   "collar_row": 219,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 31,
+   "changed_bbox": [
+    314,
+    178,
+    334,
+    186
+   ],
+   "components": [
+    [
+     314,
+     178,
+     6,
+     9,
+     21
+    ],
+    [
+     331,
+     178,
+     4,
+     5,
+     10
+    ]
+   ]
+  },
+  "mt_q24_fret_side": {
+   "collar_row": 92,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 1,
+   "changed_bbox": [
+    400,
+    5,
+    400,
+    5
+   ],
+   "components": []
+  },
+  "body_guitar_y+024_fret_side": {
+   "collar_row": 222,
+   "changed_without_eye_fix": 0,
+   "largest_difference_without_eye_fix": 0,
+   "changed_with_eye_fix": 18,
+   "changed_bbox": [
+    373,
+    179,
+    412,
+    183
+   ],
+   "components": [
+    [
+     409,
+     179,
+     4,
+     2,
+     5
+    ],
+    [
+     373,
+     180,
+     9,
+     4,
+     13
+    ]
+   ]
+  }
+ }
+}

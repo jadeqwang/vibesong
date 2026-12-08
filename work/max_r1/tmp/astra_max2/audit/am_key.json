@@ -1,0 +1,104 @@
+{
+ "flint": {
+  "plate_01.png": [
+   "before",
+   "new"
+  ],
+  "plate_02.png": [
+   "new",
+   "before"
+  ],
+  "plate_03.png": [
+   "new",
+   "new"
+  ],
+  "plate_04.png": [
+   "new",
+   "before"
+  ],
+  "plate_05.png": [
+   "before",
+   "new"
+  ],
+  "plate_06.png": [
+   "new",
+   "before"
+  ],
+  "plate_07.png": [
+   "new",
+   "new"
+  ],
+  "plate_08.png": [
+   "new",
+   "before"
+  ]
+ },
+ "willow": {
+  "plate_01.png": [
+   "new",
+   "before"
+  ],
+  "plate_02.png": [
+   "before",
+   "new"
+  ],
+  "plate_03.png": [
+   "new",
+   "new"
+  ],
+  "plate_04.png": [
+   "before",
+   "new"
+  ],
+  "plate_05.png": [
+   "new",
+   "before"
+  ],
+  "plate_06.png": [
+   "before",
+   "new"
+  ],
+  "plate_07.png": [
+   "new",
+   "new"
+  ],
+  "plate_08.png": [
+   "before",
+   "new"
+  ]
+ },
+ "aspen": {
+  "plate_01.png": [
+   "new",
+   "new"
+  ],
+  "plate_02.png": [
+   "new",
+   "new"
+  ],
+  "plate_03.png": [
+   "new",
+   "new"
+  ],
+  "plate_04.png": [
+   "new",
+   "new"
+  ],
+  "plate_05.png": [
+   "new",
+   "new"
+  ],
+  "plate_06.png": [
+   "new",
+   "new"
+  ],
+  "plate_07.png": [
+   "new",
+   "new"
+  ],
+  "plate_08.png": [
+   "new",
+   "new"
+  ]
+ }
+}
