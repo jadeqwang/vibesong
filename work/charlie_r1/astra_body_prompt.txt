@@ -2,6 +2,8 @@ Charlie BODY + CLOTHES (fresh Astra session; coordinator 2026-12-08; Jade's over
 
 GOAL: Charlie, dressed, in all four turnaround views (front, 3/4, profile, back), should read as the same person in the same outfit as the drawing assets/concepts/charlie_turn_r1/body_turn.png (see that folder's README.md). Judge first with your own eyes at whole-figure scale, then confirm with numbers and blind readers. You have the creative and technical calls below the head.
 
+NOTE: the Opus lead aborted an x30a variant partway and it overwrote the shared garments_mbb20n5w*.npz intermediates in collab_clothes. Re-run the xcc29 build command (in the handoff) into your own folder before building on those files.
+
 STARTING POINT: xcc29 by an Opus lead in work/charlie_r1/tmp/collab_clothes (tags xcc*). Read its STATUS.md, especially the "HANDOFF TO ASTRA" section (build chain, dock/ tools, proof, ROM and judge commands). Sheet: work/charlie_r1/tmp/collab_clothes/view/xcc29_jade.jpg. Charlie wears Max's MPFB body (uniform scale, Charlie skin tone) under the p29x1 head; outfit: charcoal tee, jeans, brown work boots; beige newsboy cap and dark curls are part of the head.
 
 COORDINATOR'S READ of xcc29 vs the drawing, most visible first:
