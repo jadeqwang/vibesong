@@ -1,0 +1,44 @@
+{
+  "linden": {
+    "plate_01.png": [
+      "am32",
+      "am49"
+    ],
+    "plate_02.png": [
+      "am49",
+      "am32"
+    ],
+    "plate_03.png": [
+      "am49",
+      "am49"
+    ]
+  },
+  "mica": {
+    "plate_01.png": [
+      "am49",
+      "am32"
+    ],
+    "plate_02.png": [
+      "am32",
+      "am49"
+    ],
+    "plate_03.png": [
+      "am32",
+      "am32"
+    ]
+  },
+  "chert": {
+    "plate_01.png": [
+      "am49",
+      "am49"
+    ],
+    "plate_02.png": [
+      "am49",
+      "am49"
+    ],
+    "plate_03.png": [
+      "am49",
+      "am49"
+    ]
+  }
+}

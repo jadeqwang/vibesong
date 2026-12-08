@@ -40,8 +40,8 @@ def eyepair(eye):
  for view,box,modelbox,n in [('Front',(407,127,483,157),(195,145,510,245),'eye_0_0'),('Three-quarter',(1018,133,1086,160),(243,152,491,250),'eye_-16_0')]:
   out[view]=(artg.crop(box),Image.open(eye/(n+'.png')).crop(modelbox))
  return out
-def sheet(st,g):
- s=standing(Path('audit')/st/'basebody');G=guitar(Path('audit')/g/'match','full');T=guitar(Path('audit')/g/'match','torso');E=eyepair(Path('audit')/g/'eyes');w=2176;panel=Image.new('RGB',(w,2040),bg);d=ImageDraw.Draw(panel)
+def sheet_base(st,g):
+ s=standing(Path('audit')/st/'basebody');G=guitar(Path('audit')/g/'match','full');T=guitar(Path('audit')/g/'match','torso');w=2176;panel=Image.new('RGB',(w,2040),bg);d=ImageDraw.Draw(panel)
  txt(d,(32,54),'Max  /  Turnaround and guitar hold',44,True)
  txt(d,(32,102),f'Approved drawing and model in each pair   ·   {st} standing   /   {g} playing',22,c=second)
  names=['Front','Three-quarter','Profile','Back']
@@ -56,6 +56,10 @@ def sheet(st,g):
    xx=x+j*519;txt(d,(xx,908),'Drawing' if j==0 else g,20,c=second)
    im=G[v][j];panel.paste(sim(im,310,576),(xx+93,938))
    panel.paste(sim(T[v][j],492,462),(xx,1534))
+ return panel
+
+def sheet(st,g):
+ panel=sheet_base(st,g);w=panel.width;E=eyepair(Path('audit')/g/'eyes')
  # Extend the page for the two native eye comparisons with identical aspect ratios.
  full=Image.new('RGB',(w,2340),bg);full.paste(panel);d=ImageDraw.Draw(full)
  d.line((32,2030,w-32,2030),fill=rule,width=2)

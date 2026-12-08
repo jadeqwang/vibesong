@@ -1,6 +1,8 @@
 # Max against the approved turnaround · 8 December 2026
 
-**am31 standing and am32 playing.** Both dark irises are visible in the guitar three-quarter view, and Max looks toward his fretting hand. The same body and shirt cap serve both poses. The guitar sits higher, its neck follows the angle in the drawing, and the picking cuff covers more of the forearm. The standing shoulder match varies by view. [Jade’s comparison sheet](tmp/astra_max2/am_jade_sheet.jpg) · [Standing GLB](tmp/astra_max2/build/am31.glb) · [Guitar GLB](tmp/astra_max2/build/am32.glb)
+**Current delivery is am31 standing and am49 playing.** The Round 2 eye measurements and blind results are below. [Newest comparison sheet](tmp/astra_max2/am_jade_sheet.jpg) · [Standing GLB](tmp/astra_max2/build/am31.glb) · [Guitar GLB](tmp/astra_max2/build/am49.glb)
+
+**Round 1 baseline was am31 standing and am32 playing.** Both dark irises are visible in the guitar three-quarter view, and Max looks toward his fretting hand. The same body and shirt cap serve both poses. The guitar sits higher, its neck follows the angle in the drawing, and the picking cuff covers more of the forearm. The standing shoulder match varies by view. [Jade’s comparison sheet](tmp/astra_max2/am_jade_sheet.jpg) · [Standing GLB](tmp/astra_max2/build/am31.glb) · [Guitar GLB](tmp/astra_max2/build/am32.glb)
 
 ## Eyes and head
 
@@ -92,3 +94,37 @@ Two fresh readers received the same six comparisons with A and B swapped, plus o
 Both readers preferred the raised guitar in front and the readable gaze in three-quarter. The standing votes favored ah10c five to three. Both readers saw a straighter line from the near shoulder to the cuff on ah10c in three-quarter. I kept am31 for its four-view span and slope fit and the improvement it carries into the playing body. The near three-quarter sleeve still needs the most work.
 
 A fresh replay from ah10c reproduced both published GLBs byte for byte. The model recipe uses the original hair renderer, the shared GPU yield wrapper and the existing no-focus Godot project. The blind plates contain only the approved concept drawings and local model renders. The binaries and review images are local. The recipe, measurements and report are the text deliverables in Git. [Rebuild script](tmp/astra_max2/am_rebuild.sh) · [Verification script](tmp/astra_max2/am_proof.sh) · [Final file hashes](tmp/astra_max2/audit/am_release.sha256)
+
+## Round 2
+
+**am49 clears the beige wedge in the near eye and the broken rim on the far eye in the guitar three-quarter view.** The front retains its continuous upper lash and dark irises. The sheet shows both views at 2× and 4×, with am32 and am49 at the same scale. Each crop comes from a full-frame Godot render at two or four times the original pixel dimensions. Camera target, yaw, orthographic size, lighting and pose match between builds. [Comparison sheet](tmp/astra_max2/am_jade_sheet.jpg) · [Native am32 frames](tmp/astra_max2/audit/am32/detail/) · [Native am49 frames](tmp/astra_max2/audit/am49/detail/)
+
+### Diagnosis and repair
+
+With gaze, lights and camera fixed, hiding am32’s fretting-lid strips removed the hard beige upper band. Hiding its corneal shell exposed the flat, skin-coloured socket backing behind part of the same opening. On the far eye, removing `Lower1` eliminated the outer crescent. Removing `Upper1` and the far fretting-lid tip eliminated the remaining spikes. The front uses a separate painted eye layer, which explains why the same pose had a much cleaner front view. These layer removals reproduced the defects independently of texture filtering or a change to gaze. [Layer isolation](tmp/astra_max2/audit/am40_ablation.jpg) · [Individual far-lid removals](tmp/astra_max2/audit/am46_probe.jpg)
+
+Each eye now has a fitted quarter-view surface carrying the sclera, iris pigment and a tapered lash across the opening. Its depth follows the posed face and eye layers. The three overhanging surfaces at the far corner retract inside the head silhouette during the guitar hold. The original eye-bone aim toward the fretting hand stays in the clip. A trial gave the iris too much joint influence and pulled the lash into a V at ±5° of pitch. The final weighting pins the lid margin and canthi to the head while the iris interior follows the eye. Both irises remain visible through the tested ±5° pitch and ±6° yaw offsets. [Final gaze sweep](tmp/astra_max2/audit/am49_gaze.jpg) · [Surface construction](tmp/astra_max2/am42_eye.py) · [Far-corner adjustment](tmp/astra_max2/am47_canthus.py)
+
+### Measurements
+
+| Three-quarter measurement | Approved drawing | am32 | am49 |
+|---|---:|---:|---:|
+| Near sclera, mean sRGB | 233 / 217 / 206 | 226 / 202 / 185 | 236 / 225 / 216 |
+| Near sclera, median red minus blue, 8-bit levels | 23 | 41 | 19 |
+| Far rim, pixels beyond the one-pixel head-silhouette tolerance | No separate outer rim | 228 | 0 |
+| Near iris, center along the Round 1 transect | 74.8% | 73.6% | 68.0% |
+| Far iris, center along the Round 1 transect | 49.8% | 51.0% | 50.2% |
+
+The model sclera sample covers the same 23 × 9 pixels directly under the near upper lid. All 207 pixels had the same flat beige value in am32. The approved drawing sample covers 5 × 2 pixels at the corresponding location. The far-rim count uses the body-only silhouette with a one-pixel dilation, measured inside the far temporal corner. Iris centers use the original canthus-to-canthus transects. The near iris sits about seven percentage points farther left along that transect than in the drawing. The front opening also remains rounder than drawn. [Sclera, silhouette and image differences](tmp/astra_max2/audit/am49_round2_measurements.json) · [Iris transects](tmp/astra_max2/audit/am49_iris.json)
+
+### Gates and blind review
+
+The standing GLB is the original am31. All four newly rendered standing turnarounds match Round 1 across the entire frame. Standing and guitar each passed **39/39 unmasked and 39/39 masked**, with **0 pixels changed above either collar line** in all 13 canonical views. In the active guitar hold, the front and three-quarter close-ups have zero changed pixels outside the two eye regions. Their full-figure frames differ from am32 by 45 and 391 pixels, respectively, all at the eyes. The original joints, guitar-pose tracks, body, shirt, hands, strap and instrument payloads match am32. I checked the seven playing cameras and nine diagnostic eye views. The inherited side-view limitations at −35° and +48° remain visible. [Fresh standing gates](tmp/astra_max2/audit/am40_standing_gates.log) · [Guitar gates](tmp/astra_max2/audit/am49_gates.log) · [Nine eye views](tmp/astra_max2/audit/am49/eyes/) · [Asset verification](tmp/astra_max2/am49_verify.py)
+
+| Blind eye row | Linden | Mica |
+|---|---|---|
+| Three-quarter | am49, 5/5 | am49, 5/5 |
+| Front | am49, 4/5 | am49, 3/5 |
+| Identical pair | Tie, 5/5 | Tie, 5/5 |
+
+The fresh readers saw opposite A/B assignments. Both cited the clean scleral wedge in three-quarter and the continuous far upper lid in front. The independent control reader tied all three identical pairs. A rebuild from am32 reproduced the published am49 GLB byte for byte. [Blind packs](tmp/astra_max2/blind/am49/) · [Verdicts](tmp/astra_max2/audit/am49_blind_verdicts.json) · [Side assignments](tmp/astra_max2/audit/am49_blind_key.json) · [Round 2 rebuild](tmp/astra_max2/am49_rebuild.sh) · [Current release hashes](tmp/astra_max2/audit/am49_release.sha256)

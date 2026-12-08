@@ -15,4 +15,4 @@ for key,im in ims.items():
   ts=np.linspace(.08,.92,1201);p=np.array(seg[0])+ts[:,None]*np.subtract(seg[1],seg[0]);ix=p.astype(int);f=p-ix
   colors=sum(a[ix[:,1]+y,ix[:,0]+x]*((f[:,0] if x else 1-f[:,0])*(f[:,1] if y else 1-f[:,1]))[:,None] for x in [0,1] for y in [0,1])
   dark=colors.max(1)<90;out[key].append(dict(dark_iris_width_pct_of_canthus_span=round(float(dark.mean()*.84*100),1),dark_center_pct_from_left=round(float(ts[dark].mean()*100),1) if dark.any() else None))
-Path('audit/am_eyes.json').write_text(json.dumps(out,indent=1));print(out)
+Path(sys.argv[2] if len(sys.argv)>2 else 'audit/am_eyes.json').write_text(json.dumps(out,indent=1));print(out)

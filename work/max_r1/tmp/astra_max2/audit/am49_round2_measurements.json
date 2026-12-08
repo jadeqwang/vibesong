@@ -1,0 +1,270 @@
+{
+  "standing_four_views_against_am31": {
+    "body_y+000.png": {
+      "pixels": 0,
+      "bbox": []
+    },
+    "body_y+024.png": {
+      "pixels": 0,
+      "bbox": []
+    },
+    "body_y+085.png": {
+      "pixels": 0,
+      "bbox": []
+    },
+    "body_y+180.png": {
+      "pixels": 0,
+      "bbox": []
+    }
+  },
+  "changes_vs_am32_eyes": {
+    "eye_-16_-12.png": {
+      "pixels": 11461,
+      "bbox": [
+        242,
+        121,
+        499,
+        238
+      ]
+    },
+    "eye_-16_0.png": {
+      "pixels": 10343,
+      "bbox": [
+        240,
+        154,
+        499,
+        234
+      ],
+      "outside_orbits": 0
+    },
+    "eye_-16_12.png": {
+      "pixels": 9455,
+      "bbox": [
+        241,
+        147,
+        499,
+        265
+      ]
+    },
+    "eye_-35_0.png": {
+      "pixels": 772,
+      "bbox": [
+        443,
+        154,
+        492,
+        234
+      ]
+    },
+    "eye_-60_0.png": {
+      "pixels": 0,
+      "bbox": []
+    },
+    "eye_0_0.png": {
+      "pixels": 763,
+      "bbox": [
+        448,
+        155,
+        503,
+        233
+      ],
+      "outside_orbits": 0
+    },
+    "eye_24_0.png": {
+      "pixels": 1222,
+      "bbox": [
+        410,
+        155,
+        486,
+        234
+      ]
+    },
+    "eye_48_0.png": {
+      "pixels": 411,
+      "bbox": [
+        349,
+        156,
+        449,
+        225
+      ]
+    },
+    "eye_85_0.png": {
+      "pixels": 81,
+      "bbox": [
+        264,
+        173,
+        288,
+        185
+      ]
+    }
+  },
+  "changes_vs_am32_match": {
+    "body_guitar_y+000.png": {
+      "pixels": 45,
+      "bbox": [
+        436,
+        175,
+        443,
+        187
+      ]
+    },
+    "body_guitar_y+024_fret_side.png": {
+      "pixels": 62,
+      "bbox": [
+        408,
+        175,
+        420,
+        187
+      ]
+    },
+    "body_guitar_y+085.png": {
+      "pixels": 3,
+      "bbox": [
+        333,
+        178,
+        334,
+        179
+      ]
+    },
+    "body_guitar_y-016.png": {
+      "pixels": 391,
+      "bbox": [
+        409,
+        175,
+        454,
+        190
+      ]
+    },
+    "mt_front.png": {
+      "pixels": 112,
+      "bbox": [
+        454,
+        0,
+        471,
+        22
+      ]
+    },
+    "mt_m16.png": {
+      "pixels": 1363,
+      "bbox": [
+        375,
+        0,
+        464,
+        26
+      ]
+    },
+    "mt_q24_fret_side.png": {
+      "pixels": 170,
+      "bbox": [
+        393,
+        0,
+        417,
+        23
+      ]
+    }
+  },
+  "changes_vs_am32_detail": {
+    "eye_-16_2x.png": {
+      "pixels": 40698,
+      "bbox": [
+        483,
+        308,
+        999,
+        469
+      ]
+    },
+    "eye_-16_4x.png": {
+      "pixels": 161916,
+      "bbox": [
+        967,
+        616,
+        1999,
+        943
+      ]
+    },
+    "eye_0_2x.png": {
+      "pixels": 2854,
+      "bbox": [
+        908,
+        309,
+        1005,
+        471
+      ]
+    },
+    "eye_0_4x.png": {
+      "pixels": 11054,
+      "bbox": [
+        1797,
+        619,
+        2010,
+        950
+      ]
+    }
+  },
+  "quarter_near_sclera": {
+    "drawing": {
+      "box": [
+        1035,
+        148,
+        1040,
+        150
+      ],
+      "count": 10,
+      "mean_rgb": [
+        232.8,
+        217.1,
+        205.6
+      ],
+      "median_red_minus_blue": 23.0
+    },
+    "am32": {
+      "box": [
+        278,
+        194,
+        301,
+        203
+      ],
+      "count": 207,
+      "mean_rgb": [
+        226.0,
+        202.0,
+        185.0
+      ],
+      "median_red_minus_blue": 41.0
+    },
+    "am49": {
+      "box": [
+        278,
+        194,
+        301,
+        203
+      ],
+      "count": 207,
+      "mean_rgb": [
+        235.6,
+        224.6,
+        216.1
+      ],
+      "median_red_minus_blue": 19.0
+    }
+  },
+  "quarter_far_margin_pixels_beyond_one_pixel_body_tolerance": {
+    "am32": 228,
+    "am49": 0
+  },
+  "asset_checks": {
+    "original_buffer_views_checked": 901,
+    "original_mesh_count": 60,
+    "modified_original_buffer": "MaxFretLidLeftEye hold-only POSITION deltas",
+    "new_hold_tracks": [
+      "MaxQuarterLidRightEye",
+      "MaxQuarterLidLeftEye",
+      "Upper1",
+      "Lower1"
+    ],
+    "added_meshes": [
+      "MaxQuarterLidLeftEye",
+      "MaxQuarterLidRightEye"
+    ]
+  },
+  "standing_sha256": "23cb047299d496d25c270043c76b73db14d639454df9b9ddc921d6c4c4501f2f"
+}

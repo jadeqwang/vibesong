@@ -1,0 +1,17 @@
+{
+  "linden": {
+    "plate_01.png": ["B", 5, "B preserves the drawing’s shallow lid openings and the wedge of sclera to the left of each iris. A’s broken socket contours distort both openings."],
+    "plate_02.png": ["A", 4, "The gaze and sclera are closely matched, but A keeps the upper lid of the right-hand eye continuous where B shows a small pale sliver."],
+    "plate_03.png": ["Tie", 5, "Both versions show the same lid slopes, scleral wedges, and rightward gaze at this scale."]
+  },
+  "mica": {
+    "plate_01.png": ["A", 5, "A captures the nearly level upper lid on the left and the rising lid on the right. Both irises sit toward the right, leaving a clear wedge of sclera on the left, as in the drawing."],
+    "plate_02.png": ["B", 3, "Both versions match the gaze and sclera closely. B has a slight edge because the dark upper lid of the right-hand eye stays continuous where A shows a thin light sliver."],
+    "plate_03.png": ["Tie", 5, "The lid contours, exposed sclera, and iris positions look the same in both versions. Both show the same angular breaks along the lower lids."]
+  },
+  "chert": {
+    "plate_01.png": ["Tie", 5, "A and B have the same nearly horizontal upper lid on the viewer’s left and the same rightward gaze."],
+    "plate_02.png": ["Tie", 5, "Both show the same rounded eye openings and iris positions. The drawing has narrower openings."],
+    "plate_03.png": ["Tie", 5, "The lid contours and the amount of white visible to the left of each iris look identical across A and B."]
+  }
+}
