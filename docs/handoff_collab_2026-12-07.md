@@ -44,7 +44,8 @@ Agents (background subagents of the coordinator session; if gone, relaunch from 
   - collar: the far leaf flips up in q34 and side views, and the back band sits a bit high;
   - jeans: back to a straight leg (xmc70 went too wide at the hem);
   - guitar, with a helper agent: Strat at 990 mm, wood retexture, strap, hard-shots hands, Rapier/Jolt strap check, cause of the 110 neck folds in the guitar pose.
-  - Best so far: **xmc84** + guitar **xmg2** (collar flat, straight jeans, White Sneakers, 39/39 unmasked). Next: navy strap (as drawn), clean sneaker texture, stand-top cloth and heel tab, decimate the guitar to <15 MB, own fold counter (not Fable's), judges. Full audit: `audit/xmc_full_audit.sh TAG` (head proof must use audit/scored.json).
+  - Latest built: **xmc87** + **xmg3** (navy strap, guitar decimated). Judges still prefer xmc70 3–1 because the flat collar vanishes at full size; xmg3 scored 6/10 against body_guitar. Next sent: standing collar roll + buttons, curved shirttail, guitar lower at the hip, warmer wood and cream pickguard, strum hand, lace decal.
+  - Earlier: **xmc84** + guitar **xmg2** (collar flat, straight jeans, White Sneakers, 39/39 unmasked). Next: navy strap (as drawn), clean sneaker texture, stand-top cloth and heel tab, decimate the guitar to <15 MB, own fold counter (not Fable's), judges. Full audit: `audit/xmc_full_audit.sh TAG` (head proof must use audit/scored.json).
 - **Charlie clothes (Opus):**
   - tee and jeans refit onto xcc_dnb (round crew neck at the drawn height);
   - WorkBoot fitting (was mid-fit at handoff, `boots/fitboot.py`);
@@ -59,6 +60,7 @@ Agents (background subagents of the coordinator session; if gone, relaunch from 
 - The head moves when the spine is posed, because the spine pivots are new.
 - **New meshes:** MaxBody and MaxNeckTop for Max; CharlieBody for Charlie. Garment scripts need the npz adapters.
 - **Charlie proxy-hide** is a viewer patch: `work/charlie_r1/tmp/collab_clothes/patch/viewer_xcc_hide.patch`. Max's matte look entries also need to go into the delivery look.
+- **File size:** Max's dressed glb is about 72 MB, and 59 MB of it is the delivered head r24x1 (hair, lash and eye textures). Only the head owner can cut it.
 - Spotted outside the collab region:
   - Max: floating skin specks at yaw ±10 (A6);
   - Max: far profile brow card visible from behind at 120° (A10);

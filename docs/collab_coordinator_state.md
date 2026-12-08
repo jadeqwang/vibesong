@@ -75,3 +75,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Launched: FABLE (Max stack fix, new xmn* candidate, then redress with the xmc70 chain; writes "## FIXED BODY FOR CHARLIE" in neck_fable/STATUS.md) and OPUS (Charlie gets MaxBody under p29x1 head, uniform scale only, Charlie skin tone, redress tee/jeans/WorkBoots, rebase onto Fable's fixed body when ready).
 - Superseded: Charlie's own MPFB body xcc_dnb (kept as fallback).
 - Max xmc84/xmg2: collar flat, jeans straight, White Sneakers, guitar on (990 mm, open C, Rapier strap), 39/39 unmasked. Next: navy strap, clean sneakers, decimate guitar, judges. Progress v7.
+- Max xmc87/xmg3: judges prefer xmc70 3-1 (flat collar vanishes at full size); xmg3 6/10 vs body_guitar. Sent: collar roll+buttons, shirttail, guitar lower, wood, strum hand, lace decal. Head textures = 59 MB of 72 MB; noted for head coordinator.
