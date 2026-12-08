@@ -33,7 +33,7 @@ A = csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)); A = ((A + A
 ed = np.sort(e, 1); u, c = np.unique(ed, axis=0, return_counts=True); bnd = np.zeros(n, bool); bnd[np.unique(u[c == 1])] = True
 # ---- A0. longer shirt with a curved shirt-tail hem (drawing: hem near the crotch at centre front/back, higher at the sides)
 PA = verts_of(panel); zh = X[PA, 2].min(); ztop_s = 1.00
-angA = np.arctan2(X[PA, 1], X[PA, 0]); side = np.abs(np.cos(angA)) ** 2
+angA = np.arctan2(X[PA, 1], X[PA, 0]); side = np.abs(np.cos(angA)) ** P.get('hem_pow', 2)   # xmc96: hem_pow > 2 keeps the front/back level and lifts only near the side seams (j95: pow 2 read as a pointed V)
 ext = P.get('hem_ext', 0.075) * (1 - P.get('hem_side', 0.55) * side)   # xmc88: hem_side > 1 lifts the side seams (curved shirttail)
 m_ = X[PA, 2] < ztop_s
 f_ = (ztop_s - X[PA, 2]) / (ztop_s - zh)

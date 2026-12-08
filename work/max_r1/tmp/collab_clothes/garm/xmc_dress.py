@@ -133,6 +133,16 @@ if 'wmode=anchor' not in sys.argv:
         ok = dm < 0.015
         Wm = Wd[pm][:, perm]
         Wd[ok] = 0.5 * (Wd[ok] + Wm[ok])
+        # xmc91: sleeve slab weights - each forearm-side sleeve vertex (incl. the rolled cuff tube) takes the mean Body weights of the
+        # arm slice at its arm-axis position, so the cuff ring follows the skin slice under it (xmg4: cuff opened at the bent elbow,
+        # tube verts on the inner roll had picked torso / upper-arm triangles by normal agreement)
+        _kw = dict(a.split('=', 1) for a in sys.argv[5:] if '=' in a); SLX = float(_kw.get('sleeve_slab_x', 0))
+        if SLX > 0:
+            shirt_ = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)])); WG = dense(np.arange(len(G))); nsl = 0
+            for v in np.flatnonzero((lab == shirt_) & (np.abs(X[:, 0]) > SLX)):
+                m = (np.sign(G[:, 0]) == np.sign(X[v, 0])) & (np.abs(G[:, 0]) > SLX - 0.05) & (np.abs(G[:, 0] - X[v, 0]) < 0.008) & (np.abs(G[:, 2] - X[v, 2]) < 0.10) & (np.abs(G[:, 1] - X[v, 1]) < 0.10)
+                if m.sum() >= 3: Wd[v] = WG[m].mean(0); nsl += 1
+            print('SLEEVE_SLAB verts', nsl)
         J4 = np.argsort(-Wd, 1)[:, :4]; W4 = np.take_along_axis(Wd, J4, 1); W4 /= W4.sum(1, keepdims=True)
         print('WSYM mirrored', int(ok.sum()), 'of', len(X))
 shirt = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
@@ -187,6 +197,8 @@ if 'hide=0' not in sys.argv:
             fm = (np.sign(G[:, 0]) == sg) & (G[:, 2] < hz) & poly.contains_points(G[:, :2])
             cov |= fm
     cov &= G[:, 2] < ZMAX
+    ZF = float(dict(a.split("=") for a in sys.argv[5:] if "=" in a).get("zmax_front", 9))   # xmc93: keep the front neck skin (collar ends showed their inside where it was hidden)
+    cov &= ~((G[:, 2] >= ZF) & (G[:, 1] < -0.01))
     keep = ~cov[GF].all(1)
     gh = GLB(BODY); ai = pr['indices']; newI = GF[keep].reshape(-1)
     full = gh.get(ai).reshape(-1); full[:len(newI)] = newI; full[len(newI):] = 0

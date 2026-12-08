@@ -277,3 +277,16 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   jg4 absolute 5/10 x2 (down from 6): strum arm hangs vertical + mitt-like hand with grey pick blob; fretting hand blocky; left
   sleeve roll ragged at elbow (clothes skinning); strap reads wide slab. See judge/jg4/verdicts.md.
 - Sheet: audit/xmc90_jade_sheet.jpg (drawing | xmc90 front+q34; body_guitar | xmg4; feet).
+
+## 2026-12-07 round xmc91-95 (coordinator approved all 6 next-round items + arms/collar/strap/sheet additions)
+- xmc95 = candidate (full audit running). Crisp B: front_mode=1 surf_d=0.008 base_smooth=4 leaf_smooth=12 centre_mode=1 stand_front=0.0
+  neck_z=1.365 leaf_off=0.012 tip_pow=4 buttons=1 btn_r=0.0042 stand_h=0.02 tip_drop=0.072 tip_side=0.065 hem_ext=0.06 hem_side=1.5 leaf_len=0.034
+  DRESS_ARGS="shoe_crease=0 sleeve_slab_x=0.30 zmax=1.31"; SHOETEX=garm/tex/xmc_shoes_sk_decal2.png (sk_tex clean=1 hp_k=.35 mid_k=.3 hp_clip=25
+  + decal lace_w=.0028 lace_bgr=150,153,157 eye_bgr=105,108,112 sole_k=.72 sole_band=.0022); TEX_ARGS="collar_edge_mm=2.5 collar_edge_k=0.35 button_bgr=196,208,218"
+- xmc_dress: sleeve_slab_x (sleeve verts take arm-slice mean weights -> cuff ring follows skin in guitar pose; fixed left elbow skin gap),
+  zmax_front (unused), zmax=1.31 fixed the grey triangle on the neck (hidden neck skin exposed the collar end's inside).
+- leaf_len .034 shrank the back-neck skin sliver to a small notch. Guitar helper: xmg5 (arms relaxed, strap 0.94x) on xmc95.
+- j95 xmc95 vs xmc90: 2:2 (pure side bias). xmc95 hem read as pointed V, buttons too small -> xmc96 hem_pow=6 hem_ext .04 hem_side 1.6, btn_r .0052.
+- xmc97 = xmc96 + bigger fold-over leaf (leaf_len .042 tip_len .046 leaf_out .045): reads as a turned-down collar in torso views.
+  Full audit xmc97: unmasked 39/39 done; masked score + head proof NOT done - the background run was killed by the harness for low
+  system memory (not a script failure). Re-run audit/xmc_full_audit.sh xmc97 when memory allows, then judges j97 (xmc97 vs xmc90).
