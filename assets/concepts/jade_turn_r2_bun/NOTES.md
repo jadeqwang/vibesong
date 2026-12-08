@@ -1,3 +1,60 @@
+# 3D bun a (2026-12-08): first real 3D updo (Hunyuan3D hair + library pencils) on oj_core_j1c
+
+Answers Jade 12-08 "start it": try Hunyuan3D first, built to the v5 hairstyle, with pencils placed as in the origin sheet and the paper turnarounds. GLB: `work/jade_bun/3d/build/oj_core_j1c_bun3d.glb` (not committed). Sheet: `3d/sheet.jpg` (v5 painting | 3D, same camera, 7 views, plus two back-3/4 views). Renders: `3d/head_*.png`. Work and log: `work/jade_bun/3d/` (`LOG.md`).
+
+## Method
+- **Hunyuan3D** (fal, v3.1 pro, multi-view; drawings only). Three runs: four views (front, back, both profiles), six views (adds the 3/4 views), and front only. Total cost $1.90 (balance went from $62.58 to $60.68). The pick is the four-view run. The six-view run needed a 14.8 deg turn to fit, and its 3/4 inputs pulled the bun high and lopsided. The front-only run made a high top-knot.
+- **Fit** (`align.py`): a similarity transform of the whole Hunyuan head to the v5 silhouettes above the chin, through the solved turnaround cameras. IoU: front .83, back .87, profiles .89/.83.
+- **Hair** (`extract.py`, `dec.py`, `fit.py`): the dark-texture region, without the black top, brows and eyes, is decimated to 90k triangles. Then:
+  - Any hair within 2.5 mm of the head is pushed out; 34 vertices stay inside.
+  - Hair in front of the eyes, brows, nose or mouth is moved sideways.
+  - The hairline edge is set 1.5 mm off the skin and smoothed.
+  - Strand flow is set per region: scalp toward the bun, round the bun, down the locks.
+  - The strand map is taken from the Hunyuan texture.
+- **Pencils**: Poly Haven "Stationery Supplies" pencil_new_a (CC0), real size 19.39 cm x 7.9 mm, recoloured by zone (`pencil_lib.py`). Each pencil is one rigid straight stick (`pencil_fit2.py`), fitted to:
+  - the drawn pencil pieces in front, back and profile_l (profile_r mirrors profile_l, so the two contradict each other on the X tilt);
+  - at least 12 mm of tip out of the hair;
+  - at least 6 cm inside the hair;
+  - at least 6 mm clear of the skull;
+  - at least 9 mm between the two pencil axes.
+- **GLB** (`build.py`): a splice of oj_core_j1c. The new mesh JadeBunHair (film_hair, flow in COLOR_0) and the mesh JadePencils are rigid on the Head joint. The hair-down JadeHair is cut to nothing. All other meshes keep their bytes.
+- **Renders** (`render.sh`): a copy of the opus_j5 Godot viewer (no_focus=true), through gpu_yield, at the v5 framing (`make_shots.py`).
+
+## Checks
+- **Face**: face core = eyes, brows, nose and mouth (`facegate.py`, compared with the bare head render). Uncovered face pixels changed: 0 in every view.
+  - Core pixels covered by the new hair: front 802 (the hair-down build covered 4101), q34 4451 / 2964 (6429 / 5651), profiles 9138 / 9925 (1339 / 1293).
+  - In profile, the face-framing lock in front of the ear covers the temple and the cheek behind the eye.
+  - The canonical head scorer gives **32/39** (hair-down build: 39/39 in the same session). The 7 fails are lpips (front, q34_l, q34_r), contour (q34_l, q34_r) and dE.skin (q34_l, q34_r). Its fixed face masks and the hair-down r2 reference include the face edge, and the new locks cross that edge. Iris and eye fields are identical.
+- **Pencils** (`phys/pencil_check.mjs`, Rapier; convex hulls of the real pencil meshes):
+  - no contact with the head (23.1 mm and 36.7 mm clear);
+  - the two pencils are 0.64 mm apart where they cross;
+  - both are embedded in the hair (6.5k contact points each), not floating;
+  - 102-103 mm of each pencil is inside the hair, and the sharpened tips come out 11-12 mm under the bun;
+  - caps up, pink on her right and blue on her left, an X crossing inside the bun near its base.
+  - Hair friction holding the pencils is not simulated.
+- **Measures vs v5** (`measure.py`, `renders/e/measure.json`; H = v5 chin to hair top):
+  | view | 3D bun centre (H above chin) | bun outline behind the head, centre v5 / 3D (H) | area v5 / 3D (H^2) | caps vs drawn (px) pink; blue | pencil angle 3D / drawn (deg) | locks v5 / 3D |
+  |---|---|---|---|---|---|---|
+  | front | 0.76 | (mound) 1.06 / 1.00 | .048 / .004 | +12,+23; -4,+25 | 41 / 43; -42 / -43 | .171 / .121 |
+  | high_front | 0.75 | - | - | +69,+108; -30,+108 | 41 / 39; -43 / -40 | .157 / .107 |
+  | q34_l | 0.77 | .79 / .90 | .134 / .025 | -170,+51; -121,+34 | 42 / 40; -39 / -42 | .158 / .119 |
+  | q34_r | 0.78 | .75 / .93 | .135 / .027 | +218,+1; +219,-7 | 35 / 38; -41 / -40 | .168 / .134 |
+  | profile_l | 0.745 | .72 / .74 | .094 / .151 | +58,+23; -65,-1 | 10 / 17; 3 / -25 | .136 / .171 |
+  | profile_r | 0.705 | .69 / .70 | .090 / .137 | +80,-3; -37,+43 | -7 / 24; -3 / -13 | .122 / .142 |
+  | back | 0.77 | - | - | -56,-11; +31,-7 | -41 / -47; 42 / 46 | - |
+  - The bun centre is one 3D point: 0.745 H in profile_l, against BUN_RANGE target 0.76 and the v2 profile 0.70.
+  - Hair top vs v5: front -0.15 H, high_front -0.23 H, other views within 0.04 H.
+
+## Open items (honest)
+- **3/4 views**: the painted 3/4 bun is drawn about 200 px further back than one 3D bun can sit (known since v3). The 3D bun stays close to the head, so the 3/4 caps are 120-220 px off and the bun outline behind the head is about 1/5 of the painted one.
+- **Front**: no bun mound over the crown (painted .048 H^2, 3D .004), and the hair top is 0.15 H lower. The painted front hair is taller than the 3D head allows.
+- **Profiles**: the bun and back hair stick out about 55% more than painted (outline 0.89 H wide against 0.60). The pencil X is narrow in profile (about 11 deg, drawn about 41). A blue tip tilted toward the face would run into the skull, and the two profile drawings contradict each other anyway.
+- **Real pencils are shorter and thinner** than the painted ones (painted about 0.85 H, real 0.74 H). So the caps sit at the hair top in front, and only about 1 cm of tip shows under the bun (the canon allows hidden tips).
+- **Locks** are thinner than v5 in front and 3/4 (about v4 level) and fuller in profile.
+- **Hairline**: smoothed, but there is a step on her right temple, where a lock ends at brow level beside the brow tail.
+- **Untested**: no spring bones or motion (rigid on the Head joint), no lip-sync or turn tests, no cast shadows (viewer). There is only one candidate, so no blind readers were run.
+- Hunyuan3D output terms: check them before release (see docs/credits_models.md).
+
 # v5 (2026-12-08): fuller face-framing locks, messier bun; face, jacket and pencils = v4 pixels
 
 Answers Jade 12-08: "run a v5 with fuller face-framing locks and a messier back bun." Only the hair changes. Picks are in `v5/` (v4 and the top-level files are untouched). Sheet: `v5/sheet.jpg` (origin | paper | v4 | v5 per view). Audit: `v5/audit_crops_v5.jpg`. Work: `work/jade_bun/v5/` (log in `LOG.md`).

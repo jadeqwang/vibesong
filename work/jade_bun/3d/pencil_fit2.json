@@ -1,0 +1,68 @@
+{
+ "pink": {
+  "cap": [
+   -0.0801,
+   1.6673,
+   -0.0899
+  ],
+  "dir": [
+   0.6409,
+   -0.7485,
+   -0.1701
+  ],
+  "tip": [
+   0.0442,
+   1.5221,
+   -0.1229
+  ],
+  "deg_from_vertical": 41.5,
+  "hair_entry_m": 0.0793,
+  "hair_exit_m": 0.1827,
+  "tip_out_mm": 11.3,
+  "in_hair_mm": 103.4,
+  "skull_clear_mm": 40.0,
+  "rms_px": {
+   "front": 16.2,
+   "high_front": 74.1,
+   "q34_l": 134.9,
+   "q34_r": 248.5,
+   "profile_l": 32.5,
+   "profile_r": 38.1,
+   "back": 28.1
+  }
+ },
+ "blue": {
+  "cap": [
+   0.0877,
+   1.6653,
+   -0.1007
+  ],
+  "dir": [
+   -0.6732,
+   -0.7392,
+   -0.0197
+  ],
+  "tip": [
+   -0.0429,
+   1.5219,
+   -0.1045
+  ],
+  "deg_from_vertical": 42.3,
+  "hair_entry_m": 0.0805,
+  "hair_exit_m": 0.1825,
+  "tip_out_mm": 11.5,
+  "in_hair_mm": 102.0,
+  "skull_clear_mm": 26.6,
+  "rms_px": {
+   "front": 17.9,
+   "high_front": 69.1,
+   "q34_l": 218.4,
+   "q34_r": 156.1,
+   "profile_l": 39.8,
+   "profile_r": 33.0,
+   "back": 18.9
+  }
+ },
+ "pencil_gap_mm": 8.7,
+ "hair_top_y": 1.64311695098877
+}

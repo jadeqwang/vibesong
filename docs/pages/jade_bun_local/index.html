@@ -1,9 +1,27 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Jade bun variant v5</title>
+<!doctype html><html><head><meta charset="utf-8"><title>Jade bun: 3D bun (Hunyuan3D) + v5</title>
 <style>body{font-family:system-ui,sans-serif;background:#222;color:#eee;margin:20px;max-width:1700px} .row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
 figure{margin:0} img{display:block;background:#ccc} figcaption{font-size:13px;color:#aaa;padding:4px 0} h2{font-size:16px;margin:28px 0 8px} small{color:#999;font-weight:normal}
 table{border-collapse:collapse;font-size:13px} td,th{border:1px solid #555;padding:3px 7px;text-align:left} a{color:#9cf}
 .ver{position:fixed;top:8px;right:12px;background:#a33;padding:4px 8px;border-radius:4px;font-size:12px;z-index:9}</style></head><body>
-<div class="ver">v5 &middot; 202612081534</div>
+<div class="ver">3D bun a &middot; 202612081800</div>
+<h1>Jade: first real 3D bun (two pencils) &mdash; 3D bun a</h1>
+<p>This is a 3D model, not a painting. Each pair below shows the v5 painting on the left and the 3D model on the right, seen through the same camera. The last pair shows the bun from behind.</p>
+<ul>
+<li><b>How it was made:</b> Hunyuan3D made a 3D head from four v5 drawings (front, back, both profiles). I kept only its hair and fitted it onto your 3D head (oj_core_j1c). Your face is unchanged: 0 face pixels changed where no hair covers them.</li>
+<li><b>Pencils:</b> these are real library pencils (Poly Haven, CC0), at real size (19.4 cm long, 7.9 mm thick). They are recoloured: pink eraser with graphite point, blue eraser with rainbow point. Each pencil is one straight stick. They cross in an X inside the bun and enter near its base, and both caps point up. A physics check (Rapier) shows they sit in the hair and do not touch your head (2.3 cm and 3.7 cm clear) or each other (0.6 mm apart).</li>
+<li><b>Bun:</b> messy, with loose loops, on the upper back of the head. Its centre is 0.75 H above the chin in profile, against 0.72 in the painting. It is one object, so it looks the same from every side.</li>
+</ul>
+<p><b>Where it differs from the paintings</b></p>
+<ul>
+<li><b>3/4 views:</b> the painted bun sits further back than a real bun can. In 3D it sits closer to the head, so the painted 3/4 caps are 120 to 220 px away from the 3D ones.</li>
+<li><b>Front:</b> the bun does not peek over the top of the head, and the hair top is 0.15 H lower than painted.</li>
+<li><b>Profiles:</b> the bun and the back hair stick out about 50% more than painted. The pencils form only a narrow X (about 11&deg; instead of 40&deg;), because a wider X would push the blue tip into the head.</li>
+<li><b>Pencils:</b> real pencils are shorter and thinner than the painted ones, so the caps sit lower. Only about 1 cm of each sharpened tip comes out under the bun, so the tips are mostly hidden.</li>
+<li><b>Face-framing locks:</b> thinner than v5 in front and 3/4 (0.12 against 0.17), fuller in profile. They end at the jaw.</li>
+</ul>
+<p><b>Not done yet:</b> the hair does not move (no spring bones), so it is untested in motion. The head-score bar against the hair-down drawing gives 32 of 39, because the new locks cross the face edge that the scorer measures. No blind readers were run, because there is only one build. fal cost: $1.90.</p>
+<img src="../../../assets/concepts/jade_turn_r2_bun/3d/sheet.jpg?v=202612081800" style="width:100%;max-width:1400px">
+<hr>
 <h1>Jade: updo bun with two pencils, v5 (fuller face-framing locks; messier bun)</h1>
 <p><b>What changed in v5</b> (Jade 2026-12-08: "run a v5 with fuller face-framing locks and a messier back bun"). Only the hair changed. The face, jacket and pencils are v4's pixels, unchanged.
 <ul>

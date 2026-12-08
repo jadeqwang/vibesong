@@ -1,0 +1,36 @@
+{
+ "before_mm": {
+  "p1": -7.58,
+  "p5": -0.73,
+  "p50": 26.17
+ },
+ "inside_before": 2532,
+ "under_clear_before": 3619,
+ "face_clear_last_round": 0,
+ "after_mm": {
+  "p1": 1.5,
+  "p5": 2.47,
+  "p50": 27.55
+ },
+ "inside_after": 34,
+ "under_2mm_after": 1174,
+ "hairline_snapped": 663,
+ "verts": 45176,
+ "faces": 89999,
+ "trimmed_forehead_faces": 23,
+ "bun_centre": [
+  -0.0006,
+  1.5743,
+  -0.1373
+ ],
+ "bun_axis": [
+  -0.004,
+  0.49,
+  -0.872
+ ],
+ "region_counts": {
+  "scalp": 27022,
+  "bun": 13394,
+  "locks": 4760
+ }
+}
