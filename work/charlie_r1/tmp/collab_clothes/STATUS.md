@@ -351,3 +351,19 @@ for "## FIXED BODY FOR CHARLIE" (Fable fixing Max's head-forward stack) and reba
   5.5 cm outside hips) + jeans tapering to 7 cm (drawn 11) -> legpose + dock/jeansstraight.py (radius >= knee radius below the knee).
   (4) arms: outer hand x within 3-8 px of the drawing in all views -> no change. Found instead: sleeves 7 cm too long since hemplane
   extended to .193 -> HEM_T .125 (outer sleeve bottom now at the drawn row).
+- 12-08 RESUMED after disk-full (xcc28 sheet view/xcc28_jade.jpg was rendered; garmproof_xcc28 cut). xcc28 boots read as crushed
+  loafers: bootw blending from Y0 .05 sheared the lace area in shot poses; colour/height fine. Test loop vt.sh TAG (recipe + body4
+  shots look+ID + legboot; env SL=L15 picks male/shots_body4_mbb20L15.json).
+  x29c: BOOT_LS 1.08 BOOT_WS 1.12 (new fitboot argv 8 width scale) BOOT_DZ .025 (argv 9, boot forward along the foot: drawn side
+  view boot ~3 cm forward) BOOT_DL -42 BOOTW_Y0 .10 (only the top collar follows the shin) JEANS_K .92 JEANS_OVER .05 BOOTCUT_KEEP .015,
+  legpose 1.5 deg (L15; 2.3 put ankles 1.4 cm too close: gap 57 vs drawn 72 px). Boot front w 247 (246) top 868 (866), side fits.
+  TEE LENGTH: rendered hem 3 cm (front) .. 9 cm (back) below the drawn hem row ~501 -> dock/hemlevel.py (HEM_DF .03 HEM_DB .09):
+  x29d centre hem front 502 (502), q34 513 (502), back 503 (501). Exposed: dark jagged patch at the jeans seat (jeans-tinted in
+  ID = jeans surface self-intersection at the cleft in the shot pose, not proxy); seat Taubin (SEAT_IT) made it worse. Probing.
+- Seat patch CAUSE: jeans texture islands sit on a dark pad; faces bridging the back-seam UV gap sampled it. dock/jeanspad.py (islands
+  only, normalised-conv fill + grain) -> tex/jeans_mbb20n5p7.png (recipe does it). Seat smoothing dropped. x29f: patch gone.
+  Profile near hand sank into the thigh (LeftArm z -44.6 in p2) -> -36 in male/shots_*_mbb20L15a.json (lateral = depth in profile).
+- CANDIDATE xcc29 = build/xcc29.glb (= x29f): env SL=L15 HEM_T=0.125 SMOOTH_IT=100 BOOTS=1 BOOT_LS=1.08 BOOT_WS=1.12 BOOT_DL=-42
+  BOOT_YAW=10 BOOT_DZ=0.025 BOOTW_Y0=0.10 JEANS_K=0.92 JEANS_OVER=0.05 BOOTCUT_KEEP=0.015 HEM_DF=0.03 HEM_DB=0.09 ./recipe_mb2.sh xcc29
+  shots male/shots_*_mbb20L15a.json. run_xcc29.sh = jc render r_xcc29 + ID r_xcc29id + garmproof xcc29g (vs xcc_mbb20x).
+- RESUME: if garmproof_xcc29.log lacks GARMPROOF_DONE rerun run_xcc29.sh; then sheet (dock/jadesheet.py xcc29 r_xcc29), ROM, report.

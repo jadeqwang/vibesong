@@ -1,13 +1,14 @@
 """WorkBoot (JMDavis, CC-BY-4.0) -> Charlie's boots (xcc). Places one boot per foot on the fitted interim boot (boots_toigo:
 footprint axis, sole height, length from the drawing-fitted gfit), mirrored for the other foot; skin weights from the nearest
 toigo verts. Texture: maker text painted out, colour moved to the drawn brown (Lab mean/std), lighter scuffed toes.
-usage: fitboot.py GARMENTS_IN.npz GARMENTS_OUT.npz TEX_OUT.png [len_scale=1.0] [h_scale=1.12] [dL=-8] [toe_out_deg=0]"""
+usage: fitboot.py GARMENTS_IN.npz GARMENTS_OUT.npz TEX_OUT.png [len_scale=1.0] [h_scale=1.12] [dL=-8] [toe_out_deg=0] [width_scale=1.0]"""
 import sys, numpy as np, cv2
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/boots'); import gltfload
 from scipy.spatial import cKDTree
 R = '/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/'
 GIN, GOUT, TOUT = sys.argv[1:4]; LS = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0; HS = float(sys.argv[5]) if len(sys.argv) > 5 else 1.12; DL = float(sys.argv[6]) if len(sys.argv) > 6 else -8.0
-YAW = np.radians(float(sys.argv[7])) if len(sys.argv) > 7 else 0.0   # xcc27+: toe-out yaw about the shaft centre (drawn boots splay out)
+YAW = np.radians(float(sys.argv[7])) if len(sys.argv) > 7 else 0.0
+WS = float(sys.argv[8]) if len(sys.argv) > 8 else 1.0; DZ = float(sys.argv[9]) if len(sys.argv) > 9 else 0.0   # DZ: forward shift along the foot (drawn side view: boot ~3 cm further forward)   # xcc29+: extra lateral (width) scale; drawn boots are chunkier than the WorkBoot   # xcc27+: toe-out yaw about the shaft centre (drawn boots splay out)
 P, gj = gltfload.load(R+'dl/workboot/x/scene.gltf'); p = P[0]
 Vb = p['V'].copy(); Fb = p['F']; UVb = p['UV']
 # local frame: toe = -x, up = y, sole y=0 -> canonical: toe +z
@@ -23,7 +24,7 @@ for sd in (-1, 1):
     hi_p = b[t > np.percentile(t, 80), 1].max(); hi_n = b[t < np.percentile(t, 20), 1].max()
     if hi_p > hi_n: a = -a; t = -t
     Lt = np.ptp(t); sc = Lt/Lw*LS
-    V = Vc*sc; V[:, 1] *= HS                              # drawn boots are a bit taller than the model's shaft
+    V = Vc*sc; V[:, 1] *= HS; V[:, 0] *= WS                              # drawn boots are a bit taller than the model's shaft
     if sd < 0: V[:, 0] *= -1                            # mirror for the other foot
     # orient: canonical +z -> a ; centre footprint ; sole on the toigo sole
     ang = np.arctan2(a[0], a[1]); ca, sa = np.cos(ang), np.sin(ang)
@@ -35,6 +36,7 @@ for sd in (-1, 1):
     if YAW:
         top = V[:, 1] > V[:, 1].max()-0.03; pc = V[top][:, [0, 2]].mean(0); ya = sd*YAW; cy, sy = np.cos(ya), np.sin(ya)
         d2 = V[:, [0, 2]]-pc; V[:, 0] = pc[0]+cy*d2[:, 0]+sy*d2[:, 1]; V[:, 2] = pc[1]-sy*d2[:, 0]+cy*d2[:, 1]
+    V[:, [0, 2]] += a*DZ
     F = Fb[:, ::-1] if sd < 0 else Fb
     dd, ii = cKDTree(b).query(V, k=4); w = 1/np.maximum(dd, 1e-4)**2; w /= w.sum(1, keepdims=True)
     W = np.einsum('nk,nkj->nj', w, Wt[m][ii])
