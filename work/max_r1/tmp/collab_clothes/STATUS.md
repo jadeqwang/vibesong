@@ -237,3 +237,7 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   (phys/xmg1_phys_summary.json); 110 neck folds = pre-existing head chin/lip tris entering xmn_folds' fixed box when the head pitches (0 new
   from the pose) -> audit fix, not Fable. xmg2 = xmc84 + guitar.
 - audit/xmc_full_audit.sh TAG (body/feet/turn/rom/scored + id render + unmasked/masked cells + audit/xmc_headproof.py pixel proof).
+- RESULT xmc84 (commit 129f491): CELLS 39/39 UNMASKED (front .0406, q34 .0539/.0565 = bare xmn10) and masked 39/39; pixel proof 0 diff above
+  the collar line in 13/13 shots, <=9 px >8 below it outside the cloth (audit/xmc84_headproof_pixels.json). NOTE: head proof must use
+  audit/scored.json (the set the bare xmn10 renders used); scored_x63 posefixes the shoulders -> 1 px neck-edge shift (false 128 diffs).
+  Sheets: audit/xmc84_jade_sheet.jpg (drawing | xmc84 + body_guitar + feet), audit/xmc84_rom.jpg. Guitar on xmc84: guitar/build/xmg2.glb.
