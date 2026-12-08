@@ -125,3 +125,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Hair-swing SPIN: behind median 8%, >=50% 15% of frames (springs off similar -> visibility from the turn). Approvals v27.
 - 12-08 Max merge xmm8 (R8 collar on ah10c) LOST: ah10c wins 2:0 at figure scale (collar close-up 1:1). ah10c stays the single Max candidate; merge agent told to stop. (7e06e3d)
 - Hair-swing DANCE (aj12, Northern Soul): springs on: behind median 3.5% (max 12%), 3/4 back median 9.8% (>=50% in 14% of frames); springs off ~0%. penetration.py fixed (post-spring bones via skeleton_updated); bones re-dump + J1b/J1c renders running (hair_motion/pen.log, render_j1b/j1c.log).
+- 12-08 hair-swing springs-on numbers WITHDRAWN (spring reset bug every 15 frames); single-chunk re-render running (hair_motion/rerender.log). Approvals v29 says so. Springs-off results stand.
