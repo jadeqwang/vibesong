@@ -8,7 +8,8 @@ const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 }); const DT = parseFloat(
 const G_TORSO = 0x0001, G_GUIT = 0x0002, G_STRAP = 0x0004;
 const grp = (m, f) => (m << 16) | f;
 const torso = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
-for (const c of S.cells) { const d = RAPIER.ColliderDesc.convexHull(new Float32Array(c.flat())); if (d) world.createCollider(d.setCollisionGroups(grp(G_TORSO, G_GUIT | G_STRAP)).setFriction(0.6), torso); }
+const CR = parseFloat(process.env.XMG_CELL_ROUND || '0');   // round 3: rounded torso cells = clearance margin so the settled strap stays outside the cloth
+for (const c of S.cells) { const d = CR > 0 ? RAPIER.ColliderDesc.roundConvexHull(new Float32Array(c.flat()), CR) : RAPIER.ColliderDesc.convexHull(new Float32Array(c.flat())); if (d) world.createCollider(d.setCollisionGroups(grp(G_TORSO, G_GUIT | G_STRAP)).setFriction(0.6), torso); }
 world.integrationParameters.numSolverIterations = parseInt(process.env.XMG_IT || '16');
 const G_HAND = 0x0008;
 if (HANDS === '1') for (const c of S.hands) { const d = RAPIER.ColliderDesc.convexHull(new Float32Array(c.flat())); if (d) world.createCollider(d.setCollisionGroups(grp(G_HAND, G_GUIT)).setFriction(0.8), torso); }
@@ -17,7 +18,7 @@ let vol = 0; const hulls = [];
 for (const p of S.pieces) { const d = RAPIER.ColliderDesc.convexHull(new Float32Array(p.flat())); hulls.push(d); }
 for (const d of hulls) { d.setDensity(1.0); const c = world.createCollider(d, gb); vol += c.mass(); world.removeCollider(c, false); }
 for (const d of hulls) { d.setDensity(S.mass / vol).setCollisionGroups(grp(G_GUIT, G_TORSO | G_HAND)).setFriction(0.5); world.createCollider(d, gb); }
-const C = S.chain, n = C.length - 1, R = 0.0035, segs = [];
+const C = S.chain, n = C.length - 1, R = parseFloat(process.env.XMG_R || '0.0035'), segs = [];
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = a => Math.hypot(...a);
 function quatFromY(d) { const l = len(d), v = d.map(x => x / l), dot = v[1]; if (dot < -0.9999) return { x: 1, y: 0, z: 0, w: 0 };
   const ax = [v[2], 0, -v[0]]; const w = 1 + dot; const q = [ax[0], ax[1], ax[2], w]; const ql = Math.hypot(...q); return { x: q[0] / ql, y: q[1] / ql, z: q[2] / ql, w: q[3] / ql }; }

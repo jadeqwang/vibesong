@@ -40,3 +40,24 @@
   read as shirt poking through); min 2.4 mm off the clothes, 0 inside; inner face 2-5 mm over the shoulder (lies on it).
 - Guitar back to shirt on xmc90: 2.5 mm (xmg_setz.py, near-field sign).
 - Known: left sleeve still shows a skin gap at the elbow roll in the front torso view (clothes skinning with the forearm twist, now -46 deg).
+
+## Round 3 (xmg5) - on build/xmc97.glb
+- Judges jg4 5/10: strum elbow wide + hand pinching a "grey blob" (= the chrome bridge plate next to the pinch), shoulders hunched.
+- Solver (xmg_solve.py; r2 copy kept as xmg_solve_r2.py), new env: XMG_ELB_W=0.3 soft elbow targets XMG_ELB_L (0.205,1.005,0.05) /
+  XMG_ELB_R (-0.20,1.00,0.02); XMG_ELB_MINX=0.185; XMG_CLAV=4 (clavicles depressed 4 deg, written as LeftShoulder/RightShoulder);
+  XMG_THUMB_ANG=85 (fretting thumb at the top edge of the neck so it peeks over, as drawn); XMG_FA_REST=1 (forearm rests on the body top
+  edge instead of the old EDGE point rule); XMG_FA_GAP; XMG_PICK_F. Final run: XMG_BUILD=xmc95 XMG_TWIST=45 XMG_WTWIST=30 XMG_CURL=1
+  XMG_ELB_W=0.3 XMG_CLAV=4 XMG_THUMB_ANG=85 XMG_FA_REST=1 XMG_ELB_MINX=0.185 XMG_ELB_R=-0.20,1.00,0.02 XMG_PICK_U=-0.065 XMG_FA_GAP=0.011
+  on place10.json (guitar moved +8 mm toward the bass side / +4 mm out of the face vs place7 so the hanging-arm hand reaches; re-seated
+  2.5 mm on xmc95; 1.9 mm on xmc97) -> p13b.json -> xmg_body_guitar_pose.json (head/neck 9/12/12/16).
+  RightArm euler [53,91,20] (xmg4) -> [3.8,20.7,17.5]; right elbow (-0.324,1.131,0.069) -> (-0.228,1.036,0.001); left elbow (0.214,1.044)
+  -> (0.192,1.032).
+- Pick: xmg_pick.py, a dark 22 x 26 x 0.9 mm teardrop pinched between thumb pad and index side, 12 mm exposed, tip 5 mm over the strings,
+  skinned to RightHandIndex3 (xmg_append.py pick=1, material GuitarPick).
+- Strap torso mesh (xmg_strap.torso) drops ForeArm/Hand-weighted sleeve faces (the hanging arm made the path detour over the sleeve).
+- Rapier: settled chain was cutting into the cells (pinned grip + short strap -> unbounded tension, plus coarse 40-capsule chain).
+  Fixes: 80-capsule chain (physin XMG_CHAIN_STEP=2, XMG_SEGM=0.002), rounded torso cells (xmg_phys.mjs XMG_CELL_ROUND=0.006 = 6 mm margin),
+  and the shrink factor chosen where the chain stays outside: xmc97 K=0.96 -> rest 1.110 m (design 1.157), origin 8.0 mm, headstock 4.5 mm,
+  roll 4.7 deg, 0.005 mm/s; settled chain centre >= 3.7 mm off the real cloth, capsule surface >= 0.2 mm, 0 inside. K<=0.94 cuts in again.
+  Hands-off K=0.96: 28 mm / 17 deg (neck swings forward without the fretting hand). Rendered strap = settled chain (1.124 m path vs
+  1.124 m settled chain), ribbon min 2.0 mm off the clothes.

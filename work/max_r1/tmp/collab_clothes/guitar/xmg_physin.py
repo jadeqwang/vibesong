@@ -33,5 +33,5 @@ for b in sorted(set(dom)):
         if len(c) >= 8: hands.append(c.tolist())
 out = dict(hands=hands, torso=dict(V=m.vertices.tolist(), F=m.faces.tolist()), cells=cells, pieces=pieces, mass=3.6,
            horn=PL.apply(T, G.FEAT['btn_horn'][None])[0].tolist(), tail=PL.apply(T, G.FEAT['btn_tail'][None])[0].tolist(),
-           origin=T[:3, 3].tolist(), head=PL.apply(T, np.array([[0.75, 0, 0.03]]))[0].tolist(), chain=X[::4].tolist() + ([X[-1].tolist()] if (len(X) - 1) % 4 else []))
+           origin=T[:3, 3].tolist(), head=PL.apply(T, np.array([[0.75, 0, 0.03]]))[0].tolist(), chain=X[::int(os.environ.get('XMG_CHAIN_STEP', 4))].tolist() + ([X[-1].tolist()] if (len(X) - 1) % int(os.environ.get('XMG_CHAIN_STEP', 4)) else []))
 json.dump(out, open(sys.argv[2], 'w')); print('PHYSIN', sys.argv[2], 'chain pts', len(out['chain']), 'strap length', round(float(np.linalg.norm(np.diff(np.array(out['chain']), axis=0), axis=1).sum()), 3))

@@ -100,6 +100,7 @@ MAT = {'GuitarBody': dict(tex=True, pbrMetallicRoughness=dict(metallicFactor=0.0
        'GuitarGuard': dict(pbrMetallicRoughness=dict(baseColorFactor=[0.70, 0.60, 0.49, 1.0], metallicFactor=0.0, roughnessFactor=0.55)),
        'GuitarMetal': dict(pbrMetallicRoughness=dict(baseColorFactor=[0.42, 0.43, 0.45, 1.0], metallicFactor=0.7, roughnessFactor=0.35)),
        'GuitarBlack': dict(pbrMetallicRoughness=dict(baseColorFactor=[0.03, 0.03, 0.03, 1.0], metallicFactor=0.0, roughnessFactor=0.8)),
+       'GuitarPick': dict(pbrMetallicRoughness=dict(baseColorFactor=[0.06, 0.035, 0.025, 1.0], metallicFactor=0.0, roughnessFactor=0.45)),   # dark tortoise-brown pick
        'GuitarStrap': dict(tex=True, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=0.9))}
 if __name__ == '__main__':
     P = parts(); allv = np.concatenate([p['V'] for p in P])

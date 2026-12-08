@@ -60,9 +60,15 @@ def arm_rots(x, side, H):
     q[b[0]] = Rot.from_rotvec(x[k:k + 3]); q[b[1]] = Rot.from_rotvec(ax[1] * x[k + 3]); q[b[2]] = Rot.from_rotvec(ax[2] * x[k + 4])
     return q
 NX = 9 + 16 + 5
+_cd = float(os.environ.get('XMG_CLAV', 0))      # round 3: clavicle depression (deg) = shoulders down, no shrug
+CLAV = {'Left': Rot.from_rotvec([0, 0, -np.radians(_cd)]), 'Right': Rot.from_rotvec([0, 0, np.radians(_cd)])}
+ELB = {'Left': np.array([float(v) for v in os.environ.get('XMG_ELB_L', '0.205,1.005,0.05').split(',')]),
+       'Right': np.array([float(v) for v in os.environ.get('XMG_ELB_R', '-0.195,1.035,0.0').split(',')])}
+ELB_W = float(os.environ.get('XMG_ELB_W', 0))     # round 3: soft elbow targets (upper arms hang close to the ribs)
+TH_ANG = float(os.environ.get('XMG_THUMB_ANG', 62))
 def chain_fk(q, side):
     Q, X = {}, {}
-    sh = f'{side}Shoulder'; Q[sh] = Rot.identity(); X[sh] = r.pos[sh]
+    sh = f'{side}Shoulder'; Q[sh] = CLAV[side]; X[sh] = r.pos[sh]
     order = [f'{side}Arm', f'{side}ForeArm', f'{side}Hand'] + [f'{side}Hand{f}{k}' for f in XH.FING for k in (1, 2, 3)]
     for n in order:
         p = r.parent[n]; Q[n] = Q[p] * q.get(n, Rot.identity()); X[n] = X[p] + Q[p].apply(r.pos[n] - r.pos[p])
@@ -94,7 +100,7 @@ TL = dict(Index=G.fret_spot(4, 1), Middle=G.fret_spot(2, 2), Ring=G.fret_spot(1,
 PINKY_HOVER = G.fret_spot(5, 3) + np.array([0, 0, 0.016])
 def thumb_target():
     u = FEAT['fret_u'][2] + 0.3 * (FEAT['fret_u'][1] - FEAT['fret_u'][2]); w = 0.021 + (0.561 - u) * 0.011; fmin = 0.0161 - (0.561 - u) * 0.0125
-    ang = np.radians(62); fc = 0.036; d = fc - fmin                                   # on the back, toward the bass edge
+    ang = np.radians(TH_ANG); fc = 0.036; d = fc - fmin                                   # on the back, toward the bass edge
     return np.array([u, w * np.sin(ang) * 0.98, fc - d * np.cos(ang) * 0.98])
 TT = thumb_target()
 PRESS = 0.0012
@@ -107,7 +113,7 @@ def res_left(x):
         tipd = wp(Q, X, HL[f]['bones'][2], HL[f]['tip']) - X[HL[f]['bones'][2]]; tipd /= np.linalg.norm(tipd)
         out.append(max(0, 0.55 + tipd @ fdir) * 40)                                  # fingertips come down onto the board (arched)
     pp = wp(Q, X, HL['Pinky']['bones'][2], HL['Pinky']['pad']); out += list((to_loc(pp) - PINKY_HOVER) * 1000 * 0.25)
-    tp = wp(Q, X, HL['Thumb']['bones'][2], HL['Thumb']['pad']); out += list((to_loc(tp) - (TT - 0.001 * np.array([0, np.sin(np.radians(62)), -np.cos(np.radians(62))]))) * 1000 * 0.7)
+    tp = wp(Q, X, HL['Thumb']['bones'][2], HL['Thumb']['pad']); out += list((to_loc(tp) - (TT - 0.001 * np.array([0, np.sin(np.radians(TH_ANG)), -np.cos(np.radians(TH_ANG))]))) * 1000 * 0.7)
     vi, bn = SL; P = r.M['MaxBody']['P'][vi]
     W = wps(Q, X, bn, P); s = neck_sdf(to_loc(W))
     pads = np.zeros(len(vi), bool)
@@ -116,11 +122,12 @@ def res_left(x):
     out += list(np.minimum(s[~pads] - 0.002, 0) * 1000 * 1.5 * CW[0])                     # nothing else inside the neck (2 mm clearance)
     sb = body_sdf(to_loc(W)); out += list(np.minimum(sb - 0.002, 0) * 1000 * CW[0])
     out += [v * 0.6 for v in ranges(x, 'Left', HL)]
-    el = X['LeftForeArm']; out += [max(0, 0.215 - el[0]) * 1000 * 0.5]                 # elbow clear of the torso side
+    el = X['LeftForeArm']; out += [max(0, float(os.environ.get('XMG_ELB_MINX', 0.215)) - el[0]) * 1000 * 0.5]                 # elbow clear of the torso side
+    if ELB_W: out += list((el - ELB['Left']) * 1000 * ELB_W)
     out += list(x[0:9] * 0.5)
     return np.array(out, float)
 PICK_U = float(os.environ.get("XMG_PICK_U", -0.012))   # xmg4: -0.08 = toward the bridge pickup, as drawn
-PICK = np.array([PICK_U, G.string_point(2, PICK_U)[1], FEAT["string_f"] + 0.011])
+PICK = np.array([PICK_U, G.string_point(2, PICK_U)[1], FEAT["string_f"] + float(os.environ.get("XMG_PICK_F", 0.011))])
 EDGE = np.array([PICK_U - 0.10, 0.150, 0.030])
 def res_right(x):
     q = arm_rots(x, 'Right', HR); Q, X = chain_fk(q, 'Right'); out = []
@@ -129,8 +136,8 @@ def res_right(x):
     gap = np.linalg.norm(tp - sp); out.append((gap - 0.006) * 1000)
     out += list((to_loc(0.5 * (tp + sp)) - PICK) * 1000 * 0.8)
     a, b = X['RightForeArm'], X['RightHand']; e = to_world(EDGE); t = np.clip((e - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
-    out.append((np.linalg.norm(a + t * (b - a) - e) - float(os.environ.get('XMG_FA_R', 0.040))) * 1000 * 0.6)          # forearm rests on the bass edge (xmg4: 0.048 clears the real forearm skin)
-    out.append((t - 0.62) * 30)
+    if not os.environ.get('XMG_FA_REST'): out.append((np.linalg.norm(a + t * (b - a) - e) - float(os.environ.get('XMG_FA_R', 0.040))) * 1000 * 0.6)          # forearm rests on the bass edge (xmg4: 0.048 clears the real forearm skin)
+    if not os.environ.get('XMG_FA_REST'): out.append((t - 0.62) * 30)
     vi, bn = SR; P = r.M['MaxBody']['P'][vi]
     W = wps(Q, X, bn, P); L = to_loc(W)
     tipm = np.isin(bn, [HR['Index']['bones'][2], HR['Thumb']['bones'][2]])
@@ -145,7 +152,10 @@ def res_right(x):
         for f in ('Middle', 'Ring', 'Pinky'):
             ft = to_loc(wp(Q, X, HR[f]['bones'][2], HR[f]['tip']))[2] - FEAT['string_f']; out.append((max(0, 0.006 - ft) + max(0, ft - 0.022)) * 1000 * 0.5)
     out += [v * 0.6 for v in ranges(x, 'Right', HR)]
-    el = X['RightForeArm']; out += [max(0, el[0] + 0.215) * 1000 * 0.5]
+    el = X['RightForeArm']; out += [max(0, el[0] + float(os.environ.get('XMG_ELB_MINX', 0.215))) * 1000 * 0.5]
+    if ELB_W: out += list((el - ELB['Right']) * 1000 * ELB_W)
+    if os.environ.get('XMG_FA_REST'):        # round 3: the forearm RESTS on the body's top edge (closest forearm skin touches, ~1 mm)
+        fa = bn == 'RightForeArm'; out.append((body_sdf(L[fa], top=0.0355).min() - float(os.environ.get('XMG_FA_GAP', 0.001))) * 1000 * 0.8)   # analytic outline is ~6 mm inside the real rounded edge
     out += list(x[0:9] * 0.5)
     return np.array(out, float)
 def res_frame(x, side, H, pc, hd, extra):
@@ -171,14 +181,15 @@ def to_pose(xl, xr, base):
     for x, side, H in ((xl, 'Left', HL), (xr, 'Right', HR)):
         for n, q in arm_rots(x, side, H).items():
             if q.magnitude() > 1e-6: pose[n] = q2eul(q)
+        if CLAV[side].magnitude() > 1e-6: pose[f'{side}Shoulder'] = q2eul(CLAV[side])
     return pose
 if __name__ == '__main__':
     OUT = sys.argv[2]
     hdL = np.array([0.0, 0.72, 0.69]); hdL /= np.linalg.norm(hdL)
-    exL = lambda Q, X: [max(0, 0.215 - X['LeftForeArm'][0]) * 500]
+    exL = lambda Q, X: [max(0, 0.215 - X['LeftForeArm'][0]) * 500] + (list((X['LeftForeArm'] - ELB['Left']) * 1000 * ELB_W) if ELB_W else [])
     x0, _ = solve(lambda x: res_frame(x, 'Left', HL, np.array([0.49, -0.045, 0.018]), hdL, exL), init('Left'))
     hdR = np.array([0.15, -0.75, -0.3]); hdR /= np.linalg.norm(hdR)
-    exR = lambda Q, X: [max(0, X['RightForeArm'][0] + 0.215) * 500]
+    exR = lambda Q, X: ([max(0, X['RightForeArm'][0] + 0.215) * 500] if not ELB_W else list((X['RightForeArm'] - ELB['Right']) * 1000 * ELB_W))
     xr0, _ = solve(lambda x: res_frame(x, 'Right', HR, np.array([PICK_U - 0.01, 0.03, 0.10]), hdR, exR), init('Right'))
     for cw in (0.0, 0.1, 0.4, 1.0):
         CW[0] = cw; x0, sl = solve(res_left, x0); xr0, sr = solve(res_right, xr0)

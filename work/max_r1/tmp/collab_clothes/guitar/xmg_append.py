@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, D + '/male')
 from xmg_rig import Rig; import xmg_guitar as G, xmg_place as PL, xmg_strap as ST
 import xmc_glbappend2 as ga
-def main(build, posef, out, bone='Spine2', strapf=None):
+def main(build, posef, out, bone='Spine2', strapf=None, pick=False):
     r = Rig(build); d = json.load(open(posef)); pose = d['pose']; T = PL.T_of(d['place'])
     Ms = r.mats(pose); bi = r.bi[bone]; Minv = np.linalg.inv(Ms[bi])
     def rest(Vw, Nw): return Vw @ Minv[:3, :3].T + Minv[:3, 3], Nw @ Minv[:3, :3].T
@@ -17,10 +17,11 @@ def main(build, posef, out, bone='Spine2', strapf=None):
     for k in ('GuitarBody', 'GuitarNeck', 'GuitarBoard', 'GuitarStrap'):
         texidx[k] = len(images); images.append((f'xmg_{k}', open(texp[k], 'rb').read()))
     gar = []
-    def spec(name, Vw, Nw, F, UV):
-        V, N = rest(Vw, Nw); n = len(V); mat = dict(G.MAT[name]); mat['name'] = name
+    def spec(name, Vw, Nw, F, UV, bone_i=None):
+        b = bi if bone_i is None else bone_i; Mi = np.linalg.inv(Ms[b])
+        V, N = Vw @ Mi[:3, :3].T + Mi[:3, 3], Nw @ Mi[:3, :3].T; n = len(V); mat = dict(G.MAT[name]); mat['name'] = name
         if mat.pop('tex', False): mat['tex'] = texidx[name]
-        J = np.zeros((n, 4), np.uint16); J[:, 0] = bi; W = np.zeros((n, 4), np.float32); W[:, 0] = 1.0
+        J = np.zeros((n, 4), np.uint16); J[:, 0] = b; W = np.zeros((n, 4), np.float32); W[:, 0] = 1.0
         return dict(name=name, V=V, N=N / np.linalg.norm(N, axis=1, keepdims=True), F=F, UV=UV, J=J, W=W, material=mat)
     for p in G.parts():
         gar.append(spec(p['name'], PL.apply(T, p['V']), p['N'] @ T[:3, :3].T, p['F'], p['UV']))
@@ -28,9 +29,11 @@ def main(build, posef, out, bone='Spine2', strapf=None):
     else:
         X, m = ST.centreline(r, pose, T); SV, SF, SUV, SN, _ = ST.ribbon(X, m)
     gar.append(spec('GuitarStrap', SV, SN, SF, SUV))
+    if pick:            # round 3: small dark plectrum in the strum pinch, rigid on the index distal
+        import xmg_pick as XP; PV, PF, PN, PUV, info = XP.pick_mesh(r, pose, d['place']); gar.append(spec('GuitarPick', PV, PN, PF, PUV, r.bi['RightHandIndex3'])); print('PICK', info)
     for g in gar: g['material']['doubleSided'] = g['name'] == 'GuitarStrap'
     ga.append(build, out, gar, images=images)
     print('APPEND', out, 'bone', bone, {g['name']: len(g['V']) for g in gar})
 if __name__ == '__main__':
     kw = dict(a.split('=', 1) for a in sys.argv[4:] if '=' in a)
-    main(sys.argv[1], sys.argv[2], sys.argv[3], kw.get('bone', 'Spine2'), kw.get('strap'))
+    main(sys.argv[1], sys.argv[2], sys.argv[3], kw.get('bone', 'Spine2'), kw.get('strap'), kw.get('pick') == '1')

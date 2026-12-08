@@ -8,8 +8,11 @@ from xmg_rig import Rig; import xmg_guitar as G, xmg_place as PL
 D = '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes'
 W, TH, OFF = 0.050, 0.0015, 0.0025          # xmg4: flat webbing 50 x 1.5 mm; centre 2.5 mm off the shirt (1.75 mm gap under it)
 def torso(r, pose):
+    # round 3: sleeve faces (ForeArm/Hand-dominated) are left out - with the arms hanging at the ribs the strap path used to detour over them
     Ms = r.mats(pose); Vs = r.skin('MaxShirt', pose, Ms); Vj = r.skin('MaxJeans', pose, Ms)
-    return trimesh.Trimesh(np.r_[Vs, Vj], np.r_[r.M['MaxShirt']['F'], r.M['MaxJeans']['F'] + len(Vs)], process=False)
+    m = r.M['MaxShirt']; dom = np.array(r.names)[m['J'][np.arange(len(m['J'])), np.argmax(m['W'], 1)]]
+    arm = np.array([('ForeArm' in b or 'Hand' in b) for b in dom]); Fs = m['F'][~arm[m['F']].any(1)]
+    return trimesh.Trimesh(np.r_[Vs, Vj], np.r_[Fs, r.M['MaxJeans']['F'] + len(Vs)], process=False)
 def project(m, X, off=OFF, only_inside=False):
     cp, d, t = trimesh.proximity.closest_point(m, X)
     bc = trimesh.triangles.points_to_barycentric(m.triangles[t], cp); vn = (m.vertex_normals[m.faces[t]] * bc[:, :, None]).sum(1)
