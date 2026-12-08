@@ -138,10 +138,11 @@ out[2032:2048, 2032:2048] = np.array([int(c) for c in str(P.get('button_bgr', '2
 # panels in one UV island; per-island / per-bin grain left horizontal patches on the shoulders). Every shirt texel gets its
 # T-space position; torso: stripe coordinate = arclength around the vertical body axis (r * theta, ~x on the front/back),
 # back yoke (z > yoke_z, back side): height; sleeves (|x| > slx): arclength around the arm axis (stripes along the arm).
-if P.get('stripe3d', 0) > 0:   # OFF: the shirt UVs overlap (mirrored pieces) so texel -> 3D is ambiguous; tested xmc63, blotchy
+if P.get('stripe3d', 0) > 0 or P.get('stripe3d_sleeve', 0) > 0:   # xmc98: stripe3d_sleeve = 3D stripes on the sleeves only (fixes the sleeve-cap chevron patchwork)   # OFF: the shirt UVs overlap (mirrored pieces) so texel -> 3D is ambiguous; tested xmc63, blotchy
     pos3 = np.zeros((N, N, 3), np.float32); hit3 = np.zeros((N, N), bool); ao3 = np.ones((N, N), np.float32)
     for fi, f in enumerate(SF):
         if lab[f[0]] != shirt or isl[fi] < 0: continue
+        if np.abs(X[f, 0]).mean() > P.get('cuffx3', 9): continue   # cuff tube faces reuse sleeve UVs (overlap -> jagged stripes)
         q = px(SUV[fi]); p3 = X[f]
         for a, b, c_ in ((0, 1, 2), (0, 2, 3)) if len(f) == 4 else ((0, 1, 2),):
             Q = np.stack([q[b] - q[a], q[c_] - q[a]], 1)
@@ -152,7 +153,8 @@ if P.get('stripe3d', 0) > 0:   # OFF: the shirt UVs overlap (mirrored pieces) so
             yy2, xx2 = np.nonzero(mm); pos3[yy2, xx2] = (p3[a] + (np.stack([xx2, yy2], 1) - q[a]) @ Jm.T); hit3[yy2, xx2] = True
     yy3, xx3 = np.nonzero(hit3); Pp = pos3[yy3, xx3].astype(float)
     sv_ = (lab == shirt); ybar_ = X[sv_ & (np.abs(X[:, 0]) < 0.2), 1].mean()
-    sc = np.zeros(len(Pp)); sl_ = np.abs(Pp[:, 0]) > P.get('slx', 0.25)
+    sc = np.zeros(len(Pp)); sl_ = np.abs(Pp[:, 0]) > P.get('slx3', P.get('slx', 0.25))
+    if 'slz3' in P: sl_ &= (Pp[:, 2] > P['slz3']) | (np.abs(Pp[:, 0]) > 0.21)   # cap: only above the armpit
     tor = ~sl_; r_ = np.hypot(Pp[tor, 0], Pp[tor, 1] - ybar_); th_ = np.arctan2(Pp[tor, 0], -(Pp[tor, 1] - ybar_))
     sc[tor] = th_ * np.clip(r_, 0.08, 0.2)
     yk = tor & (Pp[:, 2] > P['yoke_z']) & (Pp[:, 1] > ybar_ + 0.02)
@@ -163,13 +165,14 @@ if P.get('stripe3d', 0) > 0:   # OFF: the shirt UVs overlap (mirrored pieces) so
         xs_ = np.abs(Pp[m_, 0]); A_ = np.c_[xs_, np.ones(len(xs_))]
         cy_ = np.linalg.lstsq(A_, Pp[m_, 1], rcond=None)[0]; cz_ = np.linalg.lstsq(A_, Pp[m_, 2], rcond=None)[0]
         dy = Pp[m_, 1] - A_ @ cy_; dz = Pp[m_, 2] - A_ @ cz_
-        sc[m_] = np.arctan2(dz, dy) * np.clip(np.hypot(dy, dz), 0.03, 0.08) * sg
+        sc[m_] = (np.arctan2(dy, dz) if P.get('stripe3d_sleeve', 0) > 0 else np.arctan2(dz, dy)) * np.clip(np.hypot(dy, dz), 0.03, 0.08) * (1 if P.get('stripe3d_sleeve', 0) > 0 else sg)   # sleeve-only mode: mirror-symmetric phase (L/R sleeves share UV texels)
     t3 = (sc / P['period']) % 1.0; edge3 = 0.06
     w3 = np.clip((np.abs(t3 - 0.5) - 0.25) / edge3 + 0.5, 0, 1)
     col3 = w3[:, None] * B + (1 - w3[:, None]) * Wc
     weave3 = 1 + 0.025 * np.sin(xx3 * 2.1) * np.sin(yy3 * 1.7)
     col3 = col3 * (1 - 0.15 * (1 - ao[yy3, xx3]))[:, None] * weave3[:, None]
     keepbtn = (gray[yy3, xx3] - cv2.GaussianBlur(gray, (0, 0), 6)[yy3, xx3]) > 45     # source buttons stay
+    if not P.get('stripe3d', 0) > 0: keepbtn = keepbtn | ~sl_
     out[yy3[~keepbtn], xx3[~keepbtn]] = np.clip(col3[~keepbtn], 0, 255).astype(np.uint8)
     stripe3d_n = int(len(Pp))
 # chest pocket on the wearer's left (+x) front: texel -> 3D position map, pocket box in 3D; stripes inside run on, shifted
@@ -218,7 +221,12 @@ jm = np.zeros((N, N), np.uint8)
 for fi, f in enumerate(SF):
     if lab[f[0]] != shirt: cv2.fillConvexPoly(jm, np.round(px(SUV[fi]) * 4).astype(np.int32), 255, shift=2)
 jm = cv2.dilate(jm, np.ones((7, 7), np.uint8)) > 0
-L = gray[jm] / 255.0
+_g = gray.copy()
+if float(P.get('jeans_lo_k', 0)) > 0:   # xmc98: flatten the source's low-frequency fade patches (judges: blotchy light thighs); keep fine denim texture
+    _m = jm.astype(np.float64); _sg = float(P.get('jeans_lo_sig', 30))
+    _lb = cv2.GaussianBlur(gray * _m, (0, 0), _sg) / np.maximum(cv2.GaussianBlur(_m, (0, 0), _sg), 1e-3)
+    _g = np.where(jm, gray - float(P['jeans_lo_k']) * (_lb - np.median(gray[jm])), gray)
+L = _g[jm] / 255.0
 tgt_dark = np.array([112, 80, 50.]); tgt_light = np.array([186, 155, 120.])   # BGR denim shadow / faded; round 3c muted to body_turn's mid-wash (thigh p10/50/90 BGR 109/81/52, 135/102/72, 159/128/101)
 lo, hi = np.percentile(L, 3), np.percentile(L, 97); tt = np.clip((L - lo) / (hi - lo), 0, 1)[:, None]
 out[jm] = np.clip(tgt_dark * (1 - tt) + tgt_light * tt * 0.85 + 0.15 * tgt_dark * tt, 0, 255).astype(np.uint8)

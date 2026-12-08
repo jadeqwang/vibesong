@@ -294,3 +294,14 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   holds in both orders) -> xmc90 stays candidate. Shorter stand read as flatter mandarin; taller stand + upright point reads more collar.
 - xmg5 (helper, on xmc97): relaxed arms, plectrum, strap 0.96x settled chain (Rapier 8.0 mm / 4.7 deg with neck held). jg5 6 and 5.5/10
   -> does not beat 6; per coordinator the arm pose goes to Fable. Sheet: audit/xmc97_xmg5_jade_sheet.jpg (matching views side by side).
+
+## 2026-12-08 coordinator: guitar arm pose -> Fable (guitar_fable/, xmgf*); guitar/ frozen. Clothes round xmc98+
+- xmc97 full audit re-run: 39/39 + 39/39, head proof 0 above collar. xmg5 rendered (audit/out/xmg5), packs judge/jg5 (not judged: handed to Fable).
+- xmc98 = xmc90 collar + sleeve_slab + zmax 1.31 + hem_pow 6 (ext .04 side 1.6) + original buttons.
+- Texture: xmc_tex stripe3d_sleeve=1 slx3=.155 slz3=1.20 cuffx3=.36 (3D stripes along the arm on sleeves+cap; angle wrap moved to
+  the sleeve underside; cuff faces skipped - they reuse sleeve UVs) -> sleeve-cap chevron gone (xmcs7). jeans_lo_k=0.8 flattens the
+  low-frequency fade blotches on the thighs. tools_local/xmc_retex.sh SRC NEW = tex+dress+redress only.
+  TEX_ARGS now: "collar_edge_mm=2.5 collar_edge_k=0.35 jeans_lo_k=0.8 stripe3d_sleeve=1 slx3=0.155 slz3=1.20 cuffx3=0.36"
+- Collar: helper building a real point collar (library transfer or pattern pieces + Blender cloth) -> garm/xmc_collar_real.py,
+  output garm/xmc_suit_cuff_xmcR1.npz; notes tmp_collar/NOTES.md. Then retex -> xmc99, full audit, judges vs xmc90 (count only
+  verdicts that hold in both orders), tidy sheet.
