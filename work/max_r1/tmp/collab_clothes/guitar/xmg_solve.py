@@ -80,10 +80,10 @@ def ranges(x, side, H):
     hinge = np.cross(dU, dF); hinge /= np.linalg.norm(hinge); oth = np.cross(dF, hinge)
     v = x[3:6]; flex, twist, ab = np.degrees(v @ hinge), np.degrees(v @ dF), np.degrees(v @ oth)
     rest_bend = np.degrees(np.arccos(np.clip(dU @ dF, -1, 1)))
-    res += [max(0, -(flex + rest_bend) - 0) * 1.0, max(0, flex + rest_bend - 135), ab * 1.0, max(0, abs(twist) - 70)]
+    res += [max(0, -(flex + rest_bend) - 0) * 1.0, max(0, flex + rest_bend - 135), ab * 1.0, max(0, abs(twist) - float(os.environ.get('XMG_TWIST', 70)))]   # xmg4: 45 (a 70 deg forearm twist rolled the sleeve cuff into a 'bracelet')
     n = H['palm_n'] - (H['palm_n'] @ dF) * dF; n /= np.linalg.norm(n); fa = np.cross(dF, n)
     h = x[6:9]; wf, wd, wt = np.degrees(h @ fa), np.degrees(h @ n), np.degrees(h @ dF)
-    res += [max(0, abs(wf) - 40) * 2, max(0, abs(wd) - 18) * 2, max(0, abs(wt) - 25) * 2, wt * 0.1]   # wrist: flex/ext 40, deviation 18, twist share <= 25 (rest in the forearm)
+    res += [max(0, abs(wf) - 40) * 2, max(0, abs(wd) - 18) * 2, max(0, abs(wt) - float(os.environ.get('XMG_WTWIST', 25))) * 2, wt * 0.1]   # wrist: flex/ext 40, deviation 18, twist share <= 25 (rest in the forearm)
     k = 9
     for f in FINGERS:
         sp, f1, f2, f3 = np.degrees(x[k:k + 4]); k += 4
@@ -119,8 +119,9 @@ def res_left(x):
     el = X['LeftForeArm']; out += [max(0, 0.215 - el[0]) * 1000 * 0.5]                 # elbow clear of the torso side
     out += list(x[0:9] * 0.5)
     return np.array(out, float)
-PICK = np.array([-0.012, G.string_point(2, -0.012)[1], FEAT["string_f"] + 0.011])
-EDGE = np.array([-0.12, 0.152, 0.030])
+PICK_U = float(os.environ.get("XMG_PICK_U", -0.012))   # xmg4: -0.08 = toward the bridge pickup, as drawn
+PICK = np.array([PICK_U, G.string_point(2, PICK_U)[1], FEAT["string_f"] + 0.011])
+EDGE = np.array([PICK_U - 0.10, 0.150, 0.030])
 def res_right(x):
     q = arm_rots(x, 'Right', HR); Q, X = chain_fk(q, 'Right'); out = []
     tp = wp(Q, X, HR['Thumb']['bones'][2], HR['Thumb']['pad']); sp = wp(Q, X, HR['Index']['bones'][2], SIDE_R)
@@ -128,7 +129,7 @@ def res_right(x):
     gap = np.linalg.norm(tp - sp); out.append((gap - 0.006) * 1000)
     out += list((to_loc(0.5 * (tp + sp)) - PICK) * 1000 * 0.8)
     a, b = X['RightForeArm'], X['RightHand']; e = to_world(EDGE); t = np.clip((e - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
-    out.append((np.linalg.norm(a + t * (b - a) - e) - 0.040) * 1000 * 0.6)          # forearm rests on the bass edge
+    out.append((np.linalg.norm(a + t * (b - a) - e) - float(os.environ.get('XMG_FA_R', 0.040))) * 1000 * 0.6)          # forearm rests on the bass edge (xmg4: 0.048 clears the real forearm skin)
     out.append((t - 0.62) * 30)
     vi, bn = SR; P = r.M['MaxBody']['P'][vi]
     W = wps(Q, X, bn, P); L = to_loc(W)
@@ -136,9 +137,13 @@ def res_right(x):
     out += list(np.minimum(body_sdf(L[~tipm], top=np.where(L[~tipm, 0] < 0.17, 0.052, 0.0355)) + 0.0015, 0) * 1000 * CW[0])   # <= 1.5 mm soft overlap; hands stay above guard/pickups/strings
     out += list(np.minimum(body_sdf(L[tipm], top=0.0355) + 0.0015, 0) * 1000 * CW[0])
     k = 9
-    for f, tgt in zip(FINGERS, ((None), (45, 60, 40), (55, 70, 45), (60, 75, 45))):
-        if tgt is not None: out += list((np.degrees(x[k + 1:k + 4]) - tgt) * 0.15)
+    CURL = ((40, 70, 50), (60, 80, 50), (65, 85, 50), (70, 85, 45)) if os.environ.get('XMG_CURL') else ((None), (45, 60, 40), (55, 70, 45), (60, 75, 45))
+    for f, tgt in zip(FINGERS, CURL):
+        if tgt is not None: out += list((np.degrees(x[k + 1:k + 4]) - tgt) * (0.4 if os.environ.get('XMG_CURL') else 0.15))
         k += 4
+    if os.environ.get('XMG_CURL'):          # relaxed curled fingers float 6-22 mm over the strings (not flat on the guard)
+        for f in ('Middle', 'Ring', 'Pinky'):
+            ft = to_loc(wp(Q, X, HR[f]['bones'][2], HR[f]['tip']))[2] - FEAT['string_f']; out.append((max(0, 0.006 - ft) + max(0, ft - 0.022)) * 1000 * 0.5)
     out += [v * 0.6 for v in ranges(x, 'Right', HR)]
     el = X['RightForeArm']; out += [max(0, el[0] + 0.215) * 1000 * 0.5]
     out += list(x[0:9] * 0.5)
@@ -174,7 +179,7 @@ if __name__ == '__main__':
     x0, _ = solve(lambda x: res_frame(x, 'Left', HL, np.array([0.49, -0.045, 0.018]), hdL, exL), init('Left'))
     hdR = np.array([0.15, -0.75, -0.3]); hdR /= np.linalg.norm(hdR)
     exR = lambda Q, X: [max(0, X['RightForeArm'][0] + 0.215) * 500]
-    xr0, _ = solve(lambda x: res_frame(x, 'Right', HR, np.array([-0.02, 0.03, 0.10]), hdR, exR), init('Right'))
+    xr0, _ = solve(lambda x: res_frame(x, 'Right', HR, np.array([PICK_U - 0.01, 0.03, 0.10]), hdR, exR), init('Right'))
     for cw in (0.0, 0.1, 0.4, 1.0):
         CW[0] = cw; x0, sl = solve(res_left, x0); xr0, sr = solve(res_right, xr0)
     xl, xr = x0, xr0

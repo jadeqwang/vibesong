@@ -267,3 +267,13 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - Guitar helper a36e: measured xmg3 vs drawing - guitar already at drawing height; real gap was the long hem. Approved: keep height,
   LSQ fit (tilt 8->3, x -23 mm), longer webbing strap, hands, honey wood, cream guard, Rapier. Will rebase on xmc90.
 - Pending: full audit xmc90 (running), tell helper xmc90, judges j90 (xmc90 vs xmc70 + xmg absolute), sheet, commit, report.
+- xmc90 RESULTS: head proof 39/39 unmasked and masked, 0 px above collar (max_px_gt8 35 below collar: taller stand). Folds rom 0 new;
+  rom_guitar 0 new folded / 1 new strict. Judges j90: xmc90 beats xmc70 4:0 (buttons, structured collar, sneakers). Remaining: collar
+  now a bit tall/stiff "wing" + deep V; back-neck collar artifact at left shoulder; hem curve too subtle (reads straight); sneakers
+  scuffed, laces faint; buttons a touch bright/large; shoulder stripe twist.
+- xmg4 (helper; guitar/build/xmg4.glb on xmc90): drawing-fit placement (tilt 3, x -23 mm), 50x1.5 mm navy matte webbing strap
+  (2-5 mm off shoulder), hands re-solved (scale verified symmetric), colours match drawing (body 92/152/213 vs 90/149/210, guard
+  202/224/245 vs 205/222/239). Rapier: strap-only drops 35-50 mm; with XMG_PIN (neck held) best strap 0.94x -> 6.7 mm / 5.2 deg.
+  jg4 absolute 5/10 x2 (down from 6): strum arm hangs vertical + mitt-like hand with grey pick blob; fretting hand blocky; left
+  sleeve roll ragged at elbow (clothes skinning); strap reads wide slab. See judge/jg4/verdicts.md.
+- Sheet: audit/xmc90_jade_sheet.jpg (drawing | xmc90 front+q34; body_guitar | xmg4; feet).

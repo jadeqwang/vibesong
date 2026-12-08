@@ -6,7 +6,7 @@ from scipy.interpolate import CubicSpline
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xmg_rig import Rig; import xmg_guitar as G, xmg_place as PL
 D = '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes'
-W, TH, OFF = 0.050, 0.003, 0.0045           # strap width, thickness, centre offset from the shirt surface
+W, TH, OFF = 0.050, 0.0015, 0.0025          # xmg4: flat webbing 50 x 1.5 mm; centre 2.5 mm off the shirt (1.75 mm gap under it)
 def torso(r, pose):
     Ms = r.mats(pose); Vs = r.skin('MaxShirt', pose, Ms); Vj = r.skin('MaxJeans', pose, Ms)
     return trimesh.Trimesh(np.r_[Vs, Vj], np.r_[r.M['MaxShirt']['F'], r.M['MaxJeans']['F'] + len(Vs)], process=False)
@@ -22,29 +22,60 @@ def centreline(r, pose, T, n=160):
     m = torso(r, pose)
     ctrl = np.array([hb, hb + [0.0, 0.07, 0.0], [0.115, 1.24, 0.08], [0.105, 1.335, -0.02], [0.06, 1.24, -0.12], [-0.05, 1.07, -0.13],
                      [-0.15, 0.95, -0.09], [-0.19, 0.90, 0.0], tb])
+    ctrl[-3:-1] += (tb - [-0.256, 0.772, 0.058]) * [1, 1, 0]           # back points follow the tail button (designed at xmg1's tail position)
     ctrl[2:-2], _ = project(m, ctrl[2:-2])
     for _ in range(3):
         L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ctrl, axis=0), axis=1))]; cs = CubicSpline(L, ctrl, bc_type='natural')
         X = cs(np.linspace(0, L[-1], n)); X[2:-2], _ = project(m, X[2:-2], only_inside=True)
         for _ in range(10): X[1:-1] = 0.5 * X[1:-1] + 0.25 * (X[:-2] + X[2:])          # smooth, then re-project out of the clothes
         X[2:-2], _ = project(m, X[2:-2], only_inside=True); ctrl = X[::8].copy(); ctrl[-1] = X[-1]
+    # lie ON the clothes over the shoulder/back (no floating over hollows): points within 4 cm are pulled onto the offset with a smooth
+    # weight (1 at contact, 0 at 4 cm) and the curve is re-smoothed each pass, so the strap meets the shoulder without kinks
+    for _ in range(12):
+        cp, dd, _t = trimesh.proximity.closest_point(m, X); w = np.clip(1 - dd / 0.04, 0, 1) ** 2; w[:3] = w[-3:] = 0
+        Y, _ = project(m, X); X = X + w[:, None] * (Y - X)
+        for _ in range(3): X[2:-2] = 0.5 * X[2:-2] + 0.25 * (X[1:-3] + X[3:-1])
+        X[2:-2], _ = project(m, X[2:-2], only_inside=True)
     return X, m
 def ribbon(X, m, uv_tile=0.40):
     _, nrm = project(m, X); t = np.gradient(X, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True)
     nrm = nrm - (nrm * t).sum(1, keepdims=True) * t; nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
     for _ in range(6): nrm[1:-1] = nrm[1:-1] + 0.5 * (nrm[:-2] + nrm[2:]); nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
-    wv = np.cross(t, nrm); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]
-    corners = [(-1, 1), (1, 1), (1, -1), (-1, -1)]          # (width, normal) signs: outer face, inner face
-    V = np.concatenate([X + a * W / 2 * wv + b * TH / 2 * nrm for a, b in corners], 0); n = len(X)
-    UV = np.concatenate([np.c_[s / uv_tile, np.full(n, (a + 1) / 2 * 0.25 + (0 if b > 0 else 0.5))] for a, b in corners], 0)
-    F = []
-    for c in range(4):
-        c2 = (c + 1) % 4
-        for i in range(n - 1):
-            a0, a1, b0, b1 = c * n + i, c * n + i + 1, c2 * n + i, c2 * n + i + 1; F += [(a0, b0, a1), (a1, b0, b1)]
-    F = np.array(F); F = F[:, ::-1] if np.dot(np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]), nrm[0]) < 0 and False else F
-    mm = trimesh.Trimesh(V, F, process=False); mm.fix_normals()
-    return mm.vertices.view(np.ndarray), mm.faces.view(np.ndarray), UV, mm.vertex_normals.view(np.ndarray), s[-1]
+    wv = np.cross(t, nrm)
+    def sdist(P):
+        cp, dd, tt = trimesh.proximity.closest_point(m, P); sg = np.sign(((P - cp) * m.face_normals[tt]).sum(1)); sg[dd > 0.01] = 1; return sg * dd
+    X = X.copy()
+    CLR = 0.003     # inner-face clearance: the renderer's shirt pokes through at the shoulder crest at 1 mm (render vs CPU LBS + collar thickness)
+    from scipy.ndimage import gaussian_filter1d
+    X0 = X.copy(); Lf = np.zeros(len(X)); Sf = np.zeros(len(X))
+    for _ in range(16):       # a flat 50 mm strap over a concave patch digs its edges in: lift each section until its inner face clears CLR, and
+        # slide it sideways off a wall it touches with one edge only (e.g. the collar stand). Offsets are smoothed along the strap (no zig-zag edges).
+        X = X0 + Lf[:, None] * nrm + Sf[:, None] * wv
+        lo = {a: sdist(X + a * W / 2 * wv - TH / 2 * nrm) for a in (-1, -0.5, 0, 0.5, 1)}
+        up = {a: sdist(X + a * W / 2 * wv + TH / 2 * nrm) for a in (-1, 1)}     # outer-face edges too (a thin collar shell flips the sign test)
+        mid = np.minimum.reduce([lo[-0.5], lo[0], lo[0.5]])
+        dl = np.clip(CLR - np.minimum(lo[-1], up[-1]), 0, None); dr = np.clip(CLR - np.minimum(lo[1], up[1]), 0, None)
+        lift = np.clip(CLR - mid, 0, None) + 0.3 * np.minimum(dl, dr); side = 0.7 * (dl - dr)
+        for v in (lift, side): v[:3] = v[-3:] = 0
+        Lf = gaussian_filter1d(Lf + lift * 1.5, 3, mode='nearest'); Sf = gaussian_filter1d(Sf + side * 1.5, 4, mode='nearest')
+        Lf[:3] = Lf[-3:] = 0; Sf[:3] = Sf[-3:] = 0
+    X = X0 + Lf[:, None] * nrm + Sf[:, None] * wv
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]
+    n = len(X); Vs, Ns, UVs, Fs = [], [], [], []
+    # four flat faces (outer, edge, inner, edge), each with its own verts -> crisp flat shading, no rounded 'bulge'
+    faces = [((-1, 1), (1, 1), nrm, 0.0), ((1, 1), (1, -1), wv, None), ((1, -1), (-1, -1), -nrm, 0.5), ((-1, -1), (-1, 1), -wv, None)]
+    for (a0, b0), (a1, b1), nn, v0 in faces:
+        k = sum(len(v) for v in Vs)
+        P0 = X + a0 * W / 2 * wv + b0 * TH / 2 * nrm; P1 = X + a1 * W / 2 * wv + b1 * TH / 2 * nrm
+        Vs += [P0, P1]; Ns += [nn, nn]
+        vv = (0.0, 0.25) if v0 is None else (v0, v0 + 0.25)
+        UVs += [np.c_[s / uv_tile, np.full(n, vv[0])], np.c_[s / uv_tile, np.full(n, vv[1])]]
+        i = np.arange(n - 1); A, B, C, Dd = k + i, k + i + 1, k + n + i, k + n + i + 1
+        Fq = np.r_[np.c_[A, C, B], np.c_[B, C, Dd]]
+        t0 = Fq[0]; Vc = np.concatenate(Vs)
+        if np.dot(np.cross(Vc[t0[1]] - Vc[t0[0]], Vc[t0[2]] - Vc[t0[0]]), nn[0]) < 0: Fq = Fq[:, ::-1]
+        Fs.append(Fq)
+    return np.concatenate(Vs), np.concatenate(Fs), np.concatenate(UVs), np.concatenate(Ns), s[-1]
 if __name__ == '__main__':
     d = json.load(open(sys.argv[1])); r = Rig(os.environ.get('XMG_BUILD', f'{D}/build/xmc70.glb')); T = PL.T_of(d['place'])
     X, m = centreline(r, d['pose'], T)

@@ -18,7 +18,7 @@ def cam(yaw, pitch=0):
     return R0 @ Rot.from_euler('YX', [-yaw, 0], degrees=True).as_matrix() if not pitch else R0 @ Rot.from_euler('XY', [pitch, -yaw], degrees=True).as_matrix()
 if __name__ == '__main__':
     PJ, NAME, PLJ, OUT = sys.argv[1:5]
-    r = Rig('/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/build/xmc70.glb')
+    import os; r = Rig(os.environ.get('XMG_BUILD', '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes/build/xmc87.glb'))
     pose = [s for s in json.load(open(PJ)) if s['name'] == NAME][0]['pose']; T = PL.T_of(json.load(open(PLJ)))
     P = scene(r, pose, T)
     c0 = np.array([0.05, 1.0, 0.0])

@@ -37,9 +37,19 @@ world.createImpulseJoint(RAPIER.JointData.spherical({ x: S.tail[0], y: S.tail[1]
 const wpt = (b, p) => { const t = b.translation(), q = b.rotation();  // rotate p by q then translate
   const [x, y, z] = p, { x: qx, y: qy, z: qz, w: qw } = q; const ix = qw * x + qy * z - qz * y, iy = qw * y + qz * x - qx * z, iz = qw * z + qx * y - qy * x, iw = -qx * x - qy * y - qz * z;
   return [ix * qw + iw * -qx + iy * -qz - iz * -qy + t.x, iy * qw + iw * -qy + iz * -qx - ix * -qz + t.y, iz * qw + iw * -qz + ix * -qy - iy * -qx + t.z]; };
+const GRIPK = parseFloat(process.env.XMG_GRIP || '0'); const GP = S.origin.map((o, i) => o + 0.64 * (S.head[i] - o)); let gripF = [0, 0, 0];
+if (process.env.XMG_PIN === '1') {   // fretting hand as a ball-joint pin at the grip point (the hand holds the neck; the guitar can still rotate about it)
+  const hb = world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(GP[0], GP[1], GP[2]));
+  world.createImpulseJoint(RAPIER.JointData.spherical({ x: 0, y: 0, z: 0 }, { x: GP[0], y: GP[1], z: GP[2] }), hb, gb, true);
+}
 const track = []; const T = 6.0, steps = Math.round(T / world.timestep);
 for (let k = 0; k <= steps; k++) {
   if (k % Math.round(DT / 10) === 0) { const v = gb.linvel(), w = gb.angvel(); track.push({ t: +(k * world.timestep).toFixed(3), o: wpt(gb, O), h: wpt(gb, S.head), v: len([v.x, v.y, v.z]), w: len([w.x, w.y, w.z]) }); }
+  if (GRIPK > 0) {         // fretting hand as a stiff spring-damper at the grip point (neck at u=0.48, under the left hand); gb local == initial world
+    const g = wpt(gb, GP), v = gb.linvel(), w = gb.angvel(), t = gb.worldCom(), r = sub(g, [t.x, t.y, t.z]);   // linvel is the COM velocity
+    const vg = [v.x + w.y * r[2] - w.z * r[1], v.y + w.z * r[0] - w.x * r[2], v.z + w.x * r[1] - w.y * r[0]];
+    gripF = sub(GP, g).map((d, i) => GRIPK * d - 60 * vg[i]); gb.resetForces(true); gb.addForceAtPoint({ x: gripF[0], y: gripF[1], z: gripF[2] }, { x: g[0], y: g[1], z: g[2] }, true);
+  }
   if (k < steps) world.step();
 }
 const q = gb.rotation(); const ang = 2 * Math.acos(Math.min(1, Math.abs(q.w))) * 180 / Math.PI;
@@ -52,6 +62,6 @@ let gapH = len(sub(wpt(gb, S.horn), chainEnd[0])), gapT = len(sub(wpt(gb, S.tail
 const last = track[track.length - 1];
 const res = { strap_rest_length_m: L0 * K, design_path_length_m: L0, sim_s: T, guitar_mass_kg: gb.mass(), guitar_origin_disp_mm: len(sub(last.o, O)) * 1000, headstock_disp_mm: len(sub(last.h, S.head)) * 1000,
   guitar_rot_deg: ang, final_linvel_mm_s: last.v * 1000, final_angvel_deg_s: last.w * 180 / Math.PI, strap_max_contact_depth_mm: maxDepth * 1000,
-  guitar_max_contact_depth_mm: maxDepthG * 1000, joint_gap_mm: [gapH * 1000, gapT * 1000], track, chain: chainEnd };
+  guitar_max_contact_depth_mm: maxDepthG * 1000, joint_gap_mm: [gapH * 1000, gapT * 1000], grip_k_N_per_m: GRIPK, grip_force_N: gripF.map(x => +x.toFixed(2)), grip_force_mag_N: len(gripF), track, chain: chainEnd };
 fs.writeFileSync(OUT, JSON.stringify(res));
 const { track: _t, chain: _c, ...brief } = res; console.log('RAPIER', JSON.stringify(brief));
