@@ -94,3 +94,9 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - 2026-12-08 01:24 xmc97 lost 3:1 to xmc90; xmg5 6/10 -> guitar arms to Fable (a6bcdeb). Opus: xmc90 collar by standard method (library/pattern+cloth), sleeve chevron, jeans patches. Progress v8.
 - 2026-12-08 01:52 Max collar R1 (pattern band+leaf, Blender cloth settle, no 3rd-party asset): reads as real point collar in previews. Told to integrate (tex, Godot, audit, judges vs xmc90, sheet).
 - 2026-12-08 02:08 Max xmc105 (real collar) beats xmc90 3:1, 39/39 -> candidate. Next: back leaf, narrow points, stripe tearing. Progress v9.
+- 2026-12-08 10:15 RESTART after disk-full crash (~02:19). Documents now bind-mounted from /data (4 TB), repo intact. Astra round 3 DONE: ab3nmc (compact crown, stripes count/colour, 3/4 collar+shoulders; jaw unchanged; profile crown 39 px low, fringe blunt). Page v16.
+  Stopped mid-work (subagents gone; resume from STATUS):
+  - Jade body (Opus) collab_body: xjb08 done; was building xjb09 (jb_pants3.py parametric pants, mock neck, jacket trims, chunky shoes).
+  - Charlie (Opus) charlie_r1/tmp/collab_clothes: xcc28 WIP (boots refit, straight legs, sleeve HEM_T .125); no sheet since xcc25.
+  - Max collar (Opus) max_r1/tmp/collab_clothes: xmc105 candidate; xmc106-108 built 02:14-02:18 (back leaf / points / stripes), audit of xmc108 cut off.
+  - Max guitar arms (Fable) guitar_fable: xmgf10 judged 6.5/6; xmgf11 (clean cuff edge) render queued, not done.
