@@ -120,3 +120,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Fable guitar stopped at xmgf14 (6.5/6.5, plateau 3 rounds; guitar lower, less tilt, sleeves mid-forearm; open: pick hand, strap, fret fingers, cuffs, shoulders). FRESH Astra on guitar pose launched (tmux astra-guitar, work/max_r1/tmp/astra_guitar, ag*). Page v24.
 - Opus Charlie xcc29 (boots refit, tee hem, seat, stance). Told to stop + write HANDOFF TO ASTRA. Fresh Astra Charlie brief ready (work/charlie_r1/astra_body.sh, ac*); launch after handoff. Page v25.
 - Charlie handoff written (c0e1882); FRESH Astra on Charlie launched (tmux astra-charlie, ac*).
+- Hair-swing RUN (aj12 current length): springs on, behind: median 35%, >=50% in 24% of frames; 3/4 back 9%; lettering ~100%; springs off 0%. Springs maybe too strong (45 deg). penetration.py invalid (pre-modifier poses). Spin/dance/J1b/J1c pending. Approvals v26.
