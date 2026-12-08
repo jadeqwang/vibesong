@@ -66,3 +66,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - D1 DONE: Strat, WorkBoot, Yamaha F310 all CC-BY-4.0, copied+unzipped into dl/ folders; agents told. Max xmc68 dressed on xmn10 (37/39 from deep lapel V) -> build drawn collar shallow V. D2 asked: Sketchfab White Sneakers for Max. Page v19.
 - Handoff notes written: docs/handoff_collab_2026-12-07.md
 - Max: all dressed builds fail q34 head cells (cloth in crop; higher collar worse). Decision: head proof for garments = face/neck-skin pixels identical + 39/39 with cloth masked; unmasked reported. Noted in handoff.
+- Max xmc70: drawn collar on xmn10; garment proof passes (masked 39/39, px-identical above collar). Fixes sent: far collar leaf flips up, jeans too wide at hem. Usage limit hit ~evening; agents resumed after reset. Progress page v6.
