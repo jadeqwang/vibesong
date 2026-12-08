@@ -68,3 +68,9 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Max: all dressed builds fail q34 head cells (cloth in crop; higher collar worse). Decision: head proof for garments = face/neck-skin pixels identical + 39/39 with cloth masked; unmasked reported. Noted in handoff.
 - Max xmc70: drawn collar on xmn10; garment proof passes (masked 39/39, px-identical above collar). Fixes sent: far collar leaf flips up, jeans too wide at hem. Usage limit hit ~evening; agents resumed after reset. Progress page v6.
 - D2 DONE: White Sneakers CC-BY-4.0 into dl/sneakers; Max agent told. Approvals page v20: no open decisions. Handoff notes refreshed (in-flight section).
+
+## Session 2026-12-07 late (new coordinator session)
+- Jade: "charlie's body could just be the same as Max's body, and Max's head and body could be better aligned where the head meets the body."
+- Seen on xmc70 sheet: Max's head sits forward of the torso in profile/q34 (neck leans forward more than the drawing).
+- Launched: FABLE (Max stack fix, new xmn* candidate, then redress with the xmc70 chain; writes "## FIXED BODY FOR CHARLIE" in neck_fable/STATUS.md) and OPUS (Charlie gets MaxBody under p29x1 head, uniform scale only, Charlie skin tone, redress tee/jeans/WorkBoots, rebase onto Fable's fixed body when ready).
+- Superseded: Charlie's own MPFB body xcc_dnb (kept as fallback).
