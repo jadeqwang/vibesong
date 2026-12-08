@@ -1,0 +1,20 @@
+Max BODY round 2 (Jade, 2026-12-07, after seeing ab07c on her progress page). Continue from ab07c, same folder work/max_r1/tmp/astra_body, tags ab2*.
+
+A. Body/garment fixes (Jade agreed these are still wrong in ab07c):
+ 1. Shirt side panels render plain blue with no stripes (front, 3/4, profile). Stripes must continue round the sides as in the drawing.
+ 2. The open V of the collar is deeper than the drawing. Match the drawn opening depth and shape.
+ 3. Shoulders read narrow and sloping. Match the drawing's shoulder width and slope (measure against the drawing in all 4 views and work/body_refs/REPORT.md). Body defines the neck; don't stretch it.
+ Also worth a look if cheap: the 3/4 view (hands span 13 px wider than drawn).
+
+B. NEW, Jade asked: "see if you can do something about his head and hair shape". The head and hair are no longer frozen for this task. Compare head shape and hair silhouette to the drawing in front, 3/4, profile and back at whole-figure and head scale; rank what's most visibly off and fix that.
+ Rules from Jade for Max's head/hair (keep them):
+ - Hair: one consistent shape across all views. Crown spikes stand up and back, a little more overall volume, but keep the FRONT silhouette's balance/proportions like the drawing (scale volume around the whole silhouette, don't just raise the top). The back of the head already matches the drawing. Judge hair on front, 3/4 and profile together.
+ - Ears stay at the current 3/4 position (final).
+ - Hair is hair, skin is skin: never paint hair onto skin or skin onto hair.
+ - Face: cute stylised cartoon as drawn, not skull-like. Don't change eyes (eye work is done and delivered).
+ - Keep head changes as separate tags from the body changes so they can be accepted independently.
+ Head gates: the 39-cell head proof is now a regression check, not a freeze: report all 39 cells and LPIPS per shot vs ab07; any head/hair change must be a visible win at whole-head 640 in position-balanced blind packs and must not drop the cell count or raise LPIPS more than +.002 per shot without saying why.
+
+Same house rules as round 1: work only in your folder, isolated Godot copy, GPU through tools/collab/gpu_yield.sh or godot/render.sh, don't edit delivered glbs/pins/shared project, leave work/charlie_r1 alone (an Opus agent is fitting Charlie's tee now), no real photos to any model, checkpoint STATUS.md with RESUME.
+
+DELIVERABLE: append a "Round 2" section to work/max_r1/ASTRA_BODY_REPORT.md; new sheet work/max_r1/tmp/astra_body/ab2_jade_sheet.jpg (drawing + newest only, 4 views, outline overlay row, plus a head-scale row of drawing vs newest in the 4 views); blind packs newest vs ab07c (body) and head-only vs ab07c. Don't deliver; the coordinator reviews.
