@@ -122,3 +122,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Charlie handoff written (c0e1882); FRESH Astra on Charlie launched (tmux astra-charlie, ac*).
 - Hair-swing RUN (aj12 current length): springs on, behind: median 35%, >=50% in 24% of frames; 3/4 back 9%; lettering ~100%; springs off 0%. Springs maybe too strong (45 deg). penetration.py invalid (pre-modifier poses). Spin/dance/J1b/J1c pending. Approvals v26.
 - Opus Max: xmc111 proof 39/39; stripe fixes xmc113/114 lost 0:4 (stop). PORTABLE COLLAR written. Told: MERGE R8 collar onto Astra ah10c (tags xmm*), judge vs ah10c and xmc111.
+- Hair-swing SPIN: behind median 8%, >=50% 15% of frames (springs off similar -> visibility from the turn). Approvals v27.
