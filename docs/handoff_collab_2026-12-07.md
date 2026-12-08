@@ -44,7 +44,7 @@ Agents (background subagents of the coordinator session; if gone, relaunch from 
   - collar: the far leaf flips up in q34 and side views, and the back band sits a bit high;
   - jeans: back to a straight leg (xmc70 went too wide at the hem);
   - guitar, with a helper agent: Strat at 990 mm, wood retexture, strap, hard-shots hands, Rapier/Jolt strap check, cause of the 110 neck folds in the guitar pose.
-  - Best so far: **xmc70**.
+  - Best so far: **xmc84** + guitar **xmg2** (collar flat, straight jeans, White Sneakers, 39/39 unmasked). Next: navy strap (as drawn), clean sneaker texture, stand-top cloth and heel tab, decimate the guitar to <15 MB, own fold counter (not Fable's), judges. Full audit: `audit/xmc_full_audit.sh TAG` (head proof must use audit/scored.json).
 - **Charlie clothes (Opus):**
   - tee and jeans refit onto xcc_dnb (round crew neck at the drawn height);
   - WorkBoot fitting (was mid-fit at handoff, `boots/fitboot.py`);

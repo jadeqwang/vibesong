@@ -74,3 +74,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Seen on xmc70 sheet: Max's head sits forward of the torso in profile/q34 (neck leans forward more than the drawing).
 - Launched: FABLE (Max stack fix, new xmn* candidate, then redress with the xmc70 chain; writes "## FIXED BODY FOR CHARLIE" in neck_fable/STATUS.md) and OPUS (Charlie gets MaxBody under p29x1 head, uniform scale only, Charlie skin tone, redress tee/jeans/WorkBoots, rebase onto Fable's fixed body when ready).
 - Superseded: Charlie's own MPFB body xcc_dnb (kept as fallback).
+- Max xmc84/xmg2: collar flat, jeans straight, White Sneakers, guitar on (990 mm, open C, Rapier strap), 39/39 unmasked. Next: navy strap, clean sneakers, decimate guitar, judges. Progress v7.
