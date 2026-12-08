@@ -93,3 +93,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - 2026-12-08 01:15 Max xmc95 (39/39, judges 2:2 split by position bias), xmc97 intended candidate (audit stopped: low RAM; 20 GB hog = another team's jb_pantstex.py xjb, not ours). Told: rerun when >=10 GB free; xmg5 pending.
 - 2026-12-08 01:24 xmc97 lost 3:1 to xmc90; xmg5 6/10 -> guitar arms to Fable (a6bcdeb). Opus: xmc90 collar by standard method (library/pattern+cloth), sleeve chevron, jeans patches. Progress v8.
 - 2026-12-08 01:52 Max collar R1 (pattern band+leaf, Blender cloth settle, no 3rd-party asset): reads as real point collar in previews. Told to integrate (tex, Godot, audit, judges vs xmc90, sheet).
+- 2026-12-08 02:08 Max xmc105 (real collar) beats xmc90 3:1, 39/39 -> candidate. Next: back leaf, narrow points, stripe tearing. Progress v9.
