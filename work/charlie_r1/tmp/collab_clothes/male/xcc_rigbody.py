@@ -20,7 +20,7 @@ xcc_glb.NC['MAT4'] = 16; xcc_glb.CT[5121] = 'u1'
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
 IN, RIG, OUT = sys.argv[1:4]
-P = dict(z0=1.28, z1=1.33, ra0=1.33, ra1=1.36, dx=0.0, dy=0.0, dz=0.0, smooth=80.0, lat=1.0, grow='', untangle=60.0, dock=0.0, hc=1.36, pmax=8.0, lam=0.0005, ty=0.0, uvres=0.0, uv_lo=1.27, uv_x=0.11, blend=0.03, radial=0.0, rad_lo=0.0, nsmooth=0.0, ns_lo=1.29, ns_x=0.10)
+P = dict(z0=1.28, z1=1.33, ra0=1.33, ra1=1.36, dx=0.0, dy=0.0, dz=0.0, smooth=80.0, lat=1.0, grow='', untangle=60.0, dock=0.0, hc=1.36, pmax=8.0, lam=0.0005, ty=0.0, uvres=0.0, uv_lo=1.27, uv_x=0.11, blend=0.03, radial=0.0, rad_lo=0.0, pitch=0.0, nsmooth=0.0, ns_lo=1.29, ns_x=0.10)
 for kv in sys.argv[4:]:
     k, v = kv.split('='); P[k] = v if k == 'grow' else float(v)
 GROW = {int(x) for x in str(P['grow']).split(',') if x != ''}   # primitives allowed to grow their bbox (body/neck surfaces, NOT the face skin)
@@ -55,7 +55,7 @@ if P['dock']:   # rigid docking (Jade 12-07): MPFB neck cross-section loop match
     Bf = np.load(IN.replace('.glb', '_base.npz')); Fb = Bf['Body/tri']; Fh = np.load('/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/male/hm08_tris.npy')   # MPFB's own hm08 triangles
     lc = neck_loop(Bv, Fb, P['hc']); lc2 = neck_loop(Bv, Fb, P['hc']+0.01); ax_c = lc2['c']-lc['c']; ax_c /= np.linalg.norm(ax_c)
     piv = neck_loop(M, Fh, 1.32)['c']; best = None
-    for a in np.arange(-P['pmax'], P['pmax']+1e-9, 1.0):
+    for a in ([P['pitch']] if P['pitch'] else np.arange(-P['pmax'], P['pmax']+1e-9, 1.0)):   # pitch= fixed body nod (deg, + = nod-down, Fable xmn20)
         Rr = Rot.from_euler('x', a, degrees=True).as_matrix(); Mr = (M-piv) @ Rr.T + piv
         for hm in ([P["hc"]-P["ty"]] if P["ty"] > 0 else np.arange(1.29, 1.3501, 0.0025)):   # ty fixes the lift (shoulder height)
             try: lm = neck_loop(Mr, Fh, hm); lm0 = neck_loop(Mr, Fh, hm-0.01)

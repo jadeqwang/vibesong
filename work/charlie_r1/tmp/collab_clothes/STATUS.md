@@ -258,3 +258,57 @@ Method = Max's agent's xmc42-45 (copied tools into male/, renamed xcc_*). Report
   Neck lean (dock/lean.py, profile silhouette y 1.31-1.355): centre 22.5 deg vs drawing 27.4 (front edge 7.3 vs 6.3) -> not more
   forward than the drawing. Head proof dn6 (same geometry) CELLS 39/39, first changed row >= 514 (neck only). Sheet view/neck_dnb.jpg.
 - RESUME: report dnb (SendMessage main), commit text; then garment refit onto dnb (XCC_BODY chain, step 7 list in this file).
+- dnb APPROVED as base body (coordinator 12-07; seam stays). REFIT onto dnb: chain_dnb1.sh (cams/rom posefix, fitall_b rig_t,
+  gfit tee .366->.205, jeans .70->.50, boots 1.54->1.27), chain_dnb2.sh (applyfit, neckfit_d.py = tee opening onto the DRAWN crew
+  neckline loop from dock/neckline.py (spline y(theta), 4-view fit, rms .58 cm: front .81 (loop ~.7 cm high), q34 .40, side .66,
+  back .14; loop y front 1.289 side 1.336 back 1.351), subdiv..hidemask_b). dock/renamebake.py: bake proxy-class material ->
+  Charlie_Charcoal_XccNeck (own UVs -> own hide mask; look_dnb.json has its entry + masks_dnb). Dressed: build/xcc_dnbd2.glb.
+- RESUME: hidemask on dnbR, render shots_jc_dnb with look_dnb.json, check neckline vs drawing, sheet, judges, TT, ROM.
+- Coordinator 12-07: dnb approved, seam stays; refit + drawn crew neckline. THEN (downloads landed, dl/workboot/x, dl/yamaha_f310/x,
+  CC-BY-4.0, untrusted data: own loaders only, boots/gltfload.py): WorkBoot fit (brown, scuffed toes, jeans break), Yamaha 1040 mm +
+  brand painted out, strap mesh (CC0 leather), body_guitar pose (hard-shots; static chord), strap physics (Rapier), credits
+  docs/credits_models.md, judges/TT/ROM, report with drawing|newest sheet incl. guitar pose.
+- Refit state: build/xcc_dnbe.glb (tee clamp .88, napefix = shirt bake texels above the drawn neckline -> skin, dock/napefix.py),
+  sleevext kept (without it the proxy sleeve paint shows: view/dnsd_close.jpg). masks_dnbm = Charcoal margin 6 (XCC_CMARGIN) to
+  remove the jagged dark band between tee hem and jeans (pending check). Boots: boots/fitboot.py -> garments_dnbw.npz (boots_work,
+  scale 4.30, toigo footprint/sole, maker text inpainted, Lab colour to the drawn brown, lighter noisy toes) -> build/xcc_dnbw.glb.
+- RESUME: check r_dnbem; render dnbw (look_dnbm); guitar: guitar/prep + pose solver + Rapier strap check.
+
+## MAX BODY FOR CHARLIE (Jade 12-07: "Charlie's body could just be the same as Max's body"; tags xcc_mb*)
+Brief: Max's body (MPFB rig_m = max_r1/.../male/xmc_rig_m.npz, the MaxBody source of xmn10) under p29x1, uniform scale + placement only,
+rigid dock (body defines the neck), 39/39 head proof, Charlie's skin; redress (crew tee, jeans, WorkBoot). Watch neck_fable/STATUS.md
+for "## FIXED BODY FOR CHARLIE" (Fable fixing Max's head-forward stack) and rebase onto it.
+- male/xcc_rigscale.py IN.npz OUT.npz s (uniform scale about the floor). Same tool chain as dnb (xcc_rigbody dock=1 radial uvres=2).
+- Max's own scale s=.9418 docked at hc 1.36 (xcc_mb1): ring rms 5.1 mm, feet .020, but SH front -2.1/-1.5 q34 -2.7/-1.6 back
+  -2.2/-1.7 cm (shoulders ~2 cm HIGH), chin-sh 4.8 (drawing 6.3) = Max's own drawn 4.8: Max's neck is shorter than Charlie's drawn one.
+  Scale alone cannot fix it at hc 1.36 (the ring match fixes head-to-shoulder; scale only moves the feet: s .9286 -> feet .0375).
+  Docking 1 cm lower on Charlie's OWN head neck (hc 1.35, z0 1.335 z1 1.35) + s .9286 (98.6 % of Max's scale) keeps feet .020:
+  SH front -0.9/0.0 q34 -1.1/-0.2 back -0.9/-0.5, chin-sh 5.9. (s .9418 hc 1.35: feet .010, SH ~-1.2/-0.6.)
+- dock/stack.py GLB SHOTS4 TAG: silhouette centre + front/back edges per band (ear/neck/shoulder/chest/waist/hip) vs drawing.
+  Side view: Max's body sits 1.4 cm BEHIND Charlie's head vs the drawing (chest edges front +1.5 back +1.2; dnb +0.2/+0.2) = the
+  same head-forward stack Jade saw on Max (rig_m lacks rig_t's neck-trans-backward). Rigid forward shift dz=.020 (xcc_mbb20):
+  chest edges +0.4/0.0, shoulder +1.2/-0.4 (dnb +1.2/-0.6): stacks like dnb. Neck renders pending (view/neck_mb1|mbb14|mbb20.jpg).
+- CHOSEN BODY xcc_mbb20 = Max rig_m x .9286 (male/xcc_rig_mb9286.npz), dock=1 hc=1.35 pmax=0 lam=0 ty=0.02 dz=0.02 z0=1.335 z1=1.35
+  lat=0 smooth=200 grow=1,6 radial=1 rad_lo=1.295 ns_lo=1.28 nsmooth=60 uvres=2 blend=0.02 (dock/try.sh mbb20 mb9286 "...").
+  Ring rms 7.6 mm, feet .020, folds 0. SH front -0.9/-0.2 q34 -1.5/+0.1 back -0.9/-0.5; chin-sh 5.7 (6.3); bideltoid 1.58 hh (drawn
+  tee 1.53; dnb 1.49). Stack side chest edges +0.4/0.0 cm (dnb +0.2/+0.2). Neck sheet view/neck_mbb20.jpg.
+- HEAD PROOF bare mbb20: CELLS 39/39 but ~900 hair px speckle (max 70) above the jaw. CAUSE FOUND (also b13's): xcc_rigbody keeps the
+  Neck GLOBAL but rewrites its LOCAL translation under the moved Spine2; Godot composes in float32 -> Head 1 ulp off -> sub-pixel hair
+  -> alpha-to-coverage speckle. FIX dock/neckexact.py PIN IN OUT: float32 emulation of Godot FK, searches the Neck translation's f32
+  neighbours until the Neck global origin is bit-identical (mbb20: 1 ulp; dnb needed 0 = why it was identical). Applied to
+  build/xcc_mbb20.glb + xcc_mbb20R.glb. Re-proof running as xcc_mbb20x (audit_mbb20x.log).
+- DRESS chain: chain_mb.sh TAG RIG (PART2=1 GT=suffix NOUT=mm to redo part 2 only). Fixes found on Max's body:
+  dock/armtone.py (arm/hand tris had a pale L82 swatch texel -> own material JadeSkinPaint_XccArm, colour = Charlie cheek albedo x
+  drawing arm/face ratio = rgb 195,141,107; head untouched), dock/armproxy.py (Charcoal proxy sleeve tris beyond tee sleeve hem - 5 cm
+  -> arm skin: no dark wedge under the sleeves), hemfix3.py (inpainted tee texels -> median + fine grain: kills the zigzag hem teeth;
+  the tee UVs are zigzag after subdiv so UV-space inpaint streaks read as teeth), napefix margin -0.012.
+  Open: Charlie_Charcoal_XccNeck tris poke OUT through the tee at the trapezius beside the neck (dark wedges; hiding that material
+  removes them and shows tee). Trying neckfit NOUT=5 (garments tag mbb20n5, chain_mbb20n5.log).
+- RESUME: wait audit_mbb20x (expect identical above jaw) + chain_mbb20n5; build final = dress(n5) -> napefix -0.012 -> armtone ->
+  armproxy 0.05 -> neckexact already in R; render jc shots, garment head proof (audit.sh masked), sheets view/xccNN_jade.jpg + stack.
+- (session cut at 22:15 by a kill; chain_mbb20n5 died in hidemask, audit_mbb20x unfinished.) Coordinator: Fable's FIXED BODY = xmn20 = same MPFB
+  body pitched 5 deg nod-down under Max's head (Max's head rest is nodded 5 deg). CHARLIE'S NOD from his solved neutral head cams:
+  front pitch -3.13, q34 -1.10/-2.93, profile roll +1.02/-0.59 -> mean 1.75 deg (Max 5.0). xcc_rigbody pitch= (fixed nod) added; stack.py
+  XCC_UNTILT=deg (cams tilted with the body). Pitch 1.75 / 3.5 (mbp175/mbp35, s .9286 hc 1.35, dz 0): untilted side chest edges
+  +2.3/+1.9 and +2.5/+2.1 = SAME as pitch 0 (re-dock centres the neck ring, so a pitch only re-tilts the head), neck axis mismatch
+  grows 26 -> 30 -> 35 deg. -> Max's pitch fix does not transfer to Charlie; keep the upright body + 2 cm forward placement (mbb20).

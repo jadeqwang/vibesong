@@ -12,6 +12,7 @@ cd "$W"
 case "$TAG" in xcc*) ;; *) echo "tag must start with xcc"; exit 1;; esac
 ln -f "$GLB" "build/$TAG.glb" 2>/dev/null || cp "$GLB" "build/$TAG.glb"
 for s in base.npz shots.json expr_shots.json extra_shots.json look.json; do cp "build/${PIN}_$s" "build/${TAG}_$s"; done
+[ -n "${LOOK:-}" ] && cp "$LOOK" "build/${TAG}_look.json"   # dressed builds: their own look (proxy hide, garment materials)
 for s in shots expr_shots extra_shots; do .venv/bin/python "$C/male/xcc_posefix.py" "build/$PIN.glb" "build/$TAG.glb" "build/${TAG}_$s.json" "build/${TAG}_$s.json" > /dev/null; done
 mkdir -p "metric/out/$TAG" "metric/out/${TAG}_pinref"
 .venv/bin/python - "$TAG" "$PIN" <<'PY'

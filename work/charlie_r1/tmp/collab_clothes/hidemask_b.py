@@ -10,14 +10,15 @@ os.makedirs(od, exist_ok=True)
 D = g.load('../../build/p29x1.glb', meshes=['Body'])
 Vg = rom.pushed(G, spec, D)
 names = [l[0] for l in spec['layers']]
-MARGIN = {'Charlie_Charcoal_Proxy': 22, 'Charlie_Denim_Proxy': 10}
+import os as _os
+MARGIN = {'Charlie_Charcoal_Proxy': int(_os.environ.get('XCC_CMARGIN', 22)), 'Charlie_Denim_Proxy': 10, 'Charlie_Charcoal_XccNeck': 22}
 def merged(mat):   # every Body primitive of this material (B1: Body seam prim + CharlieBody prim share the UV layout)
     ps = [p for p in D['meshes']['Body'] if p['mat'] == mat]; o = 0; out = dict(V=[], F=[], J=[], W=[], UV=[])
     for p in ps:
         for k in ('V', 'J', 'W', 'UV'): out[k].append(p[k])
         out['F'].append(p['F']+o); o += len(p['V'])
     return {k: np.vstack(v) for k, v in out.items()}
-for mat in ('Charlie_Charcoal_Proxy', 'Charlie_Denim_Proxy'):
+for mat in [m_ for m_ in ('Charlie_Charcoal_Proxy', 'Charlie_Denim_Proxy', 'Charlie_Charcoal_XccNeck') if any(p['mat'] == m_ for p in D['meshes']['Body'])]:
     P = merged(mat); UV = P['UV']
     F = P['F']; uvp = np.c_[UV[:, 0]*RES, UV[:, 1]*RES]   # glTF uv: v down already in image space
     tid = -np.ones((RES, RES), np.int32); bary = np.zeros((RES, RES, 3), np.float32)
