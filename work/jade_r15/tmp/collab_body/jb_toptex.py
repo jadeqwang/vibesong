@@ -8,7 +8,7 @@ pix, tri, w = bake.raster2d(Tp, N, N); P = (V[F[tri]] * w[..., None]).sum(1)
 ang = np.arctan2(P[:, 0], -P[:, 1]); r = np.hypot(P[:, 0], P[:, 1]); arc = ang * r
 rib = 0.5 + 0.5 * np.sin(2 * np.pi * arc / 0.004)
 zmin, zmax = P[:, 2].min(), P[:, 2].max(); band = ((P[:, 2] < zmin + 0.012) | (P[:, 2] > zmax - 0.012)).astype(float)
-val = 40 * (0.86 + 0.22 * rib) * (1 - 0.15 * band)
+val = float(dict(a.split('=') for a in sys.argv[3:]).get('base', 26)) * (0.86 + 0.22 * rib) * (1 - 0.15 * band)
 img = np.zeros(N * N, np.float32); cov = np.zeros(N * N, np.float32); img[pix] = val; cov[pix] = 1
 img = bake.pullpush(np.repeat(img.reshape(N, N, 1), 3, 2), cov.reshape(N, N))
 out = img * (np.array([1.0, 0.93, 0.93]) [None, None])

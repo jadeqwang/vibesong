@@ -53,3 +53,7 @@ Charlie (neckexact f32 Neck chain, garments via mhclo on MPFB topology).
   `./render.sh build/TAG.glb audit/head_shots.json audit/proof/TAG audit/look_b.json`; sheet: tools/sheet.py audit/out/TAG/body TAG view/TAG_jade.jpg audit/TAG_sil.json
 - Head diff vs audit/proof/xjb03 (expect changes only below row ~660).
 - Next: xjb08 sheet + message main; score proof (NORENDER flock); ROM poses; judges (sonnet, both orders, vs prev); commit text.
+- xjb08 done (sheet view/xjb08_jade.jpg, IoU mean .796, head 0 px; jb_top2 body-built crop top; jacket facing; straps merged;
+  cover.py skin hiding; tools/rom.py -> audit/xjb08_rom*.json). Coordinator xjb09 list: pants from scratch (body/leg based, straight
+  wide legs, soft vertical folds, hem stack, crisp pockets); matte short mock neck; jacket trims (epaulettes+button, stand-collar
+  front tab+button, zip strips); greyer chunkier shoes. Working on jb_pants3.py (parametric superellipse leg tubes from drawn widths).

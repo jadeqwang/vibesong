@@ -1,0 +1,155 @@
+{
+ "rest": {
+  "pants": {
+   "inside": 1,
+   "pct": 0.0,
+   "worst_mm": 1.1
+  },
+  "top": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "arms_abduct70": {
+  "pants": {
+   "inside": 1,
+   "pct": 0.0,
+   "worst_mm": 1.1
+  },
+  "top": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "arms_forward80": {
+  "pants": {
+   "inside": 1,
+   "pct": 0.0,
+   "worst_mm": 1.1
+  },
+  "top": {
+   "inside": 1,
+   "pct": 0.01,
+   "worst_mm": 2.2
+  },
+  "jacket": {
+   "inside": 25,
+   "pct": 0.4,
+   "worst_mm": 7.4
+  }
+ },
+ "elbows90": {
+  "pants": {
+   "inside": 1,
+   "pct": 0.0,
+   "worst_mm": 1.1
+  },
+  "top": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "jacket": {
+   "inside": 29,
+   "pct": 0.47,
+   "worst_mm": 7.1
+  }
+ },
+ "mic_hold": {
+  "pants": {
+   "inside": 1,
+   "pct": 0.0,
+   "worst_mm": 1.1
+  },
+  "top": {
+   "inside": 2,
+   "pct": 0.03,
+   "worst_mm": 2.2
+  },
+  "jacket": {
+   "inside": 27,
+   "pct": 0.44,
+   "worst_mm": 21.7
+  }
+ },
+ "step": {
+  "pants": {
+   "inside": 11,
+   "pct": 0.04,
+   "worst_mm": 2.7
+  },
+  "top": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "crouch": {
+  "pants": {
+   "inside": 567,
+   "pct": 2.07,
+   "worst_mm": 39.5
+  },
+  "top": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "twist25": {
+  "pants": {
+   "inside": 1,
+   "pct": 0.0,
+   "worst_mm": 1.1
+  },
+  "top": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "lean_side15": {
+  "pants": {
+   "inside": 79,
+   "pct": 0.29,
+   "worst_mm": 10.6
+  },
+  "top": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ }
+}

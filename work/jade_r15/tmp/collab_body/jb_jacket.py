@@ -5,7 +5,7 @@ import sys, os, json, numpy as np, trimesh
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
 import cam, seg, silfit as sf, garm
 RIG, RB, BODY, OUT = sys.argv[1:5]
-P = dict(idx=4, hem=0.983, cuff=0.795, row0=200, row1=505, open0=212, open1=265, col_h=0.032, col_in=0.010, clear=0.012, back_add=0.012,
+P = dict(depth=0.005, idx=4, hem=0.983, cuff=0.795, row0=200, row1=505, open0=212, open1=265, col_h=0.032, col_in=0.010, clear=0.012, back_add=0.012,
          under='')
 for kv in sys.argv[5:]:
     k, v = kv.split('='); P[k] = v if k == 'under' else float(v)
@@ -98,5 +98,24 @@ for it in range(3):
     if P['under']:
         U = np.load(P['under']); V2, n2 = garm.push_out(V2, U['V'], U['F'], 0.006, 0.04); npush += n2
     if it < 2: V2 = garm.laplace(V2, F, 1, 0.3)
+# --- fabric depth (coordinator 12-08): the open front and the hem get a 5 mm inward facing strip so the edge reads as cloth thickness
+key = garm.weld_key(V2, 1e-5); K = key.max() + 1; rep = np.zeros(K, int); rep[key] = np.arange(len(V2)); Vk = V2[rep]
+nrm = garm.vnormals(V2, F)[rep]; nrm = np.where(((Vk[:, :2] - [0, 0.02]) * nrm[:, :2]).sum(1, keepdims=True) < 0, -nrm, nrm)
+be = garm.boundary_edges(key[F]); sk = sleeve[rep]; ck = collar[rep]
+def edgev(k):
+    p = Vk[k]
+    return (not sk[k]) and (not ck[k]) and ((p[1] < 0 and min(abs(p[0] - xo0), abs(p[0] - xo1)) < 0.004) or abs(p[2] - P['hem']) < 0.004)
+NV, NF, NUV, NW, nv = [], [], [], [], {}
+def inv(k):
+    if k not in nv: nv[k] = len(V2) + len(NV); NV.append(Vk[k] - nrm[k] * P['depth']); NW.append(W[rep[k]])
+    return nv[k]
+for a, b in be:
+    if not (edgev(a) and edgev(b)): continue
+    a2, b2 = inv(a), inv(b); ia, ib = rep[a], rep[b]
+    NF += [[ia, b2, ib], [ia, a2, b2]]; NUV += [[[0.02, 0.98], [0.03, 0.99], [0.03, 0.98]], [[0.02, 0.98], [0.02, 0.99], [0.03, 0.99]]]
+if NV:
+    V2 = np.r_[V2, np.array(NV)]; W = np.r_[W, np.array(NW)]; F = np.r_[F, np.array(NF)]; UV = np.r_[UV, np.array(NUV)]
+    sleeve = np.r_[sleeve, np.zeros(len(NV), bool)]; collar = np.r_[collar, np.zeros(len(NV), bool)]
+print('facing verts', len(NV))
 np.savez(OUT, V=V2, F=F, UV=UV, W=W, names=R['names'], sleeve=sleeve, collar=collar)
 print('JACKET', len(V2), len(F), 'pushed', npush, 'z', V2[:, 2].min().round(3), V2[:, 2].max().round(3), 'collar ring', len(NV))

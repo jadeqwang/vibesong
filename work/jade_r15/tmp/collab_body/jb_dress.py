@@ -29,16 +29,21 @@ def garment(name, npz, png, rigid=None, rough=0.85):
     return dict(name=name, V=gl(V[vid]), N=gl(N[vid]), F=Fn, UV=uvg, J=Jt[vid], W=Wt[vid],
                 material=dict(tex=len(IMG), name=name + 'Mat', doubleSided=True, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=rough))), png
 IMG = []; GM = []
-for k, nm in (('pants', 'JadePants2'), ('top', 'JadeTop2'), ('jacket', 'JadeJacket2'), ('shoes', 'JadeShoes2'), ('headphones', 'JadeHeadphones')):
+for k, nm in (('pants', 'JadePants2'), ('top', 'JadeTop2'), ('jacket', 'JadeJacket2'), ('shoes', 'JadeShoes2'), ('headphones', 'JadeHeadphones'), ('trims', 'JadeJacketTrim')):
     if k not in KW: continue
     npz, png = KW[k].split(':')
-    gm, png = garment(nm, npz, png, rigid=('LeftFoot', 'RightFoot') if k == 'shoes' else ('Spine2',) if k == 'headphones' else None, rough={'shoes': 0.6, 'headphones': 0.45}.get(k, 0.85))
+    gm, png = garment(nm, npz, png, rigid=('LeftFoot', 'RightFoot') if k == 'shoes' else ('Spine2',) if k == 'headphones' else None, rough={'shoes': 0.6, 'headphones': 0.45, 'top': 1.0, 'trims': 0.6}.get(k, 0.85))
     GM.append(gm); IMG.append((nm + '_tex', open(png, 'rb').read()))
 # hide feet inside the shoes: JadeBody triangles with every vertex below hidefoot -> degenerate
 hz = float(KW.get('hidefoot', 0.045)); nh = 0
 mi = next(i for i, m in enumerate(J['meshes']) if m['name'] == 'JadeBody'); pr = J['meshes'][mi]['primitives'][0]
 P = bl(g.get(pr['attributes']['POSITION']).astype(float)); Fi = g.get(pr['indices']); F3 = Fi.reshape(-1, 3).copy()
-hide = P[F3][:, :, 2].max(1) < hz; nh = int(hide.sum()); F3[hide] = F3[hide][:, :1]
+hide = P[F3][:, :, 2].max(1) < hz; nh = int(hide.sum())
+if int(KW.get('hidecover', 1)):                  # skin fully under pants / top / jacket (eroded 2 rings) -> hidden: no poke-through in ROM
+    import cover
+    gs = [(np.load(KW[k].split(':')[0])['V'], np.load(KW[k].split(':')[0])['F'].astype(int)) for k in ('pants', 'top', 'jacket') if k in KW]
+    hc = cover.covered_faces(P, F3, gs); hide |= hc; print('hidden covered body tris', int(hc.sum()), 'of', len(F3))
+F3[hide] = F3[hide][:, :1]
 g.put(pr['indices'], F3.reshape(Fi.shape).astype(Fi.dtype)); g.save(OUT)
 ga.append(OUT, OUT, GM, images=IMG)
 print('DRESS', OUT, [m['name'] for m in GM], 'verts', [len(m['V']) for m in GM], 'hidden foot tris', nh)

@@ -4,7 +4,7 @@
 import sys, os, json, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
 import cam, seg, silfit as sf, garm
-RIG, RB, BODY, OUT = sys.argv[1:5]; P = dict(idx=1, crotch_row=578, row0=403, row1=912, hemf=0.020, hemb=-0.012, sub=1, clear=0.010, pit=3)
+RIG, RB, BODY, OUT = sys.argv[1:5]; P = dict(idx=1, crotch_row=578, row0=403, row1=912, hemf=0.020, hemb=-0.012, sub=1, clear=0.010, pit=3, smooth=3)
 for kv in sys.argv[5:]: k, v = kv.split('='); P[k] = float(v)
 R = np.load(RIG); rb = json.load(open(RB)); V, F, UV, W = garm.placed(R, int(P['idx']), rb)
 UV = UV if UV.ndim == 3 else UV[F]
@@ -39,7 +39,7 @@ V2 = sf.scale_region(V2, np.ones(len(V), bool), zp[oz], y_lo[oz], y_hi[oz], 1)
 yc = 0.5 * (y_lo[-1] + y_hi[-1]); t = np.clip((V2[:, 1] - (yc - 0.08)) / 0.16, 0, 1); hem = P['hemf'] + t * (P['hemb'] - P['hemf'])
 zmin = V2[:, 2].min(); low = V2[:, 2] < 0.30
 V2[low, 2] = 0.30 - (0.30 - V2[low, 2]) * (0.30 - hem[low]) / (0.30 - zmin)
-V2 = garm.laplace(V2, F, 3, 0.4, mu=-0.43)
+V2 = garm.laplace(V2, F, int(P['smooth']), 0.5, mu=-0.53)
 B = np.load(BODY); npush = 0
 # waistband sits snug on the body (drawn belt line is flush): above z 0.90 blend toward body surface + snug clearance
 import trimesh
