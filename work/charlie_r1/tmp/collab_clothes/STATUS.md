@@ -333,3 +333,11 @@ for "## FIXED BODY FOR CHARLIE" (Fable fixing Max's head-forward stack) and reba
   skin, 17 mixed, 0 hair; all are tee/neck-proxy pieces rising beside the neck (back collar seen over the shoulder) in high/q34
   views, max 12 rows above the collar row; face/hair untouched. My xcc19 "hair-tip" guess was wrong.
 - RESUME: xcc25 = recipe_mb2.sh xcc25 (full jc render r_xcc25 running); then sheet dock/jadesheet.py, stack, garmproof xcc25g, pixclass.
+- FINAL ROUND 2 = xcc25 (recipe_mb2.sh xcc25; build/xcc25.glb, look_mbb20n5.json). Sheet view/xcc25_jade.jpg, before/after
+  view/xcc25_vs_xcc19_close.jpg, stack view/stack_xcc25.jpg (body stack unchanged from xcc19: side ear +0.1 neck +0.5 sh +0.4 chest +0.2).
+  GARMENT HEAD PROOF xcc25g: CELLS unmasked 39/39, masked 39/39. PIXPROOF vs bare xcc_mbb20x: 177 px above the collar row (xcc19 485),
+  max 3 rows above it; pixclass: 0 hair, 137 background, 38 neck skin, 2 mixed = tee collar edge beside the neck + 1 px neck sliver
+  (q34_sing); face/hair untouched (view/pixclass_xcc25g.jpg).
+  Residual: the sides still narrow slightly toward the hem where the tee is held 12 mm inside the hanging arms (front view);
+  the dark mottling on the back of the tee is unchanged from xcc19.
+- RESUME: xcc25 delivered. If asked for a straighter front silhouette: HANG_CLR smaller (wrists then touch the tee) or pose arms out.
