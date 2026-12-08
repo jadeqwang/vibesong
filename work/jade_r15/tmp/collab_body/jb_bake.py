@@ -33,6 +33,11 @@ def bands(P, tri):
         d = (f - a) / np.linalg.norm(f - a); t = (P - a) @ d
         out |= sl & (np.sign(P[:, 0]) == side) & (t > 0.092) & (t < 0.147)
     return out
+def pants_post(t, k=0.65, sig=20):
+    # flatten the drawing's large-scale light/shadow (it doubles with the engine's lighting): divide the low-frequency luminance
+    # toward the median by power k; seams, pockets, straps (high frequency) stay
+    L = t.mean(2) + 1; lo = cv2.GaussianBlur(L, (0, 0), sig); med = np.median(lo)
+    return np.clip(t * ((med / lo) ** k)[..., None], 0, 255)
 def jacket_post(t, ora):
     # palette cleanup: every texel is jacket white or band orange (procedural bands); keep only the drawing's low-frequency
     # shading (folds), clipped
@@ -40,5 +45,5 @@ def jacket_post(t, ora):
     ref = np.where(ora, ORANGE.mean(), WHITE.mean()); sh = np.clip(lum / ref, 0.82, 1.0)
     return base * sh[..., None]
 for gi, k in enumerate(KS, 1):
-    g = G[k]; tex, wt, cov, zb = bake.bake(g['V'], g['F'], g['UV'], gi, parts, {v: masks[k] for v in bake.VIEWS}, zb=zb, N={'pants': 2048, 'top': 1024, 'jacket': 4096, 'shoes': 2048}[k], sharp=20, post=jacket_post if k == 'jacket' else None, paint3d=bands if k == 'jacket' else None, decals=list(DEC.values()) if k == 'jacket' else ())
+    g = G[k]; tex, wt, cov, zb = bake.bake(g['V'], g['F'], g['UV'], gi, parts, {v: masks[k] for v in bake.VIEWS}, zb=zb, N={'pants': 2048, 'top': 1024, 'jacket': 4096, 'shoes': 2048}[k], sharp=20, post={'jacket': jacket_post, 'pants': pants_post}.get(k), paint3d=bands if k == 'jacket' else None, decals=list(DEC.values()) if k == 'jacket' else ())
     cv2.imwrite(f'{OD}/{k}.png', tex); print('BAKE', k, 'texels covered', int(cov.sum()), 'with paint', int((wt > 0).sum()))

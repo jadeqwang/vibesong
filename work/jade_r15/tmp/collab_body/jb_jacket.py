@@ -22,7 +22,28 @@ M = seg.seg()['jacket']; rows = np.arange(int(P['row0']), int(P['row1']))
 zf = np.array([cam.y_of_row(r, 'front') for r in rows]); zp = np.array([cam.y_of_row(r, 'profile') for r in rows])
 x_lo, x_hi = sf.row_edges(M, 'front', rows, (20, 370)); y_lo, _ = sf.row_edges(M, 'profile', rows, (790, 1100))
 x_lo, x_hi, y_lo = (sf.clean(a, 15, 3) for a in (x_lo, x_hi, y_lo)); o = np.argsort(zf); oz = np.argsort(zp)
-V2 = sf.scale_region(V, np.ones(len(V), bool), zf[o], x_lo[o], x_hi[o], 0)
+V2 = V.copy()   # torso x: library (MPFB-fitted) width + clearance; the drawn front extents include the sleeves, so no x slab fit
+# --- sleeves: radial model around the arm polyline (shoulder -> elbow -> wrist joints): roomy blouson sleeve (drawn 9-12 cm wide from
+# the elbow to the forearm), gathered into a snug ribbed cuff at the wrist (drawn 6.5 cm), blending into the library cap at the shoulder
+RBJ = json.load(open(RB))['joints']
+def polyline(side):
+    m = np.array([side, 1, 1]); return [np.array(RBJ[n]) * m for n in ('LeftArm', 'LeftForeArm', 'LeftHand')]
+SL = dict(r_up=P.get('r_up', 0.046), r_mid=P.get('r_mid', 0.056), r_cuff=P.get('r_cuff', 0.031), cuff_len=0.045, s_end_back=0.012)
+sinfo = np.zeros((len(V2), 2))      # (s along arm, total length) for sleeve verts
+for side in (1, -1):
+    A, E, H = polyline(side); L1 = np.linalg.norm(E - A); L2 = np.linalg.norm(H - E); Lt = L1 + L2
+    sel = sleeve & (np.sign(V2[:, 0]) == side); X = V2[sel]
+    best = None
+    for (p0, p1, s0, ln) in ((A, E, 0.0, L1), (E, H, L1, L2)):
+        d = (p1 - p0) / ln; t = np.clip((X - p0) @ d, 0, ln); cp = p0 + t[:, None] * d; dist = np.linalg.norm(X - cp, axis=1)
+        cand = (dist, cp, s0 + t)
+        best = cand if best is None else tuple(np.where((cand[0] < best[0])[:, None] if k == 1 else cand[0] < best[0], cand[k], best[k]) for k in range(3))
+    dist, cp, sv = best; rdir = (X - cp) / np.maximum(dist[:, None], 1e-6)
+    s_cuff = Lt - SL['s_end_back']                                    # cuff end just above the wrist joint (drawn cuff end z ~0.80)
+    Rr = np.interp(sv, [0.0, 0.06, 0.16, s_cuff - SL['cuff_len'] - 0.02, s_cuff - SL['cuff_len'], s_cuff], [0, SL['r_up'], SL['r_mid'], SL['r_mid'], SL['r_cuff'], SL['r_cuff']])
+    w = np.clip((sv - 0.02) / 0.06, 0, 1)                             # shoulder cap: library shape
+    newX = cp + rdir * np.maximum(Rr, dist)[:, None]
+    V2[sel] = X + w[:, None] * (newX - X); sinfo[sel, 0] = sv; sinfo[sel, 1] = s_cuff
 # profile: front edge from the drawing; back edge = model back + back_add (hair hides the drawn back)
 z = V2[:, 2]; zb = np.linspace(z.min(), z.max(), 60); mlo = np.full(60, np.nan); mhi = np.full(60, np.nan)
 tors = ~sleeve
@@ -37,7 +58,7 @@ V2 = garm.laplace(V2, F, 3, 0.4, mu=-0.43)
 # --- crop: torso hem, sleeve cuff, open front
 c = V2[F].mean(1); cs = sleeve[F].mean(1) > 0.5
 xo0, xo1 = sf.px2world_h(P['open0'], 'front'), sf.px2world_h(P['open1'], 'front')
-keep = np.where(cs, c[:, 2] > P['cuff'], c[:, 2] > P['hem'])
+sc = sinfo[F].mean(1); keep = np.where(cs, sc[:, 0] < sc[:, 1], c[:, 2] > P['hem'])
 keep &= ~((~cs) & (c[:, 1] < 0) & (c[:, 0] > xo0) & (c[:, 0] < xo1))
 V2, F, UV, used = garm.crop(V2, F, UV, keep); W = W[used]; sleeve = sleeve[used]
 # drop small disconnected islands
@@ -47,11 +68,11 @@ big = np.argmax(np.bincount(lab)); kf = lab[key[F[:, 0]]] == big
 V2, F, UV, used = garm.crop(V2, F, UV, kf); W = W[used]; sleeve = sleeve[used]
 # --- straight cut edges: boundary verts of the open front snap to the cut line, hem/cuff boundary verts to their height
 key = garm.weld_key(V2, 1e-5); bev = np.unique(garm.boundary_edges(key[F])); onb = np.isin(key, bev)
-fr = onb & ~sleeve & (V2[:, 1] < 0) & (V2[:, 2] < 1.30) & (np.minimum(np.abs(V2[:, 0] - xo0), np.abs(V2[:, 0] - xo1)) < 0.03)
+fr = ~sleeve & (V2[:, 1] < 0) & (((V2[:, 0] > xo0) & (V2[:, 0] < xo1)) | (onb & (np.minimum(np.abs(V2[:, 0] - xo0), np.abs(V2[:, 0] - xo1)) < 0.03)))   # every front vert inside the opening + boundary verts near it
 V2[fr, 0] = np.where(np.abs(V2[fr, 0] - xo0) < np.abs(V2[fr, 0] - xo1), xo0, xo1)
 hm = onb & ~sleeve & ~fr & (np.abs(V2[:, 2] - P['hem']) < 0.03); V2[hm, 2] = P['hem']
-cf = onb & sleeve & (np.abs(V2[:, 2] - P['cuff']) < 0.04); 
-print('snapped front', fr.sum(), 'hem', hm.sum(), 'cuff', cf.sum())
+
+print('snapped front', fr.sum(), 'hem', hm.sum())
 # --- stand collar: extrude the neckline boundary (top loop) up by col_h, leaning in by col_in
 key = garm.weld_key(V2, 1e-5); K = key.max() + 1; Vk = np.zeros((K, 3)); Vk[key] = V2
 be = garm.boundary_edges(key[F]); top = be[(Vk[be][:, :, 2].min(1) > 1.25)]

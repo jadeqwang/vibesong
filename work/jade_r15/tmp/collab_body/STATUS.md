@@ -41,8 +41,15 @@ Charlie (neckexact f32 Neck chain, garments via mhclo on MPFB topology).
 - Hair hides the back decal: in the back render 0 px of the blue dot are visible (model hair hangs to the waist; drawing's hair ends above it).
 - Drawn decals are smaller than the costume spec: back dot 13.8 vs 19.7 cm, chest dot 2.4 vs 5.1 cm, patch 7.8 vs 10.9 cm (used drawn).
 
+## Log 12-08
+- xjb06/07: radial sleeves with cuffs, toptex ribbed knit + neck lift, clean pants tex v1, headphones raised (cz 1.32), Rapier ok.
+  xjb07 IoU f .848 q .743 p .797 b .811 mean .799; head renders change only from row 666+ (collar/headphones). Reported to main.
+- xjb08 (building): tools/straps.py (drawn strap bands -> garm/straps.json), tools/pdetail.py (bands + pocket rects, shared),
+  jb_pantsdetail.py (pocket bulge 11 mm + flap, strap relief), jb_pantstex.py parametric (no projection), jacket front snap all verts,
+  jb_shoetex layered sole (drawn 8/13/19 mm, scaled by sole_h/0.014; build uses 0.018).
+
 ## RESUME
-- Pending GPU: proof scoring xjb03 / xjb04 (bb3wnh4pi, NORENDER under flock) + pin head renders (audit/proof/pin) for head pixel diff;
-  xjb05 renders (audit/out/xjb05/body, audit/proof/xjb05). Then: sheet view/xjb05_jade.jpg, report to main, judges, ROM, stack numbers.
-- Tools: tools/zprev.py (z-buffer CPU preview), tools/tprev.py (textured), tools/sheet.py RENDERDIR LABEL OUT [json].
-- TODO: pockets/straps geometry on pants, collar height (drawn ~28 mm more neck question), neckexact, ROM poses, judges, pants shading flatten.
+- Build: `./build_dressed.sh TAG` then `./render.sh build/TAG.glb audit/body4.json audit/out/TAG/body audit/look_b.json` and
+  `./render.sh build/TAG.glb audit/head_shots.json audit/proof/TAG audit/look_b.json`; sheet: tools/sheet.py audit/out/TAG/body TAG view/TAG_jade.jpg audit/TAG_sil.json
+- Head diff vs audit/proof/xjb03 (expect changes only below row ~660).
+- Next: xjb08 sheet + message main; score proof (NORENDER flock); ROM poses; judges (sonnet, both orders, vs prev); commit text.
