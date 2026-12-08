@@ -8,7 +8,9 @@ set -u
 QUIET=${QUIET:-20}
 busy() {
   fuser /tmp/vibesong-gpu.lock >/dev/null 2>&1 && return 0
-  pgrep -f 'Godot_v4.*--glb' >/dev/null 2>&1 && return 0
+  # Match the process NAME, not the command line: pgrep -f also matched other waiters'
+  # pgreps and any monitor loop whose text contained the pattern (12-08 livelock).
+  pgrep '^Godot_v4' >/dev/null 2>&1 && return 0
   return 1
 }
 calm=0
