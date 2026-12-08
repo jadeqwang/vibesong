@@ -89,9 +89,12 @@ if len(CV) and P.get('newcollar', 1):
     ncx, ncy = G[neck, 0].mean(), G[neck, 1].mean()
     NL = np.array([v for v in CV if vis[v] & panel])
     if 'lapel_mask' in S: NL = NL[~S['lapel_mask'][NL]]     # round 3c: the collar runs only along the unfolded neckline (lapels carry the front)
+    if P.get('centre_mode', 0):   # xmc85: the chin-biased centre (head verts z 1.36-1.42) sat 2 cm OUTSIDE the front of the neckline ring -> angles folded at the ends
+        ncx, ncy = X[NL, 0].mean(), X[NL, 1].mean()
     phiN = np.arctan2(X[NL, 1] - ncy, X[NL, 0] - ncx)
     # collar span: everything except the front opening; front = -y = phi -90 deg. Unwrap from the front.
     rel = (phiN + np.pi / 2) % (2 * np.pi)                     # 0 at the front centre, increasing toward +x... around
+    if 'NLDUMP' in __import__('os').environ: np.save(__import__('os').environ['NLDUMP'], np.c_[X[NL], [ncx] * len(NL), [ncy] * len(NL)])
     o = np.argsort(rel); rel, NLs = rel[o], NL[o]; print('NL_REL_DEG', np.degrees(rel.min()).round(1), np.degrees(rel.max()).round(1))
     gap = np.radians(P.get('gap_deg', 26))                      # front opening (top buttons open)
     K = 64; rs = np.linspace(max(gap / 2, rel.min()), min(2 * np.pi - gap / 2, rel.max()), K)

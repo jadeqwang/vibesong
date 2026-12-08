@@ -37,6 +37,18 @@ if SINGLE and int(KW.get('min_cc', 0)):   # drop floating scan crumbs (decimated
     big = np.concatenate([c for c in _cc if len(c) >= int(KW['min_cc'])]); fshoe = np.sort(big); print('MIN_CC kept faces', len(fshoe), 'of', len(F0))                                                    # one shoe; the other foot gets its mirror
 vs = np.unique(F0[fshoe]); remap = -np.ones(len(V0), int); remap[vs] = np.arange(len(vs))
 SV = V0[vs]; SFc = remap[F0[fshoe]]; SUVc = UV0[F0[fshoe]]
+if int(KW.get('smooth', 0)):   # xmc85: Taubin-smooth the decimated scan (crumpled side panels), welded by position so UV seams move together
+    from scipy.sparse import csr_matrix
+    key = np.round(SV / (np.ptp(SV, 0).max() * 1e-5)).astype(np.int64); _, wid = np.unique(key, axis=0, return_inverse=True); wid = wid.ravel()
+    Fw = wid[SFc]; nw = wid.max() + 1; e = np.concatenate([Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]])
+    A = csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(nw, nw)); A = ((A + A.T) > 0).astype(float); deg = np.maximum(A.sum(1).A1, 1)[:, None]
+    es = np.sort(e, 1); u_, c_ = np.unique(es, axis=0, return_counts=True); bnd = np.zeros(nw, bool); bnd[u_[c_ == 1].ravel()] = True
+    Pw = np.zeros((nw, 3)); Pw[wid] = SV
+    zf = (Pw[:, 2] - Pw[:, 2].min()) / np.ptp(Pw[:, 2]); bnd |= zf < float(KW.get('smooth_zmin', 0.0))   # keep the sole (ribs, edge line) crisp
+    for it in range(int(KW['smooth'])):
+        for lam in (0.5, -0.53):
+            Pw = np.where(bnd[:, None], Pw, Pw + lam * ((A @ Pw) / deg - Pw))
+    SV = Pw[wid]
 # shoe frame: length axis la; toe = the lower end (collar/heel end is taller)
 L0 = SV[:, la]; lo, hi = L0.min(), L0.max(); top_lo = SV[L0 < lo + 0.25 * (hi - lo), 2].max(); top_hi = SV[L0 > hi - 0.25 * (hi - lo), 2].max()
 toe_sign = 1 if top_hi < top_lo else -1
@@ -60,6 +72,7 @@ for sg, nm in ((1, 'L'), (-1, 'R')):
     for mir in (1, -1):
         q = Q.copy(); q[:, 1] *= mir
         q = q * k0; q[:, 1] *= WS; q[:, 2] *= float(KW.get('ht_s', 1.0))
+        q[:, 2] *= 1 - (1 - float(KW.get('ht_heel', 1.0))) * np.clip(1 - q[:, 0] / (0.3 * LEN), 0, 1)   # xmc85: lower heel counter/tab (poked through the back hem)
         X = np.zeros_like(q)
         base = heel - d * BACK
         X[:, :2] = base[None] + q[:, :1] * d[None] + q[:, 1:2] * lat[None] + (fl.min() + fl.max()) / 2 * lat[None] * 0

@@ -16,7 +16,17 @@ hsv2 = cv2.cvtColor(clean, cv2.COLOR_BGR2HSV); m2 = isl & (hsv2[..., 1] > SAT)
 m2 = cv2.dilate(m2.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
 clean = cv2.inpaint(clean, m2.astype(np.uint8) * 255, 15, cv2.INPAINT_TELEA)
 L = cv2.cvtColor(clean, cv2.COLOR_BGR2GRAY).astype(float); L = cv2.GaussianBlur(L, (0, 0), 0.7)
-lm = np.median(L[isl]); detail = np.clip((L / lm), float(KW.get('floor', 0.72)), 1.2) ** 0.85
+lm = np.median(L[isl])
+if int(KW.get('clean', 0)):   # xmc85 (coordinator: blotchy/dirty): soft low-frequency shading only + crisp dark lines (lace outlines, toe-cap seam, stitching)
+    lo = cv2.GaussianBlur(L, (0, 0), float(KW.get('lo_sig', 24)))
+    base = np.clip(lo / lm, 0.88, 1.06) ** float(KW.get('lo_gam', 0.35))
+    hp = L - cv2.GaussianBlur(L, (0, 0), float(KW.get('hp_sig', 5)))
+    lines = np.clip(hp, -float(KW.get('hp_clip', 45)), 0) / lm * float(KW.get('hp_k', 0.9))
+    lines = cv2.GaussianBlur(lines, (0, 0), 0.6)
+    mid = (cv2.GaussianBlur(L, (0, 0), 1.2) - cv2.GaussianBlur(L, (0, 0), float(KW.get('mid_sig', 12)))) / lm * float(KW.get('mid_k', 0.7))
+    detail = np.clip(base + mid + lines, 0.62, 1.08)
+else:
+    detail = np.clip((L / lm), float(KW.get('floor', 0.72)), 1.2) ** 0.85
 cream = np.array([188, 199, 214], float)                        # BGR = RGB 214,199,188 (drawing shoe)
 out = np.clip(cream[None, None] * detail[..., None], 0, 255).astype(np.uint8)
 out[~isl] = cream.astype(np.uint8)                              # gutters -> cream (no black seams under mip)

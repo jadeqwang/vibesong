@@ -241,3 +241,18 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   the collar line in 13/13 shots, <=9 px >8 below it outside the cloth (audit/xmc84_headproof_pixels.json). NOTE: head proof must use
   audit/scored.json (the set the bare xmn10 renders used); scored_x63 posefixes the shoulders -> 1 px neck-edge shift (false 128 diffs).
   Sheets: audit/xmc84_jade_sheet.jpg (drawing | xmc84 + body_guitar + feet), audit/xmc84_rom.jpg. Guitar on xmc84: guitar/build/xmg2.glb.
+### 3c update 9 (12-07 late): coordinator round on xmc84 -> candidate build/xmc87.glb + guitar/build/xmg3.glb
+- COLLAR root cause found: crisp's neck centre (head verts z 1.36-1.42, chin-biased) sat 2 cm OUTSIDE the front of the neckline ring, so the
+  angles folded at the collar ends (crumpled/twisted ends, skin gaps, light inner-stand cloth). crisp centre_mode=1 = centroid of the neckline.
+  xmc87 crisp: "front_mode=1 neck_z=1.35 stand_front=0.5 leaf_off=0.008 surf_d=0.008 base_smooth=4 tip_drop=0.055 leaf_smooth=12 tip_pow=5 tip_side=0.03 centre_mode=1".
+- SNEAKERS clean: xmc_sk_tex.py clean=1 (low band compressed: smudges gone; mid band 1.2-12 px kept for laces; dark high-pass lines)
+  -> garm/tex/xmc_shoes_sk_clean.png; libshoe smooth=8 smooth_zmin=0.3 (Taubin above the sole, welded by position) ht_heel=0.85 -> garm/xmc_shoes_sk85.npz.
+- GUITAR xmg3: strap navy (tinted Poly Haven leather, BGR 78/56/40), GuitarMetal decimated 81k -> 6k tris except strings (guitar/xmg_metal_dec.py,
+  CPU Blender; env XMG_METAL_TRIS=6000), guitar textures 512 (XMG_TEX=512). Guitar adds 2.8 MB (was ~17 MB): xmg3 71.7 MB = xmc87 68.9 MB
+  (r24x1 head alone is 59 MB: hair/lash/eye textures, off-limits) + guitar.
+- FOLDS: audit/xmc_folds_rest.py (copy of Fable's xmn_folds.py counting only tris not folded at rest): rom_x63 0 new; body_guitar 2 new (known slivers).
+- HEAD xmc87: 39/39 unmasked + masked (.0406/.0539/.0565), pixel proof 0 above collar, <=10 px below (audit/xmc87_headproof_pixels.json).
+- JUDGES judge/j87 (xmc70 vs xmc87) and judge/jg3 (xmg3 absolute): see judge/j87/verdicts.md. xmc70 wins 3:1 because the flat collar
+  vanishes at body scale ("collarless V / mandarin"). Next: make the lying collar READ - taller visible stand edge, leaf edge shadow/outline,
+  buttons on the placket, curved shirttail hem; strap flatter/matte on the shoulder.
+- Sheets: audit/xmc87_jade_sheet.jpg (drawing | xmc87 + xmg3 | body_guitar | xmg3 + feet), audit/xmc87_rom.jpg.

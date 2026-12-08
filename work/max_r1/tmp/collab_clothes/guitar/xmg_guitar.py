@@ -63,7 +63,10 @@ def parts():
     res = []
     for g, o in out.items():
         V, N, F = np.concatenate(o['V']), np.concatenate(o['N']), np.concatenate(o['F'])
-        if g == 'GuitarMetal': V = thin_strings(V, F)
+        if g == 'GuitarMetal':
+            V = thin_strings(V, F)
+            if int(os.environ.get('XMG_METAL_TRIS', '0')):   # xmg3: game-budget hardware (strings untouched)
+                import xmg_metal_dec; V, N, F = xmg_metal_dec.metal_decimated(V, F, int(os.environ['XMG_METAL_TRIS']))
         if g in TEXSCALE: V, N, UV, F = box_uv(V, F, N, TEXSCALE[g])
         else: UV = None
         res.append(dict(name=g, V=V, N=N, F=F, UV=UV))
@@ -74,14 +77,15 @@ def _tint(im, target, keep=0.55):
     out = np.array(target, np.float32)[None, None] * (1 + keep * 0.18 * L); return np.clip(out, 0, 255).astype(np.uint8)
 def textures():
     T = os.path.join(HERE, 'tex'); os.makedirs(T, exist_ok=True); D = os.path.join(HERE, 'dl_tex'); paths = {}
-    ash = cv2.imread(f'{D}/ash_veneer/ash_veneer_diff_2k.jpg'); ash = cv2.resize(ash, (1024, 1024), interpolation=cv2.INTER_AREA)
+    ash = cv2.imread(f'{D}/ash_veneer/ash_veneer_diff_2k.jpg'); ash = cv2.resize(ash, (int(os.environ.get('XMG_TEX', 1024)),) * 2, interpolation=cv2.INTER_AREA)
     paths['GuitarBody'] = f'{T}/xmg_body_ash.png'; cv2.imwrite(paths['GuitarBody'], _tint(ash, (88, 160, 214), keep=0.7))      # honey natural ash (callout)
-    mp = cv2.imread(f'{D}/white_maple_veneer/white_maple_veneer_diff_2k.jpg'); mp = cv2.resize(mp, (1024, 1024), interpolation=cv2.INTER_AREA)
+    mp = cv2.imread(f'{D}/white_maple_veneer/white_maple_veneer_diff_2k.jpg'); mp = cv2.resize(mp, (int(os.environ.get('XMG_TEX', 1024)),) * 2, interpolation=cv2.INTER_AREA)
     paths['GuitarNeck'] = f'{T}/xmg_neck_maple.png'; cv2.imwrite(paths['GuitarNeck'], _tint(mp, (100, 172, 222), keep=0.8))    # amber vintage maple
-    rw = cv2.imread(f'{D}/rosewood_veneer_02/rosewood_veneer_02_diff_2k.jpg'); rw = cv2.resize(rw, (1024, 1024), interpolation=cv2.INTER_AREA)
+    rw = cv2.imread(f'{D}/rosewood_veneer_02/rosewood_veneer_02_diff_2k.jpg'); rw = cv2.resize(rw, (int(os.environ.get('XMG_TEX', 1024)),) * 2, interpolation=cv2.INTER_AREA)
     paths['GuitarBoard'] = f'{T}/xmg_board_rosewood.png'; cv2.imwrite(paths['GuitarBoard'], _tint(rw, (32, 48, 74), keep=2.2))   # dark rosewood
-    lt = cv2.imread(f'{D}/brown_leather/brown_leather_albedo_2k.jpg'); lt = cv2.resize(lt, (1024, 1024), interpolation=cv2.INTER_AREA)
-    paths['GuitarStrap'] = f'{T}/xmg_strap_leather.png'; cv2.imwrite(paths['GuitarStrap'], lt)
+    lt = cv2.imread(f'{D}/brown_leather/brown_leather_albedo_2k.jpg'); lt = cv2.resize(lt, (512, 512), interpolation=cv2.INTER_AREA)
+    # xmg3: navy as drawn (body_guitar.png strap BGR ~87/68/56 under the drawing's light) - leather grain kept faintly
+    paths['GuitarStrap'] = f'{T}/xmg_strap_navy.png'; cv2.imwrite(paths['GuitarStrap'], _tint(lt, (78, 56, 40), keep=0.6))
     return paths
 MAT = {'GuitarBody': dict(tex=True, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=0.45)),
        'GuitarNeck': dict(tex=True, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=0.5)),
