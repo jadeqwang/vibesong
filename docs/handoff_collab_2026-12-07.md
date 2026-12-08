@@ -1,0 +1,64 @@
+# Handoff: COLLAB ears + clothes/bodies (2026-12-07 evening)
+
+From the collab coordinator (Opus session started 2026-12-07 00:00). Read this first, then `docs/collab_coordinator_state.md` (full log) and each agent's STATUS.md.
+
+Jade's review pages (served at 127.0.0.1:8765):
+- **Approvals** (open decisions only): `docs/pages/clothes_approve_local/index.html`
+- **Progress** (FYI pictures, newest version only): `docs/pages/clothes_progress_local/index.html`
+
+Briefs: `docs/briefs/ears_collab_2026-12-07.md`, `docs/briefs/clothes_collab_2026-12-07.md`.
+
+## Done
+- **Ears.** Both candidates were delivered by the head leads:
+  - Charlie **xc09** went into p29x1;
+  - Max **xm10** went into r20x1 and onward.
+  - The ear region is free.
+- **Body references** (`work/body_refs/REPORT.md`, s.1–6). Snow, Rain and Jay were downloaded (CC-BY, Blender Studio) and measured.
+  - Root cause of the bad shoulders: every character was fitted onto Jade's r12 skeleton. That folded the shoulder (the "epaulette"), put the chest 5 cm too far forward and made the shoulders 25–35 % too narrow.
+  - Fix, approved as **B1**: each character gets its own MPFB skeleton.
+- **Sketchfab downloads** (D1, all CC-BY-4.0, credit text in each `license.txt`):
+  - Strat: `work/max_r1/tmp/collab_clothes/dl/guitar/strat/x/`
+  - WorkBoot: `work/charlie_r1/tmp/collab_clothes/dl/workboot/x/`
+  - Yamaha F310: `work/charlie_r1/tmp/collab_clothes/dl/yamaha_f310/x/`
+  - Originals are in ~/Downloads. Treat them as untrusted: load with our own scripts only.
+
+## Current candidates (none delivered; pins unchanged: Max r24x1, Charlie p29x1)
+
+| Char | Body | Dressed | State |
+|---|---|---|---|
+| Max | **xmn10** (Fable). MPFB male on its own rig; neck docked to the head ring through the new MaxNeckTop mesh; head normals carried over the seam. Body primitive is byte-identical to xmc55. 39/39; judges 16/16 against xmc55. | **xmc68** on xmn10. Stripes about 11 across the chest; matte look (needs 3 look entries in `audit/xmc_look.json`); shirt taken in; mid-wash jeans; poly.pizza shoe (CC-BY 3.0). Judges 7/8 against xmc61. **37/39** because of the deep lapel V. | Told to: build the drawn collar (shallow V, points down) onto xmn10; straighten the jeans; do the guitar (990 mm, wood retexture, strap, hard-shots hands, Rapier/Jolt strap check, fix the 110 neck folds in the guitar pose). |
+| Charlie | **xcc_dnb**. MPFB male on its own rig, docked by neck-ring shape; baked neck texture; 39/39; neck lean 22.5° (drawing 27.4°); shoulders within 1 cm. | Refitting tee/jeans onto dnb. Earlier dressed best on the old body: xcc14. | Told to: round crew neckline at the drawn height; WorkBoot replaces the toigo boots; Yamaha at about 1040 mm with the brand painted out; strap; guitar pose; credits. |
+
+Agents (background subagents of the coordinator session; if gone, relaunch from their RESUME notes):
+- **Max clothes (Opus):** `work/max_r1/tmp/collab_clothes/STATUS.md`. Tags xmc*. Recipe: "3c update 7".
+- **Max neck (Fable):** `.../collab_clothes/neck_fable/STATUS.md`. Tags xmn*. Finished.
+- **Charlie clothes (Opus):** `work/charlie_r1/tmp/collab_clothes/STATUS.md`. Tags xcc*.
+- **Body refs (Opus):** `work/body_refs/`. Finished.
+
+## Waiting on Jade
+- **D2.** Sketchfab "White Sneakers" by Trinh Nguyen, for Max's laces: https://sketchfab.com/3d-models/white-sneakers-39e9539d89b943c0a7b149d71a61583d. It goes to ~/Downloads, then into `work/max_r1/tmp/collab_clothes/dl/sneakers/`.
+
+## For the head coordinator (needed before any delivery)
+- The new bodies change the **rest pose to an A-pose** and move joint positions; joint names and order are kept. Old shot pose dicts must be converted:
+  - Max: `male/xmc_posefix.py`
+  - Charlie: the agent's posefix copy
+- The head moves when the spine is posed, because the spine pivots are new.
+- **New meshes:** MaxBody and MaxNeckTop for Max; CharlieBody for Charlie. Garment scripts need the npz adapters.
+- **Charlie proxy-hide** is a viewer patch: `work/charlie_r1/tmp/collab_clothes/patch/viewer_xcc_hide.patch`. Max's matte look entries also need to go into the delivery look.
+- Spotted outside the collab region:
+  - Max: floating skin specks at yaw ±10 (A6);
+  - Max: far profile brow card visible from behind at 120° (A10);
+  - Charlie: the denim proxy renders charcoal in the default look.
+
+## Rules Jade set during this session (in memory)
+- Ears: check the joins with the face from every angle first.
+- Bodies:
+  - stack them centred as on the turnaround;
+  - measure against standard references;
+  - the body defines the neck: dock the head, never stretch the neck.
+- Sheets for Jade: drawing plus the newest candidate only.
+- Approvals page: real decisions only.
+- If Opus can't solve a hard item, hand it to Fable or Astra (Fable did Max's neck).
+- GPU: the other Claude has priority. Every collab render goes through `tools/collab/gpu_yield.sh`.
+- Usage reset at 04:30: checkpoint to disk.
+- Commit text only, push fast-forward.
