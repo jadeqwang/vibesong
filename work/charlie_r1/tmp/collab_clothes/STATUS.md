@@ -312,3 +312,11 @@ for "## FIXED BODY FOR CHARLIE" (Fable fixing Max's head-forward stack) and reba
   XCC_UNTILT=deg (cams tilted with the body). Pitch 1.75 / 3.5 (mbp175/mbp35, s .9286 hc 1.35, dz 0): untilted side chest edges
   +2.3/+1.9 and +2.5/+2.1 = SAME as pitch 0 (re-dock centres the neck ring, so a pitch only re-tilts the head), neck axis mismatch
   grows 26 -> 30 -> 35 deg. -> Max's pitch fix does not transfer to Charlie; keep the upright body + 2 cm forward placement (mbb20).
+- BARE PROOF xcc_mbb20x (neckexact): CELLS 39/39, every view pixel-identical down to the neck (first changed row 514-623; dnb 514+). Speckle gone.
+- FINAL xcc19 = recipe_mb.sh xcc19 mbb20n5 (hemfix3 -> spec w9 -> dress n5 -> napefix -0.012 -> armtone -> armproxy .05) on
+  xcc_mbb20R (neckexact). Look look_mbb20n5.json. Sheet view/xcc19_jade.jpg, stack view/stack_xcc19.jpg (side: ear +0.1 neck +0.5
+  shoulder +0.4 chest +0.2 cm; front/back centres within 1.3 cm; q34 waist +4.4 is the tee hem flare/arm, not the stack).
+  GARMENT HEAD PROOF xcc19g: CELLS unmasked 39/39, masked 39/39. PIXPROOF vs bare xcc_mbb20x: 485 px over 13 views changed above
+  the collar row (max 175 q34_high, 150 q34_r) = hair-tip/neck-edge pixels whose background went neck -> tee; face untouched.
+  Open flaws: faint "necklace" line at the napefix boundary on the front neck; tiny teal speck back right sleeve.
+- RESUME: xcc19 delivered to coordinator. Next if asked: soften the napefix boundary line (feather the margin), kill the sleeve speck.
