@@ -36,7 +36,21 @@ Agents (background subagents of the coordinator session; if gone, relaunch from 
 - **Body refs (Opus):** `work/body_refs/`. Finished.
 
 ## Waiting on Jade
-- **D2.** Sketchfab "White Sneakers" by Trinh Nguyen, for Max's laces: https://sketchfab.com/3d-models/white-sneakers-39e9539d89b943c0a7b149d71a61583d. It goes to ~/Downloads, then into `work/max_r1/tmp/collab_clothes/dl/sneakers/`.
+- Nothing. D2 is done: "White Sneakers" by Trinh Nguyen (CC-BY-4.0) is in `work/max_r1/tmp/collab_clothes/dl/sneakers/x/`, and the Max agent has been told. The approvals page has no open decisions.
+
+## In flight at handoff (all candidates, none delivered)
+- **Max clothes (Opus):**
+  - fit the White Sneakers (decimate, no logos, cream, laces readable);
+  - collar: the far leaf flips up in q34 and side views, and the back band sits a bit high;
+  - jeans: back to a straight leg (xmc70 went too wide at the hem);
+  - guitar, with a helper agent: Strat at 990 mm, wood retexture, strap, hard-shots hands, Rapier/Jolt strap check, cause of the 110 neck folds in the guitar pose.
+  - Best so far: **xmc70**.
+- **Charlie clothes (Opus):**
+  - tee and jeans refit onto xcc_dnb (round crew neck at the drawn height);
+  - WorkBoot fitting (was mid-fit at handoff, `boots/fitboot.py`);
+  - then the Yamaha (about 1040 mm, brand painted out), strap, guitar pose, judges, turntable and ROM.
+- Both agents stopped once on the 5 h usage limit and were resumed. If they are gone, relaunch from their STATUS.md RESUME notes.
+- **Last pictures for Jade:** progress page v6 (Max xmc70, Max neck xmn10, Charlie neck dnb).
 
 ## For the head coordinator (needed before any delivery)
 - The new bodies change the **rest pose to an A-pose** and move joint positions; joint names and order are kept. Old shot pose dicts must be converted:

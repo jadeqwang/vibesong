@@ -67,3 +67,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Handoff notes written: docs/handoff_collab_2026-12-07.md
 - Max: all dressed builds fail q34 head cells (cloth in crop; higher collar worse). Decision: head proof for garments = face/neck-skin pixels identical + 39/39 with cloth masked; unmasked reported. Noted in handoff.
 - Max xmc70: drawn collar on xmn10; garment proof passes (masked 39/39, px-identical above collar). Fixes sent: far collar leaf flips up, jeans too wide at hem. Usage limit hit ~evening; agents resumed after reset. Progress page v6.
+- D2 DONE: White Sneakers CC-BY-4.0 into dl/sneakers; Max agent told. Approvals page v20: no open decisions. Handoff notes refreshed (in-flight section).
