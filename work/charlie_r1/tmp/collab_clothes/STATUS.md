@@ -341,3 +341,13 @@ for "## FIXED BODY FOR CHARLIE" (Fable fixing Max's head-forward stack) and reba
   Residual: the sides still narrow slightly toward the hem where the tee is held 12 mm inside the hanging arms (front view);
   the dark mottling on the back of the tee is unchanged from xcc19.
 - RESUME: xcc25 delivered. If asked for a straighter front silhouette: HANG_CLR smaller (wrists then touch the tee) or pose arms out.
+- ROUND 3 (coordinator review of xcc25: back mottling, boots, knock knees, arms) -> xcc28 = env HEM_T=0.125 SMOOTH_IT=100 BOOTS=1
+  BOOT_DL=-45 BOOT_YAW=10 JEANS_K=1.0 JEANS_OVER=0.06 BOOTCUT_KEEP=-0.006 ./recipe_mb2.sh xcc28 ; shots male/shots_*_mbb20L.json
+  (dock/legpose.py 2.3 deg inward UpLeg roll, Foot compensated: ankles x .168/.150 -> .120 = under the hips like the drawing).
+  (1) mottling = drape lumps lit dark -> dock/teesmooth.py (Taubin 100, boundaries fixed). (2) boots (dock/legboot.py measures vs seg
+  classes 3/4): xcc25 boot L 115-122 vs drawn 82-89 + 4.5 cm of shaft showing -> fitboot HS 1.0, DL -45, toe-out 10 deg (new argv),
+  dock/bootw.py (shaft weights from the shin), jeansover over=.06 (new argv), dock/bootcut.py (shaft hidden in the jeans removed: no
+  collar poking out at the heel). (3) knock knees: skeleton straight (knee 1-2 mm off the hip-ankle line); causes = A-stance (ankles
+  5.5 cm outside hips) + jeans tapering to 7 cm (drawn 11) -> legpose + dock/jeansstraight.py (radius >= knee radius below the knee).
+  (4) arms: outer hand x within 3-8 px of the drawing in all views -> no change. Found instead: sleeves 7 cm too long since hemplane
+  extended to .193 -> HEM_T .125 (outer sleeve bottom now at the drawn row).
