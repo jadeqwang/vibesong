@@ -123,3 +123,5 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Hair-swing RUN (aj12 current length): springs on, behind: median 35%, >=50% in 24% of frames; 3/4 back 9%; lettering ~100%; springs off 0%. Springs maybe too strong (45 deg). penetration.py invalid (pre-modifier poses). Spin/dance/J1b/J1c pending. Approvals v26.
 - Opus Max: xmc111 proof 39/39; stripe fixes xmc113/114 lost 0:4 (stop). PORTABLE COLLAR written. Told: MERGE R8 collar onto Astra ah10c (tags xmm*), judge vs ah10c and xmc111.
 - Hair-swing SPIN: behind median 8%, >=50% 15% of frames (springs off similar -> visibility from the turn). Approvals v27.
+- 12-08 Max merge xmm8 (R8 collar on ah10c) LOST: ah10c wins 2:0 at figure scale (collar close-up 1:1). ah10c stays the single Max candidate; merge agent told to stop. (7e06e3d)
+- Hair-swing DANCE (aj12, Northern Soul): springs on: behind median 3.5% (max 12%), 3/4 back median 9.8% (>=50% in 14% of frames); springs off ~0%. penetration.py fixed (post-spring bones via skeleton_updated); bones re-dump + J1b/J1c renders running (hair_motion/pen.log, render_j1b/j1c.log).

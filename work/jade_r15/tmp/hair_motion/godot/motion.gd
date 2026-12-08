@@ -77,6 +77,10 @@ func _step(dt: float):
 	var h := _hips_world(); h.y = 0.0
 	tgt_s = tgt_s.lerp(h, 1.0 - exp(-dt / float(cfg.get("follow_tau", 0.25))))
 
+var _post_bones: Array = []
+func _on_skel_updated():
+	_post_bones = _bones_now()
+
 func _bones_now() -> Array:
 	var out := []
 	for i in skel.get_bone_count():
@@ -96,6 +100,7 @@ func _ready():
 	for mi in meshes:
 		if mi.name.contains("Hair"): hair_mis.append(mi)
 	skel.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
+	skel.skeleton_updated.connect(_on_skel_updated)
 	if args.has("spring"): _setup_spring(JSON.parse_string(FileAccess.get_file_as_string(args["spring"])))
 	_build_materials()
 	env = Environment.new(); env.sky = Sky.new(); env.sky.sky_material = ProceduralSkyMaterial.new()
@@ -145,7 +150,7 @@ func _ready():
 	for f in range(f0, f1):
 		if f > f0:
 			for k in sub: _step(dt)
-		if cfg.get("dump_bones", true): dump["frames"][str(f)] = _bones_now()
+		if cfg.get("dump_bones", true): dump["frames"][str(f)] = _post_bones if not _post_bones.is_empty() else _bones_now()
 		for c in cfg["cams"]:
 			var tg := Vector3(tgt_s.x, float(c.get("ty", 0.95)), tgt_s.z)
 			var p := tg + _dir(heading + float(c["yaw"]), float(c.get("pitch", 4.0))) * float(c.get("dist", 6.0))
