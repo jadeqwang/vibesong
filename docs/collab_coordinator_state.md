@@ -62,3 +62,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Fable xmn6: Max neck join clean by eye (MPFB own neck docked to head ring, MaxNeckTop strip, normals carried). Body prim byte-identical. Proof/judges pending. Watch: small kink in shoulder outline near neck base in front view. Progress page v3.
 - Max xmc61: library shoe (poly.pizza CC-BY 3.0), cuffs/hem fixed, cream; head 37/39 from shirt in q34 crop. Sent: stripe density (~11 across chest), matte shirt, slimmer fit, muted jeans, shoe definition; keep 39/39 bar.
 - Fable DONE: xmn10 Max neck (39/39, judges 16/16 vs xmc55, 0 folds, kink fixed; faint nape grain line sub-perceptual). Max Opus agent redressing onto xmn10 + collar. Fable learnings relayed to Charlie agent. Progress page v4.
+- Charlie xcc_dnb: neck baked texture, torn edge gone, 39/39, lean 22.5 vs drawing 27.4, trapezius at drawing. Approved as base; refit onto dnb running. Progress page v5.
