@@ -290,3 +290,7 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - xmc97 = xmc96 + bigger fold-over leaf (leaf_len .042 tip_len .046 leaf_out .045): reads as a turned-down collar in torso views.
   Full audit xmc97: unmasked 39/39 done; masked score + head proof NOT done - the background run was killed by the harness for low
   system memory (not a script failure). Re-run audit/xmc_full_audit.sh xmc97 when memory allows, then judges j97 (xmc97 vs xmc90).
+- xmc97 full audit re-run (memory OK): 39/39 unmasked + masked, 0 px above collar, max_px_gt8 16. j97 xmc97 vs xmc90: xmc90 3:1 (weak,
+  holds in both orders) -> xmc90 stays candidate. Shorter stand read as flatter mandarin; taller stand + upright point reads more collar.
+- xmg5 (helper, on xmc97): relaxed arms, plectrum, strap 0.96x settled chain (Rapier 8.0 mm / 4.7 deg with neck held). jg5 6 and 5.5/10
+  -> does not beat 6; per coordinator the arm pose goes to Fable. Sheet: audit/xmc97_xmg5_jade_sheet.jpg (matching views side by side).
