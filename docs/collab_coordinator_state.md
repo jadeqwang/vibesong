@@ -128,3 +128,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - 12-08 hair-swing springs-on numbers WITHDRAWN (spring reset bug every 15 frames); single-chunk re-render running (hair_motion/rerender.log). Approvals v29 says so. Springs-off results stand.
 - 12-08 hair-swing CORRECTED (single chunk): current run behind median 32% (>=50% 17%), dance behind 3%; J1b/J1c ~100% behind in run/spin; dance behind J1c 82%. No visible poke-through. Approvals v30 table + media/jade_j1_swing.jpg. Note: J1b/J1c tips show a jagged white fringe.
 - 12-08 Astra guitar round 2: ag14 = ag13 on ah10c, judges tie 7.35 vs 7.25, 39/39, strap clears collar 6.2 mm. Max guitar candidate = ag14. Progress v30.
+- 12-08 Astra Charlie round 2: ac18 beats ac09 4:0 both readers; profile boot IoU .47->.84, sole at drawn row; relaxed hands; 39/39. Charlie candidate = ac18. Progress v31. Open (head region, not touched): back curls bushier/darker, profile cap high.
