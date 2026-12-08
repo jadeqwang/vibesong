@@ -65,3 +65,26 @@ RESUME: pick between xmgf7/8/9 (view sheets), run ./proof.sh on the pick, fresh 
   Judges' list now: (1) fretting cuff reads as a pale stiff ring near the wrist / detached in 3/4 (drawing: bulky roll mid-forearm); strum roll should sit at the elbow, elbow out;
   (2) strap grey + wider + more diagonal in 3/4, stands off chest, drawing has leather end tab, no mid-chest buckle; (3) fretting hand: wrist under neck, 4 distinct curled fingers;
   (4) strum hand slightly low/outboard, pick not readable, fingers merge with pickguard; (5) guitar ~10% small / a bit left; (6) tremolo arm sliver, no bridge cover/cable.
+- Committed 26fb376 (folder is gitignored: use git add -f on text files). proof xmgf12: CELLS 39/39 both, above collar 0. Milestone sent to main.
+- Coordinator feedback on xmgf12 (do these): (1) guitar LOWER (bottom well below hem, longer strap); (2) less head/neck down-tilt, eyes do the looking;
+  (3) sleeves end MID-forearm with visible roll band; (4) shoulders relaxed/square, not hunched.
+- xmgf13 (ext .045, gap .006, strap albedo x0.82) built but render cancelled: superseded.
+- CPU hand previews (xmgf_view.py hands=1; 10 s per solve): fretting chord=A (new shape: 3 fingers on one fret, fret_off=1) is compact like the drawing (Am was splayed);
+  strum pick_u=0.045 pick_s=3 puts the hand right of the bridge as drawn (was over the bridge).
+- xmgf14 = xmgf_variant.sh xmgf14 pf7 -0.04 8 chord=A pick_u=0.045 pick_s=3 clav=8 (guitar 4 cm lower, clavicles 8 deg down), XMGF_HEAD="neck_p=5 neck_y=12 head_p=7 head_y=16"
+  (xmgf_build.sh reads XMGF_HEAD), strap K=0.93 (origin 5.4 mm, headstock 3.0, rot 0.7, 0 inside) -> build/xmgf14_chain.npy, base build/xmc90L6.glb
+  (sleevelen ext=.085 -> cuff gap=.006 -> sleeve2 hide_margin=.02), strap albedo x0.82. Render + sheet + packs judge/jf3 running (bg).
+RESUME: view audit/xmgf14_jade_sheet.jpg + cuff grid, judges both orders on judge/jf3 packs, ./proof.sh xmgf14, commit text (git add -f), SendMessage main.
+- 12-08 gpu_yield.sh livelock fixed by coordinator (matches process name ^Godot_v4). NEVER put the text "Godot_v4" in a monitor/wait loop; never pkill -f with a pattern that is in your own command.
+- xmgf14 first render: cuffs torn again at ext .085 (skin left under the band pokes through; the band rings are square to the Arm->Hand line, ~18 deg off the forearm).
+  Fix used: xmgf_sleeve2 hide_margin=0.004 (no skin under the band) -> build/xmc90L6.glb. Close-ups clean; at figure scale the forearm still leaves the cuff
+  obliquely (small skin wedge above the band's front edge in mt_front) = next cuff item: make the band rings square to the FOREARM axis (rotate band about its centre in xmgf_cuff.py).
+- xmgf14 FINAL of this session: sheet audit/xmgf14_jade_sheet.jpg; judges jf3 (fresh, absolute, both orders) 6.5, 6.5; proof CELLS 39/39 unmasked + masked, max_above_collar 0.
+  Done vs coordinator list: guitar 4 cm lower (bottom now below hem as drawn), head less tilted (neck 5 / head 7, gaze on LeftHandMiddle2), sleeves to mid-forearm, clav 8.
+  Judges (plateau 6.5) now say: (1) strum hand = closed fist sunk in pickguard/strings, no readable pick; drawing = relaxed thumb-index pinch (raise pick_f / tip_top, bigger pick);
+  (2) strap: grey in 3/4 (albedo x0.82 not enough: try KHR_materials_specular 0 or darker), plank-straight, stands off chest/shoulder, drawing has leather end tab at the horn + rear strap visible at hip;
+  (3) fretting hand reads as a mitten (fingers merge; wrist should drop under the neck: try wr_f=-0.03 with chord=A); (4) cuffs thin/flat vs chunky rolls (cuff gap .006 -> ~.010 + thicker band);
+  (5) shoulders narrow/sloped (clav 8 went the wrong way for 'square': try clav=2 and elbows out elb_r x -0.29); (6) one judge wants head tipped a bit more (coordinator wanted less: keep);
+  (7) guitar size: judges disagree (measured: body width matches drawing within 2 %).
+RESUME: next = xmgf15 with items (1)(2)(5) + forearm-square band; pipeline = xmgf_variant.sh TAG pfN DY TILT [solver args] -> xmgf_chain.py -> XMG_BUILD=build/xmc90L6.glb XMGF_HEAD=... xmgf_build.sh
+  -> xmgf_shots.py / xmgf_cuffshots.py -> render.sh -> audit/jade_sheet.py + judge/judge_pack.py -> proof.sh.
