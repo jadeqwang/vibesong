@@ -88,12 +88,13 @@ if len(CV) and P.get('newcollar', 1):
     neck = (G[:, 2] > 1.36) & (G[:, 2] < 1.42) & (np.abs(G[:, 0]) < 0.09)
     ncx, ncy = G[neck, 0].mean(), G[neck, 1].mean()
     NL = np.array([v for v in CV if vis[v] & panel])
+    if 'lapel_mask' in S: NL = NL[~S['lapel_mask'][NL]]     # round 3c: the collar runs only along the unfolded neckline (lapels carry the front)
     phiN = np.arctan2(X[NL, 1] - ncy, X[NL, 0] - ncx)
     # collar span: everything except the front opening; front = -y = phi -90 deg. Unwrap from the front.
     rel = (phiN + np.pi / 2) % (2 * np.pi)                     # 0 at the front centre, increasing toward +x... around
     o = np.argsort(rel); rel, NLs = rel[o], NL[o]
     gap = np.radians(P.get('gap_deg', 26))                      # front opening (top buttons open)
-    K = 64; rs = np.linspace(gap / 2, 2 * np.pi - gap / 2, K)
+    K = 64; rs = np.linspace(max(gap / 2, rel.min()), min(2 * np.pi - gap / 2, rel.max()), K)
     Bx = np.interp(rs, rel, X[NLs, 0], period=2 * np.pi); By = np.interp(rs, rel, X[NLs, 1], period=2 * np.pi); Bz = np.interp(rs, rel, X[NLs, 2], period=2 * np.pi)
     phi = rs - np.pi / 2
     def neck_r(phi, z):
@@ -120,12 +121,12 @@ if len(CV) and P.get('newcollar', 1):
         cpp, dd_, tt_ = trimesh.proximity.closest_point(shm, tgt); nrm = shm.face_normals[tt_]
         outw = np.sign((((cpp - [ncx, ncy, 0]) * [1, 1, 0]) * nrm).sum(1))[:, None]; return cpp + 0.003 * nrm * outw, dd_
     Ftop = np.stack([ncx + (rN + 0.005) * np.cos(phi), ncy + (rN + 0.005) * np.sin(phi), Bz + hs], 1)
-    Eraw = np.stack([ncx + (rN + 0.03) * np.cos(phi), ncy + (rN + 0.03) * np.sin(phi), Bz - drop], 1)
+    Eraw = np.stack([ncx + (rN + P.get('leaf_out', 0.03)) * np.cos(phi), ncy + (rN + P.get('leaf_out', 0.03)) * np.sin(phi), Bz - drop], 1)
     E, _ = to_surf(Eraw); Dl = E - Ftop; Dl /= np.linalg.norm(Dl, axis=1, keepdims=True)
-    Lleaf = P.get('leaf_len', 0.042) + 0.022 * front ** 2
+    Lleaf = P.get('leaf_len', 0.026) + P.get('tip_len', 0.034) * front ** 4   # short leaf round the back/sides (judges j2: shoulder 'epaulet' flaps), points only at the front
     for t in np.linspace(0, 1, 6)[1:]:
         tgt = Ftop + Dl * (Lleaf * t)[:, None]; on, dd_ = to_surf(tgt)
-        pt_ = np.where((dd_ < 0.02)[:, None], on, tgt)
+        pt_ = np.where((dd_ < P.get('surf_d', 0.02))[:, None], on, tgt)
         rows.append((np.hypot(pt_[:, 0] - ncx, pt_[:, 1] - ncy), pt_[:, 2]))
     # the leaf points: extend the last ring forward/down at the two ends
     V = []; 

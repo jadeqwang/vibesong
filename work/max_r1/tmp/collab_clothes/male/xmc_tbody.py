@@ -17,6 +17,7 @@ g = GLB(BUILD); pr = g.J['meshes'][0]['primitives'][0]; A = pr['attributes']
 P = g.get(A['POSITION']).astype(float); J4 = g.get(A['JOINTS_0']).astype(int); W4 = g.get(A['WEIGHTS_0']).astype(float)
 M = np.load(MB); bl2gl = lambda X: np.stack([X[:, 0], X[:, 2], -X[:, 1]], 1)
 P[M['idx']] = bl2gl(M['V'])                                  # full new rest positions (Body accessor keeps old ones for moved verts)
+if 'J' in M.files: J4[M['idx']] = M['J']; W4[M['idx']] = M['W']   # xmn adapter: MaxBody carries its own skin
 sk = g.J['skins'][0]; N = g.J['nodes']; names = [N[j]['name'] for j in sk['joints']]
 par = {c: i for i, n in enumerate(N) for c in n.get('children', [])}; Gm = xs.node_globals(g.J)
 pos = {names[k]: Gm[j][:3, 3] for k, j in enumerate(sk['joints'])}
@@ -36,7 +37,7 @@ for c in range(4): PT += W4[:, c:c + 1] * np.einsum('nij,nj->ni', Ms[J4[:, c]], 
 # write into a copy of r24x1 (full Body index list); bbox accessor min/max updated (this glb is only a fitting proxy)
 h = GLB(R24); hp = h.J['meshes'][0]['primitives'][0]; HA = hp['attributes']
 h.put(HA['POSITION'], PT.astype('<f4')); h.J['accessors'][HA['POSITION']]['min'] = PT.min(0).tolist(); h.J['accessors'][HA['POSITION']]['max'] = PT.max(0).tolist()
-h.put(HA['JOINTS_0'], g.get(A['JOINTS_0'])); h.put(HA['WEIGHTS_0'], g.get(A['WEIGHTS_0']))
+h.put(HA['JOINTS_0'], J4.astype(g.get(A['JOINTS_0']).dtype)); h.put(HA['WEIGHTS_0'], (W4 if g.get(A['WEIGHTS_0']).dtype.kind == 'f' else np.round(W4 * (255 if g.get(A['WEIGHTS_0']).dtype == np.uint8 else 65535))).astype(g.get(A['WEIGHTS_0']).dtype))
 F = h.get(hp['indices']).reshape(-1, 3)
 fn = np.cross(PT[F[:, 1]] - PT[F[:, 0]], PT[F[:, 2]] - PT[F[:, 0]]); Nv = np.zeros_like(PT)
 key = np.unique(np.round(PT, 6), axis=0, return_inverse=True)[1].ravel(); Nk = np.zeros((key.max() + 1, 3))

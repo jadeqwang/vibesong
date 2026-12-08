@@ -188,3 +188,19 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - Head: pixels identical above the shirt (diff starts at row 657 of 1024, shirt only); CELLS 37/39: q34 lpips .068/.076 vs .06 because
   the warmer shirt enters the LPIPS frame (xmc56 .054/.057). Flagged to coordinator.
 - Sheet for Jade: audit/xmc61_jade_sheet.jpg (drawing | xmc61, 4 views). ROM audit/out/xmc61/rom_x60.
+### 3c update 7: coordinator fixes + redress onto Fable's xmn10 (dressed milestone candidate build/xmc68.glb)
+- Adapter male/xmn_adapt.py (xmn maxbody -> idx/V/J/W for xmc_tbody; glb2base/base_idx for xmc_redress hide). tbody takes MaxBody J/W;
+  redress hides MaxBody tris by sorted MH-base triples (strip never hidden). Proxy build/xmn10T.glb (+_skin, _fb).
+- Shirt: xmc_takein.py (chest/waist/upper sleeve ease k .55 c 7 mm); xmc_lapel.py (open V, before crisp; collar only on the unfolded
+  neckline); crisp params gap_deg/leaf_out/leaf_len/tip_len/surf_d; tex: period .029, cream 190/195/206 blue 194/173/161 (BGR),
+  grain from 3D per face (sleeve along arm, torso vertical), smoothed over face neighbours, 45-deg bins per UV island; yoke back side only.
+  stripe3d (texel->3D) tried and OFF: shirt UVs overlap. Jeans recolour muted (drawing thigh BGR 109/81/52..159/128/101).
+- Matte: audit/xmc_look.json = r24x1 look + MaxShirt/MaxJeans/MaxShoes (spec 0, env 0); run_audit.sh honours XMC_LOOK.
+  Blown chest texels 3.3 % -> 0.01 %. Delivery viewer needs these 3 look entries (or the matte params).
+- Shoes: dress crease normals (shoe_crease=40).
+- Chain: garm/xmc_chain64.sh TAG CRISP_ARGS LAPEL_ARGS. xmc68 = "gap_deg=40 leaf_out=0.010 leaf_len=0.022 tip_len=0.012 surf_d=0.05
+  leaf_drop_front=0.030" "z_v=1.215". Sets body_x63/rom_x63/neck_x63/turn_x63 (posefix on xmc63 = xmn10 skeleton).
+- Head: CELLS 37/39 (q34 lpips .0607/.0724); texture/matte ablation (xmc68c/d) ~no change; narrower V (xmc69) worse (.066/.078).
+  Drawing head views show the shirt darker: blue ~BGR 197/172/157 vs render 235/211/200.
+- Neck folds (neck_fable/audit/xmn_folds.py): 6 (pre-existing head under chin) in rest + all ROM except guitar (110; guitar on hold).
+- Sheets: audit/xmc68_jade_sheet.jpg, xmc68_turntable.jpg, xmc68_rom.jpg; judges judge/j68 (xmc61 vs xmc68, both orders).

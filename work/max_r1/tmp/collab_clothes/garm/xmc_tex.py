@@ -24,10 +24,35 @@ for gid in (shirt, 1 - shirt):
     for fi in fl:
         q = px(SUV[fi]).mean(0).astype(int); isl[fi] = gid * 10000 + cc[min(q[1], N - 1), min(q[0], N - 1)]
 if CF: isl[list(CF)] = -5
+# round 3c: the MakeHuman shirt UV joins sleeve and body panels in one island, so one grain per island put horizontal stripes
+# on the upper sleeves; split each island at the armhole (T-space |x| > slx = sleeve) and give each part its own grain
+SLX = float(P.get('slx', 0.20))
+fcx = np.array([np.abs(X[f, 0]).mean() for f in SF])
+def _thf(fi):   # desired across-stripe UV angle of one face (stripes along the arm on sleeves, vertical elsewhere)
+    q = px(SUV[fi]); p3 = X[SF[fi]]; Q = np.stack([q[1] - q[0], q[2] - q[0]], 1)
+    if abs(np.linalg.det(Q)) < 1e-6: return np.nan
+    J = np.stack([p3[1] - p3[0], p3[2] - p3[0]], 1) @ np.linalg.inv(Q)
+    u = np.linalg.pinv(J) @ (np.array([1.0, 0, 0]) if fcx[fi] > SLX else np.array([0, 0, 1.0]))
+    return np.arctan2(u[1], u[0]) + np.pi / 2
+thf = np.array([_thf(fi) if isl[fi] >= 0 else np.nan for fi in range(len(SF))])
+# smooth the desired grain over face neighbours (doubled-angle vectors, within one UV island) before binning: shoulder-top
+# faces (near-horizontal) have an ill-defined target and made a patchwork of bins
+from scipy.sparse import coo_matrix as _coo
+_fv = [(fi, v) for fi, f in enumerate(SF) for v in f]
+_A = _coo((np.ones(len(_fv)), ([a for a, _ in _fv], [b for _, b in _fv])), shape=(len(SF), len(X))).tocsr(); _A = (_A @ _A.T).tocsr()
+_A = _A.multiply(isl[:, None] == isl[None, :]) if False else _A
+_r, _c = _A.nonzero(); _keep = isl[_r] == isl[_c]; _A = _coo((np.ones(_keep.sum()), (_r[_keep], _c[_keep])), shape=(len(SF), len(SF))).tocsr()
+_fn = np.array([np.cross(X[f[1]] - X[f[0]], X[f[2]] - X[f[0]]) for f in SF]); _fn /= np.maximum(np.linalg.norm(_fn, axis=1, keepdims=True), 1e-12)
+_w = np.where(np.isnan(thf), 0, np.where(fcx > SLX, 1.0, np.clip(1 - np.abs(_fn[:, 2]), 0.05, 1)))
+_v = np.stack([np.cos(2 * np.nan_to_num(thf)), np.sin(2 * np.nan_to_num(thf))], 1) * _w[:, None]
+for _ in range(int(P.get('grain_smooth', 8))): _v = 0.5 * _v + 0.5 * (_A @ _v) / np.maximum(np.asarray(_A.sum(1)), 1)
+thf = np.where(np.isnan(thf), np.nan, 0.5 * np.arctan2(_v[:, 1], _v[:, 0]))
+tb = np.where(np.isnan(thf), 0, np.round(((thf % np.pi) / np.pi) * 4) % 4).astype(int)     # 45 deg bins of the grain (mod 180)
+isl = np.where(isl >= 0, isl * 10 + tb, isl)
 out = dif.copy(); info = {}
 # round 3c: cream warmed to the drawing (body_turn front chest cream BGR 220/225/236, R-B 16; the viewer lights the front ~1.16x
 # and clipped the old #E4D9D4 to near-white): white BGR 198/205/218 (R-B 20), blue a touch darker so stripe contrast holds
-B = np.array([float(v) for v in str(P.get('blue', '203,181,169')).split(',')]); Wc = np.array([float(v) for v in str(P.get('cream', '198,205,218')).split(',')])   # BGR
+B = np.array([float(v) for v in str(P.get('blue', '194,173,161')).split(',')]); Wc = np.array([float(v) for v in str(P.get('cream', '190,195,206')).split(',')])   # BGR
 gray = cv2.cvtColor(dif, cv2.COLOR_BGR2GRAY).astype(float)
 for I in np.unique(isl):
     if I < 0: continue
@@ -47,6 +72,20 @@ for I in np.unique(isl):
     gx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3); gy = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3)
     jxx, jyy, jxy = (gx * gx)[m].sum(), (gy * gy)[m].sum(), (gx * gy)[m].sum()
     th = 0.5 * np.arctan2(2 * jxy, jxx - jyy)          # gradient direction = across the stripes
+    if P.get('grain3d', 1) > 0:
+        # round 3c: grain from 3D instead (the source-texture tensor flipped on the upper sleeve after the cuff rework):
+        # stripes run along the arm on sleeves (T-space x), vertical (z) elsewhere; th = UV direction across the stripes
+        cen3_ = np.array([X[SF[fi]].mean(0) for fi in fs]); tgt = np.array([1.0, 0, 0]) if np.abs(cen3_[:, 0]).mean() > 0.22 else np.array([0, 0, 1.0])
+        acc = np.zeros(2)
+        for fi in fs:
+            q = px(SUV[fi]); p3 = X[SF[fi]]
+            Q = np.stack([q[1] - q[0], q[2] - q[0]], 1)
+            if abs(np.linalg.det(Q)) < 1e-6: continue
+            J = np.stack([p3[1] - p3[0], p3[2] - p3[0]], 1) @ np.linalg.inv(Q)       # 3D per UV px
+            u = np.linalg.pinv(J) @ tgt; n_ = np.linalg.norm(u)
+            if n_ < 1e-9: continue
+            u = u / n_; T2 = np.outer(u, u) * abs(np.linalg.det(Q)); acc += [T2[0, 0] - T2[1, 1], 2 * T2[0, 1]]
+        if np.linalg.norm(acc) > 0: th = 0.5 * np.arctan2(acc[1], acc[0]) + np.pi / 2
     # px per metre ALONG the stripe-normal direction (UV layouts are anisotropic; the area-average was ~35 % off)
     def ppm_dir(dv):
         L = []; Wt = []
@@ -64,10 +103,10 @@ for I in np.unique(isl):
     s = (xx * np.cos(th) + yy * np.sin(th)) / per
     # yoke: faces of this island on the back above yoke_z -> horizontal stripes (phase from height)
     fy = np.zeros((N, N), np.uint8)
-    cen3 = np.array([X[SF[fi]].mean(0) for fi in fs]); is_back = cen3[:, 1].mean() > 0.02 and np.abs(cen3[:, 0]).mean() < 0.12 and len(fs) > 100   # the back panel only
+    cen3 = np.array([X[SF[fi]].mean(0) for fi in fs]); is_back = cen3[:, 1].mean() > 0.02 and np.abs(cen3[:, 0]).mean() < 0.12 and len(fs) > 30   # the back panel only
     for fi in fs:
         c = X[SF[fi]].mean(0)
-        if is_back and c[2] > P['yoke_z']: cv2.fillConvexPoly(fy, np.round(px(SUV[fi]) * 4).astype(np.int32), 255, shift=2)
+        if is_back and c[2] > P['yoke_z'] and c[1] > 0.0: cv2.fillConvexPoly(fy, np.round(px(SUV[fi]) * 4).astype(np.int32), 255, shift=2)   # back side only (the back panel wraps forward over the shoulder)
     # for yoke texels: stripe coordinate = height, approximated in texture space by the direction perpendicular to the grain
     sy = (-xx * np.sin(th) + yy * np.cos(th)) / per_y
     isy = fy[yy, xx] > 0
@@ -87,6 +126,44 @@ if 'collarUV' in S:
     XX, YY = np.meshgrid(xs_, ys_); t = ((XX - cx0) / (P['period'] * cppm)) % 1.0
     wgt = np.clip((np.abs(t - 0.5) - 0.25) / 0.06 + 0.5, 0, 1)[..., None]
     out[YY, XX] = np.clip(wgt * B + (1 - wgt) * Wc, 0, 255).astype(np.uint8)
+# round 3c stripe3d: stripes from the 3D surface instead of per-UV-island grain (the MakeHuman shirt joins sleeve + body
+# panels in one UV island; per-island / per-bin grain left horizontal patches on the shoulders). Every shirt texel gets its
+# T-space position; torso: stripe coordinate = arclength around the vertical body axis (r * theta, ~x on the front/back),
+# back yoke (z > yoke_z, back side): height; sleeves (|x| > slx): arclength around the arm axis (stripes along the arm).
+if P.get('stripe3d', 0) > 0:   # OFF: the shirt UVs overlap (mirrored pieces) so texel -> 3D is ambiguous; tested xmc63, blotchy
+    pos3 = np.zeros((N, N, 3), np.float32); hit3 = np.zeros((N, N), bool); ao3 = np.ones((N, N), np.float32)
+    for fi, f in enumerate(SF):
+        if lab[f[0]] != shirt or isl[fi] < 0: continue
+        q = px(SUV[fi]); p3 = X[f]
+        for a, b, c_ in ((0, 1, 2), (0, 2, 3)) if len(f) == 4 else ((0, 1, 2),):
+            Q = np.stack([q[b] - q[a], q[c_] - q[a]], 1)
+            if abs(np.linalg.det(Q)) < 1e-6: continue
+            Jm = np.stack([p3[b] - p3[a], p3[c_] - p3[a]], 1) @ np.linalg.inv(Q)
+            mm = np.zeros((N, N), np.uint8); cv2.fillConvexPoly(mm, np.round(np.stack([q[a], q[b], q[c_]]) * 4).astype(np.int32), 1, shift=2)
+            mm = cv2.dilate(mm, np.ones((3, 3), np.uint8))
+            yy2, xx2 = np.nonzero(mm); pos3[yy2, xx2] = (p3[a] + (np.stack([xx2, yy2], 1) - q[a]) @ Jm.T); hit3[yy2, xx2] = True
+    yy3, xx3 = np.nonzero(hit3); Pp = pos3[yy3, xx3].astype(float)
+    sv_ = (lab == shirt); ybar_ = X[sv_ & (np.abs(X[:, 0]) < 0.2), 1].mean()
+    sc = np.zeros(len(Pp)); sl_ = np.abs(Pp[:, 0]) > P.get('slx', 0.25)
+    tor = ~sl_; r_ = np.hypot(Pp[tor, 0], Pp[tor, 1] - ybar_); th_ = np.arctan2(Pp[tor, 0], -(Pp[tor, 1] - ybar_))
+    sc[tor] = th_ * np.clip(r_, 0.08, 0.2)
+    yk = tor & (Pp[:, 2] > P['yoke_z']) & (Pp[:, 1] > ybar_ + 0.02)
+    sc[yk] = Pp[yk, 2]
+    for sg in (1, -1):
+        m_ = sl_ & (np.sign(Pp[:, 0]) == sg)
+        if m_.sum() < 10: continue
+        xs_ = np.abs(Pp[m_, 0]); A_ = np.c_[xs_, np.ones(len(xs_))]
+        cy_ = np.linalg.lstsq(A_, Pp[m_, 1], rcond=None)[0]; cz_ = np.linalg.lstsq(A_, Pp[m_, 2], rcond=None)[0]
+        dy = Pp[m_, 1] - A_ @ cy_; dz = Pp[m_, 2] - A_ @ cz_
+        sc[m_] = np.arctan2(dz, dy) * np.clip(np.hypot(dy, dz), 0.03, 0.08) * sg
+    t3 = (sc / P['period']) % 1.0; edge3 = 0.06
+    w3 = np.clip((np.abs(t3 - 0.5) - 0.25) / edge3 + 0.5, 0, 1)
+    col3 = w3[:, None] * B + (1 - w3[:, None]) * Wc
+    weave3 = 1 + 0.025 * np.sin(xx3 * 2.1) * np.sin(yy3 * 1.7)
+    col3 = col3 * (1 - 0.15 * (1 - ao[yy3, xx3]))[:, None] * weave3[:, None]
+    keepbtn = (gray[yy3, xx3] - cv2.GaussianBlur(gray, (0, 0), 6)[yy3, xx3]) > 45     # source buttons stay
+    out[yy3[~keepbtn], xx3[~keepbtn]] = np.clip(col3[~keepbtn], 0, 255).astype(np.uint8)
+    stripe3d_n = int(len(Pp))
 # chest pocket on the wearer's left (+x) front: texel -> 3D position map, pocket box in 3D; stripes inside run on, shifted
 # a quarter period (a real patch pocket rarely matches), soft shadow under its bottom / outer edges, top hem band + gold topstitch
 pos = np.zeros((N, N, 3), np.float32); hit = np.zeros((N, N), bool)
@@ -134,7 +211,7 @@ for fi, f in enumerate(SF):
     if lab[f[0]] != shirt: cv2.fillConvexPoly(jm, np.round(px(SUV[fi]) * 4).astype(np.int32), 255, shift=2)
 jm = cv2.dilate(jm, np.ones((7, 7), np.uint8)) > 0
 L = gray[jm] / 255.0
-tgt_dark = np.array([125, 82, 42.]); tgt_light = np.array([205, 165, 118.])   # BGR denim shadow / faded
+tgt_dark = np.array([112, 80, 50.]); tgt_light = np.array([186, 155, 120.])   # BGR denim shadow / faded; round 3c muted to body_turn's mid-wash (thigh p10/50/90 BGR 109/81/52, 135/102/72, 159/128/101)
 lo, hi = np.percentile(L, 3), np.percentile(L, 97); tt = np.clip((L - lo) / (hi - lo), 0, 1)[:, None]
 out[jm] = np.clip(tgt_dark * (1 - tt) + tgt_light * tt * 0.85 + 0.15 * tgt_dark * tt, 0, 255).astype(np.uint8)
 # paint out the source's back waistband patch / dark labels on the jeans (callout: no brand patch): dark blobs in the jeans pieces

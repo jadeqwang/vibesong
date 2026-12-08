@@ -40,8 +40,16 @@ def shrink(prim, Fk):
     ai = prim['indices']; full = g.get(ai).reshape(-1).copy(); n = Fk.size; full[:n] = Fk.reshape(-1); full[n:] = 0
     g.put(ai, full.reshape(-1, 1)); g.J['accessors'][ai]['count'] = int(n)
 pb = g.J['meshes'][0]['primitives'][0]; Fb = g.get(pb['indices']).reshape(-1, 3); kb = ~np.isin(keyf(Fb), hidden); shrink(pb, Fb[kb])
-MBn = np.load(MB); orig = MBn['idx'][MBn['F']]                        # MaxBody rows (pre-tex order) -> original glb triangles
+MBn = np.load(MB)
 mbm = [m for m in g.J['meshes'] if m['name'] == 'MaxBody'][0]['primitives'][0]; Fm = g.get(mbm['indices']).reshape(-1, 3)
-assert len(Fm) == len(orig); km = ~np.isin(keyf(orig), hidden); shrink(mbm, Fm[km])
+if 'glb2base' in MBn.files:
+    # xmn adapter: MaxBody in MH base topology -> compare triangles by sorted base-index triples; strip faces (-1) never hidden
+    g2b = MBn['glb2base']; hb = Ffull[np.isin(keyf(Ffull), hidden)]; hb = np.sort(g2b[hb], 1); hb = hb[(hb >= 0).all(1)]
+    fb = MBn['base_idx'][Fm]; ok = (fb >= 0).all(1); fbs = np.sort(np.where(fb < 0, 0, fb), 1)
+    km = ~(ok & np.isin(keyf(fbs), keyf(hb)))
+else:
+    orig = MBn['idx'][MBn['F']]                        # MaxBody rows (pre-tex order) -> original glb triangles
+    assert len(Fm) == len(orig); km = ~np.isin(keyf(orig), hidden)
+shrink(mbm, Fm[km])
 print('Body tris %d -> %d, MaxBody %d -> %d' % (len(Fb), kb.sum(), len(Fm), km.sum()))
 tmp = OUT + '.tmp.glb'; g.save(tmp); ga.append(tmp, OUT, gar, images=ims); import os; os.remove(tmp); print('REDRESS ->', OUT)

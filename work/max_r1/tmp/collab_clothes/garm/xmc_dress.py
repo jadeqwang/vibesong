@@ -21,7 +21,7 @@ def dense(vi):
 def weights_at(tri, bc):
     Wd = sum(dense(GF[tri, c]) * bc[:, c:c + 1] for c in range(3))
     J = np.argsort(-Wd, 1)[:, :4]; W = np.take_along_axis(Wd, J, 1); W /= W.sum(1, keepdims=True); return J, W
-def build(name, X, SF, SUV, J4, W4, mat):
+def build(name, X, SF, SUV, J4, W4, mat, crease=None):
     # split vertices by (vertex, uv) corner, triangulate quads/ngons
     key = {}; V = []; UV = []; JJ = []; WW = []; F = []
     for f, u in zip(SF, SUV):
@@ -33,6 +33,24 @@ def build(name, X, SF, SUV, J4, W4, mat):
         for t in range(1, len(ids) - 1): F.append((ids[0], ids[t], ids[t + 1]))
     V = np.array(V); F = np.array(F)
     N = trimesh.Trimesh(V, F, process=False).vertex_normals
+    if crease is not None:
+        # hard edges (library shoe: sole edge, toe cap, eyelets read as one blob with fully smoothed normals): split every
+        # corner whose face normal is > crease deg from the vertex's mean, normal = mean of the faces within the crease
+        tm = trimesh.Trimesh(V, F, process=False); fn = tm.face_normals; cosc = np.cos(np.radians(crease))
+        vf = [[] for _ in range(len(V))]
+        for fi, f in enumerate(F):
+            for c in range(3): vf[f[c]].append(fi)
+        V2, N2, UV2, J2, W2 = list(V), [], list(UV), list(JJ), list(WW); F2 = F.copy(); N2 = [None] * len(V); key2 = {}
+        for fi, f in enumerate(F):
+            for c in range(3):
+                v = f[c]; grp = [g_ for g_ in vf[v] if fn[g_] @ fn[fi] > cosc]; nn = fn[grp].sum(0); nn /= np.linalg.norm(nn) + 1e-12
+                k = (v, tuple(np.round(nn, 2)))
+                if k not in key2:
+                    if N2[v] is None: key2[k] = v; N2[v] = nn
+                    else:
+                        key2[k] = len(V2); V2.append(V[v]); UV2.append(UV[v]); J2.append(JJ[v]); W2.append(WW[v]); N2.append(nn)
+                F2[fi, c] = key2[k]
+        V, F, UV, JJ, WW = np.array(V2), F2, UV2, J2, W2; N = np.array([n_ if n_ is not None else np.array([0, 0, 1.0]) for n_ in N2])
     gv = lambda A: np.stack([A[:, 0], A[:, 2], -A[:, 1]], 1)       # Blender -> glTF
     return dict(name=name, V=gv(V), N=gv(N), F=F, UV=np.array(UV), J=np.array(JJ), W=np.array(WW), material=mat)
 S = np.load(SUIT, allow_pickle=True); X = S['X']; lab = S['lab']; SF = [list(map(int, f)) for f in S['SF']]; SUV = [np.array(u, float) for u in S['SUV']]
@@ -125,7 +143,7 @@ for gid, nm in ((shirt, 'MaxShirt'), (1 - shirt, 'MaxJeans')):
 H = np.load(SHOES, allow_pickle=True); XS = H['X']; HF = [list(map(int, f)) for f in H['SF']]; HUV = [np.array(u, float) for u in H['SUV']]
 cp, d, t = trimesh.proximity.closest_point(gb, XS); bc = trimesh.triangles.points_to_barycentric(gb.triangles[t], cp)
 J5, W5 = weights_at(t, np.clip(bc, 0, 1) / np.clip(bc, 0, 1).sum(1, keepdims=True))
-gar.append(build('MaxShoes', XS, HF, HUV, J5, W5, dict(tex=1, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=0.8), doubleSided=True)))
+gar.append(build('MaxShoes', XS, HF, HUV, J5, W5, dict(tex=1, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=0.8), doubleSided=True), crease=float(dict(a.split('=', 1) for a in sys.argv[5:] if '=' in a).get('shoe_crease', 40)) or None))
 ims = [('max_suit', open(f'{D}/garm/tex/xmc_suit_diffuse.png', 'rb').read()), ('max_shoes', open(dict(a.split('=', 1) for a in sys.argv[5:] if '=' in a).get('shoetex', f'{D}/garm/tex/xmc_shoes_diffuse.png'), 'rb').read())]   # shoetex= library shoe palette (xmc_libshoe.py)
 # hide Body triangles fully covered by the cloth (standard game practice: no skin can poke through in any pose).
 # Vertex count, UVs, weights, morphs untouched; only the index list of the Body primitive shrinks. Head/neck (z >= ZMAX)
