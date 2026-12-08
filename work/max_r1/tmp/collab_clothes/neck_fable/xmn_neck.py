@@ -221,6 +221,13 @@ def build(V, F, N, UV, Wold, keep, Ms, BF, Wb, atlas, P):
     Pall, Wall, Fall = Pall[used], Wall[used], remap[Fall]; row0 = remap[offs[0] + np.arange(len(C))]
     base_idx = np.r_[np.where(a2 == b2, a2, -1), -np.ones(nS, int)][used]
     Nall = vnormals(Pall, Fall)
+    if P.get('nstrip', 1.0):
+        # thin strip rows (1-4 mm) amplify sub-0.1 mm radius noise into normal wobble = a faint hairline under SH lighting:
+        # strip normals are interpolated between the row-0 and cut-loop geometric normals instead
+        N0g = Nall[row0].copy(); NLg = Nall[remap[Lg]].copy()
+        for j in range(1, K):
+            idx_ = remap[offs[j] + np.arange(M)]; tt = j / K
+            nn = (1 - tt) * per_interp(thg, thC, N0g) + tt * per_interp(thg, thL, NLg); Nall[idx_] = nn / np.linalg.norm(nn, axis=1, keepdims=True)
     # row-0 normals: blend of Max's own normal at the cut and the strip's, written to BOTH meshes (one smooth shading normal on C)
     nC = np.array([Nt[gp].mean(0) for gp in Cg]); nC /= np.linalg.norm(nC, axis=1, keepdims=True)
     # the skin shader is texture x SH(normal): the head's neck is dark because its normals tilt down, so a normal step at the cut
@@ -270,11 +277,13 @@ def build(V, F, N, UV, Wold, keep, Ms, BF, Wb, atlas, P):
     # row 0 = the exact atlas colours on C (no line at the cut); the per-angle detail eases into the angle-smoothed tone in ~1 cm (no streaks)
     det = (ringE - ring)[None] * (1 - sm(dv / P.get('detlen', 0.012)))[:, None, None]
     img1 = lit[None, None] + (ring[None] + det + ext - lit[None, None]) * g[:, :, None]
+    # the sampler repeats and mip-maps: without padding, row 0 (ring colours) bleeds with the last row (lit tone) at the seam
+    PAD = int(P.get('pad', 24)); img1 = np.r_[np.repeat(img1[:1], PAD, 0), img1]
     img = np.clip(np.tile(img1, (1, 2, 1)), 0, 255).astype(np.uint8)
     # UVs
     th = ang(Pall); r = rad(Pall); dz = np.clip(zc - Pall[:, 2], 0, None); dr = np.clip(r - rC_of(th), 0, None); d = np.sqrt(dz ** 2 + dr ** 2)
     far = d > Dmax; u = ((th + np.pi) / TAU) % 1.0; u[far & (d > 2 * Dmax)] = 0.25
-    vv = (0.5 + np.clip(d / Dmax, 0, 1) * (TH - 1)) / TH
+    vv = (PAD + 0.5 + np.clip(d / Dmax, 0, 1) * (TH - 1)) / (TH + PAD)
     UVm = np.stack([u / 2, vv], 1); Fn = Fall.copy(); extra = []
     span = u[Fall].max(1) - u[Fall].min(1); nearf = (d[Fall].min(1) < 2 * Dmax)
     for ti in np.flatnonzero((span > 0.5) & nearf):

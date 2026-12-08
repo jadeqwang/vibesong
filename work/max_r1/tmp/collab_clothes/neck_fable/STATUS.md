@@ -37,3 +37,19 @@ Candidate = build/xmn6.glb. Pending: audit/proof_xmn6.log (CELLS, maxdiff), rom 
 - Sheet for Jade: audit/xmn7_neck_jade.jpg (drawing + xmn7 only). Judges j2 (xmc55 vs xmn7) dispatched; proof log audit/proof_xmn7.log.
 ## RESUME
 Pending: j2 tallies, audit/proof_xmn7.log CELLS, final report. Commit: git add -f text under neck_fable only.
+- j2 (xmc55 vs xmn7): 4/4, 16/16 for xmn7; all four noted a faint thin horizontal line at the nape (profile/back) on xmn7. Cause: 1-2 mm strip rows amplify
+  sub-0.1 mm radius noise into normal wobble (SH lighting). Fix nstrip=1 (strip normals interpolated between row 0 and the cut loop) -> xmn10.
+  Not the cause (tested): hidden skirt depth (xmn8), fade onset (xmn9), mip bleed / texture padding (xmn11, pad kept in code, harmless).
+- xmn10 = FINAL CANDIDATE: ./xmn_build.sh xmn10 zm=1.335 thsig=0.02
+  CELLS 39/39; head lpips = xmc55 (front .0406 vs .0405, q34 .0539/.0565 vs .0538/.0565); pixel diff vs xmc55 only on the neck below the Body ring + upper chest
+  (audit/xmn10_headdiff_overlay.jpg; first changed row >= 513 of 1024 in every scored shot). Body primitive byte-identical to xmc55.
+  Folds (audit/xmn_folds.py, whole neck box, 3 meshes): new geometry 0, rest + 21 ROM shots (6 flagged tris are the fixed head under the chin, also in r24x1/xmc55).
+  align3d ear +4 / neck_mid +4 mm (drawing +5/+5; xmc55 +4/-1). SHTOP = xmc55 (front -0.2/-0.4, q34 -1.0/+1.5, back +1.1/+0.9 cm). bideltoid 1.95 hh.
+  Judges j3 (xmc55 vs xmn10, 4 fresh sonnet, both orders): 4/4 overall, 16/16 views for xmn10. Absolute on xmn10: front/q34 no; profile/back "barely/borderline":
+  a very faint line at the seam on the nape (needs ~8x contrast boost to see: grain change from the painted head atlas to the smooth ramp).
+- Sheet for Jade: audit/xmn10_neck_jade.jpg (drawing + xmn10 only). Own: audit/xmn10_vs_xmc55_own.jpg, judge/j3.
+- Pre-existing, not mine: a tiny floating skin speck left of the neck in scored head_front (also in xmc55).
+- For garment refit: MaxBody is now MPFB base topology (build/xmn10_maxbody.npz: V, F, base_idx (-1 = new strip/cut verts), J, W); new mesh MaxNeckTop (head material).
+  male/xmc_tbody.py / xmc_redress.py read the OLD maxbody.npz fields (idx, V0, moved...) -> need a small adapter before redressing on xmn10.
+## RESUME
+DONE. Candidate build/xmn10.glb awaiting coordinator/Jade review. Nothing pending.
