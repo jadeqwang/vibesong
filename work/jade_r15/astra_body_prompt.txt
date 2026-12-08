@@ -1,0 +1,29 @@
+Jade BODY + CLOTHES (fresh Astra session; Jade, 2026-12-08: "find a good time for fresh Astras to take a turn on Jade and Max"; overall goal: every character as close to the turnaround as we possibly can).
+
+GOAL: Jade, dressed, in all four turnaround views (front, 3/4, profile, back), should read as the same person in the same outfit as the drawing assets/concepts/jade_turn_r2/body_turn.png (other views in that folder). Judge first with your own eyes against the drawing at whole-figure scale, then confirm with numbers and blind readers. You have the creative and technical calls below the head.
+
+STARTING POINT: xjb09, built by an Opus lead in work/jade_r15/tmp/collab_body (tags xjb*). Read its STATUS.md first, especially the "HANDOFF TO ASTRA" section once it appears (build chain, scripts, look_b2.json, memory notes). Sheet: work/jade_r15/tmp/collab_body/view/xjb09_jade.jpg. Full-body cameras: work/jade_r15/tmp/fullbody_r38/align.json.
+- What xjb09 has: an MPFB female body with its own rig, A-pose; head r38x1 docked; wide-leg navy cargo pants from parametric leg tubes; black crop top built from the body surface with a short matte mock neck; cropped off-white jacket with orange bands, stand collar, tab, epaulettes and zip strips; 1420 MHz sleeve patch, chest dot and back RARE EARTH decal (canonical images, drawn sizes); orange headphones settled in Rapier; chunky layered sneakers. Silhouette IoU mean .806. Head 39/39 with 0 px change above the collar.
+- Coordinator's read of xjb09 against the drawing, most visible first:
+  1. PANTS read flat and plain. The drawing's cargo pants have clear box pockets with flaps and black buckles on both thighs and lower legs, seams, a front fly, soft vertical folds and a stacked hem breaking over the shoes. The orange straps are broken into fragments (jagged in front, blobs over the lower pocket in profile) where the drawing has clean continuous straps with buckles.
+  2. NECK/COLLAR: under the chin there's a black rectangle with a white tab/square on top. In the drawing the jacket's stand collar opens around a black turtleneck/mock neck, with the headphones resting on it.
+  3. JACKET reads stark white, puffy and lumpy, with a ragged open-front edge. The drawing is a warm off-white, smooth cropped jacket with crisp seams, epaulettes that read, ribbed cuffs and hem band.
+  4. SHOES read as flat white blobs. The drawing has chunky grey/white sneakers with laces, panels and a black-and-grey layered sole.
+  5. 3/4 view has the lowest IoU (.766). Check the body and arm silhouette there.
+
+HARD LIMITS:
+- The head is fixed: 0 px change above the collar vs bare xjb03, and the 39 scored cells must still pass (see the collab_body proof tooling). Eyes, face, ears: untouched.
+- HAIR LENGTH is an open decision for Jade (J1: the 3D hair reaches the waist and hides the back decal; the back drawing shows it shorter). Don't change the hair at all; just report what you'd recommend.
+- Jade's character canon: memory notes say pencils X/yellow/blue+pink caps, jacket canon. Check docs/ and the concept folder README for jacket canon; follow the drawing for logos and decals (one canonical decal each).
+- Common objects come from model libraries with checked licences (Poly Haven, Kenney, Quaternius, Sketchfab CC0/CC-BY); credit them in docs/credits_models.md. Objects obey physics (Rapier/Jolt for checks, never hand-written physics).
+- Work in work/jade_r15/tmp/astra_body, tags aj*. Read/copy from collab_body but don't edit its files. Other agents work on Max (work/max_r1) and Charlie (work/charlie_r1); another Astra session is on Max's hair. Don't touch theirs.
+- Shared machine: RAM 30 GB; keep jobs under ~8 GB. Send GPU work through tools/collab/gpu_yield.sh. TMPDIR=work/jade_r15/tmp.
+- Range of motion: garments must hold up in the existing ROM poses (collab_body tools/rom.py); skin hidden under cloth is fine.
+- Blind readers: fresh, side-swapped, with an identical-pair control; candidate vs xjb09 at whole-figure scale per view.
+- Don't deliver or pin anything.
+
+DELIVERABLE:
+- work/jade_r15/ASTRA_BODY_REPORT.md: what you changed and why, with measurements per view (drawing / xjb09 / new).
+- Sheet work/jade_r15/tmp/astra_body/aj_jade_sheet.jpg in the same layout as xjb09_jade.jpg (drawing + newest only, 4 views + outlines).
+- Bare + dressed GLBs.
+- Your recommendation on J1 (hair length).

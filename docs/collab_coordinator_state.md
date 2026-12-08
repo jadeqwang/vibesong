@@ -103,3 +103,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - 10:30 Jade: "yes" -> resumed all four: Jade body (Opus, xjb09), Charlie (Opus, xcc28), Max collar (Opus, xmc106-108 + adopt Astra shirt findings), Max guitar (Fable, xmgf11). Fresh Astra on Max HAIR launched (tmux astra-hair, ah*, from ab3nmc). Fresh Astra on JADE queued: start after astra-hair exits AND xjb09 lands; brief from xjb09 sheet; J1 hair length off limits.
 - 10:40 Jade: one-Astra-at-a-time rule dropped (bigger plan). Jade Astra now starts as soon as xjb09 lands.
 - Fable xmgf12 guitar (cuff fixed, 6.5/6.5, 39/39). Sent: guitar lower, less head tilt, longer rolled sleeves, relaxed shoulders. Page v17.
+- Jade xjb09 (IoU .806, 39/39, clean pants/mock neck/trims). Opus Jade told to stop garment edits + write HANDOFF. FRESH Astra on Jade launched (tmux astra-jade, aj*). Page v18.
