@@ -1,0 +1,4 @@
+{"src": "/home/jade/Documents/vibesong/work/jade_bun/v4/al/head_back_a.png", "out": "/home/jade/Documents/vibesong/work/jade_bun/v4/fix/head_back_a_pre.png",
+ "pieces": [
+  {"name": "pink lower (left)", "cap": [757, 229], "entry": [633, 392], "base": [425, 554], "tip": [337, 642], "w": 15, "core": "keep"},
+  {"name": "blue lower (right)", "cap": [283, 229], "entry": [404, 388], "base": [629, 558], "tip": [704, 637], "w": 15, "core": "keep"}]}

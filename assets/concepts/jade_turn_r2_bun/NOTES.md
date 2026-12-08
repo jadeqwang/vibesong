@@ -1,3 +1,81 @@
+# v4 (2026-12-08): origin-sheet hairstyle (face-framing locks, messier bun) and paper-turnaround pencil placement, pencils straight
+
+Answers Jade 12-08: "have the 2d reference do another take using the first pencil drawing as reference for the face framing pieces of hair and how messy the bun should be", and her follow-up: "the top left [RW origin bun sheet], and the paper turnarounds are pretty good in terms of pencil in bun placement position. the 3d looking model should emulate that, and the hairstyle." So v4 takes the hairstyle from the origin sheet and the pencil placement from the origin + paper turnaround (these replace v2a as the pencil-position reference). It keeps the 12-07 rule that each pencil is one straight rigid stick. The face is the approved r2/v3 face (v3 pixels; only the hair and pencils change). Picks are in `v4/` (v3's top-level files are untouched). Sheet: `v4/sheet.jpg` (origin | paper | v3 | v4 per view). Audit: `v4/audit_crops_v4.jpg`.
+
+## Method (`work/jade_bun/v4/`)
+- **Refs** (`make_refs.py`, drawings only): for each view, a crop of the RW origin bun sheet and of the paper turnaround at that angle. Where a drawing's eraser sides disagree with the one 3D layout (front pink L / blue R; back blue L / pink R; 3/4 pink L / blue R; profile pink on the face side), the eraser hues are swapped and/or the crop is mirrored (as in v2). The back uses the paper back (mirrored), plus the origin profile for the bun mess. The v3 view is padded to 1024x1536 because Codex image_gen returns 2:3 portrait.
+- **Generation**: gpt-image through the Codex CLI (`gen.sh`, one tmux session per job, `codex exec`, built-in image_gen tool). 3 refs per call: padded v3 view (the edit base), origin crop, paper crop. Prompts are in `prompts/`; each job's prompt, refs and log are in `raw/`.
+- **Composite** (`comp.py`): align the take to v3 (tools/align.py, on face and jacket edges) and keep v3 pixels for the face core (v3 skin eroded 34 px: eyes, brows, nose, mouth) and the jacket (below chin + 0.10 H). New pixels are used for the hair, bun, pencils and the area around the head. On the outer cheeks and temples, new pixels are used only where the take paints hair over skin (the locks).
+- **Straight pencils**: the takes followed the drawings' pencil placement, but the lower ends that poke out under the bun were 6-11 deg (back: 8 deg and 70-80 px) off the line of the pencil's upper part. That is the same incoherence Jade flagged in v3. Fix:
+  - `tipfix.py` moves each lower piece onto the straight line cap -> entry (points read by hand on gridded crops, `grid.py`; specs in `fix/*.json`). Each piece keeps its length and its distance from the cap.
+  - Back only: `rotfix.py` first turns each upper part about its cap so that the line goes through the drawn lower end. This gives the paper back's wide X, with the tips coming out at the bun's lower sides.
+  - A Codex finishing pass (`fin.sh`, 1 ref) repaints the patched areas. `final.py` uses its pixels ONLY in the old-piece areas, and only where it painted hair or background. The finishing passes kept painting pencils back at the old spots, adding a second tip or rainbow cores on the pink pencil, so those pixels are rejected and the pencils stay exactly as placed.
+  - `ghost.py` cleans faint leftovers. `recolor.py` turns the pink pencil's point back to graphite where the model painted a rainbow core.
+
+## Picks
+front = a, high_front = a (no pencil fix needed: tips hidden behind the head), q34_l = b + tip fix (finishing d/c/a/b) + graphite tip, q34_r = a + tip fix (c/d/a/b), profile_l = b + tip fix (c/d/b) + graphite tip, profile_r = a + tip fix (c/a/b) + graphite tip, back = a + upper parts turned (-9.2 / +8.3 deg) + tip fix (d/c/a/b).
+
+Rejects:
+- front b and high_front b: the model drew a different view (a profile).
+- profile_l a: the head turned to 3/4.
+- Finishing passes a/b: they had the original as a second ref and moved the tips back to their old, bent positions.
+- Finishing passes c/d, used whole: extra tip at the old spot (q34_l c, profile_l d), rainbow point on the pink pencil.
+- back with tips moved inward (back_a pre, under the bun): it was straight, but it lost the paper back's wide X.
+
+## Checks (`final/check.jsonl`, `straight.py`/hand readings)
+**Caps vs the v3 3D guide** (`v3/check.py`, eraser centre minus the guide's, px), and cap height above the hair top (H):
+
+| view | pink dx, dy | blue dx, dy | caps above top (H) |
+|---|---|---|---|
+| front | +21, -29 | -14, -25 | 0.15 / 0.15 |
+| high_front | -41, -117 | +13, -107 | 0.18 / 0.18 |
+| q34_l | -9, -34 | -113, -6 | 0.18 / 0.16 |
+| q34_r | -2, +4 | -26, +15 | 0.14 / 0.13 |
+| profile_l | -19, -29 | +41, 0 | 0.09 / 0.11 |
+| profile_r | +6, -18 | -51, -36 | 0.07 / 0.06 |
+| back | +18, +13 | -21, +4 | 0.07 / 0.11 |
+
+Caps are above the hair top in every view. The guide is the v3 proxy, which is no longer the target: the paper/origin placement crosses the pencils higher in the bun. So the large offsets (q34_l blue, profile blues, and high_front, which was already off in v3) follow the drawings, not the proxy.
+
+**Straightness**: perpendicular offset of the visible lower end from the line of its own upper part (cap -> entry), read by hand.
+- Before the fix: q34_l 16-45 px (10.6 deg), q34_r 16-23 px (3.4 deg), profile_l 19-24 px (1.9 deg), profile_r 7-14 px (2.5 deg), back 68-80 px (6-8 deg).
+- After the fix: 0 by construction (each piece is resampled onto the line). Re-read on the final back: 6-14 px, which is within hand-reading error and under half a pencil width.
+- Front views show no lower ends.
+
+**Angles vs the paper turnaround** (from vertical, pink / blue; spread):
+- front: v4 41 / 43 (83) vs paper 42 / 46 (88).
+- q34_l: v4 40 / 42 (81) vs paper 43 / 38 (81).
+- q34_r: v4 37 / 39 (76) vs paper (mirrored) 43 / 38 (81).
+- profile_l: v4 18 / 22 (40) vs paper 16 / 27 (43).
+- profile_r: v4 11 / 23 (34) vs paper 16 / 27 (43).
+- back: v4 ~45 / ~46 (91) vs paper 48 / 45 (93).
+
+Entry/crossing: as in the drawings. Front: the pencils come out beside the bun at the crown. 3/4 and profile: the shafts go into the upper bun and cross inside it; one sharpened tip (graphite) comes out below and behind the bun at about ear-top height (q34_r: the blue pencil's rainbow tip). Back: the X crosses in the bun and the tips come out at the bun's lower sides.
+
+**Bun silhouette vs v3** (`bun.py`, opened dark-hair mask; + = higher / further out):
+- Hair-and-bun top: front +0.04 H, high_front +0.06, q34_l +0.10, q34_r +0.03, profile_l +0.03, profile_r +0.02, back -0.01.
+- Bun back edge: q34_l -0.01 H, q34_r +0.02, profile_l -0.04, profile_r -0.02.
+- Back bun band width: -0.01 H.
+- The top rises mostly from the origin-style crown volume and the loose loops on top. In q34_l the bun itself sits higher (centre ~0.82 H, inside the 3/4 range of 0.80-0.85 in BUN_RANGE.md; diameter ~0.36-0.40 H).
+
+**Audit at 2x** (`v4/audit_crops_v4.jpg`): passes in all views:
+- caps up; one pink and one blue, never matching;
+- an X with the crossing hidden in the bun;
+- no tips in front of the face, ears or hairline;
+- pink pencil's point graphite, blue pencil's rainbow;
+- face = v3 pixels (eyes, brows, nose, mouth unchanged); no glasses, earrings or freckles;
+- locks end at the jaw / top of the collar, none over the chest or in front of the shoulders.
+
+## Open items
+- **Back bun is tidier than the origin.** It is a smooth coil with flyaways on top and a few loose strands below; less messy than v3's back and the origin's loose loops. It is the paper back's coil, so if Jade wants it messier, that is a hair-only follow-up.
+- **q34_l bun is higher and bigger.** It reads a little higher and larger than in v3 and the other views (origin 3/4 style).
+- **Base patch in q34_l.** There is a faint warm patch at the base of the lower pencil end.
+- **Lower ends are pasted.** The lower pencil ends were moved deterministically, so hair does not wrap over their upper ends as much as the model would paint it. They come out from under the bun edge.
+- **Profile tip side.** In the profiles the visible tip is the pink pencil's (down and back). That is consistent with one 3D X (pink: her right-front-top to her left-back-low).
+
+## Spend
+38 Codex image_gen calls (ChatGPT plan; 14 takes + 24 finishing passes). No Cloudflare calls.
+
 # Jade r2 turnaround: bun + two pencils, v2
 
 v1 (a top-knot set too high, with bun size and pencils varying ~15% between views) is in `v1/` (notes in `v1/NOTES_v1.md`).

@@ -1,0 +1,4 @@
+{"src": "/home/jade/Documents/vibesong/work/jade_bun/v4/fix/head_back_a_rot.png", "out": "/home/jade/Documents/vibesong/work/jade_bun/v4/fix/head_backw_a_pre.png",
+ "pieces": [
+  {"name": "pink lower (left)", "cap": [757, 229], "entry": [610.6, 372.3], "base": [425, 554], "tip": [337, 642], "w": 15, "core": "graphite"},
+  {"name": "blue lower (right)", "cap": [283, 229], "entry": [427.8, 366.7], "base": [629, 558], "tip": [704, 637], "w": 15, "core": "keep"}]}
