@@ -1,31 +1,27 @@
 {
- "verdict": "Not at the bar yet on the blind judge; every measured cell still passes (39 of 39). Round 23 interim build q4 (first wave merged: closed mouth, open mouths, eyes, skin; a second wave was still running when this was published): front .028, three-quarter .050/.051. Judges still tell the two apart everywhere, but at the closed mouth at 8x three of three judges now take the DRAWING for the render (0 of 54), and on the right three-quarter nose the label is a coin flip.",
- "differs": [
-  "Skin reads smoother than the painting: less pore grain and gloss (first full-face tell, all 24 pairs).",
-  "Eyes: dark tick and pale crease patch above the upper lid, jagged lower iris rim with a thin arc, pale tear-duct outline; three-quarter high/low iris colour error 7.6/6.7 (bar 5); the three-quarter smile shot has a broken eye.",
-  "Lips softer than the painting (no specular flecks, fainter philtrum highlight); profile lips colour error 4.5/4.9 (bar 3).",
-  "Nose: small tick and kink on the nostril-wing outline.",
-  "Open mouths: angular cavity outline, flat inner-lip band, greyish teeth.",
-  "Jaw kink under the chin in three-quarter, orange neck, pointed lobe; hair cards and collar decide every wide crop (hair paused)."
- ],
- "made": [
-  "Closed mouth: lip-corner flaps and flecks removed (the parting curve ran outside the lip loop at the corners); lip texture blended across views.",
-  "Open mouths: smooth cavity, separate teeth against a gum, tongue and open-pose lip tone nearer the drawing; surprised lips colour error 1.6 (was 3.6, bar 3).",
-  "Eyes: the three-quarter iris is now a tilted iris plane in the eyeball itself plus re-solved gazes; the Godot-only warp is a third of its former size.",
-  "Skin: under-chin crease softened with normals, neck tone on the drawing (colour error about 1, was 3 to 4)."
- ],
+ "verdict": "Round 38 build r38x1 = r37x1 plus Astra's glossy-bead eye fix aB15: the main eye glint moves toward where the drawing puts it, the pigment under the old glint spot comes back, the glint core is a little sharper, and the lower iris now reaches the lower lid (side views, about 30-74 deg). Shipped on Jade's call: fresh Opus judges saw no clear difference at whole-head size (pooled left 47-49, right 41-55, expressions 54-54), because the change is only a few hundred pixels at 640. Front, profile, blinks and all scored views are pixel-identical to r37x1; GLB unchanged; 39/39.",
+ "differs": "Only the eyes in side views (about 35-70 deg, plus smile/sing/surprised there): smaller, sharper glint nearer the drawn spot and lower iris meeting the lid. Remaining from r37: L80 half blink opening a bit wider and more angular; lash stroke style changes when stepping frame by frame.",
+ "made": "Astra (Codex) built aB15 on r37x1 (eye shader + viewer patch, look switch painteye ab_amount/ab_lower/ab_width); Opus r38 lead judged it (no signal), delivered on Jade's call. GLB unchanged.",
  "next": [
-  "Merge the second wave (eye cards and skin texels round the eye, lip crispness, nostril-wing outline, lobe and pore grain) after judged A/Bs.",
-  "Judge the remaining five packs on the final build."
+  "Collar height: the profile drawings want the jacket ~28 mm lower (judged 28/28), but the 3/4 drawings keep it where it is and the lowered jacket showed new shards: being reworked.",
+  "Profile jaw, nose-side cheek, cheek blotches, open-mouth lip/teeth: built, measurably closer, but judges could not see them (not shipped).",
+  "Hair reads as a helmet with stepped edges; crown shape: drawings disagree (needs Jade's call)."
  ],
  "regions_note": "Each entry is one region in one view at 4x the pixels of the full-face shot: the reference crop enlarged, and the Godot render from a zoomed camera. The region score is LPIPS on that crop at reference scale.",
  "region_judges": {
-  "full face": "24 of 24, mean confidence 83",
-  "eye": "18 of 18 (84) and 17 of 18 (81)",
-  "nose 8x": "12 of 18 (72): front and left three-quarter 6 of 6 each, right three-quarter 0 of 6 on a label guess",
-  "mouth 8x": "0 of 54 over three judges (70 to 81): the drawing is taken for the render",
-  "open mouths": "16 of 16 (90)",
-  "chin": "18 of 18 (99), decided by collar and neck",
-  "ear": "18 of 18 (96), decided by hair cards"
+  "full": "Round 30 build r30x2: 19 of 23 (confidence 67; the mirrored pack's judge answered by position, not counted). Round 29 r29bx on the same crops: 19 of 23 (69).",
+  "eye": "17 of 18, confidence 84 (round 25: 18 of 18, 79; hair at the crop edge decides 15 pairs)",
+  "eye2": "18 of 18, confidence 80 (round 25: 82; hair at the crop edge 13 pairs)",
+  "mouth": "18 of 18, confidence 79 (round 25: 92)",
+  "open mouths": "16 of 16, confidence 84 (round 25: 91)",
+  "chin": "18 of 18, confidence 99 (collar, hair, jaw facets)",
+  "ear": "18 of 18, confidence 92 (round 25 judged now: 97)",
+  "ear2": "18 of 18, confidence 95 (round 25: 96)",
+  "profile ear": "10 of 12, confidence 99 (round 25: 12 of 12, 97; the two misses were at full confidence)",
+  "temple 8x": "18 of 18, confidence 97 (round 25: 17 of 18, 95)",
+  "temple2 8x": "18 of 18, confidence 97 (same as round 25)",
+  "eye_orbit": "24 of 24 (confidence 89) and 24 of 24 (86): two fresh judges, own seeds, both orders, 12 between-view eye shots, round 27 vs round 26.",
+  "eye_r28": "Round 28 vs 27, fresh judges, both orders: mid-blink 12/12 x2, eyeball seam 23/24 + 22/24, hand-over 20/20 x2, iris grey ring 23/24 + 21/24, corner sliver 24/24 x2, eye-white edge 21/24 + 17/24, socket lining 18/18 x2.",
+  "eye_r29": "Round 29 vs 28: blink 11/11 + 7/11 + 10/11 states; side-angle eyeball 24/24 x2; lower lid 22/24 + 23/24 (fresh judges, both orders)."
  }
 }

@@ -32,6 +32,8 @@ var fill: DirectionalLight3D
 var rim_l: DirectionalLight3D
 var rim_r: DirectionalLight3D
 var mats := []   # [ [ShaderMaterial, class, material name] ]
+# Keep the original shader program on every surface outside the left handover.
+var ah_surfaces: Array = []
 var cal_vp: SubViewport
 
 # ---------------------------------------------------------------- default look
@@ -159,6 +161,57 @@ func _build_materials():
 				if val != null: bp[u["name"]] = val
 			mats.append([m, cls, n, bp])
 			mi.set_surface_override_material(s, m)
+			if cls in ["painteye", "paintlash"]:
+				ah_surfaces.append([mi, s, m, cls, n, bp, null, null])
+
+func _prepare_ah_materials():
+	for entry in ah_surfaces:
+		if entry[6] != null or float(L.get(entry[3], {}).get("ah_transfer", 0.0)) == 0.0: continue
+		var original: ShaderMaterial = entry[2]
+		var variant := Shader.new()
+		variant.code = "#define AH_LEFT_HANDOVER\n" + original.shader.code
+		var material := ShaderMaterial.new()
+		material.shader = variant
+		entry[6] = material
+		mats.append([material, entry[3], entry[4], entry[5]])
+
+# The r37 transfer keeps its own two shaders. This third material only serves
+# the unobstructed oblique eyeball, before the handover.
+func _prepare_oblique_iris():
+	if float(L.get("painteye", {}).get("ab_amount", 0.0)) <= 0.0: return
+	for entry in ah_surfaces:
+		if entry[3] != "painteye" or entry[7] != null: continue
+		var original: ShaderMaterial = entry[2]
+		var shader := Shader.new()
+		shader.code = "#define AB_OBLIQUE_IRIS\n" + original.shader.code
+		var brush := ShaderMaterial.new()
+		brush.shader = shader
+		entry[7] = brush
+		mats.append([brush, entry[3], entry[4], entry[5]])
+
+func _select_ah_materials():
+	# Resolve the cut once for the entire frame, including explicit-position cameras and turntables.
+	var direction_in_head := root.global_transform.basis.inverse() * cam.global_transform.basis.z
+	var yaw_in_head := rad_to_deg(atan2(direction_in_head.x, direction_in_head.z))
+	var use_side := 1.0 if yaw_in_head >= 79.2 else 0.0
+	for entry in ah_surfaces:
+		if entry[6] == null and entry[7] == null: continue
+		var mesh: MeshInstance3D = entry[0]
+		var direction := mesh.global_transform.basis.inverse() * cam.global_transform.basis.z
+		var left_yaw := rad_to_deg(atan2(direction.x, direction.z))
+		var active := entry[6] != null and left_yaw > 74.0 and left_yaw < 92.0 and float(L.get(entry[3], {}).get("ah_transfer", 0.0)) > 0.0
+		if active: entry[6].set_shader_parameter("ah_owner", use_side)
+		var wanted: ShaderMaterial = entry[6] if active else entry[2]
+		if not active and entry[7] != null:
+			var angle := absf(left_yaw)
+			var w := smoothstep(30.0, 40.0, angle) * (1.0 - smoothstep(67.0, 74.0, angle))
+			w *= float(L.get("painteye", {}).get("ab_amount", 0.0))
+			if w > 0.00001:
+				wanted = entry[7]
+				wanted.set_shader_parameter("ab_weight", w)
+				wanted.set_shader_parameter("ab_left", left_yaw > 0.0)
+		if mesh.get_surface_override_material(entry[1]) != wanted:
+			mesh.set_surface_override_material(entry[1], wanted)
 
 # hair flow (Blender object space, z up, packed 0..1 in COLOR) -> TANGENT such that BINORMAL = cross(N, T) * w = flow. Single-surface meshes only.
 func _flow_tangents(mi: MeshInstance3D, s: int) -> bool:
@@ -327,6 +380,7 @@ func _collect(n: Node):
 	if n is MeshInstance3D: meshes.append(n)
 	for c in n.get_children(): _collect(c)
 
+var j33_syaw := 0.0   # r33 jaw: SIGNED camera yaw of the shot (+ = head_profile_l side); a game port passes the signed head-relative camera yaw
 var b29_yaw := 0.0   # r29 blink: |camera yaw| of the shot (head-relative in these renders); a game port passes the head-relative camera yaw
 func _set_shapes(d: Dictionary):
 	for mi in meshes:
@@ -347,12 +401,27 @@ func _set_shapes(d: Dictionary):
 				var pc: Dictionary = L.get("_b29", {}); var ck: Array = pc.get("b29_ck", []); var cv: Array = pc.get("b29_cv", []); var cval := 0.0
 				for j in range(ck.size() - 1):
 					if bwc >= float(ck[j]) and bwc <= float(ck[j + 1]): cval = lerp(float(cv[j]), float(cv[j + 1]), (bwc - float(ck[j])) / max(float(ck[j + 1]) - float(ck[j]), 1e-6))
-				mi.set_blend_shape_value(i, cval)
+				mi.set_blend_shape_value(i, cval * (1.0 - float(L.get("_aj", {}).get("seat", 0.0)) * smoothstep(68.0, 76.0, b29_yaw)))
 			# r30 eyes2 DRIVER: Body morph f30_tmp (Taubin-smoothed temporal lid opening of the -x eye: jagged corner at yaw -50..-65) = look _f30.f30_amt x camera-yaw tent
 			# smoothstep(f30_y0, f30_y1, |yaw|) x (1 - smoothstep(f30_y2, f30_y3, |yaw|)); no _f30 / no key = 0 (r30e bit for bit). Scored views (|yaw| <= 21, >= 86) stay at 0.
+			if nm.begins_with("aJ_profile_") or nm.begins_with("aJ_close_"):
+				var aj_left := nm.ends_with("_l")
+				var aj_weight: float = smoothstep(59.0, 76.0, j33_syaw if aj_left else -j33_syaw) * float(L.get("_aj", {}).get("seat", 0.0))
+				var aj_close: float = max(float(d.get("x_blink", 0.0)),float(d.get("u_eye-left-closure" if aj_left else "u_eye-right-closure", 0.0)))
+				mi.set_blend_shape_value(i, aj_weight * (aj_close if nm.begins_with("aJ_close_") else 1.0))
 			if nm == "f30_tmp" and not d.has(nm):
 				var pf: Dictionary = L.get("_f30", {})
 				mi.set_blend_shape_value(i, float(pf.get("f30_amt", 0.0)) * smoothstep(float(pf.get("f30_y0", 38.0)), float(pf.get("f30_y1", 45.0)), b29_yaw) * (1.0 - smoothstep(float(pf.get("f30_y2", 70.0)), float(pf.get("f30_y3", 78.0)), b29_yaw)))
+			# r33 jaw DRIVER: Body morphs j33_l / j33_r (profile jaw/under-chin/throat outline toward the L / R profile drawing) = look _j33.j33_amt x smoothstep(j33_y0, j33_y1, +-signed yaw)
+			# (j33_l on yaw > 0 = head_profile_l side, j33_r on yaw < 0); no _j33 / no key = 0 (r32x3 bit for bit). Front / 3/4 (|yaw| < j33_y0) stay at 0.
+			if (nm == "j33_l" or nm == "j33_r") and not d.has(nm):
+				var pj: Dictionary = L.get("_j33", {})
+				var sy: float = j33_syaw if nm == "j33_l" else -j33_syaw
+				mi.set_blend_shape_value(i, float(pj.get("j33_amt", 0.0)) * smoothstep(float(pj.get("j33_y0", 40.0)), float(pj.get("j33_y1", 75.0)), sy))
+			# r33 nose DRIVER: Body morph p33 (nose-side / cheek junction smoothing, positions + normals) = look _p33.p33_amt x smoothstep(p33_y0, p33_y1, |signed yaw|); no _p33 / no key = 0.
+			if nm == "p33" and not d.has(nm):
+				var pq: Dictionary = L.get("_p33", {})
+				mi.set_blend_shape_value(i, float(pq.get("p33_amt", 0.0)) * smoothstep(float(pq.get("p33_y0", 40.0)), float(pq.get("p33_y1", 75.0)), absf(j33_syaw)))
 
 func _pose(d: Dictionary):
 	if skel == null: return
@@ -377,6 +446,13 @@ func _ready():
 	_parse()
 	E = ENV.duplicate(true); L = LOOK.duplicate(true)
 	if args.has("look"): _merge_look(JSON.parse_string(FileAccess.get_file_as_string(args["look"])))
+	if OS.get_environment("JADE_LEFT_HANDOVER") == "1" and L.has("painteye") and L.has("paintlash"):
+		L["painteye"]["ah_transfer"] = 1.0
+		L["paintlash"]["ah_transfer"] = 1.0
+		L["paintlash"]["ah_fit_tex"] = ProjectSettings.globalize_path("res://tex/aH_fit.png")
+		L["paintlash"]["ah_register_tex"] = ProjectSettings.globalize_path("res://tex/aH2_register.png")
+		L["paintlash"]["ah_uv_tex"] = ProjectSettings.globalize_path("res://tex/aH2_uv.png")
+		L["paintlash"]["ah_mask_tex"] = ProjectSettings.globalize_path("res://tex/aH2_coverage.png")
 	var doc := GLTFDocument.new(); var st := GLTFState.new()
 	var err := doc.append_from_file(args["glb"], st)
 	if err != OK: push_error("glb load failed"); get_tree().quit(1); return
@@ -399,6 +475,8 @@ func _ready():
 		E = E0.duplicate(true); L = L0.duplicate(true)
 		if sh.has("look"): _merge_look(sh["look"])
 		if sh.has("bg"): E["bg_out"] = sh["bg"]
+		_prepare_ah_materials()
+		_prepare_oblique_iris()
 		_apply_env(); _apply_uniforms()
 		var cal_key := JSON.stringify([E["bg_out"], E["tonemap"], E["exposure"], E["white"], E["agx_contrast"], E["brightness"], E["contrast"], E["saturation"]])
 		if cal_key != last_cal:
@@ -406,6 +484,7 @@ func _ready():
 		var res: Array = sh.get("size", sh.get("res", [960, 960]))
 		get_window().size = Vector2i(res[0], res[1])
 		b29_yaw = abs(float(sh.get("yaw", 0.0)))   # r29 blink: profile gate for the b29_hide driver
+		j33_syaw = float(sh.get("yaw", 0.0))   # r33 jaw: signed yaw for the j33_l / j33_r drivers
 		_set_shapes(sh.get("shapes", {}))
 		if L.has("_o24"):   # r23 open mouths (look key "_o24": {"lipopen_keys": {key: weight}}; absent = n5): pose-driven upper-lip tone, paint_skin o24_lipopen = max open-key weight of the shot
 			var o24w := 0.0
@@ -424,7 +503,10 @@ func _ready():
 			if e[1] == "painteye": e[0].set_shader_parameter("gaze_vec", Vector2(float(gze[0]), float(gze[1])))   # r28 ring: paint_eye limbal ring where the card ring is cleared
 			var shp: Dictionary = sh.get("shapes", {})
 			var bw: float = max(float(shp.get("x_blink", 0.0)), max(float(shp.get("u_eye-left-closure", 0.0)), float(shp.get("u_eye-right-closure", 0.0))))   # r28: the MakeHuman closure keys blink too (neutral blink view)
-			if e[1] == "paintlash": e[0].set_shader_parameter("blink_w", bw)
+			if e[1] == "paintlash":
+				e[0].set_shader_parameter("blink_w", bw)
+				var aj_both: float = float(shp.get("x_blink", 0.0))
+				e[0].set_shader_parameter("aj_closure", Vector2(max(aj_both, float(shp.get("u_eye-left-closure", 0.0))), max(aj_both, float(shp.get("u_eye-right-closure", 0.0)))))
 			if e[1] == "paint": e[0].set_shader_parameter("blink_w", bw)   # r28 blink: paint_skin lid term (lid_amount 0 = off)
 			if e[1] == "painteye": e[0].set_shader_parameter("blink_w", bw)   # r28 corner: paint_eye eyeball under the closed card (bk_amt 0 = off)
 		var tg: Array = sh.get("target", [0, 1.465, 0])
@@ -446,6 +528,7 @@ func _ready():
 			cam.near = sh.get("near", 0.05); cam.far = sh.get("far", 50.0)
 			cam.look_at_from_position(p, t)
 			if sh.has("roll"): cam.rotate_object_local(Vector3(0, 0, 1), deg_to_rad(sh["roll"]))
+			_select_ah_materials()
 			rig.rotation = Vector3(0, deg_to_rad((yaw_deg if sh.get("light_follow", true) else 0.0) + sh.get("light_yaw", 0.0)), 0)
 			for k in int(sh.get("settle", 4)): await get_tree().process_frame
 			await RenderingServer.frame_post_draw

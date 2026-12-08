@@ -1,4 +1,6 @@
-# START HERE (2026-12-07 12:30): read docs/handoff_2026-12-07_midday.md first (pins Jade r37x1 / Max r27x1 / Charlie p29x1; Astra idle; NEXT = Jade bun v4: messier bun, pencils straight through, pencil positions from v2a front+back, try Hunyuan3D; collaborator on bodies+guitars, paused at 5h limit).
+# START HERE (2026-12-07 12:30): read docs/handoff_2026-12-07_midday.md first (pins Jade r38x1 / Max r27x1 / Charlie p29x1; Astra idle; NEXT = Jade bun v4: messier bun, pencils straight through, pencil positions from v2a front+back, try Hunyuan3D; collaborator on bodies+guitars, paused at 5h limit).
+
+- 20:17 12-07: JADE r38x1 DELIVERED on Jade's call (r37x1 + Astra aB15 glossy-bead eye: glint toward drawn spot, lower iris to lid, side views 30-74 deg; judges no signal; live runtime neutral 168/168 + candidate 168/168 max diff 0; 39/39; page jade-char-r15-2026-12-07b; glb unchanged). Pins: Jade r38x1. Rollback in engine/checkpoints/jade_char_r15.md (r38x1 HANDOFF); backup work/jade_r15/tmp/r38_lead/bak.
 
 - 12:20 12-07: MAX r27x1 DELIVERED (r26x1 + Astra aw12sliver: whole head 27-10-11 (6/8 23-0-2, 7/8 4-10-9: finer 7/8 lash reads faint), blink strips 25-0-10, 2x 33-0-15). aw12occ NOT shipped (far iris pops at 56-58 in motion, 0-4). Max eye loop PAUSED: open eyes done at whole head; far iris only with a 6-8 deg slide behind the bridge. Pins: Jade r37x1 / Max r27x1 / Charlie p29x1. Astra idle.
 

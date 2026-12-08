@@ -6,7 +6,7 @@ Read this first, then the top of docs/COORDINATOR_HANDOFF.md, docs/astra_queue.m
 
 | Character | Pin | Added since the evening handoff |
 |---|---|---|
-| Jade | **r37x1** | Astra aH212: single-frame left-eye hand-over at 79.2 deg (motion 6-0). Godot runtime only; the page glb is unchanged. |
+| Jade | **r38x1** (shipped on Jade's call 12-07; was r37x1) | Astra aH212: single-frame left-eye hand-over at 79.2 deg (motion 6-0). Godot runtime only; the page glb is unchanged. |
 | Max | **r27x1** | r20x1 collab ear junctions (xm10); r21-r27 Astra eye rounds (far-eye flap, 45-deg blink, late-blink lash, near-profile closed lid, far brow trim, partial blink, 6/8 aperture, closed-lid skin, raised-pitch far iris, 6/8 sliver). Open eyes are done at whole-head size; blinks are close. |
 | Charlie | **p29x1** | p25x1 collab ear textures (xc09); p26x1 Astra right fringe and sideburn curl tips (aF5R); p27x1 left upper-lid crease (aE53); p29x1 75-deg smile corner notch (aM7K). |
 

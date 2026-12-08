@@ -1,0 +1,27 @@
+{
+ "verdict": "Round 37 build r37x1 = r34x1 plus Astra's left-eye hand-over aH212 (judged by fresh Opus judges, both A/B orders). Turning the head through about 79 deg (left side) the eye now switches drawings in one frame, with the two drawings lined up, so the eye stays dark and steady instead of popping to a pale iris. Judges: eye-close turn filmstrips 6-0 in both orders at all three pitches, whole-head turn filmstrips 5-0 (1 split); L80 expressions 10-1 (7 split); whole-head stills no signal (judges saw no clear difference). GLB unchanged; all scored views pixel-identical to r34x1; 39/39.",
+ "differs": "Only the left eye at yaw 79-91 (Godot runtime switch). Remaining: at L80 half blink the opening is a bit wider and more angular than before; the lash stroke style still changes visibly when stepping frame by frame.",
+ "made": "Astra (Codex) built aH212 on r34x1; Opus r37 lead judged and delivered it (viewer/eye/lash shader patch + 4 guide textures; GLB unchanged).",
+ "next": [
+  "Collar height: the profile drawings want the jacket ~28 mm lower (judged 28/28), but the 3/4 drawings keep it where it is and the lowered jacket showed new shards: being reworked.",
+  "Profile jaw, nose-side cheek, cheek blotches, open-mouth lip/teeth: built, measurably closer, but judges could not see them (not shipped).",
+  "Hair reads as a helmet with stepped edges; crown shape: drawings disagree (needs Jade's call)."
+ ],
+ "regions_note": "Each entry is one region in one view at 4x the pixels of the full-face shot: the reference crop enlarged, and the Godot render from a zoomed camera. The region score is LPIPS on that crop at reference scale.",
+ "region_judges": {
+  "full": "Round 30 build r30x2: 19 of 23 (confidence 67; the mirrored pack's judge answered by position, not counted). Round 29 r29bx on the same crops: 19 of 23 (69).",
+  "eye": "17 of 18, confidence 84 (round 25: 18 of 18, 79; hair at the crop edge decides 15 pairs)",
+  "eye2": "18 of 18, confidence 80 (round 25: 82; hair at the crop edge 13 pairs)",
+  "mouth": "18 of 18, confidence 79 (round 25: 92)",
+  "open mouths": "16 of 16, confidence 84 (round 25: 91)",
+  "chin": "18 of 18, confidence 99 (collar, hair, jaw facets)",
+  "ear": "18 of 18, confidence 92 (round 25 judged now: 97)",
+  "ear2": "18 of 18, confidence 95 (round 25: 96)",
+  "profile ear": "10 of 12, confidence 99 (round 25: 12 of 12, 97; the two misses were at full confidence)",
+  "temple 8x": "18 of 18, confidence 97 (round 25: 17 of 18, 95)",
+  "temple2 8x": "18 of 18, confidence 97 (same as round 25)",
+  "eye_orbit": "24 of 24 (confidence 89) and 24 of 24 (86): two fresh judges, own seeds, both orders, 12 between-view eye shots, round 27 vs round 26.",
+  "eye_r28": "Round 28 vs 27, fresh judges, both orders: mid-blink 12/12 x2, eyeball seam 23/24 + 22/24, hand-over 20/20 x2, iris grey ring 23/24 + 21/24, corner sliver 24/24 x2, eye-white edge 21/24 + 17/24, socket lining 18/18 x2.",
+  "eye_r29": "Round 29 vs 28: blink 11/11 + 7/11 + 10/11 states; side-angle eyeball 24/24 x2; lower lid 22/24 + 23/24 (fresh judges, both orders)."
+ }
+}
