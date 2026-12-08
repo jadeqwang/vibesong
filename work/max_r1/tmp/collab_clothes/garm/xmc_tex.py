@@ -281,6 +281,42 @@ if P.get('stripe_vtx', 0) > 0:
     col3 = col3 * (1 - 0.15 * (1 - ao[yy3, xx3]))[:, None] * weave3[:, None]
     out[yy3, xx3] = np.clip(col3, 0, 255).astype(np.uint8)
     stripe_vtx_n = int(len(yy3))
+# xmc112 stripe_drop=1 (Astra ab2/ab3 idea, see ASTRA_BODY_REPORT round 2 "Shirt sides"): ONE continuous stripe field over torso AND
+# sleeves. Sleeve verts are rotated about the shoulder pivot (drop_px, drop_pz) from the T-proxy's horizontal arm down to a hanging
+# arm (drop_deg below horizontal), ramped across the cap; then phase = |x'| + lateral * front-depth (stripes wrap round the flank
+# and the arm tube instead of a separate arm-angle field whose axis broke down at the cap = the torn shoulder stripes).
+# Torso keeps vertical stripes from |x| (placket stripe centred), sleeves get lengthwise grain, the cap flows continuously.
+if P.get('stripe_drop', 0) > 0:
+    smf_ = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+    sv2 = (lab == shirt); yb2 = X[sv2 & (np.abs(X[:, 0]) < 0.2), 1].mean() + P.get('drop_yc', 0.0)
+    fsel2 = [fi for fi, f in enumerate(SF) if lab[f[0]] == shirt and isl[fi] >= 0 and fi not in CF and np.abs(X[f, 0]).mean() <= P.get('cuffx3', 9)]
+    vid2 = sorted({v for fi in fsel2 for v in SF[fi]}); Q = X[vid2].astype(float); axq = np.abs(Q[:, 0])
+    px0, pz0 = P.get('drop_px', 0.165), P.get('drop_pz', 1.245); th = -np.radians(P.get('drop_deg', 78))
+    b = smf_((axq - P.get('drop_x0', 0.14)) / P.get('drop_w', 0.08)) * np.maximum(smf_((Q[:, 2] - P.get('drop_z0', 1.16)) / 0.05), smf_((axq - 0.21) / 0.02))
+    dx, dz = axq - px0, Q[:, 2] - pz0; ct, st = np.cos(th * b), np.sin(th * b)
+    xr = px0 + ct * dx - st * dz
+    lat = smf_((xr - P.get('lat_x0', 0.146)) / P.get('lat_w', 0.061)) * P.get('lat_k', 0.79)
+    fq = -(Q[:, 1] - yb2)
+    s2 = xr + lat * fq + P.get('drop_phase', 0.0) * P['period']
+    v2i = {v: i for i, v in enumerate(vid2)}
+    from collections import defaultdict as _dd2
+    grp2 = _dd2(list)
+    for fi in fsel2:
+        for v, uv in zip(SF[fi], SUV[fi]): grp2[(round(float(uv[0]), 5), round(float(uv[1]), 5))].append(v2i[v])
+    kv2 = {k_: s2[np.unique(ix)].mean() for k_, ix in grp2.items()}
+    tq2 = []; tv2 = []
+    for fi in fsel2:
+        f = SF[fi]; q = px(SUV[fi]); vals = np.array([kv2[(round(float(uv[0]), 5), round(float(uv[1]), 5))] for uv in SUV[fi]])
+        for a, b_, c_ in ((0, 1, 2), (0, 2, 3)) if len(f) == 4 else ((0, 1, 2),):
+            tq2.append(q[[a, b_, c_]]); tv2.append(vals[[a, b_, c_]][:, None])
+    fl2, _ = raster_field(np.array(tq2), np.array(tv2), (N, N), pad=2)
+    yy4, xx4 = np.nonzero(~np.isnan(fl2[..., 0])); sc4 = fl2[yy4, xx4, 0]
+    t4 = (sc4 / P['period']) % 1.0
+    w4 = np.clip((np.abs(t4 - 0.5) - 0.25) / 0.06 + 0.5, 0, 1)
+    col4 = w4[:, None] * B + (1 - w4[:, None]) * Wc
+    col4 = col4 * (1 - 0.15 * (1 - ao[yy4, xx4]))[:, None] * (1 + 0.025 * np.sin(xx4 * 2.1) * np.sin(yy4 * 1.7))[:, None]
+    out[yy4, xx4] = np.clip(col4, 0, 255).astype(np.uint8)
+    print('STRIPE_DROP texels', len(yy4), 'faces', len(fsel2))
 # chest pocket on the wearer's left (+x) front: texel -> 3D position map, pocket box in 3D; stripes inside run on, shifted
 # a quarter period (a real patch pocket rarely matches), soft shadow under its bottom / outer edges, top hem band + gold topstitch
 pos = np.zeros((N, N, 3), np.float32); hit = np.zeros((N, N), bool)

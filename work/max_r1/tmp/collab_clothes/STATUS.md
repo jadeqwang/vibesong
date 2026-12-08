@@ -342,3 +342,45 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   Open (shared): straight/short hem (drawing curved shirttail), fitted chest, stiff cuffs, jeans baggy+mottled, sneakers blobby/laces faint,
   shoulder/sleeve stripe warp in side view (stripe_vtx sleeve field chops at the cap).
 - Sheet: audit/xmc111_jade_sheet.jpg (drawing | xmc111 x4 views + collar row). Full audit: audit/full_xmc111.log.
+
+## PORTABLE COLLAR (R8 real point collar -> another body/shirt build, e.g. Astra ah10c). Written 12-08 for the merge; merge NOT done.
+What the collar is: a separate pattern band (stand) + leaf (fall) strip, sewn onto the shirt's neckline, folded at a roll line,
+drape-marched, settled with Blender cloth, symmetrised, cleared; 24 cols x (5 band + fold + 10 leaf) rows = 882 verts, own UV patch.
+Scripts (all in this folder; python = work/max_r1/.venv/bin/python, Blender 4.5 at /home/jade/opt/blender-4.5.17-linux-x64/blender, CPU only):
+- garm/xmc_collar_real.py IN.npz OUT.npz [k=v] -- builds the collar (Blender stage runs itself headless). R8 args (= xmc111):
+  `point_len=0.10 row0_smooth=6 row0_spread=40 band_h=0.024 leaf_w=0.045 side_w=0.032 point_c0=0.70 ramp_lin=1 point_spread=0.015
+  roll_drop=0.003 min_deg=15 band_smooth=3` (exact params are stored in OUT.npz['collar_real_params']; xmcR8 log tmp_collar/R8.log).
+- garm/xmc_tex.py collar painting: TEX_ARGS `collar_along=1 collar_edge_mm=3 collar_edge_k=0.45 collar_edge_mask=1` (stripes along
+  the collar from collar_grid; dark line on the leaf top edge; edge shade by distance to the collar UV island boundary, back centre mirrored).
+- garm/xmc_dress.py `clear_skip_collar=1 head2neck=1` (+ zmax=1.31 neck-skin hide limit); male/xmc_redress.py (T-proxy -> A-rest).
+- Full chain for OUR line: source tools_local/xmc111_env.sh; tools_local/xmc_retex.sh xmcR8 TAG.
+IN.npz contract (what xmc_collar_real reads): X (n,3) Blender-style z-up metres in the BODY's T/rest space (glTF (x,y,z) -> (x,-z,y));
+lab (n) garment label per vert (shirt = label with highest mean z); SF (faces, object array of int lists) + SUV (per-face corner UVs, 0..1,
+glTF v already flipped as in our npz); collarF (indices of the OLD collar faces to drop; may be empty); any other per-vertex arrays of
+length n are extended for the new verts by copying from the nearest old shirt vert on the SAME side (same_side_src=1).
+Outputs added: collarF (new), collarUV [x0,y0,ppm,w,h] texel patch, collar_grid [base,nR,K,leaf_root_row], collar_real_info (clearances).
+Body: `body=` a glb whose mesh 0 is the bare Body in the SAME pose/space as X (ours: build/xmn10T.glb T-proxy).
+Porting to Astra ah10c (MaxShirt 2645 v, MaxBody 10124 v, xmn20 body, A-rest space, no T-proxy npz):
+ 1. Extract ah10c MaxShirt (+ MaxJeans) -> npz in the contract above in A-REST space; body= a bare ah10c/ab3nm? glb (mesh 0 = Body).
+    The collar zone (z > ~1.2) barely differs between T and A rest, so running in A-rest is fine; skip our dress/redress entirely.
+    collarF = Astra's two "turned bands" faces (they must go, the new band sits on the bare neckline).
+ 2. Neckline detection needs: shirt boundary loop with verts z > 1.2, |x| < .12 around the back, and the front opening dropping
+    steeply (dz < -dxy) where the collar ends. Check info['neckline_verts'] (~21) and neck_front_ends (x ~ +-0.02, z ~ 1.30 on ours);
+    Astra reshaped the opening (front skin 50 px at row 245) -> point_c0 / point_len / point_spread may need re-tuning to her V.
+ 3. UV patch: collar goes to x 1688-2040, y 12-380 of the 2048 suit atlas. VERIFY that region is free in Astra's shirt atlas
+    (image index 36) before painting, or pass a different corner (x0,y0 are hard-coded near line 390 of xmc_collar_real.py).
+ 4. Skin: Astra's build is final A-rest; give each new collar vert the weights of its nearest old shirt NECKLINE vert on the same
+    side (x sign), Head weight moved to Neck (as head2neck). Append with male/xmc_glbappend2.py or patch MaxShirt in place (torso/tools/xmc_glb.py).
+ 5. Paint: the collar block of xmc_tex.py (collar_along + collar_edge_mask) needs S['collarUV'], S['collar_grid'], collar faces/UVs,
+    period (0.029 at our scale, check her stripe pitch 17 px), blue/cream BGR (Astra 183,161,148 / 184,189,198; ours 188,166,153 /
+    197,200,206) -> lift that block into a small painter that writes into her atlas.
+ 6. Gates: head proof (0 px above the collar line, 13 shots), 39/39 unmasked+masked, ROM folds (collar band vs neck in head turns).
+Gotchas learned:
+ - NEVER use Body face normals near the neck (xmn10T neck normals wind inward): signed-distance pushes drag the collar into spikes
+   (xmc107 left-front spike = xmc_dress clear_push). Clearance = radial rays from the neck axis + unsigned distances only.
+ - Skin anchors by plain nearest vertex jumped to the other front panel (placket overlap) -> same-side lookup.
+ - Cloth Head weights on the collar -> head turns drag the band; move to Neck.
+ - Blender 4.5 cloth ignores rest_shape_key; mm-scale collisions are unstable -> sim at x10 scale; gravity-only from a cone crumples.
+ - L/R shirt pieces can share UV texels: anything painted per texel must be mirror-symmetric (|x|).
+ - A flat leaf vanishes into the stripes at body scale: collar_edge_mask shade + collar_along stripe direction make it read.
+ - The collar row0 (overlap on the shirt) kinks at the shoulder seam unless row0_smooth/row0_spread.
