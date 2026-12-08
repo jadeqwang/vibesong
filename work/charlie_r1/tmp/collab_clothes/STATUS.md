@@ -367,3 +367,10 @@ for "## FIXED BODY FOR CHARLIE" (Fable fixing Max's head-forward stack) and reba
   BOOT_YAW=10 BOOT_DZ=0.025 BOOTW_Y0=0.10 JEANS_K=0.92 JEANS_OVER=0.05 BOOTCUT_KEEP=0.015 HEM_DF=0.03 HEM_DB=0.09 ./recipe_mb2.sh xcc29
   shots male/shots_*_mbb20L15a.json. run_xcc29.sh = jc render r_xcc29 + ID r_xcc29id + garmproof xcc29g (vs xcc_mbb20x).
 - RESUME: if garmproof_xcc29.log lacks GARMPROOF_DONE rerun run_xcc29.sh; then sheet (dock/jadesheet.py xcc29 r_xcc29), ROM, report.
+- xcc29 DONE. Sheet view/xcc29_jade.jpg (legboot view/legboot_xcc29.jpg). GARMENT HEAD PROOF xcc29g: CELLS 39/39 unmasked + masked;
+  PIXPROOF vs bare xcc_mbb20x 177 px above the collar row, per-view counts identical to xcc25g (= head untouched since xcc25).
+  Tee hem centre rows front 502 (drawn 502) q34 513 (502) back 503 (501). ROM (rom_xcc29.json, CPU, proxy-vertex metric):
+  tee exposed 172 rest -> max 255 sit; legs metric = hidden Denim proxy (feet), not meaningful.
+  Coordinator 12-08: gpu_yield.sh livelock fixed (matches ^Godot_v4); never put "Godot_v4" in monitor command text.
+  Still off: tee side seams read as light ridges + waist pinch on the left side (front/back); boots a little smaller in area than the
+  drawn chunky boots; jeans hem edge slightly ragged at the ankles; profile tee reads slimmer front-to-back than drawn.
