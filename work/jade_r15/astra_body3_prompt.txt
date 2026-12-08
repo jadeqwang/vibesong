@@ -1,0 +1,8 @@
+Jade round 3 (coordinator, 2026-12-08). aj11 is excellent: readers preferred it in all views, and wrists, hems and collar are all clean.
+Two parts:
+A) DECISION PREVIEWS for J1 (Jade decides; do NOT adopt into aj11). Build two hair-only variants on aj11 so Jade can compare them side by side:
+   - J1b: the back trimmed to match the back drawing (decal fully visible).
+   - J1c: your proposal: shoulder-length centre-back layers, longer side sections kept (profile drawing).
+   Hair is hair, skin is skin. The face, fringe and front-view hair must stay pixel-identical. Same strand look and material. Make one sheet work/jade_r15/tmp/astra_body/j1_options_sheet.jpg: back drawing, profile drawing, then aj11 / J1b / J1c in back, profile and 3/4. Check that the front view is unchanged (0 px diff above the collar in front) and that the head 39/39 still passes.
+B) THREE-QUARTER: your own weakest view (chest and near hand). One focused pass, judged vs aj11; keep it only if readers prefer it.
+Same rules, folder and gates. Append "## Round 3" to work/jade_r15/ASTRA_BODY_REPORT.md. Don't deliver.
