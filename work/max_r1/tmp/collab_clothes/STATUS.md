@@ -384,3 +384,18 @@ Gotchas learned:
  - L/R shirt pieces can share UV texels: anything painted per texel must be mirror-symmetric (|x|).
  - A flat leaf vanishes into the stripes at body scale: collar_edge_mask shade + collar_along stripe direction make it read.
  - The collar row0 (overlap on the shirt) kinks at the shoulder seam unless row0_smooth/row0_spread.
+
+## 12-08 coordinator round: stripe tearing at the shoulder/sleeve seam + merge prep
+- xmc111 FULL AUDIT (re-run after the gpu_yield livelock fix): 39/39 unmasked + 39/39 masked, head proof 0 px above the collar in 13/13
+  (max_px_gt8 36 below it). xmc111 = clean candidate.
+- New xmc_tex options (all off by default): stripe_drop=1 (one field: sleeve verts rotated about the shoulder pivot drop_px .165 /
+  drop_pz 1.245 down by drop_deg 78, ramped over the cap; phase = |x'| + lateral * front depth, Astra ab3 style), drop_arc=1 (sleeve
+  part = arc length round the dropped arm axis), drop_sleeve_only=1 (paint only sleeve texels, torso keeps its grain).
+- xmc112 = stripe_drop (projection dead spots = wide blobs on the sleeves, not judged). xmc113 = stripe_drop + drop_arc on torso+sleeves:
+  LOST 0:4 to xmc111 (judge/j113: fanning stripes over shoulders/yoke, blank panel at the side seam, wide white placket).
+  xmc114 = drop_arc on sleeves only: LOST 0:4 to xmc111 (judge/j114: arched chevron cap stripes, puffy deltoid read).
+  Finding: at body scale judges prefer near-vertical straight sleeve stripes even if chopped at the cap; continuous-but-curved loses.
+  Next idea (not done): keep the xmc111 sleeve field, fix only the cap by using the dropped-space |x'| projection (straight lines
+  along the hanging arm) in a narrow band above the armhole, or move the arm-axis angle seam off the visible cap top.
+- CANDIDATE stays xmc111 (sheet audit/xmc111_jade_sheet.jpg). xmc112-114 GLBs kept for reference.
+- PORTABLE COLLAR section written above (merge prep; merge not done).

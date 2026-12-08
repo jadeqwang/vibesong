@@ -298,19 +298,34 @@ if P.get('stripe_drop', 0) > 0:
     lat = smf_((xr - P.get('lat_x0', 0.146)) / P.get('lat_w', 0.061)) * P.get('lat_k', 0.79)
     fq = -(Q[:, 1] - yb2)
     s2 = xr + lat * fq + P.get('drop_phase', 0.0) * P['period']
+    if P.get('drop_arc', 0) > 0:
+        # xmc113: on the sleeve a linear projection has two dead spots round the tube (wide blue/white blobs); use arc length round
+        # the DROPPED arm axis instead (wrap seam on the inner side, facing the body), blended in with the same cap ramp b.
+        zr = pz0 + st * dx + ct * dz; be = np.radians(90 - P.get('drop_deg', 78))
+        ya = Q[axq > 0.25, 1].mean(); a_ = np.array([np.sin(be), 0, -np.cos(be)]); e_ = np.array([np.cos(be), 0, np.sin(be)])
+        V_ = np.c_[xr - px0, Q[:, 1] - ya, zr - pz0]; V_ = V_ - np.outer(V_ @ a_, a_)
+        angq = np.arctan2(-V_[:, 1], V_ @ e_)
+        s_arm = px0 + P.get('arc_r', 0.05) * (1 + angq) + P.get('arc_off', 0.0)
+        s2 = (1 - b) * s2 + b * s_arm
     v2i = {v: i for i, v in enumerate(vid2)}
     from collections import defaultdict as _dd2
     grp2 = _dd2(list)
     for fi in fsel2:
         for v, uv in zip(SF[fi], SUV[fi]): grp2[(round(float(uv[0]), 5), round(float(uv[1]), 5))].append(v2i[v])
     kv2 = {k_: s2[np.unique(ix)].mean() for k_, ix in grp2.items()}
+    # xmc114 drop_sleeve_only=1: paint only sleeve texels (seam weight as stripe_vtx: armhole line at slx3 / slz3); torso keeps its grain (j113)
+    wd2 = P.get('seam_w', 0.012); wv2 = smf_((axq - P.get('slx3', 0.155)) / wd2 + 0.5) * np.maximum(smf_((Q[:, 2] - P.get('slz3', 1.20)) / wd2 + 0.5), smf_((axq - 0.21) / wd2 + 0.5))
+    kw2 = {k_: wv2[np.unique(ix)].mean() for k_, ix in grp2.items()}
     tq2 = []; tv2 = []
     for fi in fsel2:
         f = SF[fi]; q = px(SUV[fi]); vals = np.array([kv2[(round(float(uv[0]), 5), round(float(uv[1]), 5))] for uv in SUV[fi]])
+        wvk = np.array([kw2[(round(float(uv[0]), 5), round(float(uv[1]), 5))] for uv in SUV[fi]])
         for a, b_, c_ in ((0, 1, 2), (0, 2, 3)) if len(f) == 4 else ((0, 1, 2),):
-            tq2.append(q[[a, b_, c_]]); tv2.append(vals[[a, b_, c_]][:, None])
+            tq2.append(q[[a, b_, c_]]); tv2.append(np.c_[vals[[a, b_, c_]], wvk[[a, b_, c_]]])
     fl2, _ = raster_field(np.array(tq2), np.array(tv2), (N, N), pad=2)
-    yy4, xx4 = np.nonzero(~np.isnan(fl2[..., 0])); sc4 = fl2[yy4, xx4, 0]
+    okf = ~np.isnan(fl2[..., 0])
+    if P.get('drop_sleeve_only', 0) > 0: okf &= np.nan_to_num(fl2[..., 1]) > 0.5
+    yy4, xx4 = np.nonzero(okf); sc4 = fl2[yy4, xx4, 0]
     t4 = (sc4 / P['period']) % 1.0
     w4 = np.clip((np.abs(t4 - 0.5) - 0.25) / 0.06 + 0.5, 0, 1)
     col4 = w4[:, None] * B + (1 - w4[:, None]) * Wc
