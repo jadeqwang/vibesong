@@ -14,6 +14,32 @@ S = np.load(SUIT, allow_pickle=True); X = S['X']; lab = S['lab']; SF = [[int(i) 
 shirt = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
 dif = cv2.resize(cv2.imread(SRC + '_diffuse.png'), (N, N)); ao = cv2.resize(cv2.imread(SRC + '_ao.png', 0), (N, N)).astype(float) / 255
 def px(uv): return np.stack([uv[:, 0] * N, (1 - uv[:, 1]) * N], 1)
+
+def raster_field(tris_uvpx, tris_vals, shape, pad=1.5):
+    """xmc106: rasterise per-corner values (n,3,k) over triangles given in texel px (n,3,2) by barycentric interpolation.
+    Pass 1 writes a pad-texel linear extrapolation margin (mip/bilinear padding), pass 2 the exact interiors on top, so no
+    texel takes a neighbour's value and shared edges interpolate identically from both sides (clean continuous stripes)."""
+    H, W = shape; k = tris_vals.shape[2]; out = np.full((H, W, k), np.nan, np.float64); hit = np.zeros((H, W), bool)
+    for strict in (False, True):
+        for q, v in zip(tris_uvpx, tris_vals):
+            x0, y0 = np.floor(q.min(0) - pad).astype(int); x1, y1 = np.ceil(q.max(0) + pad).astype(int)
+            x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, W - 1), min(y1, H - 1)
+            if x1 < x0 or y1 < y0: continue
+            xs, ys = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+            T = np.array([[q[0, 0] - q[2, 0], q[1, 0] - q[2, 0]], [q[0, 1] - q[2, 1], q[1, 1] - q[2, 1]]]); dt = np.linalg.det(T)
+            if abs(dt) < 1e-9: continue
+            Ti = np.linalg.inv(T); dx = xs - q[2, 0]; dy = ys - q[2, 1]
+            l0 = Ti[0, 0] * dx + Ti[0, 1] * dy; l1 = Ti[1, 0] * dx + Ti[1, 1] * dy; l2 = 1 - l0 - l1
+            if strict: m = (l0 >= -1e-6) & (l1 >= -1e-6) & (l2 >= -1e-6)
+            else:
+                # inside or within pad px of the triangle (edge distance in px ~ barycentric * altitude)
+                alt = np.array([abs(dt) / max(np.linalg.norm(q[(i + 1) % 3] - q[(i + 2) % 3]), 1e-9) for i in range(3)])
+                m = (l0 * alt[0] >= -pad) & (l1 * alt[1] >= -pad) & (l2 * alt[2] >= -pad) & ~hit[y0:y1 + 1, x0:x1 + 1]
+            if not m.any(): continue
+            val = l0[..., None] * v[0] + l1[..., None] * v[1] + l2[..., None] * v[2]
+            sub = out[y0:y1 + 1, x0:x1 + 1]; sub[m] = val[m]
+            if strict: hit[y0:y1 + 1, x0:x1 + 1] |= m
+    return out, hit
 # islands = connected components of the rasterised UV layout (per garment)
 isl = -np.ones(len(SF), int); CF = set(S['collarF'].tolist()) if 'collarF' in S else set()
 for gid in (shirt, 1 - shirt):
@@ -48,7 +74,8 @@ _w = np.where(np.isnan(thf), 0, np.where(fcx > SLX, 1.0, np.clip(1 - np.abs(_fn[
 _v = np.stack([np.cos(2 * np.nan_to_num(thf)), np.sin(2 * np.nan_to_num(thf))], 1) * _w[:, None]
 for _ in range(int(P.get('grain_smooth', 8))): _v = 0.5 * _v + 0.5 * (_A @ _v) / np.maximum(np.asarray(_A.sum(1)), 1)
 thf = np.where(np.isnan(thf), np.nan, 0.5 * np.arctan2(_v[:, 1], _v[:, 0]))
-tb = np.where(np.isnan(thf), 0, np.round(((thf % np.pi) / np.pi) * 4) % 4).astype(int)     # 45 deg bins of the grain (mod 180)
+tb = np.where(np.isnan(thf), 0, np.round(((thf % np.pi) / np.pi) * 4) % 4).astype(int)
+if P.get('stripe_vtx', 0) > 0: tb[:] = 0      # xmc106: sleeves come from the vertex field -> one straight grain per torso island (the 45-deg bins made the shoulder patchwork)     # 45 deg bins of the grain (mod 180)
 isl = np.where(isl >= 0, isl * 10 + tb, isl)
 out = dif.copy(); info = {}
 # round 3c: cream warmed to the drawing (body_turn front chest cream BGR 220/225/236, R-B 16; the viewer lights the front ~1.16x
@@ -79,6 +106,7 @@ for I in np.unique(isl):
         cen3_ = np.array([X[SF[fi]].mean(0) for fi in fs]); tgt = np.array([1.0, 0, 0]) if np.abs(cen3_[:, 0]).mean() > 0.22 else np.array([0, 0, 1.0])
         acc = np.zeros(2)
         for fi in fs:
+            if P.get('stripe_vtx', 0) > 0 and fcx[fi] > P.get('slx3', 0.155): continue   # grain from the torso part of the island only
             q = px(SUV[fi]); p3 = X[SF[fi]]
             Q = np.stack([q[1] - q[0], q[2] - q[0]], 1)
             if abs(np.linalg.det(Q)) < 1e-6: continue
@@ -126,7 +154,27 @@ if 'collarUV' in S:
     cx0, cy0, cppm, cw, ch = S['collarUV']; xs_ = np.arange(int(cx0) - 4, min(int(cx0 + cw) + 4, N)); ys_ = np.arange(int(cy0) - 4, int(cy0 + ch) + 4)
     XX, YY = np.meshgrid(xs_, ys_); t = ((XX - cx0) / (P['period'] * cppm)) % 1.0
     wgt = np.clip((np.abs(t - 0.5) - 0.25) / 0.06 + 0.5, 0, 1)[..., None]
-    out[YY, XX] = np.clip(wgt * B + (1 - wgt) * Wc, 0, 255).astype(np.uint8)
+    if P.get('collar_along', 0) > 0 and 'collar_grid' in S:
+        # xmc106: stripes ALONG the collar (drawing: horizontal across the back of the collar, running down the points), from
+        # the 3D distance d down each column measured from the leaf root (roll line): leaf starts on a cream stripe, the band
+        # strip above the leaf root is blue; a thin dark line marks the leaf's top edge (drawing's line under the band)
+        cb, cnR, cK, cnb = [int(v) for v in S['collar_grid']]; CV = X[cb:cb + cnR * cK].reshape(cnR, cK, 3)
+        dcol = np.concatenate([np.zeros((1, cK)), np.cumsum(np.linalg.norm(np.diff(CV, axis=0), axis=2), axis=0)]); dcol = dcol - dcol[cnb]
+        dv_ = dcol.ravel(); cfl = sorted(CF); tq = []; tv = []
+        for fi in cfl:
+            f = SF[fi]; q = px(SUV[fi]); vv_ = dv_[np.array(f) - cb]
+            for a, b, c_ in ((0, 1, 2), (0, 2, 3)) if len(f) == 4 else ((0, 1, 2),):
+                tq.append(q[[a, b, c_]]); tv.append(vv_[[a, b, c_]][:, None])
+        fld, _ = raster_field(np.array(tq), np.array(tv), (N, N), pad=3)
+        dd = fld[YY, XX, 0]; okd = ~np.isnan(dd); dd = np.nan_to_num(dd)
+        ph = float(P.get('collar_phase', 0.25)); t = np.where(dd >= 0, (dd / P['period'] + ph) % 1.0, (dd / P['period']) % 1.0)
+        wgt = np.clip((np.abs(t - 0.5) - 0.25) / 0.06 + 0.5, 0, 1)
+        lw = float(P.get('collar_root_mm', 0.8)) * 1e-3; wgt = np.where(okd, wgt, 0)[..., None]
+        out[YY, XX] = np.clip(wgt * B + (1 - wgt) * Wc, 0, 255).astype(np.uint8)
+        rl = np.clip(1 - np.abs(dd) / max(lw, 1e-6), 0, 1) * okd * float(P.get('collar_root_k', 0.45))
+        out[YY, XX] = np.clip(out[YY, XX] * (1 - rl[..., None]), 0, 255).astype(np.uint8)
+    else:
+        out[YY, XX] = np.clip(wgt * B + (1 - wgt) * Wc, 0, 255).astype(np.uint8)
     # xmc88: thin shade line under the leaf edge (drawing: clear collar outline from the nape down to each point)
     em = float(P.get('collar_edge_mm', 0)); 
     if em > 0:
@@ -183,6 +231,56 @@ if P.get('stripe3d', 0) > 0 or P.get('stripe3d_sleeve', 0) > 0:   # xmc98: strip
     if not P.get('stripe3d', 0) > 0: keepbtn = keepbtn | ~sl_
     out[yy3[~keepbtn], xx3[~keepbtn]] = np.clip(col3[~keepbtn], 0, 255).astype(np.uint8)
     stripe3d_n = int(len(Pp))
+# xmc106 stripe_vtx: stripes from a per-vertex 3D stripe field interpolated across each UV triangle (raster_field), not from a
+# per-texel 3D lookup (which tore: L/R pieces share texels, dilated triangles overwrote each other -> zigzag stripe edges on the
+# shoulders/sleeve tops). Fields are mirror-symmetric (|x|) and averaged over vertices sharing a UV, so shared texels agree.
+# torso: arc round the body axis; sleeves: arc round the fitted arm axis; per texel the field of the side of the smooth
+# armhole line (w = 0.5 iso-line) wins -> a crisp seam instead of torn stripes. Cuff tubes (|x| > cuffx3) reuse sleeve UVs: skipped.
+if P.get('stripe_vtx', 0) > 0:
+    sv_ = (lab == shirt); ybar_ = X[sv_ & (np.abs(X[:, 0]) < 0.2), 1].mean()
+    fsel = [fi for fi, f in enumerate(SF) if lab[f[0]] == shirt and isl[fi] >= 0 and np.abs(X[f, 0]).mean() <= P.get('cuffx3', 9)]
+    vids = sorted({v for fi in fsel for v in SF[fi]}); Pv = X[vids].astype(float); ax_ = np.abs(Pv[:, 0])
+    slx_, slz_, wd = P.get('slx3', 0.155), P.get('slz3', 1.20), P.get('seam_w', 0.012)
+    smf = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+    wv = smf((ax_ - slx_) / wd + 0.5) * np.maximum(smf((Pv[:, 2] - slz_) / wd + 0.5), smf((ax_ - 0.21) / wd + 0.5))
+    rt = np.hypot(ax_, Pv[:, 1] - ybar_); st_ = np.arctan2(ax_, -(Pv[:, 1] - ybar_)) * np.clip(rt, 0.08, 0.2)
+    ang = np.zeros(len(Pv)); rr = np.zeros(len(Pv)); slm = ax_ > slx_ - 0.03
+    for sg in (1, -1):
+        m_ = (np.sign(Pv[:, 0]) == sg) & slm
+        mf = m_ & (ax_ > slx_ + 0.02)
+        if mf.sum() < 10: continue
+        A_ = np.c_[ax_[mf], np.ones(mf.sum())]; cy_ = np.linalg.lstsq(A_, Pv[mf, 1], rcond=None)[0]; cz_ = np.linalg.lstsq(A_, Pv[mf, 2], rcond=None)[0]
+        A2 = np.c_[ax_[m_], np.ones(m_.sum())]; dy = Pv[m_, 1] - A2 @ cy_; dz = Pv[m_, 2] - A2 @ cz_
+        ang[m_] = np.arctan2(dy, dz); rr[m_] = np.clip(np.hypot(dy, dz), 0.03, 0.08)
+    vix = {v: i for i, v in enumerate(vids)}
+    # average over vertices that share a UV (mirrored L/R pieces): angle via unit vectors
+    from collections import defaultdict as _dd
+    grp = _dd(list)
+    for fi in fsel:
+        for v, uv in zip(SF[fi], SUV[fi]): grp[(round(float(uv[0]), 5), round(float(uv[1]), 5))].append(vix[v])
+    key_val = {}
+    for k_, idx in grp.items():
+        idx = np.unique(idx); c_ = np.cos(ang[idx]).mean(); s_ = np.sin(ang[idx]).mean()
+        key_val[k_] = (st_[idx].mean(), np.arctan2(s_, c_), rr[idx].mean(), wv[idx].mean())
+    tq = []; tv = []
+    for fi in fsel:
+        f = SF[fi]; q = px(SUV[fi]); vals = np.array([key_val[(round(float(uv[0]), 5), round(float(uv[1]), 5))] for uv in SUV[fi]])
+        for a, b, c_ in ((0, 1, 2), (0, 2, 3)) if len(f) == 4 else ((0, 1, 2),):
+            vv3 = vals[[a, b, c_]].copy(); a0 = vv3[0, 1]
+            vv3[:, 1] = a0 + (vv3[:, 1] - a0 + np.pi) % (2 * np.pi) - np.pi          # unwrap the arm angle within the triangle
+            vv3 = np.c_[vv3[:, 0], vv3[:, 1] * vv3[:, 2], vv3[:, 3]]                 # torso s, sleeve s, seam weight
+            tq.append(q[[a, b, c_]]); tv.append(vv3)
+    fld, hitv = raster_field(np.array(tq), np.array(tv), (N, N), pad=2)
+    okv = ~np.isnan(fld[..., 0]); yy3, xx3 = np.nonzero(okv); F3 = fld[yy3, xx3]
+    slv = F3[:, 2] > 0.5                       # torso texels keep the per-island grain stripes (r*theta round the body swirls on the back)
+    yy3, xx3, F3 = yy3[slv], xx3[slv], F3[slv]; sc = F3[:, 1]
+    t3 = (sc / P['period']) % 1.0
+    w3 = np.clip((np.abs(t3 - 0.5) - 0.25) / 0.06 + 0.5, 0, 1)
+    col3 = w3[:, None] * B + (1 - w3[:, None]) * Wc
+    weave3 = 1 + 0.025 * np.sin(xx3 * 2.1) * np.sin(yy3 * 1.7)
+    col3 = col3 * (1 - 0.15 * (1 - ao[yy3, xx3]))[:, None] * weave3[:, None]
+    out[yy3, xx3] = np.clip(col3, 0, 255).astype(np.uint8)
+    stripe_vtx_n = int(len(yy3))
 # chest pocket on the wearer's left (+x) front: texel -> 3D position map, pocket box in 3D; stripes inside run on, shifted
 # a quarter period (a real patch pocket rarely matches), soft shadow under its bottom / outer edges, top hem band + gold topstitch
 pos = np.zeros((N, N, 3), np.float32); hit = np.zeros((N, N), bool)

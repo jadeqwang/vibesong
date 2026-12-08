@@ -320,3 +320,25 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - j98R: xmc105 3:1 over xmc90 (judge/j98R/verdicts.md). Open: back view = tall plain stand, leaf barely seen (drawing: low band + leaf);
   points slightly big/stiff; side-view stripe swirl at the shoulder; straight hem; mottled jeans; scuffed sneakers.
 - Sheets: audit/xmc105_jade_sheet.jpg (drawing | xmc105 x4 views + collar row), audit/xmc105_rom.jpg.
+
+## 2026-12-08 resume after disk-full crash (new agent): xmc106-108 checked, xmc109-111
+- Integrity: build/xmc105-108(.glb, T.glb) all parse (glTF length + BIN chunk consistent). xmc108.glb is BYTE-IDENTICAL to xmc107.glb
+  (R9 = R8 + same_side_src skin-anchor fix; those anchors don't reach the GLB) -> xmc108 collar audit = xmc107's (identical renders). Drop xmc108.
+- xmc107 (R8: side_w .032, ramp_lin, roll_drop .003, min_deg 15, band_smooth, collar_along stripes, stripe_vtx sleeves): BACK now reads
+  low band + leaf with horizontal stripes (drawing-like); narrower classic points. BUT a spike/teeth on the wearer's LEFT front collar end
+  near the neck (front + q34). Rest npz collar exactly symmetric -> spike made downstream.
+- Root cause: xmc_dress clear_push (Body face normals, which wind inward round the xmn10T neck) dragged the left collar front 8-13 mm
+  (GLB mirror-asymmetry 13 mm at x .024). Not Head weights (head2neck alone, xmc109, did not change it).
+  Fix: xmc_dress clear_skip_collar=1 (collar verts from collar_grid frozen in clear_push; the collar has its own clearance) -> xmc111 collar
+  mirror-asym 13 mm -> 0 (remaining 6-9 mm are sleeves). Also head2neck=1 (cloth Head weight -> Neck; 1106 verts had Head weight).
+- Astra ab3 shirt findings adopted as TEXTURE only (different body xmn20, coordinator merges): drawing blue renders BGR 214/191/180,
+  cream 220/224/234, blue sat ~41-47 (ours 221/199/189, 212/218/234, sat 37) -> TEX blue=188,166,153 cream=197,200,206.
+  Stripe pitch (FFT, per figure height, chest rows .26-.36H): drawing .0203, xmc107 .0203 -> period kept. jeans_lo_k 0.8 -> 1.0 (mottle).
+  Not adopted (would need the crisp/fit chain on Astra's body): shoulder slope/cap reshape, collar-opening widths, hem depth.
+- xmc110 = xmc109 + colours/jeans; xmc111 = xmc110 + clear_skip_collar (CANDIDATE under test). Env: tools_local/xmc106_env.sh +
+  DRESS_ARGS+=" head2neck=1 clear_skip_collar=1", TEX_ARGS+=" blue=188,166,153 cream=197,200,206", jeans_lo_k=1.0; xmc_retex.sh xmcR8 xmc111.
+- xmc111 collar renders: spike gone, symmetric; back = low band + leaf with horizontal stripes; small flick at the back shoulder corners remains.
+- j111 (judge/j111/verdicts.md): xmc111 beats xmc105 4:0, holds in both orders (readable pointed collar + open V; cleaner bolder stripes).
+  Open (shared): straight/short hem (drawing curved shirttail), fitted chest, stiff cuffs, jeans baggy+mottled, sneakers blobby/laces faint,
+  shoulder/sleeve stripe warp in side view (stripe_vtx sleeve field chops at the cap).
+- Sheet: audit/xmc111_jade_sheet.jpg (drawing | xmc111 x4 views + collar row). Full audit: audit/full_xmc111.log.

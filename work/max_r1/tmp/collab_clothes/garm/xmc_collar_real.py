@@ -25,6 +25,8 @@
 #                 point_spread (m, 0.045) sideways (+-x) set-out of each tip over the point's length: bigger = wider spread
 #                 point_c0 (0.55) where along the half collar (0 back centre .. 1 front end) the leaf starts widening into the point
 #                 drape_deg (20) how far out from vertical the leaf leaves the roll line (bigger = collar stands off the neck more)
+#   xmc106: side_w (m, 0=off) narrower leaf where the point starts; ramp_lin=1 straight outer edge to the tip; roll_drop (m) leaf
+#           root lowered at the back so a few mm of band shows above the leaf; min_deg leaf angle floor round the back (flare)
 #   leaf_w (0.042) leaf width round the back; band_h (0.030) / band_hf (0.022) band height back / front; band_gap (0.008)
 #   body_clr (0.004) shirt_clr (0.0018) band_clr (0.0015); bend (20) cloth bending; frames (30); frames=1 skips the settle
 # The script runs itself inside Blender for the settle (blender -b --offline-mode --factory-startup --python THIS -- SIM_IN SIM_OUT).
@@ -222,6 +224,21 @@ for step in range(1, 21):              # unsigned body distance >= body_clr ever
     if not bad.any(): break
     mvb[bad] += 0.0005; mvb = np.maximum(mvb, mvb[:, ::-1])
 band_rows = list(BR + mvb[..., None] * o)
+if P.get('band_smooth', 0) > 0:
+    # xmc106: the per-column clearance pushes left 1-3 mm steps along the band rows (= notched collar top edge in renders);
+    # smooth each band row along the collar (ends fixed), then re-clear outward with a smooth tent (as row0_smooth)
+    for ri in range(1, len(band_rows)):
+        q = band_rows[ri].copy()
+        for _ in range(int(P['band_smooth'])): q[1:-1] = 0.5 * q[1:-1] + 0.25 * (q[:-2] + q[2:])
+        oq = (q - [ncx, ncy, 0]) * [1, 1, 0]; oq /= np.linalg.norm(oq, axis=1, keepdims=True) + 1e-12
+        for _ in range(3):
+            need, rq = rho_need_bs(q); dr = np.maximum(need - rq, 0)
+            _, dbq, _ = trimesh.proximity.closest_point(bm, q); dr = np.maximum(dr, np.where(dbq < P['body_clr'] + 0.0002, P['body_clr'] + 0.0003 - dbq, 0))
+            dr = np.maximum(dr, dr[::-1])
+            for _ in range(int(P.get('band_spread', 20))): dr[1:-1] = np.maximum(dr[1:-1], 0.5 * dr[1:-1] + 0.25 * (dr[:-2] + dr[2:]))
+            if dr.max() == 0: break
+            q = q + dr[:, None] * oq
+        band_rows[ri] = q
 # overlap row: lay it on the shirt (shirt_clr off its surface, outward), keeping body_clr; symmetric
 cp0, _, ti0 = trimesh.proximity.closest_point(shm, band_rows[0]); r0 = cp0 + (P['shirt_clr'] + 0.0002) * shN[ti0]
 rm = r0[::-1] * [-1, 1, 1]; rad = lambda q: np.hypot(q[:, 0] - ncx, q[:, 1] - ncy)
@@ -239,13 +256,20 @@ for step in range(20):
     if not bad.any(): break
     r0[bad] += 0.0005 * o0[bad]
 band_rows[0] = r0
-T = band_rows[-1]; Fold = T + up * 0.0016 + oT * 0.0014; R = T + oT * 0.0032 - up * 0.0004
+T = band_rows[-1]; Fold = T + up * 0.0016 + oT * 0.0014; R = T + oT * 0.0032 - up * (0.0004 + P.get('roll_drop', 0) * (1 - fr))[:, None]   # roll_drop: leaf root sits lower at the back -> a few mm of band read above the leaf
 bandV = np.vstack(band_rows + [Fold])
 # ---- 4. leaf pattern: width leaf_w round the back growing (smoothstep from point_c0) to point_len at the front edge
 nl = int(P['leaf_rows']); tt = np.linspace(0, 1, nl + 1)
 sm = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
-gpt = sm((np.abs(cpar) - P['point_c0']) / (1 - P['point_c0']))
-wl = P['leaf_w'] + (P['point_len'] - P['leaf_w']) * gpt
+_ramp = (lambda x: np.clip(x, 0, 1)) if P.get('ramp_lin', 0) > 0 else sm
+gpt = _ramp((np.abs(cpar) - P['point_c0']) / (1 - P['point_c0']))
+if P.get('side_w', 0) > 0:
+    # xmc106 classic narrow point: leaf_w at the back easing to a narrower side_w where the point starts (point_c0), then a
+    # straight (ramp_lin=1) outer edge out to the tip of length point_len
+    w_side = P['leaf_w'] + (P['side_w'] - P['leaf_w']) * sm(np.abs(cpar) / P['point_c0'])
+    wl = np.where(np.abs(cpar) <= P['point_c0'], w_side, P['side_w'] + (P['point_len'] - P['side_w']) * gpt)
+else:
+    wl = P['leaf_w'] + (P['point_len'] - P['leaf_w']) * gpt
 # tangent of the roll line toward the front end of each half
 tg = np.gradient(R, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); tg *= np.sign(cpar + 1e-9)[:, None]
 def mk_grid(nr, kk):
@@ -287,7 +311,7 @@ xs_ = np.sign(cpar)[:, None] * np.array([1.0, 0, 0]); lat = (gpt * P['point_spre
 angs = np.radians(np.arange(0, 91, 2.0))
 pos = R.copy(); th = np.full(K, np.radians(P['drape_deg'])); path = [pos.copy()]
 for st in range(nst):
-    lo = np.maximum(th - np.radians(P['droop_deg']), 0)
+    lo = np.maximum(th - np.radians(P['droop_deg']), np.radians(P.get('min_deg', 0)) * (1 - gpt))   # min_deg: stiff leaf keeps flaring off the back (shadow under its edge)
     A = lo[None, :] + angs[:, None]                                     # (na, K) candidate angles
     Dd = np.sin(A)[..., None] * oT[None] - np.cos(A)[..., None] * up + lat[None]
     Dd /= np.linalg.norm(Dd, axis=2, keepdims=True)
@@ -379,6 +403,14 @@ info['collarUV'] = S['collarUV'].round(1).tolist()
 nnew = nR * K
 oldshirt = np.array(sorted({v for i in keepf for v in SF[i] if lab[v] == shirt}))
 _, nn = cKDTree(X[oldshirt]).query(V.reshape(-1, 3)); src = oldshirt[nn]
+if P.get('same_side_src', 1) > 0:
+    # xmc107: skin anchors from the nearest old shirt vertex ON THE SAME SIDE (x sign): at the front ends the nearest vertex was
+    # on the other front panel (placket overlap) -> the band end followed the wrong side in pose (spike through the neck skin)
+    VV = V.reshape(-1, 3)
+    for sg in (1, -1):
+        cand = oldshirt[(np.sign(X[oldshirt, 0]) == sg) & (X[oldshirt, 2] > 1.15)]; msk = (np.sign(VV[:, 0]) == sg) & (np.abs(VV[:, 0]) > 0.004)
+        _, nn2 = cKDTree(X[cand]).query(VV[msk]); src[msk] = cand[nn2]
+    info['src_side_changed'] = int((src != oldshirt[nn]).sum())
 for key in list(S.keys()):
     if key in ('X', 'lab', 'SF', 'SUV', 'collarF', 'collarUV'): continue
     a_ = S[key]
@@ -388,6 +420,7 @@ SFo = [SF[i] for i in keepf] + [list(map(int, f)) for f in newF]; SUVo = [SUV[i]
 S['X'] = Xn; S['lab'] = np.concatenate([lab, np.full(nnew, shirt, lab.dtype)])
 S['SF'] = np.array(SFo + [None], dtype=object)[:-1]; S['SUV'] = np.array(SUVo + [None], dtype=object)[:-1]
 S['collarF'] = np.arange(len(keepf), len(SFo))
+S['collar_grid'] = np.array([base, nR, K, nbr])      # xmc106: collar verts base.. as (nR rows x K cols); row nbr = leaf root (roll line R)
 S['collar_real_params'] = json.dumps({k: v for k, v in P.items()}); S['collar_real_info'] = json.dumps(info)
 np.savez(OUT, **S)
 if not P['keep']: shutil.rmtree(tmp, ignore_errors=True)

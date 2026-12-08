@@ -69,8 +69,15 @@ def clear_push(X, faces, CLEAR=0.005, its=5):
         if need.max() < 5e-4: break
         Dv = need[:, None] * gb.face_normals[t]
         for k in range(3): Dv = np.where(need[:, None] > 0, Dv, 0.6 * (A @ Dv) / deg)
+        if FROZEN is not None: Dv[FROZEN] = 0
         X += Dv
     return X, hist
+# xmc109 clear_skip_collar=1: the real collar (xmc_collar_real) carries its own clearance; the Body face normals wind inward round
+# the neck (xmn10T), so the push here dragged the left collar front 8-13 mm into a spike. Freeze the collar verts.
+FROZEN = None
+if dict(a.split('=', 1) for a in sys.argv[5:] if '=' in a).get('clear_skip_collar', '0') == '1' and 'collar_grid' in S.files:
+    _cb, _nR, _K, _ = [int(v) for v in S['collar_grid']]; FROZEN = np.zeros(len(X), bool); FROZEN[_cb:_cb + _nR * _K] = True
+    print('CLEAR frozen collar verts', int(FROZEN.sum()))
 X, hist = clear_push(X, SF); print('CLEAR shirt+jeans (n, max mm) per iteration', hist)
 # shirt worn OVER the jeans (untucked, as drawn): shirt verts below the waistband go radially outside the jeans + 4 mm
 shirt_ = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
@@ -145,6 +152,16 @@ if 'wmode=anchor' not in sys.argv:
             print('SLEEVE_SLAB verts', nsl)
         J4 = np.argsort(-Wd, 1)[:, :4]; W4 = np.take_along_axis(Wd, J4, 1); W4 /= W4.sum(1, keepdims=True)
         print('WSYM mirrored', int(ok.sum()), 'of', len(X))
+# xmc109 head2neck=1: no cloth vertex follows the Head joint (the collar band picked Head weights from the jaw/neck triangles by
+# normal agreement -> spikes / teeth on the collar top whenever the head turns or tilts); Head weight is moved onto Neck.
+if dict(a.split('=', 1) for a in sys.argv[5:] if '=' in a).get('head2neck', '0') == '1':
+    _jn = [g.J['nodes'][j]['name'] for j in g.J['skins'][0]['joints']]; _ih, _in = _jn.index('Head'), _jn.index('Neck')
+    _mh = J4 == _ih; _nh = int(_mh.any(1).sum()); J4 = J4.copy(); W4 = W4.copy()
+    for r in np.flatnonzero(_mh.any(1)):
+        wh = W4[r][J4[r] == _ih].sum(); W4[r][J4[r] == _ih] = 0
+        if (J4[r] == _in).any(): W4[r][np.argmax(J4[r] == _in)] += wh
+        else: k = int(np.argmax(J4[r] == _ih)); J4[r, k] = _in; W4[r, k] = wh
+    print('HEAD2NECK cloth verts', _nh)
 shirt = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
 gar = []
 for gid, nm in ((shirt, 'MaxShirt'), (1 - shirt, 'MaxJeans')):

@@ -28,3 +28,9 @@
   shoulder seam (closest-point lay-on) -> new row0_smooth / row0_spread (R6: 4.5 mm left, the shirt neckline itself has a
   5.8 mm corner there; the seam row must stay on it).
   xmc105 = R6 (point_len .10 spread .035 row0_smooth 6 row0_spread 40) + TEX collar_edge_mm=3 k=.45 collar_edge_mask=1.
+- 2026-12-08 round xmc106+ (coordinator: back leaf over band all round, narrow classic points, clean stripes, collar stripe direction).
+  Backups of the xmc105 scripts: tmp_collar/xmc_collar_real_xmc105.py, tmp_collar/xmc_tex_xmc105.py.
+  New collar params: side_w (narrower leaf where the point starts), ramp_lin=1 (straight outer edge), roll_drop (leaf root lower at
+  the back -> band strip above leaf), min_deg (leaf angle floor round the back = flare). npz now stores collar_grid [base,nR,K,leaf_root_row].
+  R7 = xmc98 + point_len .10 row0_smooth 6 row0_spread 40 band_h .024 leaf_w .045 side_w .032 point_c0 .70 ramp_lin 1 point_spread .015
+  roll_drop .003 min_deg 15 (tip x .058 vs R6 .075). Preview tmp_collar/cmp_R6_R7.png.
