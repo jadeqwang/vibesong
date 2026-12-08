@@ -1,0 +1,7 @@
+Max guitar round 2 (coordinator, 2026-12-08). Great work: ag13 beat xmgf14 6.90 -> 7.95 and passed 39/39 head gates.
+The canonical Max is now Astra's hair build work/max_r1/tmp/astra_hair/build/ah10c.glb (it beat the R8-collar merge xmm8 2:0; ah10c keeps Astra's own collar). Apply ag13 to ah10c with your ag_reapply.sh recipe as tag ag14 (same folder, house rules, gpu_yield for GPU work, no_focus).
+1. Reapply onto ah10c. Use ah10c's own calibrated look and its own approved head renders as the head reference (find them under work/max_r1/tmp/astra_hair; set AG_HEAD_REFERENCE / AG_HEAD_LOOK / AG_HEAD_ID_LOOK). Head gates vs ah10c: 39/39 and 0 px above the collar.
+2. Check the strap against ah10c's collar corner at the left shoulder, the cuffs (ah10c sleeves: pick extended/raw/finished to match the drawing's rolled sleeves) and every hand contact check from ag13.
+3. If cheap, one pass on the two judge notes: picking elbow a little further from the ribs, chord fingers a little less spread. Do not chase.
+4. Blind judges: ag14 vs ag13 (fresh, both orders, identical-pair control). ag14 should be at least as close to the drawing.
+DELIVERABLE: a "Round 2 (ag14 on ah10c)" section in work/max_r1/ASTRA_GUITAR_REPORT.md and the sheet tmp/astra_guitar/ag_jade_sheet.jpg (newest only, same layout). Commit text only. Don't deliver anywhere else.

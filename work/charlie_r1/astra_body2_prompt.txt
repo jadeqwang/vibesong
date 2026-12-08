@@ -1,0 +1,6 @@
+Charlie round 2 (coordinator, 2026-12-08). Good work: ac09 won 4:0 in both blind packets and kept the head gates. Start from ac09, tags ac1x, same folder and house rules (gpu_yield for GPU work, no_focus, RAM under ~8 GB, head gates 39/39 + 0 px above the collar, commit text only).
+Targets, in priority order (from your own remaining-differences list and the coordinator's read of ac_jade_sheet.jpg):
+1. BOOTS. Profile sole row 931 -> ~949 (sole sits 18 px high); back boot area ~19% too big -> match the drawing; profile area ~12% small; front shows too much underside. Read as rugged worn brown work boots like the drawing (scuffed toe, visible lacing), sitting under the denim break. Raise boot IoU in every view without losing the leg-line gains.
+2. HANDS: relaxed, slightly curled fingers as drawn (ours read open/splayed), wrists unchanged.
+3. Cheap only: 3/4 tee hem 11 px low; high shoulders a touch less flat front/back. Do not chase.
+DELIVERABLE: "Round 2" section in work/charlie_r1/ASTRA_BODY_REPORT.md with drawing / ac09 / new per target, refreshed tmp/astra_body/ac_jade_sheet.jpg (same layout, newest only), fresh blind pair vs ac09 (side-swapped, identical control), Jolt ROM recheck incl. guitar pose.
