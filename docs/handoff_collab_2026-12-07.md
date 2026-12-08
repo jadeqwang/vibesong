@@ -31,7 +31,7 @@ Briefs: `docs/briefs/ears_collab_2026-12-07.md`, `docs/briefs/clothes_collab_202
 
 Agents (background subagents of the coordinator session; if gone, relaunch from their RESUME notes):
 - **Max clothes (Opus):** `work/max_r1/tmp/collab_clothes/STATUS.md`. Tags xmc*. Recipe: "3c update 7".
-- **Max neck (Fable):** `.../collab_clothes/neck_fable/STATUS.md`. Tags xmn*. Finished.
+- **Max neck (Fable):** `.../collab_clothes/neck_fable/STATUS.md`. Tags xmn*. Finished. Same agent now on the guitar arm pose: `.../collab_clothes/guitar_fable/`, tags xmgf*.
 - **Charlie clothes (Opus):** `work/charlie_r1/tmp/collab_clothes/STATUS.md`. Tags xcc*.
 - **Body refs (Opus):** `work/body_refs/`. Finished.
 
@@ -44,7 +44,8 @@ Agents (background subagents of the coordinator session; if gone, relaunch from 
   - collar: the far leaf flips up in q34 and side views, and the back band sits a bit high;
   - jeans: back to a straight leg (xmc70 went too wide at the hem);
   - guitar, with a helper agent: Strat at 990 mm, wood retexture, strap, hard-shots hands, Rapier/Jolt strap check, cause of the 110 neck folds in the guitar pose.
-  - Newest: **xmc90** (beats xmc70 4:0; standing collar + buttons, curved hem, lace decal; head 39/39 unmasked) + **xmg4** (5/10: strum arm wrong). Next sent: relaxed arms with the forearm over the body, collar at 2/3 height, deeper hem, cleaner sneakers, smaller buttons, strap = Rapier length. If xmg5 fails to beat 6/10, the guitar arm pose goes to Fable.
+  - 2026-12-08: xmc97 lost to xmc90 3:1 (flat collar); xmg5 6/5.5 of 10. **Guitar arm pose handed to Fable** (agent a6bcdeb2848526a84, guitar_fable/, tags xmgf*). Opus is rebuilding xmc90's collar by a standard method (library collar or pattern pieces with Blender cloth), plus sleeve stripes and jeans patches.
+  - Candidate: **xmc90** (beats xmc70 4:0; standing collar + buttons, curved hem, lace decal; head 39/39 unmasked) + **xmg4** (5/10: strum arm wrong). Next sent: relaxed arms with the forearm over the body, collar at 2/3 height, deeper hem, cleaner sneakers, smaller buttons, strap = Rapier length. If xmg5 fails to beat 6/10, the guitar arm pose goes to Fable.
   - Before that: **xmc87** + **xmg3** (navy strap, guitar decimated). Judges still prefer xmc70 3–1 because the flat collar vanishes at full size; xmg3 scored 6/10 against body_guitar. Next sent: standing collar roll + buttons, curved shirttail, guitar lower at the hip, warmer wood and cream pickguard, strum hand, lace decal.
   - Earlier: **xmc84** + guitar **xmg2** (collar flat, straight jeans, White Sneakers, 39/39 unmasked). Next: navy strap (as drawn), clean sneaker texture, stand-top cloth and heel tab, decimate the guitar to <15 MB, own fold counter (not Fable's), judges. Full audit: `audit/xmc_full_audit.sh TAG` (head proof must use audit/scored.json).
 - **Charlie clothes (Opus):**

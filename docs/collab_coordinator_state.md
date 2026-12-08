@@ -91,3 +91,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Jade xjb05 first dressed (IoU mean .807; head 0 px changed, 39/39 queued). Sent fixes: sleeves, crop top edges, pant texture, pockets, headphones in profile, chunky sneakers later. DECISION for Jade: hair length hides back decal. Page v14.
 - Jade xjb08 (top wraps, straps continuous, pockets, skin hidden under cloth, ROM ok); sent: pants rebuild from body if needed, matte short mock neck, jacket epaulettes/collar/zip, chunky shoes. Page v15.
 - 2026-12-08 01:15 Max xmc95 (39/39, judges 2:2 split by position bias), xmc97 intended candidate (audit stopped: low RAM; 20 GB hog = another team's jb_pantstex.py xjb, not ours). Told: rerun when >=10 GB free; xmg5 pending.
+- 2026-12-08 01:24 xmc97 lost 3:1 to xmc90; xmg5 6/10 -> guitar arms to Fable (a6bcdeb). Opus: xmc90 collar by standard method (library/pattern+cloth), sleeve chevron, jeans patches. Progress v8.
