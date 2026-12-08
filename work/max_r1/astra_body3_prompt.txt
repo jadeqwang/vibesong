@@ -1,0 +1,20 @@
+Max round 3 (coordinator, 2026-12-08 night; Jade asleep, her goal: "as close to the turnaround as we possibly can"). Start from ab2lmc. Same folder, tags ab3*. Same house rules and head gates as round 2 (39 cells as a regression check, LPIPS <= +.002/shot unless explained, separable tags: hair / face / body+shirt).
+
+Fable (art director) reviewed ab2_jade_sheet.jpg. Verdict: the lock SHAPES are better, but the hair MASS is now too tall, wide and spiky. The drawing is a soft, round dome with short tips. Hair and fringe are what still stop Max reading as the same person. Targets marked "by eye" are Fable's estimates; verify them with your own measurements first.
+
+1. CROWN HEIGHT / DOME (all views). Lower the crown and keep the up-and-back lock direction, with only about 10 px of extra volume over the drawing.
+   - Top row (head 640 framing): front 92 -> 125-130 (drawing 137); 3/4 86 -> 118-122 (129); back 50 -> 95-100 (108).
+   - Spike tips no more than about 12 px beyond the dome envelope.
+   - Jade's rules still hold: one shape across views; spikes up and back; keep the FRONT silhouette's balance (scale around the whole silhouette).
+2. FRINGE / FOREHEAD (front, 3/4). Bring the centre fringe tips to within about 10 px of the brow tops (by eye); the drawing has no tall bare forehead arch and no heavy temple blocks.
+   - Hair width: front 359 -> 338-342; 3/4 379 -> 355-360.
+3. PROFILE. Remove the forward visor brim; the drawing's hair peaks behind the ear and rounds down. Profile hair width 463 -> 432-438; no fringe overhang beyond the forehead line by more than about 8 px.
+4. LOWER FACE, lightly, as its own tag. Jaw and chin read longer and more angular than drawn (by eye). Round the jaw corner and raise the chin 4-6 px at 640; keep the cheek width. Eyes, ears and lashes untouched. Cute stylised face, not skull-like.
+5. SHIRT at figure scale.
+   - Stripes paler and wider than drawn: match the drawing's blue-stripe count across the chest (about 12 vs about 9 now, by eye; measure) and its blue saturation.
+   - Flatten the centre V of the hem to the drawn shallow curve.
+   - 3/4 collar skin at row 255: 39 -> 22-25.
+6. 3/4 SHOULDERS: one pass, not a chase. Row 300 width 222 -> 215 +-3; near-side cap angle 45.8 -> <=35 deg.
+Shoes: leave them (shrink the outline overshoot only if it's cheap).
+
+DELIVERABLE: a "Round 3" section in work/max_r1/ASTRA_BODY_REPORT.md, sheet work/max_r1/tmp/astra_body/ab3_jade_sheet.jpg (same layout as ab2, newest only), measurements per target (drawing / ab2lmc / new), and blind packs per separable tag vs ab2lmc. Don't deliver.
