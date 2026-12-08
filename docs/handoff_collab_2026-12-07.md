@@ -26,7 +26,7 @@ Briefs: `docs/briefs/ears_collab_2026-12-07.md`, `docs/briefs/clothes_collab_202
 
 | Char | Body | Dressed | State |
 |---|---|---|---|
-| Max | **xmn10** (Fable). MPFB male on its own rig; neck docked to the head ring through the new MaxNeckTop mesh; head normals carried over the seam. Body primitive is byte-identical to xmc55. 39/39; judges 16/16 against xmc55. | **xmc68** on xmn10. Stripes about 11 across the chest; matte look (needs 3 look entries in `audit/xmc_look.json`); shirt taken in; mid-wash jeans; poly.pizza shoe (CC-BY 3.0). Judges 7/8 against xmc61. **37/39** because of the deep lapel V. | Told to: build the drawn collar (shallow V, points down) onto xmn10; straighten the jeans; do the guitar (990 mm, wood retexture, strap, hard-shots hands, Rapier/Jolt strap check, fix the 110 neck folds in the guitar pose). |
+| Max | **xmn10** (Fable). MPFB male on its own rig; neck docked to the head ring through the new MaxNeckTop mesh; head normals carried over the seam. Body primitive is byte-identical to xmc55. 39/39; judges 16/16 against xmc55. | **xmc68** on xmn10. Stripes about 11 across the chest; matte look (needs 3 look entries in `audit/xmc_look.json`); shirt taken in; mid-wash jeans; poly.pizza shoe (CC-BY 3.0). Judges 7/8 against xmc61. **37/39** unmasked; every dressed build fails q34 because of cloth in the head crop (see the head-proof rule below). | Told to: build the drawn collar (shallow V, points down) onto xmn10; straighten the jeans; do the guitar (990 mm, wood retexture, strap, hard-shots hands, Rapier/Jolt strap check, fix the 110 neck folds in the guitar pose). |
 | Charlie | **xcc_dnb**. MPFB male on its own rig, docked by neck-ring shape; baked neck texture; 39/39; neck lean 22.5° (drawing 27.4°); shoulders within 1 cm. | Refitting tee/jeans onto dnb. Earlier dressed best on the old body: xcc14. | Told to: round crew neckline at the drawn height; WorkBoot replaces the toigo boots; Yamaha at about 1040 mm with the brand painted out; strap; guitar pose; credits. |
 
 Agents (background subagents of the coordinator session; if gone, relaunch from their RESUME notes):
@@ -49,6 +49,14 @@ Agents (background subagents of the coordinator session; if gone, relaunch from 
   - Max: floating skin specks at yaw ±10 (A6);
   - Max: far profile brow card visible from behind at 120° (A10);
   - Charlie: the denim proxy renders charcoal in the default look.
+
+## Head-proof rule for garment builds (coordinator decision, 2026-12-07)
+- Every dressed Max build fails the two q34 head cells (LPIPS ~.06–.08), because collar cloth fills the sides of the neck in the head crop. A higher, more drawing-like collar scores worse.
+- So for garment builds the head proof is:
+  - face and neck-skin pixels identical down to the collar line;
+  - 39/39 scored with garment pixels masked out of the crop, using a flat-colour ID mask that covers cloth only.
+- Unmasked numbers are reported for the record. The drawn collar wins over the metric.
+- The head coordinator should confirm this before any delivery.
 
 ## Rules Jade set during this session (in memory)
 - Ears: check the joins with the face from every angle first.
