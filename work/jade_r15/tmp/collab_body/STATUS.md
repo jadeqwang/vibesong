@@ -57,3 +57,20 @@ Charlie (neckexact f32 Neck chain, garments via mhclo on MPFB topology).
   cover.py skin hiding; tools/rom.py -> audit/xjb08_rom*.json). Coordinator xjb09 list: pants from scratch (body/leg based, straight
   wide legs, soft vertical folds, hem stack, crisp pockets); matte short mock neck; jacket trims (epaulettes+button, stand-collar
   front tab+button, zip strips); greyer chunkier shoes. Working on jb_pants3.py (parametric superellipse leg tubes from drawn widths).
+
+## Log 12-08 (resumed after the disk-full crash, new agent)
+- jb_pantstex.py AO ray casting now chunked (3000 pts/call): the unchunked run was the 20 GB job. All CPU builds now run inside
+  `systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=2G` (RAM 30 GB shared). Mock neck: TOP_ARGS="neck=1.338" (was 1.35,
+  just above the front collar 1.326; drawn black band only shows a few mm above the white collar/tab).
+- xjb09 first pass (build_dressed2.sh: jb_shoe3 modelled sole 44 mm (black lug outsole + off-white midsole + groove), upper lifted 26 mm,
+  grey mudguard/toe/heel overlays; jb_pantstex AO = point-cloud ray march (no trimesh rays; whole build < 3 GB); top neck 1.338):
+  IoU f .847 q .764 p .816 b .816 mean .811. Seen: horizontal banding on the pants (drawn-edge noise: radius +-5 mm every ~4 cm),
+  strap/buckle relief spikes, garment materials were on default film_soft (look keys are exact material names: JadeTop2Mat etc.) ->
+  audit/look_b2.json adds matte JadeTop2Mat / JadePants2Mat / JadeJacket2Mat (garments only; head looks unchanged).
+  Next pass: zsm=16 rows edge smoothing, strap 1.5 / buckle 3 mm soft relief, shoe upper x1.25 taller.
+- xjb09 DONE (sheet view/xjb09_jade.jpg; renders use audit/look_b2.json): build = TOP_ARGS="neck=1.338" PANTS_ARGS="stack=0.008 sdec=0.06"
+  DETAIL_ARGS="buck=0.0015" TRIM_ARGS="zip_w=0.008" ./build_dressed2.sh xjb09 (all under the 8 GB scope).
+  IoU f .847 q .766 p .804 b .805 mean .806 (xjb08 .796). Head: pixel diff vs bare xjb03 only on garments/headphones (first changed
+  row 684-727 of 1024, all cloth; audit/xjb09_headdiff.json); scored proof CELLS 39/39, head LPIPS identical to bare in all 9 shots.
+  Still off: profile orange strap fragments over the lower pocket; jacket open-front edge ragged (white bits); shoe upper toe reads as a
+  flat white blob (laces/panels missing); epaulettes barely read; hem stack weak; hair hides back decal (J1 open).

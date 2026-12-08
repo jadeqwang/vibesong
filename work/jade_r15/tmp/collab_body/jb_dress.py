@@ -29,10 +29,10 @@ def garment(name, npz, png, rigid=None, rough=0.85):
     return dict(name=name, V=gl(V[vid]), N=gl(N[vid]), F=Fn, UV=uvg, J=Jt[vid], W=Wt[vid],
                 material=dict(tex=len(IMG), name=name + 'Mat', doubleSided=True, pbrMetallicRoughness=dict(metallicFactor=0.0, roughnessFactor=rough))), png
 IMG = []; GM = []
-for k, nm in (('pants', 'JadePants2'), ('top', 'JadeTop2'), ('jacket', 'JadeJacket2'), ('shoes', 'JadeShoes2'), ('headphones', 'JadeHeadphones'), ('trims', 'JadeJacketTrim')):
+for k, nm in (('pants', 'JadePants2'), ('top', 'JadeTop2'), ('jacket', 'JadeJacket2'), ('shoes', 'JadeShoes2'), ('headphones', 'JadeHeadphones'), ('trims', 'JadeJacketTrim'), ('sole', 'JadeShoeSole')):
     if k not in KW: continue
     npz, png = KW[k].split(':')
-    gm, png = garment(nm, npz, png, rigid=('LeftFoot', 'RightFoot') if k == 'shoes' else ('Spine2',) if k == 'headphones' else None, rough={'shoes': 0.6, 'headphones': 0.45, 'top': 1.0, 'trims': 0.6}.get(k, 0.85))
+    gm, png = garment(nm, npz, png, rigid=('LeftFoot', 'RightFoot') if k in ('shoes', 'sole') else ('Spine2',) if k == 'headphones' else None, rough={'shoes': 0.6, 'headphones': 0.45, 'top': 1.0, 'trims': 0.6, 'sole': 0.7}.get(k, 0.85))
     GM.append(gm); IMG.append((nm + '_tex', open(png, 'rb').read()))
 # hide feet inside the shoes: JadeBody triangles with every vertex below hidefoot -> degenerate
 hz = float(KW.get('hidefoot', 0.045)); nh = 0

@@ -1,0 +1,47 @@
+{
+ "head_front.png": {
+  "px": 209498,
+  "first_row": 719,
+  "h": 1024
+ },
+ "head_front_blink.png": {
+  "px": 207342,
+  "first_row": 715,
+  "h": 1024
+ },
+ "head_high_front.png": {
+  "px": 204598,
+  "first_row": 689,
+  "h": 1024
+ },
+ "head_profile_l.png": {
+  "px": 109648,
+  "first_row": 720,
+  "h": 1024
+ },
+ "head_profile_r.png": {
+  "px": 131326,
+  "first_row": 704,
+  "h": 1024
+ },
+ "head_q34_high.png": {
+  "px": 236220,
+  "first_row": 684,
+  "h": 1024
+ },
+ "head_q34_l.png": {
+  "px": 203173,
+  "first_row": 720,
+  "h": 1024
+ },
+ "head_q34_low.png": {
+  "px": 184329,
+  "first_row": 727,
+  "h": 1024
+ },
+ "head_q34_r.png": {
+  "px": 197983,
+  "first_row": 723,
+  "h": 1024
+ }
+}

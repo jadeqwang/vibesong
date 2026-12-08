@@ -11,12 +11,16 @@ G = np.load(PN); B = np.load(BN); V, F, UV = G['V'], G['F'], G['UV']; T = cv2.im
 key = garm.weld_key(V, 1e-5); K = key.max() + 1; Vk = np.zeros((K, 3)); Vk[key] = V; Fk = key[F]
 n = garm.vnormals(Vk, Fk); tb = trimesh.Trimesh(B['V'], B['F'], process=False); cp, d, _ = trimesh.proximity.closest_point(tb, Vk)
 n = np.where((((Vk - cp) * n).sum(1) < 0)[:, None], -n, n)                       # outward = away from the body
-scene = trimesh.Trimesh(np.r_[Vk, B['V']], np.r_[Fk, B['F'] + K], process=False); I = trimesh.ray.ray_triangle.RayMeshIntersector(scene)
-sub = np.arange(0, K, STEP); rng = np.random.default_rng(0); occ = np.zeros(len(sub))
+# AO by ray marching against a point cloud (cKDTree of pants + body verts): trimesh ray casting without embree used 8-20 GB here
+from scipy.spatial import cKDTree as _KD
+PC = np.r_[Vk, B['V']]; kd = _KD(PC); sub = np.arange(0, K, STEP); rng = np.random.default_rng(0); occ = np.zeros(len(sub))
+steps = np.array([0.02, 0.03, 0.045, 0.065, 0.09, 0.12, 0.16, 0.2])
 for k in range(NR):
     dv = rng.normal(size=(len(sub), 3)); dv /= np.linalg.norm(dv, axis=1, keepdims=True); dv = np.where(((dv * n[sub]).sum(1) < 0)[:, None], -dv, dv)
-    loc, ri, _ = I.intersects_location(Vk[sub] + n[sub] * 0.004, dv, multiple_hits=False)
-    near = np.linalg.norm(loc - (Vk[sub][ri]), axis=1) < 0.25; occ[ri[near]] += 1
+    hitk = np.zeros(len(sub), bool)
+    for st in steps:
+        q = Vk[sub] + n[sub] * 0.004 + dv * st; d, _ = kd.query(q, distance_upper_bound=0.0045 + 0.03 * st); hitk |= np.isfinite(d)
+    occ += hitk
 ao_s = 1 - occ / NR
 from scipy.spatial import cKDTree
 _, nn = cKDTree(Vk[sub]).query(Vk); ao = ao_s[nn]; ao = garm.laplace(np.c_[ao, ao, ao], Fk, 6, 0.5)[:, 0] if False else ao

@@ -8,14 +8,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'too
 import cam, seg, silfit as sf, garm
 from scipy.spatial import cKDTree
 RIG, RB, BODY, OUT = sys.argv[1:5]
-P = dict(crotch_row=578, row0=403, row1=912, hemf=0.020, hemb=-0.012, NA=160, NZ=300, ztop=1.0, fold=0.007, stack=0.005, sdec=0.045, clear=0.008, pin=6.0)
+P = dict(crotch_row=578, row0=403, row1=912, hemf=0.020, hemb=-0.012, NA=160, NZ=300, ztop=1.0, fold=0.007, stack=0.005, sdec=0.045, clear=0.008, pin=6.0, zsm=16)
 for kv in sys.argv[5:]: k, v = kv.split('='); P[k] = float(v)
 M = seg.seg()['pants']; rows = np.arange(int(P['row0']), int(P['row1']))
 zf = np.array([cam.y_of_row(r, 'front') for r in rows]); zp = np.array([cam.y_of_row(r, 'profile') for r in rows])
 cxp = 239; xc0 = float(sf.px2world_h(cxp, 'front'))
 xR_lo, xR_hi = sf.row_edges(M, 'front', rows, (30, cxp)); xL_lo, xL_hi = sf.row_edges(M, 'front', rows, (cxp, 380))
 y_lo, y_hi = sf.row_edges(M, 'profile', rows, (790, 1100)); bad = (y_hi - y_lo) < 0.15; y_lo[bad] = np.nan; y_hi[bad] = np.nan
-cl = lambda a: sf.clean(a, 15, 3); xR_lo, xR_hi, xL_lo, xL_hi, y_lo, y_hi = map(cl, (xR_lo, xR_hi, xL_lo, xL_hi, y_lo, y_hi))
+cl = lambda a: sf.clean(a, 15, P['zsm']); xR_lo, xR_hi, xL_lo, xL_hi, y_lo, y_hi = map(cl, (xR_lo, xR_hi, xL_lo, xL_hi, y_lo, y_hi))
 zc = cam.y_of_row(P['crotch_row'], 'front'); gap = rows >= P['crotch_row']
 xR_hi = np.where(gap, xR_hi, xc0 + 0.004); xL_lo = np.where(gap, xL_lo, xc0 - 0.004)
 of = np.argsort(zf); op = np.argsort(zp)

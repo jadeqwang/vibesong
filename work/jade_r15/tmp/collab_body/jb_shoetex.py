@@ -15,4 +15,14 @@ for (z0, g), (z1, _) in zip(layers[:-1], layers[1:]):
     flat[pix[m]] = np.array([g, g, g + 1.0]) * (0.88 + 0.12 * flat[pix[m]] / 255)
 up = h >= layers[-1][0]; flat[pix[up]] *= float(KW.get('upper', 0.93))      # drawn upper is grey-white (~190), not cream
 sole = h < layers[-1][0]
+# greyer layered upper (coordinator 12-08; drawn upper = light grey base with darker grey overlays): mudguard band just above the
+# modelled sole (jb_shoe3: upper lifted, visible from h=mud0) and a toe-cap overlay; both soft-edged
+mud0 = float(KW.get('mud0', 0)); 
+if mud0 > 0:
+    sm = lambda x, w: np.clip(x / w, 0, 1)
+    band = sm(h - mud0, 0.001) * sm(mud0 + float(KW.get('mudh', 0.014)) - h, 0.002)
+    yl = P[:, 1] - V[:, 1].min(); toe = sm(0.055 - yl, 0.01) * sm(mud0 + 0.05 - h, 0.01) * (h > mud0)
+    heel = sm(yl - (V[:, 1].max() - V[:, 1].min() - 0.05), 0.01) * sm(mud0 + 0.045 - h, 0.01) * (h > mud0)
+    g = np.maximum.reduce([band * 0.62, toe * 0.55, heel * 0.6])
+    flat[pix] = flat[pix] * (1 - g[:, None]) + np.array([118, 116, 116.0]) * g[:, None] * (0.85 + 0.15 * flat[pix] / 255)
 cv2.imwrite(OUT, np.clip(tex, 0, 255).astype(np.uint8)); print('SHOETEX', OUT, 'sole texels', int(sole.sum()))
