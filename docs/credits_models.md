@@ -50,3 +50,9 @@ Animation: Opus 5.5 and a supporting cast of Veo 3.1, GPT Image 2.5, Nano Banana
   - Trinh Nguyen "White Sneakers" (as above, CC BY 4.0; Max's decimated 6k copy reused): Jade's sneakers, scaled to 290 mm / width x1.45 / height x1.15 (chunky drawn shoes), scan albedo toned to the drawing's white + black outsole band. CREDIT REQUIRED (text as above).
   - CreativeTrio "Headphones" (poly.pizza/m/PSsWSIAYIL), CC0 (license.txt in work/jade_r15/tmp/collab_body/dl/hp_creativetrio): Jade's orange headphones around the neck, scaled x1.4 (cups ~7.5 cm as drawn), band stretched back around the collar, settled with Rapier. No credit required. (Ginsta and Nick Slough headphones, CC BY 3.0, were downloaded for comparison and are NOT used.)
   - Costume decals: canonical artwork of the rare-earth-techno-remix costume (our own; chest dot, "1420 MHz" sleeve patch, back dot + "RARE EARTH" lettering in Archivo, SIL OFL 1.1).
+
+### Charlie body and clothes study (ac series, 2026-12-08)
+
+Charlie uses the CC0 MPFB2 MakeHuman body and the male_casualsuit04 tee and jeans credited above. The arm proportions, cloth fit, pocket stitching, hem finish and turnaround-derived fabric colours are adapted for Charlie.
+
+The work boots are based on “WorkBoot” by JMDavis, licensed under CC BY 4.0. The downloaded model includes its licence in `work/charlie_r1/tmp/collab_clothes/dl/workboot/x/license.txt`. The study mirrors and fits the boot, adapts the upper and sole, removes maker lettering, recolours the leather, and adds fitted laces and tread. Round 2 adds a footprint-matched welt and block heel, thinner crossed laces and turnaround-derived leather wear. [WorkBoot](https://sketchfab.com/3d-models/workboot-c2ca7ec60bbc4c8f8bca761c34448115) · [JMDavis](https://sketchfab.com/hunbjorn) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
