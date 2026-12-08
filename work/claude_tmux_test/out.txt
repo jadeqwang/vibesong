@@ -1,0 +1,4 @@
+1. **Items:** 70 list entries: 6 running, 24 queued, 11 waiting for your approval and 29 done.
+2. **Newest:** the highest-numbered queued item is #17, "MAX EYES 2 (on r26x1): Astra w12". The newest-dated entry is the 2026-12-08 10:30 running item, a fresh Astra session on Max's hair.
+3. **Model:** Claude Opus 5.5 (`claude-opus-5-5`). I didn't edit any files.
+CLAUDE_TMUX_EXIT 0
