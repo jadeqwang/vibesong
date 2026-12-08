@@ -74,10 +74,12 @@ func _set_pass(p: String):
 func _step(dt: float):
 	if ap: ap.advance(dt)
 	skel.advance(dt)
+	await get_tree().process_frame   # springs process here (deferred skeleton update), once per substep
 	var h := _hips_world(); h.y = 0.0
 	tgt_s = tgt_s.lerp(h, 1.0 - exp(-dt / float(cfg.get("follow_tau", 0.25))))
 
 var _post_bones: Array = []
+var cap_mod = null
 func _on_skel_updated():
 	_post_bones = _bones_now()
 
@@ -100,8 +102,8 @@ func _ready():
 	for mi in meshes:
 		if mi.name.contains("Hair"): hair_mis.append(mi)
 	skel.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
-	skel.skeleton_updated.connect(_on_skel_updated)
 	if args.has("spring"): _setup_spring(JSON.parse_string(FileAccess.get_file_as_string(args["spring"])))
+	cap_mod = load("res://capture_mod.gd").new(); skel.add_child(cap_mod)   # last modifier: sees post-spring poses
 	_build_materials()
 	env = Environment.new(); env.sky = Sky.new(); env.sky.sky_material = ProceduralSkyMaterial.new()
 	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
@@ -134,10 +136,11 @@ func _ready():
 	for i in skel.get_bone_count(): dump["names"].append(skel.get_bone_name(i))
 	# fast-forward: t = 0 .. t0 + f0 / fps (springs settle in the first 1 s: the take starts from its own first pose)
 	var settle := int(cfg.get("settle_steps", 60))
-	for k in settle: skel.advance(dt)   # animation held at t = 0
+	for k in settle:
+		skel.advance(dt); await get_tree().process_frame   # animation held at t = 0
 	var h0 := _hips_world(); h0.y = 0.0; tgt_s = h0
 	var steps0 := int(round(t0 * sim_fps)); var steps := int(round((t0 + f0 / fps) * sim_fps))
-	for k in steps0: _step(dt)
+	for k in steps0: await _step(dt)
 	# camera yaws are relative to the character's facing at t0 (cfg heading = number in deg, or "auto" = hips rotation from rest applied to +Z)
 	var heading := 0.0
 	if str(cfg.get("heading", "auto")) == "auto":
@@ -145,12 +148,15 @@ func _ready():
 		var fz := hb * Vector3(0, 0, 1); heading = rad_to_deg(atan2(fz.x, fz.z))
 	else: heading = float(cfg["heading"])
 	print("heading ", heading)
-	for k in range(steps0, steps): _step(dt)
+	for k in range(steps0, steps): await _step(dt)
 	for c in cfg["cams"]: DirAccess.make_dir_recursive_absolute("%s/%s" % [out, c["name"]])
 	for f in range(f0, f1):
 		if f > f0:
-			for k in sub: _step(dt)
-		if cfg.get("dump_bones", true): dump["frames"][str(f)] = _post_bones if not _post_bones.is_empty() else _bones_now()
+			for k in sub: await _step(dt)
+		if passes.is_empty():
+			await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+		if cfg.get("dump_bones", true): dump["frames"][str(f)] = cap_mod.poses if not cap_mod.poses.is_empty() else _bones_now()
 		for c in cfg["cams"]:
 			var tg := Vector3(tgt_s.x, float(c.get("ty", 0.95)), tgt_s.z)
 			var p := tg + _dir(heading + float(c["yaw"]), float(c.get("pitch", 4.0))) * float(c.get("dist", 6.0))
@@ -167,5 +173,6 @@ func _ready():
 				get_viewport().get_texture().get_image().save_png("%s/f%04d.png" % [d, f])
 	if cfg.get("dump_bones", true):
 		var fh := FileAccess.open("%s/bones_f%04d_f%04d.json" % [out, f0, f1], FileAccess.WRITE); fh.store_string(JSON.stringify(dump)); fh.close()
+	print("capture calls ", cap_mod.calls, " empty ", cap_mod.poses.is_empty())
 	print("done ", f0, "-", f1)
 	get_tree().quit()
