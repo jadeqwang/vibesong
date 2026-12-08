@@ -22,6 +22,7 @@ nf = len(SF); fv = [(fi, v) for fi, f in enumerate(SF) if keep[fi] for v in f]
 A = coo_matrix((np.ones(len(fv)), ([a for a, _ in fv], [b for _, b in fv])), shape=(nf, len(X))).tocsr()
 ncc, cl = connected_components(A @ A.T, directed=False)
 cnt = np.bincount(cl, minlength=ncc); small = keep & (cnt[cl] < 40)
+isbtn = np.array([abs(u[:, 0].mean() - 2040 / 2048) < 1e-4 and abs(u[:, 1].mean() - (1 - 2040 / 2048)) < 1e-4 for u in SUV]); small &= ~isbtn   # xmc88: placket buttons are small on purpose
 info = dict(dropped_folded=int((~keep).sum()), dropped_fragments=int(small.sum())); keep &= ~small
 newidx = -np.ones(nf, int); ki = np.flatnonzero(keep); newidx[ki] = np.arange(len(ki))
 if 'collarF' in S: cf = newidx[S['collarF']]; S['collarF'] = cf[cf >= 0]

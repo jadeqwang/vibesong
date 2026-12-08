@@ -256,3 +256,14 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   vanishes at body scale ("collarless V / mandarin"). Next: make the lying collar READ - taller visible stand edge, leaf edge shadow/outline,
   buttons on the placket, curved shirttail hem; strap flatter/matte on the shoulder.
 - Sheets: audit/xmc87_jade_sheet.jpg (drawing | xmc87 + xmg3 | body_guitar | xmg3 + feet), audit/xmc87_rom.jpg.
+
+## 2026-12-07 round xmc88-90 (coordinator: standing roll, hem, buttons, sneaker decal)
+- xmc90 = candidate in progress. Crisp: front_mode=1 surf_d=0.008 base_smooth=4 tip_drop=0.055 leaf_smooth=12 tip_side=0.03 centre_mode=1
+  buttons=1 stand_front=0.0 stand_h=0.03 neck_z=1.365 leaf_off=0.012 tip_pow=4 hem_ext=0.03 hem_side=1.3 (hem 0.768, sides lifted)
+  TEX_ARGS="collar_edge_mm=2.5 collar_edge_k=0.35" (shade line under leaf edge); SHOETEX=garm/tex/xmc_shoes_sk_decal.png
+- New: xmc_crisp buttons (5 cream discs on placket, UV texel block px 2032-2047 painted by xmc_tex button_bgr), hem_side param;
+  xmc_cuff keeps button fragments; xmc_tex collar_edge_mm/k; garm/xmc_sk_decal.py (one canonical decal via shoe UVs: grey laces,
+  eyelets, darker sole line; mirrored foot shares UVs). xmc88 (stand_front .2) / xmc89 (stand .03) previews; xmc89 settings chosen.
+- Guitar helper a36e: measured xmg3 vs drawing - guitar already at drawing height; real gap was the long hem. Approved: keep height,
+  LSQ fit (tilt 8->3, x -23 mm), longer webbing strap, hands, honey wood, cream guard, Rapier. Will rebase on xmc90.
+- Pending: full audit xmc90 (running), tell helper xmc90, judges j90 (xmc90 vs xmc70 + xmg absolute), sheet, commit, report.

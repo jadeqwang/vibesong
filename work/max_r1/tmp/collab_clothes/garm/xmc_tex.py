@@ -24,6 +24,7 @@ for gid in (shirt, 1 - shirt):
     for fi in fl:
         q = px(SUV[fi]).mean(0).astype(int); isl[fi] = gid * 10000 + cc[min(q[1], N - 1), min(q[0], N - 1)]
 if CF: isl[list(CF)] = -5
+isl[[fi for fi in range(len(SF)) if abs(SUV[fi][:, 0].mean() - 2040 / 2048) < 1e-4 and abs(SUV[fi][:, 1].mean() - (1 - 2040 / 2048)) < 1e-4]] = -6   # xmc88 buttons: own texel block
 # round 3c: the MakeHuman shirt UV joins sleeve and body panels in one island, so one grain per island put horizontal stripes
 # on the upper sleeves; split each island at the armhole (T-space |x| > slx = sleeve) and give each part its own grain
 SLX = float(P.get('slx', 0.20))
@@ -126,6 +127,13 @@ if 'collarUV' in S:
     XX, YY = np.meshgrid(xs_, ys_); t = ((XX - cx0) / (P['period'] * cppm)) % 1.0
     wgt = np.clip((np.abs(t - 0.5) - 0.25) / 0.06 + 0.5, 0, 1)[..., None]
     out[YY, XX] = np.clip(wgt * B + (1 - wgt) * Wc, 0, 255).astype(np.uint8)
+    # xmc88: thin shade line under the leaf edge (drawing: clear collar outline from the nape down to each point)
+    em = float(P.get('collar_edge_mm', 0)); 
+    if em > 0:
+        dpx = (cy0 + ch - 4) - YY; sh = 1 - float(P.get('collar_edge_k', 0.3)) * np.clip(1 - dpx / (em * 1e-3 * cppm), 0, 1)
+        out[YY, XX] = np.clip(out[YY, XX] * sh[..., None], 0, 255).astype(np.uint8)
+# xmc88: button texel block (garm/xmc_crisp.py buttons=1 maps button discs to px 2040,2040)
+out[2032:2048, 2032:2048] = np.array([int(c) for c in str(P.get('button_bgr', '214,224,232')).split(',')], np.uint8)
 # round 3c stripe3d: stripes from the 3D surface instead of per-UV-island grain (the MakeHuman shirt joins sleeve + body
 # panels in one UV island; per-island / per-bin grain left horizontal patches on the shoulders). Every shirt texel gets its
 # T-space position; torso: stripe coordinate = arclength around the vertical body axis (r * theta, ~x on the front/back),

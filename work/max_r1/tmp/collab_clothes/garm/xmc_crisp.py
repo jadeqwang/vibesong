@@ -34,7 +34,7 @@ ed = np.sort(e, 1); u, c = np.unique(ed, axis=0, return_counts=True); bnd = np.z
 # ---- A0. longer shirt with a curved shirt-tail hem (drawing: hem near the crotch at centre front/back, higher at the sides)
 PA = verts_of(panel); zh = X[PA, 2].min(); ztop_s = 1.00
 angA = np.arctan2(X[PA, 1], X[PA, 0]); side = np.abs(np.cos(angA)) ** 2
-ext = P.get('hem_ext', 0.075) * (1 - 0.55 * side)
+ext = P.get('hem_ext', 0.075) * (1 - P.get('hem_side', 0.55) * side)   # xmc88: hem_side > 1 lifts the side seams (curved shirttail)
 m_ = X[PA, 2] < ztop_s
 f_ = (ztop_s - X[PA, 2]) / (ztop_s - zh)
 X[PA[m_], 2] = X[PA[m_], 2] - (ext * f_)[m_]
@@ -213,5 +213,33 @@ if len(CV) and P.get('newcollar', 1):
         if key in S and len(S[key]) == base: S[key] = np.concatenate([S[key], np.repeat(S[key][NL[:1]], nR * K, 0)])
     S['SF'] = np.array(SF, dtype=object); S['SUV'] = np.array(SUV, dtype=object); S['lab'] = lab; S['collarF'] = np.arange(len(keepf), len(SF))
     info.update(collar_new_verts=int(nR * K), collar_faces=len(newF), collar_uv_inside_frac=round(ok, 3), collar_top_z=round(float(V[:, :, 2].max()), 3), back_ppm=round(float(ppm), 1))
+# xmc88: placket buttons (drawing: small cream-white buttons down the placket; top two open) - flat discs on the front panel surface,
+# UV on a cream texel block xmc_tex paints at the texture's bottom-right corner (px 2032-2047)
+if P.get('buttons', 0):
+    T3b = np.array([(f[0], f[k], f[k + 1]) for fi, f in enumerate(SF) if lab[f[0]] == shirt for k in range(1, len(f) - 1)])
+    shb = trimesh.Trimesh(X, T3b, process=False); bx = P.get('btn_x', -0.004); br = P.get('btn_r', 0.0052); nseg = 10
+    zs_b = np.arange(P.get('btn_z0', 1.175), P.get('btn_z1', 0.80), -P.get('btn_dz', 0.08))
+    o3 = np.stack([np.full(len(zs_b), bx), np.full(len(zs_b), -0.4), zs_b], 1); loc, ri, ti = shb.ray.intersects_location(o3, np.tile([0, 1.0, 0], (len(zs_b), 1)), multiple_hits=True)
+    bV, bF = [], []; base_b = len(X); uvb = np.array([2040 / 2048, 1 - 2040 / 2048])
+    for k in range(len(zs_b)):
+        h = loc[ri == k]; t_ = ti[ri == k]
+        if not len(h): continue
+        j = np.argmin(h[:, 1]); c = h[j]; nrm = shb.face_normals[t_[j]]; nrm = nrm if nrm[1] < 0 else -nrm
+        a1 = np.cross(nrm, [0, 0, 1.0]); a1 /= np.linalg.norm(a1); a2 = np.cross(nrm, a1)
+        cc = c + nrm * P.get('btn_off', 0.0016); i0 = base_b + len(bV); bV.append(cc + nrm * 0.0006)
+        for q in range(nseg):
+            an = 2 * np.pi * q / nseg; bV.append(cc + br * (np.cos(an) * a1 + np.sin(an) * a2))
+        for q in range(nseg): bF.append([i0, i0 + 1 + (q + 1) % nseg, i0 + 1 + q])
+    if bV:
+        bV = np.array(bV); X = np.concatenate([X, bV]); lab = np.concatenate([lab, np.full(len(bV), shirt)])
+        for key in ('t_an', 'bca', 'sd', 'X0', 'Xfb'):
+            if key in S and len(S[key]) == base_b: S[key] = np.concatenate([S[key], np.repeat(S[key][[int(np.argmin(np.linalg.norm(X[:base_b] - bV.mean(0), axis=1)))]], len(bV), 0)])
+        # orient faces outward (along -y on the front)
+        for i, f in enumerate(bF):
+            pp = X[f]; nn = np.cross(pp[1] - pp[0], pp[2] - pp[0])
+            if nn[1] > 0: bF[i] = f[::-1]
+        SF = list(SF) + bF; SUV = list(SUV) + [np.tile(uvb, (3, 1)) for _ in bF]
+        S['SF'] = np.array(SF, dtype=object); S['SUV'] = np.array(SUV, dtype=object); S['lab'] = lab
+        info['buttons'] = int(len(bF) // nseg)
 S['X'] = X; S['Xcrisp_info'] = np.array(str(info))
 np.savez(OUT, **S); print('CRISP', info)
