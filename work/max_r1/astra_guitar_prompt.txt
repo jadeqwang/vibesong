@@ -1,0 +1,24 @@
+Max GUITAR POSE (fresh Astra session, coordinator 2026-12-08; Jade's overall goal: every character as close to the turnaround as possible).
+
+GOAL: Max holding and playing his electric guitar should read like assets/concepts/max_turn_r1/body_guitar.png (front and 3/4). A Fable agent took this from 5/10 to 6.5/10 with fresh blind judges, but it has plateaued at 6.5 for three rounds. You take it from here.
+
+READ FIRST: work/max_r1/tmp/collab_clothes/guitar_fable/STATUS.md (brief at top, full log, RESUME line, tools). Newest build: guitar_fable/build/xmgf14.glb (base build/xmc90L6.glb). Sheet: guitar_fable/audit/xmgf14_jade_sheet.jpg. Pipeline: xmgf_variant.sh (place, solve, strap Rapier settle), xmgf_shots.py, proof.sh, judge packs in guitar_fable/judge/.
+
+STILL OPEN (judges' ranking plus coordinator):
+1. Strum hand reads as a closed fist sunk into the pickguard/strings, with no readable pick. The drawing has a relaxed picking hand over the strings near the bridge pickups, holding a small visible pick, with the forearm resting across the top of the lower bout.
+2. Strap reads grey in 3/4, plank-straight and standing off the chest. The drawing has dark navy webbing lying on the chest and shoulder, a leather end tab at the horn, and the rear strap visible at the hip.
+3. Fretting hand reads as a mitten, fingers merging into the neck. It needs readable separate fingers in a held chord shape (one static chord is fine: Jade's rule), with the thumb behind/over the neck as drawn and the wrist dropped under the neck.
+4. Cuffs: the rolled band should be square to the forearm, chunkier rolls, no skin wedge.
+5. Shoulders read narrow and sloped (clavicle tweak didn't land).
+The guitar's size is within 2% of the drawing; leave it. The head tilt was reduced on purpose (Jade: only slightly down, eyes doing the looking); keep it.
+
+RULES:
+- Work in work/max_r1/tmp/astra_guitar, tags ag*. Read/copy from guitar_fable/ but don't edit it. Don't touch collab_clothes xmc* files: an Opus agent is working on the collar there.
+- The body/shirt/hair base will change later: Max's two lines (Astra's ah10c and Opus's collar) are being merged. Keep the pose as data that transfers (pose dict, hand shapes, strap path, guitar placement), and document how to re-apply it to a new base.
+- Hands holding objects: wrist in a natural range (turn the forearm and move the elbow first); the object supported by the hand, never hovering or passing through fingers. Physics checks with Rapier (strap settle, guitar contact), never hand-written physics. Follow the hard-shots skill (~/.claude/skills/hard-shots/SKILL.md) for hands on objects.
+- Head gates: 39/39 masked+unmasked, 0 px above the collar.
+- Shared machine: RAM 30 GB, keep jobs under ~8 GB. GPU through tools/collab/gpu_yield.sh (fixed today: don't write loops whose command text contains "Godot_v4"). TMPDIR=work/max_r1/tmp.
+- Fresh blind judges, absolute scoring against body_guitar.png, both orders, plus an identical-pair control. Target: clearly above 6.5.
+- Don't deliver or pin.
+
+DELIVERABLE: work/max_r1/ASTRA_GUITAR_REPORT.md (changes, scores, how to re-apply the pose to a new base), sheet work/max_r1/tmp/astra_guitar/ag_jade_sheet.jpg (same layout as xmgf14_jade_sheet.jpg, drawing + newest), and GLB.
