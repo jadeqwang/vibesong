@@ -1,0 +1,7 @@
+Jade body + clothes, round 2 (coordinator, 2026-12-08). aj06 is a big step: readers preferred it in every view, the straps are one piece, crouch is clean, and the pockets, buckles, collar and laced sneakers all read. Next, most visible first at whole-figure scale:
+1. JACKET VOLUME: the sleeves and body balloon (puffy, wide upper arms, wide cuffs, rounded torso). The drawing's cropped jacket is a cleaner, flatter shell: sleeves fairly straight down to gathered cuffs, crisp seams, a visible shoulder seam and epaulettes. Bring the sleeve and torso widths to the drawing per view.
+2. WRISTS/ARMS: the front wrists sit too close to the body (you noted this). Match the drawn arm angle and hand position.
+3. HEMS: more sneaker shows than in the drawing. Lengthen/stack the pant hems over the shoes as drawn.
+4. Jacket collision flags at the back collar: clean them up.
+5. Shoes are close; only the toe/heel proportions in profile, if cheap.
+Same rules, folder, gates and blind readers (vs aj06). Hair untouched (J1 still Jade's call). Append "## Round 2" to work/jade_r15/ASTRA_BODY_REPORT.md and refresh aj_jade_sheet.jpg with the newest. Don't deliver.
