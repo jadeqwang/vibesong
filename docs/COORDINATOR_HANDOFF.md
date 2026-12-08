@@ -1,4 +1,4 @@
-# START HERE (2026-12-06 23:45): read docs/handoff_2026-12-06_evening.md first (pins Jade r34x1 / Max aw4w / Charlie p19e3; Astra running on Charlie fringe; open decisions for Jade).
+# START HERE (2026-12-07 12:30): read docs/handoff_2026-12-07_midday.md first (pins Jade r37x1 / Max r27x1 / Charlie p29x1; Astra idle; NEXT = Jade bun v4: messier bun, pencils straight through; collaborator now on bodies).
 
 - 12:20 12-07: MAX r27x1 DELIVERED (r26x1 + Astra aw12sliver: whole head 27-10-11 (6/8 23-0-2, 7/8 4-10-9: finer 7/8 lash reads faint), blink strips 25-0-10, 2x 33-0-15). aw12occ NOT shipped (far iris pops at 56-58 in motion, 0-4). Max eye loop PAUSED: open eyes done at whole head; far iris only with a 6-8 deg slide behind the bridge. Pins: Jade r37x1 / Max r27x1 / Charlie p29x1. Astra idle.
 
