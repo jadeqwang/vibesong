@@ -1,6 +1,8 @@
 """Neck bake paint above the tee: shirt-coloured bake texels that lie ABOVE the drawn crew neckline (+ margin) become skin
 (inpainted from the surrounding skin) - the proxy's painted collar used to sit higher at the nape than the drawn neckline.
-Appends the fixed image and repoints the bake texture.  usage: napefix.py IN.glb OUT.glb LOOP.npz [margin_m=0.004]"""
+Appends the fixed image and repoints the bake texture.  usage: napefix.py IN.glb OUT.glb LOOP.npz [margin_m=0.004] [band_px=0]
+band_px>0 (xcc20): also repaint a band of band_px around the fixed area (the old painted collar edge left a dark 'necklace'
+line and the Telea fill was paler than the skin): fill = Telea over mask+band, Gaussian-smoothed inside, + skin grain."""
 import sys, json, numpy as np, cv2
 sys.path.insert(0, '/home/jade/Documents/vibesong/work/charlie_r1/tmp/collab_clothes/male'); from xcc_glb import GLB
 g = GLB(sys.argv[1]); Z = np.load(sys.argv[3]); MG = float(sys.argv[4]) if len(sys.argv) > 4 else 0.004
@@ -29,8 +31,27 @@ th = np.arctan2(pos[..., 0], pos[..., 2]-cz); ylim = np.interp(th, np.r_[TH[-1]-
 hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
 shirt = have & (hsv[..., 1] < 70) & (pos[..., 1] > ylim+MG)
 mask = cv2.dilate(shirt.astype(np.uint8), np.ones((5, 5), np.uint8))
-fix = cv2.inpaint(img, mask, 9, cv2.INPAINT_TELEA)
-a = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 1.5)[..., None]
+BAND = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+if BAND > 0:
+    mask = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*BAND+1,)*2)) & have.astype(np.uint8)
+    if 'NAPEDBG' in __import__('os').environ:
+        L_ = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32); dl = L_ - cv2.GaussianBlur(L_, (0, 0), 6)
+        sk = have & ~mask.astype(bool) & (hsv[..., 1] >= 70); hh = (pos[..., 1]-ylim)*1000
+        for b0 in range(-14, 40, 2):
+            q = sk & (hh >= b0) & (hh < b0+2)
+            if q.sum() > 50: print('h %3d..%3d mm n %6d  L %.1f  dL %+.2f' % (b0, b0+2, q.sum(), L_[q].mean(), dl[q].mean()))
+        print('skin height pct', np.percentile((pos[..., 1]-ylim)[sk]*1000, [5, 50, 95]).round(1))
+    skin = have & ~mask.astype(bool) & (hsv[..., 1] >= 70)    # fill from SKIN only (shirt texels below the line would darken it)
+    sm = np.zeros(img.shape, np.float32); got = np.zeros(img.shape[:2], bool)
+    for sg in (1.5*BAND, 3*BAND, 6*BAND, 12*BAND, 24*BAND):  # normalised convolution, fine -> coarse
+        num = cv2.GaussianBlur(img.astype(np.float32)*skin[..., None], (0, 0), sg); den = cv2.GaussianBlur(skin.astype(np.float32), (0, 0), sg)
+        ok = (den > 0.05) & ~got; sm[ok] = num[ok]/den[ok, None]; got |= ok
+    hp = img.astype(np.float32) - cv2.GaussianBlur(img.astype(np.float32), (0, 0), 3)
+    grain = np.random.default_rng(7).normal(0, max(1.0, float(hp[skin].std())), img.shape[:2])[..., None] * 0.8
+    fix = np.clip(sm + grain, 0, 255).astype(np.uint8)
+else:
+    fix = cv2.inpaint(img, mask, 9, cv2.INPAINT_TELEA)
+a = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 1.5 + BAND/2)[..., None]
 out = np.clip(img*(1-a)+fix*a, 0, 255).astype(np.uint8)
 png = cv2.imencode('.png', out)[1].tobytes(); pad = (-len(g.bin)) % 4; g.bin += b'\0'*pad; o2 = len(g.bin); g.bin += png
 J['bufferViews'].append({'buffer': 0, 'byteOffset': o2, 'byteLength': len(png)}); J['buffers'][0]['byteLength'] = len(g.bin)

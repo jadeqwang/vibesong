@@ -320,3 +320,16 @@ for "## FIXED BODY FOR CHARLIE" (Fable fixing Max's head-forward stack) and reba
   the collar row (max 175 q34_high, 150 q34_r) = hair-tip/neck-edge pixels whose background went neck -> tee; face untouched.
   Open flaws: faint "necklace" line at the napefix boundary on the front neck; tiny teal speck back right sleeve.
 - RESUME: xcc19 delivered to coordinator. Next if asked: soften the napefix boundary line (feather the margin), kill the sleeve speck.
+- ROUND 2 (coordinator review of xcc19: ragged sleeves, waist hourglass, necklace, teal speck, check the 485 px). recipe_mb2.sh OUT:
+  hemfix3 -> dock/teechroma.py (chroma clamp + pad outside UV islands) -> dock/hemband.py .04 (hem band: median x synthetic grain;
+  the image's own high-pass kept the 1-2 px zigzag edge line = the hem TEETH, now gone) -> dock/teehang.py (upper concave hull of
+  r(y) per angle below the chest, capped 12 mm inside the hanging arms of xcc_body_p2 so wrists stay outside) -> dock/hemplane.py
+  (CAUSE of ragged sleeves: hem ring t along the arm .117-.193 after sleevext+drape; remap -> planar at .193) -> dock/teeshoulder.py
+  (CL .012, X0 .05: arms-down lifts the trapezius skin ~1 cm vs the tee -> Charlie_Charcoal_XccNeck dark patches beside the collar)
+  -> dock/sleevew.py (K=32 IDW body weights on the sleeves) -> dress -> napefix -0.012 band 8 (skin-only normalised-conv fill) ->
+  armtone -> armproxy .05 -> dock/neckskin.py .01 (CAUSE of the necklace: Charcoal_XccNeck tris above the neckline rendered as a
+  pale jagged band; -> JadeSkinPaint_XccNeck, same bake texture). Probes: dock/sleevepen.py, dock/sleeveray.py, dock/hemring.py.
+  PIXEL CHECK (dock/pixclass.py xcc19g xcc_mbb20x, view/pixclass_xcc19g.jpg): the 485 px are NOT hair: 406 background, 62 neck
+  skin, 17 mixed, 0 hair; all are tee/neck-proxy pieces rising beside the neck (back collar seen over the shoulder) in high/q34
+  views, max 12 rows above the collar row; face/hair untouched. My xcc19 "hair-tip" guess was wrong.
+- RESUME: xcc25 = recipe_mb2.sh xcc25 (full jc render r_xcc25 running); then sheet dock/jadesheet.py, stack, garmproof xcc25g, pixclass.
