@@ -422,3 +422,9 @@ Verdict: the merge does not beat ah10c -> ah10c (Astra's own collar) remains the
 Sheet: audit/xmm8_jade_sheet.jpg (drawing | xmm8 x4 + collar row). Guitar re-apply notes (if a merged build is ever used): MaxCollar is a
   separate skinned mesh on skin 0 that shares the MaxShirt material, so any pose/re-bake step must carry it. Check the strap against the
   collar corner at the left shoulder, and include MaxCollar in any per-mesh hide or ID lists.
+
+## HANDOFF (12-08, clothes lead ends)
+- Canonical Max = Astra's ah10c (work/max_r1/tmp/astra_hair/build/ah10c.glb). No further xmc/xmm rounds.
+- Our collar is portable if ever wanted: merge/xmm_extract.py -> garm/xmc_collar_real.py (body_npz, neck_steep/zmin, front_aim, lay_*) ->
+  merge/xmm_insert.py adds it as a separate MaxCollar mesh. Before reuse: repaint Astra's texture without her collar shadows, and draft the pattern for her V-neck.
+- xmc111 stays the best xmc build only for reference (env: tools_local/xmc111_env.sh).
