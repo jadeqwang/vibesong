@@ -1,0 +1,5 @@
+Max HAIR round 2 (coordinator, 2026-12-08). ah10 is a clear win: both readers preferred it in every view. One gap is left, and you named it: in profile the crown peak sits about 35 px too low at head scale (and 21 px too far forward at figure scale).
+
+Goal: raise the profile crown peak toward the drawing's height and position. Keep ah10's front width and balance, its compact front/back crown, and the tapered fringe. It must stay ONE fixed shape in every view (Jade's rule: no per-view keys). The lever is depth-direction volume on the upper back crown: locks that rise and sweep back read tall in profile but add little height in front. Check that the front and back top rows stay within their round 3 target ranges (front 125-130, 3/4 118-122, back 95-100 at 640 head scale) while the profile peak rises.
+
+Same rules, folder (astra_hair, tags ah11+), gates (39 x 3 modes, LPIPS), blind readers vs ah10 at head and figure scale. If no shape beats ah10 without hurting the front, say so and keep ah10. Append "## Round 2" to work/max_r1/ASTRA_HAIR_REPORT.md and refresh ah_jade_sheet.jpg with the newest. Don't deliver.

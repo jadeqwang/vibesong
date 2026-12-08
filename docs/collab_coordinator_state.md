@@ -105,3 +105,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Fable xmgf12 guitar (cuff fixed, 6.5/6.5, 39/39). Sent: guitar lower, less head tilt, longer rolled sleeves, relaxed shoulders. Page v17.
 - Jade xjb09 (IoU .806, 39/39, clean pants/mock neck/trims). Opus Jade told to stop garment edits + write HANDOFF. FRESH Astra on Jade launched (tmux astra-jade, aj*). Page v18.
 - Opus Jade done + stopped: xjb09 beats xjb08 3:1 (profile prefers xjb08: strap fragments, sole pad). ROM: pants 2.8% inside in crouch (wide legs through thighs at 70 deg). HANDOFF TO ASTRA in collab_body/STATUS.md.
+- Astra Max hair DONE: ah10 (crown up+back, tapered fringe, front width matches; readers prefer it in all views; 39/39). Profile crown still 35 px low -> Astra hair round 2 (tmux astra-hair2, resume session). Page v19.
