@@ -1,0 +1,47 @@
+{
+ "macro": {
+  "gender": 0.0,
+  "age": 0.5,
+  "muscle": 0.5,
+  "weight": 0.35,
+  "proportions": 0.5,
+  "height": 0.5,
+  "cupsize": 0.35,
+  "firmness": 0.5,
+  "race": {
+   "asian": 1.0,
+   "caucasian": 0.0,
+   "african": 0.0
+  }
+ },
+ "extra_targets": {
+  "measure-neck-height-incr": 1.0,
+  "measure-neck-circ-decr": 0.6,
+  "buttocks-volume-decr": 0.5,
+  "hip-scale-depth-decr": 0.3,
+  "measure-lowerarm-length-incr": 0.3
+ },
+ "arm_down": 25.0,
+ "rots": [
+  [
+   "LeftForeArm",
+   "X",
+   30
+  ],
+  [
+   "RightForeArm",
+   "X",
+   30
+  ]
+ ],
+ "clothes": [
+  "/home/jade/.config/blender/4.5/extensions/.user/user_default/mpfb/data/clothes/male_casualsuit05/male_casualsuit05.mhclo",
+  "/home/jade/opt/dl/mhpacks_xcc/pants02_ccby/clothes/elvs_gored_elephant_pants/elvs_gored_elephant_pants.mhclo",
+  "/home/jade/opt/dl/mhpacks_xcc/shirts01_cc0/clothes/toigo_turtleneck_halter_top/toigo_turtleneck_halter_top.mhclo",
+  "/home/jade/.config/blender/4.5/extensions/.user/user_default/mpfb/data/clothes/shoes05/shoes05.mhclo",
+  "/home/jade/opt/dl/mhpacks_xcc/shirts01_cc0/clothes/toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo"
+ ],
+ "rig": "mpfb standard mixamo",
+ "scale": 0.1,
+ "mpfb": "bl_ext.user_default.mpfb (Blender 4.5)"
+}

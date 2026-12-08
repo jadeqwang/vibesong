@@ -1,0 +1,41 @@
+{
+ "macro": {
+  "gender": 0.0,
+  "age": 0.5,
+  "muscle": 0.5,
+  "weight": 0.35,
+  "proportions": 0.5,
+  "height": 0.5,
+  "cupsize": 0.35,
+  "firmness": 0.5,
+  "race": {
+   "asian": 1.0,
+   "caucasian": 0.0,
+   "african": 0.0
+  }
+ },
+ "extra_targets": {
+  "measure-neck-height-incr": 1.0,
+  "measure-neck-circ-decr": 0.6,
+  "buttocks-volume-decr": 0.5,
+  "hip-scale-depth-decr": 0.3,
+  "measure-lowerarm-length-incr": 0.3
+ },
+ "arm_down": 25.0,
+ "rots": [
+  [
+   "LeftForeArm",
+   "X",
+   30
+  ],
+  [
+   "RightForeArm",
+   "X",
+   30
+  ]
+ ],
+ "clothes": [],
+ "rig": "mpfb standard mixamo",
+ "scale": 0.1,
+ "mpfb": "bl_ext.user_default.mpfb (Blender 4.5)"
+}

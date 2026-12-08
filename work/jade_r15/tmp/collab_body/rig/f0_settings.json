@@ -1,0 +1,24 @@
+{
+ "macro": {
+  "gender": 0.0,
+  "age": 0.5,
+  "muscle": 0.5,
+  "weight": 0.4,
+  "proportions": 0.5,
+  "height": 0.5,
+  "cupsize": 0.5,
+  "firmness": 0.5,
+  "race": {
+   "asian": 1.0,
+   "caucasian": 0.0,
+   "african": 0.0
+  }
+ },
+ "extra_targets": {},
+ "arm_down": 0.0,
+ "rots": [],
+ "clothes": [],
+ "rig": "mpfb standard mixamo",
+ "scale": 0.1,
+ "mpfb": "bl_ext.user_default.mpfb (Blender 4.5)"
+}

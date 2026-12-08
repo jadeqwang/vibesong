@@ -1,0 +1,5 @@
+{"_note": "ONE canonical image per decal (costume/artwork, read-only). Centre + diameter measured on the drawing (drawn sizes are smaller than the real costume spec: back dot 13.8 vs 19.7 cm, chest dot 2.4 vs 5.1 cm, patch 7.8 vs 10.9 cm) - drawing wins. dot_frac = dot diameter / image width.",
+ "back":   {"img": "/home/jade/Documents/1-music-shipped/rare-earth-techno-remix/costume/artwork/back_dot_and_lettering.png", "view": "back", "dot_c": [1277.5, 290.0], "dot_d": 76.5, "dot_frac": 1.0, "dot_cy_frac": 0.41},
+ "chest":  {"img": "/home/jade/Documents/1-music-shipped/rare-earth-techno-remix/costume/artwork/chest_dot.png", "view": "front", "dot_c": [292.0, 275.4], "dot_d": 13.5, "dot_frac": 1.0, "dot_cy_frac": 0.5},
+ "patch":  {"img": "/home/jade/Documents/1-music-shipped/rare-earth-techno-remix/costume/artwork/sleeve_patch_1420MHz.png", "view": "profile", "dot_c": [941.2, 326.8], "dot_d": 41.8, "dot_frac": 1.0, "dot_cy_frac": 0.5}
+}

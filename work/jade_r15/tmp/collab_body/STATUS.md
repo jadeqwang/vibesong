@@ -1,0 +1,48 @@
+# COLLAB body: Jade body + clothes rebuild (tags xjb*, this folder only)
+
+Brief: coordinator message 2026-12-07 night (Jade approved: "rebuild her... as close to the turnaround as we possibly can").
+Inputs (read-only): pin work/jade_r15/build/jade_r15.glb (= r38x1) + jade_r15_look.json; head shots build/r38x1_shots.json + r38x1_base.npz;
+drawing assets/concepts/jade_turn_r2/body_turn.png; full-body cams work/jade_r15/tmp/fullbody_r38/align.json (front/q22/p90/back renders).
+Method copied from Max/Fable (neck_fable/xmn_neck.py build(): NeckTop clipped head neck + MPFB body + Hermite strip + ramp texture) and
+Charlie (neckexact f32 Neck chain, garments via mhclo on MPFB topology).
+
+## Plan
+1. jb_rig.py (CPU Blender): MPFB FEMALE + own mixamo rig + weights + faces/UVs (+ later clothes via mhclo) -> rig npz.
+2. jb_rigbody.py: Jade Body prim keeps only head/neck tris (POSITION accessor untouched), JadeNeckTop + JadeBody (MPFB docked under the
+   head's neck ring), body joints moved to the rig (Neck/Head/eyes/HeadTop/Spring_Hair keep global; f32-exact Neck), old garments removed.
+3. render (isolated godot copy ./godot, gpu_yield) at fullbody cams; sheet; head proof (39/39, pixels above the neck).
+4. clothes: jacket, crop top, cargo pants, sneakers, headphones (libraries), decals, physics check.
+
+## Facts measured
+- Drawn sole in model coords (align.json): front -0.073, profile -0.085, back -0.093 m (q34 -0.118 perspective) -> floor ~ -0.08 m
+  (model floor 0 = feet 8 cm high, as found). Hair top drawn 1.645-1.647 vs model 1.648 (scale consistent).
+- Head cams (r38x1_shots): front pitch -1.40, q34 -1.40/-1.27, profile roll +1.37/-2.37 -> head rest nod ~1.6 deg (Max 5.0, Charlie 1.75).
+
+## Log
+- 2026-12-07 night: start; read docs/skills; folder created.
+
+- 12-07/08 night: jb_rig.py (MPFB female + mixamo + mhclo clothes) -> rig/xjb03c.npz; jb_rigbody.py docks MPFB under r38x1 head
+  (zc=1.352 keep_dz=.005, scale 1.0617) -> build/xjb03.glb (bare), xjb03c.glb. CPU sheet IoU bare body vs clothed drawing f.55 q.50 p.44 b.53.
+  Body material look: tools/mklook.py -> audit/look_b.json (face-UV paint effects OFF on JadeSkinPaintBody; fixes white shoulder patch).
+- Pants: jb_pants.py (elvs_gored_elephant_pants CC-BY, slab-fit to drawn front/profile, hem break, iterated push_out clear .010 x3,
+  profile rows occluded by sleeve/hair masked, snug waistband) -> garm/pants4.npz; z-buffer CPU preview tools/zprev.py view/_z4.jpg:
+  no body poke-through in any view. Remaining: horizontal ripple (slab noise), pockets/straps/buckles, texture, weights to glb.
+
+- 12-08 ~00:45: garments v1. Top jb_top.py (halter CC0, crop z 1.054) -> garm/top2.npz; jacket jb_jacket.py (fisherman sweater CC0: slab-fit
+  to the drawn jacket mask (seg 'jacket' = hole-filled silhouette), profile front edge only (hair hides the drawn back), hem .983, cuff .795,
+  open front cols 212-265 with straight snapped edges, 3.2 cm stand collar) -> garm/jacket3.npz. Pants -> garm/pants5.npz (UVs split per leg).
+  Shoes: Max's White Sneakers 6k (dl/sneakers_max) via tools/jb_libshoe.py len .29 wid_s 1.45 ht_s 1.15 -> garm/shoes2g.npz, tex jb_shoetex.py.
+  Headphones CreativeTrio CC0: jb_headphones.py kyb=1.5 tilt=-80 kxb=1.3 kx=0.9 -> Rapier settle jb_hpphys.py (phys/hp_phys.mjs, 95 convex
+  pieces, 250 g): max move 4.1 mm, rot 1.3 deg, speed 0, 63 verts in cloth contact, 0 inside skin -> garm/hp2s.npz.
+  Textures jb_bake.py (projection of the drawing, z-buffer visibility, facing^20; jacket palette-cleaned + procedural orange bands + canonical
+  decals from decals.json at DRAWN size) -> tex/b6. Dress jb_dress.py -> build/xjb05.glb (feet hidden in shoes).
+- xjb04 (no headphones) sheet view/xjb04_jade.jpg IoU (hole-filled drawing mask) f .840 q .739 p .787 b .812 mean .794.
+  dressed vs bare head renders: changes only below row ~680 (collar/jacket), 0 px on head.
+- Hair hides the back decal: in the back render 0 px of the blue dot are visible (model hair hangs to the waist; drawing's hair ends above it).
+- Drawn decals are smaller than the costume spec: back dot 13.8 vs 19.7 cm, chest dot 2.4 vs 5.1 cm, patch 7.8 vs 10.9 cm (used drawn).
+
+## RESUME
+- Pending GPU: proof scoring xjb03 / xjb04 (bb3wnh4pi, NORENDER under flock) + pin head renders (audit/proof/pin) for head pixel diff;
+  xjb05 renders (audit/out/xjb05/body, audit/proof/xjb05). Then: sheet view/xjb05_jade.jpg, report to main, judges, ROM, stack numbers.
+- Tools: tools/zprev.py (z-buffer CPU preview), tools/tprev.py (textured), tools/sheet.py RENDERDIR LABEL OUT [json].
+- TODO: pockets/straps geometry on pants, collar height (drawn ~28 mm more neck question), neckexact, ROM poses, judges, pants shading flatten.
