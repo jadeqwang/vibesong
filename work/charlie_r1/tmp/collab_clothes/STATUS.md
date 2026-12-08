@@ -374,3 +374,48 @@ for "## FIXED BODY FOR CHARLIE" (Fable fixing Max's head-forward stack) and reba
   Coordinator 12-08: gpu_yield.sh livelock fixed (matches ^Godot_v4); never put "Godot_v4" in monitor command text.
   Still off: tee side seams read as light ridges + waist pinch on the left side (front/back); boots a little smaller in area than the
   drawn chunky boots; jeans hem edge slightly ragged at the ankles; profile tee reads slimmer front-to-back than drawn.
+
+## HANDOFF TO ASTRA (2026-12-08, Opus clothes lead stops here; garment edits frozen at xcc29)
+Folder work/charlie_r1/tmp/collab_clothes (tags xcc*). Python: ../../.venv/bin/python (run from this folder). GPU only via
+tools/collab/gpu_yield.sh (rend.sh already does it; low-priority gate, can wait a long time behind other agents). RAM 30 GB: keep jobs < 8 GB.
+Never put the string "Godot_v4" in a monitor/wait loop's command text (gpu_yield matches that process name).
+
+BASE STATE = xcc29: build/xcc29.glb (dressed, head identical to bare xcc_mbb20x), build/xcc29_garments.npz (garment meshes+weights
+as dressed), look look_mbb20n5.json, sheet view/xcc29_jade.jpg, renders r_xcc29 (jc set) / r_xcc29id (flat ID).
+WARNING: the shared intermediates garments_mbb20n5w*.npz / tex/*p7..p11 were partly overwritten by an aborted x30a run
+(HANG_CLR .006, SMOOTH_IT 300). Re-run the xcc29 command below before using them.
+
+BODY (do not rebuild unless needed): Max's MPFB rig_m x .9286 (male/xcc_rig_mb9286.npz) docked under Charlie's head p29x1 ->
+build/xcc_mbb20R.glb (dock/try.sh mbb20 mb9286 "..."; params in the "CHOSEN BODY xcc_mbb20" entry above; dock/neckexact.py makes the head
+bit-identical). Garments fitted by chain_mb.sh -> garments_mbb20n5i.npz (start point of the recipe).
+
+BUILD xcc29 (CPU, ~1 min):
+  env HEM_T=0.125 SMOOTH_IT=100 BOOTS=1 BOOT_LS=1.08 BOOT_WS=1.12 BOOT_DL=-42 BOOT_YAW=10 BOOT_DZ=0.025 BOOTW_Y0=0.10 JEANS_K=0.92 \
+      JEANS_OVER=0.05 BOOTCUT_KEEP=0.015 HEM_DF=0.03 HEM_DB=0.09 ./recipe_mb2.sh xcc29
+recipe_mb2.sh steps (argv in each file's docstring): boots/fitboot.py IN OUT TEX LS HS DL YAW WS DZ (WorkBoot CC-BY onto the toigo
+footprint) -> dock/bootw.py IN BODY OUT Y0 RAMP (shaft-top weights from shin) -> dock/jeansstraight.py IN BODY OUT K ->
+boots/jeansover.py IN OUT boots CLR OVER -> dock/bootcut.py IN OUT KEEP -> hemfix3.py / dock/teechroma.py / dock/hemband.py (tee texture)
+-> dock/jeanspad.py (jeans texture UV pad) -> dock/teehang.py (straight hang, HANG_CLR inside the arms) -> dock/hemplane.py HEM_T
+(planar sleeve hems) -> dock/teeshoulder.py -> dock/sleevew.py -> dock/teesmooth.py IT (env TS_KEY/TS_YMAX/TS_ZMAX for other garments)
+-> dock/hemlevel.py DF DB YTOP (tee hem height) -> dress.py -> dock/napefix.py -> dock/armtone.py -> dock/armproxy.py -> dock/neckskin.py.
+Unused env hooks: SEAT_IT (jeans seat Taubin; made things worse).
+
+SHOTS: male/shots_{body4,jc,v}_mbb20L15a.json = solved drawing cams + dock/legpose.py 1.5 deg inward leg roll + profile LeftArm z -36
+(hand clear of the thigh). Variant loop: SL=L15a [SHOTS=v] ./vt.sh TAG (recipe + look/ID renders + dock/legboot.py numbers/overlay).
+RENDER: ./rend.sh GLB SHOTS OUTDIR LOOK. SHEET: dock/jadesheet.py TAG RENDERDIR "header" -> view/TAG_jade.jpg (drawing | newest).
+MEASURE: dock/legboot.py RDIR RDIR_ID TAG (boot bbox/Lab, leg gaps); dock/stack.py (body stack vs drawing); dock/pixclass.py (what changed
+above the collar). ID look: build/look_idlegs.json (garments tinted), build/look_idprox.json (+ proxies tinted).
+PROOF: ./garmproof.sh TAGg build/TAG.glb look_mbb20n5.json xcc_mbb20x  -> CELLS unmasked + masked (need 39/39 both) + PIXPROOF
+(xcc25/xcc29: 177 px above the collar row, per view identical; more = something touches the head). run_xcc29.sh = render+ID+proof chain.
+ROM: XCC_BODY=build/xcc_mbb20R.glb XCC_CAM=male/xcc_cam2_mbb20.json XCC_ROMPOSES=male/rom_mbb20.json ../../.venv/bin/python rom.py
+GARMENTS.npz spec_mbb20n5w11.json OUT.json (proxy-vertex metric; xcc29 tee exposed 172 rest -> max 255 sit).
+JUDGES: judge_r.sh (older blind-judge wrapper; not run for xcc29).
+
+LESSONS: weights blended low on the boot crush it in posed shots; dark UV padding in any garment texture shows wherever faces bridge a
+seam gap (pad textures with island colour); the shorter tee exposes anything the long tee hid (check seat/waist after hem changes);
+legpose 2.3 deg over-corrected the knock-knee read; head proof must stay at 177 px.
+
+KNOWN OFF (vs drawing, most visible first): tee side seams read as light vertical ridges + slight waist pinch on the left side (front/back;
+teehang HANG_CLR / more teesmooth were the next things to try); boots ~25-30 % smaller in AREA than the drawn chunky boots although
+width/top match (taller/rounder toe); jeans hem slightly ragged at the ankles; profile tee slimmer front-to-back than drawn;
+dark sliver at the back neck under the collar; guitar/strap phase not started (WorkBoot + Yamaha downloads in dl/, credits pending).
