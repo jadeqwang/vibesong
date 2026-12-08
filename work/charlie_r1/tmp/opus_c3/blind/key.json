@@ -1,0 +1,188 @@
+{
+ "reader1": [
+  {
+   "n": 1,
+   "tag": "shoulder",
+   "view": "three-quarter",
+   "region": "torso",
+   "candidate_side": "B"
+  },
+  {
+   "n": 2,
+   "tag": "sole",
+   "view": "back",
+   "region": "boots",
+   "candidate_side": "B"
+  },
+  {
+   "n": 3,
+   "tag": "sole",
+   "view": "front",
+   "region": "boots",
+   "candidate_side": "A"
+  },
+  {
+   "n": 4,
+   "tag": "lumbar",
+   "view": "three-quarter",
+   "region": "torso",
+   "candidate_side": "A"
+  },
+  {
+   "n": 5,
+   "tag": "shoulder",
+   "view": "back",
+   "region": "torso",
+   "candidate_side": "A"
+  },
+  {
+   "n": 6,
+   "tag": "cap",
+   "view": "three-quarter",
+   "region": "head",
+   "candidate_side": "A"
+  },
+  {
+   "n": 7,
+   "tag": "cap",
+   "view": "back",
+   "region": "head",
+   "candidate_side": "A"
+  },
+  {
+   "n": 8,
+   "tag": "cap",
+   "view": "profile",
+   "region": "head",
+   "candidate_side": "B"
+  },
+  {
+   "n": 9,
+   "tag": "sole",
+   "view": "three-quarter",
+   "region": "boots",
+   "candidate_side": "B"
+  },
+  {
+   "n": 10,
+   "tag": "sole",
+   "view": "profile",
+   "region": "boots",
+   "candidate_side": "B"
+  },
+  {
+   "n": 11,
+   "tag": "shoulder",
+   "view": "front",
+   "region": "torso",
+   "candidate_side": "A"
+  },
+  {
+   "n": 12,
+   "tag": "control",
+   "view": "profile",
+   "region": "torso",
+   "candidate_side": "same"
+  },
+  {
+   "n": 13,
+   "tag": "lumbar",
+   "view": "profile",
+   "region": "torso",
+   "candidate_side": "B"
+  }
+ ],
+ "reader2": [
+  {
+   "n": 1,
+   "tag": "cap",
+   "view": "profile",
+   "region": "head",
+   "candidate_side": "B"
+  },
+  {
+   "n": 2,
+   "tag": "sole",
+   "view": "three-quarter",
+   "region": "boots",
+   "candidate_side": "B"
+  },
+  {
+   "n": 3,
+   "tag": "shoulder",
+   "view": "front",
+   "region": "torso",
+   "candidate_side": "A"
+  },
+  {
+   "n": 4,
+   "tag": "lumbar",
+   "view": "profile",
+   "region": "torso",
+   "candidate_side": "B"
+  },
+  {
+   "n": 5,
+   "tag": "cap",
+   "view": "three-quarter",
+   "region": "head",
+   "candidate_side": "A"
+  },
+  {
+   "n": 6,
+   "tag": "sole",
+   "view": "back",
+   "region": "boots",
+   "candidate_side": "A"
+  },
+  {
+   "n": 7,
+   "tag": "sole",
+   "view": "profile",
+   "region": "boots",
+   "candidate_side": "B"
+  },
+  {
+   "n": 8,
+   "tag": "cap",
+   "view": "back",
+   "region": "head",
+   "candidate_side": "A"
+  },
+  {
+   "n": 9,
+   "tag": "control",
+   "view": "three-quarter",
+   "region": "torso",
+   "candidate_side": "same"
+  },
+  {
+   "n": 10,
+   "tag": "sole",
+   "view": "front",
+   "region": "boots",
+   "candidate_side": "B"
+  },
+  {
+   "n": 11,
+   "tag": "lumbar",
+   "view": "three-quarter",
+   "region": "torso",
+   "candidate_side": "A"
+  },
+  {
+   "n": 12,
+   "tag": "shoulder",
+   "view": "back",
+   "region": "torso",
+   "candidate_side": "A"
+  },
+  {
+   "n": 13,
+   "tag": "shoulder",
+   "view": "three-quarter",
+   "region": "torso",
+   "candidate_side": "B"
+  }
+ ]
+}

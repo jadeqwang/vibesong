@@ -1,0 +1,90 @@
+{
+ "reader1": [
+  {
+   "n": 1,
+   "tag": "cap",
+   "view": "back",
+   "region": "head",
+   "candidate_side": "A"
+  },
+  {
+   "n": 2,
+   "tag": "lumbar",
+   "view": "three-quarter",
+   "region": "torso",
+   "candidate_side": "A"
+  },
+  {
+   "n": 3,
+   "tag": "control",
+   "view": "profile",
+   "region": "head",
+   "candidate_side": "same"
+  },
+  {
+   "n": 4,
+   "tag": "cap",
+   "view": "three-quarter",
+   "region": "head",
+   "candidate_side": "B"
+  },
+  {
+   "n": 5,
+   "tag": "lumbar",
+   "view": "profile",
+   "region": "torso",
+   "candidate_side": "B"
+  },
+  {
+   "n": 6,
+   "tag": "cap",
+   "view": "profile",
+   "region": "head",
+   "candidate_side": "A"
+  }
+ ],
+ "reader2": [
+  {
+   "n": 1,
+   "tag": "cap",
+   "view": "back",
+   "region": "head",
+   "candidate_side": "A"
+  },
+  {
+   "n": 2,
+   "tag": "lumbar",
+   "view": "three-quarter",
+   "region": "torso",
+   "candidate_side": "B"
+  },
+  {
+   "n": 3,
+   "tag": "cap",
+   "view": "profile",
+   "region": "head",
+   "candidate_side": "A"
+  },
+  {
+   "n": 4,
+   "tag": "cap",
+   "view": "three-quarter",
+   "region": "head",
+   "candidate_side": "B"
+  },
+  {
+   "n": 5,
+   "tag": "lumbar",
+   "view": "profile",
+   "region": "torso",
+   "candidate_side": "A"
+  },
+  {
+   "n": 6,
+   "tag": "control",
+   "view": "three-quarter",
+   "region": "head",
+   "candidate_side": "same"
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "drawing": {
+  "Front": {
+   "boot_iou": 1.0,
+   "boot_area": 9715,
+   "sole": 946,
+   "hand_spread": 32.5,
+   "hand_iou": 1.0,
+   "dark_sole": 0.178,
+   "knee": 35,
+   "ankle": 67,
+   "shoulder": 197.0,
+   "tee_hem": 502.0
+  },
+  "Three-quarter": {
+   "boot_iou": 1.0,
+   "boot_area": 11534,
+   "sole": 953,
+   "hand_spread": 39.0,
+   "hand_iou": 1.0,
+   "dark_sole": 0.135,
+   "knee": 20,
+   "ankle": 46,
+   "shoulder": 173.0,
+   "tee_hem": 502.0
+  },
+  "Profile": {
+   "boot_iou": 1.0,
+   "boot_area": 8320,
+   "sole": 949,
+   "hand_spread": 46.0,
+   "hand_iou": 1.0,
+   "dark_sole": 0.108,
+   "knee": null,
+   "ankle": null,
+   "shoulder": 87.0,
+   "tee_hem": 568.0
+  },
+  "Back": {
+   "boot_iou": 1.0,
+   "boot_area": 7264,
+   "sole": 945,
+   "hand_spread": 31.5,
+   "hand_iou": 1.0,
+   "dark_sole": 0.072,
+   "knee": 37,
+   "ankle": 65,
+   "shoulder": 192.0,
+   "tee_hem": 501.0
+  }
+ },
+ "ac18": {
+  "Front": {
+   "boot_iou": 0.798,
+   "boot_area": 9726,
+   "sole": 948,
+   "hand_spread": 25.0,
+   "hand_iou": 0.681,
+   "dark_sole": 0.219,
+   "knee": 37,
+   "ankle": 68,
+   "shoulder": 201.0,
+   "tee_hem": 501.0
+  },
+  "Three-quarter": {
+   "boot_iou": 0.814,
+   "boot_area": 12043,
+   "sole": 953,
+   "hand_spread": 37.0,
+   "hand_iou": 0.505,
+   "dark_sole": 0.166,
+   "knee": 21,
+   "ankle": 47,
+   "shoulder": 174.0,
+   "tee_hem": 508.0
+  },
+  "Profile": {
+   "boot_iou": 0.843,
+   "boot_area": 8492,
+   "sole": 949,
+   "hand_spread": 49.0,
+   "hand_iou": 0.553,
+   "dark_sole": 0.142,
+   "knee": null,
+   "ankle": null,
+   "shoulder": 86.0,
+   "tee_hem": 493.0
+  },
+  "Back": {
+   "boot_iou": 0.85,
+   "boot_area": 7457,
+   "sole": 946,
+   "hand_spread": 29.0,
+   "hand_iou": 0.715,
+   "dark_sole": 0.35,
+   "knee": 36,
+   "ankle": 64,
+   "shoulder": 199.0,
+   "tee_hem": 499.0
+  }
+ },
+ "oc01": {
+  "Front": {
+   "boot_iou": 0.797,
+   "boot_area": 9732,
+   "sole": 948,
+   "hand_spread": 25.0,
+   "hand_iou": 0.681,
+   "dark_sole": 0.191,
+   "knee": 37,
+   "ankle": 68,
+   "shoulder": 200.0,
+   "tee_hem": 501.0
+  },
+  "Three-quarter": {
+   "boot_iou": 0.814,
+   "boot_area": 12043,
+   "sole": 953,
+   "hand_spread": 37.0,
+   "hand_iou": 0.505,
+   "dark_sole": 0.132,
+   "knee": 21,
+   "ankle": 47,
+   "shoulder": 172.0,
+   "tee_hem": 508.0
+  },
+  "Profile": {
+   "boot_iou": 0.843,
+   "boot_area": 8492,
+   "sole": 949,
+   "hand_spread": 49.0,
+   "hand_iou": 0.553,
+   "dark_sole": 0.089,
+   "knee": null,
+   "ankle": null,
+   "shoulder": 86.0,
+   "tee_hem": 493.0
+  },
+  "Back": {
+   "boot_iou": 0.85,
+   "boot_area": 7457,
+   "sole": 946,
+   "hand_spread": 29.0,
+   "hand_iou": 0.715,
+   "dark_sole": 0.083,
+   "knee": 36,
+   "ankle": 64,
+   "shoulder": 197.0,
+   "tee_hem": 499.0
+  }
+ },
+ "oc02": {
+  "Front": {
+   "boot_iou": 0.797,
+   "boot_area": 9732,
+   "sole": 948,
+   "hand_spread": 25.0,
+   "hand_iou": 0.681,
+   "dark_sole": 0.191,
+   "knee": 37,
+   "ankle": 68,
+   "shoulder": 200.0,
+   "tee_hem": 501.0
+  },
+  "Three-quarter": {
+   "boot_iou": 0.814,
+   "boot_area": 12043,
+   "sole": 953,
+   "hand_spread": 37.0,
+   "hand_iou": 0.505,
+   "dark_sole": 0.132,
+   "knee": 21,
+   "ankle": 47,
+   "shoulder": 172.0,
+   "tee_hem": 508.0
+  },
+  "Profile": {
+   "boot_iou": 0.843,
+   "boot_area": 8492,
+   "sole": 949,
+   "hand_spread": 49.0,
+   "hand_iou": 0.553,
+   "dark_sole": 0.089,
+   "knee": null,
+   "ankle": null,
+   "shoulder": 86.0,
+   "tee_hem": 493.0
+  },
+  "Back": {
+   "boot_iou": 0.85,
+   "boot_area": 7457,
+   "sole": 946,
+   "hand_spread": 29.0,
+   "hand_iou": 0.715,
+   "dark_sole": 0.083,
+   "knee": 36,
+   "ankle": 64,
+   "shoulder": 197.0,
+   "tee_hem": 499.0
+  }
+ }
+}

@@ -1,0 +1,99 @@
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1796768675.300785 3294623 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: ===
+third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f9ec0003660, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f9ec0010ec0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f9ec01fd540, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+/home/jade/Documents/vibesong/work/charlie_r1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/jade/Documents/vibesong/work/charlie_r1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/jade/Documents/vibesong/work/charlie_r1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+head_front       iou 0.977/0.991 head 0.927 lm  0.4% contour 0.15% lips 0.30% lpips 0.042 vgg 0.076 dE skin  1.0 cheek  0.8 lips  1.2 iris  4.3 brows  0.6 sclera  2.8 px  1.5 cover 0.94
+head_q34_l       iou 0.974/0.993 head 0.943 lm  0.6% contour 0.13% lips 0.38% lpips 0.059 vgg 0.103 dE skin  0.4 cheek  0.7 lips  0.4 iris  0.2 brows  2.3 sclera  0.1 px  1.4 cover 0.96
+head_q34_r       iou 0.973/0.991 head 0.947 lm  0.8% contour 0.13% lips 0.27% lpips 0.050 vgg 0.091 dE skin  0.9 cheek  0.5 lips  1.2 iris  0.3 brows  1.1 sclera  0.1 px  1.7 cover 0.95
+head_profile_l   iou 0.913/0.958 head 0.897 lm   - % contour 0.07% lips 0.81% lpips 0.065 vgg 0.108 dE skin  0.1 cheek   -  lips  0.7 iris  2.1 brows   -  sclera  0.0 px  1.0 cover 0.73
+head_profile_r   iou 0.914/0.959 head 0.907 lm   - % contour 0.15% lips 0.71% lpips 0.082 vgg 0.130 dE skin  0.2 cheek   -  lips  1.6 iris  0.2 brows   -  sclera  0.0 px  1.0 cover 0.72
+head_q34_high    iou 0.951/0.962 head 0.922 lm  0.8% contour 0.39% lips 0.38% lpips 0.055 vgg 0.099 dE skin  0.5 cheek  0.6 lips  0.2 iris  8.2 brows  1.1 sclera  3.4 px  1.7 cover 0.92
+head_q34_low     iou 0.962/0.979 head 0.930 lm  0.7% contour 0.46% lips 0.27% lpips 0.044 vgg 0.097 dE skin  0.7 cheek  0.9 lips  0.5 iris  3.6 brows  3.2 sclera  4.7 px  1.9 cover 0.94
+head_high_front  iou 0.899/0.910 head 0.888 lm  1.1% contour 0.64% lips 0.60% lpips 0.051 vgg 0.100 dE skin  0.8 cheek  1.6 lips  1.6 iris 14.7 brows  2.0 sclera  4.5 px  2.1 cover 0.89
+head_front_blink iou 0.983/0.993 head 0.889 lm  0.5% contour 0.22% lips 0.40% lpips 0.046 vgg 0.085 dE skin  1.0 cheek  1.1 lips  1.3 iris   -  brows  1.5 sclera   -  px  1.8 cover 0.95
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1796768682.188582 3294760 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: === 
+third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f83e4004420, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f83dc0039a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f83e4005a90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+/home/jade/Documents/vibesong/work/charlie_r1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/jade/Documents/vibesong/work/charlie_r1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/jade/Documents/vibesong/work/charlie_r1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+head_front_blink iou 0.947/0.996 head 0.889 lm  0.5% contour 0.18% lips 0.40% lpips 0.042 vgg 0.079 dE skin  1.0 cheek  1.1 lips  1.3 iris   -  brows  1.4 sclera   -  px  1.8 cover 0.93
+head_front_smile iou 0.966/0.994 head 0.924 lm  0.9% contour 0.52% lips 0.32% lpips 0.055 vgg 0.098 dE skin  0.8 cheek  1.0 lips  1.2 iris 12.7 brows  4.9 sclera  4.7 px  1.9 cover 0.95
+head_front_sing  iou 0.967/0.990 head 0.889 lm  1.2% contour 0.50% lips 0.37% lpips 0.064 vgg 0.096 dE skin  1.2 cheek  1.9 lips  1.1 iris 12.4 brows  1.3 sclera  6.3 px  2.0 cover 0.95
+head_q34_smile   iou 0.933/0.937 head 0.889 lm  1.2% contour 0.93% lips 0.43% lpips 0.085 vgg 0.137 dE skin  1.9 cheek  0.8 lips  1.6 iris 21.0 brows  6.3 sclera 44.6 px  2.8 cover 0.91
+head_q34_sing    iou 0.889/0.908 head 0.896 lm  1.5% contour 1.03% lips 0.72% lpips 0.101 vgg 0.134 dE skin  2.9 cheek  1.7 lips  5.5 iris  9.4 brows 19.6 sclera 10.5 px  3.5 cover 0.89
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1796768687.777363 3294847 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: === 
+third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f76b4003430, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f76a8003740, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f76b4004b30, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+/home/jade/Documents/vibesong/work/charlie_r1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/jade/Documents/vibesong/work/charlie_r1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/jade/Documents/vibesong/work/charlie_r1/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+head_front       iou 0.977/0.991 head 0.927 lm  0.4% contour 0.15% lips 0.30% lpips 0.042 vgg 0.076 dE skin  1.0 cheek  0.8 lips  1.2 iris  4.3 brows  0.6 sclera  2.8 px  1.5 cover 0.94 garm_px 197363
+head_q34_l       iou 0.974/0.993 head 0.943 lm  0.6% contour 0.13% lips 0.38% lpips 0.059 vgg 0.103 dE skin  0.4 cheek  0.7 lips  0.4 iris  0.2 brows  2.3 sclera  0.1 px  1.4 cover 0.96 garm_px 183935
+head_q34_r       iou 0.973/0.991 head 0.947 lm  0.8% contour 0.13% lips 0.27% lpips 0.050 vgg 0.091 dE skin  0.9 cheek  0.5 lips  1.2 iris  0.3 brows  1.1 sclera  0.1 px  1.7 cover 0.95 garm_px 176213
+head_profile_l   iou 0.913/0.958 head 0.897 lm   - % contour 0.07% lips 0.81% lpips 0.065 vgg 0.108 dE skin  0.1 cheek   -  lips  0.7 iris  2.1 brows   -  sclera  0.0 px  1.0 cover 0.73 garm_px 98265
+head_profile_r   iou 0.914/0.959 head 0.907 lm   - % contour 0.14% lips 0.71% lpips 0.069 vgg 0.118 dE skin  0.1 cheek   -  lips  1.6 iris  0.2 brows   -  sclera  0.0 px  1.0 cover 0.70 garm_px 91456
+head_q34_high    iou 0.951/0.962 head 0.922 lm  0.8% contour 0.39% lips 0.38% lpips 0.055 vgg 0.099 dE skin  0.5 cheek  0.6 lips  0.2 iris  8.2 brows  1.1 sclera  3.4 px  1.7 cover 0.92 garm_px 187657
+head_q34_low     iou 0.962/0.979 head 0.930 lm  0.7% contour 0.46% lips 0.27% lpips 0.044 vgg 0.097 dE skin  0.7 cheek  0.9 lips  0.5 iris  3.6 brows  3.2 sclera  4.7 px  1.9 cover 0.94 garm_px 165471
+head_high_front  iou 0.899/0.910 head 0.888 lm  1.1% contour 0.64% lips 0.60% lpips 0.051 vgg 0.100 dE skin  0.8 cheek  1.6 lips  1.6 iris 14.7 brows  2.0 sclera  4.5 px  2.1 cover 0.89 garm_px 180410
+head_front_blink iou 0.983/0.993 head 0.889 lm  0.5% contour 0.22% lips 0.40% lpips 0.046 vgg 0.085 dE skin  1.0 cheek  1.1 lips  1.3 iris   -  brows  1.5 sclera   -  px  1.8 cover 0.95 garm_px 174689
+head_front_blink iou 0.947/0.996 head 0.889 lm  0.5% contour 0.18% lips 0.40% lpips 0.042 vgg 0.079 dE skin  1.0 cheek  1.1 lips  1.3 iris   -  brows  1.4 sclera   -  px  1.8 cover 0.93 garm_px 174689
+head_front_smile iou 0.966/0.994 head 0.924 lm  0.9% contour 0.52% lips 0.32% lpips 0.055 vgg 0.098 dE skin  0.8 cheek  1.0 lips  1.2 iris 12.7 brows  4.9 sclera  4.7 px  1.9 cover 0.95 garm_px 188996
+head_front_sing  iou 0.967/0.990 head 0.889 lm  1.2% contour 0.50% lips 0.37% lpips 0.064 vgg 0.096 dE skin  1.2 cheek  1.9 lips  1.1 iris 12.4 brows  1.3 sclera  6.3 px  2.0 cover 0.95 garm_px 176743
+head_q34_smile   iou 0.933/0.937 head 0.889 lm  1.2% contour 0.93% lips 0.43% lpips 0.085 vgg 0.137 dE skin  1.9 cheek  0.8 lips  1.6 iris 21.0 brows  6.3 sclera 44.6 px  2.8 cover 0.91 garm_px 196142
+head_q34_sing    iou 0.889/0.908 head 0.896 lm  1.5% contour 1.03% lips 0.72% lpips 0.101 vgg 0.134 dE skin  2.9 cheek  1.7 lips  5.5 iris  9.4 brows 19.6 sclera 10.5 px  3.5 cover 0.89 garm_px 197716
+CELLS oc02 39/39 
+CELLS oc02_m 39/39 

@@ -1,0 +1,93 @@
+{
+ "head_front": {
+  "collar_row": 722,
+  "changed_above_collar": 7,
+  "changed_outside_garment": 19819,
+  "first_changed_row": 721,
+  "maxdiff_above_collar": 49
+ },
+ "head_front_blink": {
+  "collar_row": 752,
+  "changed_above_collar": 37,
+  "changed_outside_garment": 16933,
+  "first_changed_row": 750,
+  "maxdiff_above_collar": 176
+ },
+ "head_front_sing": {
+  "collar_row": 750,
+  "changed_above_collar": 9,
+  "changed_outside_garment": 22559,
+  "first_changed_row": 749,
+  "maxdiff_above_collar": 65
+ },
+ "head_front_smile": {
+  "collar_row": 733,
+  "changed_above_collar": 11,
+  "changed_outside_garment": 21586,
+  "first_changed_row": 732,
+  "maxdiff_above_collar": 84
+ },
+ "head_high_front": {
+  "collar_row": 722,
+  "changed_above_collar": 6,
+  "changed_outside_garment": 21510,
+  "first_changed_row": 721,
+  "maxdiff_above_collar": 50
+ },
+ "head_profile_l": {
+  "collar_row": 697,
+  "changed_above_collar": 9,
+  "changed_outside_garment": 3486,
+  "first_changed_row": 696,
+  "maxdiff_above_collar": 93
+ },
+ "head_profile_r": {
+  "collar_row": 711,
+  "changed_above_collar": 22,
+  "changed_outside_garment": 8869,
+  "first_changed_row": 710,
+  "maxdiff_above_collar": 90
+ },
+ "head_q34_high": {
+  "collar_row": 698,
+  "changed_above_collar": 0,
+  "changed_outside_garment": 40295,
+  "first_changed_row": 698,
+  "maxdiff_above_collar": 0
+ },
+ "head_q34_l": {
+  "collar_row": 720,
+  "changed_above_collar": 6,
+  "changed_outside_garment": 18565,
+  "first_changed_row": 719,
+  "maxdiff_above_collar": 102
+ },
+ "head_q34_low": {
+  "collar_row": 757,
+  "changed_above_collar": 16,
+  "changed_outside_garment": 21051,
+  "first_changed_row": 756,
+  "maxdiff_above_collar": 101
+ },
+ "head_q34_r": {
+  "collar_row": 725,
+  "changed_above_collar": 20,
+  "changed_outside_garment": 17638,
+  "first_changed_row": 723,
+  "maxdiff_above_collar": 160
+ },
+ "head_q34_sing": {
+  "collar_row": 707,
+  "changed_above_collar": 26,
+  "changed_outside_garment": 18433,
+  "first_changed_row": 704,
+  "maxdiff_above_collar": 173
+ },
+ "head_q34_smile": {
+  "collar_row": 700,
+  "changed_above_collar": 8,
+  "changed_outside_garment": 18862,
+  "first_changed_row": 699,
+  "maxdiff_above_collar": 63
+ }
+}

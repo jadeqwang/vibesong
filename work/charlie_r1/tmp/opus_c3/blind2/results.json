@@ -1,0 +1,134 @@
+[
+ {
+  "reader": "reader1",
+  "n": 1,
+  "tag": "cap",
+  "view": "back",
+  "region": "head",
+  "candidate_side": "A",
+  "vote": "A",
+  "conf": 3,
+  "winner": "cand"
+ },
+ {
+  "reader": "reader1",
+  "n": 2,
+  "tag": "lumbar",
+  "view": "three-quarter",
+  "region": "torso",
+  "candidate_side": "A",
+  "vote": "A",
+  "conf": 1,
+  "winner": "cand"
+ },
+ {
+  "reader": "reader1",
+  "n": 3,
+  "tag": "control",
+  "view": "profile",
+  "region": "head",
+  "candidate_side": "same",
+  "vote": "same",
+  "conf": 2,
+  "winner": "control:PASS"
+ },
+ {
+  "reader": "reader1",
+  "n": 4,
+  "tag": "cap",
+  "view": "three-quarter",
+  "region": "head",
+  "candidate_side": "B",
+  "vote": "same",
+  "conf": 2,
+  "winner": "same"
+ },
+ {
+  "reader": "reader1",
+  "n": 5,
+  "tag": "lumbar",
+  "view": "profile",
+  "region": "torso",
+  "candidate_side": "B",
+  "vote": "A",
+  "conf": 1,
+  "winner": "ac18"
+ },
+ {
+  "reader": "reader1",
+  "n": 6,
+  "tag": "cap",
+  "view": "profile",
+  "region": "head",
+  "candidate_side": "A",
+  "vote": "A",
+  "conf": 3,
+  "winner": "cand"
+ },
+ {
+  "reader": "reader2",
+  "n": 1,
+  "tag": "cap",
+  "view": "back",
+  "region": "head",
+  "candidate_side": "A",
+  "vote": "A",
+  "conf": 3,
+  "winner": "cand"
+ },
+ {
+  "reader": "reader2",
+  "n": 2,
+  "tag": "lumbar",
+  "view": "three-quarter",
+  "region": "torso",
+  "candidate_side": "B",
+  "vote": "same",
+  "conf": 2,
+  "winner": "same"
+ },
+ {
+  "reader": "reader2",
+  "n": 3,
+  "tag": "cap",
+  "view": "profile",
+  "region": "head",
+  "candidate_side": "A",
+  "vote": "A",
+  "conf": 3,
+  "winner": "cand"
+ },
+ {
+  "reader": "reader2",
+  "n": 4,
+  "tag": "cap",
+  "view": "three-quarter",
+  "region": "head",
+  "candidate_side": "B",
+  "vote": "same",
+  "conf": 3,
+  "winner": "same"
+ },
+ {
+  "reader": "reader2",
+  "n": 5,
+  "tag": "lumbar",
+  "view": "profile",
+  "region": "torso",
+  "candidate_side": "A",
+  "vote": "same",
+  "conf": 3,
+  "winner": "same"
+ },
+ {
+  "reader": "reader2",
+  "n": 6,
+  "tag": "control",
+  "view": "three-quarter",
+  "region": "head",
+  "candidate_side": "same",
+  "vote": "same",
+  "conf": 3,
+  "winner": "control:PASS"
+ }
+]
