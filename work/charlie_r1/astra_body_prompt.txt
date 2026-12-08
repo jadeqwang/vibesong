@@ -1,0 +1,23 @@
+Charlie BODY + CLOTHES (fresh Astra session; coordinator 2026-12-08; Jade's overall goal: every character as close to the turnaround as we possibly can).
+
+GOAL: Charlie, dressed, in all four turnaround views (front, 3/4, profile, back), should read as the same person in the same outfit as the drawing assets/concepts/charlie_turn_r1/body_turn.png (see that folder's README.md). Judge first with your own eyes at whole-figure scale, then confirm with numbers and blind readers. You have the creative and technical calls below the head.
+
+STARTING POINT: xcc29 by an Opus lead in work/charlie_r1/tmp/collab_clothes (tags xcc*). Read its STATUS.md, especially the "HANDOFF TO ASTRA" section (build chain, dock/ tools, proof, ROM and judge commands). Sheet: work/charlie_r1/tmp/collab_clothes/view/xcc29_jade.jpg. Charlie wears Max's MPFB body (uniform scale, Charlie skin tone) under the p29x1 head; outfit: charcoal tee, jeans, brown work boots; beige newsboy cap and dark curls are part of the head.
+
+COORDINATOR'S READ of xcc29 vs the drawing, most visible first:
+1. BUILD: the drawing's Charlie has broader, squarer shoulders and fuller, more muscular arms and forearms. Ours reads thin and narrow, with long skinny arms, especially in front and back. Fix the body proportions (shoulder width, deltoid, arm girth) per view against the drawing.
+2. TEE: it reads as a smooth, flat, slightly shiny shell with light ridges at the side seams and a waist pinch on the left. The drawing's tee is a soft, matte, slightly heathered charcoal cotton with natural folds at the sleeves and waist, a ribbed crew neck, and sleeves ending mid-upper-arm with some width. In profile ours is too slim front to back. The back has dark mottling.
+3. JEANS: the hem is ragged at the ankles. The drawing has a clean hem breaking over the boots, a little stack, visible seams, pockets and belt loops.
+4. BOOTS: about 25-30% smaller in area than the drawn chunky lace-up work boots, which have a lug sole and a visible tongue and laces.
+5. Stance/legs: check against the drawing; the Opus lead straightened them (1.5 deg leg roll).
+
+HARD LIMITS:
+- The head (face, cap, curls, freckles) is fixed: no changes above the collar beyond the existing 177 px collar-edge baseline (per-view counts identical to xcc25), and the 39 scored cells must still pass, masked and unmasked.
+- Common objects come from model libraries with checked licences (credit in docs/credits_models.md). Physics checks with Rapier/Jolt only.
+- Work in work/charlie_r1/tmp/astra_body, tags ac*. Read/copy collab_clothes, don't edit it. Other agents work on Max (work/max_r1: an Opus collar agent and an Astra guitar session) and Jade's hair-motion test. Don't touch theirs.
+- Shared machine: RAM 30 GB, keep jobs under ~8 GB. GPU through tools/collab/gpu_yield.sh (fixed today: don't write loops whose command text contains "Godot_v4"). TMPDIR=work/charlie_r1/tmp.
+- ROM: garments must hold up in the existing ROM poses, including the guitar pose if the pipeline has one.
+- Blind readers: fresh, side-swapped, with an identical-pair control; candidate vs xcc29 per view at whole-figure scale.
+- Don't deliver or pin.
+
+DELIVERABLE: work/charlie_r1/ASTRA_BODY_REPORT.md (changes and per-view measurements: drawing / xcc29 / new), sheet work/charlie_r1/tmp/astra_body/ac_jade_sheet.jpg (same layout as xcc29_jade.jpg plus an outline row if you can), and bare + dressed GLBs.
