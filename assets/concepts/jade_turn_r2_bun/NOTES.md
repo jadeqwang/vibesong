@@ -1,3 +1,68 @@
+# v5 (2026-12-08): fuller face-framing locks, messier bun; face, jacket and pencils = v4 pixels
+
+Answers Jade 12-08: "run a v5 with fuller face-framing locks and a messier back bun." Only the hair changes. Picks are in `v5/` (v4 and the top-level files are untouched). Sheet: `v5/sheet.jpg` (origin | paper | v4 | v5 per view). Audit: `v5/audit_crops_v5.jpg`. Work: `work/jade_bun/v5/` (log in `LOG.md`).
+
+## Method (`work/jade_bun/v5/`)
+- **Refs** (drawings only; no photo sent): the v4 drawing crops (`in/rw_*`, `in/pt_*`, copied from v4) and the v4 pick padded to 1024x1536 as the edit base (`make_refs.py`).
+- **Generation**: gpt-image via the Codex CLI (`gen.sh`, one tmux session per job). Prompts (`prompts/`) ask for hair-only changes and include the pencil and hair rules. Round 1: all 7 views, takes a/b (3 refs). Round 2: takes c/d for the other 6 views with a 4th ref: front b (match its locks), or profile_r b for the back (the same messy bun).
+- **Pencil mask**: pencil pieces read by hand on gridded v4 crops (`pencils.json`, `grid/`) -> capsules (`pmask.py`, half-width 24 px). Inside each capsule, `pmask2.py` keeps only the pencil body (pencil-coloured pixels, closed and hole-filled, plus the graphite/rainbow point, dilated 2 px) -> `in/ptight_*`.
+- **Composite** (`comp.py`): align to the v4 base (all picks aligned at s=1.00, dx/dy=0). Exact v4 pixels (weight 0) in the face core (v4 skin eroded 34 px), the jacket (below chin + 0.10 H) and the tight pencil body. Inside the capsule, v4 pixels are also used wherever the take painted pencil colours ("ghost" pencils). The blend is feathered only outward from these areas. Outer cheeks/temples take new pixels only where the take paints hair (the locks).
+- A first composite kept the whole capsule as v4. That left straight seams where old hair met new hair at the pencil ends (visible at 2x), so the tight mask replaced it.
+
+## Picks
+front = a, high_front = c, q34_l = d, q34_r = c, profile_l = d, profile_r = d, back = c.
+- front a over front b: b had slightly fuller locks (coverage 0.177 vs 0.171) but its bun top rose 0.076 H above v4 (a: 0.04 H).
+- Round-2 views were matched to front b. Its locks are the same shape as front a's, so the views stay consistent.
+
+Rejects:
+- profile_l a: drew a back view (align score 233).
+- q34_l c: bun back edge +0.06 H (bigger bun). q34_r d: top +0.06 H.
+- back a/b/d: a and b still close to a coil; d has many flyaways on top (top +0.05 H). back c has clearly loose loops.
+- Others: less full or less messy than the picks.
+
+## Checks (`final/check.jsonl`, `final/lockcov.json`)
+**Pixels vs v4** (on the saved PNGs):
+| view | face core px / changed | pencil body px / changed | capsule px / changed (hair beside pencil) | jacket changed | extra pencil px |
+|---|---|---|---|---|---|
+| front | 43545 / 0 | 12168 / 0 | 16662 / 4442 | 0 | 0 |
+| high_front | 25486 / 0 | 12534 / 0 | 17449 / 4602 | 0 | 0 |
+| q34_l | 29252 / 0 | 18253 / 0 | 30200 / 10826 | 0 | 0 |
+| q34_r | 38402 / 0 | 16538 / 0 | 29339 / 12490 | 0 | 0 |
+| profile_l | 5140 / 0 | 17422 / 0 | 26654 / 8792 | 0 | 0 |
+| profile_r | 8049 / 0 | 16361 / 0 | 26437 / 9938 | 0 | 0 |
+| back | (no face) | 22473 / 0 | 35756 / 11054 | 0 | 0 |
+"Extra pencil px" counts pencil-coloured pixels that the composite has on former v4 hair or background, away from the pencils. A value of 0 means no added or moved pencil.
+
+Because the pencils are v4 pixels, every v4 pencil check carries over unchanged: caps up, one pink and one blue, never matching; X with the crossing hidden; straight lower ends; pink graphite, blue rainbow; no tips in front of the face, ears or hairline. Re-checked by eye on the 2x audit.
+
+**Lock coverage** (dark hair, not inside the filled skin region, from top + 0.42 H to the chin, in front of the ear; per H^2; origin landmarks read by hand on `grid/rw_*`):
+| view | v3 | v4 | v5 | origin |
+|---|---|---|---|---|
+| front | 0.063 | 0.107 | 0.171 | 0.192 |
+| high_front | 0.068 | 0.092 | 0.157 | 0.192 (front) |
+| q34_l | 0.053 | 0.113 | 0.158 | 0.176 |
+| q34_r | 0.058 | 0.125 | 0.168 | 0.176 (mirrored) |
+| profile_l | 0.062 | 0.115 | 0.136 | 0.130 |
+| profile_r | 0.067 | 0.102 | 0.122 | 0.130 |
+v5 is 40-70% fuller than v4 in the front and 3/4 views. It is 10-20% below the origin's front and 3/4 values and level with the origin's profile.
+**Locks end at the jaw / top of the collar** in all views. This holds by construction (below chin + 0.10 H everything is v4's jacket), and the 2x audit confirms it. No locks over the chest or in front of the shoulders. No hair over the eyes (the face core, which holds the eyes and brows, is v4).
+
+**Bun silhouette vs v4** (`bun.py`, now measured against v4; + = higher / further out):
+- Top: front +0.04 H, high_front +0.02, q34_l +0.01, q34_r +0.035, profile_l +0.01, profile_r +0.01, back +0.01.
+- Bun back edge: q34_l +0.015, q34_r +0.03, profile_l +0.03, profile_r +0.01.
+- Back band width: +0.03 H.
+- All within BUN_RANGE.md. The small growth comes from loose loops and flyaways, not a bigger bun core.
+
+## Open items
+- **Front bun top** is 0.04 H higher than v4 (loose loops on top).
+- **Locks still a little thinner than the origin** in the front and 3/4 views (coverage about 10-20% under). A front-b-style take would be fuller, but it raises the bun.
+- **Inherited v4 blemishes** on the pencils are kept, because the pencils are v4 pixels: a dark dot on the back's blue (rainbow) tip, and a light dot on the profile_l pink tip's wood.
+- **Hair-pencil contact**: next to the pencil body the new hair meets v4 pixels with a 3 px feather. At 2x it reads as hair passing behind the pencil; one faint light edge remains beside the q34_l lower end.
+- The lock-coverage metric is approximate (thresholded dark pixels; the drawings' black outlines count as hair).
+
+## Spend
+26 Codex image_gen calls (ChatGPT plan; round 1: 14, round 2: 12). No Cloudflare calls. No GPU.
+
 # v4 (2026-12-08): origin-sheet hairstyle (face-framing locks, messier bun) and paper-turnaround pencil placement, pencils straight
 
 Answers Jade 12-08: "have the 2d reference do another take using the first pencil drawing as reference for the face framing pieces of hair and how messy the bun should be", and her follow-up: "the top left [RW origin bun sheet], and the paper turnarounds are pretty good in terms of pencil in bun placement position. the 3d looking model should emulate that, and the hairstyle." So v4 takes the hairstyle from the origin sheet and the pencil placement from the origin + paper turnaround (these replace v2a as the pencil-position reference). It keeps the 12-07 rule that each pencil is one straight rigid stick. The face is the approved r2/v3 face (v3 pixels; only the hair and pencils change). Picks are in `v4/` (v3's top-level files are untouched). Sheet: `v4/sheet.jpg` (origin | paper | v3 | v4 per view). Audit: `v4/audit_crops_v4.jpg`.
