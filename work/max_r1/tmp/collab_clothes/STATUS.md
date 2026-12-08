@@ -305,3 +305,18 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
 - Collar: helper building a real point collar (library transfer or pattern pieces + Blender cloth) -> garm/xmc_collar_real.py,
   output garm/xmc_suit_cuff_xmcR1.npz; notes tmp_collar/NOTES.md. Then retex -> xmc99, full audit, judges vs xmc90 (count only
   verdicts that hold in both orders), tidy sheet.
+
+## 2026-12-08 real collar integrated: xmc99 (R1) -> xmc105 = CANDIDATE (beats xmc90 3:1, order-robust)
+- xmc99 = R1 (garm/xmc_collar_real.py defaults) retexed with the xmc98 chain (SHOES sk85, SHOETEX decal2, DRESS_ARGS "shoe_crease=0
+  sleeve_slab_x=0.30 zmax=1.31", HIDEFOOT .13, XMC_HIDE_BELOW .10). MaxShirt material already doubleSided (Godot: cull off). Full audit 39/39+39/39,
+  head proof 0 above collar. In Godot the leaf vanished into the stripes (old collar_edge shaded one UV row = only the point tips).
+- xmc_tex collar_edge_mask=1: shade by distance to the collar UV island boundary (back centre mirrored). Points: drawing tip-drop/V-depth ~.38,
+  R1 ~.2, point_len .085 (xmc100) barely changed, .10 + spread .035 ~.42. Back-corner flick = overlap row kinked at the shoulder seam:
+  xmc_collar_real row0_smooth / row0_spread (6.7 -> 4.5 mm; the shirt neckline itself has a 5.8 mm corner there, seam row stays on it).
+- xmc105: garm/xmc_collar_real.py garm/xmc_suit_cuff_xmc98.npz garm/xmc_suit_cuff_xmcR6.npz point_len=0.10 point_spread=0.035 row0_smooth=6 row0_spread=40
+  then xmc_retex.sh xmcR6 xmc105 with TEX_ARGS="collar_edge_mm=3 collar_edge_k=0.45 collar_edge_mask=1 jeans_lo_k=0.8 stripe3d_sleeve=1 slx3=0.155 slz3=1.20 cuffx3=0.36".
+  Clearance (radial ray parity + unsigned distances, never Body normals: xmn10T neck normals wind inward): min body 4.15 mm, leaf >= 3.41 mm off shirt, 0 failing.
+- Audit xmc105: 39/39 unmasked + masked, head proof 0 px above collar (max_px_gt8 19 below), ROM folds 0 new (guitar 1 strict, same as xmc90).
+- j98R: xmc105 3:1 over xmc90 (judge/j98R/verdicts.md). Open: back view = tall plain stand, leaf barely seen (drawing: low band + leaf);
+  points slightly big/stiff; side-view stripe swirl at the shoulder; straight hem; mottled jeans; scuffed sneakers.
+- Sheets: audit/xmc105_jade_sheet.jpg (drawing | xmc105 x4 views + collar row), audit/xmc105_rom.jpg.

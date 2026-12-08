@@ -131,6 +131,14 @@ if 'collarUV' in S:
     em = float(P.get('collar_edge_mm', 0)); 
     if em > 0:
         dpx = (cy0 + ch - 4) - YY; sh = 1 - float(P.get('collar_edge_k', 0.3)) * np.clip(1 - dpx / (em * 1e-3 * cppm), 0, 1)
+        if P.get('collar_edge_mask', 0) > 0 and CF:
+            # xmc101 (real collar R*: v = 3D distance down each column, so the leaf's outer edge is not one texel row):
+            # shade by distance to the rasterised collar island boundary (leaf outer edge + point edges; band bottom is under the leaf)
+            cm = np.zeros((N, N), np.uint8)
+            for fi in CF: cv2.fillConvexPoly(cm, np.round(px(SUV[fi]) * 4).astype(np.int32), 255, shift=2)
+            c0 = int(round(cx0)); cm[:, c0 - 24:c0] = cm[:, c0:c0 + 24][:, ::-1]   # u = |arc from back centre|: mirror so the back centre is not an edge
+            dt = cv2.distanceTransform(cm, cv2.DIST_L2, 5)[YY, XX]
+            sh = 1 - float(P.get('collar_edge_k', 0.3)) * np.clip(1 - dt / (em * 1e-3 * cppm), 0, 1)
         out[YY, XX] = np.clip(out[YY, XX] * sh[..., None], 0, 255).astype(np.uint8)
 # xmc88: button texel block (garm/xmc_crisp.py buttons=1 maps button discs to px 2040,2040)
 out[2032:2048, 2032:2048] = np.array([int(c) for c in str(P.get('button_bgr', '214,224,232')).split(',')], np.uint8)
