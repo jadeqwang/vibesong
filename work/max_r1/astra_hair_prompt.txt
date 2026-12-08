@@ -1,0 +1,30 @@
+Max HAIR (fresh Astra session; Jade asked for this on 2026-12-08: "I think Astra can probably figure out something sensible to do with Max's hair shape").
+
+GOAL: Max's hair should read as the same haircut as in the drawings, in every view, at whole-figure and head scale. You have the creative call on the hair shape, within Jade's rules below. Judge first with your own eyes, then confirm with numbers and blind readers.
+
+JADE'S RULES FOR MAX'S HAIR (fixed):
+- One shape in every view: no per-view shape keys or view-dependent hacks.
+- Crown spikes stand up and back, with a little overall volume, while the FRONT silhouette keeps the drawing's balance. Her insight: the front looked weird after top volume was added because the shape became less balanced, not because it grew bigger. Scale around the whole silhouette rather than only raising the top.
+- Judge front, 3/4 and profile together. The back of the head already matched the drawing well before the recent rounds.
+- Hair is hair, skin is skin: never paint hair on skin or skin on hair. Ears are fixed (final position). The eyes are done. Face shape: leave it alone.
+
+WHERE THINGS STAND (read work/max_r1/ASTRA_BODY_REPORT.md, Rounds 2 and 3; an earlier Astra did those):
+- Round 2 (ab2lhc): crown locks rise and sweep back from their own roots. Readers liked the lock shapes, but the mass was too tall, wide and spiky against the drawing's softer round dome (front crown about 45 px above the head drawing).
+- Round 3 (ab3nmc, the current best dressed build): compact crown; front/3/4/back heights in range. Readers preferred it overall but preferred round 2's PROFILE. The profile crown now sits about 39 px below the drawing, and the front fringe is still blunt with heavy temple blocks.
+- So the open problem is a single shape that keeps round 3's compact front/back AND recovers the profile's up-and-back crown, with a softer, wispier fringe.
+- Sheets: work/max_r1/tmp/astra_body/ab2_jade_sheet.jpg and ab3_jade_sheet.jpg.
+- Drawings: assets/concepts/max_turn_r1/ (head_*.png for head scale, body_turn.png for the figure; README.md).
+- Methods: ~/.claude/skills/character-face-match/SKILL.md, ~/.claude/skills/character-pipeline/SKILL.md.
+
+WORK RULES:
+- Start from ab3nmc. Work in work/max_r1/tmp/astra_hair, tags ah*. Leave astra_body/ files as they are (read and copy only).
+- In parallel, an Opus agent edits Max's clothes in work/max_r1/tmp/collab_clothes (xmc*) and a Fable agent does guitar arms in collab_clothes/guitar_fable (xmgf*). Don't edit their files. The hair is yours alone.
+- Shared machine: RAM is 30 GB, so keep jobs under ~8 GB. Send GPU work through tools/collab/gpu_yield.sh. TMPDIR is work/max_r1/tmp.
+- Head regression gates as in previous rounds: the 39 cells must pass bare, dressed masked and dressed unmasked; per-shot LPIPS within +.002 unless explained. Face pixels below the hairline stay unchanged except where hair overlaps them.
+- Blind readers: fresh, side-swapped, with an identical-pair control. Test each candidate against ab3nmc at head scale and at whole-figure scale.
+- Don't deliver or pin anything.
+
+DELIVERABLE:
+- work/max_r1/ASTRA_HAIR_REPORT.md: what you changed and why, with measurements per view (drawing / ab3nmc / new) for crown top, hair width, fringe-to-brow gap and profile peak position.
+- Sheet work/max_r1/tmp/astra_hair/ah_jade_sheet.jpg in the same layout as ab3_jade_sheet.jpg (drawing + newest only).
+- The GLBs (bare + dressed, same production materials and viewer).
