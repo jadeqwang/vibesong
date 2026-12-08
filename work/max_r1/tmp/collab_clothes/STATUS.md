@@ -399,3 +399,26 @@ Gotchas learned:
   along the hanging arm) in a narrow band above the armhole, or move the arm-axis angle seam off the visible cap top.
 - CANDIDATE stays xmc111 (sheet audit/xmc111_jade_sheet.jpg). xmc112-114 GLBs kept for reference.
 - PORTABLE COLLAR section written above (merge prep; merge not done).
+
+## 12-08 MERGE (xmm*): R8 collar onto Astra ah10c -> merge does NOT win; ah10c stays ahead
+Files: merge/ (ah10c.glb, ah10n.glb copies; never edited Astra's folders). Scripts:
+- merge/xmm_extract.py AH10C AH10N shirt_in.npz body.npz: Astra MaxShirt main piece (1794 faces, welded per piece) -> collar input;
+  her collar piece = the 1008-face component (dropped later); facings/cuffs/buttons kept as she built them. Body = Body+MaxBody+MaxNeckTop.
+- garm/xmc_collar_real.py new opts: body_npz=, neck_steep/neck_zmin (Astra's V opens at the neck side: follow the V edge down),
+  front_aim (points aimed toward -y instead of radial), lay_k/lay_d/lay_its (lay the leaf onto the shirt, then push out to lay_d),
+  fallback_low. xmm8 collar = R8 args (merge/R8_args.txt) minus point_spread, + `neck_steep=99 neck_zmin=1.30 lay_k=1 front_aim=0.5 point_spread=0.035`.
+- merge/xmm_insert.py AH10C shirt_in collar OUT [edge_mm=5 edge_k=0.55]: drops Astra's collar faces from the MaxShirt index list, adds
+  mesh MaxCollar (skin 0, material 41 'MaxShirt'; weights = 4 nearest neckline-zone shirt verts on the same side, Head->Neck), paints
+  the collar patch (x 1688-2040, y 12-380, freed by her collar) into a copy of her atlas, removes her baked collar-point shadow
+  strokes (black-hat + Telea inpaint, upper front only) and paints a cast shadow along the new leaf edge.
+- merge/xmm_collar_pack.py (collar close-up packs vs the head drawings), merge/xmm_audit.sh (scored_xmn20 head set for Astra's frame).
+Results xmm8: neck folds identical to ah10c (rest + 24 ROM; the body is untouched). Pixel check vs ah10c on 13 head shots: first changed
+  row 649-711 = the collar line (audit/xmm8_vs_ah10c_rows.json). Cells/masked/id-mask head proof were NOT finished: stopped after the judges ruled the merge out.
+Judges: vs ah10c, figure scale ah10c 2:0 (holds in both orders); collar close-up 1:1 (follows the side shown). Vs xmc111, figure scale xmm8 2:0 (holds in both orders); collar 1:1.
+Verdict: the merge does not beat ah10c -> ah10c (Astra's own collar) remains the better single Max candidate. Why ours lost: on her
+  shirt the V opens at the neck side, so our band ends there and the leaf lies small and flat at figure scale; removing her baked collar
+  shadows from the atlas leaves smudges. A real port would need her atlas re-painted without the collar shadows (ab_fabric.paint) and a
+  pattern drafted for her neckline.
+Sheet: audit/xmm8_jade_sheet.jpg (drawing | xmm8 x4 + collar row). Guitar re-apply notes (if a merged build is ever used): MaxCollar is a
+  separate skinned mesh on skin 0 that shares the MaxShirt material, so any pose/re-bake step must carry it. Check the strap against the
+  collar corner at the left shoulder, and include MaxCollar in any per-mesh hide or ID lists.

@@ -92,7 +92,7 @@ P = dict(body=os.path.join(ROOT, 'build/xmn10T.glb'), blender='/home/jade/opt/bl
          leaf_w=0.042, point_len=0.075, point_spread=0.045, point_c0=0.55, drape_deg=20, droop_deg=1.0, drape_steps=30, drape_smooth=3, use_col=1, band_col=1,
          body_clr=0.004, shirt_clr=0.0018, band_clr=0.0015, bend=20.0, post_smooth=6, mass=0.05, frames=30, sim_scale=10.0, keep=0)
 for kv in sys.argv[3:]:
-    k, v = kv.split('=', 1); P[k] = v if k in ('body', 'blender') else float(v)
+    k, v = kv.split('=', 1); P[k] = v if k in ('body', 'blender', 'body_npz') else float(v)
 info = {}
 
 # ---- load
@@ -101,8 +101,11 @@ SF = [list(map(int, f)) for f in S['SF']]; SUV = [np.array(u, float) for u in S[
 shirt = int(np.argmax([X[lab == c, 2].mean() for c in range(lab.max() + 1)]))
 oldC = set(int(i) for i in S['collarF'])
 keepf = [i for i in range(len(SF)) if i not in oldC]
-g = GLB(P['body']); pr = g.J['meshes'][0]['primitives'][0]; Pg = g.get(pr['attributes']['POSITION']).astype(float)
-G = np.stack([Pg[:, 0], -Pg[:, 2], Pg[:, 1]], 1); GF = g.get(pr['indices']).reshape(-1, 3).astype(np.int64)
+if 'body_npz' in P:   # xmm merge: combined bare body (z-up G, GF) from merge/xmm_extract.py (Astra ah10n: Body + MaxBody + MaxNeckTop)
+    _B = np.load(P['body_npz']); G = _B['G'].astype(float); GF = _B['GF'].astype(np.int64)
+else:
+    g = GLB(P['body']); pr = g.J['meshes'][0]['primitives'][0]; Pg = g.get(pr['attributes']['POSITION']).astype(float)
+    G = np.stack([Pg[:, 0], -Pg[:, 2], Pg[:, 1]], 1); GF = g.get(pr['indices']).reshape(-1, 3).astype(np.int64)
 bm = trimesh.Trimesh(G, GF, process=False)
 
 # ---- 1. neckline
@@ -122,7 +125,8 @@ def walk(start, nxt):
         nb = [w for w in adj[L[-1]] if w != L[-2]]
         if not nb: break
         p0, p1 = X[L[-1]], X[nb[0]]; dxy = np.hypot(*(p1 - p0)[:2]); dz = p1[2] - p0[2]
-        if dz < -1.0 * dxy or len(L) > 200: break               # the front opening drops steeply: neckline ends here
+        if dz < -P.get('neck_steep', 1.0) * dxy or len(L) > 200: break               # the front opening drops steeply: neckline ends here
+        if p1[2] < P.get('neck_zmin', -9): break     # xmm merge: Astra's V opens at the neck side -> follow the V edge down to neck_zmin
         L.append(nb[0])
     return L
 nbs = adj[cb]; A1 = walk(cb, nbs[0]); A2 = walk(cb, nbs[1])
@@ -307,6 +311,10 @@ def ok_pts(Q):
 # out from vertical, then each step takes the smallest angle (>= previous - droop) that keeps it outside the support,
 # so it falls over the band and lies on the shirt. Arc length = the pattern width; the points also step sideways (+-x).
 nst = int(P['drape_steps']); hstep = wl / nst
+if P.get('front_aim', 0) > 0:
+    # xmm merge: Astra's V opens at the neck side, so the collar ends sit at the side of the neck and a radial leaf would run out
+    # over the shoulder; turn the march direction of the points toward the front (-y) so they fall down the chest
+    _fa = (P['front_aim'] * gpt)[:, None]; oT = (1 - _fa) * oT + _fa * np.array([0, -1.0, 0]); oT /= np.linalg.norm(oT, axis=1, keepdims=True)
 xs_ = np.sign(cpar)[:, None] * np.array([1.0, 0, 0]); lat = (gpt * P['point_spread'] / wl)[:, None] * xs_
 angs = np.radians(np.arange(0, 91, 2.0))
 pos = R.copy(); th = np.full(K, np.radians(P['drape_deg'])); path = [pos.copy()]
@@ -317,7 +325,9 @@ for st in range(nst):
     Dd /= np.linalg.norm(Dd, axis=2, keepdims=True)
     C = pos[None] + hstep[None, :, None] * Dd
     okc = ok_pts(C.reshape(-1, 3)).reshape(len(angs), K)
-    j = np.where(okc.any(0), okc.argmax(0), len(angs) - 1)
+    # xmm: fallback when no candidate clears (Astra's V edge: the opening has no support below) = keep descending at the
+    # lowest candidate (j=0) instead of flying out horizontal (j=last); radial_clear fixes any remaining clearance afterwards
+    j = np.where(okc.any(0), okc.argmax(0), 0 if P.get('fallback_low', 0) > 0 else len(angs) - 1)
     pos = C[j, np.arange(K)]; th = A[j, np.arange(K)]; path.append(pos.copy())
 path = np.array(path)
 ii = np.round(tt * nst).astype(int); placed = path[ii]
@@ -368,6 +378,22 @@ rows = band_rows + [Fold] + [Lf[i] for i in range(nl + 1)]
 V = np.array(rows); nR = len(rows)
 # final clearance report (unsigned distances; 'under shirt' = the up / up-out ray test of ok_pts)
 nbr = len(band_rows) + 1                                            # band rows + fold row
+if P.get('lay_k', 0) > 0:
+    # xmm merge: lay the leaf onto the shirt (Astra's V/shoulder shape left the points floating 2-4 cm off the chest): leaf points
+    # farther than lay_d from the shirt move toward their closest shirt point (kept lay_d off it, on their own side), weighted
+    # by lay_k * row ramp (0 at the roll .. 1 at the outer edge); symmetrised and lightly smoothed each pass
+    nl_ = nR - nbr - 1; wr = (np.arange(1, nl_ + 1) / nl_)[:, None, None] ** P.get('lay_pow', 1.0) * P['lay_k']
+    for _ in range(int(P.get('lay_its', 4))):
+        Lf = V[nbr + 1:].reshape(-1, 3); cp_, d_, _ = trimesh.proximity.closest_point(shm, Lf)
+        tgt = cp_ + (Lf - cp_) / np.maximum(d_, 1e-9)[:, None] * P.get('lay_d', 0.004)
+        mv_ = np.where((d_ > P.get('lay_d', 0.004))[:, None], tgt - Lf, 0).reshape(nl_, K, 3)
+        V[nbr + 1:] += wr * mv_
+        V = 0.5 * (V + V[:, ::-1] * [-1, 1, 1]); V[:, M, 0] = 0.0
+        for _s in range(2): V[nbr + 2:, 1:-1] = 0.5 * V[nbr + 2:, 1:-1] + 0.25 * (V[nbr + 2:, :-2] + V[nbr + 2:, 2:])
+    for _ in range(3):      # final push: no leaf point closer than lay_d to the shirt (outward along point - closest point)
+        Lf = V[nbr + 1:].reshape(-1, 3); cp_, d_, _ = trimesh.proximity.closest_point(shm, Lf)
+        pu = np.where((d_ < P.get('lay_d', 0.004))[:, None], (Lf - cp_) / np.maximum(d_, 1e-9)[:, None] * (P.get('lay_d', 0.004) - d_)[:, None], 0)
+        V[nbr + 1:] += pu.reshape(nl_, K, 3); V = 0.5 * (V + V[:, ::-1] * [-1, 1, 1]); V[:, M, 0] = 0.0
 _, dbody, _ = trimesh.proximity.closest_point(bm, V.reshape(-1, 3)); dbody = dbody.reshape(nR, K)
 _, dsh, _ = trimesh.proximity.closest_point(shm, V.reshape(-1, 3)); dsh = dsh.reshape(nR, K)
 info['min_body_mm'] = round(float(dbody.min() * 1000), 2)

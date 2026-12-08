@@ -1,0 +1,1 @@
+band_h=0.024 band_hf=0.022 leaf_w=0.045 point_len=0.1 point_spread=0.015 point_c0=0.7 row0_smooth=6 row0_spread=40 side_w=0.032 ramp_lin=1 roll_drop=0.003 min_deg=15 band_smooth=8
