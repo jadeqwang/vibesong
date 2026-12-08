@@ -204,3 +204,15 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   Drawing head views show the shirt darker: blue ~BGR 197/172/157 vs render 235/211/200.
 - Neck folds (neck_fable/audit/xmn_folds.py): 6 (pre-existing head under chin) in rest + all ROM except guitar (110; guitar on hold).
 - Sheets: audit/xmc68_jade_sheet.jpg, xmc68_turntable.jpg, xmc68_rom.jpg; judges judge/j68 (xmc61 vs xmc68, both orders).
+
+- CORRECTION: xmc56 re-scored = 37/39 (q34 .069/.077); bare xmc55/xmn10 = .054/.057. All dressed builds fail q34 so far; best xmc68 .061/.072.
+  xmc70 = xmc56-style closed collar on xmn10 (no lapel, crisp defaults) + straighter jeans (STR_ARGS ease_knee .018 ease_thigh .012 hem_scale 1.06): .071/.083.
+  Row-hybrid test: rows >= 700 barely matter; cost = collar cloth at the neck sides ~rows 670-700. Testing low stand xmc71 (stand_h .016 neck_z 1.345).
+- Guitar delegated to a helper agent (guitar/, tags xmg*). Sneakers wait for dl/sneakers/.
+- xmc71 (low stand .016): unmasked 39/39 (= bare .0539/.0565) but reads as a band collar -> rejected (coordinator: keep the drawn collar).
+- NEW HEAD PROOF for garment builds (coordinator 12-07): (1) pixel diff vs bare xmn10 scored renders: 0 above the collar line in all 13 shots
+  (audit/xmc70_headproof_pixels.json; <=16 edge px below it outside the cloth mask); (2) audit/xmc_score_masked.py + score_masked.sh:
+  cloth pixels (flat ID render, look audit/xmc_look_id.json = cloth tinted magenta, mask (B+R)/2-G>60, 3x3 dilate) removed from ren_face_vis.
+  xmc70 drawn collar: unmasked 37/39 (.071/.083), MASKED 39/39 (q34 .0508/.0539, front .0377).
+  Head drawings head_q34_l/r DO show collar cloth in rows 660-700 (cloth fraction ~ ours) -> no disagreement with body_turn.
+- xmc70 = current candidate (drawn collar, straight jeans). Sheet audit/xmc70_jade_sheet.jpg.
