@@ -1,0 +1,155 @@
+{
+ "rest": {
+  "pants": {
+   "inside": 392,
+   "pct": 0.41,
+   "worst_mm": 14.6
+  },
+  "top": {
+   "inside": 218,
+   "pct": 4.4,
+   "worst_mm": 12.5
+  },
+  "jacket": {
+   "inside": 27,
+   "pct": 0.44,
+   "worst_mm": 7.0
+  }
+ },
+ "arms_abduct70": {
+  "pants": {
+   "inside": 391,
+   "pct": 0.4,
+   "worst_mm": 14.6
+  },
+  "top": {
+   "inside": 133,
+   "pct": 2.68,
+   "worst_mm": 15.5
+  },
+  "jacket": {
+   "inside": 27,
+   "pct": 0.44,
+   "worst_mm": 7.2
+  }
+ },
+ "arms_forward80": {
+  "pants": {
+   "inside": 392,
+   "pct": 0.41,
+   "worst_mm": 14.6
+  },
+  "top": {
+   "inside": 239,
+   "pct": 4.82,
+   "worst_mm": 17.8
+  },
+  "jacket": {
+   "inside": 70,
+   "pct": 1.13,
+   "worst_mm": 9.9
+  }
+ },
+ "elbows90": {
+  "pants": {
+   "inside": 392,
+   "pct": 0.41,
+   "worst_mm": 14.6
+  },
+  "top": {
+   "inside": 218,
+   "pct": 4.4,
+   "worst_mm": 12.5
+  },
+  "jacket": {
+   "inside": 27,
+   "pct": 0.44,
+   "worst_mm": 7.0
+  }
+ },
+ "mic_hold": {
+  "pants": {
+   "inside": 392,
+   "pct": 0.41,
+   "worst_mm": 14.6
+  },
+  "top": {
+   "inside": 233,
+   "pct": 4.7,
+   "worst_mm": 14.2
+  },
+  "jacket": {
+   "inside": 28,
+   "pct": 0.45,
+   "worst_mm": 7.0
+  }
+ },
+ "step": {
+  "pants": {
+   "inside": 519,
+   "pct": 0.54,
+   "worst_mm": 17.4
+  },
+  "top": {
+   "inside": 221,
+   "pct": 4.46,
+   "worst_mm": 12.5
+  },
+  "jacket": {
+   "inside": 27,
+   "pct": 0.44,
+   "worst_mm": 7.0
+  }
+ },
+ "crouch": {
+  "pants": {
+   "inside": 2692,
+   "pct": 2.79,
+   "worst_mm": 39.5
+  },
+  "top": {
+   "inside": 219,
+   "pct": 4.42,
+   "worst_mm": 12.5
+  },
+  "jacket": {
+   "inside": 27,
+   "pct": 0.44,
+   "worst_mm": 7.0
+  }
+ },
+ "twist25": {
+  "pants": {
+   "inside": 413,
+   "pct": 0.43,
+   "worst_mm": 14.6
+  },
+  "top": {
+   "inside": 222,
+   "pct": 4.48,
+   "worst_mm": 12.5
+  },
+  "jacket": {
+   "inside": 31,
+   "pct": 0.5,
+   "worst_mm": 8.8
+  }
+ },
+ "lean_side15": {
+  "pants": {
+   "inside": 692,
+   "pct": 0.72,
+   "worst_mm": 14.6
+  },
+  "top": {
+   "inside": 219,
+   "pct": 4.42,
+   "worst_mm": 12.5
+  },
+  "jacket": {
+   "inside": 29,
+   "pct": 0.47,
+   "worst_mm": 7.0
+  }
+ }
+}

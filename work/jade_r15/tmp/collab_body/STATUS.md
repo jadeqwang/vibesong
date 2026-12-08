@@ -74,3 +74,33 @@ Charlie (neckexact f32 Neck chain, garments via mhclo on MPFB topology).
   row 684-727 of 1024, all cloth; audit/xjb09_headdiff.json); scored proof CELLS 39/39, head LPIPS identical to bare in all 9 shots.
   Still off: profile orange strap fragments over the lower pocket; jacket open-front edge ragged (white bits); shoe upper toe reads as a
   flat white blob (laces/panels missing); epaulettes barely read; hem stack weak; hair hides back decal (J1 open).
+- ROM xjb09 (audit/xjb09_rom_hide.json, hide=1): pants 0.4 % inside at rest (worst 14.6 mm, waist), step 0.54 %, crouch 2.8 % (worst
+  39.5 mm: wide legs through the thighs at 70 deg hip flexion, LBS), lean 0.7 %; top 4.4 % rest (worst 12.5 mm) unchanged by poses
+  (+0.4 % arms forward); jacket 0.44 % rest, 1.13 % arms forward. Comparable to xjb08 except crouch (new pants).
+- Judges jx09 (judge/jx09/verdicts.md): xjb09 beats xjb08 3:1 (profile view loses: strap fragments, sole reads as a pad).
+
+## HANDOFF TO ASTRA (12-08, coordinator: Astra takes Jade from xjb09 in work/jade_r15/tmp/astra_body, tags aj*; this lead stops garment edits)
+Candidate: build/xjb09.glb (render look audit/look_b2.json = look_b.json + matte JadeTop2Mat / JadePants2Mat / JadeJacket2Mat;
+look keys are EXACT material names, so garments without a key fall back to default film_soft and look glossy).
+Build chain (CPU only, from this folder; ALWAYS inside the memory cap, RAM 30 GB shared, keep each job < 8 GB):
+  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=2G env TOP_ARGS="neck=1.338" PANTS_ARGS="stack=0.008 sdec=0.06" \
+     DETAIL_ARGS="buck=0.0015" TRIM_ARGS="zip_w=0.008" ./build_dressed2.sh TAG        (~4 min, peak < 3 GB; SKIP_PANTS=1 reuses pants)
+  steps: jb_pants3.py (parametric superellipse leg tubes from drawn widths, zsm=16 row smoothing, folds, hem stack) -> jb_pantsdetail.py
+  (pockets/straps relief from tools/pdetail.py + garm/straps.json) -> jb_top2.py (crop top from body surface, neck=mock-neck top z) ->
+  jb_jacket.py -> jb_shoe3.py (modelled 44 mm sole: black lug outsole + off-white midsole + groove; upper lifted 26 mm, x1.25 tall) ->
+  jb_bake.py -> jb_pantstex.py (procedural navy twill x AO by point-cloud ray march; trimesh ray casting without embree = 8-20 GB, do
+  not reintroduce) -> jb_toptex.py -> jb_shoetex.py (mud0 grey mudguard/toe/heel overlays) -> jb_trims.py (epaulettes+button, collar
+  tab+button, zip tapes) -> jb_headphones.py + jb_hpphys.py (Rapier settle, 0 verts in skin) -> jb_dress.py (garments + sole, feet/
+  covered skin hidden).
+Render: ./render.sh build/TAG.glb audit/body4.json audit/out/TAG/body audit/look_b2.json (gpu_yield); sheet: tools/sheet.py
+  audit/out/TAG/body TAG view/TAG_jade.jpg audit/TAG_sil.json. Head proof: ./render.sh build/TAG.glb audit/head_shots.json
+  audit/proof/TAG audit/look_b2.json; NORENDER=1 tools/proof.py TAG build/TAG.glb audit/look_b2.json; tools/cells.py
+  audit/proof/TAG/scores.json (xjb09: 39/39, LPIPS = bare); pixel diff vs audit/proof/xjb03 (xjb09: changes only on cloth, rows >= 684).
+ROM: tools/rom.py rig/xjb03c.npz build/xjb03c_rigbody.json build/xjb03c_body.npz pants=.. top=.. jacket=.. hide=1 out=..
+Judges: tools/jpack.py TAG_A TAG_B judge/DIR (drawing in the middle, both orders; per-view packs were less position-biased than the
+  whole-body pack).
+Known off (most visible first): (1) profile orange strap breaks into fragments over the lower cargo pocket (pdetail bands vs pocket
+  walls); (2) shoe toe is a flat white blob, no laces / grey multi-panel upper (no CC dad-sneaker found; library_candidates.md);
+  sole reads as a separate pad in profile; (3) jacket open-front edge ragged (white bits), jacket a bit puffy; epaulettes barely read;
+  (4) pocket flaps / buckles crude; hem too long, stack weak; (5) pants crouch ROM 2.8 % (wide legs through thighs);
+  (6) back decal hidden by the hair (J1 hair length open, untouched).

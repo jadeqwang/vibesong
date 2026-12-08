@@ -1,0 +1,10 @@
+{
+ "AB": {
+  "LEFT": "xjb08",
+  "RIGHT": "xjb09"
+ },
+ "BA": {
+  "LEFT": "xjb09",
+  "RIGHT": "xjb08"
+ }
+}
