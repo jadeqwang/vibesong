@@ -1,0 +1,200 @@
+{
+ "rest": {
+  "pants": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "top": {
+   "inside": 28,
+   "pct": 0.56,
+   "worst_mm": 7.2
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "webbing": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "arms_abduct70": {
+  "pants": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "top": {
+   "inside": 40,
+   "pct": 0.81,
+   "worst_mm": 12.2
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "webbing": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "arms_forward80": {
+  "pants": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "top": {
+   "inside": 62,
+   "pct": 1.25,
+   "worst_mm": 27.0
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "webbing": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "elbows90": {
+  "pants": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "top": {
+   "inside": 28,
+   "pct": 0.56,
+   "worst_mm": 7.2
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "webbing": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "mic_hold": {
+  "pants": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "top": {
+   "inside": 35,
+   "pct": 0.71,
+   "worst_mm": 14.1
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "webbing": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "step": {
+  "pants": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "top": {
+   "inside": 28,
+   "pct": 0.56,
+   "worst_mm": 7.2
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "webbing": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "crouch": {
+  "pants": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "top": {
+   "inside": 30,
+   "pct": 0.6,
+   "worst_mm": 7.2
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "webbing": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "twist25": {
+  "pants": {
+   "inside": 53,
+   "pct": 0.05,
+   "worst_mm": 16.8
+  },
+  "top": {
+   "inside": 36,
+   "pct": 0.73,
+   "worst_mm": 7.2
+  },
+  "jacket": {
+   "inside": 6,
+   "pct": 0.02,
+   "worst_mm": 7.5
+  },
+  "webbing": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ },
+ "lean_side15": {
+  "pants": {
+   "inside": 190,
+   "pct": 0.2,
+   "worst_mm": 8.5
+  },
+  "top": {
+   "inside": 30,
+   "pct": 0.6,
+   "worst_mm": 7.2
+  },
+  "jacket": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  },
+  "webbing": {
+   "inside": 0,
+   "pct": 0.0,
+   "worst_mm": 0
+  }
+ }
+}

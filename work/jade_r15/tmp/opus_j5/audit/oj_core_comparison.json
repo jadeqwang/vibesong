@@ -1,0 +1,322 @@
+{
+ "front": {
+  "drawing": {
+   "wrist_edges_px": [
+    67,
+    376
+   ],
+   "upper_arm_edges_px": [
+    95,
+    355
+   ],
+   "shoe_bottom_px": 974,
+   "jacket_rgb": [
+    230,
+    223,
+    220
+   ],
+   "navy_rgb": [
+    40,
+    46,
+    61
+   ],
+   "pants_local_rms": 8.81,
+   "orange_islands_over_15px": 9,
+   "registered_iou": 1.0,
+   "upper_arm_width_px": 261,
+   "wrist_width_px": 310
+  },
+  "aj12": {
+   "wrist_edges_px": [
+    71,
+    380
+   ],
+   "upper_arm_edges_px": [
+    95,
+    356
+   ],
+   "shoe_bottom_px": 975,
+   "jacket_rgb": [
+    227,
+    218,
+    212
+   ],
+   "navy_rgb": [
+    43,
+    51,
+    66
+   ],
+   "pants_local_rms": 7.64,
+   "orange_islands_over_15px": 9,
+   "registered_iou": 0.8685,
+   "upper_arm_width_px": 262,
+   "wrist_width_px": 310
+  },
+  "oj_core": {
+   "wrist_edges_px": [
+    71,
+    380
+   ],
+   "upper_arm_edges_px": [
+    95,
+    356
+   ],
+   "shoe_bottom_px": 975,
+   "jacket_rgb": [
+    227,
+    217,
+    212
+   ],
+   "navy_rgb": [
+    43,
+    51,
+    66
+   ],
+   "pants_local_rms": 7.65,
+   "orange_islands_over_15px": 9,
+   "registered_iou": 0.8684,
+   "upper_arm_width_px": 262,
+   "wrist_width_px": 310
+  }
+ },
+ "q34": {
+  "drawing": {
+   "wrist_edges_px": [
+    101,
+    349
+   ],
+   "upper_arm_edges_px": [
+    130,
+    347
+   ],
+   "shoe_bottom_px": 978,
+   "jacket_rgb": [
+    230,
+    223,
+    220
+   ],
+   "navy_rgb": [
+    40,
+    46,
+    61
+   ],
+   "pants_local_rms": 8.17,
+   "orange_islands_over_15px": 10,
+   "registered_iou": 1.0,
+   "upper_arm_width_px": 218,
+   "wrist_width_px": 249
+  },
+  "aj12": {
+   "wrist_edges_px": [
+    92,
+    354
+   ],
+   "upper_arm_edges_px": [
+    107,
+    347
+   ],
+   "shoe_bottom_px": 955,
+   "jacket_rgb": [
+    227,
+    217,
+    211
+   ],
+   "navy_rgb": [
+    42,
+    49,
+    65
+   ],
+   "pants_local_rms": 7.89,
+   "orange_islands_over_15px": 9,
+   "registered_iou": 0.8125,
+   "upper_arm_width_px": 241,
+   "wrist_width_px": 263
+  },
+  "oj_core": {
+   "wrist_edges_px": [
+    92,
+    354
+   ],
+   "upper_arm_edges_px": [
+    107,
+    347
+   ],
+   "shoe_bottom_px": 955,
+   "jacket_rgb": [
+    226,
+    217,
+    211
+   ],
+   "navy_rgb": [
+    42,
+    49,
+    65
+   ],
+   "pants_local_rms": 7.9,
+   "orange_islands_over_15px": 9,
+   "registered_iou": 0.8134,
+   "upper_arm_width_px": 241,
+   "wrist_width_px": 263
+  }
+ },
+ "profile": {
+  "drawing": {
+   "wrist_edges_px": [
+    153,
+    277
+   ],
+   "upper_arm_edges_px": [
+    146,
+    324
+   ],
+   "shoe_bottom_px": 974,
+   "jacket_rgb": [
+    230,
+    223,
+    221
+   ],
+   "navy_rgb": [
+    41,
+    47,
+    62
+   ],
+   "pants_local_rms": 9.34,
+   "orange_islands_over_15px": 7,
+   "registered_iou": 1.0,
+   "upper_arm_width_px": 179,
+   "wrist_width_px": 125
+  },
+  "aj12": {
+   "wrist_edges_px": [
+    154,
+    282
+   ],
+   "upper_arm_edges_px": [
+    150,
+    316
+   ],
+   "shoe_bottom_px": 968,
+   "jacket_rgb": [
+    235,
+    225,
+    219
+   ],
+   "navy_rgb": [
+    43,
+    51,
+    67
+   ],
+   "pants_local_rms": 9.71,
+   "orange_islands_over_15px": 5,
+   "registered_iou": 0.878,
+   "upper_arm_width_px": 167,
+   "wrist_width_px": 129
+  },
+  "oj_core": {
+   "wrist_edges_px": [
+    154,
+    282
+   ],
+   "upper_arm_edges_px": [
+    150,
+    316
+   ],
+   "shoe_bottom_px": 968,
+   "jacket_rgb": [
+    234,
+    225,
+    219
+   ],
+   "navy_rgb": [
+    43,
+    51,
+    67
+   ],
+   "pants_local_rms": 9.61,
+   "orange_islands_over_15px": 5,
+   "registered_iou": 0.8809,
+   "upper_arm_width_px": 167,
+   "wrist_width_px": 129
+  }
+ },
+ "back": {
+  "drawing": {
+   "wrist_edges_px": [
+    72,
+    371
+   ],
+   "upper_arm_edges_px": [
+    98,
+    347
+   ],
+   "shoe_bottom_px": 976,
+   "jacket_rgb": [
+    230,
+    223,
+    221
+   ],
+   "navy_rgb": [
+    42,
+    48,
+    63
+   ],
+   "pants_local_rms": 7.78,
+   "orange_islands_over_15px": 6,
+   "registered_iou": 1.0,
+   "upper_arm_width_px": 250,
+   "wrist_width_px": 300
+  },
+  "aj12": {
+   "wrist_edges_px": [
+    72,
+    370
+   ],
+   "upper_arm_edges_px": [
+    92,
+    351
+   ],
+   "shoe_bottom_px": 966,
+   "jacket_rgb": [
+    194,
+    186,
+    182
+   ],
+   "navy_rgb": [
+    33,
+    39,
+    52
+   ],
+   "pants_local_rms": 7.0,
+   "orange_islands_over_15px": 7,
+   "registered_iou": 0.8313,
+   "upper_arm_width_px": 260,
+   "wrist_width_px": 299
+  },
+  "oj_core": {
+   "wrist_edges_px": [
+    72,
+    370
+   ],
+   "upper_arm_edges_px": [
+    92,
+    351
+   ],
+   "shoe_bottom_px": 966,
+   "jacket_rgb": [
+    194,
+    186,
+    182
+   ],
+   "navy_rgb": [
+    33,
+    39,
+    52
+   ],
+   "pants_local_rms": 7.0,
+   "orange_islands_over_15px": 6,
+   "registered_iou": 0.8313,
+   "upper_arm_width_px": 260,
+   "wrist_width_px": 299
+  }
+ }
+}

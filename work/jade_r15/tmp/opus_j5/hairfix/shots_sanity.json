@@ -1,0 +1,5 @@
+[
+ {"name": "q_side", "yaw": 150.0, "pitch": 0, "target": [0.0, 1.2, 0.0], "res": [1024, 1024], "ortho": 0.9, "light_yaw": 70},
+ {"name": "q_side_ns", "yaw": 150.0, "pitch": 0, "target": [0.0, 1.2, 0.0], "res": [1024, 1024], "ortho": 0.9, "light_yaw": 70, "look": {"_env": {"shadows": false}}},
+ {"name": "q_top", "yaw": 180.0, "pitch": 0, "target": [0.0, 1.2, 0.0], "res": [1024, 1024], "ortho": 0.9, "look": {"_env": {"key_pitch": 70}}}
+]

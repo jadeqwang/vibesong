@@ -1,0 +1,8 @@
+[
+ {"name": "back", "yaw": 180.0, "pitch": 0, "target": [0.0, 0.84, 0.0], "res": [1536, 2304], "ortho": 2.0},
+ {"name": "back_noshadow", "yaw": 180.0, "pitch": 0, "target": [0.0, 0.84, 0.0], "res": [1536, 2304], "ortho": 2.0, "look": {"_env": {"shadows": false}}},
+ {"name": "back_side", "yaw": 180.0, "pitch": 0, "target": [0.0, 0.84, 0.0], "res": [1536, 2304], "ortho": 2.0, "light_yaw": 50},
+ {"name": "back_side_noshadow", "yaw": 180.0, "pitch": 0, "target": [0.0, 0.84, 0.0], "res": [1536, 2304], "ortho": 2.0, "light_yaw": 50, "look": {"_env": {"shadows": false}}},
+ {"name": "mnear", "yaw": 180, "pitch": 4, "dist": 3.0, "fov": 39, "target": [0, 0.85, 0], "res": [960, 540]},
+ {"name": "mnear_noshadow", "yaw": 180, "pitch": 4, "dist": 3.0, "fov": 39, "target": [0, 0.85, 0], "res": [960, 540], "look": {"_env": {"shadows": false}}}
+]

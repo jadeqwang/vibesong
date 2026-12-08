@@ -1,0 +1,382 @@
+{
+ "front": {
+  "drawing": {
+   "shoe_px": 9633,
+   "dark_px": 2591,
+   "dark_frac": 0.269,
+   "dark_band_med_px": 9.0,
+   "dark_band_p90_px": 26.0,
+   "bottom_rim_dark": 0.756,
+   "upper_bgr_med": [
+    197,
+    200,
+    208
+   ],
+   "lowpale_bgr_med": [
+    203,
+    206,
+    214
+   ],
+   "lowpale_px": 2391,
+   "shoe_bbox": [
+    88,
+    904,
+    352,
+    971
+   ],
+   "shoe_cx": 220.7,
+   "shoe_bottom": 971
+  },
+  "aj12": {
+   "shoe_px": 10449,
+   "dark_px": 2756,
+   "dark_frac": 0.264,
+   "dark_band_med_px": 13.0,
+   "dark_band_p90_px": 24.0,
+   "bottom_rim_dark": 0.97,
+   "upper_bgr_med": [
+    167,
+    173,
+    182
+   ],
+   "lowpale_bgr_med": [
+    178,
+    184,
+    194
+   ],
+   "lowpale_px": 2534,
+   "shoe_bbox": [
+    81,
+    904,
+    371,
+    975
+   ],
+   "shoe_cx": 226.2,
+   "shoe_bottom": 975,
+   "shoe_iou": 0.657,
+   "shoe_iou_bestshift": 0.677,
+   "bestshift_dxdy": [
+    -4,
+    -2
+   ]
+  },
+  "oj_sh": {
+   "shoe_px": 10320,
+   "dark_px": 2814,
+   "dark_frac": 0.273,
+   "dark_band_med_px": 13.0,
+   "dark_band_p90_px": 24.0,
+   "bottom_rim_dark": 0.969,
+   "upper_bgr_med": [
+    195,
+    199,
+    207
+   ],
+   "lowpale_bgr_med": [
+    202,
+    205,
+    213
+   ],
+   "lowpale_px": 2481,
+   "shoe_bbox": [
+    81,
+    904,
+    371,
+    975
+   ],
+   "shoe_cx": 225.8,
+   "shoe_bottom": 975,
+   "shoe_iou": 0.656,
+   "shoe_iou_bestshift": 0.681,
+   "bestshift_dxdy": [
+    -4,
+    -4
+   ]
+  }
+ },
+ "q34": {
+  "drawing": {
+   "shoe_px": 11392,
+   "dark_px": 2716,
+   "dark_frac": 0.238,
+   "dark_band_med_px": 7.0,
+   "dark_band_p90_px": 26.0,
+   "bottom_rim_dark": 0.726,
+   "upper_bgr_med": [
+    195,
+    198,
+    206
+   ],
+   "lowpale_bgr_med": [
+    208,
+    211,
+    219
+   ],
+   "lowpale_px": 3361,
+   "shoe_bbox": [
+    74,
+    900,
+    348,
+    975
+   ],
+   "shoe_cx": 208.6,
+   "shoe_bottom": 975
+  },
+  "aj12": {
+   "shoe_px": 11205,
+   "dark_px": 2786,
+   "dark_frac": 0.249,
+   "dark_band_med_px": 10.0,
+   "dark_band_p90_px": 25.0,
+   "bottom_rim_dark": 0.922,
+   "upper_bgr_med": [
+    169,
+    174,
+    184
+   ],
+   "lowpale_bgr_med": [
+    179,
+    185,
+    195
+   ],
+   "lowpale_px": 2850,
+   "shoe_bbox": [
+    59,
+    885,
+    342,
+    955
+   ],
+   "shoe_cx": 198.6,
+   "shoe_bottom": 955,
+   "shoe_iou": 0.45,
+   "shoe_iou_bestshift": 0.589,
+   "bestshift_dxdy": [
+    6,
+    12
+   ]
+  },
+  "oj_sh": {
+   "shoe_px": 10913,
+   "dark_px": 2850,
+   "dark_frac": 0.261,
+   "dark_band_med_px": 10.0,
+   "dark_band_p90_px": 25.0,
+   "bottom_rim_dark": 0.919,
+   "upper_bgr_med": [
+    195,
+    199,
+    207
+   ],
+   "lowpale_bgr_med": [
+    203,
+    206,
+    214
+   ],
+   "lowpale_px": 2759,
+   "shoe_bbox": [
+    59,
+    885,
+    342,
+    955
+   ],
+   "shoe_cx": 199.3,
+   "shoe_bottom": 955,
+   "shoe_iou": 0.458,
+   "shoe_iou_bestshift": 0.591,
+   "bestshift_dxdy": [
+    6,
+    12
+   ]
+  }
+ },
+ "profile": {
+  "drawing": {
+   "shoe_px": 7234,
+   "dark_px": 1263,
+   "dark_frac": 0.175,
+   "dark_band_med_px": 5.0,
+   "dark_band_p90_px": 11.0,
+   "bottom_rim_dark": 0.668,
+   "upper_bgr_med": [
+    208,
+    210,
+    219
+   ],
+   "lowpale_bgr_med": [
+    221,
+    224,
+    231
+   ],
+   "lowpale_px": 2404,
+   "shoe_bbox": [
+    101,
+    907,
+    298,
+    971
+   ],
+   "shoe_cx": 188.0,
+   "shoe_bottom": 971
+  },
+  "aj12": {
+   "shoe_px": 8190,
+   "dark_px": 1259,
+   "dark_frac": 0.154,
+   "dark_band_med_px": 6.0,
+   "dark_band_p90_px": 11.0,
+   "bottom_rim_dark": 0.825,
+   "upper_bgr_med": [
+    173,
+    179,
+    190
+   ],
+   "lowpale_bgr_med": [
+    184,
+    191,
+    201
+   ],
+   "lowpale_px": 2800,
+   "shoe_bbox": [
+    79,
+    902,
+    267,
+    968
+   ],
+   "shoe_cx": 161.4,
+   "shoe_bottom": 968,
+   "shoe_iou": 0.596,
+   "shoe_iou_bestshift": 0.759,
+   "bestshift_dxdy": [
+    22,
+    4
+   ]
+  },
+  "oj_sh": {
+   "shoe_px": 7664,
+   "dark_px": 1245,
+   "dark_frac": 0.162,
+   "dark_band_med_px": 6.0,
+   "dark_band_p90_px": 11.0,
+   "bottom_rim_dark": 0.819,
+   "upper_bgr_med": [
+    201,
+    204,
+    214
+   ],
+   "lowpale_bgr_med": [
+    209,
+    212,
+    221
+   ],
+   "lowpale_px": 2552,
+   "shoe_bbox": [
+    79,
+    909,
+    267,
+    968
+   ],
+   "shoe_cx": 164.1,
+   "shoe_bottom": 968,
+   "shoe_iou": 0.623,
+   "shoe_iou_bestshift": 0.761,
+   "bestshift_dxdy": [
+    22,
+    4
+   ]
+  }
+ },
+ "back": {
+  "drawing": {
+   "shoe_px": 5182,
+   "dark_px": 1626,
+   "dark_frac": 0.314,
+   "dark_band_med_px": 7.0,
+   "dark_band_p90_px": 14.0,
+   "bottom_rim_dark": 0.724,
+   "upper_bgr_med": [
+    182,
+    186,
+    195
+   ],
+   "lowpale_bgr_med": [
+    187,
+    191,
+    200
+   ],
+   "lowpale_px": 1002,
+   "shoe_bbox": [
+    81,
+    930,
+    353,
+    973
+   ],
+   "shoe_cx": 217.6,
+   "shoe_bottom": 973
+  },
+  "aj12": {
+   "shoe_px": 4977,
+   "dark_px": 1557,
+   "dark_frac": 0.313,
+   "dark_band_med_px": 8.0,
+   "dark_band_p90_px": 13.0,
+   "bottom_rim_dark": 0.961,
+   "upper_bgr_med": [
+    158,
+    162,
+    171
+   ],
+   "lowpale_bgr_med": [
+    151,
+    156,
+    164
+   ],
+   "lowpale_px": 890,
+   "shoe_bbox": [
+    78,
+    924,
+    365,
+    966
+   ],
+   "shoe_cx": 219.3,
+   "shoe_bottom": 966,
+   "shoe_iou": 0.526,
+   "shoe_iou_bestshift": 0.703,
+   "bestshift_dxdy": [
+    2,
+    6
+   ]
+  },
+  "oj_sh": {
+   "shoe_px": 4969,
+   "dark_px": 1544,
+   "dark_frac": 0.311,
+   "dark_band_med_px": 8.0,
+   "dark_band_p90_px": 13.0,
+   "bottom_rim_dark": 0.958,
+   "upper_bgr_med": [
+    179,
+    181,
+    188
+   ],
+   "lowpale_bgr_med": [
+    172,
+    174,
+    180
+   ],
+   "lowpale_px": 901,
+   "shoe_bbox": [
+    78,
+    925,
+    365,
+    966
+   ],
+   "shoe_cx": 219.6,
+   "shoe_bottom": 966,
+   "shoe_iou": 0.526,
+   "shoe_iou_bestshift": 0.703,
+   "bestshift_dxdy": [
+    2,
+    6
+   ]
+  }
+ }
+}

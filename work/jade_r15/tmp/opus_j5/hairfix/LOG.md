@@ -1,0 +1,5 @@
+- start: exploring
+- repro: shots_back.json (motion back cam + zoom + body4 back); diag glbs with hair collapsed
+- finding: hair never brighter than bare jacket (0 px); hair casts ~no shadow (0 px motion cam, 4 px side light); white = lit jacket yoke (240-248) between cut tips
+- viewer-copy experiment (tmp/hairfix_godot, env HF_HAIRSHADOW=1): shadow-only alpha-scissor twin of hair; rendering
+- done: cause = lit jacket yoke + no cast shadows (viewer); no hair fix made; report in HAIRFIX.md

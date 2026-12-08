@@ -1,0 +1,5 @@
+- 15:40 shoes: start, baseline render aj12 -> shoes/render_aj12
+- 15:45 metrics script shoes/measure_shoes.py (drawing shoe mask = warm-vs-neutral bg, shadow excluded). aj12: shoe IoU f/q/p/b .657/.450/.596/.526; upper render ~30 levels darker than drawing; dark band similar median; sole ledge ~7mm proud of upper
+- 15:49 variants: c (colour lift) wins colour (upper front 167->194 vs drawing 197), IoU unchanged; cs (angular-max sole pull-in, mean 9mm) loses IoU ~.01; --lugs (black 24) no measurable effect. testing cs2 (convex-hull pull-in, mean 4.4mm)
+- 16:02 cs2 (hull pull-in) also loses IoU slightly -> sole pull-in off by default (--sole-in). ct (colour + toe box height x0.8 in front 30%): profile IoU .596->.617, q34 .450->.455, front/back flat. testing ct7 (x0.7)
+- 16:03 DONE oj_sh = colour lift + toe x0.7. build/oj_sh.glb, SHOES.md written. IoU f/q/p/b .656/.458/.623/.526 (aj12 .657/.450/.596/.526); upper colour within 2-7 levels of drawing

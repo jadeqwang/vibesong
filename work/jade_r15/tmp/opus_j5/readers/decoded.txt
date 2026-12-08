@@ -1,0 +1,40 @@
+r1 handE q34 base|cand TIE -> tie 
+r1 handE q34 cand|base TIE -> tie 
+r1 handE front cand|base TIE -> tie 
+r1 handE front base|base TIE -> tie CONTROL
+r1 handE back base|cand TIE -> tie 
+r1 handE profile base|cand TIE -> tie 
+r1 handE front cand|base TIE -> tie 
+r1 patch profile cand|base LEFT -> cand 
+r1 patch front base|cand RIGHT -> cand 
+r1 patch q34 cand|base LEFT -> cand 
+r1 patch front base|base LEFT -> base CONTROL
+r1 shoes front base|cand RIGHT -> cand 
+r1 shoes front base|base TIE -> tie CONTROL
+r1 shoes back cand|base TIE -> tie 
+r1 shoes q34 base|cand RIGHT -> cand 
+r1 shoes profile base|cand LEFT -> base 
+r1 cuff back cand|base TIE -> tie 
+r1 cuff front cand|base TIE -> tie 
+r1 cuff back base|base TIE -> tie CONTROL
+r1 cuff back cand|base LEFT -> cand 
+r2 handE back cand|base TIE -> tie 
+r2 handE q34 base|cand TIE -> tie 
+r2 handE q34 cand|base TIE -> tie 
+r2 handE front base|cand TIE -> tie 
+r2 handE front cand|cand TIE -> tie CONTROL
+r2 handE profile cand|base TIE -> tie 
+r2 handE front base|cand TIE -> tie 
+r2 patch q34 base|cand LEFT -> base 
+r2 patch profile base|cand LEFT -> base 
+r2 patch front cand|base LEFT -> cand 
+r2 patch front cand|cand LEFT -> cand CONTROL
+r2 shoes q34 cand|base LEFT -> cand 
+r2 shoes profile cand|base LEFT -> cand 
+r2 shoes back cand|cand TIE -> tie CONTROL
+r2 shoes back base|cand TIE -> tie 
+r2 shoes front cand|base LEFT -> cand 
+r2 cuff back base|cand RIGHT -> cand 
+r2 cuff front cand|cand TIE -> tie CONTROL
+r2 cuff back base|cand TIE -> tie 
+r2 cuff front base|cand TIE -> tie 
