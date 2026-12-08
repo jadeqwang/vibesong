@@ -32,7 +32,7 @@ for sg, nm in ((1, 'L'), (-1, 'R')):
     rk = RT[ki].mean()
     for i in range(ki - 1, -1, -1): RT[i] = np.maximum(RB[i] + 0.010, rk * P['hem_scale'] + 0.25 * (RT[i] - RT[i].mean()))
     for i in range(ki + 1, len(zs)): RT[i] = np.maximum(RT[i], RT[i - 1] - 0.004)   # thigh widens smoothly to the knee radius
-    RT = gaussian_filter(RT, (1.2, 1.0), mode=('nearest', 'wrap'))
+    RT = gaussian_filter(RT, (2.5, 1.5), mode=('nearest', 'wrap'))   # j2: lumpy legs
     m = JV[(np.sign(X[JV, 0]) == sg) & (X[JV, 2] < P['crotch_z'] - 0.03)]
     z = X[m, 2]; ccx = np.interp(z, zs, cx); ccy = np.interp(z, zs, cy)
     ang = np.arctan2(X[m, 1] - ccy, X[m, 0] - ccx)
@@ -48,4 +48,13 @@ for sg, nm in ((1, 'L'), (-1, 'R')):
     # hem drops a little at the back (rests on the heel counter) and the bottom 4 cm compresses toward the fold
     X[m, 2] = np.where(hz < 0.04, z - P['hem_drop'] * (1 - hz / 0.04) * np.clip(np.sin(ang), 0, 1), z)
     info[nm] = dict(verts=int(len(m)), knee_r_mm=round(float(rk * 1000), 1), max_move_mm=round(float(np.abs(rn - r0).max() * 1000), 1))
+# Taubin smoothing of the jeans legs (boundary loops fixed) to remove the remaining wrinkle lumps
+from scipy.sparse import csr_matrix
+SFl = [list(map(int, f)) for f in S['SF']]; n = len(X); e = np.array([(a, b) for f in SFl for a, b in zip(f, f[1:] + f[:1])])
+A = csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)); A = ((A + A.T) > 0).astype(float); deg = np.maximum(A.sum(1).A1, 1)
+ed = np.sort(e, 1); u, c = np.unique(ed, axis=0, return_counts=True); bnd = np.zeros(n, bool); bnd[np.unique(u[c == 1])] = True
+fix = bnd | (lab == shirt) | (X[:, 2] > P['crotch_z'] - 0.02)
+for it in range(int(P.get('taubin', 10))):
+    for lam in (0.55, -0.57):
+        L = (A @ X) / deg[:, None] - X; X[~fix] += lam * L[~fix]
 S['X'] = X; np.savez(OUT, **S); print('STRAIGHT', info)

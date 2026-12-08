@@ -162,7 +162,10 @@ if 'hide=0' not in sys.argv:
         T3 = np.array([(f[0], f[k], f[k + 1]) for f in Fc for k in range(1, len(f) - 1)])
         cm = trimesh.Trimesh(Xc, T3, process=False); bm = trimesh.Trimesh(Bv, GF, process=False)
         ed = np.sort(cm.edges, 1); u, c = np.unique(ed, axis=0, return_counts=True); bnd = np.unique(u[c == 1])
-        cp, d, t = trimesh.proximity.closest_point(cm, Bv)
+        if len(Xc) and Xc[:, 2].max() < 0.3:   # shoes (xmc80: 12k-face scan sneaker): query only points near them, far points would make every face a candidate
+            near = Bv[:, 2] < Xc[:, 2].max() + 0.06; cp = Bv + 1.0; d = np.full(len(Bv), 1.0); t = np.zeros(len(Bv), int)
+            cp[near], d[near], t[near] = trimesh.proximity.closest_point(cm, Bv[near])
+        else: cp, d, t = trimesh.proximity.closest_point(cm, Bv)
         inside = (((cp - Bv) * bm.vertex_normals).sum(1) > -0.002) | (((cp - Bv) * cm.face_normals[t]).sum(1) > -0.002)
         db = cKDTree(Xc[bnd]).query(Bv)[0]
         thr = np.where((G[:, 2] > 1.25) & (G[:, 1] > -0.02) & (np.abs(G[:, 0]) < 0.15), min(margin, 0.015), margin)   # the neckline is covered by the collar (|x| < .15: in the T-proxy the forearms are at z 1.27 too -> holes below the cuffs)

@@ -11,7 +11,14 @@ D = '/home/jade/Documents/vibesong/work/max_r1/tmp/collab_clothes'
 BODY, OUT, OTEX = sys.argv[1:4]; KW = dict(a.split('=', 1) for a in sys.argv[4:])
 LEN = float(KW.get('len', 0.27)); WS = float(KW.get('wid_s', 1.0)); SOLE_ADD = float(KW.get('sole_add', 0.010))
 DROP = float(KW.get("drop", 0.040)); BACK = float(KW.get("back", 0.012)); CLEAR = float(KW.get("clear", 0.004))
-s = trimesh.load(f'{D}/shoe_lib/pp_shoes/model.glb').to_geometry()
+SRC = KW.get('src', f'{D}/shoe_lib/pp_shoes/model.glb'); SINGLE = int(KW.get('single', 0)); TEXIN = KW.get('tex', '')
+s = trimesh.load(SRC).to_geometry()
+if s.visual is None or getattr(s.visual, 'uv', None) is None:      # untextured glb (decimated sneaker): read TEXCOORD_0 directly
+    sys.path.insert(0, f'{D}/torso/tools'); from xmc_glb import GLB as _G
+    _g = _G(SRC); _pr = _g.J['meshes'][0]['primitives'][0]
+    s = trimesh.Trimesh(s.vertices, _g.get(_pr['indices']).reshape(-1, 3), process=False)   # node transforms applied by trimesh, same vertex order
+    _uv = _g.get(_pr['attributes']['TEXCOORD_0']).astype(float); _uv[:, 1] = 1 - _uv[:, 1]   # glTF v-down -> trimesh v-up
+    s.visual = trimesh.visual.TextureVisuals(uv=_uv)
 V0 = np.stack([s.vertices[:, 0], -s.vertices[:, 2], s.vertices[:, 1]], 1)          # glTF -> Blender frame (z up)
 F0 = s.faces; UV0 = s.visual.uv
 # split the pair: faces grouped by connected components, components clustered by their centroid along the pair axis
@@ -19,10 +26,15 @@ cc = trimesh.graph.connected_components(s.face_adjacency, nodes=np.arange(len(F0
 fc = V0[F0].mean(1); pa = int(np.argmax(np.ptp(fc[:, :2], 0) * [1, 1]))
 cen = np.array([fc[c].mean(0) for c in cc]); size = np.array([len(c) for c in cc])
 pa = 1 if np.ptp(cen[:, 0]) < np.ptp(cen[:, 1]) else 0                               # pair separated across the length axis
+if SINGLE: pa = 1 if np.ptp(V0[:, 0]) > np.ptp(V0[:, 1]) else 0                     # one shoe: lateral = the shorter ground axis
 la = 1 - pa                                                                          # length axis
 mid = np.median(cen[:, pa]); side = np.zeros(len(F0), int)
 for c, ce in zip(cc, cen): side[c] = int(ce[pa] > mid)
-fshoe = np.flatnonzero(side == 0)                                                    # one shoe; the other foot gets its mirror
+fshoe = np.arange(len(F0)) if SINGLE else np.flatnonzero(side == 0)
+if SINGLE and int(KW.get('min_cc', 0)):   # drop floating scan crumbs (decimated sneaker: ~1.2k tiny components)
+    _mm = trimesh.Trimesh(V0.copy(), F0.copy(), process=False); _mm.merge_vertices(digits_vertex=5)   # connectivity by position (UV seams split verts)
+    _cc = trimesh.graph.connected_components(_mm.face_adjacency, nodes=np.arange(len(F0)), min_len=1)
+    big = np.concatenate([c for c in _cc if len(c) >= int(KW['min_cc'])]); fshoe = np.sort(big); print('MIN_CC kept faces', len(fshoe), 'of', len(F0))                                                    # one shoe; the other foot gets its mirror
 vs = np.unique(F0[fshoe]); remap = -np.ones(len(V0), int); remap[vs] = np.arange(len(vs))
 SV = V0[vs]; SFc = remap[F0[fshoe]]; SUVc = UV0[F0[fshoe]]
 # shoe frame: length axis la; toe = the lower end (collar/heel end is taller)
@@ -37,7 +49,7 @@ fu = SUVc.mean(1); fcell = (fu[:, 0] > 0.5).astype(int) + 2 * (fu[:, 1] > 0.5).a
 g = GLB(BODY); pr = g.J['meshes'][0]['primitives'][0]
 Pg = g.get(pr['attributes']['POSITION']).astype(float); G = np.stack([Pg[:, 0], -Pg[:, 2], Pg[:, 1]], 1)
 GF = g.get(pr['indices']).reshape(-1, 3); gb = trimesh.Trimesh(G, GF, process=False)
-out_X, out_F, out_UV, info = [], [], [], dict(source='Shoes by Poly by Google, CC-BY 3.0, poly.pizza/m/0ASn5OTnrkz', len=LEN, scale=round(k0, 5))
+out_X, out_F, out_UV, info = [], [], [], dict(source=KW.get('credit', 'Shoes by Poly by Google, CC-BY 3.0, poly.pizza/m/0ASn5OTnrkz'), len=LEN, scale=round(k0, 5))
 for sg, nm in ((1, 'L'), (-1, 'R')):
     fm = (G[:, 2] < 0.10) & (np.sign(G[:, 0]) == sg) & (np.abs(G[:, 0]) > 0.02)
     P = G[fm]; c2 = P[:, :2].mean(0); U_, S_, Vt = np.linalg.svd(P[:, :2] - c2, full_matrices=False); d = Vt[0]
@@ -47,7 +59,7 @@ for sg, nm in ((1, 'L'), (-1, 'R')):
     best = None
     for mir in (1, -1):
         q = Q.copy(); q[:, 1] *= mir
-        q = q * k0; q[:, 1] *= WS
+        q = q * k0; q[:, 1] *= WS; q[:, 2] *= float(KW.get('ht_s', 1.0))
         X = np.zeros_like(q)
         base = heel - d * BACK
         X[:, :2] = base[None] + q[:, :1] * d[None] + q[:, 1:2] * lat[None] + (fl.min() + fl.max()) / 2 * lat[None] * 0
@@ -84,6 +96,8 @@ X = np.vstack(out_X); SF = np.vstack(out_F); SUV = np.vstack(out_UV)
 lab = np.zeros(len(X), int)
 np.savez(OUT, X=X, lab=lab, SF=np.array([list(f) for f in SF], dtype=object), SUV=np.array([u for u in SUV], dtype=object), keep=np.arange(len(SF)))
 # texture: palette cells re-painted cream (drawing shoe ~RGB 213,199,188); sole a lighter cream, laces/white panel lightest
+if TEXIN:
+    import shutil; shutil.copy(TEXIN, OTEX); print('LIBSHOE', info); sys.exit(0)
 tex = np.zeros((256, 256, 3), np.uint8)                       # image rows: top = v 1
 C = {0: (222, 210, 199), 1: (211, 197, 186), 2: (209, 196, 185), 3: (228, 219, 208)}   # RGB per cell (u>.5)+2(v>.5)
 for c, rgb in C.items():

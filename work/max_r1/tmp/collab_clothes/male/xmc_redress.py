@@ -50,6 +50,9 @@ if 'glb2base' in MBn.files:
 else:
     orig = MBn['idx'][MBn['F']]                        # MaxBody rows (pre-tex order) -> original glb triangles
     assert len(Fm) == len(orig); km = ~np.isin(keyf(orig), hidden)
+import os as _os
+if _os.environ.get('XMC_HIDE_BELOW'):   # xmc84: MaxBody foot tris whose triangulation diagonal differs from the glb Body (no triple match) -> hide by height inside the shoes
+    _Pm = g.get(mbm['attributes']['POSITION']); km &= ~(_Pm[Fm][:, :, 1].max(1) < float(_os.environ['XMC_HIDE_BELOW']))
 shrink(mbm, Fm[km])
 print('Body tris %d -> %d, MaxBody %d -> %d' % (len(Fb), kb.sum(), len(Fm), km.sum()))
 tmp = OUT + '.tmp.glb'; g.save(tmp); ga.append(tmp, OUT, gar, images=ims); import os; os.remove(tmp); print('REDRESS ->', OUT)

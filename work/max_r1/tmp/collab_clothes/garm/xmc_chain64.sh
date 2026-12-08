@@ -10,6 +10,6 @@ $PY garm/xmc_symm.py garm/xmc_suit_str_$T.npz garm/xmc_suit_sym_$T.npz
 $PY garm/xmc_takein.py $B garm/xmc_suit_sym_$T.npz garm/xmc_suit_take_$T.npz
 $PY garm/xmc_cuff.py garm/xmc_suit_take_$T.npz garm/xmc_suit_cuff_$T.npz
 $PY garm/xmc_tex.py garm/xmc_suit_cuff_$T.npz garm/tex yoke_z=1.225 period=0.029 slx=0.25
-$PY garm/xmc_dress.py $B garm/xmc_suit_cuff_$T.npz ${SHOES:-garm/xmc_shoes_lib63.npz} build/${T}T.glb shoetex=$D/garm/tex/xmc_shoes_lib_diffuse.png hidefoot=0.065
+$PY garm/xmc_dress.py $B garm/xmc_suit_cuff_$T.npz ${SHOES:-garm/xmc_shoes_lib63.npz} build/${T}T.glb shoetex=${SHOETEX:-$D/garm/tex/xmc_shoes_lib_diffuse.png} hidefoot=${HIDEFOOT:-0.065} ${DRESS_ARGS:-}
 $PY male/xmc_redress.py neck_fable/build/xmn10.glb build/xmn10_adapt.npz build/xmn10T_skin.npz build/${T}T.glb build/$T.glb
 echo CHAIN_OK $T

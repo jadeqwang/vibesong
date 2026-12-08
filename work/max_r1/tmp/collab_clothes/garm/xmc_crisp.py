@@ -92,10 +92,13 @@ if len(CV) and P.get('newcollar', 1):
     phiN = np.arctan2(X[NL, 1] - ncy, X[NL, 0] - ncx)
     # collar span: everything except the front opening; front = -y = phi -90 deg. Unwrap from the front.
     rel = (phiN + np.pi / 2) % (2 * np.pi)                     # 0 at the front centre, increasing toward +x... around
-    o = np.argsort(rel); rel, NLs = rel[o], NL[o]
+    o = np.argsort(rel); rel, NLs = rel[o], NL[o]; print('NL_REL_DEG', np.degrees(rel.min()).round(1), np.degrees(rel.max()).round(1))
     gap = np.radians(P.get('gap_deg', 26))                      # front opening (top buttons open)
     K = 64; rs = np.linspace(max(gap / 2, rel.min()), min(2 * np.pi - gap / 2, rel.max()), K)
     Bx = np.interp(rs, rel, X[NLs, 0], period=2 * np.pi); By = np.interp(rs, rel, X[NLs, 1], period=2 * np.pi); Bz = np.interp(rs, rel, X[NLs, 2], period=2 * np.pi)
+    if P.get('base_smooth', 0):
+        for it_ in range(int(P['base_smooth'])):
+            for A_ in (Bx, By, Bz): A_[1:-1] = 0.5 * A_[1:-1] + 0.25 * (A_[:-2] + A_[2:])
     phi = rs - np.pi / 2
     def neck_r(phi, z):
         o_ = np.stack([np.full_like(phi, ncx), np.full_like(phi, ncy), z], 1); d = np.stack([np.cos(phi), np.sin(phi), 0 * phi], 1)
@@ -105,9 +108,11 @@ if len(CV) and P.get('newcollar', 1):
             if len(h): out[k] = np.linalg.norm(h[:, :2] - o_[k, :2], axis=1).min()
         return out
     front = np.cos(rs / 2) ** 2                                  # 1 at the opening, 0 at the back centre
+    if P.get('front_mode', 0):   # 3c xmc72: the neckline covers rel ~128..227 deg about this neck centre, so cos(rs/2)^2 stays ~.2 at the ends;
+        uu = np.abs(np.arange(K) - (K - 1) / 2) / ((K - 1) / 2); front = np.sin(uu * np.pi / 2) ** 2   # normalised: 1 at the collar ends
     rB = np.hypot(Bx - ncx, By - ncy)
     rN = np.maximum(neck_r(phi, Bz + 0.02) + 0.006, rB - 0.004)
-    hs = P['stand_h'] * (1 - 0.45 * front)
+    hs = P['stand_h'] * (1 - P.get('stand_front', 0.45) * front)
     back = (1 - front) ** 2
     hs = np.clip(hs + back * np.clip(P.get('neck_z', 1.372) + 0.75 * hs - (Bz + hs), 0, None), 0, 0.06)   # at the back the stand reaches up the neck
     drop = P['leaf_drop_back'] + (P['leaf_drop_front'] - P['leaf_drop_back']) * front ** 2
@@ -119,21 +124,46 @@ if len(CV) and P.get('newcollar', 1):
     shm = trimesh.Trimesh(X, T3, process=False)
     def to_surf(tgt):
         cpp, dd_, tt_ = trimesh.proximity.closest_point(shm, tgt); nrm = shm.face_normals[tt_]
-        outw = np.sign((((cpp - [ncx, ncy, 0]) * [1, 1, 0]) * nrm).sum(1))[:, None]; return cpp + 0.003 * nrm * outw, dd_
+        outw = np.sign((((cpp - [ncx, ncy, 0]) * [1, 1, 0]) * nrm).sum(1))[:, None]; return cpp + P.get('leaf_off', 0.003) * nrm * outw, dd_
     Ftop = np.stack([ncx + (rN + 0.005) * np.cos(phi), ncy + (rN + 0.005) * np.sin(phi), Bz + hs], 1)
     Eraw = np.stack([ncx + (rN + P.get('leaf_out', 0.03)) * np.cos(phi), ncy + (rN + P.get('leaf_out', 0.03)) * np.sin(phi), Bz - drop], 1)
+    # 3c xmc72: front leaves spread out sideways over the chest (drawing: both points fold down and lie flat, pointing outward)
+    spr = P.get('leaf_spread', 0.0) * front ** 2; sx = np.sign(np.cos(phi) + 1e-9)
+    Eraw[:, 0] += sx * spr; Eraw[:, 1] -= P.get('leaf_fwd', 0.0) * front ** 2
     E, _ = to_surf(Eraw); Dl = E - Ftop; Dl /= np.linalg.norm(Dl, axis=1, keepdims=True)
     Lleaf = P.get('leaf_len', 0.026) + P.get('tip_len', 0.034) * front ** 4   # short leaf round the back/sides (judges j2: shoulder 'epaulet' flaps), points only at the front
+    # 3c xmc72: collar points fold DOWN onto the chest: near the opening the leaf aims at a tip target on the front panel
+    # (tip_drop below the neckline, tip_side outward); blended in with weight front**tip_pow (0 = old behaviour)
+    LV = Dl * Lleaf[:, None]
+    if P.get('tip_drop', 0) > 0:
+        sx2 = np.sign(Bx - ncx); Tt = np.stack([Bx + sx2 * P.get('tip_side', 0.015), By - P.get('tip_fwd2', 0.0), Bz - P['tip_drop']], 1)
+        # front surface by ray along -y from behind (closest-point snapping from inside the torso landed on inner faces)
+        o3 = Tt.copy(); o3[:, 1] = 0.2; loc3, ri3, ti3 = shm.ray.intersects_location(o3, np.tile([0, -1.0, 0], (len(o3), 1)), multiple_hits=True)
+        for k3 in range(len(Tt)):
+            h3 = loc3[ri3 == k3]
+            if len(h3): Tt[k3] = h3[np.argmin(h3[:, 1])] + [0, -P.get('leaf_off', 0.003), 0]
+        wt = (front ** P.get('tip_pow', 6))[:, None]
+        LV = (1 - wt) * LV + wt * (Tt - Ftop)
     for t in np.linspace(0, 1, 6)[1:]:
-        tgt = Ftop + Dl * (Lleaf * t)[:, None]; on, dd_ = to_surf(tgt)
+        tgt = Ftop + LV * t; on, dd_ = to_surf(tgt)
         pt_ = np.where((dd_ < P.get('surf_d', 0.02))[:, None], on, tgt)
-        rows.append((np.hypot(pt_[:, 0] - ncx, pt_[:, 1] - ncy), pt_[:, 2]))
+        rows.append(pt_ if P.get('front_mode', 0) else (np.hypot(pt_[:, 0] - ncx, pt_[:, 1] - ncy), pt_[:, 2]))   # xmc72: keep full 3D (the (r,z) form lost the tips' sideways/forward offset)
     # the leaf points: extend the last ring forward/down at the two ends
     V = []; 
-    for (rr, zz) in rows: V.append(np.stack([ncx + rr * np.cos(phi), ncy + rr * np.sin(phi), zz], 1))
+    for row in rows:
+        if isinstance(row, np.ndarray): V.append(row); continue
+        rr, zz = row; V.append(np.stack([ncx + rr * np.cos(phi), ncy + rr * np.sin(phi), zz], 1))
     V = np.array(V)                                              # (R, K, 3)
+    if P.get('leaf_smooth', 0):   # xmc72: tame crumpled leaves - smooth every leaf row along the collar (k) and down the leaf (rows), ends pinned
+        nst = 4
+        for it_ in range(int(P['leaf_smooth'])):
+            Vs = V.copy(); Vs[nst:, 1:-1] = 0.5 * V[nst:, 1:-1] + 0.25 * (V[nst:, :-2] + V[nst:, 2:])
+            Vs[nst:-1] = 0.5 * Vs[nst:-1] + 0.25 * (Vs[nst - 1:-2] + Vs[nst + 1:]); V = Vs
+        for r_ in range(nst, V.shape[0]):   # leaf stays outside the stand by leaf_off
+            q = V[r_] - [ncx, ncy, 0]; rq = np.hypot(q[:, 0], q[:, 1]); rmin = np.hypot(V[nst - 1, :, 0] - ncx, V[nst - 1, :, 1] - ncy) + P.get('leaf_off', 0.003)
+            sc = np.maximum(rmin / np.maximum(rq, 1e-6), 1); V[r_, :, 0] = ncx + q[:, 0] * sc; V[r_, :, 1] = ncy + q[:, 1] * sc
     pt = np.exp(-((np.arange(K) - 0) / 3.0) ** 2) + np.exp(-((np.arange(K) - (K - 1)) / 3.0) ** 2)
-    V[-1, :, 2] -= 0.012 * pt; V[-1, :, 1] -= 0.008 * pt
+    V[-1, :, 2] -= 0.012 * pt; V[-1, :, 1] -= P.get('tip_fwd', 0.008) * pt
     nR = V.shape[0]; base = len(X)
     Xn = np.concatenate([X, V.reshape(-1, 3)]); idx = lambda r_, k: base + r_ * K + k
     newF = []

@@ -1,0 +1,26 @@
+{
+ "strap_rest_length_m": 1.0785221063346935,
+ "design_path_length_m": 1.1234605274319724,
+ "sim_s": 6,
+ "guitar_mass_kg": 3.6000001430511475,
+ "guitar_origin_disp_mm": 13.793494115773441,
+ "headstock_disp_mm": 46.22005084494634,
+ "guitar_rot_deg": 3.8505789191650757,
+ "final_linvel_mm_s": 0.011954640452690195,
+ "final_angvel_deg_s": 0.026247868483706867,
+ "strap_max_contact_depth_mm": 5.12495543807745,
+ "guitar_max_contact_depth_mm": 0.09078516450244933,
+ "joint_gap_mm": [
+  0.005217162381299161,
+  5.202470003531099e-05
+ ],
+ "physcheck": {
+  "ribbon_min_signed_mm": 2.4,
+  "ribbon_inside_n": 0,
+  "settled_chain_centre_min_mm": 0.7,
+  "settled_capsule_surface_min_mm": -2.8,
+  "settled_chain_inside_n": 0
+ },
+ "guitar_back_to_shirt_min_gap_mm": 2.6,
+ "settings": "Rapier 0.21 (@dimforge/rapier3d-compat), dt 1/960, 32 solver iterations, strap = 40 capsules r 3.5 mm + spherical joints, guitar 3.6 kg convex hulls, torso = 233 convex cells of the posed clothes, friction 0.6, strap only (hands off), shrink K=0.96"
+}

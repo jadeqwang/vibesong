@@ -216,3 +216,24 @@ Jade: neck abnormally long + shoulders below the turnaround's. Standard practice
   xmc70 drawn collar: unmasked 37/39 (.071/.083), MASKED 39/39 (q34 .0508/.0539, front .0377).
   Head drawings head_q34_l/r DO show collar cloth in rows 660-700 (cloth fraction ~ ours) -> no disagreement with body_turn.
 - xmc70 = current candidate (drawn collar, straight jeans). Sheet audit/xmc70_jade_sheet.jpg.
+### 3c update 8 (12-07 night): coordinator notes on xmc70 + sneakers + guitar -> candidate build/xmc84.glb
+- COLLAR (far leaf stood up; back band high): root cause = crisp's `front` weight cos(rs/2)^2 stayed ~.2 at the collar ends (neckline spans
+  rel 128-227 deg about the chin-biased neck centre), and leaf rows were stored as (radius, z) so any sideways/forward offset was lost.
+  crisp new params: front_mode=1 (front normalised along the collar: 1 at both ends), rows kept in 3D, tip_drop/tip_side/tip_pow
+  (points aim at a target on the FRONT panel found by a -y ray; closest-point snapping from inside the torso hit inner faces),
+  leaf_off, leaf_smooth (smooth leaf rows along k and down, leaf kept outside the stand), base_smooth, stand_front.
+  xmc84 crisp: "front_mode=1 neck_z=1.35 stand_front=0.5 leaf_off=0.008 surf_d=0.008 base_smooth=4 tip_drop=0.055 leaf_smooth=12 tip_pow=5 tip_side=0.03" (lapel none).
+  Back band lower/narrower via neck_z 1.35 (was 1.372). CPU collar preview: tools_local/collar_view.py BODY_T OUT.png A.npz [B.npz..].
+- JEANS halfway xmc68<->xmc70: STR_ARGS "ease_knee=0.0155 ease_thigh=0.011 hem_scale=0.99 hem_drop=0.035 break_amp=0.008".
+- SNEAKERS: "White Sneakers" by Trinh Nguyen, CC-BY-4.0 (dl/sneakers/x, credit in docs/credits_models.md, CREDIT REQUIRED).
+  garm/xmc_sk_decimate.py (CPU Blender) 40.7k -> 6k tris -> shoe_lib/sk_white/sk_dec6k.glb; garm/xmc_sk_tex.py: 8k albedo -> 2048,
+  red heel stripe / leopard panel / dark prints inpainted (sat>40 or dark), toned cream RGB 214/199/188 keeping scan detail (floor .72)
+  -> garm/tex/xmc_shoes_sk_diffuse.png. libshoe new opts: src= single=1 tex= ht_s= (0.85) min_cc= credit=; its=0 (no clearance push:
+  it crumpled the toe; the foot is hidden instead). glTF v flipped for raw TEXCOORD. -> garm/xmc_shoes_sk63.npz.
+  Chain env: SHOES=garm/xmc_shoes_sk63.npz SHOETEX=garm/tex/xmc_shoes_sk_diffuse.png DRESS_ARGS="shoe_crease=0" HIDEFOOT=0.13 XMC_HIDE_BELOW=0.10
+  (redress: MaxBody foot tris whose quad diagonal differs from the glb Body never matched the hide triples -> skin flecks over the laces).
+  dress: shoe coverage query limited to points near the shoes (12k-face shoe -> trimesh MemoryError otherwise).
+- GUITAR (helper, guitar/NOTES.md): guitar/build/xmg1.glb on xmc70; xmg_append.py BUILD POSE OUT strap=; Rapier strap check settles
+  (phys/xmg1_phys_summary.json); 110 neck folds = pre-existing head chin/lip tris entering xmn_folds' fixed box when the head pitches (0 new
+  from the pose) -> audit fix, not Fable. xmg2 = xmc84 + guitar.
+- audit/xmc_full_audit.sh TAG (body/feet/turn/rom/scored + id render + unmasked/masked cells + audit/xmc_headproof.py pixel proof).
