@@ -1,0 +1,22 @@
+{
+  "reader_1": {
+    "R1": ["RIGHT","Raised bun, two visible shafts, locks past jaw."],
+    "R2": ["LEFT","Both tips visible below the bun in back."],
+    "R3": ["SAME","Same outline, pencil lengths and cheek locks."],
+    "R4": ["RIGHT","Raised central bun and fuller jaw locks."],
+    "R5": ["RIGHT","Rounded bun between pencils, locks reach neck."],
+    "R6": ["LEFT","Bun distinct above swept hair, near lock longer."],
+    "R7": ["LEFT","Both cap colors visible, near lock below jaw."],
+    "R8": ["RIGHT","Visible pencil V and near lock below chin."]
+  },
+  "reader_2": {
+    "R1": ["LEFT","Bun above crown, both shafts visible, locks reach jaw."],
+    "R2": ["RIGHT","Two exposed tips and lock length. Other bun closer in height."],
+    "R3": ["SAME","Indistinguishable bun outline, pencil lengths and locks."],
+    "R4": ["LEFT","Rounded bun over part, locks curve in beside jaw."],
+    "R5": ["LEFT","Bun between pencils, locks reach base of jaw."],
+    "R6": ["RIGHT","Bun above crown, more pink pencil and longer near lock."],
+    "R7": ["RIGHT","Both cap colors and longer near lock. Other bun closer in height."],
+    "R8": ["LEFT","Both pencils separated over bun and long curved near lock."]
+  }
+}

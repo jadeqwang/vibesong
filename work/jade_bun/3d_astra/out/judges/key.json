@@ -1,0 +1,86 @@
+{
+  "1": {
+    "R1": {
+      "view": "head_q34_l",
+      "control": false,
+      "left": "a"
+    },
+    "R2": {
+      "view": "head_back",
+      "control": false,
+      "left": "b"
+    },
+    "R3": {
+      "view": "head_q34_r",
+      "control": true,
+      "left": "b"
+    },
+    "R4": {
+      "view": "head_high_front",
+      "control": false,
+      "left": "a"
+    },
+    "R5": {
+      "view": "head_front",
+      "control": false,
+      "left": "a"
+    },
+    "R6": {
+      "view": "head_q34_r",
+      "control": false,
+      "left": "b"
+    },
+    "R7": {
+      "view": "head_profile_l",
+      "control": false,
+      "left": "b"
+    },
+    "R8": {
+      "view": "head_profile_r",
+      "control": false,
+      "left": "a"
+    }
+  },
+  "2": {
+    "R1": {
+      "view": "head_q34_l",
+      "control": false,
+      "left": "b"
+    },
+    "R2": {
+      "view": "head_back",
+      "control": false,
+      "left": "a"
+    },
+    "R3": {
+      "view": "head_q34_r",
+      "control": true,
+      "left": "a"
+    },
+    "R4": {
+      "view": "head_high_front",
+      "control": false,
+      "left": "b"
+    },
+    "R5": {
+      "view": "head_front",
+      "control": false,
+      "left": "b"
+    },
+    "R6": {
+      "view": "head_q34_r",
+      "control": false,
+      "left": "a"
+    },
+    "R7": {
+      "view": "head_profile_l",
+      "control": false,
+      "left": "a"
+    },
+    "R8": {
+      "view": "head_profile_r",
+      "control": false,
+      "left": "b"
+    }
+  }
+}

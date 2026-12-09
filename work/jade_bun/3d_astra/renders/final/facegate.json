@@ -1,0 +1,51 @@
+{
+ "head_front": {
+  "core_px": 87598,
+  "changed_vs_hairdown_px": 4670,
+  "new_hair_covers_px": 2468,
+  "old_hair_covered_px": 4101,
+  "uncovered_face_px_changed": 0
+ },
+ "head_high_front": {
+  "core_px": 56612,
+  "changed_vs_hairdown_px": 3294,
+  "new_hair_covers_px": 2586,
+  "old_hair_covered_px": 2659,
+  "uncovered_face_px_changed": 0
+ },
+ "head_q34_l": {
+  "core_px": 85836,
+  "changed_vs_hairdown_px": 7864,
+  "new_hair_covers_px": 6640,
+  "old_hair_covered_px": 6429,
+  "uncovered_face_px_changed": 0
+ },
+ "head_q34_r": {
+  "core_px": 90063,
+  "changed_vs_hairdown_px": 7643,
+  "new_hair_covers_px": 5456,
+  "old_hair_covered_px": 5651,
+  "uncovered_face_px_changed": 0
+ },
+ "head_profile_l": {
+  "core_px": 23027,
+  "changed_vs_hairdown_px": 6642,
+  "new_hair_covers_px": 6659,
+  "old_hair_covered_px": 1339,
+  "uncovered_face_px_changed": 0
+ },
+ "head_profile_r": {
+  "core_px": 28817,
+  "changed_vs_hairdown_px": 7236,
+  "new_hair_covers_px": 7252,
+  "old_hair_covered_px": 1293,
+  "uncovered_face_px_changed": 0
+ },
+ "head_back": {
+  "core_px": 0,
+  "changed_vs_hairdown_px": 0,
+  "new_hair_covers_px": 0,
+  "old_hair_covered_px": 0,
+  "uncovered_face_px_changed": 0
+ }
+}

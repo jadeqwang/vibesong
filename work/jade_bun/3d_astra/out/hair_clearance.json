@@ -1,0 +1,16 @@
+{
+ "../3d/out/hair_fit_e.npz": {
+  "vertices": 45170,
+  "inside": 36,
+  "deeper_than_2mm": 0,
+  "min_mm": -1.9541345208056666,
+  "p01_mm": 1.4999972891824513
+ },
+ "out/hair_final.npz": {
+  "vertices": 54130,
+  "inside": 77,
+  "deeper_than_2mm": 28,
+  "min_mm": -29.785000917480733,
+  "p01_mm": 1.5894681185546642
+ }
+}

@@ -1,3 +1,21 @@
+# 3D bun b (Astra, 2026-12-08)
+
+The fitted coil moved 3.2 cm up and 6.0 cm forward on average. Its narrower upper layers form a mound over the part. Both library pencils are 1.25× size, with colored erasers, ringed metal cuffs and a hidden crossing inside the hair. The lower face-framing locks are fuller. Two tapered, closed hair meshes smooth the temple edges. The original face geometry, morphs and paint are byte-identical.
+
+| Measure | v5 | Bun a | Bun b |
+|---|---:|---:|---:|
+| Front mound, H² | .0479 | .0035 | .0489 |
+| Three-quarter L / R, H² | .1337 / .1353 | .0246 / .0265 | .0533 / .0617 |
+| Profile protrusion L / R, H² | .0944 / .0896 | .1508 / .1371 | .0972 / .0906 |
+| Profile X opening L / R, degrees | 41.1 / 37.2 | 7.1 / 3.7 | 41.1 / 40.8 |
+| Front lock coverage, H² | .1706 | .1042 | .1516 |
+
+The three-quarter bun remains too central and is short by .0804 / .0736 H². The back and profile bun sit higher than painted. Both front caps clear the highest hair pixel, pink by 60 px and blue by 29 px. The right profile reverses the painting's pencil-color order. Rapier measured 12.70 / 8.25 mm pencil–head clearance, 13.12 mm between pencils and contact with hair on both. The static checks do not measure friction or animation.
+
+Both side-swapped blind readers chose b in all seven painted views (14–0), and both identified their identical pair. One preferred a's bun height in back and left profile. Uncovered face change is 0 px throughout. The canonical score is 30/39 unmasked versus a's 32/39, and 39/39 with the accessory mask for both. All three primary iris/sclera fields match exactly. The report gives every failed field, the auxiliary eye results, per-view pencil coordinates and lock coverage.
+
+[Comparison sheet and nine renders](3d_b/sheet.jpg) · [Local GLB](../../../work/jade_bun/3d_astra/build/oj_core_j1c_bun3d_b.glb) · [Astra's report and notes for Opus](../../../work/jade_bun/3d_astra/ASTRA_BUN_B_REPORT.md) · [Work log](../../../work/jade_bun/3d_astra/LOG.md)
+
 # 3D bun a (2026-12-08): first real 3D updo (Hunyuan3D hair + library pencils) on oj_core_j1c
 
 Answers Jade 12-08 "start it": try Hunyuan3D first, built to the v5 hairstyle, with pencils placed as in the origin sheet and the paper turnarounds. GLB: `work/jade_bun/3d/build/oj_core_j1c_bun3d.glb` (not committed). Sheet: `3d/sheet.jpg` (v5 painting | 3D, same camera, 7 views, plus two back-3/4 views). Renders: `3d/head_*.png`. Work and log: `work/jade_bun/3d/` (`LOG.md`).
