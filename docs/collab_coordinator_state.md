@@ -188,3 +188,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
   - tmux max-r9: Astra real collar/placket/buttons on eyes_am70(g), am9x, brief work/max_r1/astra_max9_prompt.txt, marker ASTRA_MAX9_EXIT.
   - tmux opus-bunk: Opus bun k (nape, rounder coil, 3/4 contours, pencil retention in animation) from bun j, marker OPUS_BUNK_EXIT, folder 3d_opus_k.
   - tmux charlie-r7: Opus Charlie BODY c7 (arms, stance/legs, boots, hem; head paused on Q3), from oc5u, marker OPUS_C7_EXIT.
+- 12-09 Jade Q3: "Allow edge pixels" -> Charlie face gate allows hair/skin edge px; eyes/brows/nose/mouth/interior stay 0. Astra Charlie HEAD c8 launched (tmux charlie-r8, brief work/charlie_r1/astra_c8_prompt.txt, marker ASTRA_C8_EXIT, folder tmp/astra_c8): merge oc5c + ac61 + ac62, then back mushroom/nape/cap tilt; head-only delta onto c7 body.
