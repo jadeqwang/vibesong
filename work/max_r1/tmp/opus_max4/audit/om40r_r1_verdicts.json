@@ -1,0 +1,16 @@
+{
+  "plate_01.png": {"pick": "B", "conf": 3, "why": "A's left armhole seam kinks with a crumpled fold at the underarm; B's is a smooth curve like the drawing."},
+  "plate_02.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_03.png": {"pick": "B", "conf": 3, "why": "A's near armhole seam has a jagged step and bulge; B's curves cleanly like the drawing's set-in sleeve."},
+  "plate_04.png": {"pick": "B", "conf": 3, "why": "A has a pointed kink at the front armhole; B shows a clean curved armhole seam over the shoulder like the drawing."},
+  "plate_05.png": {"pick": "B", "conf": 2, "why": "A's back armhole seam has a small fold glitch; B's is smooth like the drawing."},
+  "plate_06.png": {"pick": "A", "conf": 3, "why": "B's armhole seams kink and bulge at the underarms on both sides; A's are smooth curves like the drawing."},
+  "plate_07.png": {"pick": "B", "conf": 3, "why": "A's right armhole has a jagged stepped seam; B's is a smooth curve like the drawing."},
+  "plate_08.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_09.png": {"pick": "B", "conf": 3, "why": "A's front armhole shows a jagged step; B has a clean rounded armhole seam like the drawing's profile."},
+  "plate_10.png": {"pick": "A", "conf": 2, "why": "B's back armhole seams have small kinks and bulges low on both sides; A's are cleaner like the drawing."},
+  "plate_11.png": {"pick": "B", "conf": 3, "why": "A's armhole seams kink and crumple at both underarms; B's curve smoothly like the drawing."},
+  "plate_12.png": {"pick": "A", "conf": 3, "why": "B's right armhole has a jagged stepped seam; A's is smooth like the drawing."},
+  "plate_13.png": {"pick": "B", "conf": 3, "why": "A's front armhole has a jagged step; B's armhole seam is a clean curve like the drawing."},
+  "plate_14.png": {"pick": "A", "conf": 2, "why": "B's back armhole seams kink near the underarms; A's are smoother like the drawing."}
+}

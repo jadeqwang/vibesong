@@ -1,0 +1,12 @@
+{
+  "plate_01.png": {"pick": "B", "conf": 2, "why": "B's rolled cuffs are taller and chunkier, like the drawing's; the rest is identical."},
+  "plate_02.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_03.png": {"pick": "B", "conf": 2, "why": "B has the thicker rolled cuffs that match the drawing; everything else is the same."},
+  "plate_04.png": {"pick": "A", "conf": 2, "why": "A's near-arm cuff is larger and sits lower, closer to the drawing's heavy roll at the elbow."},
+  "plate_05.png": {"pick": "B", "conf": 2, "why": "B's cuffs are bigger and sit lower, matching the drawing's chunky back-view cuffs better."},
+  "plate_06.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_07.png": {"pick": "B", "conf": 2, "why": "B's cuff bands are taller and fuller, closer to the drawing; the hands differ only slightly."},
+  "plate_08.png": {"pick": "A", "conf": 1, "why": "A's cuffs are slightly larger, nearer the drawing's thick roll; the difference is marginal."},
+  "plate_09.png": {"pick": "B", "conf": 1, "why": "B's cuff covers slightly more forearm, nearer the drawing's low cuff; very small difference."},
+  "plate_10.png": {"pick": "A", "conf": 2, "why": "A's cuffs are larger and sit lower, closer to the drawing's chunky back-view cuffs."}
+}

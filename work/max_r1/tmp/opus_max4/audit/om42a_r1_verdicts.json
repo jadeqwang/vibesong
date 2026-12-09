@@ -1,0 +1,12 @@
+{
+  "plate_01.png": {"pick": "A", "conf": 2, "why": "Only forearms/cuffs differ; A's rolled cuffs sit slightly lower, giving a shorter exposed forearm closer to the drawing."},
+  "plate_02.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_03.png": {"pick": "A", "conf": 2, "why": "A's cuffs sit a few px lower, so less bare forearm like the drawing; B shows extra forearm."},
+  "plate_04.png": {"pick": "B", "conf": 1, "why": "Side view nearly identical; B's cuff sits marginally lower over the forearm, a hair closer to the drawing."},
+  "plate_05.png": {"pick": "A", "conf": 2, "why": "Back view: A's cuffs lower and forearm exposure shorter, nearer the drawing's proportion."},
+  "plate_06.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_07.png": {"pick": "A", "conf": 3, "why": "Close-up: A's cuffs end lower on the arm, matching the drawing's cuff height; B's ride up exposing more forearm."},
+  "plate_08.png": {"pick": "B", "conf": 2, "why": "3/4 close-up: B's cuffs sit lower, closer to the drawing's cuff line and forearm length."},
+  "plate_09.png": {"pick": "A", "conf": 2, "why": "Side close-up: A's cuff a few px lower, slightly closer to the drawing; otherwise near-identical."},
+  "plate_10.png": {"pick": "B", "conf": 2, "why": "Back close-up: B's cuffs sit lower, matching the drawing's shorter exposed forearm."}
+}

@@ -1,0 +1,12 @@
+{
+  "plate_01.png": {"pick": "B", "conf": 2, "why": "Only the forearms/hands differ; B's fingertips reach the drawing's hand length (A's right hand stops short)."},
+  "plate_02.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_03.png": {"pick": "B", "conf": 2, "why": "Hands-only difference; B's hand length/fingertip height matches the drawing, A's hands are shorter."},
+  "plate_04.png": {"pick": "A", "conf": 2, "why": "Side view: A's hand hangs as low on the thigh as the drawing's, B's hand is shorter/higher."},
+  "plate_05.png": {"pick": "A", "conf": 2, "why": "Back view: A's fingertips sit at the drawing's height, B's hands hang too long."},
+  "plate_06.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_07.png": {"pick": "B", "conf": 2, "why": "Close-up: B's fingertips line up with the drawing; A's right hand is noticeably short."},
+  "plate_08.png": {"pick": "A", "conf": 1, "why": "Near tie on hand length; A's right hand matches the drawing's reach slightly better."},
+  "plate_09.png": {"pick": "B", "conf": 2, "why": "Side close-up: B's fingers reach down the thigh like the drawing; A's hand is shorter."},
+  "plate_10.png": {"pick": "B", "conf": 2, "why": "Back close-up: B's fingertips match the drawing's height, A's hands hang too long."}
+}

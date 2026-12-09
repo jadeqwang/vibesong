@@ -1,0 +1,16 @@
+{
+  "plate_01.png": {"pick": "A", "conf": 4, "why": "B's front armhole seams are jagged with a broken notch near the underarm; A's seams are clean curves like the drawing."},
+  "plate_02.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_03.png": {"pick": "A", "conf": 4, "why": "B's right armhole seam zigzags with a kink and underarm artifact; A's seam is a smooth arc."},
+  "plate_04.png": {"pick": "B", "conf": 2, "why": "In side view B's front armhole seam is a softer rounded arc closer to the drawing; A's is a hard straight diagonal."},
+  "plate_05.png": {"pick": "A", "conf": 3, "why": "Back view: A's armhole seams are smooth; B's are kinked with stripe offsets along the seam."},
+  "plate_06.png": {"pick": "B", "conf": 4, "why": "A has jagged armhole seams with notches and underarm glitches on both sides; B's are clean."},
+  "plate_07.png": {"pick": "A", "conf": 4, "why": "B's right armhole seam is a zigzag with a dark underarm artifact; A's is a smooth curve."},
+  "plate_08.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+  "plate_09.png": {"pick": "B", "conf": 2, "why": "B's front armhole seam curves down more like the drawing's rounded set-in sleeve; A's is a straight angular diagonal."},
+  "plate_10.png": {"pick": "B", "conf": 1, "why": "Back armholes: A has a white notch/stripe glitch at the left seam, B is cleaner but softer; nearly a wash."},
+  "plate_11.png": {"pick": "A", "conf": 4, "why": "B's armhole seams are jagged with wavy underarm artifacts on both sides; A's are clean."},
+  "plate_12.png": {"pick": "B", "conf": 4, "why": "A's right armhole seam zigzags with a dark underarm glitch; B's is a smooth arc."},
+  "plate_13.png": {"pick": "B", "conf": 2, "why": "B's front armhole seam bends into a rounder arc like the drawing; A's is a long straight diagonal."},
+  "plate_14.png": {"pick": "B", "conf": 2, "why": "A has a notch and broken stripes at the left back armhole seam; B's seams are continuous and clean."}
+}

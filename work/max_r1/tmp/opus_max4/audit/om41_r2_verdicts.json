@@ -1,0 +1,12 @@
+{
+ "plate_01.png": {"pick": "A", "conf": 2, "why": "A's forearms hang straighter and hands point down like the drawing; B's cuffs flare and hands angle outward."},
+ "plate_02.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+ "plate_03.png": {"pick": "A", "conf": 2, "why": "A's far-arm cuff sits closer to the body as in the drawing; B's cuffs flare out."},
+ "plate_04.png": {"pick": "A", "conf": 2, "why": "A's hand is more compact with the thumb tucked, closer to the drawing; B's thumb splays."},
+ "plate_05.png": {"pick": "A", "conf": 1, "why": "Only small differences in cuff and hand angle; A's cuffs are slightly less flared."},
+ "plate_06.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical."},
+ "plate_07.png": {"pick": "A", "conf": 2, "why": "A's hands hang more vertically with curled fingers like the drawing; B's hands flatten and angle outward."},
+ "plate_08.png": {"pick": "A", "conf": 2, "why": "A's far hand hangs down closer to the hip like the drawing; B's angles outward."},
+ "plate_09.png": {"pick": "A", "conf": 1, "why": "Small hand-pose difference; B's thumb sticks out more than in the drawing's closed hand."},
+ "plate_10.png": {"pick": "B", "conf": 1, "why": "Small hand-pose difference; B's forearms angle slightly outward like the drawing, while A's thumb sticks out."}
+}

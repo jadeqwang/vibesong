@@ -1,0 +1,16 @@
+{
+  "plate_01.png": {"pick": "A", "conf": 3, "why": "A has crisp set-in armhole seams and a trimmer shoulder like the drawing; B's sleeves balloon at the shoulder."},
+  "plate_02.png": {"pick": "A", "conf": 3, "why": "Same as plate 1: A's defined armhole seams and narrower shoulders read closer than B's puffy sleeve caps."},
+  "plate_03.png": {"pick": "A", "conf": 3, "why": "A shows a visible shoulder seam and slimmer sleeves; B's upper sleeves are bulkier than the drawing."},
+  "plate_04.png": {"pick": "A", "conf": 2, "why": "A's sleeve hangs slightly slimmer and straighter, closer to the drawing's profile; B's is a bit fuller."},
+  "plate_05.png": {"pick": "A", "conf": 4, "why": "A has clear armhole seams framing the back panel as in the drawing; in B they are faint and the sleeves swell."},
+  "plate_06.png": {"pick": "A", "conf": 4, "why": "A's armhole seams and straight stripes match the drawing; B has a bulge that distorts the stripes at the left shoulder."},
+  "plate_07.png": {"pick": "A", "conf": 2, "why": "A's shoulder seam is cleaner and the sleeve narrower; B's right sleeve is wider than the drawing."},
+  "plate_08.png": {"pick": "A", "conf": 2, "why": "Identical to plate 7: A's cleaner shoulder seam and narrower sleeve."},
+  "plate_09.png": {"pick": "same", "conf": 2, "why": "Both profiles show the same diagonal shoulder line and sleeve shape; neither has the drawing's curved sleeve-cap seam."},
+  "plate_10.png": {"pick": "A", "conf": 4, "why": "A's visible armhole seams frame the yoke and back like the drawing; B's seams are faint and the sleeves bulge."},
+  "plate_11.png": {"pick": "A", "conf": 3, "why": "A shows armhole seam lines like the drawing; B's shoulders are puffier and the seams fainter."},
+  "plate_12.png": {"pick": "A", "conf": 2, "why": "A's shoulder seam is a bit more defined and the sleeve less bulky; the difference is small."},
+  "plate_13.png": {"pick": "same", "conf": 2, "why": "Near-identical profile crops; both lack the drawing's curved sleeve-cap seam."},
+  "plate_14.png": {"pick": "A", "conf": 4, "why": "A's dark armhole seams match the drawing's set-in sleeves; B's are faint, with wider puffy sleeve caps."}
+}

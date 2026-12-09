@@ -1,0 +1,106 @@
+{
+ "r1": {
+  "plate_01.png": {
+   "view": "front/fig",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_02.png": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_03.png": {
+   "view": "q34/fig",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_04.png": {
+   "view": "side/fig",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_05.png": {
+   "view": "back/fig",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_06.png": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_07.png": {
+   "view": "front/arms",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_08.png": {
+   "view": "q34/arms",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_09.png": {
+   "view": "side/arms",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_10.png": {
+   "view": "back/arms",
+   "A": "before",
+   "B": "new"
+  }
+ },
+ "r2": {
+  "plate_01.png": {
+   "view": "front/fig",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_02.png": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_03.png": {
+   "view": "q34/fig",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_04.png": {
+   "view": "side/fig",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_05.png": {
+   "view": "back/fig",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_06.png": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_07.png": {
+   "view": "front/arms",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_08.png": {
+   "view": "q34/arms",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_09.png": {
+   "view": "side/arms",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_10.png": {
+   "view": "back/arms",
+   "A": "new",
+   "B": "before"
+  }
+ }
+}

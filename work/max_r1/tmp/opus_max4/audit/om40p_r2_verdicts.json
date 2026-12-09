@@ -1,0 +1,16 @@
+{
+  "plate_01.png": {"pick": "A", "conf": 2, "why": "A shows cleaner armhole seam lines at both shoulders like the drawing; B's left sleeve stripes bend more at the shoulder."},
+  "plate_02.png": {"pick": "same", "conf": 5, "why": "A and B are pixel-identical apart from the label."},
+  "plate_03.png": {"pick": "A", "conf": 2, "why": "A has a visible set-in armhole seam on the near sleeve matching the drawing; B's shoulder is smoother and seamless."},
+  "plate_04.png": {"pick": "A", "conf": 1, "why": "Nearly identical; B has a slightly harsher dark crease at the shoulder/yoke that the drawing lacks."},
+  "plate_05.png": {"pick": "A", "conf": 3, "why": "On the back, A shows armhole seams at both shoulders like the drawing, while B's left armhole seam is barely visible."},
+  "plate_06.png": {"pick": "A", "conf": 1, "why": "A's shoulder line is rounder and its sleeve stripes stay straighter; B's left sleeve stripes curve more at the armhole than in the drawing."},
+  "plate_07.png": {"pick": "A", "conf": 1, "why": "Very close; A's near-side armhole seam reads slightly more like the drawing's set-in sleeve."},
+  "plate_08.png": {"pick": "A", "conf": 1, "why": "Very close; A's near-side armhole seam reads slightly more like the drawing's set-in sleeve."},
+  "plate_09.png": {"pick": "B", "conf": 1, "why": "Nearly identical; B's chest pocket outline is a little more defined, as in the drawing."},
+  "plate_10.png": {"pick": "B", "conf": 2, "why": "B shows clear armhole seams on both sides under the yoke like the drawing; A's are faint."},
+  "plate_11.png": {"pick": "A", "conf": 1, "why": "A's shoulder seams are more symmetric and its sleeve stripes stay straighter, closer to the drawing."},
+  "plate_12.png": {"pick": "A", "conf": 1, "why": "B's far sleeve seam is more angular and bunched; A's shoulder is closer to the drawing's smooth sleeve cap."},
+  "plate_13.png": {"pick": "B", "conf": 1, "why": "B shows a slightly clearer sleeve-cap seam at the shoulder, like the curved seam in the drawing."},
+  "plate_14.png": {"pick": "B", "conf": 2, "why": "B has distinct armhole seams on both sides like the drawing; A's right armhole seam is faint."}
+}
