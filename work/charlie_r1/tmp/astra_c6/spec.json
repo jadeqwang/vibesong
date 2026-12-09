@@ -1,0 +1,106 @@
+[
+ {
+  "tag": "ac60",
+  "base": "r_oc5u",
+  "source": "r_ac60",
+  "view": 2,
+  "crop": [
+   60,
+   216,
+   25,
+   202
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac60",
+  "base": "r_oc5u",
+  "source": "r_ac60",
+  "view": 3,
+  "crop": [
+   62,
+   219,
+   117,
+   278
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac61",
+  "base": "r_oc5u",
+  "source": "r_ac61",
+  "view": 0,
+  "crop": [
+   63,
+   215,
+   115,
+   282
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac61",
+  "base": "r_oc5u",
+  "source": "r_ac61",
+  "view": 1,
+  "crop": [
+   61,
+   217,
+   90,
+   254
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac61",
+  "base": "r_oc5u",
+  "source": "r_ac61",
+  "view": 2,
+  "crop": [
+   60,
+   216,
+   25,
+   202
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac61",
+  "base": "r_oc5u",
+  "source": "r_ac61",
+  "view": 3,
+  "crop": [
+   62,
+   219,
+   117,
+   278
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac62",
+  "base": "r_oc5u",
+  "source": "r_ac62",
+  "view": 2,
+  "crop": [
+   60,
+   216,
+   25,
+   202
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac62",
+  "base": "r_oc5u",
+  "source": "r_ac62",
+  "view": 3,
+  "crop": [
+   62,
+   219,
+   117,
+   278
+  ],
+  "width": 335
+ }
+]

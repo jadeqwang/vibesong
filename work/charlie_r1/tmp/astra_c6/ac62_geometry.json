@@ -1,0 +1,12 @@
+{
+ "meshes": true,
+ "skins": true,
+ "accessors": true,
+ "bufferViews": true,
+ "materials": true,
+ "textures": true,
+ "images": true,
+ "animations": true,
+ "original_binary_bytes_identical": 274871512,
+ "all_original_node_transforms_identical": true
+}
