@@ -1,0 +1,90 @@
+{
+  "birch": [
+    {
+      "n": 1,
+      "tag": "oc5k_head",
+      "description": 2,
+      "side": "A"
+    },
+    {
+      "n": 2,
+      "tag": "control",
+      "description": 3,
+      "side": "same"
+    },
+    {
+      "n": 3,
+      "tag": "oc52_boots",
+      "description": 3,
+      "side": "B"
+    },
+    {
+      "n": 4,
+      "tag": "oc52_boots",
+      "description": 1,
+      "side": "B"
+    },
+    {
+      "n": 5,
+      "tag": "oc52_boots",
+      "description": 2,
+      "side": "A"
+    },
+    {
+      "n": 6,
+      "tag": "oc5k_head",
+      "description": 3,
+      "side": "B"
+    },
+    {
+      "n": 7,
+      "tag": "oc52_boots",
+      "description": 0,
+      "side": "A"
+    }
+  ],
+  "elm": [
+    {
+      "n": 1,
+      "tag": "oc5k_head",
+      "description": 2,
+      "side": "B"
+    },
+    {
+      "n": 2,
+      "tag": "oc52_boots",
+      "description": 0,
+      "side": "B"
+    },
+    {
+      "n": 3,
+      "tag": "control",
+      "description": 0,
+      "side": "same"
+    },
+    {
+      "n": 4,
+      "tag": "oc52_boots",
+      "description": 1,
+      "side": "A"
+    },
+    {
+      "n": 5,
+      "tag": "oc5k_head",
+      "description": 3,
+      "side": "A"
+    },
+    {
+      "n": 6,
+      "tag": "oc52_boots",
+      "description": 2,
+      "side": "B"
+    },
+    {
+      "n": 7,
+      "tag": "oc52_boots",
+      "description": 3,
+      "side": "A"
+    }
+  ]
+}

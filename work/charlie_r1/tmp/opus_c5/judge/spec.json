@@ -1,0 +1,80 @@
+[
+ {
+  "tag": "oc5k_head",
+  "source": "head/r_oc5k",
+  "base": "body/r_ac4z",
+  "view": 2,
+  "crop": [
+   60,
+   216,
+   25,
+   202
+  ],
+  "width": 335
+ },
+ {
+  "tag": "oc5k_head",
+  "source": "head/r_oc5k",
+  "base": "body/r_ac4z",
+  "view": 3,
+  "crop": [
+   62,
+   219,
+   117,
+   278
+  ],
+  "width": 335
+ },
+ {
+  "tag": "oc52_boots",
+  "source": "body/r_oc52",
+  "base": "body/r_ac4z",
+  "view": 0,
+  "crop": [
+   848,
+   960,
+   62,
+   337
+  ],
+  "width": 400
+ },
+ {
+  "tag": "oc52_boots",
+  "source": "body/r_oc52",
+  "base": "body/r_ac4z",
+  "view": 1,
+  "crop": [
+   848,
+   964,
+   25,
+   310
+  ],
+  "width": 400
+ },
+ {
+  "tag": "oc52_boots",
+  "source": "body/r_oc52",
+  "base": "body/r_ac4z",
+  "view": 2,
+  "crop": [
+   848,
+   960,
+   10,
+   205
+  ],
+  "width": 400
+ },
+ {
+  "tag": "oc52_boots",
+  "source": "body/r_oc52",
+  "base": "body/r_ac4z",
+  "view": 3,
+  "crop": [
+   848,
+   959,
+   55,
+   333
+  ],
+  "width": 400
+ }
+]

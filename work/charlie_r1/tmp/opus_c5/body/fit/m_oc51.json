@@ -1,0 +1,208 @@
+{
+ "front": {
+  "drawing": {
+   "area": 9715,
+   "iou": 1.0,
+   "sole_mae": 0.0,
+   "top": 866,
+   "hem": 502.0,
+   "widths": [
+    93,
+    94
+   ],
+   "sole_tilt": [
+    -2.5,
+    1.7
+   ],
+   "heel_rows": [
+    927.0,
+    928.0
+   ]
+  },
+  "ac4z": {
+   "area": 12218,
+   "iou": 0.751,
+   "sole_mae": 1.2,
+   "top": 855,
+   "hem": 496.0,
+   "widths": [
+    99,
+    95
+   ],
+   "sole_tilt": [
+    -2.4,
+    1.5
+   ],
+   "heel_rows": [
+    923.0,
+    927.0
+   ]
+  },
+  "oc51": {
+   "area": 11127,
+   "iou": 0.806,
+   "sole_mae": 1.55,
+   "top": 855,
+   "hem": 496.0,
+   "widths": [
+    89,
+    88
+   ],
+   "sole_tilt": [
+    -3.0,
+    1.5
+   ],
+   "heel_rows": [
+    930.0,
+    931.0
+   ]
+  }
+ },
+ "q34": {
+  "drawing": {
+   "area": 11534,
+   "iou": 1.0,
+   "sole_mae": 0.0,
+   "top": 871,
+   "hem": 502.0,
+   "widths": [
+    133,
+    100
+   ],
+   "sole_tilt": [
+    -3.0,
+    -2.5
+   ],
+   "toecap_h": [
+    36,
+    38
+   ]
+  },
+  "ac4z": {
+   "area": 13113,
+   "iou": 0.789,
+   "sole_mae": 2.69,
+   "top": 850,
+   "hem": 505.0,
+   "widths": [
+    135,
+    96
+   ],
+   "sole_tilt": [
+    -1.8,
+    -0.3
+   ],
+   "toecap_h": [
+    42,
+    48
+   ]
+  },
+  "oc51": {
+   "area": 12137,
+   "iou": 0.843,
+   "sole_mae": 1.13,
+   "top": 856,
+   "hem": 505.0,
+   "widths": [
+    123,
+    96
+   ],
+   "sole_tilt": [
+    -3.2,
+    -1.9
+   ],
+   "toecap_h": [
+    41,
+    50
+   ]
+  }
+ },
+ "profile": {
+  "drawing": {
+   "area": 8320,
+   "iou": 1.0,
+   "sole_mae": 0.0,
+   "top": 877,
+   "hem": 568.0,
+   "widths": [
+    152
+   ],
+   "toecap_h": [
+    47
+   ]
+  },
+  "ac4z": {
+   "area": 8429,
+   "iou": 0.84,
+   "sole_mae": 1.83,
+   "top": 873,
+   "hem": 481.0,
+   "widths": [
+    148
+   ],
+   "toecap_h": [
+    49
+   ]
+  },
+  "oc51": {
+   "area": 8429,
+   "iou": 0.84,
+   "sole_mae": 1.83,
+   "top": 873,
+   "hem": 481.0,
+   "widths": [
+    148
+   ],
+   "toecap_h": [
+    49
+   ]
+  }
+ },
+ "back": {
+  "drawing": {
+   "area": 7264,
+   "iou": 1.0,
+   "sole_mae": 0.0,
+   "top": 882,
+   "hem": 501.0,
+   "widths": [
+    75,
+    95
+   ],
+   "heel_step": [
+    1,
+    2
+   ]
+  },
+  "ac4z": {
+   "area": 7574,
+   "iou": 0.823,
+   "sole_mae": 2.23,
+   "top": 881,
+   "hem": 500.0,
+   "widths": [
+    78,
+    86
+   ],
+   "heel_step": [
+    1,
+    2
+   ]
+  },
+  "oc51": {
+   "area": 7574,
+   "iou": 0.823,
+   "sole_mae": 2.23,
+   "top": 881,
+   "hem": 500.0,
+   "widths": [
+    78,
+    86
+   ],
+   "heel_step": [
+    1,
+    2
+   ]
+  }
+ }
+}

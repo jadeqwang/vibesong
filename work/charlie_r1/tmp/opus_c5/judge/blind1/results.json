@@ -1,0 +1,137 @@
+{
+ "totals": {
+  "oc5k_head": {
+   "win": 2,
+   "loss": 0,
+   "same": 2
+  },
+  "control": {
+   "win": 0,
+   "loss": 0,
+   "same": 2
+  },
+  "oc52_boots": {
+   "win": 2,
+   "loss": 3,
+   "same": 3
+  }
+ },
+ "readers": {
+  "birch": [
+   {
+    "n": 1,
+    "tag": "oc5k_head",
+    "description": 2,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 2,
+    "tag": "control",
+    "description": 3,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 3,
+    "tag": "oc52_boots",
+    "description": 3,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 4,
+    "tag": "oc52_boots",
+    "description": 1,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 5,
+    "tag": "oc52_boots",
+    "description": 2,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 6,
+    "tag": "oc5k_head",
+    "description": 3,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 7,
+    "tag": "oc52_boots",
+    "description": 0,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   }
+  ],
+  "elm": [
+   {
+    "n": 1,
+    "tag": "oc5k_head",
+    "description": 2,
+    "side": "B",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 2,
+    "tag": "oc52_boots",
+    "description": 0,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 3,
+    "tag": "control",
+    "description": 0,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 4,
+    "tag": "oc52_boots",
+    "description": 1,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 5,
+    "tag": "oc5k_head",
+    "description": 3,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 6,
+    "tag": "oc52_boots",
+    "description": 2,
+    "side": "B",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 7,
+    "tag": "oc52_boots",
+    "description": 3,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   }
+  ]
+ }
+}
