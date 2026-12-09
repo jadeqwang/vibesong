@@ -4,12 +4,14 @@
 1. Max guitar eyes: model has crisp cartoon eyeliner, drawing is soft painted. Keep or soften? (judge, Max r3)
 2. Jade's 1420 MHz badge: drawing views disagree (outer edge in front, centred in profile, readable from back). Current fit is front-first (front 30x50 vs 30x48, centred within 3 px; profile 12.5 px forward; back only a sliver). Keep front-first, or slide rearward (better profile/back, front goes toward sleeve edge)? Back readability also needs the back hair not to cover it. (judge, Jade j6)
 3. Charlie head gate: Opus's held-back head oc5c has the best profile silhouette (outline IoU .873 vs .845 adopted oc5k; rear-most x 191 vs 193 drawn; cap slope 14.4 vs 9.9 deg, drawing 23.5) but changes 1,212 px inside the protected face mask, all at the hair/skin edge (temple, ear, jaw outline; eyes/nose/mouth untouched). Should the face gate allow hair-edge pixels like these, or stay strict (0 px)? Files: work/charlie_r1/tmp/opus_c5/head/build/oc5c.glb, head/view/heads_oc5c.jpg, head/view/facediff_oc5c.jpg. (judge, Charlie c5)
+4. Max picking hand: after porting the smaller standing hands to the guitar build (am60), the picking hand projects 61 px vs 72 drawn in front (am59 was 67) and 56 vs 78 in 3/4. Readers still preferred am60 (2 wins, 2 ties), on wrist angle and cuff. Fine as is, or lengthen the picking hand only? (judge, Max r5)
+5. Max sleeve tops: still puffy/inboard (front cap 46 px vs 26 drawn). Five tries lost over rounds 3-5 (stripes hook near the underarm). Fable is trying a different construction overnight (max-r6); if that loses too, this is left for your eye. (judge, Max r5)
 
 ## To do when tracks settle
 - Apply Jade body tags to the winning bun build: work/jade_r15/tmp/astra_j6/combine.sh <bun.glb> <out.glb> aj60 aj61 (+ aj62 feet?).
 - New Jade body candidate: work/jade_r15/tmp/astra_j6/build/aj6_core_j1c.glb (5-3 over oj_core_j1c; chest smudge fixed 6-0).
 
 ## Sheets
-- Max r3: work/max_r1/tmp/astra_max3/am_jade_sheet.jpg
+- Max r5: work/max_r1/tmp/astra_max5/am_jade_sheet.jpg (om42a standing, am60 guitar)
 - Jade body j6: work/jade_r15/tmp/astra_j6/aj_jade_sheet.jpg
 - Charlie c5: work/charlie_r1/tmp/opus_c5/oc_jade_sheet.jpg
