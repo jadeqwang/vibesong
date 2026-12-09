@@ -1,0 +1,58 @@
+[
+ {
+  "tag": "ac4i_vs_oc02",
+  "name": "head_back.png",
+  "base": "tmp/rear_oc02",
+  "source": "tmp/rear_ac4i",
+  "view": 3,
+  "ref_file": "../../../../assets/concepts/charlie_turn_r1/head_back.png",
+  "crop": [
+   315,
+   628,
+   200,
+   825
+  ],
+  "width": 455
+ },
+ {
+  "tag": "ac4i_vs_oc02",
+  "base": "r_oc02",
+  "source": "r_ac4i",
+  "view": 3,
+  "crop": [
+   123,
+   217,
+   119,
+   271
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac4i_vs_ac4f",
+  "name": "head_back.png",
+  "base": "tmp/rear_ac4f",
+  "source": "tmp/rear_ac4i",
+  "view": 3,
+  "ref_file": "../../../../assets/concepts/charlie_turn_r1/head_back.png",
+  "crop": [
+   315,
+   628,
+   200,
+   825
+  ],
+  "width": 455
+ },
+ {
+  "tag": "ac4i_vs_ac4f",
+  "base": "r_ac4f",
+  "source": "r_ac4i",
+  "view": 3,
+  "crop": [
+   123,
+   217,
+   119,
+   271
+  ],
+  "width": 335
+ }
+]

@@ -1,0 +1,142 @@
+{
+  "front": {
+    "drawing": {
+      "boot_area": 9715,
+      "boot_iou": 1.0,
+      "boot_edge_mae": 0.0,
+      "boot_low": 946,
+      "hem_median": 502.0,
+      "hem_edge_mae": 0.0,
+      "front_medial_heel_rows": [
+        927.0,
+        928.0
+      ]
+    },
+    "oc02": {
+      "boot_area": 9732,
+      "boot_iou": 0.797,
+      "boot_edge_mae": 4.76,
+      "boot_low": 948,
+      "hem_median": 501.0,
+      "hem_edge_mae": 3.18,
+      "front_medial_heel_rows": [
+        948.0,
+        945.0
+      ]
+    },
+    "ac4z": {
+      "boot_area": 12218,
+      "boot_iou": 0.751,
+      "boot_edge_mae": 1.2,
+      "boot_low": 946,
+      "hem_median": 496.0,
+      "hem_edge_mae": 4.84,
+      "front_medial_heel_rows": [
+        923.0,
+        927.0
+      ]
+    }
+  },
+  "q34": {
+    "drawing": {
+      "boot_area": 11534,
+      "boot_iou": 1.0,
+      "boot_edge_mae": 0.0,
+      "boot_low": 953,
+      "hem_median": 502.0,
+      "hem_edge_mae": 0.0
+    },
+    "oc02": {
+      "boot_area": 12043,
+      "boot_iou": 0.814,
+      "boot_edge_mae": 4.73,
+      "boot_low": 953,
+      "hem_median": 508.0,
+      "hem_edge_mae": 7.25
+    },
+    "ac4z": {
+      "boot_area": 13113,
+      "boot_iou": 0.789,
+      "boot_edge_mae": 2.69,
+      "boot_low": 953,
+      "hem_median": 505.0,
+      "hem_edge_mae": 2.42
+    }
+  },
+  "profile": {
+    "drawing": {
+      "boot_area": 8320,
+      "boot_iou": 1.0,
+      "boot_edge_mae": 0.0,
+      "boot_low": 949,
+      "hem_median": 568.0,
+      "hem_edge_mae": 0.0,
+      "tee_rear_edge_mae": 0.0,
+      "tee_x_at_440": 176,
+      "seat_rear_edge_mae": 0.0,
+      "seat_x_at_520": 180
+    },
+    "oc02": {
+      "boot_area": 8492,
+      "boot_iou": 0.843,
+      "boot_edge_mae": 1.6,
+      "boot_low": 949,
+      "hem_median": 493.0,
+      "hem_edge_mae": 5.03,
+      "tee_rear_edge_mae": 9.61,
+      "tee_x_at_440": 188,
+      "seat_rear_edge_mae": 9.47,
+      "seat_x_at_520": 191
+    },
+    "ac4z": {
+      "boot_area": 8429,
+      "boot_iou": 0.84,
+      "boot_edge_mae": 1.83,
+      "boot_low": 949,
+      "hem_median": 481.0,
+      "hem_edge_mae": 2.26,
+      "tee_rear_edge_mae": 1.03,
+      "tee_x_at_440": 178,
+      "seat_rear_edge_mae": 0.72,
+      "seat_x_at_520": 181
+    }
+  },
+  "back": {
+    "drawing": {
+      "boot_area": 7264,
+      "boot_iou": 1.0,
+      "boot_edge_mae": 0.0,
+      "boot_low": 945,
+      "hem_median": 501.0,
+      "hem_edge_mae": 0.0,
+      "back_heel_step": [
+        1,
+        2
+      ]
+    },
+    "oc02": {
+      "boot_area": 7457,
+      "boot_iou": 0.85,
+      "boot_edge_mae": 1.06,
+      "boot_low": 946,
+      "hem_median": 499.0,
+      "hem_edge_mae": 1.66,
+      "back_heel_step": [
+        4,
+        5
+      ]
+    },
+    "ac4z": {
+      "boot_area": 7574,
+      "boot_iou": 0.823,
+      "boot_edge_mae": 2.23,
+      "boot_low": 942,
+      "hem_median": 500.0,
+      "hem_edge_mae": 0.75,
+      "back_heel_step": [
+        1,
+        2
+      ]
+    }
+  }
+}

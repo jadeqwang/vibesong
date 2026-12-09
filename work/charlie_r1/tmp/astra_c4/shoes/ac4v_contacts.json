@@ -1,0 +1,218 @@
+{
+ "oc02": {
+  "front": [
+   101,
+   25
+  ],
+  "q34": [
+   228,
+   60
+  ],
+  "profile": [
+   153,
+   45
+  ],
+  "back": [
+   32,
+   4
+  ],
+  "rest_T": [
+   205,
+   55
+  ],
+  "apose_drawing": [
+   205,
+   55
+  ],
+  "arms_down": [
+   205,
+   55
+  ],
+  "arms_up45": [
+   205,
+   55
+  ],
+  "reach_fwd": [
+   205,
+   55
+  ],
+  "stride": [
+   205,
+   55
+  ],
+  "sit": [
+   205,
+   55
+  ],
+  "guitar_approx": [
+   205,
+   55
+  ]
+ },
+ "ac4v": {
+  "front": [
+   0,
+   0
+  ],
+  "q34": [
+   0,
+   0
+  ],
+  "profile": [
+   0,
+   0
+  ],
+  "back": [
+   0,
+   0
+  ],
+  "rest_T": [
+   0,
+   0
+  ],
+  "apose_drawing": [
+   0,
+   0
+  ],
+  "arms_down": [
+   0,
+   0
+  ],
+  "arms_up45": [
+   0,
+   0
+  ],
+  "reach_fwd": [
+   0,
+   0
+  ],
+  "stride": [
+   0,
+   0
+  ],
+  "sit": [
+   0,
+   0
+  ],
+  "guitar_approx": [
+   0,
+   0
+  ]
+ },
+ "ac4y": {
+  "front": [
+   114,
+   32
+  ],
+  "q34": [
+   211,
+   56
+  ],
+  "profile": [
+   153,
+   45
+  ],
+  "back": [
+   32,
+   4
+  ],
+  "rest_T": [
+   205,
+   55
+  ],
+  "apose_drawing": [
+   205,
+   55
+  ],
+  "arms_down": [
+   205,
+   55
+  ],
+  "arms_up45": [
+   205,
+   55
+  ],
+  "reach_fwd": [
+   205,
+   55
+  ],
+  "stride": [
+   205,
+   55
+  ],
+  "sit": [
+   205,
+   55
+  ],
+  "guitar_approx": [
+   205,
+   55
+  ]
+ },
+ "ac4yv": {
+  "front": [
+   0,
+   0
+  ],
+  "q34": [
+   0,
+   0
+  ],
+  "profile": [
+   0,
+   0
+  ],
+  "back": [
+   0,
+   0
+  ],
+  "rest_T": [
+   0,
+   0
+  ],
+  "apose_drawing": [
+   0,
+   0
+  ],
+  "arms_down": [
+   0,
+   0
+  ],
+  "arms_up45": [
+   0,
+   0
+  ],
+  "reach_fwd": [
+   0,
+   0
+  ],
+  "stride": [
+   0,
+   0
+  ],
+  "sit": [
+   0,
+   0
+  ],
+  "guitar_approx": [
+   0,
+   0
+  ]
+ },
+ "ac4v_final_binary": {
+  "boots_work_POSITION": 3901,
+  "new_sole_vertices_moved": 0,
+  "boots_work_NORMAL": 3901,
+  "suit04_jeans_POSITION": 639,
+  "suit04_jeans_NORMAL": 639,
+  "bytes_outside_four_accessors": 0
+ },
+ "ac4yv_final_binary": {
+  "boots_work_POSITION": 3946,
+  "new_sole_vertices_moved": 0,
+  "boots_work_NORMAL": 3946,
+  "suit04_jeans_POSITION": 639,
+  "suit04_jeans_NORMAL": 639,
+  "bytes_outside_four_accessors": 0
+ }
+}

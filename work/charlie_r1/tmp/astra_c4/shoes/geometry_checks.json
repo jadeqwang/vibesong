@@ -1,0 +1,64 @@
+{
+ "changed_accessors": [
+  1576,
+  1577
+ ],
+ "boot_x_gap_mm": {
+  "oc02": {
+   "xcc_body_p0": 138.4,
+   "xcc_body_p1": 149.2,
+   "xcc_body_p2": 157.0,
+   "xcc_body_p3": 143.5,
+   "rest_T": 14.8,
+   "apose_drawing": 14.8,
+   "arms_down": 14.8,
+   "arms_up45": 14.8,
+   "reach_fwd": 14.8,
+   "stride": 14.8,
+   "sit": 14.8,
+   "guitar_approx": 14.8
+  },
+  "ac40": {
+   "xcc_body_p0": 136.3,
+   "xcc_body_p1": 148.0,
+   "xcc_body_p2": 152.8,
+   "xcc_body_p3": 141.0,
+   "rest_T": 13.1,
+   "apose_drawing": 13.1,
+   "arms_down": 13.1,
+   "arms_up45": 13.1,
+   "reach_fwd": 13.1,
+   "stride": 13.1,
+   "sit": 13.1,
+   "guitar_approx": 13.1
+  },
+  "ac48": {
+   "xcc_body_p0": 121.3,
+   "xcc_body_p1": 151.7,
+   "xcc_body_p2": 148.0,
+   "xcc_body_p3": 143.7,
+   "rest_T": 14.8,
+   "apose_drawing": 14.8,
+   "arms_down": 14.8,
+   "arms_up45": 14.8,
+   "reach_fwd": 14.8,
+   "stride": 14.8,
+   "sit": 14.8,
+   "guitar_approx": 14.8
+  },
+  "ac49": {
+   "xcc_body_p0": 117.7,
+   "xcc_body_p1": 151.1,
+   "xcc_body_p2": 143.9,
+   "xcc_body_p3": 141.5,
+   "rest_T": 13.1,
+   "apose_drawing": 13.1,
+   "arms_down": 13.1,
+   "arms_up45": 13.1,
+   "reach_fwd": 13.1,
+   "stride": 13.1,
+   "sit": 13.1,
+   "guitar_approx": 13.1
+  }
+ }
+}

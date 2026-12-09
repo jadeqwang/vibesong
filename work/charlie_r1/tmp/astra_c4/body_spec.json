@@ -1,0 +1,158 @@
+[
+ {
+  "tag": "ac41",
+  "source": "torso/r_ac41",
+  "view": 1,
+  "crop": [
+   367,
+   618,
+   70,
+   283
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac41",
+  "source": "torso/r_ac41",
+  "view": 2,
+  "crop": [
+   365,
+   617,
+   38,
+   210
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac42",
+  "source": "torso/r_ac42b",
+  "view": 0,
+  "crop": [
+   438,
+   544,
+   95,
+   303
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac42",
+  "source": "torso/r_ac42b",
+  "view": 1,
+  "crop": [
+   438,
+   544,
+   83,
+   276
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac42",
+  "source": "torso/r_ac42b",
+  "view": 3,
+  "crop": [
+   438,
+   544,
+   87,
+   300
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac40",
+  "source": "shoes/r_sole",
+  "view": 0,
+  "crop": [
+   848,
+   960,
+   62,
+   337
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac40",
+  "source": "shoes/r_sole",
+  "view": 1,
+  "crop": [
+   848,
+   964,
+   25,
+   310
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac40",
+  "source": "shoes/r_sole",
+  "view": 2,
+  "crop": [
+   848,
+   960,
+   10,
+   205
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac40",
+  "source": "shoes/r_sole",
+  "view": 3,
+  "crop": [
+   848,
+   959,
+   55,
+   333
+  ],
+  "width": 335
+ },
+ {
+  "tag": "ac47",
+  "source": "sleeve/views_ac47",
+  "view": 0,
+  "crop": [
+   305,
+   361,
+   245,
+   351
+  ],
+  "width": 270
+ },
+ {
+  "tag": "ac47",
+  "source": "sleeve/views_ac47",
+  "view": 1,
+  "crop": [
+   302,
+   360,
+   194,
+   288
+  ],
+  "width": 270
+ },
+ {
+  "tag": "ac47",
+  "source": "sleeve/views_ac47",
+  "view": 2,
+  "crop": [
+   291,
+   356,
+   97,
+   194
+  ],
+  "width": 270
+ },
+ {
+  "tag": "ac47",
+  "source": "sleeve/views_ac47",
+  "view": 3,
+  "crop": [
+   303,
+   365,
+   247,
+   345
+  ],
+  "width": 270
+ }
+]

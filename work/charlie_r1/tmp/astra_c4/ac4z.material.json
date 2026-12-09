@@ -1,0 +1,15 @@
+{
+ "source": "build/ac4y.glb",
+ "candidate": "build/ac4z.glb",
+ "identical_source_binary_bytes": 269163732,
+ "changed_glb_sections": [
+  "images",
+  "bufferViews",
+  "buffers"
+ ],
+ "changed_image_index": 9,
+ "changed_image": "fringe_t2",
+ "only_material_using_image": "Charlie_Ringlets",
+ "added_buffer_length": 5707779,
+ "nodes_skins_accessors_meshes_morphs_materials_identical": true
+}

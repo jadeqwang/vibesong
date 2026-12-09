@@ -1,0 +1,105 @@
+{
+ "totals": {
+  "ac4i_vs_oc02": {
+   "win": 3,
+   "loss": 1,
+   "same": 0
+  },
+  "control": {
+   "win": 0,
+   "loss": 0,
+   "same": 2
+  },
+  "ac4i_vs_ac4f": {
+   "win": 1,
+   "loss": 3,
+   "same": 0
+  }
+ },
+ "readers": {
+  "birch": [
+   {
+    "n": 1,
+    "tag": "ac4i_vs_oc02",
+    "description": 3,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 2,
+    "tag": "control",
+    "description": 3,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 3,
+    "tag": "ac4i_vs_oc02",
+    "description": "head_back.png",
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 4,
+    "tag": "ac4i_vs_ac4f",
+    "description": 3,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 5,
+    "tag": "ac4i_vs_ac4f",
+    "description": "head_back.png",
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   }
+  ],
+  "elm": [
+   {
+    "n": 1,
+    "tag": "ac4i_vs_oc02",
+    "description": "head_back.png",
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 2,
+    "tag": "control",
+    "description": "head_back.png",
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 3,
+    "tag": "ac4i_vs_ac4f",
+    "description": "head_back.png",
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 4,
+    "tag": "ac4i_vs_ac4f",
+    "description": 3,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 5,
+    "tag": "ac4i_vs_oc02",
+    "description": 3,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   }
+  ]
+ }
+}

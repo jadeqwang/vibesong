@@ -1,0 +1,85 @@
+[
+ {
+  "tag": "ac48",
+  "source": "shoes/r_ac48",
+  "view": 0,
+  "crop": [
+   848,
+   960,
+   62,
+   337
+  ]
+ },
+ {
+  "tag": "ac48",
+  "source": "shoes/r_ac48",
+  "view": 1,
+  "crop": [
+   848,
+   964,
+   25,
+   310
+  ]
+ },
+ {
+  "tag": "ac48",
+  "source": "shoes/r_ac48",
+  "view": 2,
+  "crop": [
+   848,
+   960,
+   10,
+   205
+  ]
+ },
+ {
+  "tag": "ac48",
+  "source": "shoes/r_ac48",
+  "view": 3,
+  "crop": [
+   848,
+   959,
+   55,
+   333
+  ]
+ },
+ {
+  "tag": "ac43",
+  "source": "sleeve/final_ac43",
+  "base": "sleeve/close_oc02",
+  "name": "reach_cuffs.png",
+  "view": 1,
+  "crop": [
+   83,
+   316,
+   213,
+   926
+  ],
+  "refcrop": [
+   266,
+   350,
+   56,
+   310
+  ],
+  "width": 470
+ },
+ {
+  "tag": "ac43",
+  "source": "sleeve/weighttrial_rom",
+  "base": "sleeve/rom_oc02",
+  "name": "reach_fwd_proxy.png",
+  "view": 1,
+  "crop": [
+   163,
+   252,
+   208,
+   361
+  ],
+  "refcrop": [
+   259,
+   348,
+   136,
+   289
+  ]
+ }
+]

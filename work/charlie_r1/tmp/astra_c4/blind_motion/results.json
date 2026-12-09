@@ -1,0 +1,137 @@
+{
+ "totals": {
+  "ac48": {
+   "win": 4,
+   "loss": 0,
+   "same": 4
+  },
+  "ac43": {
+   "win": 4,
+   "loss": 0,
+   "same": 0
+  },
+  "control": {
+   "win": 0,
+   "loss": 0,
+   "same": 2
+  }
+ },
+ "readers": {
+  "birch": [
+   {
+    "n": 1,
+    "tag": "ac48",
+    "description": 0,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 2,
+    "tag": "ac43",
+    "description": "reach_fwd_proxy.png",
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 3,
+    "tag": "ac48",
+    "description": 3,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 4,
+    "tag": "control",
+    "description": 3,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 5,
+    "tag": "ac48",
+    "description": 2,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 6,
+    "tag": "ac43",
+    "description": "reach_cuffs.png",
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 7,
+    "tag": "ac48",
+    "description": 1,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   }
+  ],
+  "elm": [
+   {
+    "n": 1,
+    "tag": "ac48",
+    "description": 0,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 2,
+    "tag": "ac48",
+    "description": 2,
+    "side": "B",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 3,
+    "tag": "ac48",
+    "description": 1,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 4,
+    "tag": "ac43",
+    "description": "reach_cuffs.png",
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 5,
+    "tag": "ac48",
+    "description": 3,
+    "side": "B",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 6,
+    "tag": "ac43",
+    "description": "reach_fwd_proxy.png",
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 7,
+    "tag": "control",
+    "description": 1,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   }
+  ]
+ }
+}

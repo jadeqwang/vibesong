@@ -1,0 +1,66 @@
+{
+  "birch": [
+    {
+      "n": 1,
+      "tag": "ac4u_vs_ac48",
+      "description": 3,
+      "side": "B"
+    },
+    {
+      "n": 2,
+      "tag": "ac4u_vs_oc02",
+      "description": 1,
+      "side": "B"
+    },
+    {
+      "n": 3,
+      "tag": "ac4u_vs_oc02",
+      "description": 3,
+      "side": "A"
+    },
+    {
+      "n": 4,
+      "tag": "ac4u_vs_ac48",
+      "description": 1,
+      "side": "A"
+    },
+    {
+      "n": 5,
+      "tag": "control",
+      "description": 1,
+      "side": "same"
+    }
+  ],
+  "elm": [
+    {
+      "n": 1,
+      "tag": "control",
+      "description": 1,
+      "side": "same"
+    },
+    {
+      "n": 2,
+      "tag": "ac4u_vs_oc02",
+      "description": 3,
+      "side": "B"
+    },
+    {
+      "n": 3,
+      "tag": "ac4u_vs_ac48",
+      "description": 1,
+      "side": "B"
+    },
+    {
+      "n": 4,
+      "tag": "ac4u_vs_ac48",
+      "description": 3,
+      "side": "A"
+    },
+    {
+      "n": 5,
+      "tag": "ac4u_vs_oc02",
+      "description": 1,
+      "side": "A"
+    }
+  ]
+}

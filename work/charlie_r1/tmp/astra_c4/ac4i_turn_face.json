@@ -1,0 +1,22 @@
+{
+ "front": {
+  "collar": 228,
+  "changed": 14,
+  "changed_on_warm_skin": 0
+ },
+ "q34": {
+  "collar": 227,
+  "changed": 76,
+  "changed_on_warm_skin": 0
+ },
+ "profile": {
+  "collar": 228,
+  "changed": 699,
+  "changed_on_warm_skin": 0
+ },
+ "back": {
+  "collar": 227,
+  "changed": 2275,
+  "changed_on_warm_skin": 0
+ }
+}

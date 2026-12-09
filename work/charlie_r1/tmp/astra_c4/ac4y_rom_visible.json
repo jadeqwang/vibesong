@@ -1,0 +1,34 @@
+{
+  "rest_T": {
+    "visible_proxy_id_px": 0,
+    "largest_component_px": 0
+  },
+  "apose_drawing": {
+    "visible_proxy_id_px": 0,
+    "largest_component_px": 0
+  },
+  "arms_down": {
+    "visible_proxy_id_px": 0,
+    "largest_component_px": 0
+  },
+  "arms_up45": {
+    "visible_proxy_id_px": 0,
+    "largest_component_px": 0
+  },
+  "reach_fwd": {
+    "visible_proxy_id_px": 0,
+    "largest_component_px": 0
+  },
+  "stride": {
+    "visible_proxy_id_px": 0,
+    "largest_component_px": 0
+  },
+  "sit": {
+    "visible_proxy_id_px": 0,
+    "largest_component_px": 0
+  },
+  "guitar_approx": {
+    "visible_proxy_id_px": 0,
+    "largest_component_px": 0
+  }
+}

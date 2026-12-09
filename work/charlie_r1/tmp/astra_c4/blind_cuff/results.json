@@ -1,0 +1,169 @@
+{
+ "totals": {
+  "ac4v_on_ac4y": {
+   "win": 0,
+   "loss": 6,
+   "same": 2
+  },
+  "ac4v": {
+   "win": 0,
+   "loss": 6,
+   "same": 2
+  },
+  "control": {
+   "win": 0,
+   "loss": 0,
+   "same": 2
+  }
+ },
+ "readers": {
+  "birch": [
+   {
+    "n": 1,
+    "tag": "ac4v_on_ac4y",
+    "description": 0,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 2,
+    "tag": "ac4v_on_ac4y",
+    "description": 2,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 3,
+    "tag": "ac4v_on_ac4y",
+    "description": 1,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 4,
+    "tag": "ac4v",
+    "description": 2,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 5,
+    "tag": "control",
+    "description": 1,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 6,
+    "tag": "ac4v",
+    "description": 3,
+    "side": "B",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 7,
+    "tag": "ac4v",
+    "description": 1,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 8,
+    "tag": "ac4v",
+    "description": 0,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 9,
+    "tag": "ac4v_on_ac4y",
+    "description": 3,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   }
+  ],
+  "elm": [
+   {
+    "n": 1,
+    "tag": "ac4v_on_ac4y",
+    "description": 2,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 2,
+    "tag": "ac4v_on_ac4y",
+    "description": 3,
+    "side": "B",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 3,
+    "tag": "control",
+    "description": 1,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 4,
+    "tag": "ac4v",
+    "description": 1,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 5,
+    "tag": "ac4v_on_ac4y",
+    "description": 1,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 6,
+    "tag": "ac4v",
+    "description": 2,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 7,
+    "tag": "ac4v",
+    "description": 0,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 8,
+    "tag": "ac4v",
+    "description": 3,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 9,
+    "tag": "ac4v_on_ac4y",
+    "description": 0,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   }
+  ]
+ }
+}

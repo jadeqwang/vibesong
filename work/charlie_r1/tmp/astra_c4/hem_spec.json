@@ -1,0 +1,46 @@
+[
+ {
+  "tag": "ac4h",
+  "source": "torso/r_ac4h",
+  "view": 0,
+  "crop": [
+   431,
+   541,
+   86,
+   309
+  ]
+ },
+ {
+  "tag": "ac4h",
+  "source": "torso/r_ac4h",
+  "view": 1,
+  "crop": [
+   431,
+   541,
+   71,
+   273
+  ]
+ },
+ {
+  "tag": "ac4h",
+  "source": "torso/r_ac4h",
+  "view": 2,
+  "crop": [
+   431,
+   541,
+   49,
+   204
+  ]
+ },
+ {
+  "tag": "ac4h",
+  "source": "torso/r_ac4h",
+  "view": 3,
+  "crop": [
+   431,
+   541,
+   88,
+   305
+  ]
+ }
+]

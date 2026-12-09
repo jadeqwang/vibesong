@@ -1,0 +1,98 @@
+[
+ {
+  "tag": "ac4v",
+  "source": "shoes/r_vfinal",
+  "base": "r_oc02",
+  "view": 0,
+  "crop": [
+   815,
+   959,
+   67,
+   336
+  ]
+ },
+ {
+  "tag": "ac4v",
+  "source": "shoes/r_vfinal",
+  "base": "r_oc02",
+  "view": 1,
+  "crop": [
+   815,
+   960,
+   25,
+   312
+  ]
+ },
+ {
+  "tag": "ac4v",
+  "source": "shoes/r_vfinal",
+  "base": "r_oc02",
+  "view": 2,
+  "crop": [
+   815,
+   960,
+   8,
+   202
+  ]
+ },
+ {
+  "tag": "ac4v",
+  "source": "shoes/r_vfinal",
+  "base": "r_oc02",
+  "view": 3,
+  "crop": [
+   815,
+   959,
+   55,
+   339
+  ]
+ },
+ {
+  "tag": "ac4v_on_ac4y",
+  "source": "shoes/r_yvfinal",
+  "base": "r_ac4y",
+  "view": 0,
+  "crop": [
+   815,
+   959,
+   67,
+   336
+  ]
+ },
+ {
+  "tag": "ac4v_on_ac4y",
+  "source": "shoes/r_yvfinal",
+  "base": "r_ac4y",
+  "view": 1,
+  "crop": [
+   815,
+   960,
+   25,
+   312
+  ]
+ },
+ {
+  "tag": "ac4v_on_ac4y",
+  "source": "shoes/r_yvfinal",
+  "base": "r_ac4y",
+  "view": 2,
+  "crop": [
+   815,
+   960,
+   8,
+   202
+  ]
+ },
+ {
+  "tag": "ac4v_on_ac4y",
+  "source": "shoes/r_yvfinal",
+  "base": "r_ac4y",
+  "view": 3,
+  "crop": [
+   815,
+   959,
+   55,
+   339
+  ]
+ }
+]

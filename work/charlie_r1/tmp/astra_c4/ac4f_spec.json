@@ -1,0 +1,41 @@
+[
+ {
+  "tag": "ac4f",
+  "source": "r_ac4f",
+  "view": 2,
+  "crop": [
+   126,
+   213,
+   83,
+   206
+  ],
+  "width": 332
+ },
+ {
+  "tag": "ac4f",
+  "source": "r_ac4f",
+  "view": 3,
+  "crop": [
+   126,
+   219,
+   121,
+   270
+  ],
+  "width": 332
+ },
+ {
+  "tag": "ac4f",
+  "name": "head_back.png",
+  "base": "tmp/rear_oc02",
+  "source": "tmp/rear_ac4f",
+  "view": 3,
+  "ref_file": "../../../../assets/concepts/charlie_turn_r1/head_back.png",
+  "crop": [
+   310,
+   627,
+   202,
+   824
+  ],
+  "width": 420
+ }
+]

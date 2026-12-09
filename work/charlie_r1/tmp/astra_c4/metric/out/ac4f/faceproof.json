@@ -1,0 +1,100 @@
+{
+ "head_front": {
+  "collar_row": 722,
+  "changed_above_collar": 209,
+  "changed_total": 209,
+  "changed_in_face": 0,
+  "face_px": 119153
+ },
+ "head_front_blink": {
+  "collar_row": 752,
+  "changed_above_collar": 137,
+  "changed_total": 137,
+  "changed_in_face": 0,
+  "face_px": 119747
+ },
+ "head_front_sing": {
+  "collar_row": 750,
+  "changed_above_collar": 246,
+  "changed_total": 246,
+  "changed_in_face": 0,
+  "face_px": 140504
+ },
+ "head_front_smile": {
+  "collar_row": 733,
+  "changed_above_collar": 226,
+  "changed_total": 226,
+  "changed_in_face": 0,
+  "face_px": 132368
+ },
+ "head_high_front": {
+  "collar_row": 722,
+  "changed_above_collar": 26,
+  "changed_total": 26,
+  "changed_in_face": 0,
+  "face_px": 88796
+ },
+ "head_profile_l": {
+  "collar_row": 697,
+  "changed_above_collar": 13250,
+  "changed_total": 13250,
+  "changed_in_face": 0,
+  "face_px": 93859
+ },
+ "head_profile_r": {
+  "collar_row": 711,
+  "changed_above_collar": 23633,
+  "changed_total": 23633,
+  "changed_in_face": 0,
+  "face_px": 106438
+ },
+ "head_q34_high": {
+  "collar_row": 698,
+  "changed_above_collar": 856,
+  "changed_total": 856,
+  "changed_in_face": 0,
+  "face_px": 116009
+ },
+ "head_q34_l": {
+  "collar_row": 720,
+  "changed_above_collar": 1198,
+  "changed_total": 1198,
+  "changed_in_face": 0,
+  "face_px": 117019
+ },
+ "head_q34_low": {
+  "collar_row": 757,
+  "changed_above_collar": 1059,
+  "changed_total": 1059,
+  "changed_in_face": 0,
+  "face_px": 139359
+ },
+ "head_q34_r": {
+  "collar_row": 725,
+  "changed_above_collar": 1031,
+  "changed_total": 1031,
+  "changed_in_face": 0,
+  "face_px": 122309
+ },
+ "head_q34_sing": {
+  "collar_row": 707,
+  "changed_above_collar": 714,
+  "changed_total": 714,
+  "changed_in_face": 0,
+  "face_px": 102392
+ },
+ "head_q34_smile": {
+  "collar_row": 700,
+  "changed_above_collar": 997,
+  "changed_total": 997,
+  "changed_in_face": 0,
+  "face_px": 111850
+ },
+ "zz_neutral_blink": {
+  "collar_row": 752,
+  "changed_above_collar": 201,
+  "changed_total": 201,
+  "changed_in_face": 0,
+  "face_px": 119349
+ }
+}

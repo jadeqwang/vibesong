@@ -1,0 +1,259 @@
+{
+ "totals": {
+  "ac41": {
+   "win": 4,
+   "loss": 0,
+   "same": 0
+  },
+  "ac40": {
+   "win": 5,
+   "loss": 2,
+   "same": 1
+  },
+  "control": {
+   "win": 0,
+   "loss": 0,
+   "same": 2
+  },
+  "ac42": {
+   "win": 4,
+   "loss": 2,
+   "same": 0
+  },
+  "ac47": {
+   "win": 8,
+   "loss": 0,
+   "same": 0
+  }
+ },
+ "readers": {
+  "birch": [
+   {
+    "n": 1,
+    "tag": "ac41",
+    "description": 1,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 2,
+    "tag": "ac40",
+    "description": 1,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 3,
+    "tag": "control",
+    "description": 2,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 4,
+    "tag": "ac42",
+    "description": 0,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 5,
+    "tag": "ac40",
+    "description": 3,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 6,
+    "tag": "ac47",
+    "description": 2,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 7,
+    "tag": "ac41",
+    "description": 2,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 8,
+    "tag": "ac47",
+    "description": 1,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 9,
+    "tag": "ac47",
+    "description": 3,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 10,
+    "tag": "ac47",
+    "description": 0,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 11,
+    "tag": "ac40",
+    "description": 0,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 12,
+    "tag": "ac42",
+    "description": 3,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 13,
+    "tag": "ac42",
+    "description": 1,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 14,
+    "tag": "ac40",
+    "description": 2,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   }
+  ],
+  "elm": [
+   {
+    "n": 1,
+    "tag": "ac40",
+    "description": 3,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 2,
+    "tag": "ac42",
+    "description": 3,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 3,
+    "tag": "ac47",
+    "description": 3,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 4,
+    "tag": "ac41",
+    "description": 2,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 5,
+    "tag": "ac47",
+    "description": 2,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 6,
+    "tag": "ac40",
+    "description": 2,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 7,
+    "tag": "ac40",
+    "description": 1,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 8,
+    "tag": "ac42",
+    "description": 1,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 9,
+    "tag": "ac40",
+    "description": 0,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 10,
+    "tag": "ac41",
+    "description": 1,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 11,
+    "tag": "ac42",
+    "description": 0,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 12,
+    "tag": "control",
+    "description": 0,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 13,
+    "tag": "ac47",
+    "description": 1,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 14,
+    "tag": "ac47",
+    "description": 0,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   }
+  ]
+ }
+}

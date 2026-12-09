@@ -1,0 +1,42 @@
+{
+  "birch": [
+    {
+      "n": 1,
+      "tag": "ac4c",
+      "description": 2,
+      "side": "B"
+    },
+    {
+      "n": 2,
+      "tag": "control",
+      "description": 2,
+      "side": "same"
+    },
+    {
+      "n": 3,
+      "tag": "ac4c",
+      "description": 3,
+      "side": "A"
+    }
+  ],
+  "elm": [
+    {
+      "n": 1,
+      "tag": "control",
+      "description": 2,
+      "side": "same"
+    },
+    {
+      "n": 2,
+      "tag": "ac4c",
+      "description": 3,
+      "side": "B"
+    },
+    {
+      "n": 3,
+      "tag": "ac4c",
+      "description": 2,
+      "side": "A"
+    }
+  ]
+}

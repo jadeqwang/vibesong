@@ -1,0 +1,54 @@
+[
+ {
+  "tag": "ac4u_vs_oc02",
+  "base": "r_oc02",
+  "source": "shoes/r_ac4u",
+  "view": 1,
+  "crop": [
+   640,
+   964,
+   34,
+   288
+  ],
+  "width": 297
+ },
+ {
+  "tag": "ac4u_vs_oc02",
+  "base": "r_oc02",
+  "source": "shoes/r_ac4u",
+  "view": 3,
+  "crop": [
+   738,
+   957,
+   58,
+   336
+  ],
+  "width": 297
+ },
+ {
+  "tag": "ac4u_vs_ac48",
+  "base": "shoes/r_ac48",
+  "source": "shoes/r_ac4u",
+  "view": 1,
+  "crop": [
+   640,
+   964,
+   34,
+   288
+  ],
+  "width": 297
+ },
+ {
+  "tag": "ac4u_vs_ac48",
+  "base": "shoes/r_ac48",
+  "source": "shoes/r_ac4u",
+  "view": 3,
+  "crop": [
+   738,
+   957,
+   58,
+   336
+  ],
+  "width": 297
+ }
+]

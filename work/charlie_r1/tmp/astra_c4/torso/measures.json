@@ -1,0 +1,190 @@
+{
+ "front": {
+  "drawing": {
+   "hem_median": 502.0,
+   "hem_edge_mae": 0.0,
+   "valid_columns": 157
+  },
+  "oc02": {
+   "hem_median": 501.0,
+   "hem_edge_mae": 3.18,
+   "valid_columns": 153
+  },
+  "ac41": {
+   "hem_median": 501.0,
+   "hem_edge_mae": 3.18,
+   "valid_columns": 153
+  },
+  "ac42": {
+   "hem_median": 500.0,
+   "hem_edge_mae": 2.12,
+   "valid_columns": 153
+  },
+  "ac42b": {
+   "hem_median": 501.0,
+   "hem_edge_mae": 2.52,
+   "valid_columns": 153
+  }
+ },
+ "three-quarter": {
+  "drawing": {
+   "hem_median": 502.0,
+   "hem_edge_mae": 0.0,
+   "valid_columns": 144
+  },
+  "oc02": {
+   "hem_median": 508.0,
+   "hem_edge_mae": 7.25,
+   "valid_columns": 142
+  },
+  "ac41": {
+   "hem_median": 508.0,
+   "hem_edge_mae": 7.25,
+   "valid_columns": 142
+  },
+  "ac42": {
+   "hem_median": 505.0,
+   "hem_edge_mae": 4.43,
+   "valid_columns": 142
+  },
+  "ac42b": {
+   "hem_median": 502.0,
+   "hem_edge_mae": 4.3,
+   "valid_columns": 142
+  }
+ },
+ "profile": {
+  "drawing": {
+   "hem_median": 568.0,
+   "hem_edge_mae": 0.0,
+   "valid_columns": 83,
+   "rear_x": {
+    "400": 181,
+    "420": 179,
+    "440": 176,
+    "460": 180,
+    "480": 181,
+    "510": 182,
+    "520": 180,
+    "540": 174,
+    "560": 169,
+    "580": 167,
+    "600": 167,
+    "620": 166
+   },
+   "tee_rear_mae": 0.0,
+   "jeans_rear_mae": 0.0
+  },
+  "oc02": {
+   "hem_median": 493.0,
+   "hem_edge_mae": 5.03,
+   "valid_columns": 72,
+   "rear_x": {
+    "400": 183,
+    "420": 185,
+    "440": 188,
+    "460": 191,
+    "480": 195,
+    "510": 191,
+    "520": 191,
+    "540": 183,
+    "560": 179,
+    "580": 176,
+    "600": 175,
+    "620": 175
+   },
+   "tee_rear_mae": 9.61,
+   "jeans_rear_mae": 9.47
+  },
+  "ac41": {
+   "hem_median": 493.0,
+   "hem_edge_mae": 5.49,
+   "valid_columns": 72,
+   "rear_x": {
+    "400": 181,
+    "420": 179,
+    "440": 178,
+    "460": 179,
+    "480": 182,
+    "510": 180,
+    "520": 181,
+    "540": 173,
+    "560": 169,
+    "580": 167,
+    "600": 166,
+    "620": 167
+   },
+   "tee_rear_mae": 0.8,
+   "jeans_rear_mae": 0.72
+  },
+  "ac42": {
+   "hem_median": 492.0,
+   "hem_edge_mae": 3.54,
+   "valid_columns": 72,
+   "rear_x": {
+    "400": 183,
+    "420": 185,
+    "440": 188,
+    "460": 191,
+    "480": 195,
+    "510": 191,
+    "520": 191,
+    "540": 183,
+    "560": 179,
+    "580": 176,
+    "600": 175,
+    "620": 175
+   },
+   "tee_rear_mae": 9.61,
+   "jeans_rear_mae": 9.47
+  },
+  "ac42b": {
+   "hem_median": 495.0,
+   "hem_edge_mae": 3.51,
+   "valid_columns": 72,
+   "rear_x": {
+    "400": 183,
+    "420": 185,
+    "440": 188,
+    "460": 191,
+    "480": 195,
+    "510": 191,
+    "520": 191,
+    "540": 183,
+    "560": 179,
+    "580": 176,
+    "600": 175,
+    "620": 175
+   },
+   "tee_rear_mae": 9.61,
+   "jeans_rear_mae": 9.47
+  }
+ },
+ "back": {
+  "drawing": {
+   "hem_median": 501.0,
+   "hem_edge_mae": 0.0,
+   "valid_columns": 154
+  },
+  "oc02": {
+   "hem_median": 499.0,
+   "hem_edge_mae": 1.66,
+   "valid_columns": 151
+  },
+  "ac41": {
+   "hem_median": 498.0,
+   "hem_edge_mae": 1.83,
+   "valid_columns": 151
+  },
+  "ac42": {
+   "hem_median": 501.0,
+   "hem_edge_mae": 0.32,
+   "valid_columns": 151
+  },
+  "ac42b": {
+   "hem_median": 501.0,
+   "hem_edge_mae": 0.6,
+   "valid_columns": 151
+  }
+ }
+}

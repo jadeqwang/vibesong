@@ -1,0 +1,105 @@
+{
+ "totals": {
+  "ac4u_vs_ac48": {
+   "win": 2,
+   "loss": 2,
+   "same": 0
+  },
+  "ac4u_vs_oc02": {
+   "win": 3,
+   "loss": 1,
+   "same": 0
+  },
+  "control": {
+   "win": 0,
+   "loss": 0,
+   "same": 2
+  }
+ },
+ "readers": {
+  "birch": [
+   {
+    "n": 1,
+    "tag": "ac4u_vs_ac48",
+    "description": 3,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 2,
+    "tag": "ac4u_vs_oc02",
+    "description": 1,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 3,
+    "tag": "ac4u_vs_oc02",
+    "description": 3,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 4,
+    "tag": "ac4u_vs_ac48",
+    "description": 1,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   },
+   {
+    "n": 5,
+    "tag": "control",
+    "description": 1,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   }
+  ],
+  "elm": [
+   {
+    "n": 1,
+    "tag": "control",
+    "description": 1,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 2,
+    "tag": "ac4u_vs_oc02",
+    "description": 3,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 3,
+    "tag": "ac4u_vs_ac48",
+    "description": 1,
+    "side": "B",
+    "vote": "A",
+    "result": "loss"
+   },
+   {
+    "n": 4,
+    "tag": "ac4u_vs_ac48",
+    "description": 3,
+    "side": "A",
+    "vote": "A",
+    "result": "win"
+   },
+   {
+    "n": 5,
+    "tag": "ac4u_vs_oc02",
+    "description": 1,
+    "side": "A",
+    "vote": "B",
+    "result": "loss"
+   }
+  ]
+ }
+}

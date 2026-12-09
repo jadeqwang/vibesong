@@ -1,0 +1,68 @@
+{
+ "totals": {
+  "ac4c": {
+   "win": 1,
+   "loss": 0,
+   "same": 3
+  },
+  "control": {
+   "win": 0,
+   "loss": 0,
+   "same": 2
+  }
+ },
+ "readers": {
+  "birch": [
+   {
+    "n": 1,
+    "tag": "ac4c",
+    "description": 2,
+    "side": "B",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 2,
+    "tag": "control",
+    "description": 2,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 3,
+    "tag": "ac4c",
+    "description": 3,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   }
+  ],
+  "elm": [
+   {
+    "n": 1,
+    "tag": "control",
+    "description": 2,
+    "side": "same",
+    "vote": "same",
+    "result": "same"
+   },
+   {
+    "n": 2,
+    "tag": "ac4c",
+    "description": 3,
+    "side": "B",
+    "vote": "B",
+    "result": "win"
+   },
+   {
+    "n": 3,
+    "tag": "ac4c",
+    "description": 2,
+    "side": "A",
+    "vote": "same",
+    "result": "same"
+   }
+  ]
+ }
+}

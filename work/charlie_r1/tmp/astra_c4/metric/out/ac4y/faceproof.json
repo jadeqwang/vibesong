@@ -1,0 +1,100 @@
+{
+ "head_front": {
+  "collar_row": 722,
+  "changed_above_collar": 0,
+  "changed_total": 22595,
+  "changed_in_face": 0,
+  "face_px": 119153
+ },
+ "head_front_blink": {
+  "collar_row": 752,
+  "changed_above_collar": 0,
+  "changed_total": 21075,
+  "changed_in_face": 0,
+  "face_px": 119747
+ },
+ "head_front_sing": {
+  "collar_row": 750,
+  "changed_above_collar": 0,
+  "changed_total": 9434,
+  "changed_in_face": 0,
+  "face_px": 140504
+ },
+ "head_front_smile": {
+  "collar_row": 733,
+  "changed_above_collar": 0,
+  "changed_total": 16060,
+  "changed_in_face": 0,
+  "face_px": 132368
+ },
+ "head_high_front": {
+  "collar_row": 722,
+  "changed_above_collar": 0,
+  "changed_total": 13364,
+  "changed_in_face": 0,
+  "face_px": 88796
+ },
+ "head_profile_l": {
+  "collar_row": 697,
+  "changed_above_collar": 0,
+  "changed_total": 13721,
+  "changed_in_face": 0,
+  "face_px": 93859
+ },
+ "head_profile_r": {
+  "collar_row": 711,
+  "changed_above_collar": 0,
+  "changed_total": 14320,
+  "changed_in_face": 0,
+  "face_px": 106438
+ },
+ "head_q34_high": {
+  "collar_row": 698,
+  "changed_above_collar": 0,
+  "changed_total": 20200,
+  "changed_in_face": 0,
+  "face_px": 116009
+ },
+ "head_q34_l": {
+  "collar_row": 720,
+  "changed_above_collar": 0,
+  "changed_total": 20697,
+  "changed_in_face": 0,
+  "face_px": 117019
+ },
+ "head_q34_low": {
+  "collar_row": 757,
+  "changed_above_collar": 0,
+  "changed_total": 9184,
+  "changed_in_face": 0,
+  "face_px": 139359
+ },
+ "head_q34_r": {
+  "collar_row": 725,
+  "changed_above_collar": 0,
+  "changed_total": 20705,
+  "changed_in_face": 0,
+  "face_px": 122309
+ },
+ "head_q34_sing": {
+  "collar_row": 707,
+  "changed_above_collar": 0,
+  "changed_total": 27338,
+  "changed_in_face": 0,
+  "face_px": 102392
+ },
+ "head_q34_smile": {
+  "collar_row": 700,
+  "changed_above_collar": 0,
+  "changed_total": 23992,
+  "changed_in_face": 0,
+  "face_px": 111850
+ },
+ "zz_neutral_blink": {
+  "collar_row": 752,
+  "changed_above_collar": 0,
+  "changed_total": 22269,
+  "changed_in_face": 0,
+  "face_px": 119349
+ }
+}

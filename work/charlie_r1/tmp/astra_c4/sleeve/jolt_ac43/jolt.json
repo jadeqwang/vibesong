@@ -1,0 +1,98 @@
+{
+ "apose_drawing": {
+  "legs": {
+   "exposed": 444,
+   "low": 220,
+   "tested": 3191
+  },
+  "tee": {
+   "exposed": 218,
+   "low": 0,
+   "tested": 2071
+  }
+ },
+ "arms_down": {
+  "legs": {
+   "exposed": 444,
+   "low": 220,
+   "tested": 3191
+  },
+  "tee": {
+   "exposed": 244,
+   "low": 0,
+   "tested": 2071
+  }
+ },
+ "arms_up45": {
+  "legs": {
+   "exposed": 444,
+   "low": 220,
+   "tested": 3191
+  },
+  "tee": {
+   "exposed": 172,
+   "low": 0,
+   "tested": 2071
+  }
+ },
+ "guitar_approx": {
+  "legs": {
+   "exposed": 444,
+   "low": 220,
+   "tested": 3191
+  },
+  "tee": {
+   "exposed": 214,
+   "low": 0,
+   "tested": 2071
+  }
+ },
+ "reach_fwd": {
+  "legs": {
+   "exposed": 444,
+   "low": 220,
+   "tested": 3191
+  },
+  "tee": {
+   "exposed": 203,
+   "low": 0,
+   "tested": 2071
+  }
+ },
+ "rest_T": {
+  "legs": {
+   "exposed": 444,
+   "low": 220,
+   "tested": 3191
+  },
+  "tee": {
+   "exposed": 172,
+   "low": 0,
+   "tested": 2071
+  }
+ },
+ "sit": {
+  "legs": {
+   "exposed": 449,
+   "low": 0,
+   "tested": 3191
+  },
+  "tee": {
+   "exposed": 258,
+   "low": 0,
+   "tested": 2071
+  }
+ },
+ "stride": {
+  "legs": {
+   "exposed": 441,
+   "low": 220,
+   "tested": 3191
+  },
+  "tee": {
+   "exposed": 216,
+   "low": 0,
+   "tested": 2071
+  }
+ }
+}

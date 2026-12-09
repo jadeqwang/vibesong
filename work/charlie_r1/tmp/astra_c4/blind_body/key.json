@@ -1,0 +1,174 @@
+{
+  "birch": [
+    {
+      "n": 1,
+      "tag": "ac41",
+      "description": 1,
+      "side": "A"
+    },
+    {
+      "n": 2,
+      "tag": "ac40",
+      "description": 1,
+      "side": "B"
+    },
+    {
+      "n": 3,
+      "tag": "control",
+      "description": 2,
+      "side": "same"
+    },
+    {
+      "n": 4,
+      "tag": "ac42",
+      "description": 0,
+      "side": "A"
+    },
+    {
+      "n": 5,
+      "tag": "ac40",
+      "description": 3,
+      "side": "A"
+    },
+    {
+      "n": 6,
+      "tag": "ac47",
+      "description": 2,
+      "side": "A"
+    },
+    {
+      "n": 7,
+      "tag": "ac41",
+      "description": 2,
+      "side": "B"
+    },
+    {
+      "n": 8,
+      "tag": "ac47",
+      "description": 1,
+      "side": "B"
+    },
+    {
+      "n": 9,
+      "tag": "ac47",
+      "description": 3,
+      "side": "B"
+    },
+    {
+      "n": 10,
+      "tag": "ac47",
+      "description": 0,
+      "side": "A"
+    },
+    {
+      "n": 11,
+      "tag": "ac40",
+      "description": 0,
+      "side": "B"
+    },
+    {
+      "n": 12,
+      "tag": "ac42",
+      "description": 3,
+      "side": "A"
+    },
+    {
+      "n": 13,
+      "tag": "ac42",
+      "description": 1,
+      "side": "B"
+    },
+    {
+      "n": 14,
+      "tag": "ac40",
+      "description": 2,
+      "side": "A"
+    }
+  ],
+  "elm": [
+    {
+      "n": 1,
+      "tag": "ac40",
+      "description": 3,
+      "side": "B"
+    },
+    {
+      "n": 2,
+      "tag": "ac42",
+      "description": 3,
+      "side": "B"
+    },
+    {
+      "n": 3,
+      "tag": "ac47",
+      "description": 3,
+      "side": "A"
+    },
+    {
+      "n": 4,
+      "tag": "ac41",
+      "description": 2,
+      "side": "A"
+    },
+    {
+      "n": 5,
+      "tag": "ac47",
+      "description": 2,
+      "side": "B"
+    },
+    {
+      "n": 6,
+      "tag": "ac40",
+      "description": 2,
+      "side": "B"
+    },
+    {
+      "n": 7,
+      "tag": "ac40",
+      "description": 1,
+      "side": "A"
+    },
+    {
+      "n": 8,
+      "tag": "ac42",
+      "description": 1,
+      "side": "A"
+    },
+    {
+      "n": 9,
+      "tag": "ac40",
+      "description": 0,
+      "side": "A"
+    },
+    {
+      "n": 10,
+      "tag": "ac41",
+      "description": 1,
+      "side": "B"
+    },
+    {
+      "n": 11,
+      "tag": "ac42",
+      "description": 0,
+      "side": "B"
+    },
+    {
+      "n": 12,
+      "tag": "control",
+      "description": 0,
+      "side": "same"
+    },
+    {
+      "n": 13,
+      "tag": "ac47",
+      "description": 1,
+      "side": "A"
+    },
+    {
+      "n": 14,
+      "tag": "ac47",
+      "description": 0,
+      "side": "B"
+    }
+  ]
+}

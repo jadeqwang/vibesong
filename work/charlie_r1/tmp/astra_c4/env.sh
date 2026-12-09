@@ -1,0 +1,2 @@
+# Source from astra_c4, the inherited tools' working directory.
+export TMPDIR="$PWD/tmp" PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
