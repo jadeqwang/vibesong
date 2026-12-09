@@ -1,3 +1,5 @@
+CLOSED 2026-12-09 (xcc chain handed to the coordinator's c-rounds c9/c11). Best: body xcc_dnb (approved: docked neck + bake, 39/39); dressed xcc_dnbw (look_dnbm.json: drawn crew neckline via neckfit_d, napefix, hemfix, WorkBoot + jeansover). Known-off: arm skin is the pin's flat yellow paint; WorkBoot reads lighter than the drawn brown; jeans hem jagged at the back over the boots; faint tee back-hem band; neckline front ~0.7 cm high vs the drawing (side 0.5 low); small light stripe on the exposed nape (head texture); guitar prepped (guitar/prep.py: 1.040 m, brand painted out) but body_guitar pose, strap mesh, Rapier strap sim (guitar/simprep.py only), credits, judges/TT/ROM NOT done.
+
 # COLLAB clothes: Charlie (tags xcc*, this folder) — STATUS
 
 Brief: docs/briefs/clothes_collab_2026-12-07.md. Phase 1 (stop at Jade's approval gate): body cameras, callout sheet, library survey.
