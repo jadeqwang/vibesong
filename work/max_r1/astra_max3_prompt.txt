@@ -1,0 +1,19 @@
+Fresh Astra on MAX, overnight round 3 (vibesong, coordinator brief 2026-12-08). Goal (Jade): Max "as close to the turnaround as we possibly can". Work folder work/max_r1/tmp/astra_max3, tags am5x (am50, am51, ...). Report: work/max_r1/ASTRA_MAX3_REPORT.md. Sheet: work/max_r1/tmp/astra_max3/am_jade_sheet.jpg (drawing vs newest only, same layout as astra_max2's sheet).
+Start from the current candidates: standing am31.glb and guitar am49.glb in work/max_r1/tmp/astra_max2/build. Read work/max_r1/ASTRA_MAX2_REPORT.md (both rounds) first and reuse its tooling, cameras, rebuild scripts and gates. Turnaround drawings (approved refs): assets/concepts/max_turn_r1 (4 standing views + body_guitar.png). Canon: memory files max-hair-profile.md, max-ear-position.md (ear final), fretting-hand-static.md.
+Look at the drawing vs am31/am49 yourself first and pick the biggest remaining gaps. Known ones:
+1. Sleeve tops read puffy compared with the drawing (standing and guitar). Match the drawing's sleeve-cap silhouette without losing the shoulder spans you matched in round 1 (within 1 px).
+2. Front eye opening is rounder than drawn; near iris in 3/4 guitar sits ~7 points left of the drawing along the transect. Eye pixels may change; nothing else above the collar (separate tag, prove it).
+3. Any stray line at the far eye's outer corner in front.
+4. Then the next biggest gap you find (cuffs, shirt hem, trousers, shoes, guitar angle) - one pass each, no chasing.
+Measure each target (drawing / am31-am49 / new), judge vs am31/am49 per separable tag with fresh blind readers, keep only what wins.
+HOUSE RULES (vibesong, shared machine; read before anything):
+- You are one of several agents (Astra via Codex, other Claudes). One writer per region: only edit files under your own work folder plus the report/sheet named below. Never kill or touch other agents' processes or tmux sessions.
+- Every GPU job (Godot, Blender renders, torch) goes through tools/collab/gpu_yield.sh. Every project.godot you create has window/size/no_focus=true. Keep RAM under ~8 GB (30 GB machine). Use TMPDIR inside your own work folder. Never use `pgrep -f` waits on patterns that appear in your own command line (it matches itself; wait on PIDs instead).
+- Head gates for any build: canonical head scorer 39/39 unmasked + masked, 0 px changed above the collar vs the starting build (unless your brief allows a specific head change, then report exactly which pixels changed).
+- Judge with fresh blind subagents: side-swapped between readers, identical-pair control, drawing in the middle. Report scores honestly, including losses.
+- Never send real photos (inputs/rna_band*.png or any photo) to any model. Drawings are fine.
+- Image generation: gpt-image via Codex CLI (max 5 refs per call), Cloudflare tools/gen/cf.py is pre-approved when more is needed.
+- Commit text files only (no images/GLBs/binaries; force-add text from gitignored tmp dirs if needed), message ending with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>". Do not push.
+- Checkpoint progress to LOG.md in your work folder at least every major step (the session may be interrupted).
+- Skills: ~/.claude/skills/character-face-match/SKILL.md, ~/.claude/skills/character-pipeline/SKILL.md, ~/.claude/skills/hard-shots/SKILL.md. Character canon: /home/jade/.claude/projects/-home-jade-Documents-vibesong/memory/ (jade-character-rules.md etc.).
+- When done, end with a short plain report: what changed, numbers (drawing / before / after), judge results, what failed or is untested, file paths.

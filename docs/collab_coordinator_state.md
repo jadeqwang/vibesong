@@ -146,3 +146,6 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - Next: when Astra exits, review, then Opus (claude -p in tmux) "3D bun c" from the better of a/b, using Astra's "Notes for Opus".
 - Astra bun b done (ab7afe5): front mound .049 (v5 .048), profile X 41 deg, 14-0 blind over a; 3/4 bun still small, head scorer 30/39 unmasked. Sheet sent to Jade.
 - Opus "3D bun c" launched in tmux opus-bunc: brief work/jade_bun/opus_bun3d_c_prompt.txt, log work/jade_bun/opus_bun3d_c.log (marker ^OPUS_BUNC_EXIT N$), workdir work/jade_bun/3d_opus, sheet -> assets/concepts/jade_turn_r2_bun/3d_c/.
+- 22:53 Jade: "pencil thickness and placement in the bun could also use some work. go ahead and work on it thru the night". Opus bun c relaunched with pencil item 0 (old log opus_bun3d_c_aborted.log).
+- Overnight also launched: Astra Max round 3 (tmux astra-max3, brief work/max_r1/astra_max3_prompt.txt, marker ASTRA_MAX3_EXIT, folder tmp/astra_max3, tags am5x, from am31/am49) and Astra Charlie (tmux astra-c4, brief work/charlie_r1/astra_c4_prompt.txt, marker ASTRA_C4_EXIT, folder tmp/astra_c4, tags ac4x, from oc02).
+- Overnight plan: after bun c -> Astra bun d (alternate), after each Max/Charlie round -> next model's turn on the remaining gaps. Update progress page + push notify on limits.
