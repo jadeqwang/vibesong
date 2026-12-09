@@ -1,0 +1,124 @@
+{
+ "controls": [
+  [
+   "1",
+   "R01",
+   "head_q34_l",
+   "SAME"
+  ],
+  [
+   "1",
+   "R06",
+   "head_profile_r",
+   "SAME"
+  ],
+  [
+   "1",
+   "R09",
+   "head_front",
+   "SAME"
+  ],
+  [
+   "2",
+   "R01",
+   "head_q34_l",
+   "SAME"
+  ],
+  [
+   "2",
+   "R06",
+   "head_profile_r",
+   "SAME"
+  ],
+  [
+   "2",
+   "R09",
+   "head_front",
+   "SAME"
+  ]
+ ],
+ "per_view": {
+  "j vs b": {
+   "head_high_front": [
+    "b",
+    "b"
+   ],
+   "head_front": [
+    "b",
+    "b"
+   ],
+   "head_q34_l": [
+    "b",
+    "b"
+   ],
+   "head_profile_l": [
+    "b",
+    "b"
+   ],
+   "rear34_r": [
+    "b",
+    "b"
+   ],
+   "rear34_l": [
+    "b",
+    "b"
+   ],
+   "head_q34_r": [
+    "b",
+    "b"
+   ],
+   "head_back": [
+    "b",
+    "b"
+   ],
+   "head_profile_r": [
+    "b",
+    "b"
+   ]
+  },
+  "j vs i": {
+   "head_q34_r": [
+    "j",
+    "j"
+   ],
+   "head_high_front": [
+    "i",
+    "i"
+   ],
+   "head_q34_l": [
+    "j",
+    "j"
+   ],
+   "rear34_r": [
+    "i",
+    "i"
+   ],
+   "rear34_l": [
+    "i",
+    "i"
+   ],
+   "head_front": [
+    "j",
+    "i"
+   ],
+   "head_profile_r": [
+    "i",
+    "i"
+   ],
+   "head_back": [
+    "i",
+    "i"
+   ],
+   "head_profile_l": [
+    "j",
+    "j"
+   ]
+  }
+ },
+ "totals": {
+  "j vs b painted7": "0-14-0",
+  "j vs b all9": "0-18-0",
+  "j vs i painted7": "7-7-0",
+  "j vs i all9": "7-11-0"
+ }
+}

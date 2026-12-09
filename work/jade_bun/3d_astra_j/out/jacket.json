@@ -1,0 +1,215 @@
+{
+  "head_front": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 25552
+  },
+  "head_high_front": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 27714
+  },
+  "head_q34_l": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 32849
+  },
+  "head_q34_r": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 16252
+  },
+  "head_profile_l": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 40072
+  },
+  "head_profile_r": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 155
+  },
+  "head_back": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 19969
+  },
+  "rear34_l": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 2919
+  },
+  "rear34_r": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 12387
+  },
+  "proof_head_front": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 25555
+  },
+  "proof_head_q34_l": {
+    "above_collar": 0,
+    "accessory": 16,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [
+      [
+        896,
+        931
+      ],
+      [
+        897,
+        932
+      ],
+      [
+        898,
+        935
+      ],
+      [
+        899,
+        937
+      ],
+      [
+        900,
+        940
+      ],
+      [
+        902,
+        943
+      ],
+      [
+        904,
+        946
+      ],
+      [
+        905,
+        949
+      ],
+      [
+        911,
+        773
+      ],
+      [
+        911,
+        953
+      ],
+      [
+        911,
+        964
+      ],
+      [
+        916,
+        969
+      ],
+      [
+        918,
+        774
+      ],
+      [
+        934,
+        905
+      ],
+      [
+        936,
+        903
+      ],
+      [
+        1011,
+        729
+      ]
+    ],
+    "full": 32891
+  },
+  "proof_head_q34_r": {
+    "above_collar": 0,
+    "accessory": 4,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [
+      [
+        869,
+        806
+      ],
+      [
+        871,
+        807
+      ],
+      [
+        978,
+        872
+      ],
+      [
+        979,
+        871
+      ]
+    ],
+    "full": 16283
+  },
+  "proof_head_profile_l": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 40061
+  },
+  "proof_head_profile_r": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 156
+  },
+  "proof_head_q34_high": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 32717
+  },
+  "proof_head_q34_low": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 26256
+  },
+  "proof_head_high_front": {
+    "above_collar": 0,
+    "accessory": 0,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [],
+    "full": 27536
+  },
+  "proof_head_front_blink": {
+    "above_collar": 0,
+    "accessory": 1,
+    "new_overlap_vs_i": 0,
+    "overlap_coords_yx": [
+      [
+        916,
+        942
+      ]
+    ],
+    "full": 26652
+  }
+}

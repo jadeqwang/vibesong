@@ -1,0 +1,80 @@
+{
+  "b": {
+    "l": {
+      "scalp_projected_px": 250883,
+      "knot_axis_aligned_w_over_h": 0.805,
+      "ear_patch_px": 9239,
+      "covered_ear_px": 3544,
+      "projected_cross_xy": [
+        739,
+        475
+      ],
+      "cross_in_knot_silhouette": true,
+      "projected_shaft_angle_deg": 41.1
+    },
+    "r": {
+      "scalp_projected_px": 267645,
+      "knot_axis_aligned_w_over_h": 0.789,
+      "ear_patch_px": 9219,
+      "covered_ear_px": 2708,
+      "projected_cross_xy": [
+        361,
+        453
+      ],
+      "cross_in_knot_silhouette": true,
+      "projected_shaft_angle_deg": 40.8
+    }
+  },
+  "i": {
+    "l": {
+      "scalp_projected_px": 261316,
+      "knot_axis_aligned_w_over_h": 0.743,
+      "ear_patch_px": 9239,
+      "covered_ear_px": 5937,
+      "projected_cross_xy": [
+        809,
+        387
+      ],
+      "cross_in_knot_silhouette": true,
+      "projected_shaft_angle_deg": 33.8
+    },
+    "r": {
+      "scalp_projected_px": 279981,
+      "knot_axis_aligned_w_over_h": 0.73,
+      "ear_patch_px": 9219,
+      "covered_ear_px": 6360,
+      "projected_cross_xy": [
+        281,
+        361
+      ],
+      "cross_in_knot_silhouette": true,
+      "projected_shaft_angle_deg": 31.9
+    }
+  },
+  "j": {
+    "l": {
+      "scalp_projected_px": 234983,
+      "knot_axis_aligned_w_over_h": 0.769,
+      "ear_patch_px": 9239,
+      "covered_ear_px": 3237,
+      "projected_cross_xy": [
+        770,
+        336
+      ],
+      "cross_in_knot_silhouette": true,
+      "projected_shaft_angle_deg": 38.3
+    },
+    "r": {
+      "scalp_projected_px": 250608,
+      "knot_axis_aligned_w_over_h": 0.763,
+      "ear_patch_px": 9219,
+      "covered_ear_px": 2506,
+      "projected_cross_xy": [
+        320,
+        311
+      ],
+      "cross_in_knot_silhouette": true,
+      "projected_shaft_angle_deg": 39.0
+    }
+  }
+}

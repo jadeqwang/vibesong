@@ -1,0 +1,32 @@
+{
+  "b": {
+    "x_range": [
+      411,
+      613
+    ],
+    "median_bottom_y_px": 854.0,
+    "max_bottom_y_px": 917,
+    "mean_absolute_residual_px": 3.75,
+    "downward_spike_over_8_px_columns": 16
+  },
+  "i": {
+    "x_range": [
+      411,
+      613
+    ],
+    "median_bottom_y_px": 853.0,
+    "max_bottom_y_px": 878,
+    "mean_absolute_residual_px": 2.24,
+    "downward_spike_over_8_px_columns": 6
+  },
+  "j": {
+    "x_range": [
+      411,
+      613
+    ],
+    "median_bottom_y_px": 813.0,
+    "max_bottom_y_px": 846,
+    "mean_absolute_residual_px": 4.8,
+    "downward_spike_over_8_px_columns": 22
+  }
+}

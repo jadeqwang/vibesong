@@ -1,0 +1,110 @@
+{
+  "head_front": {
+    "changed_above_collar": 73230,
+    "changed_full": 73539,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "head_high_front": {
+    "changed_above_collar": 76013,
+    "changed_full": 77746,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "head_q34_l": {
+    "changed_above_collar": 127797,
+    "changed_full": 131098,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "head_q34_r": {
+    "changed_above_collar": 132927,
+    "changed_full": 137240,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "head_profile_l": {
+    "changed_above_collar": 258744,
+    "changed_full": 261945,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "head_profile_r": {
+    "changed_above_collar": 262596,
+    "changed_full": 264053,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "head_back": {
+    "changed_above_collar": 280666,
+    "changed_full": 282364,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "rear34_l": {
+    "changed_above_collar": 202372,
+    "changed_full": 211608,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "rear34_r": {
+    "changed_above_collar": 197180,
+    "changed_full": 206092,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "proof_head_front": {
+    "changed_above_collar": 59664,
+    "changed_full": 60247,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "proof_head_q34_l": {
+    "changed_above_collar": 97112,
+    "changed_full": 100407,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "proof_head_q34_r": {
+    "changed_above_collar": 96544,
+    "changed_full": 100852,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "proof_head_profile_l": {
+    "changed_above_collar": 243117,
+    "changed_full": 246314,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "proof_head_profile_r": {
+    "changed_above_collar": 242873,
+    "changed_full": 244324,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "proof_head_q34_high": {
+    "changed_above_collar": 79979,
+    "changed_full": 81855,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "proof_head_q34_low": {
+    "changed_above_collar": 92055,
+    "changed_full": 95680,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "proof_head_high_front": {
+    "changed_above_collar": 72970,
+    "changed_full": 74693,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  },
+  "proof_head_front_blink": {
+    "changed_above_collar": 66605,
+    "changed_full": 67445,
+    "outside_accessories": 0,
+    "outside_coords_yx": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "j": {
+    "head_front": {
+      "pixels": 7075,
+      "vs_i": 0,
+      "vs_pin": 0
+    },
+    "head_q34_l": {
+      "pixels": 7107,
+      "vs_i": 0,
+      "vs_pin": 0
+    },
+    "head_q34_r": {
+      "pixels": 7353,
+      "vs_i": 0,
+      "vs_pin": 0
+    }
+  },
+  "j_aj7": {
+    "head_front": {
+      "pixels": 7075,
+      "vs_i": 0,
+      "vs_pin": 0
+    },
+    "head_q34_l": {
+      "pixels": 7107,
+      "vs_i": 0,
+      "vs_pin": 0
+    },
+    "head_q34_r": {
+      "pixels": 7353,
+      "vs_i": 0,
+      "vs_pin": 0
+    }
+  }
+}

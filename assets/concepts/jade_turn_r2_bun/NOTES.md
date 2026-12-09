@@ -404,3 +404,9 @@ Starts from h's exact mesh. The crown behind the frontal fold is pressed toward 
 | Right-profile blue cap above hair, H | +.140 | −.060 | −.035 |
 
 Fresh blind readers chose i over h in 17 of 18 votes across all nine cameras, with no losses and one tie (high front); front went 2–0. Against b, i won 12–6, but both readers still chose b in both profiles (b's bun sits higher and rounder, with a clear pencil V). Controls scored 5/6. Gates: 0 uncovered pixels, 0 eye-zone pixels, scorer 39/39 masked and 32/39 unmasked (same seven kinds as h), jacket aj70 aj61 aj62 kept. Open: nape/ear strand clean-up not done; profile hair envelope is still ~55% larger than painted.
+
+## 3D bun j
+
+J keeps i’s front tuft and rear wrap, narrows the scalp around the ears, and raises the coiled bun. Left/right profile protrusion fell from .1490/.1374 H² in i to .1075/.0977 in j, against .0944/.0896 in v5. Both pencil caps clear the hair in both profiles. The right blue rose from −.035 H to +.021 H, still below the drawing’s +.140 H.
+
+Two fresh blind readers chose j over i at the front, high front, both profiles and both rear quarters. Across nine cameras j won 14–4 over i and 10–8 over b. Both readers still chose b in both profiles for its rounder outer coil and smoother curve to the nape. Both chose i in direct back. All six identical controls passed. Both GLBs scored 39/39 masked and 30/39 unmasked, with zero changed uncovered or eye-zone pixels. The jacket is aj70 + aj61 + aj62. [Sheet](3d_j/sheet.jpg) · [Report, build files and per-view votes](../../../work/jade_bun/3d_astra_j/ASTRA_BUN_J_REPORT.md)
