@@ -9,3 +9,4 @@ HOUSE RULES (vibesong, shared machine; read before anything):
 - Checkpoint progress to LOG.md in your work folder at least every major step (the session may be interrupted).
 - Skills: ~/.claude/skills/character-face-match/SKILL.md, ~/.claude/skills/character-pipeline/SKILL.md, ~/.claude/skills/hard-shots/SKILL.md. Character canon: /home/jade/.claude/projects/-home-jade-Documents-vibesong/memory/ (jade-character-rules.md etc.).
 - When done, end with a short plain report: what changed, numbers (drawing / before / after), judge results, what failed or is untested, file paths.
+- (claude -p runs) You run non-interactively: your run ENDS when you finish your final reply, and any background subagents/tasks still running are then killed. Never end your turn while subagents or background jobs are running: wait for them (foreground) and finish the whole job (measure, judge, sheet, report) before your final reply.
