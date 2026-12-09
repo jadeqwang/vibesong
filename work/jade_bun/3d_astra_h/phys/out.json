@@ -1,0 +1,42 @@
+{
+ "placed_mm": {
+  "pink-head": 27.24,
+  "blue-head": 23.74,
+  "pink-blue": 2.65,
+  "pink-hair": -7.41,
+  "blue-hair": -7.38
+ },
+ "contacts": {
+  "pink-blue": {
+   "points": 5,
+   "deepest_mm": 2.65
+  },
+  "pink-hair": {
+   "points": 55102,
+   "deepest_mm": -7.41
+  },
+  "pink-head": {
+   "points": 0,
+   "deepest_mm": 1000000000000
+  },
+  "blue-hair": {
+   "points": 49097,
+   "deepest_mm": -7.39
+  },
+  "blue-head": {
+   "points": 0,
+   "deepest_mm": 1000000000000
+  },
+  "blue-pink": {
+   "points": 5,
+   "deepest_mm": 2.65
+  }
+ },
+ "dist_mm": {
+  "pink-head": 26.73,
+  "blue-head": 24.19,
+  "pink-blue": 3.55,
+  "pink-hair": -7.44,
+  "blue-hair": -7.54
+ }
+}

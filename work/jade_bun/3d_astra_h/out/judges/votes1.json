@@ -1,0 +1,122 @@
+{
+  "R01": {
+    "vote": "right",
+    "reason": "A rounded coil projects behind the gathered hair, and the pencils cross through its body."
+  },
+  "R02": {
+    "vote": "right",
+    "reason": "The lower pencil tips emerge more clearly on either side of the large central coil, as in the painting."
+  },
+  "R03": {
+    "vote": "left",
+    "reason": "The two erasers flank the bun at similar heights and distances, preserving the painted front silhouette."
+  },
+  "R04": {
+    "vote": "left",
+    "reason": "The knot has a visible rounded bulge behind the swept side hair, close to the painted outline."
+  },
+  "R05": {
+    "vote": "same",
+    "reason": "The rear coil, gathered strands, and four visible pencil ends coincide."
+  },
+  "R06": {
+    "vote": "left",
+    "reason": "The rear coil wraps around a visible center and hides the crossing shafts as in the painting."
+  },
+  "R07": {
+    "vote": "left",
+    "reason": "The side hair sweeps into one rounded rear knot. The added high ridge on the right breaks that silhouette."
+  },
+  "R08": {
+    "vote": "left",
+    "reason": "Both erasers sit close to the bun and the rear edge shows a lobe at about the painted height."
+  },
+  "R09": {
+    "vote": "right",
+    "reason": "The rounder coil sits lower against the back of the head, with a pencil tip showing beneath it."
+  },
+  "R10": {
+    "vote": "left",
+    "reason": "The knot extends down the back in a compact oval. The right knot has a wide, shelf-like lower edge."
+  },
+  "R11": {
+    "vote": "left",
+    "reason": "The outer lobe behind the temple gives the bun more visible rear volume and the blue pencil exits closer to it."
+  },
+  "R12": {
+    "vote": "left",
+    "reason": "The knot is visible behind the gathered sweep. On the right the pencils spread across a small tuft atop the crown."
+  },
+  "R13": {
+    "vote": "right",
+    "reason": "Both colored erasers show above a distinct rear knot, matching the painted profile more closely."
+  },
+  "R14": {
+    "vote": "right",
+    "reason": "The coil fills more of the back of the head and gives the crossed pencils a more balanced spread."
+  },
+  "R15": {
+    "vote": "tie",
+    "reason": "The pencils spread a little wider on the left. Both knots have a similar visible height and central outline."
+  },
+  "R16": {
+    "vote": "right",
+    "reason": "The thicker curved strands form a fuller bun above the center part, closer to the painted front view."
+  },
+  "R17": {
+    "vote": "left",
+    "reason": "A distinct rounded bun stands behind a smooth sweep, with both pencil shafts visible above it."
+  },
+  "R18": {
+    "vote": "right",
+    "reason": "The curved coil is legible above the center part, and its mass extends across the gap between the pencils."
+  },
+  "R19": {
+    "vote": "right",
+    "reason": "The bun and erasers rise slightly higher above the gathered hair, closer to the painted upper outline."
+  },
+  "R20": {
+    "vote": "right",
+    "reason": "A fuller, rounder cap of coiled hair shows above the gathering, close to the painted bun."
+  },
+  "R21": {
+    "vote": "right",
+    "reason": "The compact coil has a rounded lower boundary with two pencil points emerging beneath it."
+  },
+  "R22": {
+    "vote": "left",
+    "reason": "Both pencil caps show more clearly above the upper strands and a rear lobe is visible beside the sweep."
+  },
+  "R23": {
+    "vote": "right",
+    "reason": "The broad rear coil encloses the crossing, leaving a visible pencil tip at each lower side."
+  },
+  "R24": {
+    "vote": "left",
+    "reason": "The knot stands clear of the gathered side hair and forms a rounded rear edge at the level of the painted knot."
+  },
+  "R25": {
+    "vote": "left",
+    "reason": "A distinct curl projects behind the side sweep, giving the bun more of the painted rear volume."
+  },
+  "R26": {
+    "vote": "right",
+    "reason": "The crossed shafts bracket a wider coil and their lower tips are easier to see at its edges."
+  },
+  "R27": {
+    "vote": "right",
+    "reason": "The bun forms a distinct oval behind the head and the side strands sweep together into its base."
+  },
+  "R28": {
+    "vote": "same",
+    "reason": "The bun outline, gathered strands, and pencil positions appear identical."
+  },
+  "R29": {
+    "vote": "left",
+    "reason": "The side strands gather into a knot with visible rearward volume and a clear pair of upper shafts."
+  },
+  "R30": {
+    "vote": "same",
+    "reason": "The coil silhouette, pencil tips, and swept sections match across the two renders."
+  }
+}

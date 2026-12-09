@@ -1,0 +1,122 @@
+{
+  "R01": {
+    "vote": "right",
+    "reason": "The thicker knot and its outer loop project to the left of the swept crown, as in the painting."
+  },
+  "R02": {
+    "vote": "left",
+    "reason": "The bun has a more continuous upper outline, with pencil tips emerging below each side."
+  },
+  "R03": {
+    "vote": "same",
+    "reason": "The bun projects backward in the same wedge shape and the pencils meet it at the same angles."
+  },
+  "R04": {
+    "vote": "right",
+    "reason": "The larger rounded coil rises more clearly above the central part between the pencils."
+  },
+  "R05": {
+    "vote": "right",
+    "reason": "More of the knot shows behind the left side of the head, and both colored pencil ends are legible above it."
+  },
+  "R06": {
+    "vote": "left",
+    "reason": "The lower circular coil covers the pencil crossing and leaves two tips visible beneath it."
+  },
+  "R07": {
+    "vote": "left",
+    "reason": "The rounded top loop sits just above the pencil ends and encloses a fuller-looking coil."
+  },
+  "R08": {
+    "vote": "left",
+    "reason": "The distinct oval bun projects past the back of the head and the scalp strands sweep uninterrupted toward it."
+  },
+  "R09": {
+    "vote": "right",
+    "reason": "The knot has more visible volume above the part, closer to the height of the painted coil."
+  },
+  "R10": {
+    "vote": "same",
+    "reason": "The two knots, the lower pencil tips and the sweep above the ear appear identical."
+  },
+  "R11": {
+    "vote": "right",
+    "reason": "The rounder outer contour and inward-curving strands resemble the painted knot more closely."
+  },
+  "R12": {
+    "vote": "right",
+    "reason": "The rounded coil is easier to distinguish from the swept crown, even though the red pencil extends high."
+  },
+  "R13": {
+    "vote": "right",
+    "reason": "The knot projects farther behind the scalp and the red and blue ends form a clearer V."
+  },
+  "R14": {
+    "vote": "right",
+    "reason": "The pencils spread on broader diagonals and the bun has a smoother circular rim."
+  },
+  "R15": {
+    "vote": "left",
+    "reason": "More bun is visible behind the head and the diverging pencils better match the painted V."
+  },
+  "R16": {
+    "vote": "left",
+    "reason": "A distinct rounded lobe projects behind the head, close to where the painted bun appears."
+  },
+  "R17": {
+    "vote": "left",
+    "reason": "The fuller, lower coil holds the pencil crossing and fills the upper back of the head like the painted bun."
+  },
+  "R18": {
+    "vote": "right",
+    "reason": "A rounded band of hair sits visibly above the crown between two longer exposed pencils."
+  },
+  "R19": {
+    "vote": "left",
+    "reason": "The pencil ends flank the bun at nearly equal heights, closer to the painted front view."
+  },
+  "R20": {
+    "vote": "left",
+    "reason": "Both pencil ends show clearly above the sweep and the blue end is nearer the height of the red one."
+  },
+  "R21": {
+    "vote": "same",
+    "reason": "The coiled strands, crossing pencils and hair spreading toward the nape appear identical."
+  },
+  "R22": {
+    "vote": "right",
+    "reason": "The knot sits farther toward the rear silhouette and a pointed pencil end emerges below it."
+  },
+  "R23": {
+    "vote": "left",
+    "reason": "The visible rear lobe and the V between the pencils resemble the painted side profile."
+  },
+  "R24": {
+    "vote": "right",
+    "reason": "The more circular bun exposes a pencil tip at each lower edge and occupies more of the back of the head."
+  },
+  "R25": {
+    "vote": "tie",
+    "reason": "The left has a more continuous crown outline, while the right gives the bun more of the painted rearward projection."
+  },
+  "R26": {
+    "vote": "right",
+    "reason": "The pointed pencil end appears behind the head below the blue eraser, following the painted diagonal."
+  },
+  "R27": {
+    "vote": "right",
+    "reason": "The wider spiral conceals the pencil crossing and places the exposed tips below the knot."
+  },
+  "R28": {
+    "vote": "left",
+    "reason": "The bun curls into a rounded knot around the pencils, closer to the painting than the elongated rear shelf."
+  },
+  "R29": {
+    "vote": "left",
+    "reason": "The knot stands away from the smoother scalp sweep and the pencils open into a visible V."
+  },
+  "R30": {
+    "vote": "left",
+    "reason": "The pencil ends span a broader diagonal across the central coil, closer to the width of the painted X."
+  }
+}

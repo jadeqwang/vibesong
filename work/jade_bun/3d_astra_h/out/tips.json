@@ -1,0 +1,14 @@
+{
+  "pink": {
+    "tip_y": 599.59690532028,
+    "exit_y": 553.5010453716781,
+    "cross_y": 410.9423977625492,
+    "hair_blocks_tip_from_back": false
+  },
+  "blue": {
+    "tip_y": 589.3649514415908,
+    "exit_y": 535.9087769287471,
+    "cross_y": 410.6715807169803,
+    "hair_blocks_tip_from_back": false
+  }
+}

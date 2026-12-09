@@ -1,0 +1,44 @@
+{
+  "f_to_h": {
+    "meshes": {
+      "JadeBunHair": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "TEXCOORD_1",
+        "WEIGHTS_0",
+        "indices"
+      ],
+      "JadePencils": [
+        "NORMAL",
+        "POSITION"
+      ]
+    },
+    "images": []
+  },
+  "f_to_h_aj6": {
+    "meshes": {
+      "JadeBunHair": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "TEXCOORD_1",
+        "WEIGHTS_0",
+        "indices"
+      ],
+      "JadePencils": [
+        "NORMAL",
+        "POSITION"
+      ]
+    },
+    "images": []
+  },
+  "reapplied_aj60_aj61_to_release": {
+    "meshes": {},
+    "images": []
+  }
+}
