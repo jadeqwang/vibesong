@@ -1,0 +1,25 @@
+You are Opus (Claude), taking turn "3D bun i" on Jade's 3D updo (vibesong). Jade picked Astra's bun f (2026-12-09: "f looks pretty good from the front") and asked for it to be improved from ALL angles while keeping the front. Astra's bun h did that for high front, right 3/4, back and rear 3/4s (beat f 10-6-2, front tied), but BOTH READERS STILL PREFER f AND b IN BOTH PROFILES, and the 3/4s remain far below v5.
+
+READ FIRST: work/jade_bun/3d_astra_h/ASTRA_BUN_H_REPORT.md + LOG.md, work/jade_bun/3d_astra_f/ASTRA_BUN_F_REPORT.md, skim work/jade_bun/3d_opus_g/OPUS_BUN_G_REPORT.md. Sheets: assets/concepts/jade_turn_r2_bun/3d_b/, 3d_f/, 3d_h/ sheet.jpg. Target v5 paintings: assets/concepts/jade_turn_r2_bun/v5/head_*.png. Start from work/jade_bun/3d_astra_h/build/oj_core_j1c_bun3d_h_aj7.glb (h + new jacket tags aj70 aj61 aj62; bare: oj_core_j1c_bun3d_h.glb) and h's rebuild scripts. Work ONLY in work/jade_bun/3d_opus_i/.
+
+COORDINATOR'S EYE ON THE h SHEET (fix these; front must not lose):
+1. PROFILES (main job): in v5 profile the hair sweeps smoothly from the hairline back over the skull, and a DISTINCT ROUND BUN sits on the top-back, rising clearly ABOVE the crown line as its own ball, pencils crossing through it with caps up above it. In h's profiles the bun is lost: the whole head reads as a big flat-topped helmet with a shaggy back, no separate round ball in the silhouette, pencils poking out of the back top. Make the bun a readable round ball in both profile silhouettes (b's smooth sweep up to it); keep the swept-up attachment (no gap/stalk).
+2. 3/4s (front and rear): v5 shows the bun as a distinct round ball at the top-back beside the head; in h it is hidden behind a tall shaggy crown. Same fix should carry.
+3. Clean-up seen in profiles: ragged short nape fringe / stray strands crossing the ear, flat crown top.
+Keep: h's front (front protrusion .0465 H^2, centroid within .01 H; front blind read must tie or win vs h), back knot, pencil c2 constraints + Rapier (refit if the ball moves), right-profile blue cap height (h -.060 vs +.140 H) - improve if the ball rises.
+JUDGES: fresh blind readers, side-swapped, drawing in the middle, byte-identical controls; i vs h, i vs b, per view (all nine cameras). Report honestly incl. losses.
+GATES: uncovered face px changed 0, eye zone 0 px, masked head scorer 39/39, unmasked with failure kinds; jacket aj70 aj61 aj62 kept (re-apply via work/jade_r15/tmp/astra_j7/combine.sh if you rebuild from bare).
+DELIVERABLES: work/jade_bun/3d_opus_i/build/oj_core_j1c_bun3d_i_aj7.glb (+ bare); assets/concepts/jade_turn_r2_bun/3d_i/sheet.jpg (same layout) + head_*.png; "3D bun i" in assets/concepts/jade_turn_r2_bun/NOTES.md; LOG.md; report work/jade_bun/3d_opus_i/OPUS_BUN_I_REPORT.md with table v5 / b / f / h / i. Do not edit docs/pages. fal budget $5.
+
+HOUSE RULES (vibesong, shared machine; read before anything):
+- You are one of several agents (Astra via Codex, other Claudes). One writer per region: only edit files under your own work folder plus the report/sheet named below. Never kill or touch other agents' processes or tmux sessions.
+- Every GPU job (Godot, Blender renders, torch) goes through tools/collab/gpu_yield.sh. Every project.godot you create has window/size/no_focus=true. Keep RAM under ~5 GB (30 GB machine; four Astra rounds run in parallel tonight). Use TMPDIR inside your own work folder. Never use `pgrep -f` waits on patterns that appear in your own command line (it matches itself; wait on PIDs instead).
+- Head gates for any build: canonical head scorer 39/39 unmasked + masked, 0 px changed above the collar vs the starting build (unless your brief allows a specific head change, then report exactly which pixels changed).
+- Judge with fresh blind subagents: side-swapped between readers, identical-pair control, drawing in the middle. Report scores honestly, including losses.
+- Never send real photos (inputs/rna_band*.png or any photo) to any model. Drawings are fine.
+- Image generation: gpt-image via Codex CLI (max 5 refs per call), Cloudflare tools/gen/cf.py is pre-approved when more is needed.
+- Commit text files only (no images/GLBs/binaries; force-add text from gitignored tmp dirs if needed), message ending with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>". Do not push.
+- Checkpoint progress to LOG.md in your work folder at least every major step (the session may be interrupted).
+- Skills: ~/.claude/skills/character-face-match/SKILL.md, ~/.claude/skills/character-pipeline/SKILL.md, ~/.claude/skills/hard-shots/SKILL.md. Character canon: /home/jade/.claude/projects/-home-jade-Documents-vibesong/memory/ (jade-character-rules.md etc.).
+- When done, end with a short plain report: what changed, numbers (drawing / before / after), judge results, what failed or is untested, file paths.
+- (claude -p runs) You run non-interactively: your run ENDS when you finish your final reply, and any background subagents/tasks still running are then killed. Never end your turn while subagents or background jobs are running: wait for them (foreground) and finish the whole job (measure, judge, sheet, report) before your final reply.
