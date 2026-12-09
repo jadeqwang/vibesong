@@ -1,0 +1,30 @@
+[
+ {
+  "source": "oc5u.glb",
+  "combined": "ac8_final.glb",
+  "original_bytes_verified_outside_head_ranges": 272834775,
+  "original_meshes": 18,
+  "original_nodes": 86,
+  "source_meshes_patched": [
+   "CharlieRightCurlEnds",
+   "cap",
+   "fringe"
+  ],
+  "added_mesh": "CharlieNapeRinglets",
+  "sha256": "193a09761f5118e8c5823638257f60da6d7736de07ad1fcb0cee82a468e05936"
+ },
+ {
+  "source": "oc7_final.glb",
+  "combined": "ac8_on_oc7.glb",
+  "original_bytes_verified_outside_head_ranges": 272834775,
+  "original_meshes": 18,
+  "original_nodes": 86,
+  "source_meshes_patched": [
+   "CharlieRightCurlEnds",
+   "cap",
+   "fringe"
+  ],
+  "added_mesh": "CharlieNapeRinglets",
+  "sha256": "96621c44dd7242d603a15d1463b82d757e06ddefcd3530c2080d0bf2bda63a36"
+ }
+]

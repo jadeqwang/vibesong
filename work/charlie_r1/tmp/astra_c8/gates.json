@@ -1,0 +1,91 @@
+{
+ "ac8a": {
+  "canonical_cells": {
+   "ac8a": "39/39",
+   "ac8a_m": "39/39"
+  },
+  "above_collar": 2189948,
+  "changed_face_pixels": 10519,
+  "below_collar_portrait": 0,
+  "regions": {
+   "hairline": 3792,
+   "temple_sideburn": 1603,
+   "ear": 4291,
+   "jaw": 192,
+   "nape": 124,
+   "cap_skin_only": 504,
+   "other_interior": 13,
+   "eye": 0,
+   "brow": 0,
+   "nose": 0,
+   "mouth": 0
+  }
+ },
+ "ac8b": {
+  "canonical_cells": {
+   "ac8b": "39/39",
+   "ac8b_m": "39/39"
+  },
+  "above_collar": 2209230,
+  "changed_face_pixels": 12369,
+  "below_collar_portrait": 0,
+  "regions": {
+   "hairline": 6669,
+   "temple_sideburn": 1765,
+   "ear": 3584,
+   "jaw": 192,
+   "nape": 124,
+   "cap_skin_only": 0,
+   "other_interior": 16,
+   "eye": 12,
+   "brow": 7,
+   "nose": 0,
+   "mouth": 0
+  }
+ },
+ "ac8_final": {
+  "canonical_cells": {
+   "ac8_final": "39/39",
+   "ac8_final_m": "39/39"
+  },
+  "above_collar": 2256740,
+  "changed_face_pixels": 24629,
+  "below_collar_portrait": 0,
+  "regions": {
+   "hairline": 18112,
+   "temple_sideburn": 2397,
+   "ear": 3555,
+   "jaw": 192,
+   "nape": 124,
+   "cap_skin_only": 0,
+   "other_interior": 12,
+   "eye": 13,
+   "brow": 224,
+   "nose": 0,
+   "mouth": 0
+  },
+  "seated_cap_rom_records": 76,
+  "seated_cap_max_contacts": 0,
+  "full_figure_below_collar": {
+   "oc5u": {
+    "front": 120,
+    "q34": 207,
+    "profile": 90,
+    "back": 0
+   },
+   "c7": {
+    "front": 168,
+    "q34": 192,
+    "profile": 70,
+    "back": 0
+   }
+  },
+  "cap_stow": {
+   "0": 0,
+   "0.25": 0,
+   "0.5": 417,
+   "0.75": 573,
+   "1": 214
+  }
+ }
+}

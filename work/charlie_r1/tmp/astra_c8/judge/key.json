@@ -1,0 +1,146 @@
+{
+ "cedar": [
+  {
+   "panel": 1,
+   "comparison": "control",
+   "candidate": "same"
+  },
+  {
+   "panel": 2,
+   "comparison": "head_profile_l",
+   "candidate": "B"
+  },
+  {
+   "panel": 3,
+   "comparison": "turn front",
+   "candidate": "B"
+  },
+  {
+   "panel": 4,
+   "comparison": "control",
+   "candidate": "same"
+  },
+  {
+   "panel": 5,
+   "comparison": "detail three-quarter",
+   "candidate": "A"
+  },
+  {
+   "panel": 6,
+   "comparison": "turn back",
+   "candidate": "B"
+  },
+  {
+   "panel": 7,
+   "comparison": "head_front",
+   "candidate": "A"
+  },
+  {
+   "panel": 8,
+   "comparison": "turn profile",
+   "candidate": "A"
+  },
+  {
+   "panel": 9,
+   "comparison": "head_q34_l",
+   "candidate": "A"
+  },
+  {
+   "panel": 10,
+   "comparison": "detail profile",
+   "candidate": "B"
+  },
+  {
+   "panel": 11,
+   "comparison": "turn three-quarter",
+   "candidate": "A"
+  },
+  {
+   "panel": 12,
+   "comparison": "oc5c profile",
+   "candidate": "A"
+  },
+  {
+   "panel": 13,
+   "comparison": "detail back",
+   "candidate": "B"
+  },
+  {
+   "panel": 14,
+   "comparison": "detail front",
+   "candidate": "B"
+  }
+ ],
+ "maple": [
+  {
+   "panel": 1,
+   "comparison": "oc5c profile",
+   "candidate": "B"
+  },
+  {
+   "panel": 2,
+   "comparison": "detail back",
+   "candidate": "A"
+  },
+  {
+   "panel": 3,
+   "comparison": "turn front",
+   "candidate": "A"
+  },
+  {
+   "panel": 4,
+   "comparison": "turn three-quarter",
+   "candidate": "B"
+  },
+  {
+   "panel": 5,
+   "comparison": "head_profile_l",
+   "candidate": "A"
+  },
+  {
+   "panel": 6,
+   "comparison": "detail front",
+   "candidate": "A"
+  },
+  {
+   "panel": 7,
+   "comparison": "control",
+   "candidate": "same"
+  },
+  {
+   "panel": 8,
+   "comparison": "detail three-quarter",
+   "candidate": "B"
+  },
+  {
+   "panel": 9,
+   "comparison": "head_q34_l",
+   "candidate": "B"
+  },
+  {
+   "panel": 10,
+   "comparison": "head_front",
+   "candidate": "B"
+  },
+  {
+   "panel": 11,
+   "comparison": "turn profile",
+   "candidate": "B"
+  },
+  {
+   "panel": 12,
+   "comparison": "turn back",
+   "candidate": "A"
+  },
+  {
+   "panel": 13,
+   "comparison": "detail profile",
+   "candidate": "A"
+  },
+  {
+   "panel": 14,
+   "comparison": "control",
+   "candidate": "same"
+  }
+ ]
+}

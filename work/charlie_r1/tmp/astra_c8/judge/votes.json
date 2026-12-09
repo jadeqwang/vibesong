@@ -1,0 +1,202 @@
+{
+ "cedar": [
+  {
+   "panel": 1,
+   "comparison": "control",
+   "candidate": "same",
+   "vote": "I",
+   "result": "control pass"
+  },
+  {
+   "panel": 2,
+   "comparison": "head_profile_l",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  },
+  {
+   "panel": 3,
+   "comparison": "turn front",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  },
+  {
+   "panel": 4,
+   "comparison": "control",
+   "candidate": "same",
+   "vote": "I",
+   "result": "control pass"
+  },
+  {
+   "panel": 5,
+   "comparison": "detail three-quarter",
+   "candidate": "A",
+   "vote": "A",
+   "result": "win"
+  },
+  {
+   "panel": 6,
+   "comparison": "turn back",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  },
+  {
+   "panel": 7,
+   "comparison": "head_front",
+   "candidate": "A",
+   "vote": "A",
+   "result": "win"
+  },
+  {
+   "panel": 8,
+   "comparison": "turn profile",
+   "candidate": "A",
+   "vote": "A",
+   "result": "win"
+  },
+  {
+   "panel": 9,
+   "comparison": "head_q34_l",
+   "candidate": "A",
+   "vote": "A",
+   "result": "win"
+  },
+  {
+   "panel": 10,
+   "comparison": "detail profile",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  },
+  {
+   "panel": 11,
+   "comparison": "turn three-quarter",
+   "candidate": "A",
+   "vote": "A",
+   "result": "win"
+  },
+  {
+   "panel": 12,
+   "comparison": "oc5c profile",
+   "candidate": "A",
+   "vote": "B",
+   "result": "loss"
+  },
+  {
+   "panel": 13,
+   "comparison": "detail back",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  },
+  {
+   "panel": 14,
+   "comparison": "detail front",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  }
+ ],
+ "maple": [
+  {
+   "panel": 1,
+   "comparison": "oc5c profile",
+   "candidate": "B",
+   "vote": "A",
+   "result": "loss"
+  },
+  {
+   "panel": 2,
+   "comparison": "detail back",
+   "candidate": "A",
+   "vote": "A",
+   "result": "win"
+  },
+  {
+   "panel": 3,
+   "comparison": "turn front",
+   "candidate": "A",
+   "vote": "T",
+   "result": "tie"
+  },
+  {
+   "panel": 4,
+   "comparison": "turn three-quarter",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  },
+  {
+   "panel": 5,
+   "comparison": "head_profile_l",
+   "candidate": "A",
+   "vote": "A",
+   "result": "win"
+  },
+  {
+   "panel": 6,
+   "comparison": "detail front",
+   "candidate": "A",
+   "vote": "B",
+   "result": "loss"
+  },
+  {
+   "panel": 7,
+   "comparison": "control",
+   "candidate": "same",
+   "vote": "I",
+   "result": "control pass"
+  },
+  {
+   "panel": 8,
+   "comparison": "detail three-quarter",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  },
+  {
+   "panel": 9,
+   "comparison": "head_q34_l",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  },
+  {
+   "panel": 10,
+   "comparison": "head_front",
+   "candidate": "B",
+   "vote": "A",
+   "result": "loss"
+  },
+  {
+   "panel": 11,
+   "comparison": "turn profile",
+   "candidate": "B",
+   "vote": "B",
+   "result": "win"
+  },
+  {
+   "panel": 12,
+   "comparison": "turn back",
+   "candidate": "A",
+   "vote": "A",
+   "result": "win"
+  },
+  {
+   "panel": 13,
+   "comparison": "detail profile",
+   "candidate": "A",
+   "vote": "A",
+   "result": "win"
+  },
+  {
+   "panel": 14,
+   "comparison": "control",
+   "candidate": "same",
+   "vote": "I",
+   "result": "control pass"
+  }
+ ]
+}

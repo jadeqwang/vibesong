@@ -1,0 +1,670 @@
+{
+ "front": {
+  "drawing": {
+   "collar": 226,
+   "caphair_area": 8221,
+   "cap_area": 3537,
+   "hair_area": 4684,
+   "cap_top": 64,
+   "cap_x": [
+    138,
+    268
+   ],
+   "cap_width": 131,
+   "hair_L": 12.4,
+   "hair_low": 205,
+   "hair_x": [
+    135,
+    271
+   ],
+   "rear_x": null,
+   "hair_width": 137,
+   "cap_hair_right_x": 271,
+   "projected_rim_angle_deg": 0.8,
+   "visible_neck_rows": 42.0,
+   "outline_iou": 1.0,
+   "caphair_iou": 1.0
+  },
+  "oc5u": {
+   "collar": 228,
+   "caphair_area": 8109,
+   "cap_area": 3017,
+   "hair_area": 5092,
+   "cap_top": 65,
+   "cap_x": [
+    135,
+    268
+   ],
+   "cap_width": 134,
+   "hair_L": 10.4,
+   "hair_low": 202,
+   "hair_x": [
+    131,
+    271
+   ],
+   "rear_x": null,
+   "outline_iou": 0.9065,
+   "caphair_iou": 0.5703,
+   "hair_width": 141,
+   "cap_hair_right_x": 271,
+   "projected_rim_angle_deg": 3.7,
+   "visible_neck_rows": 48.0
+  },
+  "oc5c": {
+   "collar": 228,
+   "caphair_area": 8016,
+   "cap_area": 2932,
+   "hair_area": 5084,
+   "cap_top": 65,
+   "cap_x": [
+    136,
+    267
+   ],
+   "cap_width": 132,
+   "hair_L": 10.3,
+   "hair_low": 202,
+   "hair_x": [
+    132,
+    271
+   ],
+   "rear_x": null,
+   "outline_iou": 0.9069,
+   "caphair_iou": 0.5694,
+   "hair_width": 140,
+   "cap_hair_right_x": 271,
+   "projected_rim_angle_deg": 4.0,
+   "visible_neck_rows": 48.0
+  },
+  "ac8a": {
+   "collar": 228,
+   "caphair_area": 8209,
+   "cap_area": 3344,
+   "hair_area": 4865,
+   "cap_top": 57,
+   "cap_x": [
+    136,
+    267
+   ],
+   "cap_width": 132,
+   "hair_L": 10.6,
+   "hair_low": 203,
+   "hair_x": [
+    137,
+    266
+   ],
+   "rear_x": null,
+   "outline_iou": 0.8777,
+   "caphair_iou": 0.5289,
+   "hair_width": 130,
+   "cap_hair_right_x": 267,
+   "projected_rim_angle_deg": 5.5,
+   "visible_neck_rows": 48.0
+  },
+  "ac8b": {
+   "collar": 228,
+   "caphair_area": 7706,
+   "cap_area": 2859,
+   "hair_area": 4847,
+   "cap_top": 66,
+   "cap_x": [
+    136,
+    267
+   ],
+   "cap_width": 132,
+   "hair_L": 10.6,
+   "hair_low": 203,
+   "hair_x": [
+    136,
+    268
+   ],
+   "rear_x": null,
+   "outline_iou": 0.8992,
+   "caphair_iou": 0.5508,
+   "hair_width": 133,
+   "cap_hair_right_x": 268,
+   "projected_rim_angle_deg": 5.5,
+   "visible_neck_rows": 48.0
+  },
+  "ac8c": {
+   "collar": 228,
+   "caphair_area": 7782,
+   "cap_area": 3201,
+   "hair_area": 4581,
+   "cap_top": 66,
+   "cap_x": [
+    136,
+    267
+   ],
+   "cap_width": 132,
+   "hair_L": 10.5,
+   "hair_low": 203,
+   "hair_x": [
+    136,
+    268
+   ],
+   "rear_x": null,
+   "outline_iou": 0.9014,
+   "caphair_iou": 0.5657,
+   "hair_width": 133,
+   "cap_hair_right_x": 268,
+   "projected_rim_angle_deg": 3.7,
+   "visible_neck_rows": 48.0
+  }
+ },
+ "q34": {
+  "drawing": {
+   "collar": 227,
+   "caphair_area": 8573,
+   "cap_area": 4600,
+   "hair_area": 3973,
+   "cap_top": 71,
+   "cap_x": [
+    108,
+    242
+   ],
+   "cap_width": 135,
+   "hair_L": 12.8,
+   "hair_low": 210,
+   "hair_x": [
+    110,
+    241
+   ],
+   "rear_x": null,
+   "cap_rear_low": 137,
+   "hair_width": 132,
+   "cap_hair_right_x": 242,
+   "projected_rim_angle_deg": 11.5,
+   "oblique_hair_to_collar_rows": 37.0,
+   "visible_neck_rows": 47.0,
+   "outline_iou": 1.0,
+   "caphair_iou": 1.0
+  },
+  "oc5u": {
+   "collar": 227,
+   "caphair_area": 9683,
+   "cap_area": 5122,
+   "hair_area": 4561,
+   "cap_top": 69,
+   "cap_x": [
+    106,
+    243
+   ],
+   "cap_width": 138,
+   "hair_L": 10.3,
+   "hair_low": 205,
+   "hair_x": [
+    100,
+    248
+   ],
+   "rear_x": null,
+   "cap_rear_low": 127,
+   "outline_iou": 0.925,
+   "caphair_iou": 0.7397,
+   "hair_width": 149,
+   "cap_hair_right_x": 248,
+   "projected_rim_angle_deg": 2.3,
+   "oblique_hair_to_collar_rows": 56.5,
+   "visible_neck_rows": 45.0
+  },
+  "oc5c": {
+   "collar": 227,
+   "caphair_area": 9100,
+   "cap_area": 4735,
+   "hair_area": 4365,
+   "cap_top": 69,
+   "cap_x": [
+    108,
+    239
+   ],
+   "cap_width": 132,
+   "hair_L": 10.3,
+   "hair_low": 205,
+   "hair_x": [
+    100,
+    243
+   ],
+   "rear_x": null,
+   "cap_rear_low": 126,
+   "outline_iou": 0.9321,
+   "caphair_iou": 0.7528,
+   "hair_width": 144,
+   "cap_hair_right_x": 243,
+   "projected_rim_angle_deg": 3.0,
+   "oblique_hair_to_collar_rows": 56.5,
+   "visible_neck_rows": 45.0
+  },
+  "ac8a": {
+   "collar": 227,
+   "caphair_area": 9438,
+   "cap_area": 4847,
+   "hair_area": 4591,
+   "cap_top": 65,
+   "cap_x": [
+    110,
+    240
+   ],
+   "cap_width": 131,
+   "hair_L": 10.1,
+   "hair_low": 206,
+   "hair_x": [
+    100,
+    239
+   ],
+   "rear_x": null,
+   "cap_rear_low": 124,
+   "outline_iou": 0.915,
+   "caphair_iou": 0.7221,
+   "hair_width": 140,
+   "cap_hair_right_x": 240,
+   "projected_rim_angle_deg": 0.1,
+   "oblique_hair_to_collar_rows": 56.7,
+   "visible_neck_rows": 45.0
+  },
+  "ac8b": {
+   "collar": 227,
+   "caphair_area": 8941,
+   "cap_area": 4378,
+   "hair_area": 4563,
+   "cap_top": 69,
+   "cap_x": [
+    110,
+    240
+   ],
+   "cap_width": 131,
+   "hair_L": 10.0,
+   "hair_low": 206,
+   "hair_x": [
+    102,
+    239
+   ],
+   "rear_x": null,
+   "cap_rear_low": 124,
+   "outline_iou": 0.9253,
+   "caphair_iou": 0.7257,
+   "hair_width": 138,
+   "cap_hair_right_x": 240,
+   "projected_rim_angle_deg": 0.1,
+   "oblique_hair_to_collar_rows": 56.7,
+   "visible_neck_rows": 45.0
+  },
+  "ac8c": {
+   "collar": 227,
+   "caphair_area": 8956,
+   "cap_area": 4685,
+   "hair_area": 4271,
+   "cap_top": 69,
+   "cap_x": [
+    108,
+    240
+   ],
+   "cap_width": 133,
+   "hair_L": 10.2,
+   "hair_low": 206,
+   "hair_x": [
+    102,
+    239
+   ],
+   "rear_x": null,
+   "cap_rear_low": 125,
+   "outline_iou": 0.9302,
+   "caphair_iou": 0.7345,
+   "hair_width": 138,
+   "cap_hair_right_x": 240,
+   "projected_rim_angle_deg": -2.1,
+   "oblique_hair_to_collar_rows": 56.7,
+   "visible_neck_rows": 45.0
+  }
+ },
+ "profile": {
+  "drawing": {
+   "collar": 226,
+   "caphair_area": 8883,
+   "cap_area": 5172,
+   "hair_area": 3711,
+   "cap_top": 71,
+   "cap_x": [
+    66,
+    193
+   ],
+   "cap_width": 128,
+   "hair_L": 12.1,
+   "hair_low": 208,
+   "hair_x": [
+    58,
+    185
+   ],
+   "rear_x": 193,
+   "cap_edge_slope_deg": 23.5,
+   "cap_rear_low": 146,
+   "hair_low_rear": 208,
+   "hair_width": 128,
+   "cap_hair_right_x": 193,
+   "projected_rim_angle_deg": 23.5,
+   "oblique_hair_to_collar_rows": 23.6,
+   "visible_neck_rows": 23.6,
+   "outline_iou": 1.0,
+   "caphair_iou": 1.0
+  },
+  "oc5u": {
+   "collar": 228,
+   "caphair_area": 11143,
+   "cap_area": 6606,
+   "hair_area": 4537,
+   "cap_top": 72,
+   "cap_x": [
+    43,
+    191
+   ],
+   "cap_width": 149,
+   "hair_L": 8.4,
+   "hair_low": 208,
+   "hair_x": [
+    59,
+    198
+   ],
+   "rear_x": 198,
+   "cap_edge_slope_deg": 9.9,
+   "cap_rear_low": 146,
+   "hair_low_rear": 208,
+   "outline_iou": 0.8449,
+   "caphair_iou": 0.6467,
+   "hair_width": 140,
+   "cap_hair_right_x": 198,
+   "projected_rim_angle_deg": 9.9,
+   "oblique_hair_to_collar_rows": 26.0,
+   "visible_neck_rows": 26.0
+  },
+  "oc5c": {
+   "collar": 228,
+   "caphair_area": 10255,
+   "cap_area": 6507,
+   "hair_area": 3748,
+   "cap_top": 72,
+   "cap_x": [
+    45,
+    191
+   ],
+   "cap_width": 147,
+   "hair_L": 8.7,
+   "hair_low": 207,
+   "hair_x": [
+    59,
+    185
+   ],
+   "rear_x": 191,
+   "cap_edge_slope_deg": 14.4,
+   "cap_rear_low": 146,
+   "hair_low_rear": 207,
+   "outline_iou": 0.8727,
+   "caphair_iou": 0.7046,
+   "hair_width": 127,
+   "cap_hair_right_x": 191,
+   "projected_rim_angle_deg": 14.4,
+   "oblique_hair_to_collar_rows": 26.0,
+   "visible_neck_rows": 26.0
+  },
+  "ac8a": {
+   "collar": 228,
+   "caphair_area": 10691,
+   "cap_area": 6601,
+   "hair_area": 4090,
+   "cap_top": 68,
+   "cap_x": [
+    60,
+    194
+   ],
+   "cap_width": 135,
+   "hair_L": 8.8,
+   "hair_low": 209,
+   "hair_x": [
+    59,
+    185
+   ],
+   "rear_x": 194,
+   "cap_edge_slope_deg": 21.0,
+   "cap_rear_low": 146,
+   "hair_low_rear": 209,
+   "outline_iou": 0.8744,
+   "caphair_iou": 0.7107,
+   "hair_width": 127,
+   "cap_hair_right_x": 194,
+   "projected_rim_angle_deg": 21.0,
+   "oblique_hair_to_collar_rows": 26.0,
+   "visible_neck_rows": 26.0
+  },
+  "ac8b": {
+   "collar": 228,
+   "caphair_area": 10249,
+   "cap_area": 6032,
+   "hair_area": 4217,
+   "cap_top": 72,
+   "cap_x": [
+    60,
+    193
+   ],
+   "cap_width": 134,
+   "hair_L": 8.9,
+   "hair_low": 209,
+   "hair_x": [
+    59,
+    185
+   ],
+   "rear_x": 193,
+   "cap_edge_slope_deg": 20.8,
+   "cap_rear_low": 146,
+   "hair_low_rear": 209,
+   "outline_iou": 0.8659,
+   "caphair_iou": 0.6917,
+   "hair_width": 127,
+   "cap_hair_right_x": 193,
+   "projected_rim_angle_deg": 20.8,
+   "oblique_hair_to_collar_rows": 26.0,
+   "visible_neck_rows": 26.0
+  },
+  "ac8c": {
+   "collar": 228,
+   "caphair_area": 10133,
+   "cap_area": 5994,
+   "hair_area": 4139,
+   "cap_top": 72,
+   "cap_x": [
+    55,
+    193
+   ],
+   "cap_width": 139,
+   "hair_L": 8.8,
+   "hair_low": 208,
+   "hair_x": [
+    59,
+    185
+   ],
+   "rear_x": 193,
+   "cap_edge_slope_deg": 20.0,
+   "cap_rear_low": 146,
+   "hair_low_rear": 208,
+   "outline_iou": 0.8568,
+   "caphair_iou": 0.6896,
+   "hair_width": 127,
+   "cap_hair_right_x": 193,
+   "projected_rim_angle_deg": 20.0,
+   "oblique_hair_to_collar_rows": 26.0,
+   "visible_neck_rows": 26.0
+  }
+ },
+ "back": {
+  "drawing": {
+   "collar": 227,
+   "caphair_area": 12408,
+   "cap_area": 6873,
+   "hair_area": 5535,
+   "cap_top": 67,
+   "cap_x": [
+    137,
+    260
+   ],
+   "cap_width": 124,
+   "hair_L": 11.3,
+   "hair_low": 209,
+   "hair_x": [
+    134,
+    263
+   ],
+   "rear_x": null,
+   "cap_rear_low": 144,
+   "hair_low_centre": 209,
+   "bare_neck_rows": 20.1,
+   "hair_bottom_std": 5.2,
+   "hair_width": 130,
+   "cap_hair_right_x": 263,
+   "projected_rim_angle_deg": 2.5,
+   "visible_neck_rows": 20.1,
+   "outline_iou": 1.0,
+   "caphair_iou": 1.0
+  },
+  "oc5u": {
+   "collar": 227,
+   "caphair_area": 13479,
+   "cap_area": 7194,
+   "hair_area": 6285,
+   "cap_top": 65,
+   "cap_x": [
+    131,
+    262
+   ],
+   "cap_width": 132,
+   "hair_L": 9.7,
+   "hair_low": 208,
+   "hair_x": [
+    128,
+    266
+   ],
+   "rear_x": null,
+   "cap_rear_low": 144,
+   "hair_low_centre": 208,
+   "bare_neck_rows": 21.6,
+   "hair_bottom_std": 5.3,
+   "hair_width": 139,
+   "outline_iou": 0.919,
+   "caphair_iou": 0.8225,
+   "cap_hair_right_x": 266,
+   "projected_rim_angle_deg": -5.9,
+   "visible_neck_rows": 21.6
+  },
+  "oc5c": {
+   "collar": 227,
+   "caphair_area": 13397,
+   "cap_area": 7200,
+   "hair_area": 6197,
+   "cap_top": 65,
+   "cap_x": [
+    132,
+    261
+   ],
+   "cap_width": 130,
+   "hair_L": 9.7,
+   "hair_low": 207,
+   "hair_x": [
+    128,
+    265
+   ],
+   "rear_x": null,
+   "cap_rear_low": 144,
+   "hair_low_centre": 207,
+   "bare_neck_rows": 21.8,
+   "hair_bottom_std": 5.0,
+   "hair_width": 138,
+   "outline_iou": 0.9208,
+   "caphair_iou": 0.8221,
+   "cap_hair_right_x": 265,
+   "projected_rim_angle_deg": -5.5,
+   "visible_neck_rows": 21.8
+  },
+  "ac8a": {
+   "collar": 227,
+   "caphair_area": 13810,
+   "cap_area": 8035,
+   "hair_area": 5775,
+   "cap_top": 61,
+   "cap_x": [
+    132,
+    261
+   ],
+   "cap_width": 130,
+   "hair_L": 10.5,
+   "hair_low": 209,
+   "hair_x": [
+    133,
+    260
+   ],
+   "rear_x": null,
+   "cap_rear_low": 145,
+   "hair_low_centre": 209,
+   "bare_neck_rows": 20.2,
+   "hair_bottom_std": 4.1,
+   "hair_width": 128,
+   "outline_iou": 0.8955,
+   "caphair_iou": 0.8081,
+   "cap_hair_right_x": 261,
+   "projected_rim_angle_deg": -5.5,
+   "visible_neck_rows": 20.2
+  },
+  "ac8b": {
+   "collar": 227,
+   "caphair_area": 13549,
+   "cap_area": 7504,
+   "hair_area": 6045,
+   "cap_top": 66,
+   "cap_x": [
+    132,
+    261
+   ],
+   "cap_width": 130,
+   "hair_L": 10.5,
+   "hair_low": 209,
+   "hair_x": [
+    132,
+    262
+   ],
+   "rear_x": null,
+   "cap_rear_low": 144,
+   "hair_low_centre": 209,
+   "bare_neck_rows": 20.2,
+   "hair_bottom_std": 4.7,
+   "hair_width": 131,
+   "outline_iou": 0.9192,
+   "caphair_iou": 0.8287,
+   "cap_hair_right_x": 262,
+   "projected_rim_angle_deg": -5.6,
+   "visible_neck_rows": 20.2
+  },
+  "ac8c": {
+   "collar": 227,
+   "caphair_area": 13478,
+   "cap_area": 7450,
+   "hair_area": 6028,
+   "cap_top": 66,
+   "cap_x": [
+    132,
+    261
+   ],
+   "cap_width": 130,
+   "hair_L": 10.5,
+   "hair_low": 208,
+   "hair_x": [
+    132,
+    262
+   ],
+   "rear_x": null,
+   "cap_rear_low": 144,
+   "hair_low_centre": 208,
+   "bare_neck_rows": 20.6,
+   "hair_bottom_std": 4.5,
+   "hair_width": 131,
+   "outline_iou": 0.9221,
+   "caphair_iou": 0.8317,
+   "cap_hair_right_x": 262,
+   "projected_rim_angle_deg": -5.6,
+   "visible_neck_rows": 20.6
+  }
+ }
+}

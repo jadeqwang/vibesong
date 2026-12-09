@@ -1,0 +1,534 @@
+{
+ "rest_T": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "apose_drawing": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "arms_down": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "arms_up45": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "reach_fwd": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "stride": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "sit": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "guitar_approx": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "xcc_body_p0": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "xcc_body_p1": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "xcc_body_p2": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "xcc_body_p3": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "zz_neutral_settle": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_front": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_q34_l": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_q34_r": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_profile_l": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_profile_r": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_q34_high": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_q34_low": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_high_front": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "zz_neutral_blink": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "zz_settle": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_front_blink": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_front_smile": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_front_sing": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_q34_smile": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_q34_sing": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-180": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-165": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-150": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-135": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-120": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-105": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-90": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-75": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-60": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-45": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-30": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_-15": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_0": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_15": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_30": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_45": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_60": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_75": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_90": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_105": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_120": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_135": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_150": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "head_turn_165": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_0_-15_yaw-92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_0_-15_yaw0": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_0_-15_yaw92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_0_-15_yaw180": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_1_-15_yaw-92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_1_-15_yaw0": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_1_-15_yaw92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_1_-15_yaw180": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_2_-15_yaw-92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_2_-15_yaw0": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_2_-15_yaw92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_2_-15_yaw180": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_0_15_yaw-92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_0_15_yaw0": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_0_15_yaw92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_0_15_yaw180": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_1_15_yaw-92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_1_15_yaw0": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_1_15_yaw92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_1_15_yaw180": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_2_15_yaw-92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_2_15_yaw0": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_2_15_yaw92": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ },
+ "groom_2_15_yaw180": {
+  "Charlie_Ringlets": 0,
+  "Charlie_Crown": 0,
+  "Charlie_Scalp": 0,
+  "JadeEyePaint_CharlieCurlVolume_R": 0,
+  "JadeEyePaint_CharlieNape": 0
+ }
+}
