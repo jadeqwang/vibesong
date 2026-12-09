@@ -1,0 +1,146 @@
+{
+ "r1": {
+  "plate_01.jpg": {
+   "view": "guitar Front figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_02.jpg": {
+   "view": "guitar Three-quarter seam",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_03.jpg": {
+   "view": "guitar Three-quarter figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_04.jpg": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_05.jpg": {
+   "view": "back figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_06.jpg": {
+   "view": "guitar Front seam",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_07.jpg": {
+   "view": "q34 figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_08.jpg": {
+   "view": "front figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_09.jpg": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_10.jpg": {
+   "view": "side seam",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_11.jpg": {
+   "view": "side figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_12.jpg": {
+   "view": "back seam",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_13.jpg": {
+   "view": "q34 seam",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_14.jpg": {
+   "view": "front seam",
+   "A": "new",
+   "B": "before"
+  }
+ },
+ "r2": {
+  "plate_01.jpg": {
+   "view": "guitar Front figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_02.jpg": {
+   "view": "guitar Three-quarter seam",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_03.jpg": {
+   "view": "guitar Three-quarter figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_04.jpg": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_05.jpg": {
+   "view": "back figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_06.jpg": {
+   "view": "guitar Front seam",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_07.jpg": {
+   "view": "q34 figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_08.jpg": {
+   "view": "front figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_09.jpg": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_10.jpg": {
+   "view": "side seam",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_11.jpg": {
+   "view": "side figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_12.jpg": {
+   "view": "back seam",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_13.jpg": {
+   "view": "q34 seam",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_14.jpg": {
+   "view": "front seam",
+   "A": "before",
+   "B": "new"
+  }
+ }
+}

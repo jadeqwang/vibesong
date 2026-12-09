@@ -1,0 +1,3 @@
+moved along normal mm 0.0 min back gap mm 2.5 inside 0
+PLACE audit/am60_checked_seat.json {'C': [-0.046316115328248864, 0.8941245717881066, 0.07615268509820797], 'elev': 27.5497564483516, 'yaw': 17.761580875621654, 'tilt': 8, 'scale': 0.9032}
+Resolved seat displacement mm: 3.364681545192917e-08

@@ -1,0 +1,12 @@
+{
+ "Thumb": {
+  "footprint_samples": 672,
+  "min_gap_mm": 0.005,
+  "contact_samples": 237
+ },
+ "Index": {
+  "footprint_samples": 757,
+  "min_gap_mm": 0.005,
+  "contact_samples": 449
+ }
+}

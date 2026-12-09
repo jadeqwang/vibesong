@@ -1,0 +1,10 @@
+```json
+[
+  {"filename": "01.png", "winner": "tie", "confidence": 2, "observation": "A and B look the same at full-body scale. Both have the strum forearm crossing the body at a flatter angle than the drawing, where the forearm drops more steeply toward the pickups."},
+  {"filename": "02.png", "winner": "tie", "confidence": 2, "observation": "A and B look the same up close. Both rolled cuffs are bunched higher and stiffer than the drawing's soft, loose roll. Both strum hands are a rounded mitten with fused-looking fingers, where the drawing shows separated fingers curled around the pick."},
+  {"filename": "03.png", "winner": "tie", "confidence": 2, "observation": "A and B are indistinguishable at full-body scale. Both show the fretting hand at the same spot on the neck, slightly further toward the headstock than in the drawing."},
+  {"filename": "04.png", "winner": "tie", "confidence": 2, "observation": "In both, the fretting thumb pokes above the neck and the fingers curl over the frets much as in the drawing. Both have a chunky, short wrist block under the neck, where the drawing has a slimmer forearm. I can't see a difference between A and B."},
+  {"filename": "05.png", "winner": "tie", "confidence": 3, "observation": "This plate looks pixel-identical to 03: both options show the same pose, cuffs and guitar angle."},
+  {"filename": "06.png", "winner": "tie", "confidence": 3, "observation": "This plate looks identical to 04. A and B match: the same high, stiff cuff roll above the strum forearm and the same blocky fretting hand."}
+]
+```

@@ -1,0 +1,36 @@
+{
+ "changed_original_tracks": [
+  "LeftForeArm",
+  "LeftHand",
+  "LeftHandIndex1",
+  "LeftHandIndex2",
+  "LeftHandMiddle1",
+  "LeftHandMiddle2",
+  "LeftHandRing1",
+  "LeftHandRing2",
+  "RightForeArm",
+  "RightHand",
+  "LeftArmFret",
+  "RightArmFret"
+ ],
+ "added_hold_only_tracks": [],
+ "max_fk_error_mm": 2.533593479870943e-05,
+ "ankles": {
+  "LeftFoot": {
+   "displacement_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0
+  },
+  "RightFoot": {
+   "displacement_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "mica": {
+    "01.png": {
+      "view": "Front figure",
+      "new": "B"
+    },
+    "02.png": {
+      "view": "Three-quarter hands",
+      "new": "A"
+    },
+    "03.png": {
+      "view": "Three-quarter figure",
+      "new": "tie"
+    },
+    "04.png": {
+      "view": "Front hands",
+      "new": "B"
+    },
+    "05.png": {
+      "view": "Three-quarter figure",
+      "new": "A"
+    },
+    "06.png": {
+      "view": "Front hands",
+      "new": "tie"
+    }
+  },
+  "reed": {
+    "01.png": {
+      "view": "Front figure",
+      "new": "A"
+    },
+    "02.png": {
+      "view": "Three-quarter hands",
+      "new": "B"
+    },
+    "03.png": {
+      "view": "Three-quarter figure",
+      "new": "tie"
+    },
+    "04.png": {
+      "view": "Front hands",
+      "new": "A"
+    },
+    "05.png": {
+      "view": "Three-quarter figure",
+      "new": "B"
+    },
+    "06.png": {
+      "view": "Front hands",
+      "new": "tie"
+    }
+  }
+}

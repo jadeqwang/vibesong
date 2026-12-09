@@ -1,0 +1,58 @@
+{
+ "plate_01.jpg": {
+  "pick": "A",
+  "conf": "high"
+ },
+ "plate_02.jpg": {
+  "pick": "A",
+  "conf": "high"
+ },
+ "plate_03.jpg": {
+  "pick": "A",
+  "conf": "high"
+ },
+ "plate_04.jpg": {
+  "pick": "same",
+  "conf": "high"
+ },
+ "plate_05.jpg": {
+  "pick": "B",
+  "conf": "high"
+ },
+ "plate_06.jpg": {
+  "pick": "A",
+  "conf": "high"
+ },
+ "plate_07.jpg": {
+  "pick": "B",
+  "conf": "high"
+ },
+ "plate_08.jpg": {
+  "pick": "A",
+  "conf": "high"
+ },
+ "plate_09.jpg": {
+  "pick": "same",
+  "conf": "high"
+ },
+ "plate_10.jpg": {
+  "pick": "B",
+  "conf": "high"
+ },
+ "plate_11.jpg": {
+  "pick": "A",
+  "conf": "medium"
+ },
+ "plate_12.jpg": {
+  "pick": "B",
+  "conf": "high"
+ },
+ "plate_13.jpg": {
+  "pick": "A",
+  "conf": "high"
+ },
+ "plate_14.jpg": {
+  "pick": "B",
+  "conf": "high"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "strum": {
+  "sampled": 17568,
+  "rays_over_geometry": 17568,
+  "min_axial_gap_mm": 1.642,
+  "samples_below_face_by_half_mm": 0
+ },
+ "forearm": {
+  "sampled": 16350,
+  "rays_over_geometry": 9560,
+  "min_axial_gap_mm": 0.975,
+  "samples_below_face_by_half_mm": 0
+ }
+}
