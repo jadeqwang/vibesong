@@ -1,5 +1,8 @@
 # Handoff: COLLAB ears + clothes/bodies (2026-12-07 evening)
 
+> **CLOSED 2026-12-09.** The main coordinator superseded this chain: Max r9/r10 builds on Astra's am90, and Charlie's bodies and clothes run in its c-rounds. Region released in docs/astra_queue.md. What still has value as input: the real collar method (`garm/xmc_collar_real.py`), Fable's neck dock (`neck_fable/`), Fable's guitar arm pose (`guitar_fable/`, best xmgf14; open items: relaxed strum hand, +22 mm toward his left), and Charlie's known-off list in his xcc STATUS.md.
+
+
 From the collab coordinator (Opus session started 2026-12-07 00:00). Read this first, then `docs/collab_coordinator_state.md` (full log) and each agent's STATUS.md.
 
 Jade's review pages (served at 127.0.0.1:8765):
