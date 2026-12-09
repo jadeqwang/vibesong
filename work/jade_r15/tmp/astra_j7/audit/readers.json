@@ -1,0 +1,82 @@
+{
+  "r1/1": {
+    "view": "profile",
+    "left": "old",
+    "right": "new",
+    "identical": false,
+    "vote": "right",
+    "result": "new"
+  },
+  "r1/2": {
+    "view": "back",
+    "left": "new",
+    "right": "old",
+    "identical": false,
+    "vote": "left",
+    "result": "new"
+  },
+  "r1/3": {
+    "view": "q34",
+    "left": "old",
+    "right": "old",
+    "identical": true,
+    "vote": "tie",
+    "result": "control tie"
+  },
+  "r1/4": {
+    "view": "q34",
+    "left": "old",
+    "right": "new",
+    "identical": false,
+    "vote": "left",
+    "result": "old"
+  },
+  "r1/5": {
+    "view": "front",
+    "left": "new",
+    "right": "old",
+    "identical": false,
+    "vote": "right",
+    "result": "old"
+  },
+  "r2/1": {
+    "view": "front",
+    "left": "old",
+    "right": "new",
+    "identical": false,
+    "vote": "left",
+    "result": "old"
+  },
+  "r2/2": {
+    "view": "back",
+    "left": "old",
+    "right": "old",
+    "identical": true,
+    "vote": "tie",
+    "result": "control tie"
+  },
+  "r2/3": {
+    "view": "profile",
+    "left": "new",
+    "right": "old",
+    "identical": false,
+    "vote": "left",
+    "result": "new"
+  },
+  "r2/4": {
+    "view": "back",
+    "left": "old",
+    "right": "new",
+    "identical": false,
+    "vote": "right",
+    "result": "new"
+  },
+  "r2/5": {
+    "view": "q34",
+    "left": "new",
+    "right": "old",
+    "identical": false,
+    "vote": "right",
+    "result": "old"
+  }
+}

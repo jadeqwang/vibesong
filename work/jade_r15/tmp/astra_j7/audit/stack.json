@@ -1,0 +1,32 @@
+{
+  "j6_to_j7": {
+    "accessors_compared": 220,
+    "changed_accessors": [
+      184,
+      185
+    ],
+    "changed_images": [
+      "JadeJacket2_tex"
+    ]
+  },
+  "bun_aj6_to_bun_aj7": {
+    "accessors_compared": 322,
+    "changed_accessors": [
+      184,
+      185
+    ],
+    "changed_images": [
+      "JadeJacket2_tex"
+    ]
+  },
+  "from_stock_j1c_vs_from_j6": {
+    "accessors_compared": 220,
+    "changed_accessors": [],
+    "changed_images": []
+  },
+  "repeat_byte_identical": true,
+  "sha256": {
+    "aj7_core_j1c.glb": "289b8b7a29a55d7a41707d1c4ecbe7aed2f96248b590ddc7a53d1b96c8d15382",
+    "oj_core_j1c_bun3d_f_aj7.glb": "3819addfe33115ba1175d4171d2c26487183bab0442001d14abe3a3196ecb74e"
+  }
+}

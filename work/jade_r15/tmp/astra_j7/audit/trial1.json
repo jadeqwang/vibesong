@@ -1,0 +1,74 @@
+{
+  "front": {
+    "center": [
+      343.5,
+      322.0
+    ],
+    "size": [
+      20,
+      51
+    ],
+    "aspect": 0.392,
+    "changed_over_40": 483,
+    "largest_connected_region": 480,
+    "edges": [
+      302,
+      348
+    ],
+    "fraction": 0.902
+  },
+  "q34": {
+    "center": [
+      327.5,
+      316.5
+    ],
+    "size": [
+      26,
+      50
+    ],
+    "aspect": 0.52,
+    "changed_over_40": 586,
+    "largest_connected_region": 577,
+    "edges": [
+      286,
+      336
+    ],
+    "fraction": 0.83
+  },
+  "profile": {
+    "center": [
+      231.0,
+      322.5
+    ],
+    "size": [
+      43,
+      50
+    ],
+    "aspect": 0.86,
+    "changed_over_40": 1276,
+    "largest_connected_region": 1265,
+    "edges": [
+      193,
+      265
+    ],
+    "fraction": 0.528
+  },
+  "back": {
+    "center": [
+      106.0,
+      320.5
+    ],
+    "size": [
+      21,
+      50
+    ],
+    "aspect": 0.42,
+    "changed_over_40": 466,
+    "largest_connected_region": 464,
+    "edges": [
+      101,
+      127
+    ],
+    "fraction": 0.192
+  }
+}

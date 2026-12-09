@@ -1,0 +1,34 @@
+{
+ "aj7_core_j1c": {
+  "rest": {
+   "vertices": 2234,
+   "flags": 0,
+   "worst_mm": 0
+  },
+  "arms_abduct70": {
+   "vertices": 2234,
+   "flags": 0,
+   "worst_mm": 0
+  },
+  "arms_forward80": {
+   "vertices": 2234,
+   "flags": 0,
+   "worst_mm": 0
+  },
+  "elbows90": {
+   "vertices": 2234,
+   "flags": 0,
+   "worst_mm": 0
+  },
+  "twist25": {
+   "vertices": 2234,
+   "flags": 0,
+   "worst_mm": 0
+  },
+  "lean_side15": {
+   "vertices": 2234,
+   "flags": 0,
+   "worst_mm": 0
+  }
+ }
+}

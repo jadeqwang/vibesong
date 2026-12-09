@@ -1,0 +1,22 @@
+{
+  "source_alpha": 0.7857989495329386,
+  "integrated_alpha": 0.7857347048673726,
+  "views": {
+    "front": {
+      "facing_pct": 48.9,
+      "visible_pct": 48.9
+    },
+    "q34": {
+      "facing_pct": 52.3,
+      "visible_pct": 52.3
+    },
+    "profile": {
+      "facing_pct": 100.0,
+      "visible_pct": 100.0
+    },
+    "back": {
+      "facing_pct": 51.1,
+      "visible_pct": 51.1
+    }
+  }
+}

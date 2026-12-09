@@ -1,0 +1,18 @@
+{
+  "front": {
+    "box_pixels": 931,
+    "different_rgb": 0
+  },
+  "q34": {
+    "box_pixels": 1326,
+    "different_rgb": 34
+  },
+  "profile": {
+    "box_pixels": 2193,
+    "different_rgb": 0
+  },
+  "back": {
+    "box_pixels": 969,
+    "different_rgb": 0
+  }
+}
