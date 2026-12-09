@@ -28,3 +28,10 @@
 - **Max shirt:** Astra round to make Max's shirt look the way you would expect a real shirt to look (sleeves, shoulder, armpit, folds). Downloading a ready-made shirt/garment model (licence-checked, credited, e.g. Sketchfab CC0/CC-BY, Poly Haven, Quaternius) is approved and encouraged. Supersedes the open sleeve question (Q5).
 - **Max eyes:** Astra round to make Max's eyes look more balanced (left/right symmetry in size, shape, placement). Covers Q1 (eyeliner) in spirit; keep head gates.
 - Still open from the morning list: Q3 (Charlie face-edge gate), Q4 (Max picking hand length).
+
+## Results of the 12-09 rounds (afternoon)
+- Badge (j7, aj70): profile-centred = drawing; front/3/4 slide to sleeve edge; back now readable "20 Hz". On all Jade builds incl. bun j.
+- Bun: h (Astra) -> i (Opus) -> j (Astra). **Recommended: bun j** (assets/concepts/jade_turn_r2_bun/3d_j/sheet.jpg; work/jade_bun/3d_astra_j/build/oj_core_j1c_bun3d_j_aj7.glb). Open: nape jagged lower edge, b still preferred in profiles for rounder outer coil; pencil retention in animation untested.
+- Max eyes (r8, am80): balanced, readers 9-0-15. Kept.
+- Max shirt (r7, am70): real-shirt refit, caps = drawn width, readers tied 12-12; collar V deeper than drawn. **Open Q7: new shirt (with V fix) or old shirt?** Combined builds: work/max_r1/tmp/astra_max7/build/eyes_am70.glb / eyes_am70g.glb (new shirt + new eyes); old shirt + new eyes: tmp/astra_max8/build/am80.glb / am80g.glb.
+- Still open: Q3 (Charlie face-edge gate), Q4 (Max picking hand).
