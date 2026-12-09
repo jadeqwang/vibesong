@@ -20,3 +20,11 @@
 - Max r5: work/max_r1/tmp/astra_max5/am_jade_sheet.jpg (om42a standing, am60 guitar)
 - Jade body j6: work/jade_r15/tmp/astra_j6/aj_jade_sheet.jpg
 - Charlie c5: work/charlie_r1/tmp/opus_c5/oc_jade_sheet.jpg
+
+## Jade's decisions, 2026-12-09 (queued for next session; do NOT start until then)
+
+- **Q2 Jade 1420 MHz sleeve patch:** centre it as seen from the PROFILE view (not front-first). Next Jade-body round re-places the badge to the profile centre.
+- **Q6 Jade bun:** f over g. f looks pretty good from the front. Next: Astra round on bun f to improve it from ALL angles (profile, 3/4, back, high) while keeping the front read.
+- **Max shirt:** Astra round to make Max's shirt look the way you would expect a real shirt to look (sleeves, shoulder, armpit, folds). Downloading a ready-made shirt/garment model (licence-checked, credited, e.g. Sketchfab CC0/CC-BY, Poly Haven, Quaternius) is approved and encouraged. Supersedes the open sleeve question (Q5).
+- **Max eyes:** Astra round to make Max's eyes look more balanced (left/right symmetry in size, shape, placement). Covers Q1 (eyeliner) in spirit; keep head gates.
+- Still open from the morning list: Q3 (Charlie face-edge gate), Q4 (Max picking hand length).
