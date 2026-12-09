@@ -1,0 +1,1 @@
+mid=1.638 back=1.616 saddle=1.620 ball=1.638 w=.03 lat=6 peak=1.662 lift=0 widen=.45 fold_top=1.666 tw=8 across=60

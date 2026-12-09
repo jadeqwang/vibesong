@@ -1,0 +1,28 @@
+{
+ "params": {
+  "peak": 1.668,
+  "mid": 1.645,
+  "back": 1.62,
+  "saddle": 1.622,
+  "ball": 1.64,
+  "w": 0.02,
+  "lat": 5.0,
+  "widen": 0.45,
+  "fold_top": 1.672,
+  "spike": 1.675,
+  "fold_z0": -0.015,
+  "nlocks": 11,
+  "uvremap": 1,
+  "lift": 0.0,
+  "lift_y0": 1.56,
+  "across": 60.0,
+  "along": 6.0,
+  "tw": 8.0,
+  "knot_clamp": 0.0
+ },
+ "uv_remapped_vertices": 70791,
+ "lock_vertices": 11088,
+ "clamped": 42990,
+ "spike_vertices_removed": 1530,
+ "fold_scale": 1.031
+}

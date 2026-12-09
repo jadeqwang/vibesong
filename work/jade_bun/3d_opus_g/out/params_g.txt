@@ -1,0 +1,1 @@
+w=.02 lat=5 lift=0 widen=.45 tw=8 across=60 knot_clamp=0 fold_top=1.672 peak=1.668 mid=1.645 back=1.620 saddle=1.622 ball=1.640

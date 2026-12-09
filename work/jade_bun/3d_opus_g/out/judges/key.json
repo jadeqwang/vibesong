@@ -1,0 +1,306 @@
+{
+  "1": {
+    "R01": {
+      "view": "head_high_front",
+      "left": "d",
+      "right": "g"
+    },
+    "R02": {
+      "view": "head_high_front",
+      "left": "g",
+      "right": "f"
+    },
+    "R03": {
+      "view": "rear34_l",
+      "left": "b",
+      "right": "g"
+    },
+    "R04": {
+      "view": "head_q34_l",
+      "left": "d",
+      "right": "g"
+    },
+    "R05": {
+      "view": "head_profile_l",
+      "left": "g",
+      "right": "d"
+    },
+    "R06": {
+      "view": "rear34_r",
+      "left": "f",
+      "right": "g"
+    },
+    "R07": {
+      "view": "head_profile_l",
+      "left": "f",
+      "right": "f"
+    },
+    "R08": {
+      "view": "head_profile_r",
+      "left": "b",
+      "right": "g"
+    },
+    "R09": {
+      "view": "rear34_r",
+      "left": "g",
+      "right": "g"
+    },
+    "R10": {
+      "view": "head_back",
+      "left": "g",
+      "right": "d"
+    },
+    "R11": {
+      "view": "rear34_r",
+      "left": "g",
+      "right": "b"
+    },
+    "R12": {
+      "view": "head_front",
+      "left": "g",
+      "right": "b"
+    },
+    "R13": {
+      "view": "head_profile_l",
+      "left": "g",
+      "right": "f"
+    },
+    "R14": {
+      "view": "head_q34_l",
+      "left": "g",
+      "right": "b"
+    },
+    "R15": {
+      "view": "rear34_r",
+      "left": "g",
+      "right": "d"
+    },
+    "R16": {
+      "view": "rear34_l",
+      "left": "d",
+      "right": "g"
+    },
+    "R17": {
+      "view": "head_high_front",
+      "left": "b",
+      "right": "g"
+    },
+    "R18": {
+      "view": "head_front",
+      "left": "g",
+      "right": "d"
+    },
+    "R19": {
+      "view": "head_q34_r",
+      "left": "d",
+      "right": "g"
+    },
+    "R20": {
+      "view": "head_back",
+      "left": "g",
+      "right": "b"
+    },
+    "R21": {
+      "view": "head_q34_r",
+      "left": "g",
+      "right": "f"
+    },
+    "R22": {
+      "view": "head_q34_r",
+      "left": "g",
+      "right": "b"
+    },
+    "R23": {
+      "view": "head_profile_r",
+      "left": "f",
+      "right": "g"
+    },
+    "R24": {
+      "view": "head_front",
+      "left": "b",
+      "right": "b"
+    },
+    "R25": {
+      "view": "head_front",
+      "left": "f",
+      "right": "g"
+    },
+    "R26": {
+      "view": "head_back",
+      "left": "g",
+      "right": "f"
+    },
+    "R27": {
+      "view": "head_profile_r",
+      "left": "d",
+      "right": "g"
+    },
+    "R28": {
+      "view": "head_profile_l",
+      "left": "b",
+      "right": "g"
+    },
+    "R29": {
+      "view": "head_q34_l",
+      "left": "g",
+      "right": "f"
+    },
+    "R30": {
+      "view": "rear34_l",
+      "left": "f",
+      "right": "g"
+    }
+  },
+  "2": {
+    "R01": {
+      "view": "head_high_front",
+      "left": "g",
+      "right": "d"
+    },
+    "R02": {
+      "view": "head_high_front",
+      "left": "f",
+      "right": "g"
+    },
+    "R03": {
+      "view": "rear34_l",
+      "left": "g",
+      "right": "b"
+    },
+    "R04": {
+      "view": "head_q34_l",
+      "left": "g",
+      "right": "d"
+    },
+    "R05": {
+      "view": "head_profile_l",
+      "left": "d",
+      "right": "g"
+    },
+    "R06": {
+      "view": "rear34_r",
+      "left": "g",
+      "right": "f"
+    },
+    "R07": {
+      "view": "head_profile_l",
+      "left": "f",
+      "right": "f"
+    },
+    "R08": {
+      "view": "head_profile_r",
+      "left": "g",
+      "right": "b"
+    },
+    "R09": {
+      "view": "rear34_r",
+      "left": "g",
+      "right": "g"
+    },
+    "R10": {
+      "view": "head_back",
+      "left": "d",
+      "right": "g"
+    },
+    "R11": {
+      "view": "rear34_r",
+      "left": "b",
+      "right": "g"
+    },
+    "R12": {
+      "view": "head_front",
+      "left": "b",
+      "right": "g"
+    },
+    "R13": {
+      "view": "head_profile_l",
+      "left": "f",
+      "right": "g"
+    },
+    "R14": {
+      "view": "head_q34_l",
+      "left": "b",
+      "right": "g"
+    },
+    "R15": {
+      "view": "rear34_r",
+      "left": "d",
+      "right": "g"
+    },
+    "R16": {
+      "view": "rear34_l",
+      "left": "g",
+      "right": "d"
+    },
+    "R17": {
+      "view": "head_high_front",
+      "left": "g",
+      "right": "b"
+    },
+    "R18": {
+      "view": "head_front",
+      "left": "d",
+      "right": "g"
+    },
+    "R19": {
+      "view": "head_q34_r",
+      "left": "g",
+      "right": "d"
+    },
+    "R20": {
+      "view": "head_back",
+      "left": "b",
+      "right": "g"
+    },
+    "R21": {
+      "view": "head_q34_r",
+      "left": "f",
+      "right": "g"
+    },
+    "R22": {
+      "view": "head_q34_r",
+      "left": "b",
+      "right": "g"
+    },
+    "R23": {
+      "view": "head_profile_r",
+      "left": "g",
+      "right": "f"
+    },
+    "R24": {
+      "view": "head_front",
+      "left": "b",
+      "right": "b"
+    },
+    "R25": {
+      "view": "head_front",
+      "left": "g",
+      "right": "f"
+    },
+    "R26": {
+      "view": "head_back",
+      "left": "f",
+      "right": "g"
+    },
+    "R27": {
+      "view": "head_profile_r",
+      "left": "g",
+      "right": "d"
+    },
+    "R28": {
+      "view": "head_profile_l",
+      "left": "g",
+      "right": "b"
+    },
+    "R29": {
+      "view": "head_q34_l",
+      "left": "f",
+      "right": "g"
+    },
+    "R30": {
+      "view": "rear34_l",
+      "left": "g",
+      "right": "f"
+    }
+  }
+}

@@ -372,3 +372,16 @@ E’s round knot sits 12 mm farther forward and 26 mm lower. Fifteen tapered loc
 | Profile area L / R, H² | .0944 / .0896 | .1281 / .1159 | .0927 / .0865 |
 
 Both blind readers chose f over e and d in both profiles. They chose f in every back and rear-quarter comparison, b for its smoother profile sweep, and d from the front. On the seven matched paintings f scored 5–9 against b, 6–8 against d and 10–4 against e. All six identical-pair controls passed. The jacketed build scores 39/39 masked and 32/39 unmasked. Uncovered face, eye and jacket-only above-collar differences are all 0 px.
+
+# 3D bun g (Opus, 2026-12-09)
+
+Polish pass on f. One d fold loop made the crown spike and is now deleted. Eleven swept locks under a smooth dome fill the crown-to-ball dip. The scalp and fold got new flow-aligned UVs on the clean striped half of the streak texture, which removes the light blotches (they came from its baked left half). The fold is up to 45% wider for the front crest. Knot, pencils and attachment are unchanged from f. [Sheet](3d_g/sheet.jpg) · [Report](../../../work/jade_bun/3d_opus_g/OPUS_BUN_G_REPORT.md)
+
+| Measure | v5 | f | g |
+|---|---:|---:|---:|
+| Front mound, H² | .0479 | .0463 | .0633 |
+| Profile centroid L / R, H | .723 / .691 | .738 / .694 | .738 / .694 |
+| Profile area L / R, H² | .0944 / .0896 | .0927 / .0865 | .0928 / .0865 |
+| Profile top above v5 L / R, H | 0 | .143 / .171 | .112 / .140 |
+
+Fresh blind readers still preferred f: g scored 2–8 against it (4 ties), 4–10 against d and 1–13 against b, with 5/6 controls correct. At judging-panel size every reader called the profile_l, back and rear-right pairs of f and g identical. In the front and three-quarter views, f's taller, messier crest reads more like a bun. A lower, rounder dome scored the same (2–10 against f) and was rejected. Gates: 0 px outside hair and pencils, 0 eye px, 39/39 masked, 32/39 unmasked (same failures as f), jacket 0 px. **Recommendation: keep f.**
