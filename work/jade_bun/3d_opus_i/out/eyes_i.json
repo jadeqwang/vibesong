@@ -1,0 +1,32 @@
+{
+ "i/head_front": {
+  "mask_px": 7075,
+  "changed_vs_h": 0,
+  "changed_vs_pin": 0
+ },
+ "i/head_q34_l": {
+  "mask_px": 7107,
+  "changed_vs_h": 0,
+  "changed_vs_pin": 0
+ },
+ "i/head_q34_r": {
+  "mask_px": 7353,
+  "changed_vs_h": 0,
+  "changed_vs_pin": 0
+ },
+ "i_aj7/head_front": {
+  "mask_px": 7075,
+  "changed_vs_h": 0,
+  "changed_vs_pin": 0
+ },
+ "i_aj7/head_q34_l": {
+  "mask_px": 7107,
+  "changed_vs_h": 0,
+  "changed_vs_pin": 0
+ },
+ "i_aj7/head_q34_r": {
+  "mask_px": 7353,
+  "changed_vs_h": 0,
+  "changed_vs_pin": 0
+ }
+}

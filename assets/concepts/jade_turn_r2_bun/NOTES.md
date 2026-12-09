@@ -391,3 +391,16 @@ Fresh blind readers still preferred f: g scored 2–8 against it (4 ties), 4–1
 Jade’s selected f crest keeps its front read. Both blind readers tied h with f head-on. Front protrusion measured .0479 H² in v5, .0463 in f and .0465 in h. High front and the two front quarters gained area, reaching .0413 / .0648 / .0581 H² against the drawings’ .1611 / .1337 / .1353. H arches the loose top strand in depth, fills the crown-to-knot dip and adds three rear turns. The refitted blue cap improved from −.096 to −.060 H above the highest hair in right profile, against +.140 H painted.
 
 Across nine cameras h scored 10–6–2 against f and 9–9 against both b and d. Both readers chose h over f for high front, right three-quarter, back and rear-left three-quarter. Both still chose f and b in both profiles. All six controls were recognized. The delivered aj60 + aj61 build changed zero uncovered-face and eye pixels. It scored 39/39 masked and 32/39 unmasked. [Sheet](3d_h/sheet.jpg) · [Report, scores and release files](../../../work/jade_bun/3d_astra_h/ASTRA_BUN_H_REPORT.md)
+
+## 3D bun i (Opus, 2026-12-09)
+
+Starts from h's exact mesh. The crown behind the frontal fold is pressed toward the skull (35 → 18 mm), removing h's flat 1.68 m "helmet" plateau. The knot moves 14 mm back and 12 mm up, is stretched in depth and soft-clamped into a round ball. Upward loops keep a tuft above the crown for the front read. The pencils were refit with the c2 search. In profile the hair now runs from a 1.652 m crown down a smooth saddle (1.611) and up to a separate 1.675 m ball. [Sheet](3d_i/sheet.jpg) · [Report](../../../work/jade_bun/3d_opus_i/OPUS_BUN_I_REPORT.md)
+
+| Measure | v5 | h | i |
+|---|---:|---:|---:|
+| Front mound, H² / centroid H | .0479 / 1.063 | .0465 / 1.041 | .0487 / 1.042 |
+| Q34 L / R area, H² | .1337 / .1353 | .0648 / .0581 | .0733 / .0763 |
+| Profile centroid L / R, H | .723 / .691 | .877 / .827 | .822 / .773 |
+| Right-profile blue cap above hair, H | +.140 | −.060 | −.035 |
+
+Fresh blind readers chose i over h in 17 of 18 votes across all nine cameras, with no losses and one tie (high front); front went 2–0. Against b, i won 12–6, but both readers still chose b in both profiles (b's bun sits higher and rounder, with a clear pencil V). Controls scored 5/6. Gates: 0 uncovered pixels, 0 eye-zone pixels, scorer 39/39 masked and 32/39 unmasked (same seven kinds as h), jacket aj70 aj61 aj62 kept. Open: nape/ear strand clean-up not done; profile hair envelope is still ~55% larger than painted.

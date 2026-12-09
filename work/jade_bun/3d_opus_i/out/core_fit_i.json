@@ -1,0 +1,17 @@
+{
+  "watertight": true,
+  "pink": {
+    "core_intervals_mm": [
+      78.37676968900314,
+      202.34860781374996
+    ],
+    "crossing_inside_closed_core": true
+  },
+  "blue": {
+    "core_intervals_mm": [
+      68.57713147771773,
+      192.28036991552597
+    ],
+    "crossing_inside_closed_core": true
+  }
+}

@@ -1,0 +1,83 @@
+{
+ "proof/head_front": {
+  "above_collar": 0,
+  "full": 25555
+ },
+ "proof/head_q34_l": {
+  "above_collar": 0,
+  "full": 32891
+ },
+ "proof/head_q34_r": {
+  "above_collar": 0,
+  "full": 16283
+ },
+ "proof/head_profile_l": {
+  "above_collar": 0,
+  "full": 40061
+ },
+ "proof/head_profile_r": {
+  "above_collar": 0,
+  "full": 156
+ },
+ "proof/head_q34_high": {
+  "above_collar": 0,
+  "full": 32717
+ },
+ "proof/head_q34_low": {
+  "above_collar": 0,
+  "full": 26256
+ },
+ "proof/head_high_front": {
+  "above_collar": 0,
+  "full": 27536
+ },
+ "proof/head_front_blink": {
+  "above_collar": 0,
+  "full": 26652
+ },
+ "renders/head_front": {
+  "above_collar": 0,
+  "full": 25552,
+  "hair_or_pencil": 0
+ },
+ "renders/head_high_front": {
+  "above_collar": 0,
+  "full": 27714,
+  "hair_or_pencil": 0
+ },
+ "renders/head_q34_l": {
+  "above_collar": 0,
+  "full": 32849,
+  "hair_or_pencil": 0
+ },
+ "renders/head_q34_r": {
+  "above_collar": 0,
+  "full": 16252,
+  "hair_or_pencil": 0
+ },
+ "renders/head_profile_l": {
+  "above_collar": 0,
+  "full": 40072,
+  "hair_or_pencil": 0
+ },
+ "renders/head_profile_r": {
+  "above_collar": 0,
+  "full": 155,
+  "hair_or_pencil": 0
+ },
+ "renders/head_back": {
+  "above_collar": 0,
+  "full": 19969,
+  "hair_or_pencil": 0
+ },
+ "renders/rear34_l": {
+  "above_collar": 0,
+  "full": 2919,
+  "hair_or_pencil": 0
+ },
+ "renders/rear34_r": {
+  "above_collar": 0,
+  "full": 12387,
+  "hair_or_pencil": 0
+ }
+}

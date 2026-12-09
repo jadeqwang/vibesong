@@ -1,0 +1,23 @@
+pink triangulated cap [-0.094  1.672 -0.063]
+pink candidates 606 best 14.576641922392824
+blue triangulated cap [ 0.095  1.668 -0.129]
+blue candidates 602 best 42.86333759634478
+rejections {'gap_small': 9524, 'gap_big': 0, 'parity': 0}
+{
+ "axis_gap_mm": 16.374964632842953,
+ "cost": 60.892121908476625,
+ "pink": {
+  "tip_out_mm": 37.69502086692153,
+  "span_in_hair_mm": 138.93500034844527,
+  "axis_skull_clear_mm": 53.88115538756293,
+  "first_hit_m": 0.06574497878463317,
+  "axis_to_knot_centre_mm": 12.092592619783844
+ },
+ "blue": {
+  "tip_out_mm": 21.19948239914568,
+  "span_in_hair_mm": 174.12355824981424,
+  "axis_skull_clear_mm": 24.665111983724046,
+  "first_hit_m": 0.047051959351040056,
+  "axis_to_knot_centre_mm": 15.899014847985942
+ }
+}

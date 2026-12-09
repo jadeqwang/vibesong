@@ -1,0 +1,23 @@
+{
+  "R01": {"vote": "RIGHT", "why": "More bun volume and loops at rear crown"},
+  "R02": {"vote": "LEFT", "why": "Bun reads as distinct round ball protruding at back"},
+  "R03": {"vote": "LEFT", "why": "Bun separates as a clear ball behind crown"},
+  "R04": {"vote": "LEFT", "why": "Compact round bun high on crown, smoother sweep"},
+  "R05": {"vote": "LEFT", "why": "Rounder swirled bun, pencils cross nearer centre"},
+  "R06": {"vote": "SAME", "why": "Renders appear identical"},
+  "R07": {"vote": "RIGHT", "why": "Bun bulk visible to side-back like painting"},
+  "R08": {"vote": "LEFT", "why": "Distinct round bun ball with pencils through it"},
+  "R09": {"vote": "RIGHT", "why": "Clear round bun, pencils crossing with tips below"},
+  "R10": {"vote": "RIGHT", "why": "Larger distinct bun, pencil tips emerging below"},
+  "R11": {"vote": "LEFT", "why": "Taller bun on top, pencil spread closer"},
+  "R12": {"vote": "RIGHT", "why": "More distinct bun loops above crown"},
+  "R13": {"vote": "SAME", "why": "Renders appear identical"},
+  "R14": {"vote": "LEFT", "why": "Bigger bun mass at rear side like painting"},
+  "R15": {"vote": "RIGHT", "why": "Rounder bun with smoother sweep and V pencils"},
+  "R16": {"vote": "SAME", "why": "Renders appear identical"},
+  "R17": {"vote": "RIGHT", "why": "Larger round centred bun, pencils crossing through"},
+  "R18": {"vote": "RIGHT", "why": "More bun bulge and loops at back-right"},
+  "R19": {"vote": "LEFT", "why": "Taller bun on crown, pencil angles closer"},
+  "R20": {"vote": "RIGHT", "why": "More bun loops and rear bulge visible"},
+  "R21": {"vote": "LEFT", "why": "Bigger distinct round bun ball, pencils X"}
+}

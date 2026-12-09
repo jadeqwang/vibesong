@@ -1,0 +1,7 @@
+head_front {'pink': (32.0, 31.5), 'blue': (31.5, 31.5)}
+head_high_front {'pink': (29.25, 26.0), 'blue': (29.5, 27.0)}
+head_q34_l {'pink': (28.625, 32.75), 'blue': (28.5, 32.5)}
+head_q34_r {'pink': (28.0, 34.5), 'blue': (24.0, 32.5)}
+head_profile_l {'pink': (34.625, 0.0), 'blue': (33.25, 32.25)}
+head_profile_r {'pink': (30.0, 33.5), 'blue': (38.75, 14.0)}
+head_back {'pink': (33.0, 31.5), 'blue': (32.0, 32.0)}
