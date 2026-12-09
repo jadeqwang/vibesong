@@ -1,0 +1,14 @@
+{
+  "am52": {
+    "ash": [["A",4,"Near iris sits farther right, matching the sideways gaze."],["tie",5,"Same gaze, openings and lid edges."],["A",5,"Upper lids cover the irises and follow the shallow drawn slope."]],
+    "elm": [["B",4,"Inner-corner iris position matches the drawing."],["tie",5,"Same irises, openings and edges."],["B",5,"Relaxed gaze is closer. Outer lid edges look sharper than the drawing."]]
+  },
+  "am53": {
+    "ash": [["A",5,"Nearly vertical shins and shoulder-width feet."],["tie",5,"Identical knees, trousers and feet."],["A",4,"Closer leg gap. Ankles look slightly too close."]],
+    "elm": [["B",5,"Legs fall straight from the hips, shoe spacing closer."],["tie",5,"Same outlines, spacing and posture."],["B",5,"Viewer-left foot stays under the hip and the leg gap is narrow."]]
+  },
+  "am54": {
+    "ash": [["A",5,"Cleaner outer corner without the descending dark line."],["tie",5,"Identical visible lid, iris edge and corner."],["A",4,"Cleaner rightmost corner. Both renders are rounder than drawn."]],
+    "elm": [["B",5,"The upper lid tip is the last dark mark, as drawn."],["tie",5,"Lid tip, corner and contour appear identical."],["B",4,"Cleaner outer corner, both candidates still have round eyes."]]
+  }
+}

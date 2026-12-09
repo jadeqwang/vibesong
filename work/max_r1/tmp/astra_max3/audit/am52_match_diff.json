@@ -1,0 +1,64 @@
+{
+ "mt_front": {
+  "collar_row": 91,
+  "pixels": 1479,
+  "bbox": [
+   366,
+   0,
+   469,
+   27
+  ],
+  "outside_eye_surfaces": 0
+ },
+ "mt_m16": {
+  "collar_row": 88,
+  "pixels": 138,
+  "bbox": [
+   395,
+   9,
+   409,
+   20
+  ],
+  "outside_eye_surfaces": 0
+ },
+ "body_guitar_y+000": {
+  "collar_row": 222,
+  "pixels": 433,
+  "bbox": [
+   390,
+   176,
+   443,
+   190
+  ],
+  "outside_eye_surfaces": 0
+ },
+ "body_guitar_y-016": {
+  "collar_row": 221,
+  "pixels": 48,
+  "bbox": [
+   420,
+   181,
+   427,
+   187
+  ],
+  "outside_eye_surfaces": 0
+ },
+ "body_guitar_y+085": {
+  "collar_row": 219,
+  "pixels": 0,
+  "bbox": [],
+  "outside_eye_surfaces": 0
+ },
+ "mt_q24_fret_side": {
+  "collar_row": 92,
+  "pixels": 0,
+  "bbox": [],
+  "outside_eye_surfaces": 0
+ },
+ "body_guitar_y+024_fret_side": {
+  "collar_row": 222,
+  "pixels": 0,
+  "bbox": [],
+  "outside_eye_surfaces": 0
+ }
+}

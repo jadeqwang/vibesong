@@ -1,0 +1,131 @@
+{
+ "match": {
+  "body_guitar_y+000": {
+   "pixels": 75,
+   "bbox": [
+    327,
+    250,
+    470,
+    955
+   ]
+  },
+  "body_guitar_y+024_fret_side": {
+   "pixels": 126,
+   "bbox": [
+    446,
+    250,
+    474,
+    264
+   ]
+  },
+  "body_guitar_y+085": {
+   "pixels": 627,
+   "bbox": [
+    399,
+    250,
+    469,
+    914
+   ]
+  },
+  "body_guitar_y-016": {
+   "pixels": 55,
+   "bbox": [
+    430,
+    250,
+    464,
+    260
+   ]
+  },
+  "mt_front": {
+   "pixels": 207,
+   "bbox": [
+    464,
+    147,
+    524,
+    166
+   ]
+  },
+  "mt_m16": {
+   "pixels": 201,
+   "bbox": [
+    416,
+    147,
+    484,
+    167
+   ]
+  },
+  "mt_q24_fret_side": {
+   "pixels": 454,
+   "bbox": [
+    467,
+    147,
+    525,
+    176
+   ]
+  }
+ },
+ "eyes": {
+  "eye_-16_-12": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_-16_0": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_-16_12": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_-35_0": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_-60_0": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_0_0": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_24_0": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_48_0": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_85_0": {
+   "pixels": 0,
+   "bbox": []
+  }
+ },
+ "detail": {
+  "eye_-16_2x": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_-16_4x": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_0_2x": {
+   "pixels": 0,
+   "bbox": []
+  },
+  "eye_0_4x": {
+   "pixels": 0,
+   "bbox": []
+  }
+ },
+ "plates": {
+  "ash/plate_01.png": 265,
+  "ash/plate_03.png": 231,
+  "ash/plate_02.png": 530,
+  "elm/plate_01.png": 265,
+  "elm/plate_03.png": 231,
+  "elm/plate_02.png": 530
+ }
+}

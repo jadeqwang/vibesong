@@ -1,0 +1,46 @@
+{
+ "eye_-16_2x": {
+  "collar_row": 720,
+  "pixels": 3170,
+  "bbox": [
+   604,
+   377,
+   677,
+   432
+  ],
+  "outside_eye_surfaces": 0
+ },
+ "eye_-16_4x": {
+  "collar_row": 1440,
+  "pixels": 12229,
+  "bbox": [
+   1208,
+   754,
+   1352,
+   862
+  ],
+  "outside_eye_surfaces": 0
+ },
+ "eye_0_2x": {
+  "collar_row": 720,
+  "pixels": 43957,
+  "bbox": [
+   399,
+   321,
+   986,
+   472
+  ],
+  "outside_eye_surfaces": 0
+ },
+ "eye_0_4x": {
+  "collar_row": 1440,
+  "pixels": 174425,
+  "bbox": [
+   800,
+   643,
+   1968,
+   944
+  ],
+  "outside_eye_surfaces": 0
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "eye_-16_2x": {
+  "collar_row": 720,
+  "pixels": 0,
+  "bbox": [],
+  "outside_eye_surfaces": 0
+ },
+ "eye_-16_4x": {
+  "collar_row": 1440,
+  "pixels": 0,
+  "bbox": [],
+  "outside_eye_surfaces": 0
+ },
+ "eye_0_2x": {
+  "collar_row": 720,
+  "pixels": 853,
+  "bbox": [
+   972,
+   318,
+   994,
+   420
+  ],
+  "outside_eye_surfaces": 0
+ },
+ "eye_0_4x": {
+  "collar_row": 1440,
+  "pixels": 2775,
+  "bbox": [
+   1944,
+   651,
+   1988,
+   841
+  ],
+  "outside_eye_surfaces": 0
+ }
+}

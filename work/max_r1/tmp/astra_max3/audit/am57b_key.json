@@ -1,0 +1,76 @@
+{
+ "ash": {
+  "plate_01.png": {
+   "view": "front",
+   "choices": [
+    "new",
+    "before"
+   ]
+  },
+  "plate_02.png": {
+   "view": "repeat",
+   "choices": [
+    "new",
+    "new"
+   ]
+  },
+  "plate_03.png": {
+   "view": "q34",
+   "choices": [
+    "new",
+    "before"
+   ]
+  },
+  "plate_04.png": {
+   "view": "side",
+   "choices": [
+    "before",
+    "new"
+   ]
+  },
+  "plate_05.png": {
+   "view": "back",
+   "choices": [
+    "new",
+    "before"
+   ]
+  }
+ },
+ "elm": {
+  "plate_01.png": {
+   "view": "front",
+   "choices": [
+    "before",
+    "new"
+   ]
+  },
+  "plate_02.png": {
+   "view": "repeat",
+   "choices": [
+    "new",
+    "new"
+   ]
+  },
+  "plate_03.png": {
+   "view": "q34",
+   "choices": [
+    "before",
+    "new"
+   ]
+  },
+  "plate_04.png": {
+   "view": "side",
+   "choices": [
+    "new",
+    "before"
+   ]
+  },
+  "plate_05.png": {
+   "view": "back",
+   "choices": [
+    "before",
+    "new"
+   ]
+  }
+ }
+}

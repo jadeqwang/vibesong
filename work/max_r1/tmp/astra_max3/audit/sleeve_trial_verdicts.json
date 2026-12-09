@@ -1,0 +1,6 @@
+{
+ "am50":{"birch_ash":[["B",5,"Smooth upper sleeve versus zigzags"],["tie",5,"Identical"],["B",5,"Higher near seam and straighter grain"],["A",5,"No sharp upper-arm kink"],["A",3,"Rear slope slightly more even"]],"cedar_elm":[["A",5,"Smooth cap and stripes"],["tie",5,"Identical"],["A",5,"Near seam and stripe run closer"],["B",5,"Higher seam, more vertical grain"],["B",3,"Rear seam farther out"]]},
+ "am51":{"birch_ash":[["B",5,"Continuous grain, primary bend at elbow"],["tie",5,"Identical"],["B",5,"Cap at shoulder tip, smoother stripes"]],"cedar_elm":[["A",5,"Continuous picking sleeve diagonal"],["tie",5,"Identical"],["A",5,"Smooth slope to elbow"]]},
+ "am55":{"birch_ash":[["B",5,"A bends at biceps"],["tie",5,"Identical"],["B",5,"Straighter grain"],["A",3,"Slightly higher front cap seam"],["A",2,"Smoother rear slope"]],"cedar_elm":[["A",5,"Smooth round cap and grain"],["tie",5,"Identical"],["A",5,"Smooth arcs"],["B",4,"Higher arch and straighter front stripe"],["B",2,"Rear seam farther out"]]},
+ "am56":{"birch_ash":[["B",4,"Fewer bends above elbows"],["tie",5,"Identical"],["B",4,"Steadier angle"]],"cedar_elm":[["A",5,"Follows upper arms"],["tie",5,"Identical"],["A",4,"Diagonal extends almost to elbow"]]}
+}

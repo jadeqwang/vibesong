@@ -1,0 +1,4 @@
+{
+ "am50s":{"pine_ash":[["A",2,"Smoother shoulder-to-cap turn"],["tie",5,"Identical"],["A",3,"Near shoulder rolls into sleeve more gradually"],["B",2,"Seam curves over cap and down rear sleeve"],["A",3,"Rear shoulder has steadier slope"]],"reed_elm":[["A",2,"Slightly lower front cap"],["tie",5,"Identical"],["B",2,"Smoother near curve into arm"],["A",3,"More vertical profile grain"],["tie",3,"Small yoke shifts give no clear advantage"]]},
+ "am51s":{"pine_ash":[["A",3,"Even taper into diagonal sleeve grain"],["tie",5,"Identical"],["A",4,"Smooth descending cap without ledge"]],"reed_elm":[["B",4,"Smaller raised picking-side cap"],["tie",5,"Identical"],["B",4,"Less bulge and more direct upper-arm stripe"]]}
+}

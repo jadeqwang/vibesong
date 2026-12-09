@@ -1,0 +1,584 @@
+{
+ "am52": {
+  "new": 4,
+  "before": 0,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "Three-quarter": [
+    [
+     "ash",
+     "new",
+     4
+    ],
+    [
+     "elm",
+     "new",
+     4
+    ]
+   ],
+   "Front": [
+    [
+     "ash",
+     "new",
+     5
+    ],
+    [
+     "elm",
+     "new",
+     5
+    ]
+   ]
+  }
+ },
+ "am53": {
+  "new": 4,
+  "before": 0,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "Front": [
+    [
+     "ash",
+     "new",
+     5
+    ],
+    [
+     "elm",
+     "new",
+     5
+    ]
+   ],
+   "Three-quarter": [
+    [
+     "ash",
+     "new",
+     4
+    ],
+    [
+     "elm",
+     "new",
+     5
+    ]
+   ]
+  }
+ },
+ "am54": {
+  "new": 4,
+  "before": 0,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "Outer corner": [
+    [
+     "ash",
+     "new",
+     5
+    ],
+    [
+     "elm",
+     "new",
+     5
+    ]
+   ],
+   "Whole front eyes": [
+    [
+     "ash",
+     "new",
+     4
+    ],
+    [
+     "elm",
+     "new",
+     4
+    ]
+   ]
+  }
+ },
+ "am50": {
+  "new": 2,
+  "before": 6,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "front": [
+    [
+     "birch_ash",
+     "before",
+     5
+    ],
+    [
+     "cedar_elm",
+     "before",
+     5
+    ]
+   ],
+   "q34": [
+    [
+     "birch_ash",
+     "before",
+     5
+    ],
+    [
+     "cedar_elm",
+     "before",
+     5
+    ]
+   ],
+   "side": [
+    [
+     "birch_ash",
+     "before",
+     5
+    ],
+    [
+     "cedar_elm",
+     "before",
+     5
+    ]
+   ],
+   "back": [
+    [
+     "birch_ash",
+     "new",
+     3
+    ],
+    [
+     "cedar_elm",
+     "new",
+     3
+    ]
+   ]
+  }
+ },
+ "am51": {
+  "new": 0,
+  "before": 4,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "Front": [
+    [
+     "birch_ash",
+     "before",
+     5
+    ],
+    [
+     "cedar_elm",
+     "before",
+     5
+    ]
+   ],
+   "Three-quarter": [
+    [
+     "birch_ash",
+     "before",
+     5
+    ],
+    [
+     "cedar_elm",
+     "before",
+     5
+    ]
+   ]
+  }
+ },
+ "am55": {
+  "new": 2,
+  "before": 6,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "front": [
+    [
+     "birch_ash",
+     "before",
+     5
+    ],
+    [
+     "cedar_elm",
+     "before",
+     5
+    ]
+   ],
+   "q34": [
+    [
+     "birch_ash",
+     "before",
+     5
+    ],
+    [
+     "cedar_elm",
+     "before",
+     5
+    ]
+   ],
+   "side": [
+    [
+     "birch_ash",
+     "before",
+     3
+    ],
+    [
+     "cedar_elm",
+     "before",
+     4
+    ]
+   ],
+   "back": [
+    [
+     "birch_ash",
+     "new",
+     2
+    ],
+    [
+     "cedar_elm",
+     "new",
+     2
+    ]
+   ]
+  }
+ },
+ "am56": {
+  "new": 0,
+  "before": 4,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "Front": [
+    [
+     "birch_ash",
+     "before",
+     4
+    ],
+    [
+     "cedar_elm",
+     "before",
+     5
+    ]
+   ],
+   "Three-quarter": [
+    [
+     "birch_ash",
+     "before",
+     4
+    ],
+    [
+     "cedar_elm",
+     "before",
+     4
+    ]
+   ]
+  }
+ },
+ "am57": {
+  "new": 0,
+  "before": 8,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "front": [
+    [
+     "robin_ash",
+     "before",
+     4
+    ],
+    [
+     "fern_elm",
+     "before",
+     4
+    ]
+   ],
+   "q34": [
+    [
+     "robin_ash",
+     "before",
+     4
+    ],
+    [
+     "fern_elm",
+     "before",
+     4
+    ]
+   ],
+   "side": [
+    [
+     "robin_ash",
+     "before",
+     3
+    ],
+    [
+     "fern_elm",
+     "before",
+     4
+    ]
+   ],
+   "back": [
+    [
+     "robin_ash",
+     "before",
+     2
+    ],
+    [
+     "fern_elm",
+     "before",
+     2
+    ]
+   ]
+  }
+ },
+ "am58": {
+  "new": 0,
+  "before": 4,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "Front": [
+    [
+     "robin_ash",
+     "before",
+     4
+    ],
+    [
+     "fern_elm",
+     "before",
+     4
+    ]
+   ],
+   "Three-quarter": [
+    [
+     "robin_ash",
+     "before",
+     4
+    ],
+    [
+     "fern_elm",
+     "before",
+     4
+    ]
+   ]
+  }
+ },
+ "am57b": {
+  "new": 1,
+  "before": 6,
+  "tie": 1,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "front": [
+    [
+     "sable_ash",
+     "before",
+     4
+    ],
+    [
+     "dune_elm",
+     "before",
+     5
+    ]
+   ],
+   "q34": [
+    [
+     "sable_ash",
+     "before",
+     4
+    ],
+    [
+     "dune_elm",
+     "before",
+     5
+    ]
+   ],
+   "side": [
+    [
+     "sable_ash",
+     "before",
+     3
+    ],
+    [
+     "dune_elm",
+     "before",
+     4
+    ]
+   ],
+   "back": [
+    [
+     "sable_ash",
+     "new",
+     2
+    ],
+    [
+     "dune_elm",
+     "tie",
+     4
+    ]
+   ]
+  }
+ },
+ "am58b": {
+  "new": 0,
+  "before": 4,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "Front": [
+    [
+     "sable_ash",
+     "before",
+     4
+    ],
+    [
+     "dune_elm",
+     "before",
+     5
+    ]
+   ],
+   "Three-quarter": [
+    [
+     "sable_ash",
+     "before",
+     4
+    ],
+    [
+     "dune_elm",
+     "before",
+     5
+    ]
+   ]
+  }
+ },
+ "am50s": {
+  "new": 6,
+  "before": 1,
+  "tie": 1,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "front": [
+    [
+     "pine_ash",
+     "new",
+     2
+    ],
+    [
+     "reed_elm",
+     "before",
+     2
+    ]
+   ],
+   "q34": [
+    [
+     "pine_ash",
+     "new",
+     3
+    ],
+    [
+     "reed_elm",
+     "new",
+     2
+    ]
+   ],
+   "side": [
+    [
+     "pine_ash",
+     "new",
+     2
+    ],
+    [
+     "reed_elm",
+     "new",
+     3
+    ]
+   ],
+   "back": [
+    [
+     "pine_ash",
+     "new",
+     3
+    ],
+    [
+     "reed_elm",
+     "tie",
+     3
+    ]
+   ]
+  }
+ },
+ "am51s": {
+  "new": 4,
+  "before": 0,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "Front": [
+    [
+     "pine_ash",
+     "new",
+     3
+    ],
+    [
+     "reed_elm",
+     "new",
+     4
+    ]
+   ],
+   "Three-quarter": [
+    [
+     "pine_ash",
+     "new",
+     4
+    ],
+    [
+     "reed_elm",
+     "new",
+     4
+    ]
+   ]
+  }
+ },
+ "am59": {
+  "new": 4,
+  "before": 0,
+  "tie": 0,
+  "control_ties": 2,
+  "controls": 2,
+  "by_view": {
+   "Front": [
+    [
+     "ochre_ash",
+     "new",
+     5
+    ],
+    [
+     "frost_elm",
+     "new",
+     5
+    ]
+   ],
+   "Three-quarter": [
+    [
+     "ochre_ash",
+     "new",
+     4
+    ],
+    [
+     "frost_elm",
+     "new",
+     4
+    ]
+   ]
+  }
+ }
+}

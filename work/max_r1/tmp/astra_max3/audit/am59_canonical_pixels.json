@@ -1,0 +1,132 @@
+{
+ "head_front.png": {
+  "collar_rows": [
+   692,
+   692
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_front_blink.png": {
+  "collar_rows": [
+   671,
+   671
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_front_sing.png": {
+  "collar_rows": [
+   657,
+   657
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_front_smile.png": {
+  "collar_rows": [
+   651,
+   651
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_high_front.png": {
+  "collar_rows": [
+   694,
+   694
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_profile_l.png": {
+  "collar_rows": [
+   661,
+   661
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_profile_r.png": {
+  "collar_rows": [
+   657,
+   657
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_q34_high.png": {
+  "collar_rows": [
+   699,
+   699
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_q34_l.png": {
+  "collar_rows": [
+   680,
+   680
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_q34_low.png": {
+  "collar_rows": [
+   713,
+   713
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_q34_r.png": {
+  "collar_rows": [
+   694,
+   694
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_q34_sing.png": {
+  "collar_rows": [
+   673,
+   673
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "head_q34_smile.png": {
+  "collar_rows": [
+   659,
+   659
+  ],
+  "above": [
+   0,
+   0
+  ]
+ }
+}

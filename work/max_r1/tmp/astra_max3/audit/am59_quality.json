@@ -1,0 +1,30 @@
+{
+ "wrist_degrees": {
+  "Left": {
+   "flexion": 33.4,
+   "deviation": 14.1,
+   "axial": 13.7
+  },
+  "Right": {
+   "flexion": 32.5,
+   "deviation": -15.9,
+   "axial": -1.1
+  }
+ },
+ "right_skin_min_clearance_over_instrument_mm": 0.7253229337412923,
+ "forearm_lower_bout_surface_gap_mm": 0.278,
+ "fretboard_inside_vertices": 0,
+ "fretboard_penetration_mm": 0.0,
+ "string_contacts_mm": {
+  "Index": 0.26,
+  "Middle": 0.04,
+  "Ring": 0.16
+ },
+ "ribbon_inside_vertices": 0,
+ "ribbon_chest_gap_mm_p10_p50_p90": [
+  6.23,
+  10.44,
+  17.11
+ ],
+ "thumb_clearance_above_bass_edge_mm": 15.4
+}

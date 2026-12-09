@@ -1,0 +1,572 @@
+{
+ "drawing": {
+  "front_sclera_height_pct": [
+   13.0,
+   11.9
+  ],
+  "quarter_iris_pct": [
+   74.8,
+   49.8
+  ],
+  "stance": {
+   "Front": 115.5,
+   "Three-quarter": 128.5
+  },
+  "temporal_line_contrast": {
+   "median_trough_luma": 0.19,
+   "rows_over_10": 0,
+   "tested_rows": 6
+  },
+  "front": {
+   "cap": [
+    26,
+    26
+   ],
+   "span": [
+    228,
+    236
+   ]
+  },
+  "q34": {
+   "cap": [
+    13,
+    48
+   ],
+   "span": [
+    207,
+    215
+   ]
+  },
+  "side": {
+   "cap": [
+    74
+   ],
+   "span": [
+    112,
+    117
+   ]
+  },
+  "back": {
+   "cap": [
+    31,
+    32
+   ],
+   "span": [
+    225,
+    235
+   ]
+  },
+  "Front": {
+   "cap": 34,
+   "span": [
+    222,
+    241
+   ]
+  },
+  "Three-quarter": {
+   "cap": 41,
+   "span": [
+    210,
+    229
+   ]
+  }
+ },
+ "am31": {
+  "front": {
+   "cap": [
+    46,
+    47
+   ],
+   "span": [
+    227,
+    237
+   ]
+  },
+  "q34": {
+   "cap": [
+    18,
+    68
+   ],
+   "span": [
+    207,
+    216
+   ]
+  },
+  "side": {
+   "cap": [
+    95
+   ],
+   "span": [
+    111,
+    118
+   ]
+  },
+  "back": {
+   "cap": [
+    35,
+    38
+   ],
+   "span": [
+    225,
+    236
+   ]
+  }
+ },
+ "am49": {
+  "Front": {
+   "cap": 63,
+   "span": [
+    223,
+    243
+   ]
+  },
+  "Three-quarter": {
+   "cap": 75,
+   "span": [
+    214,
+    237
+   ]
+  },
+  "stance": {
+   "Front": 193.5,
+   "Three-quarter": 187.0
+  },
+  "front_sclera_height_pct": [
+   29.7,
+   32.8
+  ],
+  "temporal_line_contrast": {
+   "median_trough_luma": 42.5,
+   "rows_over_10": 68,
+   "tested_rows": 68
+  },
+  "quarter_iris_pct": [
+   68.0,
+   50.2
+  ]
+ },
+ "am50": {
+  "front": {
+   "cap": [
+    18,
+    18
+   ],
+   "span": [
+    227,
+    236
+   ]
+  },
+  "q34": {
+   "cap": [
+    5,
+    30
+   ],
+   "span": [
+    207,
+    216
+   ]
+  },
+  "side": {
+   "cap": [
+    72
+   ],
+   "span": [
+    111,
+    118
+   ]
+  },
+  "back": {
+   "cap": [
+    31,
+    33
+   ],
+   "span": [
+    225,
+    236
+   ]
+  }
+ },
+ "am51": {
+  "Front": {
+   "cap": 30,
+   "span": [
+    223,
+    243
+   ]
+  },
+  "Three-quarter": {
+   "cap": 39,
+   "span": [
+    214,
+    235
+   ]
+  },
+  "stance": {
+   "Front": 193.5,
+   "Three-quarter": 187.0
+  }
+ },
+ "am52": {
+  "Front": {
+   "cap": 63,
+   "span": [
+    223,
+    243
+   ]
+  },
+  "Three-quarter": {
+   "cap": 75,
+   "span": [
+    214,
+    237
+   ]
+  },
+  "stance": {
+   "Front": 193.5,
+   "Three-quarter": 187.0
+  },
+  "front_sclera_height_pct": [
+   17.1,
+   19.0
+  ],
+  "temporal_line_contrast": {
+   "median_trough_luma": 42.73,
+   "rows_over_10": 68,
+   "tested_rows": 68
+  },
+  "quarter_iris_pct": [
+   73.2,
+   50.2
+  ]
+ },
+ "am53": {
+  "Front": {
+   "cap": 63,
+   "span": [
+    223,
+    243
+   ]
+  },
+  "Three-quarter": {
+   "cap": 75,
+   "span": [
+    214,
+    237
+   ]
+  },
+  "stance": {
+   "Front": 119.5,
+   "Three-quarter": 115.5
+  }
+ },
+ "am54": {
+  "Front": {
+   "cap": 63,
+   "span": [
+    223,
+    243
+   ]
+  },
+  "Three-quarter": {
+   "cap": 75,
+   "span": [
+    214,
+    237
+   ]
+  },
+  "stance": {
+   "Front": 193.5,
+   "Three-quarter": 187.0
+  },
+  "front_sclera_height_pct": [
+   29.7,
+   32.8
+  ],
+  "temporal_line_contrast": {
+   "median_trough_luma": -1.85,
+   "rows_over_10": 0,
+   "tested_rows": 68
+  },
+  "quarter_iris_pct": [
+   68.0,
+   50.2
+  ]
+ },
+ "am55": {
+  "front": {
+   "cap": [
+    32,
+    32
+   ],
+   "span": [
+    226,
+    237
+   ]
+  },
+  "q34": {
+   "cap": [
+    10,
+    49
+   ],
+   "span": [
+    207,
+    215
+   ]
+  },
+  "side": {
+   "cap": [
+    83
+   ],
+   "span": [
+    111,
+    118
+   ]
+  },
+  "back": {
+   "cap": [
+    32,
+    35
+   ],
+   "span": [
+    225,
+    235
+   ]
+  }
+ },
+ "am56": {
+  "Front": {
+   "cap": 48,
+   "span": [
+    222,
+    243
+   ]
+  },
+  "Three-quarter": {
+   "cap": 57,
+   "span": [
+    214,
+    235
+   ]
+  },
+  "stance": {
+   "Front": 193.5,
+   "Three-quarter": 187.0
+  }
+ },
+ "am57": {
+  "front": {
+   "cap": [
+    33,
+    32
+   ],
+   "span": [
+    228,
+    237
+   ]
+  },
+  "q34": {
+   "cap": [
+    10,
+    50
+   ],
+   "span": [
+    209,
+    216
+   ]
+  },
+  "side": {
+   "cap": [
+    83
+   ],
+   "span": [
+    111,
+    118
+   ]
+  },
+  "back": {
+   "cap": [
+    32,
+    36
+   ],
+   "span": [
+    226,
+    236
+   ]
+  }
+ },
+ "am58": {
+  "Front": {
+   "cap": 48,
+   "span": [
+    222,
+    244
+   ]
+  },
+  "Three-quarter": {
+   "cap": 57,
+   "span": [
+    214,
+    235
+   ]
+  },
+  "stance": {
+   "Front": 193.5,
+   "Three-quarter": 187.0
+  }
+ },
+ "am57b": {
+  "front": {
+   "cap": [
+    32,
+    32
+   ],
+   "span": [
+    227,
+    237
+   ]
+  },
+  "q34": {
+   "cap": [
+    10,
+    50
+   ],
+   "span": [
+    208,
+    216
+   ]
+  },
+  "side": {
+   "cap": [
+    83
+   ],
+   "span": [
+    111,
+    118
+   ]
+  },
+  "back": {
+   "cap": [
+    32,
+    35
+   ],
+   "span": [
+    226,
+    236
+   ]
+  }
+ },
+ "am58b": {
+  "Front": {
+   "cap": 48,
+   "span": [
+    222,
+    243
+   ]
+  },
+  "Three-quarter": {
+   "cap": 57,
+   "span": [
+    214,
+    235
+   ]
+  },
+  "stance": {
+   "Front": 193.5,
+   "Three-quarter": 187.0
+  }
+ },
+ "am50s": {
+  "front": {
+   "cap": [
+    46,
+    47
+   ],
+   "span": [
+    227,
+    237
+   ]
+  },
+  "q34": {
+   "cap": [
+    20,
+    67
+   ],
+   "span": [
+    207,
+    214
+   ]
+  },
+  "side": {
+   "cap": [
+    93
+   ],
+   "span": [
+    111,
+    118
+   ]
+  },
+  "back": {
+   "cap": [
+    35,
+    38
+   ],
+   "span": [
+    225,
+    236
+   ]
+  }
+ },
+ "am51s": {
+  "Front": {
+   "cap": 61,
+   "span": [
+    219,
+    241
+   ]
+  },
+  "Three-quarter": {
+   "cap": 72,
+   "span": [
+    209,
+    234
+   ]
+  },
+  "stance": {
+   "Front": 193.5,
+   "Three-quarter": 187.0
+  }
+ },
+ "am59": {
+  "Front": {
+   "cap": 61,
+   "span": [
+    219,
+    241
+   ]
+  },
+  "Three-quarter": {
+   "cap": 72,
+   "span": [
+    209,
+    234
+   ]
+  },
+  "stance": {
+   "Front": 119.5,
+   "Three-quarter": 115.5
+  },
+  "front_sclera_height_pct": [
+   17.1,
+   19.0
+  ],
+  "temporal_line_contrast": {
+   "median_trough_luma": -1.52,
+   "rows_over_10": 0,
+   "tested_rows": 68
+  },
+  "quarter_iris_pct": [
+   73.2,
+   50.2
+  ]
+ }
+}

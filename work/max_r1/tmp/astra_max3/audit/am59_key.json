@@ -1,0 +1,48 @@
+{
+ "ash": {
+  "plate_01.png": {
+   "view": "Front",
+   "choices": [
+    "new",
+    "before"
+   ]
+  },
+  "plate_02.png": {
+   "view": "repeat",
+   "choices": [
+    "new",
+    "new"
+   ]
+  },
+  "plate_03.png": {
+   "view": "Three-quarter",
+   "choices": [
+    "new",
+    "before"
+   ]
+  }
+ },
+ "elm": {
+  "plate_01.png": {
+   "view": "Front",
+   "choices": [
+    "before",
+    "new"
+   ]
+  },
+  "plate_02.png": {
+   "view": "repeat",
+   "choices": [
+    "new",
+    "new"
+   ]
+  },
+  "plate_03.png": {
+   "view": "Three-quarter",
+   "choices": [
+    "before",
+    "new"
+   ]
+  }
+ }
+}
