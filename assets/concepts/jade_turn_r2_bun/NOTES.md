@@ -335,3 +335,16 @@ Pencils widened 1.4× in cross-section to v5's ~30–33 px shafts, length kept. 
 | Front cap error pink / blue, px | – | 73 / 58 | 36 / 22 |
 
 Blind readers (2, side-swapped, control caught): **c** in back and both three-quarters, **b** in front, high front and both profiles. c's rope knot reads too neat ("braided coil", "stacked column" in profile). Next: keep c's pencils and seating, and give the knot a messy surface. Details: `work/jade_bun/3d_opus/OPUS_BUN_C_REPORT.md`.
+
+# 3D bun d (Astra, 2026-12-09)
+
+A re-seated Hunyuan knot with two loose crown loops replaces c's rope coil. An inset closed core holds the original c pencil lines. The pink and blue tips exit by 31.6 and 13.9 mm. The lower locks bend back towards the neck, and the sheet shows the aj60 sleeve patch and aj61 chest correction. [Turnaround sheet](3d_d/sheet.jpg) · [Build, gates and per-view votes](../../../work/jade_bun/3d_astra_d/ASTRA_BUN_D_REPORT.md)
+
+| Measure | v5 | Bun b | Bun c | Bun d |
+|---|---:|---:|---:|---:|
+| Front mound, H² | .0479 | .0489 | .0505 | .0481 |
+| Left profile centroid, H | .723 | .913 | .882 | .837 |
+| Right profile centroid, H | .691 | .871 | .838 | .797 |
+| Right profile lock coverage, H² | .1223 | .1436 | .1479 | .1415 |
+
+Both blind readers chose d over b and c from the front. Overall d won 5 of 14 votes against b and 8 of 14 against c. Both readers preferred b in both profiles, and both earlier builds beat d from the back. All four identical-pair controls passed. Uncovered face and primary eye-zone changes were 0 px. The bun scores 39/39 masked and 32/39 unmasked. The jacket merge changed 0 above-collar pixels across the canonical and sheet cameras.

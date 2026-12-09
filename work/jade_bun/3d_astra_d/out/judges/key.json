@@ -1,0 +1,166 @@
+{
+  "1": {
+    "R01": {
+      "view": "head_q34_r",
+      "left": "b",
+      "right": "d"
+    },
+    "R02": {
+      "view": "head_profile_r",
+      "left": "c",
+      "right": "c"
+    },
+    "R03": {
+      "view": "head_q34_l",
+      "left": "d",
+      "right": "b"
+    },
+    "R04": {
+      "view": "head_high_front",
+      "left": "c",
+      "right": "d"
+    },
+    "R05": {
+      "view": "head_profile_l",
+      "left": "d",
+      "right": "b"
+    },
+    "R06": {
+      "view": "head_q34_l",
+      "left": "c",
+      "right": "d"
+    },
+    "R07": {
+      "view": "head_back",
+      "left": "b",
+      "right": "d"
+    },
+    "R08": {
+      "view": "head_profile_r",
+      "left": "d",
+      "right": "c"
+    },
+    "R09": {
+      "view": "head_high_front",
+      "left": "b",
+      "right": "d"
+    },
+    "R10": {
+      "view": "head_q34_r",
+      "left": "b",
+      "right": "b"
+    },
+    "R11": {
+      "view": "head_profile_r",
+      "left": "d",
+      "right": "b"
+    },
+    "R12": {
+      "view": "head_q34_r",
+      "left": "d",
+      "right": "c"
+    },
+    "R13": {
+      "view": "head_front",
+      "left": "d",
+      "right": "c"
+    },
+    "R14": {
+      "view": "head_front",
+      "left": "d",
+      "right": "b"
+    },
+    "R15": {
+      "view": "head_profile_l",
+      "left": "c",
+      "right": "d"
+    },
+    "R16": {
+      "view": "head_back",
+      "left": "c",
+      "right": "d"
+    }
+  },
+  "2": {
+    "R01": {
+      "view": "head_q34_r",
+      "left": "d",
+      "right": "b"
+    },
+    "R02": {
+      "view": "head_profile_r",
+      "left": "c",
+      "right": "c"
+    },
+    "R03": {
+      "view": "head_q34_l",
+      "left": "b",
+      "right": "d"
+    },
+    "R04": {
+      "view": "head_high_front",
+      "left": "d",
+      "right": "c"
+    },
+    "R05": {
+      "view": "head_profile_l",
+      "left": "b",
+      "right": "d"
+    },
+    "R06": {
+      "view": "head_q34_l",
+      "left": "d",
+      "right": "c"
+    },
+    "R07": {
+      "view": "head_back",
+      "left": "d",
+      "right": "b"
+    },
+    "R08": {
+      "view": "head_profile_r",
+      "left": "c",
+      "right": "d"
+    },
+    "R09": {
+      "view": "head_high_front",
+      "left": "d",
+      "right": "b"
+    },
+    "R10": {
+      "view": "head_q34_r",
+      "left": "b",
+      "right": "b"
+    },
+    "R11": {
+      "view": "head_profile_r",
+      "left": "b",
+      "right": "d"
+    },
+    "R12": {
+      "view": "head_q34_r",
+      "left": "c",
+      "right": "d"
+    },
+    "R13": {
+      "view": "head_front",
+      "left": "c",
+      "right": "d"
+    },
+    "R14": {
+      "view": "head_front",
+      "left": "b",
+      "right": "d"
+    },
+    "R15": {
+      "view": "head_profile_l",
+      "left": "d",
+      "right": "c"
+    },
+    "R16": {
+      "view": "head_back",
+      "left": "d",
+      "right": "c"
+    }
+  }
+}
