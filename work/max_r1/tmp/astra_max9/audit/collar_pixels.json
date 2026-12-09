@@ -1,0 +1,173 @@
+{
+ "am90/scored": {
+  "head_front": {
+   "all_changed": 96762,
+   "collar_attributable": 41974,
+   "other_shirt": 54788
+  },
+  "head_front_blink": {
+   "all_changed": 102991,
+   "collar_attributable": 44402,
+   "other_shirt": 58589
+  },
+  "head_front_sing": {
+   "all_changed": 108970,
+   "collar_attributable": 47125,
+   "other_shirt": 61845
+  },
+  "head_front_smile": {
+   "all_changed": 108748,
+   "collar_attributable": 45612,
+   "other_shirt": 63136
+  },
+  "head_high_front": {
+   "all_changed": 102766,
+   "collar_attributable": 57246,
+   "other_shirt": 45520
+  },
+  "head_profile_l": {
+   "all_changed": 61894,
+   "collar_attributable": 21185,
+   "other_shirt": 40709
+  },
+  "head_profile_r": {
+   "all_changed": 64312,
+   "collar_attributable": 20782,
+   "other_shirt": 43530
+  },
+  "head_q34_high": {
+   "all_changed": 107381,
+   "collar_attributable": 58007,
+   "other_shirt": 49374
+  },
+  "head_q34_l": {
+   "all_changed": 100046,
+   "collar_attributable": 44695,
+   "other_shirt": 55351
+  },
+  "head_q34_low": {
+   "all_changed": 89905,
+   "collar_attributable": 39072,
+   "other_shirt": 50833
+  },
+  "head_q34_r": {
+   "all_changed": 93712,
+   "collar_attributable": 42581,
+   "other_shirt": 51131
+  },
+  "head_q34_sing": {
+   "all_changed": 106031,
+   "collar_attributable": 48506,
+   "other_shirt": 57525
+  },
+  "head_q34_smile": {
+   "all_changed": 104609,
+   "collar_attributable": 45539,
+   "other_shirt": 59070
+  }
+ },
+ "am90g/scored": {
+  "head_front": {
+   "all_changed": 125891,
+   "collar_attributable": 41970,
+   "other_shirt": 83921
+  },
+  "head_front_blink": {
+   "all_changed": 134776,
+   "collar_attributable": 44398,
+   "other_shirt": 90378
+  },
+  "head_front_sing": {
+   "all_changed": 141686,
+   "collar_attributable": 47125,
+   "other_shirt": 94561
+  },
+  "head_front_smile": {
+   "all_changed": 143691,
+   "collar_attributable": 45611,
+   "other_shirt": 98080
+  },
+  "head_high_front": {
+   "all_changed": 109014,
+   "collar_attributable": 57240,
+   "other_shirt": 51774
+  },
+  "head_profile_l": {
+   "all_changed": 55859,
+   "collar_attributable": 19871,
+   "other_shirt": 35988
+  },
+  "head_profile_r": {
+   "all_changed": 72059,
+   "collar_attributable": 20782,
+   "other_shirt": 51277
+  },
+  "head_q34_high": {
+   "all_changed": 117140,
+   "collar_attributable": 58003,
+   "other_shirt": 59137
+  },
+  "head_q34_l": {
+   "all_changed": 120496,
+   "collar_attributable": 44697,
+   "other_shirt": 75799
+  },
+  "head_q34_low": {
+   "all_changed": 112437,
+   "collar_attributable": 39073,
+   "other_shirt": 73364
+  },
+  "head_q34_r": {
+   "all_changed": 121775,
+   "collar_attributable": 42569,
+   "other_shirt": 79206
+  },
+  "head_q34_sing": {
+   "all_changed": 132824,
+   "collar_attributable": 48501,
+   "other_shirt": 84323
+  },
+  "head_q34_smile": {
+   "all_changed": 128034,
+   "collar_attributable": 45537,
+   "other_shirt": 82497
+  }
+ },
+ "am90g/match": {
+  "body_guitar_y+000": {
+   "all_changed": 20732,
+   "collar_attributable": 2428,
+   "other_shirt": 18304
+  },
+  "body_guitar_y+024_fret_side": {
+   "all_changed": 19676,
+   "collar_attributable": 2264,
+   "other_shirt": 17412
+  },
+  "body_guitar_y+085": {
+   "all_changed": 8841,
+   "collar_attributable": 1355,
+   "other_shirt": 7486
+  },
+  "body_guitar_y-016": {
+   "all_changed": 19943,
+   "collar_attributable": 2488,
+   "other_shirt": 17455
+  },
+  "mt_front": {
+   "all_changed": 81484,
+   "collar_attributable": 9187,
+   "other_shirt": 72297
+  },
+  "mt_m16": {
+   "all_changed": 78060,
+   "collar_attributable": 9407,
+   "other_shirt": 68653
+  },
+  "mt_q24_fret_side": {
+   "all_changed": 75938,
+   "collar_attributable": 8629,
+   "other_shirt": 67309
+  }
+ }
+}

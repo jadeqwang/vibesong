@@ -1,0 +1,139 @@
+{
+ "Three-quarter \u00b7 collar": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Back \u00b7 collar": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Front \u00b7 collar": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "control": {
+  "realism": {
+   "tie": 4
+  },
+  "drawing": {
+   "tie": 4
+  }
+ },
+ "Profile \u00b7 figure": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Front \u00b7 placket and pocket": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Guitar Three-quarter \u00b7 collar and closure": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Back \u00b7 yoke": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Back \u00b7 figure": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Profile \u00b7 placket and pocket": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "before": 1,
+   "new": 1
+  }
+ },
+ "Three-quarter \u00b7 figure": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Guitar Front \u00b7 figure": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Profile \u00b7 collar": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Guitar Front \u00b7 collar and closure": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Three-quarter \u00b7 placket and pocket": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Guitar Three-quarter \u00b7 figure": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ },
+ "Front \u00b7 figure": {
+  "realism": {
+   "new": 2
+  },
+  "drawing": {
+   "new": 2
+  }
+ }
+}

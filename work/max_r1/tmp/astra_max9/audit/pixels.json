@@ -1,0 +1,631 @@
+{
+ "am90/scored": {
+  "head_front": {
+   "changed": 96762,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    692,
+    691
+   ],
+   "above_each": [
+    9,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_front_blink": {
+   "changed": 102991,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    671,
+    667
+   ],
+   "above_each": [
+    66,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_front_sing": {
+   "changed": 108970,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    657,
+    652
+   ],
+   "above_each": [
+    122,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_front_smile": {
+   "changed": 108748,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    651,
+    646
+   ],
+   "above_each": [
+    84,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_high_front": {
+   "changed": 102766,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    694,
+    682
+   ],
+   "above_each": [
+    323,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_profile_l": {
+   "changed": 61894,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    661,
+    660
+   ],
+   "above_each": [
+    0,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_profile_r": {
+   "changed": 64312,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    657,
+    657
+   ],
+   "above_each": [
+    0,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_high": {
+   "changed": 107381,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    699,
+    694
+   ],
+   "above_each": [
+    109,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_l": {
+   "changed": 100046,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    680,
+    678
+   ],
+   "above_each": [
+    5,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_low": {
+   "changed": 89905,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    713,
+    715
+   ],
+   "above_each": [
+    0,
+    12
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_r": {
+   "changed": 93712,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    694,
+    692
+   ],
+   "above_each": [
+    9,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_sing": {
+   "changed": 106031,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    673,
+    668
+   ],
+   "above_each": [
+    83,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_smile": {
+   "changed": 104609,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    659,
+    655
+   ],
+   "above_each": [
+    57,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  }
+ },
+ "am90g/scored": {
+  "head_front": {
+   "changed": 125891,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    692,
+    691
+   ],
+   "above_each": [
+    9,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_front_blink": {
+   "changed": 134776,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    671,
+    667
+   ],
+   "above_each": [
+    66,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_front_sing": {
+   "changed": 141686,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    657,
+    652
+   ],
+   "above_each": [
+    122,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_front_smile": {
+   "changed": 143691,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    651,
+    646
+   ],
+   "above_each": [
+    84,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_high_front": {
+   "changed": 109014,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    694,
+    682
+   ],
+   "above_each": [
+    323,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_profile_l": {
+   "changed": 55859,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    661,
+    660
+   ],
+   "above_each": [
+    0,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_profile_r": {
+   "changed": 72059,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    657,
+    657
+   ],
+   "above_each": [
+    0,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_high": {
+   "changed": 117140,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    699,
+    694
+   ],
+   "above_each": [
+    109,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_l": {
+   "changed": 120496,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    680,
+    678
+   ],
+   "above_each": [
+    5,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_low": {
+   "changed": 112437,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    713,
+    715
+   ],
+   "above_each": [
+    0,
+    12
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_r": {
+   "changed": 121775,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    694,
+    692
+   ],
+   "above_each": [
+    9,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_sing": {
+   "changed": 132824,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    673,
+    668
+   ],
+   "above_each": [
+    83,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "head_q34_smile": {
+   "changed": 128034,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    659,
+    655
+   ],
+   "above_each": [
+    57,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  }
+ },
+ "am90/detail2": {
+  "head_front": {
+   "changed": 765263,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "head_high_front": {
+   "changed": 721536,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "head_profile_l": {
+   "changed": 496512,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "head_profile_r": {
+   "changed": 487008,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "head_q34_l": {
+   "changed": 758513,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "head_q34_r": {
+   "changed": 680758,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  }
+ },
+ "am90/blinktest": {
+  "close_000": {
+   "changed": 191625,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "close_025": {
+   "changed": 191618,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "close_050": {
+   "changed": 191618,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "close_075": {
+   "changed": 191619,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "close_100": {
+   "changed": 191618,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  }
+ },
+ "am90g/eyes": {
+  "eye_-16_-12": {
+   "changed": 0,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "eye_-16_0": {
+   "changed": 0,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "eye_-16_12": {
+   "changed": 0,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "eye_-35_0": {
+   "changed": 0,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "eye_-60_0": {
+   "changed": 0,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "eye_0_0": {
+   "changed": 0,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "eye_24_0": {
+   "changed": 0,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "eye_48_0": {
+   "changed": 0,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "eye_85_0": {
+   "changed": 0,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  }
+ },
+ "am90g/match": {
+  "body_guitar_y+000": {
+   "changed": 20732,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    222,
+    220
+   ],
+   "above_each": [
+    11,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "body_guitar_y+024_fret_side": {
+   "changed": 19676,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    222,
+    220
+   ],
+   "above_each": [
+    8,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "body_guitar_y+085": {
+   "changed": 8841,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    219,
+    218
+   ],
+   "above_each": [
+    6,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "body_guitar_y-016": {
+   "changed": 19943,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    221,
+    218
+   ],
+   "above_each": [
+    14,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "mt_front": {
+   "changed": 81484,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    91,
+    86
+   ],
+   "above_each": [
+    41,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "mt_m16": {
+   "changed": 78060,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    88,
+    84
+   ],
+   "above_each": [
+    38,
+    0
+   ],
+   "above_either_noncloth": 0,
+   "above_either_noncollar": 0
+  },
+  "mt_q24_fret_side": {
+   "changed": 75938,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0,
+   "collar_rows": [
+    92,
+    87
+   ],
+   "above_each": [
+    42,
+    0
+   ],
+   "above_either_noncloth": 1,
+   "above_either_noncollar": 0
+  }
+ },
+ "am90/basebody": {
+  "body_y+000": {
+   "changed": 18786,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "body_y+024": {
+   "changed": 17551,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "body_y+085": {
+   "changed": 7683,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  },
+  "body_y+180": {
+   "changed": 14123,
+   "window_px_vs_r8": 0,
+   "window_px_vs_start": 0
+  }
+ }
+}

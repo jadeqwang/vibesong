@@ -1,0 +1,9 @@
+{
+ "unmodified_original_vertices": 24183,
+ "retained_shirt_triangles": 4352,
+ "new_shirt_triangles": 33300,
+ "total_triangles": 37652,
+ "nonshirt_accessors": 595,
+ "unchanged_animation_channels": 0,
+ "original_payload_bytes_verified": 101686556
+}

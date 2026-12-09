@@ -1,0 +1,63 @@
+{
+ "wrist_degrees": {
+  "Left": {
+   "flexion": 30.9,
+   "deviation": 13.6,
+   "axial": 13.9
+  },
+  "Right": {
+   "flexion": 26.1,
+   "deviation": -13.9,
+   "axial": 1.0
+  }
+ },
+ "right_skin_min_clearance_over_instrument_mm": 1.3635203530539994,
+ "forearm_lower_bout_surface_gap_mm": 0.568,
+ "fretboard_inside_vertices": 0,
+ "fretboard_penetration_mm": 0.0,
+ "string_contacts_mm": {
+  "Index": 0.11,
+  "Middle": 0.02,
+  "Ring": 0.12
+ },
+ "ribbon_inside_vertices": 0,
+ "ribbon_chest_gap_mm_p10_p50_p90": [
+  5.45,
+  9.95,
+  17.34
+ ],
+ "thumb_clearance_above_bass_edge_mm": 11.7
+}
+{
+ "strum": {
+  "sampled": 17568,
+  "rays_over_geometry": 17568,
+  "min_axial_gap_mm": 1.642,
+  "samples_below_face_by_half_mm": 0
+ },
+ "forearm": {
+  "sampled": 16350,
+  "rays_over_geometry": 9560,
+  "min_axial_gap_mm": 0.975,
+  "samples_below_face_by_half_mm": 0
+ }
+}
+{'Thumb': {'footprint_samples': 672, 'min_gap_mm': np.float64(0.005), 'contact_samples': 237}, 'Index': {'footprint_samples': 757, 'min_gap_mm': np.float64(0.005), 'contact_samples': 449}}
+{
+  '2': {
+    contacts: { Thumb: 2.0876419730484486, Index: 2.4081161245703697 },
+    offset_mm: 0.43530104945575865
+  },
+  '0.0033333333333333335': {
+    contacts: { Thumb: 0.04959464422427118, Index: 1.775357173755765 },
+    offset_mm: 0.09809353158048426
+  },
+  '0.2': {
+    contacts: { Thumb: 2.6907362043857574, Index: 3.2301628962159157 },
+    offset_mm: 0.10887954900066382
+  }
+}
+PHYSIN phys/in_am90g.json chain pts 81 strap length 1.125
+RAPIER {"strap_rest_length_m":1.0495791552894336,"design_path_length_m":1.124950863118364,"sim_s":6,"guitar_mass_kg":3.6000001430511475,"guitar_origin_disp_mm":39.64674264780221,"headstock_disp_mm":78.2292617858192,"guitar_rot_deg":9.932583103344408,"final_linvel_mm_s":0.038203042686164534,"final_angvel_deg_s":0.10382854783305265,"strap_max_contact_depth_mm":14.818556606769562,"guitar_max_contact_depth_mm":0.18931063823401928,"joint_gap_mm":[0.00047715908859122626,0.00006311206333506591],"grip_k_N_per_m":0,"grip_force_N":[0,0,0],"grip_force_mag_N":0}
+RAPIER {"strap_rest_length_m":1.0137647867655961,"design_path_length_m":1.086564616040296,"sim_s":6,"guitar_mass_kg":3.6000001430511475,"guitar_origin_disp_mm":1.7208815481608477,"headstock_disp_mm":2.8483989189689742,"guitar_rot_deg":1.5205514222767054,"final_linvel_mm_s":0.0018452969824544643,"final_angvel_deg_s":0.000831031498628621,"strap_max_contact_depth_mm":11.968499049544334,"guitar_max_contact_depth_mm":4.053909797221422,"joint_gap_mm":[0.00032244470644885516,0.00007501338331596807],"grip_k_N_per_m":0,"grip_force_N":[0,0,0],"grip_force_mag_N":0}
+RAPIER {"strap_rest_length_m":1.0137647867655961,"design_path_length_m":1.086564616040296,"sim_s":6,"guitar_mass_kg":3.6000001430511475,"guitar_origin_disp_mm":1.7246430014778051,"headstock_disp_mm":2.8635099887977558,"guitar_rot_deg":1.5236367967069673,"final_linvel_mm_s":0,"final_angvel_deg_s":0,"strap_max_contact_depth_mm":8.682790212333202,"guitar_max_contact_depth_mm":4.061100073158741,"joint_gap_mm":[0.00033655146611176007,0.00006931736699481949],"grip_k_N_per_m":0,"grip_force_N":[0,0,0],"grip_force_mag_N":0}
