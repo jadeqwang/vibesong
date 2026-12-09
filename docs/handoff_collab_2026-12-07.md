@@ -1,6 +1,6 @@
 # Handoff: COLLAB ears + clothes/bodies (2026-12-07 evening)
 
-> **CLOSED 2026-12-09.** The main coordinator superseded this chain: Max r9/r10 builds on Astra's am90, and Charlie's bodies and clothes run in its c-rounds. Region released in docs/astra_queue.md. What still has value as input: the real collar method (`garm/xmc_collar_real.py`), Fable's neck dock (`neck_fable/`), Fable's guitar arm pose (`guitar_fable/`, best xmgf14; open items: relaxed strum hand, +22 mm toward his left), and Charlie's known-off list in his xcc STATUS.md.
+> **CLOSED 2026-12-09.** The main coordinator superseded this chain: Max r9/r10 builds on Astra's am90, and Charlie's bodies and clothes run in its c-rounds. Region released in docs/astra_queue.md. What still has value as input: the real collar method (`garm/xmc_collar_real.py`), Fable's neck dock (`neck_fable/`), Fable's guitar arm pose (`guitar_fable/`, best xmgf14; open items: relaxed strum hand, +22 mm toward his left), and Charlie's known-off list in his xcc STATUS.md (best: body `xcc_dnb`, dressed `xcc_dnbw` with WorkBoot; Yamaha only prepped at 1040 mm with logos painted out). If WorkBoot or the Yamaha F310 are used, copy their CC-BY credit lines from each `dl/*/x/license.txt` into docs/credits_models.md (not done yet).
 
 
 From the collab coordinator (Opus session started 2026-12-07 00:00). Read this first, then `docs/collab_coordinator_state.md` (full log) and each agent's STATUS.md.

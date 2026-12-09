@@ -196,3 +196,4 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - 2026-12-09 16:27 Fable xmgf10: strum forearm across body as drawn (big step); proofs/renders killed by low RAM (23 GB opus_max10 pieceid.py, another team). Max clothes agent died on login/disk error; both resumed with memory gate (>=8 GB free). Progress v10.
 - 2026-12-09 16:28 Fable: newest is xmgf14 (12-08; clean cuffs, lower guitar, 39/39; judges 6.5/6.5). Approved xmgf15 (plateau list + 22 mm left shift + relaxed strum hand), memory-gated. Progress v11.
 - 2026-12-09 16:28 CORRECTION: my state was stale. Coordinator rounds superseded both collab clothes chains on 12-08 (Max -> Astra am90, r9/r10; Charlie c9/c11). The 23 GB pieceid.py is Opus Max r10's (coordinator's), not 'another team'. Stood down Max-clothes, Fable, Charlie agents; claim released in astra_queue; pages/handoff marked CLOSED.
+- 2026-12-09 16:29 Charlie agent closed (0e262eef). All collab agents stood down.
