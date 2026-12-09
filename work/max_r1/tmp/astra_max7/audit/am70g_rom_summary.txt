@@ -1,0 +1,1 @@
+am70g 289 {'bodice_sleeve': (0, 0), 'MaxNeckTop': (0, 0), 'Body': (0, 0), 'bodice_binding': (0, 0), 'sleeve_roll': (0, 0), 'strap': (0, 0), 'roll_binding': (0, 0), 'bodice_roll': (0, 0), 'MaxBody': (0, 0), 'sleeve_binding': (0, 0)}

@@ -1,0 +1,146 @@
+{
+ "r1": {
+  "plate_01.png": {
+   "view": "q34 figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_02.png": {
+   "view": "guitar Three-quarter shoulder",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_03.png": {
+   "view": "back figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_04.png": {
+   "view": "q34 shoulder",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_05.png": {
+   "view": "front figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_06.png": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_07.png": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_08.png": {
+   "view": "guitar Front shoulder",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_09.png": {
+   "view": "side figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_10.png": {
+   "view": "guitar Front figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_11.png": {
+   "view": "front shoulder",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_12.png": {
+   "view": "guitar Three-quarter figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_13.png": {
+   "view": "side shoulder",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_14.png": {
+   "view": "back shoulder",
+   "A": "new",
+   "B": "before"
+  }
+ },
+ "r2": {
+  "plate_01.png": {
+   "view": "q34 figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_02.png": {
+   "view": "guitar Three-quarter shoulder",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_03.png": {
+   "view": "back figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_04.png": {
+   "view": "q34 shoulder",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_05.png": {
+   "view": "front figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_06.png": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_07.png": {
+   "view": "repeat",
+   "A": "same",
+   "B": "same"
+  },
+  "plate_08.png": {
+   "view": "guitar Front shoulder",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_09.png": {
+   "view": "side figure",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_10.png": {
+   "view": "guitar Front figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_11.png": {
+   "view": "front shoulder",
+   "A": "before",
+   "B": "new"
+  },
+  "plate_12.png": {
+   "view": "guitar Three-quarter figure",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_13.png": {
+   "view": "side shoulder",
+   "A": "new",
+   "B": "before"
+  },
+  "plate_14.png": {
+   "view": "back shoulder",
+   "A": "before",
+   "B": "new"
+  }
+ }
+}

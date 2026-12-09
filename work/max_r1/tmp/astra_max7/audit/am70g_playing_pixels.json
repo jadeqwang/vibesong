@@ -1,0 +1,72 @@
+{
+ "body_guitar_y+000.png": {
+  "collar_rows": [
+   222,
+   222
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "body_guitar_y+024_fret_side.png": {
+  "collar_rows": [
+   222,
+   222
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "body_guitar_y+085.png": {
+  "collar_rows": [
+   219,
+   219
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "body_guitar_y-016.png": {
+  "collar_rows": [
+   221,
+   221
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "mt_front.png": {
+  "collar_rows": [
+   91,
+   91
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "mt_m16.png": {
+  "collar_rows": [
+   88,
+   88
+  ],
+  "above": [
+   0,
+   0
+  ]
+ },
+ "mt_q24_fret_side.png": {
+  "collar_rows": [
+   92,
+   92
+  ],
+  "above": [
+   0,
+   0
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "matches_release_shirt_mesh_atlas_and_skin_delta": true,
+ "input": "../astra_max8/build/am80g.glb",
+ "output": "tmp/eyes_am70g.glb",
+ "unmodified_accessors": 791,
+ "unmodified_original_images": 52,
+ "changed_covered_MaxBody_vertices": 762,
+ "identical_animation_tracks": 65,
+ "added_shirt_image": 1
+}

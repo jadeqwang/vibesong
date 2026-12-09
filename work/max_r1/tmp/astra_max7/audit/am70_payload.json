@@ -1,0 +1,9 @@
+{
+ "input": "build/om42a.glb",
+ "output": "build/am70.glb",
+ "unmodified_accessors": 594,
+ "unmodified_original_images": 38,
+ "changed_covered_MaxBody_vertices": 762,
+ "identical_animation_tracks": 0,
+ "added_shirt_image": 1
+}

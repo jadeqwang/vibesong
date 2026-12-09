@@ -1,0 +1,229 @@
+{
+ "first": {
+  "totals": {
+   "before": 24,
+   "control_ties": 4
+  },
+  "by_view": {
+   "q34 figure": [
+    "before",
+    "before"
+   ],
+   "guitar Three-quarter shoulder": [
+    "before",
+    "before"
+   ],
+   "back figure": [
+    "before",
+    "before"
+   ],
+   "q34 shoulder": [
+    "before",
+    "before"
+   ],
+   "front figure": [
+    "before",
+    "before"
+   ],
+   "guitar Front shoulder": [
+    "before",
+    "before"
+   ],
+   "side figure": [
+    "before",
+    "before"
+   ],
+   "guitar Front figure": [
+    "before",
+    "before"
+   ],
+   "front shoulder": [
+    "before",
+    "before"
+   ],
+   "guitar Three-quarter figure": [
+    "before",
+    "before"
+   ],
+   "side shoulder": [
+    "before",
+    "before"
+   ],
+   "back shoulder": [
+    "before",
+    "before"
+   ]
+  }
+ },
+ "second": {
+  "totals": {
+   "new": 21,
+   "control_ties": 4,
+   "before": 3
+  },
+  "by_view": {
+   "q34 figure": [
+    "new",
+    "new"
+   ],
+   "guitar Three-quarter shoulder": [
+    "new",
+    "new"
+   ],
+   "back figure": [
+    "new",
+    "new"
+   ],
+   "q34 shoulder": [
+    "new",
+    "new"
+   ],
+   "front figure": [
+    "new",
+    "new"
+   ],
+   "guitar Front shoulder": [
+    "new",
+    "new"
+   ],
+   "side figure": [
+    "before",
+    "before"
+   ],
+   "guitar Front figure": [
+    "new",
+    "new"
+   ],
+   "front shoulder": [
+    "new",
+    "new"
+   ],
+   "guitar Three-quarter figure": [
+    "new",
+    "new"
+   ],
+   "side shoulder": [
+    "new",
+    "before"
+   ],
+   "back shoulder": [
+    "new",
+    "new"
+   ]
+  }
+ },
+ "third": {
+  "totals": {
+   "new": 18,
+   "before": 6,
+   "control_ties": 4
+  },
+  "by_view": {
+   "q34 figure": [
+    "new",
+    "new"
+   ],
+   "guitar Three-quarter shoulder": [
+    "before",
+    "before"
+   ],
+   "back figure": [
+    "before",
+    "new"
+   ],
+   "q34 shoulder": [
+    "new",
+    "new"
+   ],
+   "front figure": [
+    "new",
+    "new"
+   ],
+   "guitar Front shoulder": [
+    "new",
+    "new"
+   ],
+   "side figure": [
+    "new",
+    "new"
+   ],
+   "guitar Front figure": [
+    "new",
+    "new"
+   ],
+   "front shoulder": [
+    "new",
+    "new"
+   ],
+   "guitar Three-quarter figure": [
+    "before",
+    "before"
+   ],
+   "side shoulder": [
+    "new",
+    "new"
+   ],
+   "back shoulder": [
+    "before",
+    "new"
+   ]
+  }
+ },
+ "final": {
+  "totals": {
+   "new": 12,
+   "control_ties": 4,
+   "before": 12
+  },
+  "by_view": {
+   "q34 figure": [
+    "new",
+    "before"
+   ],
+   "guitar Three-quarter shoulder": [
+    "new",
+    "before"
+   ],
+   "back figure": [
+    "new",
+    "before"
+   ],
+   "q34 shoulder": [
+    "new",
+    "before"
+   ],
+   "front figure": [
+    "new",
+    "before"
+   ],
+   "guitar Front shoulder": [
+    "new",
+    "before"
+   ],
+   "side figure": [
+    "before",
+    "new"
+   ],
+   "guitar Front figure": [
+    "new",
+    "before"
+   ],
+   "front shoulder": [
+    "new",
+    "before"
+   ],
+   "guitar Three-quarter figure": [
+    "new",
+    "before"
+   ],
+   "side shoulder": [
+    "before",
+    "new"
+   ],
+   "back shoulder": [
+    "new",
+    "before"
+   ]
+  }
+ }
+}
