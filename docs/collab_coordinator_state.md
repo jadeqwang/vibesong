@@ -144,3 +144,5 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 ## 2026-12-08 bun relay (Jade: "do a second pass ... let Astra take a turn and then Opus take a turn")
 - Astra "3D bun b" launched in tmux astra-bunb: brief work/jade_bun/astra_bun3d_b_prompt.txt, log work/jade_bun/astra_bun3d_b.log (marker ^ASTRA_BUNB_EXIT N$), workdir work/jade_bun/3d_astra, sheet -> assets/concepts/jade_turn_r2_bun/3d_b/. Fixes asked: bun up/forward, pencils larger/caps above hair, wider profile X, fuller locks. fal budget $5.
 - Next: when Astra exits, review, then Opus (claude -p in tmux) "3D bun c" from the better of a/b, using Astra's "Notes for Opus".
+- Astra bun b done (ab7afe5): front mound .049 (v5 .048), profile X 41 deg, 14-0 blind over a; 3/4 bun still small, head scorer 30/39 unmasked. Sheet sent to Jade.
+- Opus "3D bun c" launched in tmux opus-bunc: brief work/jade_bun/opus_bun3d_c_prompt.txt, log work/jade_bun/opus_bun3d_c.log (marker ^OPUS_BUNC_EXIT N$), workdir work/jade_bun/3d_opus, sheet -> assets/concepts/jade_turn_r2_bun/3d_c/.

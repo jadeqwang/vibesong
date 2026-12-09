@@ -1,0 +1,27 @@
+You are Opus (Claude), taking turn "3D bun c" on Jade's 3D updo in the vibesong project. Astra just did "3D bun b" and it is a clear improvement (blind readers 14-0 over bun a). Your job: take it further toward the approved v5 bun paintings (assets/concepts/jade_turn_r2_bun/v5/head_*.png) through the same cameras, without changing her face.
+
+READ FIRST: work/jade_bun/3d/LOG.md (bun a), work/jade_bun/3d_astra/LOG.md and work/jade_bun/3d_astra/ASTRA_BUN_B_REPORT.md, especially "Notes for Opus (bun c)". Compare sheet: assets/concepts/jade_turn_r2_bun/3d_b/sheet.jpg. Start from work/jade_bun/3d_astra/build/oj_core_j1c_bun3d_b.glb and its out/hair_final.npz, out/pens_final.json, out/look_b.json, rebuild.sh, proof.sh, render.sh, phys_check.py, eye_zone.py, measure.py. Do NOT edit files in work/jade_bun/3d/ or work/jade_bun/3d_astra/ (records of a and b): copy what you need into work/jade_bun/3d_opus/ and work there.
+
+REMAINING GAPS (Astra's numbers + coordinator's eye on the sheet):
+1. 3/4 views: bun still too central and small (.053/.062 vs .134/.135 H^2 painted). In v5 the bun bulges out at the back-side in 3/4. Astra's tip: broaden only the lower lateral coil at the crown junction, keep the current front peak; check centroids as well as area.
+2. Back view: v5 shows a distinct round twisted bun knot sitting on the head with the pencil X through it; in 3D the back reads as a tall undefined mass with no clear knot outline. Give the bun a readable coil/knot shape from the back and back-3/4.
+3. Profiles: bun/back reads slightly high; pink shaft hidden behind the coil in profile_l; blue cap only .014 H above the hair in profile_r. Keep the 41 deg X, the hidden crossing, real hull clearances (Rapier: no pencil-head contact, pencils embedded in hair, no pencil-pencil overlap).
+4. Locks: front still .019 H^2 short, profile_l .026 over; narrow their depth, keep frontal width, longer taper down the neck, fewer hooked tips. Nape: stray hair strands below the bun in back views should look intentional (v5 has a clean nape with a few wisps).
+5. Head scorer fell to 30/39 unmasked on b (front skin colour, q34_r landmark): find out whether that is hair overlapping the mask (acceptable, report it) or something actually changed on the face (must fix). Uncovered face pixels changed must stay 0; eye-zone check must stay 0 px.
+Hair is hair, skin is skin. Pencils stay straight, caps up, pink+blue.
+
+JUDGES: fresh blind subagents, side-swapped, drawing in the middle, identical-pair control: bun b vs bun c per view. Report honestly, including views where b wins.
+
+DELIVERABLES: build work/jade_bun/3d_opus/build/oj_core_j1c_bun3d_c.glb; assets/concepts/jade_turn_r2_bun/3d_c/sheet.jpg (same layout as 3d_b/sheet.jpg) + head_*.png; "3D bun c" section in assets/concepts/jade_turn_r2_bun/NOTES.md; work/jade_bun/3d_opus/LOG.md (checkpoint each step); report work/jade_bun/3d_opus/OPUS_BUN_C_REPORT.md with a table v5 / a / b / c. Do not edit docs/pages (coordinator does). fal budget up to $5 if a regeneration helps (tools/sprites/gen3d_fal.py, key in ~/.config/fal/env, never print it); keep CPU fitters under a 3 GB cap as Astra did.
+
+HOUSE RULES (vibesong, shared machine; read before anything):
+- You are one of several agents (Astra via Codex, other Claudes). One writer per region: only edit files under your own work folder plus the report/sheet named below. Never kill or touch other agents' processes or tmux sessions.
+- Every GPU job (Godot, Blender renders, torch) goes through tools/collab/gpu_yield.sh. Every project.godot you create has window/size/no_focus=true. Keep RAM under ~8 GB (30 GB machine). Use TMPDIR inside your own work folder. Never use `pgrep -f` waits on patterns that appear in your own command line (it matches itself; wait on PIDs instead).
+- Head gates for any build: canonical head scorer 39/39 unmasked + masked, 0 px changed above the collar vs the starting build (unless your brief allows a specific head change, then report exactly which pixels changed).
+- Judge with fresh blind subagents: side-swapped between readers, identical-pair control, drawing in the middle. Report scores honestly, including losses.
+- Never send real photos (inputs/rna_band*.png or any photo) to any model. Drawings are fine.
+- Image generation: gpt-image via Codex CLI (max 5 refs per call), Cloudflare tools/gen/cf.py is pre-approved when more is needed.
+- Commit text files only (no images/GLBs/binaries; force-add text from gitignored tmp dirs if needed), message ending with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>". Do not push.
+- Checkpoint progress to LOG.md in your work folder at least every major step (the session may be interrupted).
+- Skills: ~/.claude/skills/character-face-match/SKILL.md, ~/.claude/skills/character-pipeline/SKILL.md, ~/.claude/skills/hard-shots/SKILL.md. Character canon: /home/jade/.claude/projects/-home-jade-Documents-vibesong/memory/ (jade-character-rules.md etc.).
+- When done, end with a short plain report: what changed, numbers (drawing / before / after), judge results, what failed or is untested, file paths.
