@@ -1,0 +1,134 @@
+{
+  "film": {
+    "head_front.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_front_blink.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_front_sing.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_front_smile.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_high_front.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_profile_l.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_profile_r.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_high.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_l.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_low.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_r.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_sing.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_smile.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "zz_neutral_blink.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "zz_neutral_settle.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "zz_settle.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    }
+  },
+  "id": {
+    "head_front.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_front_blink.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_front_sing.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_front_smile.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_high_front.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_profile_l.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_profile_r.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_high.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_l.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_low.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_r.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_sing.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "head_q34_smile.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "zz_neutral_blink.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "zz_neutral_settle.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    },
+    "zz_settle.png": {
+      "byte_identical": true,
+      "changed_pixels": 0
+    }
+  }
+}

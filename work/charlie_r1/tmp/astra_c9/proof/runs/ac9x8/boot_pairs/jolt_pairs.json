@@ -1,0 +1,66 @@
+{
+ "motion_apose_drawing": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "motion_arms_down": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "motion_arms_up45": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "motion_guitar_approx": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "motion_reach_fwd": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "motion_rest_T": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "motion_sit": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "motion_stride": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "production_strum_125": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26631
+ },
+ "production_strum_375": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26631
+ },
+ "production_strum_625": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26631
+ },
+ "production_strum_875": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26631
+ },
+ "turn_xcc_body_p0": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "turn_xcc_body_p1": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "turn_xcc_body_p2": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ },
+ "turn_xcc_body_p3": {
+  "edge_hits_on_opposite_boot": 0,
+  "tested": 26624
+ }
+}

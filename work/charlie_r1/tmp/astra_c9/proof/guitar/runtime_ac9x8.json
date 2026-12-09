@@ -1,0 +1,66 @@
+{
+  "shoulder_frames": 82,
+  "chords": {
+    "A5": {
+      "native": {
+        "sample_count": 210,
+        "wrist_error_max_mm": 0.00006768543857927197,
+        "tip_p95_mm": {
+          "Index": 2.6556108387042086,
+          "Ring": 8.381843053185941
+        },
+        "worst_pressing_tip_p95_mm": 8.381843053185941
+      },
+      "original_on_candidate": {
+        "sample_count": 210,
+        "wrist_error_max_mm": 0.00001965851220430054,
+        "tip_p95_mm": {
+          "Index": 219.9174452179172,
+          "Ring": 209.82918208464355
+        },
+        "worst_pressing_tip_p95_mm": 219.9174452179172
+      },
+      "fitted": {
+        "sample_count": 210,
+        "wrist_error_max_mm": 0.00001820387737991456,
+        "tip_p95_mm": {
+          "Index": 3.4084632925468563,
+          "Ring": 1.4566520300492223
+        },
+        "worst_pressing_tip_p95_mm": 3.4084632925468563
+      }
+    },
+    "C": {
+      "native": {
+        "sample_count": 210,
+        "wrist_error_max_mm": 0.0000627729329967199,
+        "tip_p95_mm": {
+          "Ring": 7.323452181831579,
+          "Middle": 1.6674104498613795,
+          "Index": 3.2422828022426433
+        },
+        "worst_pressing_tip_p95_mm": 7.323452181831579
+      },
+      "original_on_candidate": {
+        "sample_count": 210,
+        "wrist_error_max_mm": 0.000018870210683726718,
+        "tip_p95_mm": {
+          "Ring": 204.9371488487263,
+          "Middle": 216.823462976319,
+          "Index": 233.93525359655544
+        },
+        "worst_pressing_tip_p95_mm": 233.93525359655544
+      },
+      "fitted": {
+        "sample_count": 210,
+        "wrist_error_max_mm": 0.000018175639560194875,
+        "tip_p95_mm": {
+          "Ring": 1.5518837222290007,
+          "Middle": 0.6166902551499011,
+          "Index": 1.0100094673189952
+        },
+        "worst_pressing_tip_p95_mm": 1.5518837222290007
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "head_delta_applied": true,
+ "body_accessor_hashes_match": {
+  "Body": true,
+  "CharlieBody": true,
+  "suit04_tee": true,
+  "suit04_jeans": true,
+  "boots_work": true
+ },
+ "standing_and_oc7_clips_identical": true,
+ "inverse_bind_bytes_identical": true
+}

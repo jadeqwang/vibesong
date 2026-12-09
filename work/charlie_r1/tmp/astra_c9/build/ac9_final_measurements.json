@@ -1,0 +1,713 @@
+{
+ "Front": {
+  "drawing": {
+   "sil": 1.0,
+   "jean": 1.0,
+   "boot": 1.0,
+   "tee": 1.0,
+   "boot_area": 9715,
+   "sole_mae": 0.0,
+   "sole_rows": [
+    945,
+    946
+   ],
+   "sole_centers": [
+    119.5,
+    271.6
+   ],
+   "jeans740": [
+    64,
+    68
+   ],
+   "chest320": [
+    83,
+    323
+   ],
+   "belly380": [
+    135,
+    269
+   ],
+   "skin_legs": 5
+  },
+  "oc7": {
+   "sil": 0.8996,
+   "jean": 0.8949,
+   "boot": 0.8682,
+   "tee": 0.8942,
+   "boot_area": 9922,
+   "sole_mae": 1.73,
+   "sole_rows": [
+    945,
+    946
+   ],
+   "sole_centers": [
+    122.4,
+    271.4
+   ],
+   "jeans740": [
+    68,
+    66
+   ],
+   "chest320": [
+    82,
+    317
+   ],
+   "belly380": [
+    120,
+    278
+   ],
+   "skin_legs": 0,
+   "joints": {
+    "Right": {
+     "knee_angle": 42.94,
+     "knee_uv": [
+      138.1,
+      695.6
+     ],
+     "ankle_uv": [
+      128.3,
+      880.5
+     ],
+     "ankle_y": 0.1338,
+     "thigh_m": 0.3711,
+     "shin_m": 0.3645
+    },
+    "Left": {
+     "knee_angle": 43.17,
+     "knee_uv": [
+      259.2,
+      689.3
+     ],
+     "ankle_uv": [
+      265.3,
+      878.8
+     ],
+     "ankle_y": 0.1297,
+     "thigh_m": 0.3711,
+     "shin_m": 0.3645
+    }
+   },
+   "cap_top": 64.3,
+   "chin_uv": [
+    202.7,
+    204.9
+   ],
+   "chin_bind": [
+    0.0032,
+    1.3713,
+    0.086
+   ],
+   "crotch": 563,
+   "sole_y": [
+    -0.01684,
+    -0.02548
+   ]
+  },
+  "ac9": {
+   "sil": 0.8958,
+   "jean": 0.8915,
+   "boot": 0.8696,
+   "tee": 0.9202,
+   "boot_area": 10073,
+   "sole_mae": 2.99,
+   "sole_rows": [
+    946,
+    947
+   ],
+   "sole_centers": [
+    120.8,
+    273.7
+   ],
+   "jeans740": [
+    62,
+    60
+   ],
+   "chest320": [
+    87,
+    317
+   ],
+   "belly380": [
+    124,
+    279
+   ],
+   "skin_legs": 0,
+   "joints": {
+    "Right": {
+     "knee_angle": 3.68,
+     "knee_uv": [
+      141.2,
+      695.3
+     ],
+     "ankle_uv": [
+      134.7,
+      878.7
+     ],
+     "ankle_y": 0.1041,
+     "thigh_m": 0.3603,
+     "shin_m": 0.3491
+    },
+    "Left": {
+     "knee_angle": 2.56,
+     "knee_uv": [
+      260.5,
+      695.7
+     ],
+     "ankle_uv": [
+      266.3,
+      878.0
+     ],
+     "ankle_y": 0.1046,
+     "thigh_m": 0.3603,
+     "shin_m": 0.3484
+    }
+   },
+   "cap_top": 65.1,
+   "chin_uv": [
+    206.5,
+    206.8
+   ],
+   "chin_bind": [
+    0.0032,
+    1.3713,
+    0.086
+   ],
+   "crotch": 560,
+   "sole_y": [
+    -0.0,
+    -0.0
+   ]
+  },
+  "above_row_220": 15662
+ },
+ "Three-quarter": {
+  "drawing": {
+   "sil": 1.0,
+   "jean": 1.0,
+   "boot": 1.0,
+   "tee": 1.0,
+   "boot_area": 11534,
+   "sole_mae": 0.0,
+   "sole_rows": [
+    935,
+    953
+   ],
+   "sole_centers": [
+    99.7,
+    222.2
+   ],
+   "jeans740": [
+    64,
+    66
+   ],
+   "chest320": [
+    85,
+    291
+   ],
+   "belly380": [
+    115,
+    244
+   ],
+   "skin_legs": 67
+  },
+  "oc7": {
+   "sil": 0.8979,
+   "jean": 0.8852,
+   "boot": 0.8787,
+   "tee": 0.8999,
+   "boot_area": 11574,
+   "sole_mae": 1.18,
+   "sole_rows": [
+    935,
+    953
+   ],
+   "sole_centers": [
+    100.5,
+    221.8
+   ],
+   "jeans740": [
+    61,
+    70
+   ],
+   "chest320": [
+    82,
+    288
+   ],
+   "belly380": [
+    103,
+    250
+   ],
+   "skin_legs": 0,
+   "joints": {
+    "Right": {
+     "knee_angle": 28.85,
+     "knee_uv": [
+      126.6,
+      703.5
+     ],
+     "ankle_uv": [
+      125.6,
+      871.8
+     ],
+     "ankle_y": 0.1198,
+     "thigh_m": 0.3711,
+     "shin_m": 0.3645
+    },
+    "Left": {
+     "knee_angle": 25.27,
+     "knee_uv": [
+      231.4,
+      703.2
+     ],
+     "ankle_uv": [
+      242.4,
+      883.8
+     ],
+     "ankle_y": 0.0981,
+     "thigh_m": 0.3711,
+     "shin_m": 0.3645
+    }
+   },
+   "cap_top": 68.8,
+   "chin_uv": [
+    154.5,
+    217.0
+   ],
+   "chin_bind": [
+    0.0032,
+    1.3713,
+    0.086
+   ],
+   "crotch": 623,
+   "sole_y": [
+    0.00047,
+    -0.03252
+   ]
+  },
+  "ac9": {
+   "sil": 0.9278,
+   "jean": 0.9223,
+   "boot": 0.8763,
+   "tee": 0.9227,
+   "boot_area": 12227,
+   "sole_mae": 1.91,
+   "sole_rows": [
+    937,
+    953
+   ],
+   "sole_centers": [
+    98.9,
+    223.8
+   ],
+   "jeans740": [
+    65,
+    72
+   ],
+   "chest320": [
+    89,
+    289
+   ],
+   "belly380": [
+    105,
+    248
+   ],
+   "skin_legs": 0,
+   "joints": {
+    "Right": {
+     "knee_angle": 3.68,
+     "knee_uv": [
+      132.3,
+      693.6
+     ],
+     "ankle_uv": [
+      128.5,
+      873.4
+     ],
+     "ankle_y": 0.1041,
+     "thigh_m": 0.3603,
+     "shin_m": 0.3491
+    },
+    "Left": {
+     "knee_angle": 2.56,
+     "knee_uv": [
+      234.1,
+      697.7
+     ],
+     "ankle_uv": [
+      241.8,
+      883.0
+     ],
+     "ankle_y": 0.1046,
+     "thigh_m": 0.3603,
+     "shin_m": 0.3484
+    }
+   },
+   "cap_top": 71.3,
+   "chin_uv": [
+    152.4,
+    210.2
+   ],
+   "chin_bind": [
+    0.0032,
+    1.3713,
+    0.086
+   ],
+   "crotch": 618,
+   "sole_y": [
+    -0.0,
+    -0.0
+   ]
+  },
+  "above_row_220": 16589
+ },
+ "Profile": {
+  "drawing": {
+   "sil": 1.0,
+   "jean": 1.0,
+   "boot": 1.0,
+   "tee": 1.0,
+   "boot_area": 8320,
+   "sole_mae": 0.0,
+   "sole_rows": [
+    949
+   ],
+   "sole_centers": [
+    104.4
+   ],
+   "jeans740": [
+    75
+   ],
+   "chest320": [
+    77,
+    188
+   ],
+   "belly380": [
+    70,
+    182
+   ],
+   "skin_legs": 10
+  },
+  "oc7": {
+   "sil": 0.9085,
+   "jean": 0.8934,
+   "boot": 0.8632,
+   "tee": 0.8105,
+   "boot_area": 7992,
+   "sole_mae": 1.54,
+   "sole_rows": [
+    949
+   ],
+   "sole_centers": [
+    106.9
+   ],
+   "jeans740": [
+    82
+   ],
+   "chest320": [
+    73,
+    193
+   ],
+   "belly380": [
+    70,
+    182
+   ],
+   "skin_legs": 0,
+   "joints": {
+    "Right": {
+     "knee_angle": 1.57,
+     "knee_uv": [
+      142.6,
+      697.0
+     ],
+     "ankle_uv": [
+      138.4,
+      884.7
+     ],
+     "ankle_y": 0.0805,
+     "thigh_m": 0.3711,
+     "shin_m": 0.3645
+    },
+    "Left": {
+     "knee_angle": 4.22,
+     "knee_uv": [
+      136.4,
+      697.6
+     ],
+     "ankle_uv": [
+      138.5,
+      886.3
+     ],
+     "ankle_y": 0.0783,
+     "thigh_m": 0.3711,
+     "shin_m": 0.3645
+    }
+   },
+   "cap_top": 71.1,
+   "chin_uv": [
+    85.9,
+    216.2
+   ],
+   "chin_bind": [
+    0.0032,
+    1.3713,
+    0.086
+   ],
+   "crotch": 571,
+   "sole_y": [
+    -0.0294,
+    -0.04501
+   ]
+  },
+  "ac9": {
+   "sil": 0.8948,
+   "jean": 0.8938,
+   "boot": 0.8742,
+   "tee": 0.8918,
+   "boot_area": 8199,
+   "sole_mae": 2.08,
+   "sole_rows": [
+    950
+   ],
+   "sole_centers": [
+    107.6
+   ],
+   "jeans740": [
+    86
+   ],
+   "chest320": [
+    79,
+    191
+   ],
+   "belly380": [
+    72,
+    183
+   ],
+   "skin_legs": 7,
+   "joints": {
+    "Right": {
+     "knee_angle": 3.68,
+     "knee_uv": [
+      137.9,
+      700.1
+     ],
+     "ankle_uv": [
+      138.1,
+      881.3
+     ],
+     "ankle_y": 0.1041,
+     "thigh_m": 0.3603,
+     "shin_m": 0.3491
+    },
+    "Left": {
+     "knee_angle": 2.56,
+     "knee_uv": [
+      142.0,
+      703.1
+     ],
+     "ankle_uv": [
+      143.9,
+      891.9
+     ],
+     "ankle_y": 0.1046,
+     "thigh_m": 0.3603,
+     "shin_m": 0.3484
+    }
+   },
+   "cap_top": 70.8,
+   "chin_uv": [
+    86.8,
+    217.8
+   ],
+   "chin_bind": [
+    0.0032,
+    1.3713,
+    0.086
+   ],
+   "crotch": 566,
+   "sole_y": [
+    -0.0,
+    -0.0
+   ]
+  },
+  "above_row_220": 17709
+ },
+ "Back": {
+  "drawing": {
+   "sil": 1.0,
+   "jean": 1.0,
+   "boot": 1.0,
+   "tee": 1.0,
+   "boot_area": 7264,
+   "sole_mae": 0.0,
+   "sole_rows": [
+    944,
+    945
+   ],
+   "sole_centers": [
+    115.1,
+    266.9
+   ],
+   "jeans740": [
+    67,
+    66
+   ],
+   "chest320": [
+    80,
+    315
+   ],
+   "belly380": [
+    130,
+    262
+   ],
+   "skin_legs": 16
+  },
+  "oc7": {
+   "sil": 0.8972,
+   "jean": 0.8886,
+   "boot": 0.8315,
+   "tee": 0.9208,
+   "boot_area": 7595,
+   "sole_mae": 1.88,
+   "sole_rows": [
+    944,
+    944
+   ],
+   "sole_centers": [
+    117.8,
+    265.5
+   ],
+   "jeans740": [
+    65,
+    65
+   ],
+   "chest320": [
+    79,
+    311
+   ],
+   "belly380": [
+    117,
+    273
+   ],
+   "skin_legs": 0,
+   "joints": {
+    "Right": {
+     "knee_angle": 21.18,
+     "knee_uv": [
+      254.6,
+      693.8
+     ],
+     "ankle_uv": [
+      259.5,
+      888.2
+     ],
+     "ankle_y": 0.0979,
+     "thigh_m": 0.3711,
+     "shin_m": 0.3645
+    },
+    "Left": {
+     "knee_angle": 15.89,
+     "knee_uv": [
+      129.1,
+      694.7
+     ],
+     "ankle_uv": [
+      121.0,
+      888.0
+     ],
+     "ankle_y": 0.0948,
+     "thigh_m": 0.3711,
+     "shin_m": 0.3645
+    }
+   },
+   "cap_top": 64.8,
+   "chin_uv": [
+    196.3,
+    209.5
+   ],
+   "chin_bind": [
+    0.0032,
+    1.3713,
+    0.086
+   ],
+   "crotch": 563,
+   "sole_y": [
+    -0.00599,
+    -0.01165
+   ]
+  },
+  "ac9": {
+   "sil": 0.9083,
+   "jean": 0.9076,
+   "boot": 0.8578,
+   "tee": 0.9252,
+   "boot_area": 7463,
+   "sole_mae": 2.01,
+   "sole_rows": [
+    946,
+    946
+   ],
+   "sole_centers": [
+    117.8,
+    267.4
+   ],
+   "jeans740": [
+    61,
+    63
+   ],
+   "chest320": [
+    83,
+    313
+   ],
+   "belly380": [
+    120,
+    275
+   ],
+   "skin_legs": 0,
+   "joints": {
+    "Right": {
+     "knee_angle": 3.68,
+     "knee_uv": [
+      253.8,
+      704.5
+     ],
+     "ankle_uv": [
+      257.3,
+      889.0
+     ],
+     "ankle_y": 0.1041,
+     "thigh_m": 0.3603,
+     "shin_m": 0.3491
+    },
+    "Left": {
+     "knee_angle": 2.56,
+     "knee_uv": [
+      133.2,
+      704.4
+     ],
+     "ankle_uv": [
+      124.4,
+      888.8
+     ],
+     "ankle_y": 0.1046,
+     "thigh_m": 0.3603,
+     "shin_m": 0.3484
+    }
+   },
+   "cap_top": 67.3,
+   "chin_uv": [
+    195.1,
+    213.9
+   ],
+   "chin_bind": [
+    0.0032,
+    1.3713,
+    0.086
+   ],
+   "crotch": 565,
+   "sole_y": [
+    -0.0,
+    -0.0
+   ]
+  },
+  "above_row_220": 15448
+ }
+}

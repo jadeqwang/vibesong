@@ -1,0 +1,13 @@
+{
+  "oc7": {
+    "mesh_vertex_records": 9330,
+    "joints": 16,
+    "digest": "8ae87fc0e0fa6eadf560d7b7a0070df9ee8a8d0f28002ce28a9428a352108ad9"
+  },
+  "candidate": {
+    "mesh_vertex_records": 9330,
+    "joints": 16,
+    "digest": "8ae87fc0e0fa6eadf560d7b7a0070df9ee8a8d0f28002ce28a9428a352108ad9"
+  },
+  "identical": true
+}

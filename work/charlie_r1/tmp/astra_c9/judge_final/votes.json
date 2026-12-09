@@ -1,0 +1,370 @@
+{
+ "Maple": [
+  {
+   "trial": 1,
+   "view": "Back",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Straight calves and lower rear cuffs."
+  },
+  {
+   "trial": 2,
+   "view": "Front",
+   "scale": "figure",
+   "choice": "B",
+   "control": false,
+   "result": "W",
+   "reason": "Straighter legs and longer shirt."
+  },
+  {
+   "trial": 3,
+   "view": "Profile",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Far toe visible in profile."
+  },
+  {
+   "trial": 4,
+   "view": "Front",
+   "scale": "figure",
+   "choice": "Same",
+   "control": true,
+   "result": "pass",
+   "reason": "Matching shirt, leg spacing and boots."
+  },
+  {
+   "trial": 5,
+   "view": "Profile",
+   "scale": "figure",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Flatter shoe, lower cuff."
+  },
+  {
+   "trial": 6,
+   "view": "Back",
+   "scale": "figure",
+   "choice": "B",
+   "control": false,
+   "result": "W",
+   "reason": "Straighter right calf."
+  },
+  {
+   "trial": 7,
+   "view": "Three-quarter",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Near toe turns left and cuff breaks lower."
+  },
+  {
+   "trial": 8,
+   "view": "Front",
+   "scale": "legs",
+   "choice": "B",
+   "control": false,
+   "result": "L",
+   "reason": "Outward boots and gathered front cuffs."
+  },
+  {
+   "trial": 9,
+   "view": "Three-quarter",
+   "scale": "figure",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Hem and rear cuff angle."
+  },
+  {
+   "trial": 10,
+   "view": "Back",
+   "scale": "legs",
+   "choice": "Same",
+   "control": true,
+   "result": "pass",
+   "reason": "Matching rear calf, cuff and heel."
+  }
+ ],
+ "Cedar": [
+  {
+   "trial": 1,
+   "view": "Three-quarter",
+   "scale": "legs",
+   "choice": "B",
+   "control": false,
+   "result": "L",
+   "reason": "Lower cuffs over the uppers."
+  },
+  {
+   "trial": 2,
+   "view": "Profile",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Boots overlap and look planted."
+  },
+  {
+   "trial": 3,
+   "view": "Front",
+   "scale": "figure",
+   "choice": "Same",
+   "control": true,
+   "result": "pass",
+   "reason": "Matching hem, spacing and angle."
+  },
+  {
+   "trial": 4,
+   "view": "Profile",
+   "scale": "figure",
+   "choice": "B",
+   "control": false,
+   "result": "W",
+   "reason": "Flatter boot and aligned heels."
+  },
+  {
+   "trial": 5,
+   "view": "Front",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Outward toes and cuff bunching."
+  },
+  {
+   "trial": 6,
+   "view": "Back",
+   "scale": "figure",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Straighter legs above the heels."
+  },
+  {
+   "trial": 7,
+   "view": "Back",
+   "scale": "legs",
+   "choice": "B",
+   "control": false,
+   "result": "W",
+   "reason": "Lower cuffs, less shaft exposed."
+  },
+  {
+   "trial": 8,
+   "view": "Front",
+   "scale": "figure",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Even waistband coverage and square boot placement."
+  },
+  {
+   "trial": 9,
+   "view": "Three-quarter",
+   "scale": "figure",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Relaxed far forearm."
+  },
+  {
+   "trial": 10,
+   "view": "Back",
+   "scale": "legs",
+   "choice": "Same",
+   "control": true,
+   "result": "pass",
+   "reason": "Matching rear contours."
+  }
+ ],
+ "Elm": [
+  {
+   "trial": 1,
+   "view": "Back",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Straighter left calf and outward right toe."
+  },
+  {
+   "trial": 2,
+   "view": "Front",
+   "scale": "figure",
+   "choice": "B",
+   "control": false,
+   "result": "W",
+   "reason": "Front shirt hem height."
+  },
+  {
+   "trial": 3,
+   "view": "Profile",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Far toe clearly visible."
+  },
+  {
+   "trial": 4,
+   "view": "Front",
+   "scale": "figure",
+   "choice": "Same",
+   "control": true,
+   "result": "pass",
+   "reason": "Matching hem and stance."
+  },
+  {
+   "trial": 5,
+   "view": "Profile",
+   "scale": "figure",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Close side-on boot overlap."
+  },
+  {
+   "trial": 6,
+   "view": "Back",
+   "scale": "figure",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Right toe projects farther than left."
+  },
+  {
+   "trial": 7,
+   "view": "Three-quarter",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Sloping left cuff and heel arch."
+  },
+  {
+   "trial": 8,
+   "view": "Front",
+   "scale": "legs",
+   "choice": "B",
+   "control": false,
+   "result": "L",
+   "reason": "Outward toes and visible inner heels."
+  },
+  {
+   "trial": 9,
+   "view": "Three-quarter",
+   "scale": "figure",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Far boot in profile, near boot faces forward."
+  },
+  {
+   "trial": 10,
+   "view": "Back",
+   "scale": "legs",
+   "choice": "Same",
+   "control": true,
+   "result": "pass",
+   "reason": "Matching calf contours and heel positions."
+  }
+ ],
+ "Alder": [
+  {
+   "trial": 1,
+   "view": "Three-quarter",
+   "scale": "legs",
+   "choice": "B",
+   "control": false,
+   "result": "L",
+   "reason": "Cuff bunch and exposed toe length."
+  },
+  {
+   "trial": 2,
+   "view": "Profile",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "W",
+   "reason": "Level near boot and visible far toe."
+  },
+  {
+   "trial": 3,
+   "view": "Front",
+   "scale": "figure",
+   "choice": "Same",
+   "control": true,
+   "result": "pass",
+   "reason": "Matching shirt hem, leg spacing, boot angles."
+  },
+  {
+   "trial": 4,
+   "view": "Profile",
+   "scale": "figure",
+   "choice": "B",
+   "control": false,
+   "result": "W",
+   "reason": "Flatter near boot."
+  },
+  {
+   "trial": 5,
+   "view": "Front",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Both toes turn outward."
+  },
+  {
+   "trial": 6,
+   "view": "Back",
+   "scale": "figure",
+   "choice": "B",
+   "control": false,
+   "result": "L",
+   "reason": "Heels sit squarely beneath cuffs."
+  },
+  {
+   "trial": 7,
+   "view": "Back",
+   "scale": "legs",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Less outer boot exposed."
+  },
+  {
+   "trial": 8,
+   "view": "Front",
+   "scale": "figure",
+   "choice": "B",
+   "control": false,
+   "result": "L",
+   "reason": "Rounder folds above boots."
+  },
+  {
+   "trial": 9,
+   "view": "Three-quarter",
+   "scale": "figure",
+   "choice": "A",
+   "control": false,
+   "result": "L",
+   "reason": "Left cuff height over boot."
+  },
+  {
+   "trial": 10,
+   "view": "Back",
+   "scale": "legs",
+   "choice": "Same",
+   "control": true,
+   "result": "pass",
+   "reason": "Matching rear cuff folds and heel spacing."
+  }
+ ]
+}

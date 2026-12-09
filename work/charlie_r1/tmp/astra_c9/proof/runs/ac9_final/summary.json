@@ -1,0 +1,147 @@
+{
+  "head_vs_oc7f": {
+    "film": {
+      "scored_byte_matches": 13,
+      "scored_views": 13,
+      "settle_byte_matches": 3,
+      "changed_pixels": 0
+    },
+    "id": {
+      "scored_byte_matches": 13,
+      "scored_views": 13,
+      "settle_byte_matches": 3,
+      "changed_pixels": 0
+    }
+  },
+  "canonical_cells": [
+    "CELLS ac9_final 39/39",
+    "CELLS ac9_final_m 39/39"
+  ],
+  "visible_proxy_pixels": {
+    "rest_T": 0,
+    "apose_drawing": 0,
+    "arms_down": 0,
+    "arms_up45": 0,
+    "reach_fwd": 0,
+    "stride": 0,
+    "sit": 0,
+    "guitar_approx": 0,
+    "strum_125": 0,
+    "strum_375": 0,
+    "strum_625": 0,
+    "strum_875": 0
+  },
+  "jolt_boot_pairs": {
+    "turn": {
+      "poses": 4,
+      "edges": 106496,
+      "hits": 0
+    },
+    "motion": {
+      "poses": 8,
+      "edges": 212992,
+      "hits": 0
+    },
+    "production": {
+      "poses": 4,
+      "edges": 106524,
+      "hits": 0
+    }
+  },
+  "production": {
+    "chords": {
+      "A5": {
+        "samples": 210,
+        "max_sample_change_from_oc7_mm": 0.0,
+        "candidate_raw_target_error_mm": {
+          "Index": 224.7700402032473,
+          "Ring": 207.451284608072
+        },
+        "oc7_raw_target_error_mm": {
+          "Index": 224.7700402032473,
+          "Ring": 207.451284608072
+        },
+        "production_native_target_error_mm": {
+          "Index": 13.810541329999303,
+          "Ring": 14.941538841953053
+        },
+        "source": "engine/assets/fret/pose_charlie_acoustic_A5.json"
+      },
+      "C": {
+        "samples": 210,
+        "max_sample_change_from_oc7_mm": 0.0,
+        "candidate_raw_target_error_mm": {
+          "Ring": 206.95977639989934,
+          "Middle": 224.18881847607528,
+          "Index": 240.71993572618993
+        },
+        "oc7_raw_target_error_mm": {
+          "Ring": 206.95977639989934,
+          "Middle": 224.18881847607528,
+          "Index": 240.71993572618993
+        },
+        "production_native_target_error_mm": {
+          "Ring": 13.476799024880666,
+          "Middle": 15.224058496895678,
+          "Index": 7.442989989087992
+        },
+        "source": "engine/assets/fret/pose_charlie_acoustic_C.json"
+      }
+    },
+    "motion_clip": "engine/assets/cast_gltf/charlie_walkstrum_song.glb",
+    "frames_seconds": {
+      "strum_125": 0.6499999761581421,
+      "strum_375": 1.9500000476837158,
+      "strum_625": 3.25,
+      "strum_875": 4.550000190734863
+    }
+  },
+  "engine_fret": {
+    "A5": {
+      "samples": 210,
+      "max_sample_delta_vs_oc7_mm": 0,
+      "wrist_error_mm": 1.8821790441237984e-05,
+      "fingertip_error_mm": {
+        "candidate": {
+          "Index": 219.9174448043196,
+          "Ring": 209.82918157018622
+        },
+        "oc7": {
+          "Index": 219.9174448043196,
+          "Ring": 209.82918157018622
+        },
+        "native": {
+          "Index": 2.6556104088125605,
+          "Ring": 8.381840565548403
+        }
+      }
+    },
+    "C": {
+      "samples": 210,
+      "max_sample_delta_vs_oc7_mm": 0,
+      "wrist_error_mm": 1.8035805961432937e-05,
+      "fingertip_error_mm": {
+        "candidate": {
+          "Ring": 204.93714852158152,
+          "Middle": 216.82346284378713,
+          "Index": 233.93525353236072
+        },
+        "oc7": {
+          "Ring": 204.93714852158152,
+          "Middle": 216.82346284378713,
+          "Index": 233.93525353236072
+        },
+        "native": {
+          "Ring": 7.323450133442347,
+          "Middle": 1.667409501121454,
+          "Index": 3.2422819898715796
+        }
+      }
+    }
+  },
+  "sha256": [
+    "a4f1f038efb314d52f8c53b2a64e9739a36162a55828307d351e79c9d94a9181  /home/jade/Documents/vibesong/work/charlie_r1/tmp/astra_c9/build/ac9_final.glb",
+    "9b26e3924c07e8beacabfe960ee3b7b9eebdbc82a9b283ab90f4142f11f6f876  /home/jade/Documents/vibesong/work/charlie_r1/tmp/astra_c9/build/ac9_final_views.json"
+  ],
+  "canonical_pass": true
+}
