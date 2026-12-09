@@ -1,0 +1,32 @@
+{
+  "d_to_e": {
+    "meshes": {
+      "JadeBunHair": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "TEXCOORD_1",
+        "WEIGHTS_0",
+        "indices"
+      ],
+      "JadePencils": [
+        "NORMAL",
+        "POSITION"
+      ]
+    },
+    "images": []
+  },
+  "e_to_e_aj6": {
+    "meshes": {
+      "JadeJacket2": [
+        "NORMAL",
+        "POSITION"
+      ]
+    },
+    "images": [
+      "JadeJacket2_tex"
+    ]
+  }
+}

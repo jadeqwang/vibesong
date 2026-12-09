@@ -1,0 +1,98 @@
+{
+ "('control', 'd', 'head_profile_r')": {
+  "1": "d",
+  "2": "d"
+ },
+ "('e_vs_b', 'head_profile_l')": {
+  "1": "b",
+  "2": "b"
+ },
+ "('control', 'b', 'head_q34_l')": {
+  "1": "b",
+  "2": "b"
+ },
+ "('e_vs_b', 'head_back')": {
+  "1": "e",
+  "2": "e"
+ },
+ "('e_vs_c', 'head_profile_l')": {
+  "1": "c",
+  "2": "c"
+ },
+ "('e_vs_d', 'head_front')": {
+  "1": "e",
+  "2": "e"
+ },
+ "('e_vs_c', 'head_back')": {
+  "1": "c",
+  "2": "c"
+ },
+ "('e_vs_d', 'head_q34_r')": {
+  "1": "d",
+  "2": "d"
+ },
+ "('e_vs_c', 'head_profile_r')": {
+  "1": "c",
+  "2": "c"
+ },
+ "('e_vs_c', 'head_front')": {
+  "1": "e",
+  "2": "e"
+ },
+ "('e_vs_b', 'head_q34_r')": {
+  "1": "e",
+  "2": "e"
+ },
+ "('e_vs_c', 'head_q34_l')": {
+  "1": "c",
+  "2": "c"
+ },
+ "('e_vs_d', 'head_high_front')": {
+  "1": "d",
+  "2": "d"
+ },
+ "('e_vs_c', 'head_q34_r')": {
+  "1": "c",
+  "2": "e"
+ },
+ "('e_vs_b', 'head_front')": {
+  "1": "b",
+  "2": "e"
+ },
+ "('e_vs_d', 'head_profile_r')": {
+  "1": "d",
+  "2": "d"
+ },
+ "('e_vs_d', 'head_q34_l')": {
+  "1": "e",
+  "2": "d"
+ },
+ "('e_vs_b', 'head_high_front')": {
+  "1": "b",
+  "2": "e"
+ },
+ "('e_vs_b', 'head_q34_l')": {
+  "1": "b",
+  "2": "b"
+ },
+ "('control', 'c', 'head_profile_r')": {
+  "1": "SAME",
+  "2": "SAME"
+ },
+ "('e_vs_c', 'head_high_front')": {
+  "1": "c",
+  "2": "c"
+ },
+ "('e_vs_d', 'head_back')": {
+  "1": "e",
+  "2": "e"
+ },
+ "('e_vs_b', 'head_profile_r')": {
+  "1": "b",
+  "2": "b"
+ },
+ "('e_vs_d', 'head_profile_l')": {
+  "1": "e",
+  "2": "e"
+ }
+}

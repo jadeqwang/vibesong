@@ -1,0 +1,12 @@
+# Opus · 3D bun e — LOG
+- 12-09 setup: read b/c/d reports + sheets. Copied d's scripts, godot project, sources (b/c npz), out/ (pencils, pens_kc9, look, shots) into 3d_opus_e; env.sh/proof_head.py paths -> 3d_opus_e. Copied c's fit_c2.py, place_pencils.py, ferrules.py, pencil GLBs.
+- v5 ball in world (v5ball.py, back-projected profile protrusion): centroid y 1.572 z -0.129 (both profiles), extent y 1.50-1.64, z to -0.171. d's knot centre (0,1.601,-0.082), top 1.686. Painted front top 1.679 vs profile top 1.641 (v5 self-inconsistent, as c noted).
+- Plan: route B (no spend): spherical remap of d's Hunyuan strand surface onto a target ball (keeps local messy relief and strand flow, Jacobian-carried), new closed ellipsoid core, loose wrap loops for the twisted-knot read; keep d's scalp/locks/under-shell/nape; refit pencils with fit_c2 constraints.
+- e2 candidate: ball.py cy=1.592 cz=-.118 rx=.058 ry=.058 rz=.052 lift=.12 ch=.03 (front .030 / profile_l .836 .127 / profile_r .792 .115 / back .039)
+- e4: ball.py cy=1.582 cz=-.118 rx=.064 ry=.066 rz=.048 lift=.10 ch=.034 (lower/taller/wider per back grid vs v5)
+- e = e4 frozen. rebuild_e.sh (pens_e.json from fit_c2 on e4; REFIT=1 to refit), gates_e.sh written (audits vs d + pin).
+- blind_pack.py: e vs b/c/d, 24 rows/reader incl 3 identical controls, seed 91209; two fresh Sonnet readers launched.
+- reader1 returned (votes1.json)
+- judges tallied (out/judges/tally.json): e vs b 6-8, e vs c 3-11, e vs d 7-7; controls: both readers SAME on c-control only; on b and d controls both picked a side (2/6 caught). Profile reasons vs b/c: e ball 'detached, far back'.
+- gates done: audit 0 outside accessories (18 cams vs d + pin), eyes 0, unmasked 32/39 (same 7 cells as d), masked 39/39, aj6 32/39 & 39/39, jacket 0 above-collar (9 canon+9 sheet), core watertight w/ both crossings inside, Rapier pink-head 48.35 blue-head 8.64 pink-blue 2.89 mm. Sheet published to assets/.../3d_e.
+- report + NOTES written.

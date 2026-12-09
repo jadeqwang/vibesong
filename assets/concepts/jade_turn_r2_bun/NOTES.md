@@ -348,3 +348,15 @@ A re-seated Hunyuan knot with two loose crown loops replaces c's rope coil. An i
 | Right profile lock coverage, H² | .1223 | .1436 | .1479 | .1415 |
 
 Both blind readers chose d over b and c from the front. Overall d won 5 of 14 votes against b and 8 of 14 against c. Both readers preferred b in both profiles, and both earlier builds beat d from the back. All four identical-pair controls passed. Uncovered face and primary eye-zone changes were 0 px. The bun scores 39/39 masked and 32/39 unmasked. The jacket merge changed 0 above-collar pixels across the canonical and sheet cameras.
+
+# 3D bun e (Opus, 2026-12-09)
+
+d's Hunyuan strand surface is remapped onto a round ball (closed core, wrap loops, crown wisps) sitting lower and further back, ~2 cm down and ~3.5 cm back. The pencils are refitted with c's constraints: the crossing is hidden in the core and the tips exit below the knot. d's scalp, locks and jacket are kept. [Sheet](3d_e/sheet.jpg) · [Report](../../../work/jade_bun/3d_opus_e/OPUS_BUN_E_REPORT.md)
+
+| Measure | v5 | b | c | d | e |
+|---|---:|---:|---:|---:|---:|
+| Front mound, H² | .048 | .049 | .050 | .048 | .030 |
+| Profile centroid L / R, H | .723 / .691 | .913 / .871 | .882 / .838 | .837 / .797 | .810 / .769 |
+| Profile area L / R, H² | .094 / .090 | .097 / .091 | .102 / .092 | .102 / .089 | .128 / .116 |
+
+Blind readers (2): e vs b 6–8 (e wins back and q34_r), e vs c 3–11 (e wins front only), e vs d 7–7 (e wins front, back and profile_l). Both readers chose b and c over e in both profiles ("ball detached, far back"). Controls were weak (2/6). Face 0 px outside hair/pencils, eyes 0 px, masked 39/39, unmasked 32/39. aj6 jacket 0 above-collar px.
