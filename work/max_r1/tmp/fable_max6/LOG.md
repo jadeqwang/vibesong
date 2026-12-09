@@ -1,0 +1,12 @@
+# Fable Max 6 log
+- start: read ASTRA_MAX5, OPUS_MAX4, sleeve_log. Next: inspect drawings + losing plates, write DIAGNOSIS.md.
+- drawings + losing plates read. Finding: baseline sleeve ALREADY has its own stripe chart (discontinuous at the armhole). Real gap = seam sits inboard like a raglan (profile: diagonal from front underarm up to the collar), cap dome on the sleeve side so sleeve stripes fan to a pole, geometric gully at old armhole. Previous trials: offset-from-old-armhole seam (rejoin kink), Poisson strip (hooks), old gully left in geometry (flap).
+- plan: planar seam in posed space (no rejoin), analytic straight phases both banks, fair the old gully. Probing geometry next.
+- DIAGNOSIS.md written. Coding planeseam.py (texture-only, planar seam, linear phases).
+- fm60a (xF .163 xB .153): caps front 28/28 q34 10/42 side 75 back 26/29, spans identical. Front reads well; back blend blotchy, back caps too narrow. fm60b: proximity-weighted fits, xF .166 xB .145.
+- fm60b (xF .166 xB .145, weighted fits): caps front 27/26 q34 10/40 side 74 back 31/34; spans identical. Back blend smears -> back parts only erase the old line (6 mm). Final tag fm60 next.
+- fm60 final standing (caps 27/26, 10/40, 74, 31/34; spans identical). fm60g = am60 + fm60 atlas + same normal pairs (port_guitar.py; UVs identical, am60 has 130 extra faces so planeseam cannot run on it directly).
+- gates: fm60 and fm60g 39/39 raw+masked, 0 px above collar (13 canonical views each); fm60g playing 7/7 views 0 px above collar vs am60.
+- guitar garments identical to am60 (0 intersecting pairs, collar/strap 10.54 mm). Playing caps (my mask method) am60 64/74 -> fm60g 44/52. Plates built in blind/fm60/r1,r2; judging next.
+- Blind judge fm60: reader 1 5-6-1, reader 2 6-5-1 (new-before-tie), total 11-11-2. Each reader tied one control and picked a side on the other (that control differed by JPEG noise only, conf 1-2). Won: both 3/4 close-ups. Lost: front close-up with both readers (seam reads as strong diagonal, squarer shoulders).
+- Decision: not a win -> not kept, no sheet, no further variant. Report written: work/max_r1/FABLE_MAX6_REPORT.md. Release stays om42a + am60.

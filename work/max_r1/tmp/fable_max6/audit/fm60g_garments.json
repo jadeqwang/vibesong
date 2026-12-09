@@ -1,0 +1,16 @@
+{
+ "left_collar": {
+  "triangles": 517,
+  "nearest_sampled_ribbon_mm": 10.54,
+  "exact_intersecting_triangle_pairs": 0
+ },
+ "Left_cuff": {
+  "rim_tilt_from_forearm_normal_deg": 0.0,
+  "axial_span_mm": 65.27
+ },
+ "Right_cuff": {
+  "rim_tilt_from_forearm_normal_deg": 0.0,
+  "axial_span_mm": 65.27
+ },
+ "entire_shirt_exact_intersecting_triangle_pairs": 0
+}
