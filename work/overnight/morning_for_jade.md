@@ -9,8 +9,11 @@
 5. Max sleeve tops: still puffy/inboard (front cap 46 px vs 26 drawn). Five tries lost over rounds 3-5 (stripes hook near the underarm). Fable is trying a different construction overnight (max-r6); if that loses too, this is left for your eye. (judge, Max r5)
    Update: Fable's fm60 (separate sleeve panel, straight stripes, clean seam at 28 deg) tied 11-11: won both 3/4 close-ups (no kink/flap/hooks, drawn cap widths), lost the front close-up (seam reads as a strong diagonal, shoulders squarer). Fable: the real gap is the shoulder dome/armpit shape, not the seam. Your call: take fm60 as is, keep om42a, or ask for a shoulder/armpit reshape. Files: work/max_r1/FABLE_MAX6_REPORT.md, tmp/fable_max6/build/fm60.glb (+ fm60g guitar), blind plates tmp/fable_max6/blind/fm60.
 
+6. Jade's 3D bun: seven turns overnight (a Opus, b Astra, c Opus, d Astra, e Opus, f Astra, g Opus). Recommended: **bun f** (Astra) - round messy ball attached to the crown, hair swept up into it, numbers within ~2% of v5 in profile and front mound, v5-thick pencils crossing inside the knot with tips exiting below (your pencil note). Readers: f beat e 10-4, beat g 8-2; still slightly prefer b's smoother profile and d's front crest. **bun g** = f polished (no crown spike, no crown-to-bun dip, clean strand texture, taller front mound .063 vs .048) - lost to f at sheet size but cleaner up close. Pick f or g (or say what's off). Both carry the new jacket (patch + chest fix). Known open: right-profile blue cap low; pencil colour order differs from the right-profile painting (the two v5 profiles disagree); pencil grip in animation untested.
+   Sheets: assets/concepts/jade_turn_r2_bun/3d_f/sheet.jpg, 3d_g/sheet.jpg (also 3d_b..3d_e).
+
 ## To do when tracks settle
-- Apply Jade body tags to the winning bun build: work/jade_r15/tmp/astra_j6/combine.sh <bun.glb> <out.glb> aj60 aj61 (+ aj62 feet?).
+- (done in bun d-g) Apply Jade body tags to the winning bun build: work/jade_r15/tmp/astra_j6/combine.sh <bun.glb> <out.glb> aj60 aj61 (+ aj62 feet?).
 - New Jade body candidate: work/jade_r15/tmp/astra_j6/build/aj6_core_j1c.glb (5-3 over oj_core_j1c; chest smudge fixed 6-0).
 
 ## Sheets
