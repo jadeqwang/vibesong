@@ -3,6 +3,7 @@
 ## Open questions (Jade's calls)
 1. Max guitar eyes: model has crisp cartoon eyeliner, drawing is soft painted. Keep or soften? (judge, Max r3)
 2. Jade's 1420 MHz badge: drawing views disagree (outer edge in front, centred in profile, readable from back). Current fit is front-first (front 30x50 vs 30x48, centred within 3 px; profile 12.5 px forward; back only a sliver). Keep front-first, or slide rearward (better profile/back, front goes toward sleeve edge)? Back readability also needs the back hair not to cover it. (judge, Jade j6)
+3. Charlie head gate: Opus's held-back head oc5c has the best profile silhouette (outline IoU .873 vs .845 adopted oc5k; rear-most x 191 vs 193 drawn; cap slope 14.4 vs 9.9 deg, drawing 23.5) but changes 1,212 px inside the protected face mask, all at the hair/skin edge (temple, ear, jaw outline; eyes/nose/mouth untouched). Should the face gate allow hair-edge pixels like these, or stay strict (0 px)? Files: work/charlie_r1/tmp/opus_c5/head/build/oc5c.glb, head/view/heads_oc5c.jpg, head/view/facediff_oc5c.jpg. (judge, Charlie c5)
 
 ## To do when tracks settle
 - Apply Jade body tags to the winning bun build: work/jade_r15/tmp/astra_j6/combine.sh <bun.glb> <out.glb> aj60 aj61 (+ aj62 feet?).
@@ -11,4 +12,4 @@
 ## Sheets
 - Max r3: work/max_r1/tmp/astra_max3/am_jade_sheet.jpg
 - Jade body j6: work/jade_r15/tmp/astra_j6/aj_jade_sheet.jpg
-- Charlie c4: work/charlie_r1/tmp/astra_c4/ac_jade_sheet.jpg
+- Charlie c5: work/charlie_r1/tmp/opus_c5/oc_jade_sheet.jpg
