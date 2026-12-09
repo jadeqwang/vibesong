@@ -320,3 +320,18 @@ Eraser-cap centre minus the 3D guide's cap centre, px (dx, dy); cap height above
 
 ## Spend
 25 gpt-image-2 calls tagged `jade_bun_v3_*` in `media/genlog.jsonl`, about $5.61.
+
+# 3D bun c (Opus, 2026-12-09)
+
+Pencils widened 1.4× in cross-section to v5's ~30–33 px shafts, length kept. They are refitted from the painted caps through the knot: the X crosses hidden inside the knot and the tips exit below it in the back view. The old bun is replaced by a seated, procedural two-ply twisted knot with a hair core and a hair under-shell. That also removed 733 crown-to-bun junction faces (b's fan). Side locks are 25% shallower; the hanging nape cards are trimmed. The face is untouched: 0 changed px outside hair/pencils, eye zones 0 px, masked 39/39 (unmasked 31/39, hair over the scorer mask).
+
+| Measure | v5 | Bun b | Bun c |
+|---|---:|---:|---:|
+| Front mound, H² | .048 | .049 | .050 |
+| Three-quarter L / R, H² | .134 / .135 | .053 / .062 | .053 / .066 |
+| Profile protrusion L / R, H² | .094 / .090 | .097 / .091 | .102 / .092 |
+| Profile centroid L, H above chin | .723 | .913 | .882 |
+| Shaft width front / back, px | 32 / 33 | 22.5 / 23 | 32 / 31.5 |
+| Front cap error pink / blue, px | – | 73 / 58 | 36 / 22 |
+
+Blind readers (2, side-swapped, control caught): **c** in back and both three-quarters, **b** in front, high front and both profiles. c's rope knot reads too neat ("braided coil", "stacked column" in profile). Next: keep c's pencils and seating, and give the knot a messy surface. Details: `work/jade_bun/3d_opus/OPUS_BUN_C_REPORT.md`.

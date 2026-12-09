@@ -1,0 +1,58 @@
+{
+ "votes": {
+  "1": {
+   "R1": "LEFT",
+   "R2": "LEFT",
+   "R3": "SAME",
+   "R4": "LEFT",
+   "R5": "LEFT",
+   "R6": "LEFT",
+   "R7": "RIGHT",
+   "R8": "LEFT"
+  },
+  "2": {
+   "R1": "RIGHT",
+   "R2": "RIGHT",
+   "R3": "SAME",
+   "R4": "RIGHT",
+   "R5": "RIGHT",
+   "R6": "RIGHT",
+   "R7": "LEFT",
+   "R8": "RIGHT"
+  }
+ },
+ "decoded": {
+  "head_q34_r": [
+   "c",
+   "c"
+  ],
+  "head_q34_l": [
+   "c",
+   "c"
+  ],
+  "head_q34_r (control)": [
+   "SAME",
+   "SAME"
+  ],
+  "head_high_front": [
+   "b",
+   "b"
+  ],
+  "head_front": [
+   "b",
+   "b"
+  ],
+  "head_profile_r": [
+   "b",
+   "b"
+  ],
+  "head_profile_l": [
+   "b",
+   "b"
+  ],
+  "head_back": [
+   "c",
+   "c"
+  ]
+ }
+}

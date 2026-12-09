@@ -1,0 +1,1 @@
+inner=0.12 turns=2.3 rest=-0.004 patch=0.015 anchor=46 dome=0.095 R=0.052 rope=0.024 squash=1.25 nape_cut=1.43 cup=1 cup_r=0.10
