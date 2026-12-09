@@ -1,0 +1,68 @@
+{
+ "protected_meshes": {
+  "Body": true,
+  "Eyes": true,
+  "JadeHair": true,
+  "Lash": true,
+  "TeethLib": true,
+  "TongueLib": true,
+  "JadeNeckTop": true
+ },
+ "protected_joint_count": 33,
+ "shots": {
+  "head_front": {
+   "first_changed_row": 822,
+   "first_projected_clothing_or_lower_body_row": 711,
+   "different_px": 25552,
+   "different_outside_stencil": 0
+  },
+  "head_q34_l": {
+   "first_changed_row": 820,
+   "first_projected_clothing_or_lower_body_row": 713,
+   "different_px": 32911,
+   "different_outside_stencil": 0
+  },
+  "head_q34_r": {
+   "first_changed_row": 837,
+   "first_projected_clothing_or_lower_body_row": 719,
+   "different_px": 16285,
+   "different_outside_stencil": 0
+  },
+  "head_profile_l": {
+   "first_changed_row": 813,
+   "first_projected_clothing_or_lower_body_row": 716,
+   "different_px": 40078,
+   "different_outside_stencil": 0
+  },
+  "head_profile_r": {
+   "first_changed_row": 868,
+   "first_projected_clothing_or_lower_body_row": 700,
+   "different_px": 156,
+   "different_outside_stencil": 0
+  },
+  "head_q34_high": {
+   "first_changed_row": 809,
+   "first_projected_clothing_or_lower_body_row": 682,
+   "different_px": 32720,
+   "different_outside_stencil": 0
+  },
+  "head_q34_low": {
+   "first_changed_row": 838,
+   "first_projected_clothing_or_lower_body_row": 721,
+   "different_px": 26270,
+   "different_outside_stencil": 0
+  },
+  "head_high_front": {
+   "first_changed_row": 806,
+   "first_projected_clothing_or_lower_body_row": 685,
+   "different_px": 27682,
+   "different_outside_stencil": 0
+  },
+  "head_front_blink": {
+   "first_changed_row": 815,
+   "first_projected_clothing_or_lower_body_row": 709,
+   "different_px": 26645,
+   "different_outside_stencil": 0
+  }
+ }
+}

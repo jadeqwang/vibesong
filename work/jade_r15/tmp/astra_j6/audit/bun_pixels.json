@@ -1,0 +1,49 @@
+{
+ "bun_transfer": {
+  "head_front": {
+   "above_collar": 0,
+   "whole_frame": 25550,
+   "first_changed_row": 822
+  },
+  "head_q34_l": {
+   "above_collar": 0,
+   "whole_frame": 32906,
+   "first_changed_row": 820
+  },
+  "head_q34_r": {
+   "above_collar": 0,
+   "whole_frame": 16285,
+   "first_changed_row": 837
+  },
+  "head_profile_l": {
+   "above_collar": 0,
+   "whole_frame": 40078,
+   "first_changed_row": 813
+  },
+  "head_profile_r": {
+   "above_collar": 0,
+   "whole_frame": 156,
+   "first_changed_row": 868
+  },
+  "head_q34_high": {
+   "above_collar": 0,
+   "whole_frame": 32719,
+   "first_changed_row": 809
+  },
+  "head_q34_low": {
+   "above_collar": 0,
+   "whole_frame": 26274,
+   "first_changed_row": 838
+  },
+  "head_high_front": {
+   "above_collar": 0,
+   "whole_frame": 27678,
+   "first_changed_row": 806
+  },
+  "head_front_blink": {
+   "above_collar": 0,
+   "whole_frame": 26647,
+   "first_changed_row": 815
+  }
+ }
+}

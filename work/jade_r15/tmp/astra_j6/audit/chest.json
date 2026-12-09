@@ -1,0 +1,58 @@
+{
+ "median_line_contrast": {
+  "drawing": [
+   4.33,
+   47.67
+  ],
+  "base": [
+   39.0,
+   61.33
+  ],
+  "aj61": [
+   3.0,
+   16.67
+  ],
+  "flat": [
+   0.0,
+   15.67
+  ],
+  "nohp": [
+   39.0,
+   61.33
+  ],
+  "even": [
+   35.67,
+   51.0
+  ],
+  "bun_base": [
+   39.0,
+   61.33
+  ],
+  "bun_aj61": [
+   3.0,
+   16.67
+  ]
+ },
+ "registered_deltas": {
+  "front": {
+   "changed_panel_pixels": 672,
+   "bun_changed_panel_pixels": 672,
+   "max_difference_between_lighting_test_deltas": 0
+  },
+  "q34": {
+   "changed_panel_pixels": 760,
+   "bun_changed_panel_pixels": 760,
+   "max_difference_between_lighting_test_deltas": 0
+  },
+  "profile": {
+   "changed_panel_pixels": 478,
+   "bun_changed_panel_pixels": 478,
+   "max_difference_between_lighting_test_deltas": 0
+  },
+  "back": {
+   "changed_panel_pixels": 0,
+   "bun_changed_panel_pixels": 0,
+   "max_difference_between_lighting_test_deltas": 0
+  }
+ }
+}

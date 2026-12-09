@@ -1,0 +1,269 @@
+{
+ "aj60": {
+  "fields": [
+   "images",
+   "bufferViews",
+   "buffers"
+  ],
+  "nodes": [],
+  "images": [
+   "JadeJacket2_tex"
+  ],
+  "changed_buffer_views": [
+   250,
+   302
+  ],
+  "attrs": [
+   [
+    "JadeJacket2",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeJacket2",
+    0,
+    "NORMAL"
+   ]
+  ]
+ },
+ "aj61": {
+  "fields": [
+   "images",
+   "bufferViews",
+   "buffers"
+  ],
+  "nodes": [],
+  "images": [
+   "JadeJacket2_tex"
+  ],
+  "changed_buffer_views": [],
+  "attrs": []
+ },
+ "aj62": {
+  "fields": [
+   "nodes",
+   "accessors"
+  ],
+  "nodes": [
+   "LeftFoot",
+   "RightFoot"
+  ],
+  "images": [],
+  "changed_buffer_views": [
+   84,
+   216,
+   217,
+   237,
+   238,
+   255,
+   256,
+   273,
+   274,
+   279,
+   280
+  ],
+  "attrs": [
+   [
+    "JadeBody",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeBody",
+    0,
+    "NORMAL"
+   ],
+   [
+    "JadePants2",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadePants2",
+    0,
+    "NORMAL"
+   ],
+   [
+    "JadeShoes2",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeShoes2",
+    0,
+    "NORMAL"
+   ],
+   [
+    "JadeShoeSole",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeShoeSole",
+    0,
+    "NORMAL"
+   ],
+   [
+    "JadeCargoWebbing",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeCargoWebbing",
+    0,
+    "NORMAL"
+   ]
+  ]
+ },
+ "stack": {
+  "fields": [
+   "nodes",
+   "images",
+   "accessors",
+   "bufferViews",
+   "buffers"
+  ],
+  "nodes": [
+   "LeftFoot",
+   "RightFoot"
+  ],
+  "images": [
+   "JadeJacket2_tex"
+  ],
+  "changed_buffer_views": [
+   84,
+   216,
+   217,
+   237,
+   238,
+   250,
+   255,
+   256,
+   273,
+   274,
+   279,
+   280,
+   302
+  ],
+  "attrs": [
+   [
+    "JadeBody",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeBody",
+    0,
+    "NORMAL"
+   ],
+   [
+    "JadePants2",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadePants2",
+    0,
+    "NORMAL"
+   ],
+   [
+    "JadeJacket2",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeJacket2",
+    0,
+    "NORMAL"
+   ],
+   [
+    "JadeShoes2",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeShoes2",
+    0,
+    "NORMAL"
+   ],
+   [
+    "JadeShoeSole",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeShoeSole",
+    0,
+    "NORMAL"
+   ],
+   [
+    "JadeCargoWebbing",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeCargoWebbing",
+    0,
+    "NORMAL"
+   ]
+  ]
+ },
+ "bun_astra": {
+  "fields": [
+   "images",
+   "bufferViews",
+   "buffers"
+  ],
+  "nodes": [],
+  "images": [
+   "JadeJacket2_tex"
+  ],
+  "changed_buffer_views": [
+   250,
+   302
+  ],
+  "attrs": [
+   [
+    "JadeJacket2",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeJacket2",
+    0,
+    "NORMAL"
+   ]
+  ]
+ },
+ "bun_opus": {
+  "fields": [
+   "images",
+   "bufferViews",
+   "buffers"
+  ],
+  "nodes": [],
+  "images": [
+   "JadeJacket2_tex"
+  ],
+  "changed_buffer_views": [
+   250,
+   302
+  ],
+  "attrs": [
+   [
+    "JadeJacket2",
+    0,
+    "POSITION"
+   ],
+   [
+    "JadeJacket2",
+    0,
+    "NORMAL"
+   ]
+  ]
+ },
+ "source_sha256": "290fd9d6d282f2f40ea15dbe51f0a0dfe8092b6c9415a424a619f256934154d1",
+ "output_sha256": "affc12bb252cc6e7e402f82e5f22f09c4442a899c44f2521aa4ed2da481b2efe",
+ "swapped_stack_same_body": true,
+ "repeat_identical_bin_and_json": true
+}

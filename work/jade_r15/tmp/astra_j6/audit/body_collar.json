@@ -1,0 +1,18 @@
+{
+ "front": {
+  "collar_plane_row": 206,
+  "changed_above": 0
+ },
+ "q34": {
+  "collar_plane_row": 205,
+  "changed_above": 0
+ },
+ "profile": {
+  "collar_plane_row": 209,
+  "changed_above": 0
+ },
+ "back": {
+  "collar_plane_row": 207,
+  "changed_above": 0
+ }
+}

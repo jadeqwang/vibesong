@@ -1,0 +1,592 @@
+{
+ "full": {
+  "totals": {
+   "candidate": 5,
+   "baseline": 3,
+   "tie": 0
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "back",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r1/card2": {
+    "view": "front",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r1/card3": {
+    "view": "q34",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r1/card4": {
+    "view": "profile",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r1/card5": {
+    "view": "back",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r2/card1": {
+    "view": "profile",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r2/card2": {
+    "view": "front",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r2/card3": {
+    "view": "front",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r2/card4": {
+    "view": "q34",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r2/card5": {
+    "view": "back",
+    "choice": "right",
+    "result": "candidate"
+   }
+  }
+ },
+ "soles": {
+  "totals": {
+   "candidate": 0,
+   "baseline": 0,
+   "tie": 8
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "q34",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r1/card2": {
+    "view": "back",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r1/card3": {
+    "view": "profile",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r1/card4": {
+    "view": "front",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r1/card5": {
+    "view": "front",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r2/card1": {
+    "view": "back",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r2/card2": {
+    "view": "profile",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r2/card3": {
+    "view": "back",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r2/card4": {
+    "view": "front",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r2/card5": {
+    "view": "q34",
+    "choice": "tie",
+    "result": "tie"
+   }
+  }
+ },
+ "panels": {
+  "totals": {
+   "candidate": 0,
+   "baseline": 6,
+   "tie": 2
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "q34",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r1/card2": {
+    "view": "back",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r1/card3": {
+    "view": "q34",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r1/card4": {
+    "view": "front",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r1/card5": {
+    "view": "profile",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r2/card1": {
+    "view": "profile",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r2/card2": {
+    "view": "q34",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card3": {
+    "view": "back",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card4": {
+    "view": "front",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r2/card5": {
+    "view": "front",
+    "choice": "tie",
+    "result": "control tie"
+   }
+  }
+ },
+ "placement": {
+  "totals": {
+   "candidate": 4,
+   "baseline": 0,
+   "tie": 4
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "back",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r1/card2": {
+    "view": "front",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r1/card3": {
+    "view": "back",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r1/card4": {
+    "view": "profile",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r1/card5": {
+    "view": "q34",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r2/card1": {
+    "view": "back",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r2/card2": {
+    "view": "front",
+    "choice": "tie",
+    "result": "tie"
+   },
+   "r2/card3": {
+    "view": "profile",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r2/card4": {
+    "view": "q34",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r2/card5": {
+    "view": "profile",
+    "choice": "tie",
+    "result": "control tie"
+   }
+  }
+ },
+ "fabric": {
+  "totals": {
+   "candidate": 6,
+   "baseline": 0,
+   "tie": 0
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "profile",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r1/card2": {
+    "view": "q34",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r1/card3": {
+    "view": "front",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r1/card4": {
+    "view": "q34",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r2/card1": {
+    "view": "front",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r2/card2": {
+    "view": "q34",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r2/card3": {
+    "view": "profile",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r2/card4": {
+    "view": "q34",
+    "choice": "left",
+    "result": "candidate"
+   }
+  }
+ },
+ "sleeve": {
+  "totals": {
+   "candidate": 6,
+   "baseline": 2,
+   "tie": 0
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "back",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r1/card2": {
+    "view": "profile",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r1/card3": {
+    "view": "profile",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r1/card4": {
+    "view": "q34",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r1/card5": {
+    "view": "front",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r2/card1": {
+    "view": "q34",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card2": {
+    "view": "front",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r2/card3": {
+    "view": "front",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r2/card4": {
+    "view": "back",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r2/card5": {
+    "view": "profile",
+    "choice": "right",
+    "result": "candidate"
+   }
+  }
+ },
+ "alignment": {
+  "totals": {
+   "candidate": 1,
+   "baseline": 7,
+   "tie": 0
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "q34",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r1/card2": {
+    "view": "back",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r1/card3": {
+    "view": "front",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r1/card4": {
+    "view": "profile",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r1/card5": {
+    "view": "profile",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r2/card1": {
+    "view": "front",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card2": {
+    "view": "q34",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r2/card3": {
+    "view": "back",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r2/card4": {
+    "view": "profile",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card5": {
+    "view": "back",
+    "choice": "right",
+    "result": "baseline"
+   }
+  }
+ },
+ "fitted": {
+  "totals": {
+   "candidate": 1,
+   "baseline": 7,
+   "tie": 0
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "back",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r1/card2": {
+    "view": "front",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r1/card3": {
+    "view": "q34",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r1/card4": {
+    "view": "front",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r1/card5": {
+    "view": "profile",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r2/card1": {
+    "view": "q34",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card2": {
+    "view": "back",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card3": {
+    "view": "profile",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r2/card4": {
+    "view": "profile",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card5": {
+    "view": "front",
+    "choice": "left",
+    "result": "baseline"
+   }
+  }
+ },
+ "detail": {
+  "totals": {
+   "candidate": 6,
+   "baseline": 2,
+   "tie": 0
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "profile",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r1/card2": {
+    "view": "back",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r1/card3": {
+    "view": "q34",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r1/card4": {
+    "view": "back",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r1/card5": {
+    "view": "front",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r2/card1": {
+    "view": "q34",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card2": {
+    "view": "back",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r2/card3": {
+    "view": "profile",
+    "choice": "right",
+    "result": "candidate"
+   },
+   "r2/card4": {
+    "view": "front",
+    "choice": "left",
+    "result": "candidate"
+   },
+   "r2/card5": {
+    "view": "back",
+    "choice": "left",
+    "result": "candidate"
+   }
+  }
+ },
+ "turn": {
+  "totals": {
+   "candidate": 0,
+   "baseline": 8,
+   "tie": 0
+  },
+  "controls_tied": 2,
+  "cases": {
+   "r1/card1": {
+    "view": "q34",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r1/card2": {
+    "view": "back",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r1/card3": {
+    "view": "front",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r1/card4": {
+    "view": "back",
+    "choice": "tie",
+    "result": "control tie"
+   },
+   "r1/card5": {
+    "view": "profile",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r2/card1": {
+    "view": "back",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r2/card2": {
+    "view": "profile",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card3": {
+    "view": "q34",
+    "choice": "left",
+    "result": "baseline"
+   },
+   "r2/card4": {
+    "view": "front",
+    "choice": "right",
+    "result": "baseline"
+   },
+   "r2/card5": {
+    "view": "front",
+    "choice": "tie",
+    "result": "control tie"
+   }
+  }
+ }
+}

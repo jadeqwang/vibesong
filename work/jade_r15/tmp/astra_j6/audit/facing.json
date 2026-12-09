@@ -1,0 +1,46 @@
+{
+ "base": {
+  "integrated_alpha": 0.7858307877398181,
+  "source_alpha": 0.7857989495329386,
+  "views": {
+   "front": {
+    "frontfacing_pct": 96.9,
+    "visible_pct": 96.9
+   },
+   "q34": {
+    "frontfacing_pct": 100.0,
+    "visible_pct": 100.0
+   },
+   "profile": {
+    "frontfacing_pct": 100.0,
+    "visible_pct": 100.0
+   },
+   "back": {
+    "frontfacing_pct": 3.1,
+    "visible_pct": 3.1
+   }
+  }
+ },
+ "final": {
+  "integrated_alpha": 0.7858342531701465,
+  "source_alpha": 0.7857989495329386,
+  "views": {
+   "front": {
+    "frontfacing_pct": 83.3,
+    "visible_pct": 83.3
+   },
+   "q34": {
+    "frontfacing_pct": 85.7,
+    "visible_pct": 85.7
+   },
+   "profile": {
+    "frontfacing_pct": 100.0,
+    "visible_pct": 100.0
+   },
+   "back": {
+    "frontfacing_pct": 16.7,
+    "visible_pct": 16.7
+   }
+  }
+ }
+}

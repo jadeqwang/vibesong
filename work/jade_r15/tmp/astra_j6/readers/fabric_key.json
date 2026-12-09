@@ -1,0 +1,42 @@
+{
+ "r1/card1": {
+  "view": "profile",
+  "left": "base",
+  "right": "cand"
+ },
+ "r1/card2": {
+  "view": "q34",
+  "left": "base",
+  "right": "base"
+ },
+ "r1/card3": {
+  "view": "front",
+  "left": "cand",
+  "right": "base"
+ },
+ "r1/card4": {
+  "view": "q34",
+  "left": "base",
+  "right": "cand"
+ },
+ "r2/card1": {
+  "view": "front",
+  "left": "base",
+  "right": "cand"
+ },
+ "r2/card2": {
+  "view": "q34",
+  "left": "cand",
+  "right": "cand"
+ },
+ "r2/card3": {
+  "view": "profile",
+  "left": "cand",
+  "right": "base"
+ },
+ "r2/card4": {
+  "view": "q34",
+  "left": "cand",
+  "right": "base"
+ }
+}

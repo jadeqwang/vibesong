@@ -1,0 +1,68 @@
+{
+ "drawing": {
+  "front": {
+   "iou229": 1.0,
+   "thigh_overshoot_px": 0.0,
+   "calf_overshoot_px": 0.0,
+   "thigh_crisp": 0.496,
+   "calf_crisp": 0.467
+  },
+  "q34": {
+   "iou229": 1.0
+  },
+  "profile": {
+   "iou229": 1.0,
+   "thigh_crisp": 0.524,
+   "calf_crisp": 0.492
+  },
+  "back": {
+   "iou229": 1.0,
+   "thigh_overshoot_px": 0.0,
+   "calf_overshoot_px": 0.0
+  }
+ },
+ "base": {
+  "front": {
+   "iou229": 0.8684,
+   "thigh_overshoot_px": 11.2,
+   "calf_overshoot_px": 9.9,
+   "thigh_crisp": 0.363,
+   "calf_crisp": 0.327
+  },
+  "q34": {
+   "iou229": 0.8134
+  },
+  "profile": {
+   "iou229": 0.8655,
+   "thigh_crisp": 0.317,
+   "calf_crisp": 0.269
+  },
+  "back": {
+   "iou229": 0.8313,
+   "thigh_overshoot_px": 10.5,
+   "calf_overshoot_px": 9.9
+  }
+ },
+ "aj63": {
+  "front": {
+   "iou229": 0.8788,
+   "thigh_overshoot_px": 3.6,
+   "calf_overshoot_px": 3.6,
+   "thigh_crisp": 0.375,
+   "calf_crisp": 0.349
+  },
+  "q34": {
+   "iou229": 0.8168
+  },
+  "profile": {
+   "iou229": 0.8655,
+   "thigh_crisp": 0.335,
+   "calf_crisp": 0.272
+  },
+  "back": {
+   "iou229": 0.8425,
+   "thigh_overshoot_px": 3.1,
+   "calf_overshoot_px": 3.6
+  }
+ }
+}

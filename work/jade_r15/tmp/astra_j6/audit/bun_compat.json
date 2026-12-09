@@ -1,0 +1,18 @@
+{
+ "astra_B_original": "997f59088fb2870735030169494843f6549a40e3daea0b1ac38441798a934145",
+ "opus_B_original": "997f59088fb2870735030169494843f6549a40e3daea0b1ac38441798a934145",
+ "astra_B_transferred": "a9964cb8dca6921b3729180df87f514d86c95a315a9ef268161b83b490cce4f5",
+ "opus_B_transferred": "a9964cb8dca6921b3729180df87f514d86c95a315a9ef268161b83b490cce4f5",
+ "oj_core_j1c_bun3d_k24.glb": {
+  "input_sha256": "ef19c571cead293c73acd94735d88c34de34c5c011784be2e874d9fcd87e4fec",
+  "distinct_from_b": true,
+  "dry_run": "pass",
+  "existing_nonjacket_views_unchanged": true
+ },
+ "oj_core_j1c_bun3d_kc.glb": {
+  "input_sha256": "be3fdea670e8f61db813e51a79a69c239ed4b3157c93f60d4f2712b609fb1f99",
+  "distinct_from_b": true,
+  "dry_run": "pass",
+  "existing_nonjacket_views_unchanged": true
+ }
+}

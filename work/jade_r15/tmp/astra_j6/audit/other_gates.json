@@ -1,0 +1,230 @@
+{
+ "aj63": {
+  "pixels": {
+   "head_front": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_q34_l": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_q34_r": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_profile_l": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_profile_r": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_q34_high": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_q34_low": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_high_front": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_front_blink": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   }
+  },
+  "unmasked": [
+   39,
+   39
+  ],
+  "garment_masked": [
+   39,
+   39
+  ]
+ },
+ "stance": {
+  "pixels": {
+   "head_front": {
+    "above_collar": 0,
+    "whole_frame": 11455,
+    "first_changed_row": 867
+   },
+   "head_q34_l": {
+    "above_collar": 0,
+    "whole_frame": 14321,
+    "first_changed_row": 912
+   },
+   "head_q34_r": {
+    "above_collar": 0,
+    "whole_frame": 6331,
+    "first_changed_row": 940
+   },
+   "head_profile_l": {
+    "above_collar": 0,
+    "whole_frame": 23844,
+    "first_changed_row": 856
+   },
+   "head_profile_r": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_q34_high": {
+    "above_collar": 0,
+    "whole_frame": 13571,
+    "first_changed_row": 870
+   },
+   "head_q34_low": {
+    "above_collar": 0,
+    "whole_frame": 10322,
+    "first_changed_row": 931
+   },
+   "head_high_front": {
+    "above_collar": 0,
+    "whole_frame": 15457,
+    "first_changed_row": 845
+   },
+   "head_front_blink": {
+    "above_collar": 0,
+    "whole_frame": 13168,
+    "first_changed_row": 850
+   }
+  },
+  "unmasked": [
+   39,
+   39
+  ],
+  "garment_masked": [
+   39,
+   39
+  ]
+ },
+ "aj6h": {
+  "pixels": {
+   "head_front": {
+    "above_collar": 0,
+    "whole_frame": 16861,
+    "first_changed_row": 867
+   },
+   "head_q34_l": {
+    "above_collar": 0,
+    "whole_frame": 22778,
+    "first_changed_row": 890
+   },
+   "head_q34_r": {
+    "above_collar": 0,
+    "whole_frame": 9806,
+    "first_changed_row": 916
+   },
+   "head_profile_l": {
+    "above_collar": 0,
+    "whole_frame": 35771,
+    "first_changed_row": 856
+   },
+   "head_profile_r": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_q34_high": {
+    "above_collar": 0,
+    "whole_frame": 22017,
+    "first_changed_row": 870
+   },
+   "head_q34_low": {
+    "above_collar": 0,
+    "whole_frame": 16857,
+    "first_changed_row": 911
+   },
+   "head_high_front": {
+    "above_collar": 0,
+    "whole_frame": 19825,
+    "first_changed_row": 845
+   },
+   "head_front_blink": {
+    "above_collar": 0,
+    "whole_frame": 18168,
+    "first_changed_row": 850
+   }
+  },
+  "unmasked": [
+   39,
+   39
+  ],
+  "garment_masked": [
+   39,
+   39
+  ]
+ },
+ "aj6k": {
+  "pixels": {
+   "head_front": {
+    "above_collar": 0,
+    "whole_frame": 16817,
+    "first_changed_row": 893
+   },
+   "head_q34_l": {
+    "above_collar": 0,
+    "whole_frame": 22882,
+    "first_changed_row": 890
+   },
+   "head_q34_r": {
+    "above_collar": 0,
+    "whole_frame": 9567,
+    "first_changed_row": 916
+   },
+   "head_profile_l": {
+    "above_collar": 0,
+    "whole_frame": 34690,
+    "first_changed_row": 869
+   },
+   "head_profile_r": {
+    "above_collar": 0,
+    "whole_frame": 0,
+    "first_changed_row": null
+   },
+   "head_q34_high": {
+    "above_collar": 0,
+    "whole_frame": 21942,
+    "first_changed_row": 883
+   },
+   "head_q34_low": {
+    "above_collar": 0,
+    "whole_frame": 16894,
+    "first_changed_row": 911
+   },
+   "head_high_front": {
+    "above_collar": 0,
+    "whole_frame": 19872,
+    "first_changed_row": 852
+   },
+   "head_front_blink": {
+    "above_collar": 0,
+    "whole_frame": 18157,
+    "first_changed_row": 882
+   }
+  },
+  "unmasked": [
+   39,
+   39
+  ],
+  "garment_masked": [
+   39,
+   39
+  ]
+ }
+}

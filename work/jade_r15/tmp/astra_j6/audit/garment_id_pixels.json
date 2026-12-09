@@ -1,0 +1,47 @@
+{
+ "head_front": {
+  "delta_pixels": 25552,
+  "outside_both_garment_masks": 0,
+  "above_collar": 0
+ },
+ "head_q34_l": {
+  "delta_pixels": 32911,
+  "outside_both_garment_masks": 0,
+  "above_collar": 0
+ },
+ "head_q34_r": {
+  "delta_pixels": 16285,
+  "outside_both_garment_masks": 0,
+  "above_collar": 0
+ },
+ "head_profile_l": {
+  "delta_pixels": 40078,
+  "outside_both_garment_masks": 0,
+  "above_collar": 0
+ },
+ "head_profile_r": {
+  "delta_pixels": 156,
+  "outside_both_garment_masks": 0,
+  "above_collar": 0
+ },
+ "head_q34_high": {
+  "delta_pixels": 32720,
+  "outside_both_garment_masks": 0,
+  "above_collar": 0
+ },
+ "head_q34_low": {
+  "delta_pixels": 26270,
+  "outside_both_garment_masks": 0,
+  "above_collar": 0
+ },
+ "head_high_front": {
+  "delta_pixels": 27682,
+  "outside_both_garment_masks": 0,
+  "above_collar": 0
+ },
+ "head_front_blink": {
+  "delta_pixels": 26645,
+  "outside_both_garment_masks": 0,
+  "above_collar": 0
+ }
+}

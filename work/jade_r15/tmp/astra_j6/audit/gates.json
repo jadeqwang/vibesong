@@ -1,0 +1,68 @@
+{
+ "base": {
+  "unmasked": [
+   39,
+   39
+  ],
+  "garment_masked": [
+   39,
+   39
+  ]
+ },
+ "aj60": {
+  "unmasked": [
+   39,
+   39
+  ],
+  "garment_masked": [
+   39,
+   39
+  ]
+ },
+ "aj61": {
+  "unmasked": [
+   39,
+   39
+  ],
+  "garment_masked": [
+   39,
+   39
+  ]
+ },
+ "aj62": {
+  "unmasked": [
+   39,
+   39
+  ],
+  "garment_masked": [
+   39,
+   39
+  ]
+ },
+ "aj6_core_j1c": {
+  "unmasked": [
+   39,
+   39
+  ],
+  "garment_masked": [
+   39,
+   39
+  ]
+ },
+ "bun_base": {
+  "unmasked": [
+   30,
+   39
+  ]
+ },
+ "bun_transfer": {
+  "unmasked": [
+   30,
+   39
+  ],
+  "hair_pencil_masked": [
+   39,
+   39
+  ]
+ }
+}

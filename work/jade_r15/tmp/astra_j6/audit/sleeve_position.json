@@ -1,0 +1,94 @@
+{
+ "front": {
+  "drawing": {
+   "edges": [
+    300,
+    346
+   ],
+   "fraction": 0.75
+  },
+  "base": {
+   "edges": [
+    302,
+    350
+   ],
+   "fraction": 0.79
+  },
+  "final": {
+   "edges": [
+    302,
+    348
+   ],
+   "fraction": 0.77
+  }
+ },
+ "q34": {
+  "drawing": {
+   "edges": [
+    280,
+    340
+   ],
+   "fraction": 0.72
+  },
+  "base": {
+   "edges": [
+    285,
+    340
+   ],
+   "fraction": 0.67
+  },
+  "final": {
+   "edges": [
+    286,
+    337
+   ],
+   "fraction": 0.68
+  }
+ },
+ "profile": {
+  "drawing": {
+   "edges": [
+    195,
+    269
+   ],
+   "fraction": 0.49
+  },
+  "base": {
+   "edges": [
+    194,
+    264
+   ],
+   "fraction": 0.28
+  },
+  "final": {
+   "edges": [
+    193,
+    265
+   ],
+   "fraction": 0.35
+  }
+ },
+ "back": {
+  "drawing": {
+   "edges": [
+    104,
+    162
+   ],
+   "fraction": 0.11
+  },
+  "base": {
+   "edges": [
+    97,
+    130
+   ],
+   "fraction": null
+  },
+  "final": {
+   "edges": [
+    100,
+    128
+   ],
+   "fraction": 0.07
+  }
+ }
+}
