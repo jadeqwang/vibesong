@@ -172,3 +172,9 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - 01:50 Astra bun f done (a528463b): best overall (numbers near v5, attached ball, beat e 10-4; lost d 6-8, b 5-9). Coordinator call: Opus bun g polish = crown spike, crown-to-ball dip, blotchy surface, front crest. tmux opus-bung, log work/jade_bun/opus_bun3d_g.log, marker OPUS_BUNG_EXIT.
 - 02:20 Opus bun g done (d55685c4): polish real (spike/dip/blotch texture) but lost to f 2-8 (f's taller crest). Coordinator call: bun relay stops; f recommended, g as polished alt -> Jade (morning Q6). All tracks now wait on Jade's calls.
 - 2026-12-09: Jade decisions queued for next session (see work/overnight/morning_for_jade.md): 1420 patch centred in profile; bun f, Astra all-angle pass; Astra Max shirt (download OK); Astra Max eye balance. Not launched.
+- 12-09 resumed from handoff: launched Jade's four queued rounds (all Astra, parallel, RAM cap 5 GB each):
+  - tmux astra-j7: Jade badge profile-centred (aj70), brief work/jade_r15/astra_j7_prompt.txt, log astra_j7.log, marker ASTRA_J7_EXIT, folder tmp/astra_j7.
+  - tmux astra-bunh: bun h = f improved from all angles, keep front; brief work/jade_bun/astra_bun3d_h_prompt.txt, marker ASTRA_BUNH_EXIT, folder 3d_astra_h, sheet 3d_h.
+  - tmux max-r7: Max real shirt (download approved, licence+credit), body only, am7x; brief work/max_r1/astra_max7_prompt.txt, marker ASTRA_MAX7_EXIT.
+  - tmux max-r8: Max balanced eyes, head only, am8x; brief work/max_r1/astra_max8_prompt.txt, marker ASTRA_MAX8_EXIT.
+  - After: merge am7x+am8x onto one Max build; re-apply aj70 onto bun h.
