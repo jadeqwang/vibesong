@@ -1,0 +1,30 @@
+You are Astra, taking turn "3D bun b" on Jade's 3D updo (vibesong project). Opus will take the next turn ("3D bun c") starting from whatever you leave, so leave clean notes.
+
+GOAL: make the 3D bun on Jade's model match the approved v5 bun paintings (assets/concepts/jade_turn_r2_bun/v5/head_*.png, sheet.jpg) as closely as possible through the same cameras, without changing her face.
+
+START STATE ("3D bun a", by Opus): read work/jade_bun/3d/LOG.md in full first. Build: work/jade_bun/3d/build/oj_core_j1c_bun3d.glb (Hunyuan3D v3.1 hair from the v5 drawings, fitted onto oj_core_j1c; real CC0 Poly Haven pencils pencil_pink.glb / pencil_blue.glb). Tools there: lib3d.py (v5 cameras + raster), align.py, fit.py, build.py, pencil_fit2.py, phys_check.py (Rapier), measure.py, facegate.py, proof.sh (head scorer), render.sh (Godot via gpu_yield), sheet.py. Comparison sheet: assets/concepts/jade_turn_r2_bun/3d/sheet.jpg. Read and reuse these tools; do NOT edit files in work/jade_bun/3d/ (that is bun a's record). Work in work/jade_bun/3d_astra/ (copy what you need).
+
+WHAT IS WRONG WITH BUN A (Jade saw the sheet and asked for a second pass), in priority order:
+1. Bun too low and too far back. Front view: almost no bun mound shows above the crown (area .004 vs .048 H^2 painted). 3/4 views: bun tiny (.025 vs .134 H^2). Profile: back of head + bun sticks out ~50% more than painted (.151 vs .094 H^2). Move/reshape the bun up and forward so it sits on top-back of the crown like v5. (The v5 3/4 paintings cheat the bun outward a bit; get as close as a single consistent 3D shape allows, and say what the remaining 3/4 gap is.)
+2. Pencils read small/low: true-size 19.4 cm pencils, erasers only reach the hair top in front. Scale up modestly (Jade's world is stylised; up to ~1.25x is fine) and/or seat them so caps stand clearly above the hair like v5. Keep them straight, erasers (caps) up, pink + blue, crossing in an X hidden inside the bun.
+3. Profile X too narrow (11 deg vs ~41 painted). With the bun moved, widen it as far as possible without any pencil entering the skull (Rapier check: no pencil-head contact; pencils embedded in hair, not floating; no pencil-pencil overlap).
+4. Face-framing locks thinner than v5 in front and 3/4 (lockcov front .115 vs .171, q34 .12-.14 vs .16-.17) and the temple lock ends in a step. Make them fuller and smoothly tapered. Hair is hair, skin is skin: never paint hair texture onto skin or skin onto hair.
+Options are yours: re-fit/deform the existing Hunyuan mesh, split the bun from the scalp hair and move it, or run a new Hunyuan3D generation (tools/sprites/gen3d_fal.py, key in ~/.config/fal/env, NEVER print it; budget up to $5 of fal; log every call in the ledger) - choose by what gets closest.
+
+GATES / NUMBERS to report (v5 / bun a / bun b): measure.py metrics (front mound area, 3/4 bun area, profile protrusion, cap positions and angles per view, profile X angle), lockcov per view, Rapier results, facegate (uncovered face pixels changed must be 0 in every view), head scorer (bun a was 32/39 only because locks cross the hair-down face mask; report which fields fail and confirm iris/eye fields identical). Hairline must stay a smooth arch (no blocky card pieces).
+
+JUDGES: fresh blind subagents (or blind Codex reads), side-swapped, drawing in the middle, identical-pair control: bun a vs bun b per view, "which is closer to the painting".
+
+DELIVERABLES: build work/jade_bun/3d_astra/build/oj_core_j1c_bun3d_b.glb; renders + assets/concepts/jade_turn_r2_bun/3d_b/sheet.jpg (same layout as 3d/sheet.jpg: v5 | 3D, 7 views + back 3/4s) and head_*.png; a "3D bun b" section in assets/concepts/jade_turn_r2_bun/NOTES.md; work/jade_bun/3d_astra/LOG.md (checkpoint every step); report work/jade_bun/3d_astra/ASTRA_BUN_B_REPORT.md including a "Notes for Opus (bun c)" section: what you tried, what worked, what to try next. Do not edit docs/pages (the coordinator does that).
+
+HOUSE RULES (vibesong, shared machine; read before anything):
+- You are one of several agents (Astra via Codex, other Claudes). One writer per region: only edit files under your own work folder plus the report/sheet named below. Never kill or touch other agents' processes or tmux sessions.
+- Every GPU job (Godot, Blender renders, torch) goes through tools/collab/gpu_yield.sh. Every project.godot you create has window/size/no_focus=true. Keep RAM under ~8 GB (30 GB machine). Use TMPDIR inside your own work folder. Never use `pgrep -f` waits on patterns that appear in your own command line (it matches itself; wait on PIDs instead).
+- Head gates for any build: canonical head scorer 39/39 unmasked + masked, 0 px changed above the collar vs the starting build (unless your brief allows a specific head change, then report exactly which pixels changed).
+- Judge with fresh blind subagents: side-swapped between readers, identical-pair control, drawing in the middle. Report scores honestly, including losses.
+- Never send real photos (inputs/rna_band*.png or any photo) to any model. Drawings are fine.
+- Image generation: gpt-image via Codex CLI (max 5 refs per call), Cloudflare tools/gen/cf.py is pre-approved when more is needed.
+- Commit text files only (no images/GLBs/binaries; force-add text from gitignored tmp dirs if needed), message ending with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>". Do not push.
+- Checkpoint progress to LOG.md in your work folder at least every major step (the session may be interrupted).
+- Skills: ~/.claude/skills/character-face-match/SKILL.md, ~/.claude/skills/character-pipeline/SKILL.md, ~/.claude/skills/hard-shots/SKILL.md. Character canon: /home/jade/.claude/projects/-home-jade-Documents-vibesong/memory/ (jade-character-rules.md etc.).
+- When done, end with a short plain report: what changed, numbers (drawing / before / after), judge results, what failed or is untested, file paths.

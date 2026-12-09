@@ -140,3 +140,7 @@ Clothes stop at the approval gate (callout sheet + art questions + library licen
 - 12-08 Jade chose J1c. Jade candidate = oj_core_j1c. Approvals: no open decisions. Progress v36. Memory updated.
 - 12-08 Jade: yes to 3D updo via Hunyuan3D from bun v5 (pencils per origin/paper). Opus agent launched: work/jade_bun/3d, sheet assets/concepts/jade_turn_r2_bun/3d/sheet.jpg, fal cap ~$15.
 - 12-08 3D bun a done (bdb7fad): Hunyuan3D mv4 ($1.90 fal), hair fitted on oj_core_j1c, Poly Haven CC0 pencils (straight, caps up, Rapier ok). Gaps: bun sits low/back (no mound over crown in front, tiny in 3/4), pencils ~15% smaller + caps level with hair top, narrow X in profile (11 vs 41 deg), locks thinner in front/3/4; head scorer 32/39 (locks cross the hair-down face mask; 0 uncovered face px changed). Sheet sent to Jade.
+
+## 2026-12-08 bun relay (Jade: "do a second pass ... let Astra take a turn and then Opus take a turn")
+- Astra "3D bun b" launched in tmux astra-bunb: brief work/jade_bun/astra_bun3d_b_prompt.txt, log work/jade_bun/astra_bun3d_b.log (marker ^ASTRA_BUNB_EXIT N$), workdir work/jade_bun/3d_astra, sheet -> assets/concepts/jade_turn_r2_bun/3d_b/. Fixes asked: bun up/forward, pencils larger/caps above hair, wider profile X, fuller locks. fal budget $5.
+- Next: when Astra exits, review, then Opus (claude -p in tmux) "3D bun c" from the better of a/b, using Astra's "Notes for Opus".
