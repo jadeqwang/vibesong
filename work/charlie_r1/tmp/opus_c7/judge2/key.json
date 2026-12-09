@@ -1,0 +1,114 @@
+{
+ "1": [
+  {
+   "trial": 1,
+   "name": "control",
+   "A": "oc5u",
+   "B": "oc5u"
+  },
+  {
+   "trial": 2,
+   "name": "back_legs",
+   "A": "oc75",
+   "B": "oc5u"
+  },
+  {
+   "trial": 3,
+   "name": "q34_full",
+   "A": "oc75",
+   "B": "oc5u"
+  },
+  {
+   "trial": 4,
+   "name": "front_full",
+   "A": "oc5u",
+   "B": "oc75"
+  },
+  {
+   "trial": 5,
+   "name": "profile_full",
+   "A": "oc5u",
+   "B": "oc75"
+  },
+  {
+   "trial": 6,
+   "name": "back_full",
+   "A": "oc75",
+   "B": "oc5u"
+  },
+  {
+   "trial": 7,
+   "name": "q34_legs",
+   "A": "oc75",
+   "B": "oc5u"
+  },
+  {
+   "trial": 8,
+   "name": "profile_torso",
+   "A": "oc75",
+   "B": "oc5u"
+  },
+  {
+   "trial": 9,
+   "name": "front_legs",
+   "A": "oc75",
+   "B": "oc5u"
+  }
+ ],
+ "2": [
+  {
+   "trial": 1,
+   "name": "q34_full",
+   "A": "oc5u",
+   "B": "oc75"
+  },
+  {
+   "trial": 2,
+   "name": "front_full",
+   "A": "oc75",
+   "B": "oc5u"
+  },
+  {
+   "trial": 3,
+   "name": "control",
+   "A": "oc5u",
+   "B": "oc5u"
+  },
+  {
+   "trial": 4,
+   "name": "q34_legs",
+   "A": "oc5u",
+   "B": "oc75"
+  },
+  {
+   "trial": 5,
+   "name": "profile_full",
+   "A": "oc75",
+   "B": "oc5u"
+  },
+  {
+   "trial": 6,
+   "name": "back_full",
+   "A": "oc5u",
+   "B": "oc75"
+  },
+  {
+   "trial": 7,
+   "name": "back_legs",
+   "A": "oc5u",
+   "B": "oc75"
+  },
+  {
+   "trial": 8,
+   "name": "profile_torso",
+   "A": "oc5u",
+   "B": "oc75"
+  },
+  {
+   "trial": 9,
+   "name": "front_legs",
+   "A": "oc5u",
+   "B": "oc75"
+  }
+ ]
+}

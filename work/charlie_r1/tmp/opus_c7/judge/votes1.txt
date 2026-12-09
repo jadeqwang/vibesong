@@ -1,0 +1,3 @@
+reader1 (key r1): t1 A, t2 B, t3 B, t4 A, t5 A, t6 same, t7 A (CONTROL FAIL), t8 same
+reader2 (key r2): t1 same, t2 same, t3 same (control ok), t4 same, t5 same, t6 A, t7 same, t8 same
+scored oc75 vs oc5u: r1 5-0-2 (q34_full W, back_full W, front_legs W, front_full W, q34_legs W, profile_torso same, profile_full same); r2 1-0-6 (front_legs W). total 6-0-8, controls 1/2
