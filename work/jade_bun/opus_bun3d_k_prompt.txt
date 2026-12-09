@@ -1,0 +1,25 @@
+You are Opus (Claude), taking turn "3D bun k" on Jade's 3D updo (vibesong). Jade (2026-12-09): "please keep running agents to improve each character model". Current best: Astra's bun j (beat i 14-4 incl. front + both profiles; beat b 10-8). Relay: f (Jade's pick for the front) -> h (Astra) -> i (Opus) -> j (Astra).
+
+READ FIRST: work/jade_bun/3d_astra_j/ASTRA_BUN_J_REPORT.md + LOG.md, skim work/jade_bun/3d_opus_i/OPUS_BUN_I_REPORT.md. Sheets: assets/concepts/jade_turn_r2_bun/3d_b/, 3d_i/, 3d_j/ sheet.jpg. Target v5: assets/concepts/jade_turn_r2_bun/v5/head_*.png. Start from work/jade_bun/3d_astra_j/build/oj_core_j1c_bun3d_j_aj7.glb (bare oj_core_j1c_bun3d_j.glb; rebuild_j.sh, gates_j.sh). Work ONLY in work/jade_bun/3d_opus_k/.
+
+JOB (keep j's front and profile volume; front must tie or win vs j):
+1. Nape: j's lower nape edge is jagged/ragged (back, rear 3/4s, profiles). v5 back: hair drawn smoothly up from the nape into the knot, a clean hairline with a few soft wisps.
+2. Bun coil: readers still prefer b's rounder outer coil and smoother nape in both profiles; make the knot's outer silhouette rounder/softer in profile without losing j's height.
+3. 3/4 contours: j added two three-quarter contour failures in the unmasked head scorer (32 -> 30/39); find and fix them if they are hair-silhouette issues.
+4. Pencil retention: test the pencils under the existing animation clips (Jade idle/sing/dance if present; else a head turn/nod ROM) - they must stay seated (Rapier or constraint check per frame); fix the seat if they drift.
+JUDGES: fresh blind readers, side-swapped, drawing in the middle, byte-identical controls; k vs j, k vs b per view (all nine cameras).
+GATES: uncovered face px 0, eye zone 0 px, masked head scorer 39/39, unmasked with failure kinds; jacket aj70 aj61 aj62 (work/jade_r15/tmp/astra_j7/combine.sh).
+DELIVERABLES: work/jade_bun/3d_opus_k/build/oj_core_j1c_bun3d_k_aj7.glb (+ bare); assets/concepts/jade_turn_r2_bun/3d_k/sheet.jpg (same layout) + head_*.png; "3D bun k" in assets/concepts/jade_turn_r2_bun/NOTES.md; LOG.md; report work/jade_bun/3d_opus_k/OPUS_BUN_K_REPORT.md with table v5 / b / j / k. Do not edit docs/pages. fal budget $5.
+
+HOUSE RULES (vibesong, shared machine; read before anything):
+- You are one of several agents (Astra via Codex, other Claudes). One writer per region: only edit files under your own work folder plus the report/sheet named below. Never kill or touch other agents' processes or tmux sessions.
+- Every GPU job (Godot, Blender renders, torch) goes through tools/collab/gpu_yield.sh. Every project.godot you create has window/size/no_focus=true. Keep RAM under ~5 GB (30 GB machine; other agents run in parallel). Use TMPDIR inside your own work folder. Never use `pgrep -f` waits on patterns that appear in your own command line (it matches itself; wait on PIDs instead).
+- Head gates for any build: canonical head scorer 39/39 unmasked + masked, 0 px changed above the collar vs the starting build (unless your brief allows a specific head change, then report exactly which pixels changed).
+- Judge with fresh blind subagents: side-swapped between readers, identical-pair control, drawing in the middle. Report scores honestly, including losses.
+- Never send real photos (inputs/rna_band*.png or any photo) to any model. Drawings are fine.
+- Image generation: gpt-image via Codex CLI (max 5 refs per call), Cloudflare tools/gen/cf.py is pre-approved when more is needed.
+- Commit text files only (no images/GLBs/binaries; force-add text from gitignored tmp dirs if needed), message ending with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>". Do not push.
+- Checkpoint progress to LOG.md in your work folder at least every major step (the session may be interrupted).
+- Skills: ~/.claude/skills/character-face-match/SKILL.md, ~/.claude/skills/character-pipeline/SKILL.md, ~/.claude/skills/hard-shots/SKILL.md. Character canon: /home/jade/.claude/projects/-home-jade-Documents-vibesong/memory/ (jade-character-rules.md etc.).
+- When done, end with a short plain report: what changed, numbers (drawing / before / after), judge results, what failed or is untested, file paths.
+- (claude -p runs) You run non-interactively: your run ENDS when you finish your final reply, and any background subagents/tasks still running are then killed. Never end your turn while subagents or background jobs are running: wait for them (foreground) and finish the whole job (measure, judge, sheet, report) before your final reply.

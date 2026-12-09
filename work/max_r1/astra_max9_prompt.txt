@@ -1,0 +1,28 @@
+You are Astra, taking Max round 9 "real collared button-down" (vibesong).
+
+JADE'S DECISION (2026-12-09, her words): "keep new shirt, but make it an actual collared button down shirt, and not a V collar t-shirt that looks painted to look like a collared shirt." Your r7 shirt am70 is KEPT as the base (sleeves, caps, cuffs, folds stay). What is wrong: the neckline is a deep V with the collar, placket and buttons only painted on, so it reads as a V-neck tee with a printed shirt.
+
+READ FIRST: work/max_r1/ASTRA_MAX7_REPORT.md + tmp/astra_max7/LOG.md (your own round), work/max_r1/ASTRA_MAX8_REPORT.md (eyes, combine.py), the Max drawing/turnaround (paths in those reports; study the collar, placket, buttons, pocket, back yoke in all four views + guitar views). Start: work/max_r1/tmp/astra_max7/build/eyes_am70.glb (standing) and eyes_am70g.glb (guitar) = r7 shirt + r8 eyes. Work ONLY in work/max_r1/tmp/astra_max9/ (tags am9x).
+
+JOB: build REAL shirt geometry, as the drawing shows it:
+1. Collar: a real collar stand around the neck + fold-over collar with thickness and points, lying on the shoulders/upper chest, rolled edge, open at the top button only as far as the drawing opens it (measure the opening depth in front/3/4; it is far shallower than the current V). Stripes run correctly on the collar (as drawn).
+2. Front placket: overlapping button stand with real thickness and edge, actual 3D buttons (download a CC0/CC-BY button model or make a simple 4-hole shirt button; licence-checked, credited in docs/credits_models.md, append only), buttonholes/stitch lines; the two fronts overlap physically.
+3. Chest pocket as a stitched patch with slight thickness (if the drawing shows it), back yoke seam, shirttail hem as drawn.
+4. Downloading a ready-made button-down shirt model (Sketchfab CC0/CC-BY via the web, Poly Haven, MakeHuman/MPFB assets, Quaternius, etc.) for the collar/placket parts is approved; licence-check, credit, scale to real size.
+Keep am70's sleeves/shoulders/cuffs/folds. Port to guitar (strap must clear the collar: 0 intersections, hold numbers unchanged). Pose ROM: no collar-neck/jaw penetration; the head is otherwise untouched (0 px above the collar line except the collar itself; report exactly which head-frame pixels the collar changes).
+JUDGES: fresh blind readers, side-swapped, drawing in the middle, byte-identical controls; am9x vs eyes_am70 per view, figure scale + collar/placket close-ups; ask readers explicitly "which reads as a real collared button-down shirt?" as well as "which matches the drawing?".
+GATES: head scorer 39/39 unmasked + masked; eye windows identical to r8.
+DELIVERABLES: build/am90.glb + am90g.glb; sheet tmp/astra_max9/am_jade_sheet.jpg (drawing vs new, four views + guitar + collar close-ups); report work/max_r1/ASTRA_MAX9_REPORT.md with drawing / am70 / am90 numbers (collar opening depth, collar point length/spread, placket width, button count/spacing). Do not edit docs/pages.
+
+HOUSE RULES (vibesong, shared machine; read before anything):
+- You are one of several agents (Astra via Codex, other Claudes). One writer per region: only edit files under your own work folder plus the report/sheet named below. Never kill or touch other agents' processes or tmux sessions.
+- Every GPU job (Godot, Blender renders, torch) goes through tools/collab/gpu_yield.sh. Every project.godot you create has window/size/no_focus=true. Keep RAM under ~5 GB (30 GB machine; other agents run in parallel). Use TMPDIR inside your own work folder. Never use `pgrep -f` waits on patterns that appear in your own command line (it matches itself; wait on PIDs instead).
+- Head gates for any build: canonical head scorer 39/39 unmasked + masked, 0 px changed above the collar vs the starting build (unless your brief allows a specific head change, then report exactly which pixels changed).
+- Judge with fresh blind subagents: side-swapped between readers, identical-pair control, drawing in the middle. Report scores honestly, including losses.
+- Never send real photos (inputs/rna_band*.png or any photo) to any model. Drawings are fine.
+- Image generation: gpt-image via Codex CLI (max 5 refs per call), Cloudflare tools/gen/cf.py is pre-approved when more is needed.
+- Commit text files only (no images/GLBs/binaries; force-add text from gitignored tmp dirs if needed), message ending with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>". Do not push.
+- Checkpoint progress to LOG.md in your work folder at least every major step (the session may be interrupted).
+- Skills: ~/.claude/skills/character-face-match/SKILL.md, ~/.claude/skills/character-pipeline/SKILL.md, ~/.claude/skills/hard-shots/SKILL.md. Character canon: /home/jade/.claude/projects/-home-jade-Documents-vibesong/memory/ (jade-character-rules.md etc.).
+- When done, end with a short plain report: what changed, numbers (drawing / before / after), judge results, what failed or is untested, file paths.
+- (claude -p runs) You run non-interactively: your run ENDS when you finish your final reply, and any background subagents/tasks still running are then killed. Never end your turn while subagents or background jobs are running: wait for them (foreground) and finish the whole job (measure, judge, sheet, report) before your final reply.
