@@ -1,0 +1,17 @@
+plate	cedar	confidence	larch	confidence
+H1	T	4	T	4
+H2	T	4	T	4
+H3	T	4	T	4
+H4	T	4	T	4
+H5	T	5	T	5
+H6	T	4	T	4
+H7	L	4	R	2
+H8	T	5	T	5
+E1	T	5	T	5
+E2	R	5	L	5
+E3	L	3	R	2
+E4	L	2	R	2
+E5	T	5	T	5
+E6	T	5	T	4
+E7	T	5	T	5
+E8	T	3	T	5

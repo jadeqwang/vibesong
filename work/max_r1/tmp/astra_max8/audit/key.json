@@ -1,0 +1,210 @@
+{
+ "H1": {
+  "view": "high_front",
+  "kind": "head",
+  "control": false,
+  "cedar": [
+   "old",
+   "new"
+  ],
+  "larch": [
+   "new",
+   "old"
+  ]
+ },
+ "H2": {
+  "view": "front",
+  "kind": "head",
+  "control": false,
+  "cedar": [
+   "old",
+   "new"
+  ],
+  "larch": [
+   "new",
+   "old"
+  ]
+ },
+ "H3": {
+  "view": "q34_r",
+  "kind": "head",
+  "control": false,
+  "cedar": [
+   "new",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "new"
+  ]
+ },
+ "H4": {
+  "view": "front",
+  "kind": "head",
+  "control": true,
+  "cedar": [
+   "old",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "old"
+  ]
+ },
+ "H5": {
+  "view": "q34_l",
+  "kind": "head",
+  "control": false,
+  "cedar": [
+   "new",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "new"
+  ]
+ },
+ "H6": {
+  "view": "profile_l",
+  "kind": "head",
+  "control": false,
+  "cedar": [
+   "old",
+   "new"
+  ],
+  "larch": [
+   "new",
+   "old"
+  ]
+ },
+ "H7": {
+  "view": "profile_r",
+  "kind": "head",
+  "control": false,
+  "cedar": [
+   "new",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "new"
+  ]
+ },
+ "H8": {
+  "view": "profile_l",
+  "kind": "head",
+  "control": true,
+  "cedar": [
+   "old",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "old"
+  ]
+ },
+ "E1": {
+  "view": "q34_l",
+  "kind": "eyes",
+  "control": false,
+  "cedar": [
+   "new",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "new"
+  ]
+ },
+ "E2": {
+  "view": "front",
+  "kind": "eyes",
+  "control": false,
+  "cedar": [
+   "old",
+   "new"
+  ],
+  "larch": [
+   "new",
+   "old"
+  ]
+ },
+ "E3": {
+  "view": "high_front",
+  "kind": "eyes",
+  "control": true,
+  "cedar": [
+   "old",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "old"
+  ]
+ },
+ "E4": {
+  "view": "profile_r",
+  "kind": "eyes",
+  "control": false,
+  "cedar": [
+   "new",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "new"
+  ]
+ },
+ "E5": {
+  "view": "high_front",
+  "kind": "eyes",
+  "control": false,
+  "cedar": [
+   "old",
+   "new"
+  ],
+  "larch": [
+   "new",
+   "old"
+  ]
+ },
+ "E6": {
+  "view": "q34_r",
+  "kind": "eyes",
+  "control": false,
+  "cedar": [
+   "new",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "new"
+  ]
+ },
+ "E7": {
+  "view": "q34_l",
+  "kind": "eyes",
+  "control": true,
+  "cedar": [
+   "new",
+   "new"
+  ],
+  "larch": [
+   "new",
+   "new"
+  ]
+ },
+ "E8": {
+  "view": "profile_l",
+  "kind": "eyes",
+  "control": false,
+  "cedar": [
+   "new",
+   "old"
+  ],
+  "larch": [
+   "old",
+   "new"
+  ]
+ }
+}

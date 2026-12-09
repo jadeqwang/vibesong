@@ -1,0 +1,440 @@
+{
+ "front": {
+  "drawing": [
+   {
+    "width": 74.0,
+    "height": 40.0,
+    "aperture_pct": 54.05,
+    "corner_slope": 14.0,
+    "iris_width": 37.44,
+    "iris_height": 39.49,
+    "iris_x_pct": 54.96,
+    "iris_y_from_center": -0.01,
+    "lid_thickness": 7.75,
+    "center_row": 400.0,
+    "midline_distance": 84.84
+   },
+   {
+    "width": 77.0,
+    "height": 40.0,
+    "aperture_pct": 51.95,
+    "corner_slope": -14.0,
+    "iris_width": 37.34,
+    "iris_height": 39.64,
+    "iris_x_pct": 45.8,
+    "iris_y_from_center": -0.08,
+    "lid_thickness": 8.4,
+    "center_row": 400.0,
+    "midline_distance": 81.66
+   }
+  ],
+  "before": [
+   {
+    "width": 74.11,
+    "height": 39.88,
+    "aperture_pct": 53.81,
+    "corner_slope": 13.94,
+    "iris_width": 39.0,
+    "iris_height": 39.35,
+    "iris_x_pct": 54.23,
+    "iris_y_from_center": -0.02,
+    "lid_thickness": 7.45,
+    "center_row": 399.98,
+    "midline_distance": 85.86
+   },
+   {
+    "width": 76.95,
+    "height": 39.97,
+    "aperture_pct": 51.95,
+    "corner_slope": -13.97,
+    "iris_width": 37.3,
+    "iris_height": 39.45,
+    "iris_x_pct": 45.73,
+    "iris_y_from_center": -0.01,
+    "lid_thickness": 8.5,
+    "center_row": 399.93,
+    "midline_distance": 80.15
+   }
+  ],
+  "after": [
+   {
+    "width": 73.98,
+    "height": 39.88,
+    "aperture_pct": 53.91,
+    "corner_slope": 13.89,
+    "iris_width": 39.0,
+    "iris_height": 39.35,
+    "iris_x_pct": 54.33,
+    "iris_y_from_center": -0.02,
+    "lid_thickness": 7.45,
+    "center_row": 399.98,
+    "midline_distance": 85.92
+   },
+   {
+    "width": 76.79,
+    "height": 39.97,
+    "aperture_pct": 52.05,
+    "corner_slope": -13.98,
+    "iris_width": 37.3,
+    "iris_height": 39.45,
+    "iris_x_pct": 45.62,
+    "iris_y_from_center": -0.01,
+    "lid_thickness": 8.5,
+    "center_row": 399.93,
+    "midline_distance": 80.23
+   }
+  ]
+ },
+ "high_front": {
+  "drawing": [
+   {
+    "width": 79.0,
+    "height": 38.0,
+    "aperture_pct": 48.1,
+    "corner_slope": 26.0,
+    "iris_width": 42.69,
+    "iris_height": 34.64,
+    "iris_x_pct": 56.26,
+    "iris_y_from_center": 0.77,
+    "lid_thickness": 5.85,
+    "center_row": 580.0,
+    "midline_distance": 89.31
+   },
+   {
+    "width": 84.0,
+    "height": 38.0,
+    "aperture_pct": 45.24,
+    "corner_slope": -26.0,
+    "iris_width": 43.04,
+    "iris_height": 34.84,
+    "iris_x_pct": 43.65,
+    "iris_y_from_center": 0.97,
+    "lid_thickness": 5.9,
+    "center_row": 580.0,
+    "midline_distance": 90.19
+   }
+  ],
+  "before": [
+   {
+    "width": 72.92,
+    "height": 37.83,
+    "aperture_pct": 51.87,
+    "corner_slope": 25.74,
+    "iris_width": 42.65,
+    "iris_height": 34.5,
+    "iris_x_pct": 52.7,
+    "iris_y_from_center": 0.64,
+    "lid_thickness": 5.7,
+    "center_row": 580.14,
+    "midline_distance": 86.01
+   },
+   {
+    "width": 79.25,
+    "height": 38.01,
+    "aperture_pct": 47.96,
+    "corner_slope": -26.34,
+    "iris_width": 42.95,
+    "iris_height": 34.7,
+    "iris_x_pct": 46.24,
+    "iris_y_from_center": 1.0,
+    "lid_thickness": 5.8,
+    "center_row": 580.02,
+    "midline_distance": 88.16
+   }
+  ],
+  "after": [
+   {
+    "width": 78.72,
+    "height": 37.98,
+    "aperture_pct": 48.25,
+    "corner_slope": 25.92,
+    "iris_width": 42.65,
+    "iris_height": 34.5,
+    "iris_x_pct": 56.19,
+    "iris_y_from_center": 0.71,
+    "lid_thickness": 5.8,
+    "center_row": 580.06,
+    "midline_distance": 88.9
+   },
+   {
+    "width": 83.19,
+    "height": 37.98,
+    "aperture_pct": 45.65,
+    "corner_slope": -26.03,
+    "iris_width": 42.95,
+    "iris_height": 34.75,
+    "iris_x_pct": 44.05,
+    "iris_y_from_center": 0.99,
+    "lid_thickness": 5.8,
+    "center_row": 580.04,
+    "midline_distance": 90.13
+   }
+  ]
+ },
+ "q34_l": {
+  "drawing": [
+   {
+    "width": 58.0,
+    "height": 44.0,
+    "aperture_pct": 75.86,
+    "corner_slope": 20.0,
+    "iris_width": 35.64,
+    "iris_height": 42.79,
+    "iris_x_pct": 53.57,
+    "iris_y_from_center": -0.21,
+    "lid_thickness": 8.55,
+    "center_row": 399.0,
+    "midline_distance": 59.53
+   },
+   {
+    "width": 82.0,
+    "height": 45.0,
+    "aperture_pct": 54.88,
+    "corner_slope": -18.0,
+    "iris_width": 39.24,
+    "iris_height": 44.94,
+    "iris_x_pct": 41.12,
+    "iris_y_from_center": -0.63,
+    "lid_thickness": 8.25,
+    "center_row": 397.5,
+    "midline_distance": 97.47
+   }
+  ],
+  "before": [
+   {
+    "width": 57.72,
+    "height": 43.78,
+    "aperture_pct": 75.86,
+    "corner_slope": 20.29,
+    "iris_width": 35.35,
+    "iris_height": 42.35,
+    "iris_x_pct": 53.54,
+    "iris_y_from_center": -0.22,
+    "lid_thickness": 8.4,
+    "center_row": 398.51,
+    "midline_distance": 57.54
+   },
+   {
+    "width": 81.45,
+    "height": 44.52,
+    "aperture_pct": 54.66,
+    "corner_slope": -18.42,
+    "iris_width": 38.65,
+    "iris_height": 44.5,
+    "iris_x_pct": 41.18,
+    "iris_y_from_center": -0.66,
+    "lid_thickness": 8.45,
+    "center_row": 397.03,
+    "midline_distance": 99.3
+   }
+  ],
+  "after": [
+   {
+    "width": 57.72,
+    "height": 43.78,
+    "aperture_pct": 75.86,
+    "corner_slope": 20.29,
+    "iris_width": 35.35,
+    "iris_height": 42.35,
+    "iris_x_pct": 53.54,
+    "iris_y_from_center": -0.22,
+    "lid_thickness": 8.4,
+    "center_row": 398.51,
+    "midline_distance": 57.54
+   },
+   {
+    "width": 81.45,
+    "height": 44.52,
+    "aperture_pct": 54.66,
+    "corner_slope": -18.42,
+    "iris_width": 38.65,
+    "iris_height": 44.5,
+    "iris_x_pct": 41.18,
+    "iris_y_from_center": -0.66,
+    "lid_thickness": 8.45,
+    "center_row": 397.03,
+    "midline_distance": 99.3
+   }
+  ]
+ },
+ "q34_r": {
+  "drawing": [
+   {
+    "width": 79.0,
+    "height": 43.0,
+    "aperture_pct": 54.43,
+    "corner_slope": 16.0,
+    "iris_width": 37.14,
+    "iris_height": 44.44,
+    "iris_x_pct": 64.96,
+    "iris_y_from_center": -0.58,
+    "lid_thickness": 7.05,
+    "center_row": 396.5,
+    "midline_distance": 97.46
+   },
+   {
+    "width": 60.0,
+    "height": 41.0,
+    "aperture_pct": 68.33,
+    "corner_slope": -19.0,
+    "iris_width": 31.64,
+    "iris_height": 42.94,
+    "iris_x_pct": 56.28,
+    "iris_y_from_center": -0.63,
+    "lid_thickness": 4.75,
+    "center_row": 395.5,
+    "midline_distance": 56.04
+   }
+  ],
+  "before": [
+   {
+    "width": 78.32,
+    "height": 42.54,
+    "aperture_pct": 54.31,
+    "corner_slope": 16.54,
+    "iris_width": 36.7,
+    "iris_height": 44.0,
+    "iris_x_pct": 64.78,
+    "iris_y_from_center": -0.52,
+    "lid_thickness": 7.25,
+    "center_row": 395.94,
+    "midline_distance": 102.53
+   },
+   {
+    "width": 60.24,
+    "height": 40.79,
+    "aperture_pct": 67.72,
+    "corner_slope": -18.91,
+    "iris_width": 31.1,
+    "iris_height": 42.55,
+    "iris_x_pct": 55.87,
+    "iris_y_from_center": -0.72,
+    "lid_thickness": 5.4,
+    "center_row": 395.03,
+    "midline_distance": 51.0
+   }
+  ],
+  "after": [
+   {
+    "width": 78.32,
+    "height": 42.54,
+    "aperture_pct": 54.31,
+    "corner_slope": 16.54,
+    "iris_width": 36.7,
+    "iris_height": 44.0,
+    "iris_x_pct": 64.78,
+    "iris_y_from_center": -0.52,
+    "lid_thickness": 7.25,
+    "center_row": 395.94,
+    "midline_distance": 102.53
+   },
+   {
+    "width": 60.24,
+    "height": 40.79,
+    "aperture_pct": 67.72,
+    "corner_slope": -18.91,
+    "iris_width": 31.1,
+    "iris_height": 42.55,
+    "iris_x_pct": 55.87,
+    "iris_y_from_center": -0.72,
+    "lid_thickness": 5.4,
+    "center_row": 395.03,
+    "midline_distance": 51.0
+   }
+  ]
+ },
+ "profile_l": {
+  "drawing": [
+   {
+    "width": 53.0,
+    "height": 52.0,
+    "aperture_pct": 98.11,
+    "corner_slope": 13.0,
+    "iris_width": 18.2,
+    "iris_height": 51.79,
+    "iris_x_pct": 22.54,
+    "iris_y_from_center": -0.51,
+    "lid_thickness": 7.65,
+    "center_row": 399.0,
+    "midline_distance": 59.38
+   }
+  ],
+  "before": [
+   {
+    "width": 53.21,
+    "height": 49.29,
+    "aperture_pct": 92.63,
+    "corner_slope": 12.0,
+    "iris_width": 18.05,
+    "iris_height": 46.85,
+    "iris_x_pct": 23.28,
+    "iris_y_from_center": 0.53,
+    "lid_thickness": 7.25,
+    "center_row": 400.35,
+    "midline_distance": 62.72
+   }
+  ],
+  "after": [
+   {
+    "width": 52.83,
+    "height": 51.99,
+    "aperture_pct": 98.41,
+    "corner_slope": 12.87,
+    "iris_width": 18.05,
+    "iris_height": 51.45,
+    "iris_x_pct": 22.73,
+    "iris_y_from_center": -0.42,
+    "lid_thickness": 7.25,
+    "center_row": 399.0,
+    "midline_distance": 62.91
+   }
+  ]
+ },
+ "profile_r": {
+  "drawing": [
+   {
+    "width": 44.0,
+    "height": 43.0,
+    "aperture_pct": 97.73,
+    "corner_slope": -17.0,
+    "iris_width": 15.1,
+    "iris_height": 44.39,
+    "iris_x_pct": 89.53,
+    "iris_y_from_center": 0.34,
+    "lid_thickness": 6.4,
+    "center_row": 403.5,
+    "midline_distance": 63.28
+   }
+  ],
+  "before": [
+   {
+    "width": 43.78,
+    "height": 42.48,
+    "aperture_pct": 97.04,
+    "corner_slope": -16.53,
+    "iris_width": 15.1,
+    "iris_height": 43.75,
+    "iris_x_pct": 89.35,
+    "iris_y_from_center": 0.28,
+    "lid_thickness": 6.2,
+    "center_row": 403.77,
+    "midline_distance": 66.93
+   }
+  ],
+  "after": [
+   {
+    "width": 43.78,
+    "height": 42.48,
+    "aperture_pct": 97.04,
+    "corner_slope": -16.53,
+    "iris_width": 15.1,
+    "iris_height": 43.75,
+    "iris_x_pct": 89.35,
+    "iris_y_from_center": 0.28,
+    "lid_thickness": 6.2,
+    "center_row": 403.77,
+    "midline_distance": 66.93
+   }
+  ]
+ }
+}

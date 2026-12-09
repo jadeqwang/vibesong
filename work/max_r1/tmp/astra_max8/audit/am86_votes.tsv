@@ -1,0 +1,17 @@
+plate	birch	confidence	oak	confidence
+H1	R	2	T	4
+H2	T	5	T	4
+H3	T	4	T	5
+H4	T	3	T	4
+H5	L	3	R	3
+H6	R	4	L	4
+H7	L	4	R	3
+H8	T	4	T	5
+E1	T	5	T	5
+E2	T	4	T	4
+E3	L	5	R	5
+E4	T	5	T	5
+E5	R	4	L	4
+E6	T	3	T	5
+E7	R	5	L	5
+E8	T	4	T	5

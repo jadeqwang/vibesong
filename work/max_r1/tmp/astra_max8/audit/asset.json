@@ -1,0 +1,66 @@
+{
+ "standing": {
+  "input": "../astra_max5/build/om42a.glb",
+  "output": "build/am80.glb",
+  "input_sha256": "e73e19df5438bb4742537b814780ab13e94c8bddaaa993134edbda18d2f48888",
+  "output_sha256": "f278af5a9f1a52ac8b60b087d919f12612a33b09d25b8f9e4edeb007d195c567",
+  "changed_images": {
+   "r8c21_lash": "2a87846b955362a1e98a20b3f3da271c6e23bf2e6ad53915a21419505baf4a3b",
+   "r6profile_l1": "d6253f45aa4d424596fee293fd46800fb75f46034ce3cf7cf80ae015c80bea3b",
+   "aw4Highr": "878f8fd3e1acc5e404f82251f93ec6544c0515c61ebf0c0a676221c879584a00",
+   "aw4Highl": "c08a8c5625b3a748be1d8629ffac1c56e752ad63f8f8a59a5c1ce3b64c260482"
+  },
+  "original_binary_bytes_preserved": 81546260,
+  "intact_mesh_count": 44,
+  "animations": []
+ },
+ "guitar": {
+  "input": "../astra_max5/build/am60.glb",
+  "output": "build/am80g.glb",
+  "input_sha256": "0b834b06c861ae0d654a3fc35b1606d47ac3f6212dcb89d89800350f152e5cf0",
+  "output_sha256": "135ed68c117ada9d477132ce696eac489c751d52b34802a36a59ebdaefbe8629",
+  "changed_images": {
+   "r8c21_lash": "2a87846b955362a1e98a20b3f3da271c6e23bf2e6ad53915a21419505baf4a3b",
+   "r6profile_l1": "d6253f45aa4d424596fee293fd46800fb75f46034ce3cf7cf80ae015c80bea3b",
+   "aw4Highr": "878f8fd3e1acc5e404f82251f93ec6544c0515c61ebf0c0a676221c879584a00",
+   "aw4Highl": "c08a8c5625b3a748be1d8629ffac1c56e752ad63f8f8a59a5c1ce3b64c260482"
+  },
+  "original_binary_bytes_preserved": 85593368,
+  "intact_mesh_count": 65,
+  "animations": [
+   "Max Guitar Hold"
+  ]
+ },
+ "shirt_standing": {
+  "input": "../astra_max7/build/am70.glb",
+  "output": "tmp/combined_am70.glb",
+  "input_sha256": "e79660b7e114e97d9e950a7d4f21e16f0c4acc0c83c8c41921e088d9a8de26d8",
+  "output_sha256": "d8119e57ab37d6e50748fb5c18a846e541e0a4103bf61e846dca26be6cd5447e",
+  "changed_images": {
+   "r8c21_lash": "2a87846b955362a1e98a20b3f3da271c6e23bf2e6ad53915a21419505baf4a3b",
+   "r6profile_l1": "d6253f45aa4d424596fee293fd46800fb75f46034ce3cf7cf80ae015c80bea3b",
+   "aw4Highr": "878f8fd3e1acc5e404f82251f93ec6544c0515c61ebf0c0a676221c879584a00",
+   "aw4Highl": "c08a8c5625b3a748be1d8629ffac1c56e752ad63f8f8a59a5c1ce3b64c260482"
+  },
+  "original_binary_bytes_preserved": 85303844,
+  "intact_mesh_count": 44,
+  "animations": []
+ },
+ "shirt_guitar": {
+  "input": "../astra_max7/build/am70g.glb",
+  "output": "tmp/combined_am70g.glb",
+  "input_sha256": "dbea3743ac8aab3967dd8f24116d4588aab633904c2c9620a30ef7bc98220ebf",
+  "output_sha256": "7abdde0de28c131218fc2a29ce5b3899645599e81016a1aaba62518cd2f7ce80",
+  "changed_images": {
+   "r8c21_lash": "2a87846b955362a1e98a20b3f3da271c6e23bf2e6ad53915a21419505baf4a3b",
+   "r6profile_l1": "d6253f45aa4d424596fee293fd46800fb75f46034ce3cf7cf80ae015c80bea3b",
+   "aw4Highr": "878f8fd3e1acc5e404f82251f93ec6544c0515c61ebf0c0a676221c879584a00",
+   "aw4Highl": "c08a8c5625b3a748be1d8629ffac1c56e752ad63f8f8a59a5c1ce3b64c260482"
+  },
+  "original_binary_bytes_preserved": 89352456,
+  "intact_mesh_count": 65,
+  "animations": [
+   "Max Guitar Hold"
+  ]
+ }
+}
