@@ -1,0 +1,74 @@
+{
+  "proof_head_front": {
+    "changed_above_collar": 41279,
+    "outside_hair_and_pencils": 0
+  },
+  "proof_head_q34_l": {
+    "changed_above_collar": 57949,
+    "outside_hair_and_pencils": 0
+  },
+  "proof_head_q34_r": {
+    "changed_above_collar": 51180,
+    "outside_hair_and_pencils": 0
+  },
+  "proof_head_profile_l": {
+    "changed_above_collar": 169116,
+    "outside_hair_and_pencils": 0
+  },
+  "proof_head_profile_r": {
+    "changed_above_collar": 163153,
+    "outside_hair_and_pencils": 0
+  },
+  "proof_head_q34_high": {
+    "changed_above_collar": 44633,
+    "outside_hair_and_pencils": 0
+  },
+  "proof_head_q34_low": {
+    "changed_above_collar": 49031,
+    "outside_hair_and_pencils": 0
+  },
+  "proof_head_high_front": {
+    "changed_above_collar": 49110,
+    "outside_hair_and_pencils": 0
+  },
+  "proof_head_front_blink": {
+    "changed_above_collar": 45937,
+    "outside_hair_and_pencils": 0
+  },
+  "head_front": {
+    "changed_above_collar": 57111,
+    "outside_hair_and_pencils": 0
+  },
+  "head_high_front": {
+    "changed_above_collar": 53049,
+    "outside_hair_and_pencils": 0
+  },
+  "head_q34_l": {
+    "changed_above_collar": 79326,
+    "outside_hair_and_pencils": 0
+  },
+  "head_q34_r": {
+    "changed_above_collar": 76622,
+    "outside_hair_and_pencils": 0
+  },
+  "head_profile_l": {
+    "changed_above_collar": 178286,
+    "outside_hair_and_pencils": 0
+  },
+  "head_profile_r": {
+    "changed_above_collar": 176721,
+    "outside_hair_and_pencils": 0
+  },
+  "head_back": {
+    "changed_above_collar": 213374,
+    "outside_hair_and_pencils": 0
+  },
+  "rear34_l": {
+    "changed_above_collar": 159934,
+    "outside_hair_and_pencils": 0
+  },
+  "rear34_r": {
+    "changed_above_collar": 154294,
+    "outside_hair_and_pencils": 0
+  }
+}

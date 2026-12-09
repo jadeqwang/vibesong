@@ -360,3 +360,15 @@ d's Hunyuan strand surface is remapped onto a round ball (closed core, wrap loop
 | Profile area L / R, H² | .094 / .090 | .097 / .091 | .102 / .092 | .102 / .089 | .128 / .116 |
 
 Blind readers (2): e vs b 6–8 (e wins back and q34_r), e vs c 3–11 (e wins front only), e vs d 7–7 (e wins front, back and profile_l). Both readers chose b and c over e in both profiles ("ball detached, far back"). Controls were weak (2/6). Face 0 px outside hair/pencils, eyes 0 px, masked 39/39, unmasked 32/39. aj6 jacket 0 above-collar px.
+
+# 3D bun f (Astra, 2026-12-09)
+
+E’s round knot sits 12 mm farther forward and 26 mm lower. Fifteen tapered locks gather the nape and sides into its base. D’s upper fold restores the frontal mound. The refitted straight pencils keep c’s thickness and have 3.67 mm of surface clearance between them. [Sheet](3d_f/sheet.jpg) · [Report](../../../work/jade_bun/3d_astra_f/ASTRA_BUN_F_REPORT.md)
+
+| Measure | v5 | e | f |
+|---|---:|---:|---:|
+| Front mound, H² | .0479 | .0296 | .0463 |
+| Profile centroid L / R, H | .723 / .691 | .810 / .769 | .738 / .694 |
+| Profile area L / R, H² | .0944 / .0896 | .1281 / .1159 | .0927 / .0865 |
+
+Both blind readers chose f over e and d in both profiles. They chose f in every back and rear-quarter comparison, b for its smoother profile sweep, and d from the front. On the seven matched paintings f scored 5–9 against b, 6–8 against d and 10–4 against e. All six identical-pair controls passed. The jacketed build scores 39/39 masked and 32/39 unmasked. Uncovered face, eye and jacket-only above-collar differences are all 0 px.

@@ -1,0 +1,38 @@
+{
+  "head_front": {
+    "above_collar": 0,
+    "full": 25550
+  },
+  "head_q34_l": {
+    "above_collar": 0,
+    "full": 32906
+  },
+  "head_q34_r": {
+    "above_collar": 0,
+    "full": 16285
+  },
+  "head_profile_l": {
+    "above_collar": 0,
+    "full": 40078
+  },
+  "head_profile_r": {
+    "above_collar": 0,
+    "full": 156
+  },
+  "head_q34_high": {
+    "above_collar": 0,
+    "full": 32719
+  },
+  "head_q34_low": {
+    "above_collar": 0,
+    "full": 26274
+  },
+  "head_high_front": {
+    "above_collar": 0,
+    "full": 27678
+  },
+  "head_front_blink": {
+    "above_collar": 0,
+    "full": 26647
+  }
+}

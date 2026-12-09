@@ -1,0 +1,32 @@
+{
+  "e": {
+    "lower_core_columns": 1436,
+    "lower_columns_overlapping_by_1mm": 88,
+    "median_depth_lower_intersection_mm": 3.2787099184480724,
+    "profile_cap_rise_above_knot_H": {
+      "head_profile_l": {
+        "pink": 0.002,
+        "blue": 0.0093
+      },
+      "head_profile_r": {
+        "pink": 0.0477,
+        "blue": -0.049
+      }
+    }
+  },
+  "f": {
+    "lower_core_columns": 1508,
+    "lower_columns_overlapping_by_1mm": 1283,
+    "median_depth_lower_intersection_mm": 5.365477318949264,
+    "profile_cap_rise_above_knot_H": {
+      "head_profile_l": {
+        "pink": 0.0717,
+        "blue": 0.1013
+      },
+      "head_profile_r": {
+        "pink": 0.1146,
+        "blue": 0.0334
+      }
+    }
+  }
+}

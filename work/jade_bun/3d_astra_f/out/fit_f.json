@@ -1,0 +1,22 @@
+{
+  "pink": {
+    "first_mm": 86.45073552670215,
+    "tip_out_mm": 22.36124601018216,
+    "span_mm": 133.5630184631157,
+    "knot_span_mm": 133.5630184631157,
+    "back_occlusion": 1.0,
+    "crossing_hidden": true,
+    "cross_to_centre_mm": 10.760398520058722,
+    "axis_skull_clear_mm": 26.297891582786967
+  },
+  "blue": {
+    "first_mm": 81.2710309697903,
+    "tip_out_mm": 15.478100625712033,
+    "span_mm": 145.62586840449765,
+    "knot_span_mm": 132.20716739856138,
+    "back_occlusion": 1.0,
+    "crossing_hidden": true,
+    "cross_to_centre_mm": 8.508387275043962,
+    "axis_skull_clear_mm": 24.878323160411835
+  }
+}

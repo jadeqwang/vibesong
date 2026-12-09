@@ -1,0 +1,122 @@
+{
+  "head_front": {
+    "changed_full": 57111,
+    "changed_above_collar": 57111,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "head_high_front": {
+    "changed_full": 53049,
+    "changed_above_collar": 53049,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "head_q34_l": {
+    "changed_full": 79326,
+    "changed_above_collar": 79326,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "head_q34_r": {
+    "changed_full": 76622,
+    "changed_above_collar": 76622,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "head_profile_l": {
+    "changed_full": 178286,
+    "changed_above_collar": 178286,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "head_profile_r": {
+    "changed_full": 176721,
+    "changed_above_collar": 176721,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "head_back": {
+    "changed_full": 213374,
+    "changed_above_collar": 213374,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "proof_head_front": {
+    "changed_full": 41279,
+    "changed_above_collar": 41279,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "proof_head_q34_l": {
+    "changed_full": 57949,
+    "changed_above_collar": 57949,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "proof_head_q34_r": {
+    "changed_full": 51180,
+    "changed_above_collar": 51180,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "proof_head_profile_l": {
+    "changed_full": 169116,
+    "changed_above_collar": 169116,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "proof_head_profile_r": {
+    "changed_full": 163153,
+    "changed_above_collar": 163153,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "proof_head_q34_high": {
+    "changed_full": 44633,
+    "changed_above_collar": 44633,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "proof_head_q34_low": {
+    "changed_full": 49031,
+    "changed_above_collar": 49031,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "proof_head_high_front": {
+    "changed_full": 49110,
+    "changed_above_collar": 49110,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "proof_head_front_blink": {
+    "changed_full": 45937,
+    "changed_above_collar": 45937,
+    "outside_accessories_above_collar": 0,
+    "outside_accessories_full": 0,
+    "outside_accessories_vs_pin_full": 0
+  },
+  "rear34_l": {
+    "changed_full": 159934,
+    "outside_accessories_full": 0
+  },
+  "rear34_r": {
+    "changed_full": 154294,
+    "outside_accessories_full": 0
+  }
+}
